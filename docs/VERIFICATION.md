@@ -1,8 +1,8 @@
 # Verification record / 验收记录
 
-## 0.3.0 · Development build / 开发版 · 2026-12-13
+## [0.3.0 · Release / 正式版](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.3.0) · 2026-12-13
 
-Local Windows x64 results from this source tree. Public downloads below still refer to 0.2.1. All three local ZIPs were tested after fresh extraction. No image or video model was loaded. The media contract used deterministic in-process and loopback providers. No phone benchmark or Unity editor play session is claimed.
+The three Windows x64 ZIPs match the hashes in the [benchmark archive](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.3.0/GameCueAI-benchmarks-0.3.0.zip). All were tested after fresh extraction. The media contract used deterministic in-process and loopback providers. These tests did not run image or video generation models, a phone build or a Unity editor play session.
 
 以下为本地源码导出结果。三个 Windows ZIP 都在独立临时目录解压实测。媒体只测了进程内和回环适配器，未运行图像或视频生成权重。未实测手机或 Unity 编辑器内移动。
 

@@ -2,9 +2,9 @@
 
 **North Bay Ferry · Windows 11 x64 (build 26200) · 2026-12-13 · Godot 4.8 · llama.cpp b13171 · AMD Ryzen 9 9950X3D2 · 4 CPU inference threads**
 
-Project-maintained measurements on one desktop. These results describe the 0.3.0 development builds. They cover neither phone performance nor other engines. No competing product was timed. Input sentences are authored bilingual test cases written with AI assistance. No player logs, microphone data or generated dialogue are included.
+Project-maintained measurements on one desktop. These results describe the 0.3.0 Windows release builds. They cover neither phone performance nor other engines. No competing product was timed. Input sentences are authored bilingual test cases written with AI assistance. No player logs, microphone data or generated dialogue are included.
 
-项目维护者在一台开发机上对 0.3.0 开发版进行实测，未测手机、其他引擎或竞品速度。中英文测试口令由开发时编写，使用了 AI 辅助。没有收集玩家对话、录音或生成文本。所有失误都保留在数据中。
+项目维护者在一台开发机上对 0.3.0 Windows 正式版进行实测，未测手机、其他引擎或竞品速度。中英文测试口令由开发时编写，使用了 AI 辅助。没有收集玩家对话、录音或生成文本。所有失误都保留在数据中。
 
 [Summary JSON / 汇总](results/2026-12-13-windows-x64/summary.json) · [Environment and SHA-256 / 环境与摘要](results/2026-12-13-windows-x64/environment.json) · [Earlier build / 初版数据](results/2026-12-13-windows-x64/baseline/)
 
@@ -55,9 +55,13 @@ The intent build returns a reviewed fare line. The generation build produces a n
 
 ## Reproduce / 复现
 
-The [collector](collect.py) verifies that the extracted files match the supplied ZIPs, checks the expected deployment and only writes an allowlist of metrics. Use only trusted executables built from source. [Build the three exports](../docs/BUNDLING.md) with the reference weights. Expected folder names are the ZIP filenames without `.zip`. The [decision runner](evaluate.py) uses the locally prepared Godot runtime. Run from the repository root. Write new results to a fresh folder. The [baseline commit](https://github.com/ehu66666y/gamecue-ai/tree/3bf234bbec43327a021d70bf183b4ad9fb6ad8c3) includes the initial test harness and command table.
+[Download the standalone charts and raw data / 下载图表和原始数据](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.3.0/GameCueAI-benchmarks-0.3.0.zip). Extract the ZIP and open `index.html`. The included chart builder works offline. For new measurements, use a checkout of [v0.3.0](https://github.com/ehu66666y/gamecue-ai/tree/v0.3.0) with the matching game exports and runtime.
 
-按[打包说明](../docs/BUNDLING.md)构建三档可信程序，分别解压到与 ZIP 同名的目录。采集器逐文件核对并验证返回结果。决策检查使用本地准备好的原生适配器。下列示例从仓库根目录运行，输出到新目录，保留历史样本。
+独立附加包解压后打开 `index.html`，可直接查看图表和原始数据。重绘脚本可离线运行。如要实际重新采集，请检出 v0.3.0 源码并准备对应的游戏包和运行时。
+
+The [collector](https://github.com/ehu66666y/gamecue-ai/blob/v0.3.0/benchmarks/collect.py) verifies that the extracted files match the supplied ZIPs, checks the expected deployment and only writes an allowlist of metrics. Use only trusted executables built from source. [Build the three exports](https://github.com/ehu66666y/gamecue-ai/blob/v0.3.0/docs/BUNDLING.md) with the reference weights. Expected folder names are the ZIP filenames without `.zip`. The [decision runner](https://github.com/ehu66666y/gamecue-ai/blob/v0.3.0/benchmarks/evaluate.py) uses the locally prepared Godot runtime. Run from the repository root. Write new results to a fresh folder. The [baseline commit](https://github.com/ehu66666y/gamecue-ai/tree/3bf234bbec43327a021d70bf183b4ad9fb6ad8c3) includes the initial test harness and command table.
+
+按[打包说明](https://github.com/ehu66666y/gamecue-ai/blob/v0.3.0/docs/BUNDLING.md)构建三档可信程序，分别解压到与 ZIP 同名的目录。采集器逐文件核对并验证返回结果。决策检查使用本地准备好的原生适配器。下列示例从仓库根目录运行，输出到新目录，保留历史样本。
 
 ```powershell
 python benchmarks/collect.py --games .artifacts/unpacked --archives dist/0.3.0 --cpu "Your CPU model" --pairs 12 --out .artifacts/measurement

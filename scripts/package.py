@@ -5,6 +5,7 @@ import io
 import json
 from pathlib import Path
 import subprocess
+import sys
 import tarfile
 import tempfile
 import xml.etree.ElementTree as ET
@@ -132,6 +133,34 @@ def package_tools(target, work):
                         f"godot/data/edge/checks{suffix}.json", "--tier", "offline"], cwd=work / "smoke", check=True)
 
 
+def package_benchmarks(target, work):
+    # Only reviewed data files, the chart builder and its inputs belong in this archive.
+    results = "benchmarks/results/2026-12-13-windows-x64/"
+    files = {name: ROOT / name for name in (
+        "LICENSE", "NOTICE", "AUTHORS.md", "benchmarks/README.md", "benchmarks/render.py",
+        "benchmarks/commands.json", "benchmarks/holdout.json", "godot/data/edge/checks.json",
+        "godot/data/edge/checks.en.json", "godot/data/edge/control.json", "godot/data/edge/control.en.json",
+    )}
+    files["index.html"] = ROOT / "scripts/benchmark-index.html"
+    for prefix in (results, results + "baseline/"):
+        for name in ("runs.csv", "events.csv", "commands.csv", "environment.json"):
+            files[prefix + name] = ROOT / (prefix + name)
+    for name in ("commands.svg", "performance.svg", "summary.json"):
+        files[results + name] = ROOT / (results + name)
+    with zipfile.ZipFile(target, "w") as archive:
+        for name, path in sorted(files.items()):
+            if path.is_symlink() or not path.resolve().is_relative_to(ROOT):
+                raise ValueError(f"Unexpected release input: {path}")
+            entry = zipfile.ZipInfo(name)
+            entry.external_attr = 0o100644 << 16
+            archive.writestr(entry, path.read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
+    with zipfile.ZipFile(target) as archive:
+        if archive.testzip() is not None:
+            raise RuntimeError("Benchmark archive failed its CRC check.")
+        archive.extractall(work)
+    subprocess.run([sys.executable, "benchmarks/render.py", "--check"], cwd=work, check=True)
+
+
 def main():
     props = ET.parse(ROOT / "Directory.Build.props")
     info = json.loads((ROOT / "docs/openapi.json").read_text(encoding="utf-8"))["info"]
@@ -155,11 +184,13 @@ def main():
         tools = stage / f"GameCueAI-tools-{VERSION}.zip"
         addon = stage / f"GameCueAI-Godot-{VERSION}.zip"
         demo = stage / f"GameCueAI-Godot-demo-{VERSION}.zip"
+        benchmarks = stage / f"GameCueAI-benchmarks-{VERSION}.zip"
         package_unity(unity)
         package_godot(addon, False)
         package_godot(demo, True)
         package_tools(tools, stage / "tools")
-        packages = (unity, tools, addon, demo)
+        package_benchmarks(benchmarks, stage / "benchmarks-check")
+        packages = (unity, tools, addon, demo, benchmarks)
         sums = stage / "SHA256SUMS.txt"
         other = sorted(OUT.glob(f"GameCueAI-Windows*-{VERSION}.zip")) + sorted(OUT.glob(f"GameCueAI-source-{VERSION}.zip"))
         with sums.open("w", encoding="ascii", newline="\n") as stream:

@@ -18,7 +18,7 @@ python benchmarks/render.py --check
 python scripts/package.py
 ```
 
-测试程序是零依赖可执行工程。不要用 `dotnet test` 的空结果作为通过依据。打包后在 `dist/<版本>/` 下生成 Unity tgz、Godot 插件与独立示例 ZIP、桌面工具 ZIP 和 SHA256SUMS.txt。脚本会重建同版本的开发包，不会上传或发布。
+测试程序是零依赖可执行工程。不要用 `dotnet test` 的空结果作为通过依据。打包后在 `dist/<版本>/` 下生成 Unity tgz、Godot 插件与独立示例 ZIP、桌面工具 ZIP、独立实测附加包和 SHA256SUMS.txt。脚本会重建同版本的开发包，解压附加包并独立校验图表，不会上传或发布。
 
 ## Godot 和原生交付检查
 

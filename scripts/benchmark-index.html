@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>GameCue AI 0.3.0 · Benchmark archive / 端侧实测</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0; background:#fbfaf4; color:#15383a; font:17px/1.65 "Segoe UI","Microsoft YaHei",sans-serif}
+main {max-width:1080px; margin:auto; padding:clamp(18px,4vw,42px)}
+header {border-top:6px solid #147367; padding-top:18px}
+h1,h2,p {margin:0 0 .7em}
+h1 {font-size:clamp(27px,4vw,44px); letter-spacing:-.03em; line-height:1.22}
+h2 {font-size:clamp(20px,3vw,26px)}
+header p:first-child {color:#147367; font-weight:600; letter-spacing:.1em; font-size:14px}
+a {color:#086457; text-underline-offset:4px}
+a:focus-visible {outline:3px solid #b03e30}
+nav {display:flex; flex-wrap:wrap; gap:.3em 1.2em}
+figure {margin:2rem 0 1rem}
+img {width:100%;display:block}
+section,footer {border-top:1px solid #adc6b9;padding-top:1.4em;margin-top:2em}
+footer {font-size:15px;color:#456362}
+code {overflow-wrap:anywhere}
+</style>
+<main>
+<header>
+<p>GAMECUE AI &nbsp; / &nbsp; 0.3.0 &nbsp; / &nbsp; 2026.12.13</p>
+<h1>North Bay Ferry &nbsp;·&nbsp; 北湾渡口实测</h1>
+<p>Windows 11 x64 · AMD Ryzen 9 9950X3D2 · Godot 4.8 · llama.cpp b13171 · CPU × 4 threads</p>
+<p>One desktop, three offline builds. Each chart opens at full size. The CSV files include failed decisions.<br>
+<span lang="zh">同一台电脑，三档离线构建。点击图表可查看原图，原始记录保留了错误决策。</span></p>
+<nav><a href="benchmarks/README.md">Method / 测试方法</a>
+<a href="benchmarks/results/2026-12-13-windows-x64/summary.json">Summary / 汇总</a>
+<a href="benchmarks/results/2026-12-13-windows-x64/environment.json">System &amp; SHA-256 / 环境与摘要</a></nav>
+</header>
+<figure>
+<a href="benchmarks/results/2026-12-13-windows-x64/commands.svg"><img src="benchmarks/results/2026-12-13-windows-x64/commands.svg" alt="The guide matched 23 of 30 new commands with six missed moves and one wrong move. 新口令命中 23 条、漏走 6 条、误走 1 条。"></a>
+<figcaption>On the 30 new cases the guide matched 14 of 15 Chinese requests and 9 of 15 English requests. “Who runs that hotel?” led to an unintended trip to the inn.<br>
+<span lang="zh">30 条新口令中，中文命中 14/15，英文命中 9/15。询问旅馆经营者时，角色误走向了旅馆。</span></figcaption>
+</figure>
+<nav><a href="benchmarks/results/2026-12-13-windows-x64/commands.csv">Decisions / 决策 CSV</a>
+<a href="benchmarks/holdout.json">30 new cases / 新口令</a>
+<a href="benchmarks/commands.json">48 calibration cases / 调校口令</a>
+<a href="godot/data/edge/checks.json">中文回归样例</a><a href="godot/data/edge/checks.en.json">English checks</a></nav>
+<figure>
+<a href="benchmarks/results/2026-12-13-windows-x64/performance.svg"><img src="benchmarks/results/2026-12-13-windows-x64/performance.svg" alt="Median first model preparation took 90 ms for Intent and 1,393.5 ms for Generate. 首次模型就绪时间中位数分别为 90 和 1393.5 毫秒。"></a>
+<figcaption>12 fresh profiles per build, two launches each. Each launch records 14 events. These measurements start after scene initialization.<br>
+<span lang="zh">每档使用 12 个独立用户目录，每个目录启动两次，每次记录 14 个事件。计时从场景初始化后开始。</span></figcaption>
+</figure>
+<nav><a href="benchmarks/results/2026-12-13-windows-x64/runs.csv">72 launches / 启动 CSV</a>
+<a href="benchmarks/results/2026-12-13-windows-x64/events.csv">1,008 events / 事件 CSV</a></nav>
+<section>
+<h2>Earlier build / 初版对照</h2>
+<nav><a href="benchmarks/results/2026-12-13-windows-x64/baseline/environment.json">Environment / 环境</a>
+<a href="benchmarks/results/2026-12-13-windows-x64/baseline/commands.csv">Decisions / 决策</a>
+<a href="benchmarks/results/2026-12-13-windows-x64/baseline/runs.csv">Launches / 启动</a>
+<a href="benchmarks/results/2026-12-13-windows-x64/baseline/events.csv">Events / 事件</a></nav>
+</section>
+<footer>
+<p>Verify the charts offline from this folder using Python 3.11+ / <span lang="zh">在解压目录用 Python 3.11 或更新版本离线校验图表</span><br>
+<code>python benchmarks/render.py --check</code></p>
+<p>© 2026 LSM · <a href="LICENSE">Apache-2.0</a> · <a href="NOTICE">NOTICE</a> · <a href="AUTHORS.md">AI assistance / AI 辅助声明</a></p>
+</footer>
+</main>
+</html>

@@ -1,12 +1,13 @@
 # 更新记录
 
-## 0.3.0 · Unreleased / 开发版
+## [0.3.0](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.3.0) · 2026-12-13
 
 - NPC control with a game-owned action table, revision checks, immediate stop phrases and bilingual regression cases. 角色控制加入允许动作表、过期检查、停步词和中英文发版测试。
 - Ranked search for visible items, quests and journal entries, with literal fallback. 背包、任务和日志支持向量检索及关键词保底。
 - Godot Guide and Bag modes, Unity NavMesh example and seven localized event samples. 渡口新增带路和行囊，另有 Unity 导航组件与七组双语事件。
 - Optional image and video adapters with independent cancellation, deadlines and authored assets. 图像与短视频接口使用独立并发槽和预置素材，不含生成模型。
 - New v1 bridge routes, CLI commands, OpenAPI schemas and an on-device use case guide. 新增本机接口、工具命令、协议和 72 项端侧应用清单。
+- Separate [benchmark archive](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.3.0/GameCueAI-benchmarks-0.3.0.zip) with offline charts, measurements, failure cases and the chart builder. 独立附加包收录离线图表、实测数据、失败样例和重绘脚本。
 
 ## 0.2.1 · 2026-12-13
 

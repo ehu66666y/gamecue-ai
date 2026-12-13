@@ -27,7 +27,7 @@ body:
     id: target
     attributes:
       label: "Target platform and versions / 目标平台与版本"
-      placeholder: "Godot 4.8 · Windows x64 · GameCue AI v0.2.1"
+      placeholder: "Godot 4.8 · Windows x64 · GameCue AI v0.3.0"
     validations:
       required: true
   - type: textarea
