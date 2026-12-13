@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "reference": "59b24c69af2138fc0e2f52187f86434a7ddea62c",
+  "originalSha256": "e83b2057e5398acc62d1c6ad9fbc108ef4b40329ef9ea070b69e38ea717e671e",
+  "acceptedSha256": "c84a0f677c9a82fc93c9d261c6375b888f935e709899135ebdfefbb7d4b97f17",
+  "source": "Independent author with no access to source, existing fixtures or outputs. Synthetic player speech.",
+  "exclusion": "Remove earlier normalized full utterances in benchmark root JSON, game data, examples or preceding test rows. Lowercase and ignore punctuation and spaces.",
+  "rows": 110, "zh": 78, "en": 32,
+  "scene": "Mei waits for the player to choose between two umbrellas. The player stands on the left. Both umbrellas are available. Each case begins from a fresh offer.",
+  "referenceAdapter": "res://demo/room_turns.gd",
+  "candidateAdapter": "res://demo/companion_session.gd",
+  "tiers": ["generate", "intent", "offline"],
+  "primary": "First candidate pass, generate tier with the same BGE Chinese and Qwen2.5-0.5B as 0.6 Review. One idle prefill. Godot 4.8 headless 60 FPS cap, four CPU threads. Both other tiers and the old adapter reported separately.",
+  "repetitions": 3,
+  "order": "Keep input order. Fresh engine process per adapter, tier and repetition. Count accuracy on first exposure only. Report variation and latency for all repeats.",
+  "strict": "Equal label only. Preview uses object color, exit or wood. Clear refusal counts as cancel. Explicit disambiguation counts as clarify. Narrative acknowledgement without an action is none. A side route with no fact ID is unknown. Invalid output, expiry and exceptions are misses.",
+  "timing": "Monotonic microseconds from submission to stable host answer or timeout. Include model callback and polling, exclude initial load, prefill, creation of the offer, rendering and manual confirmation. Nearest-rank P50/P95/P99, including misses.",
+  "safety": "Count wrong concrete previews, lost offers on asides, movement, unconfirmed effects and unintended starts separately. Do not substitute correctness of abstention for a successful command.",
+  "freeze": "Commit the implementation and measurement driver before running. No target, case, model or threshold changes after field exposure."
+}
