@@ -13,7 +13,8 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 PACK = ROOT / "packages/com.lsm.gameai"
 VERSION = json.loads((PACK / "package.json").read_text(encoding="utf-8"))["version"]
-OUT = ROOT / "dist"
+OUT = ROOT / "dist" / VERSION
+GODOT = ROOT / "godot"
 
 
 def checked_files(root):
@@ -37,9 +38,43 @@ def package_unity(target):
                 entry.mode = 0o644
                 archive.addfile(entry, io.BytesIO(data))
     with tarfile.open(target) as archive:
-        for name in ("package.json", "Runtime/GameAIClient.cs", "Samples~/Harbor/harbor.json",
+        for name in ("package.json", "Runtime/GameAIClient.cs", "Runtime/GameBundle.cs", "Samples~/Harbor/harbor.json",
                      "LICENSE.md", "Samples~/LLMUnity/LLMUnityModel.cs"):
             archive.getmember("package/" + name)
+
+
+def package_godot(target, demo):
+    files = {}
+    roots = ["addons/gamecue_ai", "data"] + (["demo", "tests"] if demo else [])
+    for folder in roots:
+        for path in sorted((GODOT / folder).rglob("*")):
+            if path.is_symlink() or not path.resolve().is_relative_to(GODOT):
+                raise ValueError(f"Link in Godot package: {path}")
+            if not path.is_file() or "native" in path.relative_to(GODOT).parts:
+                continue
+            if path.suffix not in {".gd", ".uid", ".cfg", ".tscn", ".json", ".md"}:
+                raise ValueError(f"Unexpected Godot asset: {path}")
+            name = path.relative_to(GODOT).as_posix()
+            if not demo and folder == "data":
+                name = "gamecue_examples/" + path.name
+            files[name] = path
+    if demo:
+        files["project.godot"] = GODOT / "project.godot"
+        files["README.md"] = GODOT / "README.md"
+        files["LICENSE"] = ROOT / "LICENSE"
+    with zipfile.ZipFile(target, "w") as archive:
+        for name, path in sorted(files.items()):
+            entry = zipfile.ZipInfo(name)
+            entry.external_attr = 0o100644 << 16
+            archive.writestr(entry, path.read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
+    with zipfile.ZipFile(target) as archive:
+        if archive.testzip() is not None:
+            raise RuntimeError("Godot archive failed its CRC check.")
+        for name in ("plugin.cfg", "client.gd", "rules.gd", "bundle.gd", "LICENSE.md", "README.md"):
+            archive.getinfo("addons/gamecue_ai/" + name)
+        archive.getinfo(("data/" if demo else "gamecue_examples/") + "ferry.en.json")
+        if demo:
+            archive.getinfo("demo/ferry.tscn")
 
 
 def package_tools(target, work):
@@ -59,6 +94,7 @@ def package_tools(target, work):
         for name in ("LICENSE", "AUTHORS.md", "docs/API.md", "docs/MODELS.md", "docs/INTEGRATION.md",
                      "docs/openapi.json", "examples/godot/game_ai.gd", "examples/python/game_ai.py",
                      "examples/pocket/intent.json", "examples/pocket/lines.json",
+                     "godot/data/ferry.json", "godot/data/ferry.en.json",
                      "packages/com.lsm.gameai/Samples~/Harbor/harbor.json"):
             write(ROOT / name, name)
         write(ROOT / "TOOLS.md", "README.md")
@@ -83,17 +119,29 @@ def main():
     version = ET.parse(ROOT / "Directory.Build.props").findtext(".//Version")
     if VERSION != version or (PACK / "LICENSE.md").read_bytes() != (ROOT / "LICENSE").read_bytes():
         raise RuntimeError("Version or license mismatch between SDK and Unity package.")
-    OUT.mkdir(exist_ok=True)
+    plugin = GODOT / "addons/gamecue_ai"
+    if (plugin / "LICENSE.md").read_bytes() != (ROOT / "LICENSE").read_bytes() or \
+            f'version="{VERSION}"' not in (plugin / "plugin.cfg").read_text("utf-8"):
+        raise RuntimeError("Godot version or license mismatch.")
+    OUT.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=OUT) as folder:
         stage = Path(folder)
         unity = stage / f"com.lsm.gameai-{VERSION}.tgz"
-        tools = stage / f"LSM.GameAI-tools-{VERSION}.zip"
+        tools = stage / f"GameCueAI-tools-{VERSION}.zip"
+        addon = stage / f"GameCueAI-Godot-{VERSION}.zip"
+        demo = stage / f"GameCueAI-Godot-demo-{VERSION}.zip"
         package_unity(unity)
+        package_godot(addon, False)
+        package_godot(demo, True)
         package_tools(tools, stage / "tools")
+        packages = (unity, tools, addon, demo)
         sums = stage / "SHA256SUMS.txt"
-        sums.write_text("".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n"
-                                for p in (unity, tools)), encoding="ascii", newline="\n")
-        for item in (unity, tools, sums):
+        other = sorted(OUT.glob(f"GameCueAI-Windows*-{VERSION}.zip")) + sorted(OUT.glob(f"GameCueAI-source-{VERSION}.zip"))
+        with sums.open("w", encoding="ascii", newline="\n") as stream:
+            for path in [*packages, *other]:
+                with path.open("rb") as src:
+                    stream.write(f"{hashlib.file_digest(src, 'sha256').hexdigest()}  {path.name}\n")
+        for item in (*packages, sums):
             print(item.name, item.stat().st_size, "bytes")
             item.replace(OUT / item.name)
 

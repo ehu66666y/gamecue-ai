@@ -8,7 +8,7 @@ using HttpProtocols = Microsoft.AspNetCore.Server.Kestrel.Core.HttpProtocols;
 
 if (args is ["--help"] or ["-h"])
 {
-    Console.WriteLine("GameAI.Bridge [--port 19771] [--profile pocket|standard|authoring] " +
+    Console.WriteLine("GameAI.Bridge [--port 19771] [--tier auto|offline|intent|generate] [--profile pocket|standard|authoring] " +
                       "[--model NAME [--upstream-port 8080]] [--embed-model NAME [--embed-port 8081]]");
     return 0;
 }
@@ -18,7 +18,7 @@ try
     var settings = CommandLine.Parse(args, bridge: true);
     using var model = settings.OpenModel();
     using var embedder = settings.OpenEmbedder();
-    var client = new GameAIClient(model, settings.Profile, embedder == null ? null : new IntentMatcher(embedder));
+    var client = new GameAIClient(model, settings.Profile, embedder == null ? null : new IntentMatcher(embedder), settings.Tier);
     string mode = model == null && embedder == null ? "offline" : "local";
     var json = GameJson.CreateOptions();
     var token = Environment.GetEnvironmentVariable("GAMEAI_TOKEN");
@@ -65,6 +65,7 @@ try
     {
         version = 1,
         mode,
+        tier = client.Tier.ToString().ToLowerInvariant(),
         profile = settings.ProfileName,
         chatConfigured = model != null,
         embeddingConfigured = embedder != null,
@@ -80,7 +81,9 @@ try
             var cue = await JsonSerializer.DeserializeAsync<GameCue>(
                 http.Request.Body, json, http.RequestAborted);
             if (cue == null) return Results.BadRequest(new { error = "Missing cue." });
-            var reply = await client.RunAsync(cue, http.RequestAborted);
+            var cap = http.Request.Headers.TryGetValue("X-GameCue-Tier", out var requested)
+                ? CommandLine.ParseTier(requested.ToString()) : DeploymentTier.Auto;
+            var reply = await client.RunWithTierAsync(cue, cap, http.RequestAborted);
             return Results.Json(reply, json);
         }
         catch (BadHttpRequestException error) { return Results.StatusCode(error.StatusCode); }
@@ -93,7 +96,7 @@ try
     });
 
     await app.StartAsync();
-    Console.WriteLine($"LSM Game AI v1 | http://{host} | {settings.ProfileName} | " +
+    Console.WriteLine($"GameCue AI v1 | http://{host} | {settings.ProfileName} | " +
         mode + (requiredAuth == null ? "" : " | token required"));
     await app.WaitForShutdownAsync();
     return 0;

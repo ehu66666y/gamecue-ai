@@ -74,6 +74,11 @@ namespace LSM.GameAI
         }
     }
 
+    public enum DeploymentTier
+    {
+        Auto, Offline, Intent, Generate
+    }
+
     public enum ReplyReason
     {
         Ok, Offline, Busy, PromptTooLong, Timeout, BackendError, InvalidOutput, LowConfidence
@@ -85,12 +90,19 @@ namespace LSM.GameAI
         public string Text { get; }
         public string ChoiceId { get; }
         public string Source => Reason == ReplyReason.Ok ? "model" : "fallback";
+        public string Tier { get; }
+        public string RouteId { get; }
+        public ReplyReason? GenerationFailure { get; }
         public ReplyReason Reason { get; }
         public long ElapsedMs { get; }
 
-        internal GameReply(GameCue cue, string value, ReplyReason reason, long elapsedMs)
+        internal GameReply(GameCue cue, string value, ReplyReason reason, long elapsedMs,
+            string tier = "offline", string routeId = null, ReplyReason? generationFailure = null)
         {
             Id = cue.id;
+            Tier = tier;
+            RouteId = routeId;
+            GenerationFailure = generationFailure;
             if (cue.SelectsOption) ChoiceId = value;
             else Text = value;
             Reason = reason;

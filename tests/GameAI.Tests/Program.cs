@@ -37,6 +37,104 @@ static async Task Reject<T>(Func<Task> run) where T : Exception
 
 var tests = new (string, Func<Task>)[]
 {
+    ("the same event ID accepts localized packs and an explicit output language", async () =>
+    {
+        var cue = GameJson.ReadPack("godot/data/ferry.en.json").Get("ferry.ask");
+        var client = new GameAIClient(new DelegateModel((prompt, _) =>
+            Task.FromResult(prompt.System.Contains("Output language: en") ? "At five." : "wrong")));
+        Equal("At five.", (await client.RunAsync(cue)).Text);
+        cue.language = "en\nBad";
+        await Reject<ArgumentException>(() => client.RunAsync(cue));
+    }),
+    ("bundle loader verifies files, respects tier ceilings and falls back independently", async () =>
+    {
+        var folder = Directory.CreateTempSubdirectory();
+        try
+        {
+            byte[] data = [5, 11, 39, 2];
+            var entry = new BundleFile { file = "intent.test", bytes = data.Length,
+                sha256 = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(data)).ToLowerInvariant() };
+            var pack = new GameBundle { version = 1, storage = "packed", threads = 2,
+                runtime = "fixture", generate = entry, intent = entry };
+            File.WriteAllBytes(Path.Combine(folder.FullName, entry.file), data);
+            var adapter = new TestRuntime();
+            Equal(DeploymentTier.Offline, (await pack.OpenAsync(folder.FullName, adapter, DeploymentTier.Offline)).Tier);
+            Equal(0, adapter.Calls);
+            Equal(DeploymentTier.Intent, (await pack.OpenAsync(folder.FullName, adapter, DeploymentTier.Intent)).Tier);
+            Equal(1, adapter.Calls);
+            Equal(DeploymentTier.Generate, (await pack.OpenAsync(folder.FullName, adapter)).Tier);
+            Equal(3, adapter.Calls);
+            pack.generate = new BundleFile { file = "../intent.test", bytes = entry.bytes, sha256 = entry.sha256 };
+            var failures = new List<string>();
+            var fallback = await pack.OpenAsync(folder.FullName, adapter, onFailure: (role, _) => failures.Add(role));
+            Equal(DeploymentTier.Intent, fallback.Tier);
+            Equal("generate", failures.Single());
+            File.WriteAllBytes(Path.Combine(folder.FullName, entry.file), [0, 0, 0, 0]);
+            Equal(DeploymentTier.Offline, (await pack.OpenAsync(folder.FullName, adapter)).Tier);
+            Equal(4, adapter.Calls);
+            await Reject<OperationCanceledException>(() => pack.OpenAsync(folder.FullName, adapter, token: new CancellationToken(true)));
+            pack.runtime = "other";
+            await Reject<InvalidDataException>(() => pack.OpenAsync(folder.FullName, adapter));
+        }
+        finally { folder.Delete(recursive: true); }
+    }),
+    ("automatic deployment uses the highest compatible backend and per-event caps", async () =>
+    {
+        var cue = GameJson.ReadPack("godot/data/ferry.json").Get("ferry.ask");
+        int chat = 0, embed = 0;
+        var model = new DelegateModel((_, _) => { chat++; return Task.FromResult("明早见。"); });
+        var matcher = new IntentMatcher(new TestEmbeddings(_ =>
+        {
+            embed++;
+            return [[1, 0], [0, 1], [1, 0], [-1, 0]];
+        }));
+        var client = new GameAIClient(model, intents: matcher);
+        Equal("generate", (await client.RunAsync(cue)).Tier);
+        Equal((1, 0), (chat, embed));
+        var match = await client.RunWithTierAsync(cue, DeploymentTier.Intent);
+        Equal("intent", match.Tier);
+        Equal("fare", match.RouteId);
+        Equal(cue.routes[1].text, match.Text);
+        Check(match.ChoiceId == null && match.GenerationFailure == null);
+        var offline = await client.RunWithTierAsync(cue, DeploymentTier.Offline);
+        Equal((1, 1), (chat, embed));
+        Equal(cue.fallback, offline.Text);
+        Equal("offline", offline.Tier);
+        var locked = new GameAIClient(model, intents: matcher, tier: DeploymentTier.Offline);
+        Equal("offline", (await locked.RunWithTierAsync(cue, DeploymentTier.Generate)).Tier);
+        Equal((1, 1), (chat, embed));
+        cue.routes[0].id = cue.routes[1].id;
+        await Reject<ArgumentException>(() => client.RunAsync(cue));
+    }),
+    ("one deadline, late generation cannot overwrite the reviewed intent reply", async () =>
+    {
+        var cue = GameJson.ReadPack("godot/data/ferry.json").Get("ferry.ask");
+        var delayed = new TaskCompletionSource<string>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var matcher = new IntentMatcher(new TestEmbeddings(_ => [[1, 0], [1, 0], [0, 1], [-1, 0]]));
+        var client = new GameAIClient(new DelegateModel((_, _) => delayed.Task),
+            new GameProfile(640, 48, 96, 600), matcher);
+        string expected = cue.routes[0].text;
+        var pending = client.RunAsync(cue);
+        cue.routes[0].text = "replaced";
+        var result = await pending.WaitAsync(TimeSpan.FromSeconds(2));
+        delayed.SetResult("late");
+        Equal("intent", result.Tier);
+        Equal(expected, result.Text);
+        Equal(ReplyReason.Timeout, result.GenerationFailure);
+        Equal(ReplyReason.Ok, result.Reason);
+    }),
+    ("unsafe generation and ambiguous embeddings return the original line", async () =>
+    {
+        var cue = GameJson.ReadPack("godot/data/ferry.json").Get("ferry.ask");
+        var matcher = new IntentMatcher(new TestEmbeddings(_ => [[1, 0], [1, 0], [1, 0], [0, 1]]));
+        var client = new GameAIClient(new DelegateModel((_, _) => Task.FromResult("<think>")),
+            intents: matcher);
+        var reply = await client.RunAsync(cue);
+        Equal(ReplyReason.InvalidOutput, reply.GenerationFailure);
+        Equal(ReplyReason.LowConfidence, reply.Reason);
+        Equal("offline", reply.Tier);
+        Equal(cue.fallback, reply.Text);
+    }),
     ("intent uses normalized embeddings, reuses only labels and separates inputs", async () =>
     {
         var intent = GameJson.ReadPack("examples/pocket/intent.json").Get("dock.intent");
@@ -316,4 +414,20 @@ internal sealed class TestEmbeddings(Func<string[], float[][]> fixture) : ITextE
 {
     public Task<float[][]> EmbedAsync(string[] texts, CancellationToken cancellationToken)
         => Task.FromResult(fixture(texts));
+}
+
+internal sealed class TestRuntime : IBundleRuntime
+{
+    public int Calls { get; private set; }
+    public string Name => "fixture";
+    public Task<ITextEmbedder> LoadIntentAsync(string path, int threads, CancellationToken token)
+    {
+        Calls++;
+        return Task.FromResult<ITextEmbedder>(new TestEmbeddings(_ => [[1, 0], [0, 1], [1, 0]]));
+    }
+    public Task<IGameModel> LoadGeneratorAsync(string path, int threads, CancellationToken token)
+    {
+        Calls++;
+        return Task.FromResult<IGameModel>(new DelegateModel((_, _) => Task.FromResult("Test line.")));
+    }
 }

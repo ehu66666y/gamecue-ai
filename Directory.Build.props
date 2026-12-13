@@ -1,10 +1,10 @@
 <Project>
   <PropertyGroup>
-    <Version>0.1.0</Version>
+    <Version>0.2.0</Version>
     <Authors>LSM</Authors>
     <Copyright>Copyright (c) 2026 LSM. All rights reserved.</Copyright>
     <Company>LSM</Company>
-    <Product>LSM Game AI</Product>
+    <Product>GameCue AI</Product>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <Deterministic>true</Deterministic>
     <PathMap>$(MSBuildThisFileDirectory)=/_/</PathMap>

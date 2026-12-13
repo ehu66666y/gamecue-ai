@@ -1,0 +1,41 @@
+# Verification record / 验收记录
+
+**GameCue AI 0.2.0 · 2026-12-13 · Windows x64 · Godot 4.8 stable · llama.cpp b13171, CPU, 4 threads**
+
+The Windows builds were exported and tested from fresh ZIP extractions. Both reference GGUF files ran inside Godot. No separate inference service was started for the player tests. The test harness created disposable data directories. Timings below measure background model preparation after the scene is ready, excluding OS process startup. They describe one run on this development desktop, not a mobile benchmark.
+
+Windows 玩家版已从新解压的 ZIP 实测。两种默认 GGUF 都在游戏进程内运行，玩家验收没有启动独立推理服务。以下为本机一轮结果，时间从测试场景开始等待后台模型到就绪为止，未计入系统启动进程和创建游戏窗口的时间。开发机 CPU 为 AMD Ryzen 9 9950X3D2，实际结果随硬件和磁盘状态变化。
+
+## Windows player builds / 玩家包
+
+| Package / 版本 | ZIP bytes / 字节 | First / 首次准备 | Cached / 再次准备 | Repair / 破坏缓存后 |
+| --- | ---: | ---: | ---: | --- |
+| `GameCueAI-Windows-0.2.0.zip` | 551,027,804 | 1,367 ms | 1,208 ms | 1,283 ms，生成模型复用，向量模型重新提取 |
+| `GameCueAI-Windows-Intent-0.2.0.zip` | 73,441,782 | 97 ms | 76 ms | 145 ms，向量模型重新提取 |
+| `GameCueAI-Windows-Offline-0.2.0.zip` | 37,940,685 | 无模型 | 无模型 | 没有模型缓存 |
+
+`tests/verify_player.py` checks the selected tier, output, semantic route, extracted file count, SHA-256 after repair and cache reuse. Generated text is sampled and may differ on another run. The game itself does not run this test or log player questions during normal play.
+
+- 新解压的完整版第一次启动自动提取两个模型。第二次均为 `cached`。在临时测试目录内破坏向量文件开头的四个字节、保持总长度不变，第三次启动时校验发现损坏，重新提取后文件摘要一致。
+- 真实问答样本为「渡一次船要多少钱？」→「两文。」和 “How much is the fare?” → “The fare is two coins.”。强制 `intent` 后两种语言都命中 `fare`，强制 `offline` 后使用各语言包的保底台词。
+- 中文语义样本中「我想赶最早的船」「票价多少？」「我想住店」分别命中 `time`、`fare`、`inn`。「今天下雨吗？」没有命中。英文问价与示例标签一致，其他英文改写和跨语言召回率没有做统计评测。
+- 同目录模式也实测了完整版和向量版。对完整版的临时副本移除生成模型，自动转到 `intent`。两份权重均缺失时状态显示失败，仍可用 `offline` 回答。该模式不会复制权重到缓存。
+- 另外启动了非 headless 的 Windows 图形版，生成了两份缓存，采样时游戏进程拥有的 TCP 端点与子进程均为 0，正常退出码为 0。这是一次运行采样，未做全程网络抓包。README 的两张图片来自实际 Godot 示例场景。
+
+## Developer checks / 开发检查
+
+| Area / 项目 | What passed / 已验证 |
+| --- | --- |
+| .NET 10 / .NET Standard 2.1 | Release 构建 0 警告、0 错误，22 组测试通过。包括可换后端、语言字段、清单与文件摘要检查、路径限制、取消、并发、超时和降级 |
+| CLI / HTTP | 11 项集成测试通过。使用隔离回环测试服务验证协议、认证、限制、计时和故障情形 |
+| Godot | 63 项检查通过，另有新工程自动加载检查。覆盖按钮、语言切换、非法内容校验、取消、未连接服务与认证桥接。桥接用测试后端，真实 GGUF 由上方导出游戏单独验证 |
+| Python | 4 项打包测试通过，包括分块复制、替代格式、失败不发布半成品和中英文事件一致性 |
+| OpenAPI | 以 JSON Schema 2020-12 校验 5 个示例包与 6 份真实中英文回复 |
+| Godot ZIP | 插件包在空工程自动注册并读取两份内容包。独立示例 ZIP 重新导入后 29 项本地检查通过 |
+| Unity 2022.3 | 使用配套 C# 编译器编译核心、Harbor 示例及编辑器检查代码。Mono 验证预写、调度、超时和意图匹配。未运行需要有效许可的 Unity Editor 场景或 LLMUnity 原生推理 |
+
+## Limits / 未验证范围
+
+The repository includes a Godot Windows native implementation, a portable managed interface and a separate optional development bridge. Android, iOS, macOS and Linux player builds, Unity native inference, broad multilingual quality, long sessions, code signing and store distribution remain unverified. No release or remote GitHub CI run is claimed.
+
+尚未完成手机、其他桌面平台的原生玩家包与真机测试，Unity 端未提供同等的原生加载器。没有做大规模多语言准确率评估、长时功耗测试、代码签名或商店发布。GitHub Actions 已配置，本地验证不能替代远端矩阵运行。复测参见[构建步骤](../CONTRIBUTING.md)和[玩家包导出步骤](BUNDLING.md)。

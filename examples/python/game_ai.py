@@ -29,7 +29,7 @@ async def run_cue(cue, port=19771, token=None, timeout=3.0):
     choice = cue["kind"] in ("choice", "intent")
     fallback = dict(id=cue["id"], text=None if choice else cue["fallback"],
                     choiceId=cue["fallback"] if choice else None,
-                    source="fallback", reason="unavailable", elapsedMs=0)
+                    source="fallback", reason="unavailable", tier="offline", elapsedMs=0)
     try:
         reply = await asyncio.wait_for(
             asyncio.to_thread(_request, cue, port, token, timeout), timeout

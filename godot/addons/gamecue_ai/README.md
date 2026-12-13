@@ -1,0 +1,61 @@
+# GameCue AI for Godot
+
+[English](#english) · [简体中文](#简体中文) · Godot 4.8 · LSM · [All rights reserved / 保留全部权利](LICENSE.md)
+
+## English
+
+Copy `addons/gamecue_ai/` into your project, then enable **GameCue AI** in **Project Settings → Plugins**. The plugin registers the `GameCueAI` autoload. To run without the editor plugin, register `client.gd` as that autoload yourself. Keep a single owner for the bundled native runtime.
+
+The plugin ZIP includes two sample packs in `gamecue_examples/`. Copy them to a new folder if that name is already used. The full demo project uses `res://data/` instead. Include `*.json` in export filters.
+
+```gdscript
+func _ready() -> void:
+    if GameCueAI.load_pack("res://gamecue_examples/ferry.en.json") != OK:
+        push_error("Could not load North Bay Ferry")
+
+func speak(question: String) -> void:
+    var cue := GameCueAI.get_cue("ferry.ask")
+    if cue.is_empty():
+        return
+    cue.input = question
+    var reply := await GameCueAI.run_cue(cue, "auto")
+    if is_inside_tree() and not reply.is_empty():
+        $Label.text = reply.text
+```
+
+- `load_pack` replaces the active pack only on success. `get_cue` returns a copy. Use a different language pack for each locale, keeping IDs stable.
+- `run_cue` returns a dictionary with `text` or `choiceId`, `tier`, `reason`, `routeId`, `generationFailure` and timing. Invalid input and cancellation return an empty dictionary. `cancel_current()` cancels the active request. Recheck game state before using any choice.
+- `offline` uses authored content, `intent` permits matching, `generate` permits generation and `auto` selects available providers. Each call can lower the ceiling. The addon runs without a model.
+- To use another native provider, call `configure_local(generator, embedder)`. Both parameters are optional Callables. They must return promptly and call `deliver.call(value)` once when ready. The generator receives `(query: Dictionary, deliver: Callable)` and returns one line. The embedder receives `(texts: PackedStringArray, deliver: Callable)` and returns one vector per string in order. Connect `provider_cancelled(kind)` to your backend. The addon defers completion to the main thread.
+- The Windows export in the source repository adds `res://gamecue/bundle.json` and the `GameCueNative` GDExtension. The autoload checks and warms the local files in the background and emits `bundle_ready(status)`. Check `bundle_status` for the current state. No model, native library or downloader is in the plugin ZIP.
+- For development only, `configure_bridge(19771, token)` uses a separately started loopback service. Never ship private tokens. The normal player build runs in-process.
+
+## 简体中文
+
+将 `addons/gamecue_ai/` 复制到工程，在项目设置的插件页启用 **GameCue AI**，由插件注册 `GameCueAI` 自动加载节点。也可以手动把 `client.gd` 注册为同名节点。内置原生运行时应当只由一个节点管理。
+
+插件 ZIP 另附 `gamecue_examples/` 中英文内容包。若原项目已有同名目录，请单独放置并改路径。完整示例工程使用 `res://data/`。导出时包含 `*.json`。
+
+```gdscript
+func _ready() -> void:
+    if GameCueAI.load_pack("res://gamecue_examples/ferry.json") != OK:
+        push_error("渡口内容包读取失败")
+
+func speak(question: String) -> void:
+    var cue := GameCueAI.get_cue("ferry.ask")
+    if cue.is_empty():
+        return
+    cue.input = question
+    var reply := await GameCueAI.run_cue(cue, "auto")
+    if is_inside_tree() and not reply.is_empty():
+        $Label.text = reply.text
+```
+
+- `load_pack` 成功后才替换当前包，`get_cue` 返回副本。中英文包可复用相同 ID。
+- `run_cue` 返回 `text` 或 `choiceId`，以及实际档位 `tier`、原因 `reason`、路由 `routeId`、生成失败原因 `generationFailure` 和耗时。输入无效或取消时返回空字典。`cancel_current()` 取消当前请求。游戏执行候选动作前要复查状态。
+- `offline` 仅读预写内容，`intent` 开启语义匹配，`generate` 允许即时生成，`auto` 按已接入能力选择。单次调用可降低档位。没有模型也能运行。
+- 自定义本地运行时用 `configure_local(generator, embedder)`。两个参数均为可选 Callable。生成回调收到 `(query: Dictionary, deliver: Callable)`，完成时调用一次 `deliver.call(单行文本)`。向量回调收到 `(texts: PackedStringArray, deliver: Callable)`，按原顺序交回向量数组。不要在主线程阻塞计算。插件将完成通知延迟到主线程。后端应连接 `provider_cancelled(kind)` 停止计算。
+- 源码仓库的 Windows 导出脚本会加入 `res://gamecue/bundle.json` 和 `GameCueNative` 原生扩展。游戏启动时在后台校验并预热，完成后发出 `bundle_ready(status)`。当前状态可查 `bundle_status`。插件 ZIP 本身不含模型、原生库或下载器。
+- 开发机可选用 `configure_bridge(19771, token)` 连接另行启动的回环服务。不要把私密令牌写进游戏。正常玩家包使用进程内推理。
+
+Author / 作者 **LSM** · Partly developed with AI assistance / 部分内容使用 AI 辅助。

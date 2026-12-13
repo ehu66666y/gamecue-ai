@@ -1,0 +1,205 @@
+#define WIN32_LEAN_AND_MEAN
+#define NOMINMAX
+#include <windows.h>
+#include <llama.h>
+#include <ggml-backend.h>
+#include "runtime.hpp"
+#include <algorithm>
+#include <atomic>
+#include <charconv>
+#include <cmath>
+#include <filesystem>
+#include <memory>
+#include <mutex>
+#include <stdexcept>
+
+namespace gamecue {
+namespace {
+std::mutex gate;
+std::atomic<bool> cancelled{false};
+bool initialized = false;
+
+void start_backend() {
+    if (initialized) return;
+    HMODULE module = nullptr;
+    if (!GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS |
+            GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT, reinterpret_cast<LPCWSTR>(&gate), &module))
+        throw std::runtime_error("Native module unavailable");
+    std::wstring buffer(32768, L'\0');
+    const auto size = GetModuleFileNameW(module, buffer.data(), static_cast<DWORD>(buffer.size()));
+    if (size == 0 || size == buffer.size()) throw std::runtime_error("Module path invalid");
+    buffer.resize(size);
+    auto folder = std::filesystem::path(buffer).parent_path().u8string();
+    llama_log_set([](ggml_log_level level, const char * msg, void *) {
+        if (level == GGML_LOG_LEVEL_ERROR) std::fputs(msg, stderr);
+    }, nullptr);
+    ggml_backend_load_all_from_path(folder.c_str());
+    llama_backend_init();
+    initialized = true;
+}
+
+struct Session {
+    std::unique_ptr<llama_model, decltype(&llama_model_free)> model{nullptr, llama_model_free};
+    std::unique_ptr<llama_context, decltype(&llama_free)> ctx{nullptr, llama_free};
+    std::unique_ptr<llama_batch_ext, decltype(&llama_batch_ext_free)> batch{nullptr, llama_batch_ext_free};
+    const llama_vocab * vocab = nullptr;
+    bool encoder = false;
+
+    Session(const std::string& path, bool embeddings, int threads) {
+        auto mp = llama_model_default_params();
+        mp.n_gpu_layers = 0;
+        mp.load_mode = LLAMA_LOAD_MODE_MMAP;
+        model.reset(llama_model_load_from_file(path.c_str(), mp));
+        if (!model) throw std::runtime_error("GGUF unavailable");
+        encoder = llama_model_has_encoder(model.get());
+        if (!embeddings && (!llama_model_has_decoder(model.get()) || encoder))
+            throw std::runtime_error("Chat requires a decoder-only GGUF");
+        vocab = llama_model_get_vocab(model.get());
+        if (!vocab) throw std::runtime_error("GGUF missing tokenizer");
+
+        auto params = llama_context_default_params();
+        params.n_ctx = embeddings ? 512 : 1536;
+        params.n_batch = params.n_ctx;
+        params.n_ubatch = 512;
+        params.n_threads = params.n_threads_batch = std::clamp(threads, 1, 8);
+        params.embeddings = embeddings;
+        params.offload_kqv = false;
+        params.op_offload = false;
+        params.abort_callback = [](void *) { return cancelled.load(std::memory_order_relaxed); };
+        if (embeddings && encoder) params.pooling_type = LLAMA_POOLING_TYPE_CLS;
+        ctx.reset(llama_init_from_model(model.get(), params));
+        if (!ctx) throw std::runtime_error("Unable to initialize context");
+        batch.reset(llama_batch_ext_init(ctx.get()));
+        if (!batch) throw std::runtime_error("No inference batch");
+    }
+
+    std::vector<llama_token> tokens(const std::string& text, bool special) {
+        std::vector<llama_token> result(llama_n_ctx(ctx.get()));
+        const int n = llama_tokenize(vocab, text.data(), static_cast<int>(text.size()),
+            result.data(), static_cast<int>(result.size()), true, special);
+        if (n < 1 || n > static_cast<int>(result.size())) throw std::runtime_error("Invalid token count");
+        result.resize(n);
+        return result;
+    }
+
+    void process(const llama_token * ids, int count, int position, bool embeddings) {
+        if (cancelled.load()) throw std::runtime_error("Cancelled");
+        llama_batch_ext_clear(batch.get());
+        for (int i = 0; i < count; ++i) {
+            const int index = llama_batch_ext_add_token(batch.get(), 0, ids[i]);
+            const llama_pos pos = position + i;
+            if (index < 0 || !llama_batch_ext_set_pos(batch.get(), index, &pos))
+                throw std::runtime_error("Invalid token position");
+            if (embeddings) llama_batch_ext_set_output_embd(batch.get(), index, true);
+            else llama_batch_ext_set_output_logits(batch.get(), index, i + 1 == count);
+        }
+        const auto type = encoder ? LLAMA_PROCESS_TYPE_ENCODE : LLAMA_PROCESS_TYPE_DECODE;
+        if (llama_process(ctx.get(), type, batch.get()) != 0)
+            throw std::runtime_error("Inference failed");
+    }
+
+    void reset() {
+        if (auto memory = llama_get_memory(ctx.get())) llama_memory_clear(memory, true);
+    }
+
+    std::string embed(const std::string& input) {
+        auto ids = tokens(input, false);
+        reset();
+        process(ids.data(), static_cast<int>(ids.size()), 0, true);
+        const float * values = llama_get_embeddings_seq(ctx.get(), 0);
+        const int n = llama_model_n_embd_out(model.get());
+        if (!values || n < 1 || n > 2048) throw std::runtime_error("Missing pooled embedding");
+        std::string result("[");
+        result.reserve(n * 14);
+        for (int i = 0; i < n; ++i) {
+            if (!std::isfinite(values[i])) throw std::runtime_error("Invalid embedding");
+            char bytes[40];
+            const auto value = std::to_chars(bytes, bytes + sizeof(bytes), values[i], std::chars_format::general, 8);
+            if (value.ec != std::errc{}) throw std::runtime_error("Invalid number");
+            if (i) result.push_back(',');
+            result.append(bytes, value.ptr);
+        }
+        result.push_back(']');
+        return result;
+    }
+
+    std::string generate(const std::string& system, const std::string& user, int limit,
+                         bool deterministic, bool warmup = false) {
+        const llama_chat_message messages[] = {{"system", system.c_str()}, {"user", user.c_str()}};
+        const char * tmpl = llama_model_chat_template(model.get(), nullptr);
+        std::string prompt(32768, '\0');
+        const int written = llama_chat_apply_template(tmpl, messages, 2, true, prompt.data(),
+                                                       static_cast<int>(prompt.size()));
+        if (written < 1 || written > static_cast<int>(prompt.size()))
+            throw std::runtime_error("Unsupported chat template");
+        prompt.resize(written);
+        auto ids = tokens(prompt, true);
+        if (ids.size() + limit > llama_n_ctx(ctx.get())) throw std::runtime_error("Context overflow");
+        reset();
+        int position = static_cast<int>(ids.size());
+        process(ids.data(), position, 0, false);
+        if (warmup) { llama_synchronize(ctx.get()); return "ready"; }
+
+        std::unique_ptr<llama_sampler, decltype(&llama_sampler_free)> sampler(
+            llama_sampler_chain_init(llama_sampler_chain_default_params()), llama_sampler_free);
+        if (deterministic) {
+            llama_sampler_chain_add(sampler.get(), llama_sampler_init_greedy());
+        } else {
+            llama_sampler_chain_add(sampler.get(), llama_sampler_init_top_k(32));
+            llama_sampler_chain_add(sampler.get(), llama_sampler_init_temp(0.35f));
+            llama_sampler_chain_add(sampler.get(), llama_sampler_init_dist(LLAMA_DEFAULT_SEED));
+        }
+        std::string answer;
+        for (int i = 0; i <= limit; ++i) {
+            if (cancelled.load()) return {};
+            const llama_token next = llama_sampler_sample(sampler.get(), ctx.get(), -1);
+            if (llama_vocab_is_eog(vocab, next)) return answer;
+            if (i == limit) break;
+            char piece[1024];
+            const int n = llama_token_to_piece(vocab, next, piece, sizeof(piece), 0, false);
+            if (n < 0 || n > static_cast<int>(sizeof(piece))) return {};
+            answer.append(piece, n);
+            process(&next, 1, position++, false);
+        }
+        // Do not expose an incomplete sentence when the generation budget ran out.
+        return {};
+    }
+};
+
+std::unique_ptr<Session> chat;
+std::unique_ptr<Session> embedding;
+} // namespace
+
+std::string run(const std::vector<std::string>& a) {
+    if (a.empty()) return {};
+    if (a[0] == "cancel") { cancelled.store(true); return "ok"; }
+    std::lock_guard<std::mutex> lock(gate);
+    cancelled.store(false);
+    if (a[0] == "close") { chat.reset(); embedding.reset(); return "ok"; }
+    if (a.size() == 3 && (a[0] == "open_chat" || a[0] == "open_intent")) {
+        start_backend();
+        bool embed = a[0] == "open_intent";
+        auto instance = std::make_unique<Session>(a[1], embed, std::stoi(a[2]));
+        if (embed) {
+            instance->embed("渡口");
+            embedding = std::move(instance);
+        } else {
+            instance->generate("只答一句。", "你好。", 1, true, true);
+            chat = std::move(instance);
+        }
+        return "ready";
+    }
+    if (a.size() == 2 && a[0] == "embed" && embedding) return embedding->embed(a[1]);
+    if (a.size() == 5 && a[0] == "chat" && chat)
+        return chat->generate(a[1], a[2], std::clamp(std::stoi(a[3]), 1, 512), a[4] == "greedy");
+    return {};
+}
+
+void shutdown() {
+    cancelled.store(true);
+    std::lock_guard<std::mutex> lock(gate);
+    chat.reset();
+    embedding.reset();
+    if (initialized) { llama_backend_free(); initialized = false; }
+}
+} // namespace gamecue

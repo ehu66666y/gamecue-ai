@@ -1,0 +1,18 @@
+{
+  "cues": [
+    {
+      "id": "ferry.ask",
+      "kind": "dialogue",
+      "language": "en",
+      "persona": "Cen, the ferryman at North Bay. Plain-spoken and fond of the tide.",
+      "context": "The last ferry has left. The first boat leaves at 5 AM. The fare is two coins. The inn with the blue curtain has a room.",
+      "input": "When is the first boat?",
+      "routes": [
+        { "id": "time", "label": "When is the first boat?", "text": "Five in the morning. Be on the dock when the rooster crows." },
+        { "id": "fare", "label": "How much is the fare?", "text": "Two coins. That little basket can ride for free." },
+        { "id": "inn", "label": "Where can I stay?", "text": "Follow the water to the inn with the blue curtain. They kept a lamp lit." }
+      ],
+      "fallback": "First boat at five. Two coins. Look for the blue curtain if you need a bed."
+    }
+  ]
+}

@@ -34,3 +34,9 @@ models/
 *.key
 *.pfx
 *.pem
+*.tpz
+*.pck
+*.exe
+*.dll
+godot/gamecue/
+godot/addons/gamecue_ai/native/

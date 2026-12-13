@@ -10,6 +10,7 @@ const string usage = """
     GameAI.Cli bake PACK.json NEW.draft.json --model NAME [--upstream-port 8080] [--profile authoring]
     GameAI.Cli bench PACK.json [--model NAME [--upstream-port 8080]] [--profile pocket] [--rounds 3]
     play and bench also accept --embed-model NAME [--embed-port 8081] for intent cues.
+    play and bench accept --tier auto|offline|intent|generate (default auto).
     """;
 
 if (args is ["--help"] or ["-h"] or [])
@@ -41,7 +42,7 @@ try
     var settings = CommandLine.Parse(args[(bake ? 3 : 2)..], bake: bake, bench: bench);
     using var model = settings.OpenModel();
     using var embedder = settings.OpenEmbedder();
-    var client = new GameAIClient(model, settings.Profile, embedder == null ? null : new IntentMatcher(embedder));
+    var client = new GameAIClient(model, settings.Profile, embedder == null ? null : new IntentMatcher(embedder), settings.Tier);
     var json = GameJson.CreateOptions();
     if (bench)
         return await Benchmark.RunAsync(client, pack, settings, stop.Token);

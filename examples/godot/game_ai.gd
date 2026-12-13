@@ -50,6 +50,7 @@ func _fallback(cue: Dictionary, reason: String) -> Dictionary:
 		"text": null if choice else cue.fallback,
 		"choiceId": cue.fallback if choice else null,
 		"source": "fallback",
+		"tier": "offline",
 		"reason": reason,
 		"elapsedMs": 0
 	}

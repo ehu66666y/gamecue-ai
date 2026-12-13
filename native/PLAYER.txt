@@ -1,0 +1,24 @@
+GameCue AI · 北湾渡口
+作者 LSM，部分开发使用 AI 辅助。
+
+解压整个目录，双击 GameCueAI.exe。请保留同目录的 DLL 和 Licenses 文件夹。
+可用右上角按钮切换中文或英文。
+可点击三个问题，也可以写下一句话，按回车和摆渡人交谈。
+
+这个示例可以离线运行。带模型的版本在游戏启动时自动准备本地模型。
+首次启动会在当前用户的游戏数据目录建立模型缓存。之后会校验并复用。
+模型准备期间，或模型不可用时，摆渡人使用预写台词。
+
+本地模型生成的回答可能不准确。按窗口关闭按钮退出，推理工作随游戏一起结束。
+
+GameCue AI · North Bay Ferry
+By LSM, developed with partial AI assistance.
+
+Extract the whole folder and double-click GameCueAI.exe. Keep the DLLs and Licenses
+folder beside the game. Use the top-right button to switch between English and Chinese.
+Pick a question or type one and press Enter. The game works offline.
+
+In builds with bundled models, the game starts inference automatically. Embedded
+weights are cached in your game data folder on first launch and checked on reuse.
+While loading, or if a model is unavailable, Cen uses lines written for the scene.
+Generated answers can be wrong. Closing the game also stops inference.

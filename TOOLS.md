@@ -1,4 +1,18 @@
-# LSM Game AI 本地工具包
+# GameCue AI · Developer tools / 本地工具包
+
+## English
+
+By LSM, with partial AI assistance. [All rights reserved](LICENSE). This developer archive includes a .NET Standard 2.1 SDK, CLI, loopback bridge and examples. Models and native runtimes are distributed separately. Install the .NET 10 SDK on a development machine or use the corresponding .NET and ASP.NET Core 10 runtimes.
+
+```powershell
+dotnet cli/GameAI.Cli.dll validate godot/data/ferry.en.json
+dotnet cli/GameAI.Cli.dll play godot/data/ferry.en.json --tier offline
+dotnet bridge/LSM.GameAI.Bridge.dll
+```
+
+The last command starts a local developer service. Use Ctrl+C to stop it. `--tier auto` uses only configured providers. `--tier intent` assumes an embedding service called `game-intent` on port 8081. `--tier generate` adds `game-chat` on port 8080. Use `--model` and `--embed-model` to change names. For a standalone player use the Windows game archive.
+
+## 简体中文
 
 作者 LSM。开发过程部分使用 AI 辅助，保留全部权利。详见 [作者声明](AUTHORS.md) 和 [LICENSE](LICENSE)。
 

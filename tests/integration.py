@@ -1,6 +1,6 @@
 """Real CLI and Kestrel processes, with a loopback HTTP fixture instead of a model.
 
-Run from any directory after 'dotnet build GameAI.sln -c Release'.
+Run from any directory after 'dotnet build GameCueAI.sln -c Release'.
 """
 import asyncio
 import contextlib
@@ -153,9 +153,37 @@ class EndToEnd(unittest.TestCase):
         self.server.mode = "ok"
         self.server.reply = "船随潮走。"
 
+    def test_three_tiers_aliases_and_replacement(self):
+        pack = ROOT / "godot/data/ferry.json"
+        cue = json.loads(pack.read_text(encoding="utf-8"))["cues"][0]
+        port_args = ["--embed-port", str(self.server.server_port)]
+        all_args = ["--upstream-port", str(self.server.server_port), *port_args]
+        run = cli("play", pack, "--tier", "intent", *port_args)
+        self.assertEqual(json.loads(run.stdout)["routeId"], "time")
+        self.assertEqual(self.server.calls[-1][1]["model"], "game-intent")
+        run = cli("play", pack, "--tier", "generate", *all_args)
+        self.assertEqual(json.loads(run.stdout)["tier"], "generate")
+        self.assertEqual(self.server.calls[-1][1]["model"], "game-chat")
+        with bridge("--model", "different-chat", "--embed-model", "different-intent", *all_args) as port:
+            self.server.reply = "<think>unsafe</think>"
+            reply = send(port, data=cue)[1]
+            self.assertEqual((reply["tier"], reply["generationFailure"]), ("intent", "invalidOutput"))
+            self.assertEqual(reply["text"], cue["routes"][0]["text"])
+            self.assertEqual([x[1]["model"] for x in self.server.calls[-2:]], ["different-chat", "different-intent"])
+            self.assertNotIn(cue["routes"][0]["text"], str(self.server.calls[-2]))
+            before = len(self.server.calls)
+            reply = send(port, data=cue, headers={"X-GameCue-Tier": "offline"})[1]
+            self.assertEqual((reply["tier"], reply["text"]), ("offline", cue["fallback"]))
+            self.assertEqual(len(self.server.calls), before)
+            self.server.mode = "tie"
+            reply = send(port, data=cue, headers={"X-GameCue-Tier": "intent"})[1]
+            self.assertEqual((reply["tier"], reply["reason"]), ("offline", "lowConfidence"))
+            self.assertEqual(len(self.server.calls), before + 1)
+            self.assertEqual(send(port, data=cue, headers={"X-GameCue-Tier": "invalid"})[0], 400)
+
     def test_offline_and_no_network(self):
         code, health = send(self.offline, "/v1/health")
-        self.assertEqual((code, health), (200, dict(version=1, mode="offline", profile="pocket",
+        self.assertEqual((code, health), (200, dict(version=1, mode="offline", tier="offline", profile="pocket",
                                                     chatConfigured=False, embeddingConfigured=False,
                                                     upstreamChecked=False)))
         for cue in CUES:

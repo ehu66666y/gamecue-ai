@@ -7,14 +7,19 @@
 使用 .NET 10 SDK 与 Python 3.11 或更高版本。NuGet.Config 清空外部包源，项目只使用 SDK、共享框架与 Python 标准库。测试会短暂启动隔离的回环服务，使用随机可用端口和固定测试数据，不访问外部模型服务。
 
 ```powershell
-dotnet restore GameAI.sln --configfile NuGet.Config
-dotnet build GameAI.sln -c Release --no-restore
+dotnet restore GameCueAI.sln --configfile NuGet.Config
+dotnet build GameCueAI.sln -c Release --no-restore
 dotnet tests/GameAI.Tests/bin/Release/net10.0/GameAI.Tests.dll
 python tests/integration.py
+python tests/bundles.py
 python scripts/package.py
 ```
 
-测试程序是零依赖可执行工程。不要用 `dotnet test` 的空结果作为通过依据。打包后在 dist 下生成 Unity tgz、桌面工具 zip 和 SHA256SUMS.txt。脚本会重建同版本的本地产物，不会上传或发布。
+测试程序是零依赖可执行工程。不要用 `dotnet test` 的空结果作为通过依据。打包后在 `dist/<版本>/` 下生成 Unity tgz、Godot 插件与独立示例 ZIP、桌面工具 ZIP 和 SHA256SUMS.txt。脚本会重建同版本的开发包，不会上传或发布。
+
+## Godot 和原生交付检查
+
+在完成 .NET 构建后用 `python tests/godot_integration.py --engine $engine` 检查新工程自动注册、界面操作、超时和桥接。`$engine` 指向 Godot 4.8 标准版控制台可执行文件。带权重的玩家包按[打包说明](docs/BUNDLING.md)单独构建与测试。常规 CI 不下载 Godot 或模型，不运行原生推理，不创建玩家包。
 
 ## 可选 Unity 检查
 

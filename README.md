@@ -1,99 +1,110 @@
-# LSM Game AI
+# GameCue AI
 
-**一份游戏事件，可以用预写台词、中文意图匹配或本地模型来回答。**
+**Ship offline AI with your game.** · **让本地 AI 随游戏一起交付。**
 
-作者 **LSM** · 版本 **0.1.0** · [部分内容使用 AI 辅助](AUTHORS.md) · [暂时保留全部权利](LICENSE)
+[English](#english) · [简体中文](#简体中文) · [Godot](godot/addons/gamecue_ai/README.md) · [Unity / C#](packages/com.lsm.gameai/README.md) · [Build / 打包](docs/BUNDLING.md) · [API](docs/openapi.json)
 
-[快速试跑](#快速试跑) · [接入游戏](docs/INTEGRATION.md) · [接口约定](docs/API.md) · [模型选择](docs/MODELS.md) · [OpenAPI](docs/openapi.json) · [构建与验证](CONTRIBUTING.md)
+**LSM** · v0.2.0 · [Partly developed with AI assistance / 部分开发使用 AI 辅助](AUTHORS.md) · [All rights reserved / 保留全部权利](LICENSE)
 
-玩家问摆渡人“多给两枚铜钱，能赶上船吗？”游戏知道末班船已经离港，可以让本地模型用摆渡人的口吻回答。模型超时、忙碌或输出不合规时，游戏直接显示预写台词“钱收回去。潮水都掉头了，去客栈睡一晚吧。”
+## English
 
-## 选一条适合设备的路径
+GameCue AI gives games one way to request dialogue, short reactions, hints, recaps and decisions. Ship the model with the game, swap it at build time, or play the same scene on a device that can only afford scripted lines. The game owns the story, the available actions and the final decision.
 
-| 想要的效果 | 需要的部分 | 随游戏分发的内容 |
+![North Bay Ferry in Godot, with a choice of questions and a free-text field](docs/godot-ferry-en.png)
+
+### Play North Bay Ferry on Windows x64
+
+1. Extract the **entire** `GameCueAI-Windows-0.2.0.zip` and open `GameCueAI.exe`. Keep the DLLs and `Licenses` directory beside it.
+2. Ask Cen how much the crossing costs. Try the three buttons or type a question and press Enter. Switch languages at the top right.
+3. Watch the response label. You can play while the model loads. The full build runs on the CPU inside the game with no account, service, port, runtime installation or first-run download.
+
+The first launch of the full build caches about 518 MB of embedded weights in the user's game data directory. Later starts verify and reuse the cache. The [source project](godot/) runs without weights. Player builds are separate local artifacts, excluded from Git.
+
+### Three deployment tiers
+
+| Build | What ships | What the player gets |
 | --- | --- | --- |
-| 老手机也能玩，内容可逐句审核 | 开发机 `bake` 生成草稿，人工校对，游戏离线读取 | 预写内容，不需要模型 |
-| 玩家能自由输入，回答仍由作者控制 | `intent` 匹配候选问法，游戏按 ID 选台词 | 小型向量模型、运行时、已审核台词 |
-| 闲聊、短句、提示随场景变化 | `IGameModel` 或兼容 Chat Completions 的本机服务 | 对话模型、运行时、预写后备内容 |
-| 游戏有多语言或多种引擎 | C# 进程内调用，或原生客户端走本机 JSON 接口 | 只带目标平台需要的部分 |
+| `generate` · full | Qwen2.5-0.5B-Instruct Q4_K_M + BGE-small-zh-v1.5 Q8_0 | Fresh dialogue. If generation fails, try a reviewed line, then the fallback. |
+| `intent` · light | BGE + localized lines | Match a question to an authored answer. Unclear matches use the fallback. |
+| `offline` · smallest | Scripted content, no weights | Immediate responses with no inference cost. |
 
-首选的低配路线是 **BGE-small-zh-v1.5 + 预写台词**。需要即时生成中文对白时先试 **Qwen3.5-0.8B 非思考模式**。候选权重来源、文件体积与限制见[选型表](docs/MODELS.md)。本项目提供接口、运行控制和开发工具，不自制模型、不自动下载权重、不接云端服务。
+All three builds work offline. The default `auto` policy selects available providers within the game's ceiling. Each event can lower that ceiling. For story-critical decisions, check the returned ID against current game state. Generated dialogue can get facts wrong.
 
-## 快速试跑
+### Integrate a game
 
-仓库使用 .NET 10 SDK。以下命令不需要安装模型、启动服务器或配置 API 密钥。
+Open `godot/project.godot` in **Godot 4.8** and press F5 to run the example. In an existing game, copy `godot/addons/gamecue_ai` into `res://addons/`, enable **GameCue AI** in Plugins and copy `godot/data/ferry.en.json` to `res://data/`. Include JSON files in the export filter.
 
-```powershell
-dotnet build GameAI.sln -c Release
-dotnet run --project tools/GameAI.Cli -c Release --no-build -- play "packages/com.lsm.gameai/Samples~/Harbor/harbor.json"
+```gdscript
+func ask_ferryman(question: String) -> void:
+    if GameCueAI.load_pack("res://data/ferry.en.json") != OK:
+        return
+    var cue := GameCueAI.get_cue("ferry.ask")
+    cue.input = question
+    var reply := await GameCueAI.run_cue(cue)
+    if not reply.is_empty():
+        $Label.text = reply.text
 ```
 
-其中一条结果如下。耗时随设备而变。
+- **Bundle a model** with the [Windows export guide](docs/BUNDLING.md). Use `--chat` and `--intent` for compatible replacement files. Use `configure_local` for another inference engine.
+- **Unity and C#** share a [managed SDK](packages/com.lsm.gameai/README.md) with `IGameModel`, `ITextEmbedder` and `IBundleRuntime`. The Windows GDExtension is specific to Godot.
+- **Other engines** can consume the [JSON contract](docs/openapi.json) through the optional [loopback bridge](src/LSM.GameAI.Bridge/) or implement a native adapter. The [developer tools](TOOLS.md) validate packs, preview lines, bake drafts and measure latency.
+- **Localization** uses a stable cue ID and one pack per language. Set `language` on the cue and translate its facts, labels, routes and fallback. Model coverage varies. The included BGE model is primarily for Chinese.
 
-```json
-{"id":"harbor.porter","text":null,"choiceId":"cover","source":"fallback","reason":"offline","elapsedMs":0}
-```
+Windows x64 is the tested native target. Android and iOS still need an appropriate native runtime, asset handling and on-device tests. The [test record](docs/VERIFICATION.md) separates real model runs from interface tests.
 
-想试跨引擎调用，另开一个终端执行第二条命令。桥接只监听 `127.0.0.1`，按 Ctrl+C 关闭。
+## 简体中文
 
-```powershell
-dotnet run --project src/LSM.GameAI.Bridge -c Release --no-build
-python examples/python/game_ai.py
-```
+GameCue AI 把本地小模型接进游戏。策划给角色写好能知道的事实和保底回答，开发者可以在打包时换模型。游戏用同一个接口处理 NPC 对话、路人短句、解谜提示、日志回顾、意图识别和候选行动。任务推进、物品发放、存档变更仍由游戏判断。
 
-已有本地运行时的开发者，可以[连接模型、生成台词草稿或测量 P50 和 P95](docs/INTEGRATION.md)。游戏内嵌时不必启动桥接服务。
+![北湾渡口的 Godot 实机画面，包含预设问题与自由输入框](docs/godot-ferry.png)
 
-使用打包好的 ZIP 时请看[桌面工具包用法](TOOLS.md)。Unity 可以直接导入同版本的 tgz。
+### 试玩《北湾渡口》
 
-## 事件怎么接
+1. 在 Windows x64 上完整解压 `GameCueAI-Windows-0.2.0.zip`，双击 `GameCueAI.exe`。保留旁边的 DLL 和 `Licenses` 文件夹。
+2. 问阿岑「渡一次船要多少钱？」也可以点预设问题，或输入自己的问题按回车。右上角可切换中英文。
+3. 留意对话框右上角的回答来源。模型加载期间就能玩，加载完自动接手。完整版在游戏进程内使用 CPU，玩家无需账号、服务、端口、额外安装或首次联网。
 
-```csharp
-using LSM.GameAI;
+完整版第一次启动会在用户游戏数据目录缓存约 518 MB 权重，后续启动校验并复用。仓库里的 [Godot 示例源码](godot/) 不带权重，直接运行会使用预写内容。带模型的玩家包在本地单独生成，未提交到 Git。
 
-var client = new GameAIClient();
-var reply = await client.RunAsync(new GameCue
-{
-    id = "harbor.last_ferry",
-    kind = GameTask.Dialogue,
-    persona = "摆渡人阿岑，说话简短。",
-    context = "末班船已离岸，天亮才有下一班。",
-    input = "我现在还能过河吗？",
-    fallback = "潮退了，明早再来吧。"
-});
-Console.WriteLine(reply.Text);
-```
+### 默认三级部署
 
-将已接好的 `IGameModel` 交给 `new GameAIClient(model, GameProfile.Pocket)` 即可启用生成。文字任务读取 `Text`，选项任务读取 `ChoiceId`。一个模型实例共用一个客户端。
-
-| 事件 | 在游戏里可以做什么 | 接口交付 |
+| 档位 | 默认内容 | 游戏内表现 |
 | --- | --- | --- |
-| `dialogue` | NPC 对话、队友回应、摊主答疑 | 单行文字 |
-| `bark` | 看见下雨、拾到物品、进入新地区时的短句 | 短文本 |
-| `hint` | 玩家多次失败后，根据现有线索给下一步提示 | 单行文字 |
-| `recap` | 旅程日志、回归玩家的前情提要 | 一段摘要 |
-| `choice` | 从合法的表情、动作或路线中选一项 | 候选 ID |
-| `intent` | 听懂“几点开船”和“下一班是什么时候”属于同一问题 | 候选 ID，分数不足会回退 |
-| `custom` | 告示、物品来历、短文本改写 | 作者定义的单行文本 |
+| 三级 `generate` | Qwen2.5-0.5B-Instruct Q4_K_M 和 BGE-small-zh-v1.5 Q8_0 | 即时生成，失败后尝试匹配审核台词，最后用保底句 |
+| 二级 `intent` | BGE 和本地化台词 | 听懂问法后选一句写好的回答，拿不准时回到保底句 |
+| 一级 `offline` | 仅预写内容 | 无推理开销，适合预算极紧的设备 |
 
-**游戏始终掌握状态。** 模型无法直接改写背包、任务、存档或经济数值。程序只接收文本或候选 ID，执行前由游戏验证当下条件。模型返回的台词仍可能与事实不符，关键剧情使用审核过的内容。
+三档都可断网使用。默认 `auto` 根据已接入的能力选档，单次调用只能降低上限。剧情关键处建议使用指定 ID 或预写文本，并由游戏再次检查当前状态。小模型可能说错设定。
 
-## 工程入口
+### 接入自己的游戏
 
-| 路径 | 内容 |
+用 **Godot 4.8** 打开 `godot/project.godot`，按 F5 试玩。已有项目可复制 `godot/addons/gamecue_ai` 到 `res://addons/`，在插件页面启用 **GameCue AI**。把 `godot/data/ferry.json` 放进 `res://data/`，导出时包含 JSON 文件。
+
+```gdscript
+func ask_ferryman(question: String) -> void:
+    if GameCueAI.load_pack("res://data/ferry.json") != OK:
+        return
+    var cue := GameCueAI.get_cue("ferry.ask")
+    cue.input = question
+    var reply := await GameCueAI.run_cue(cue)
+    if not reply.is_empty():
+        $Label.text = reply.text
+```
+
+- **随游戏打包**请看[完整导出步骤](docs/BUNDLING.md)。同一运行时支持的权重可用 `--chat` 和 `--intent` 替换。更换推理引擎可用 `configure_local` 接入。
+- **Unity 和 C#** 共用[托管接口](packages/com.lsm.gameai/README.md)，包括 `IGameModel`、`ITextEmbedder` 和 `IBundleRuntime`。当前 Windows 原生扩展用于 Godot。
+- **其他引擎**可按 [JSON 契约](docs/openapi.json) 实现本地适配器，也可用[开发机回环桥接](src/LSM.GameAI.Bridge/)。[命令行工具](TOOLS.md)支持校验、试玩、预生成草稿和测速。
+- **本地化**可保持事件 ID 一致，按语言加载不同内容包。`language` 指定输出语言，事实、标签、台词和保底句由各语言包提供。附带的 BGE 以中文为主，其他语言要另测匹配质量。
+
+原生推理已在 Windows x64 实测。Android 和 iOS 需要相应的原生库、资源读取方式和真机验收。[验证记录](docs/VERIFICATION.md)列出了各项测试的实际范围。
+
+## Reference / 资料索引
+
+| Topic / 主题 | Files / 入口 |
 | --- | --- |
-| [Unity 包与 C# 核心](packages/com.lsm.gameai/) | .NET Standard 2.1，无第三方托管依赖，进程内推理接口与超时控制 |
-| [渡口内容示例](packages/com.lsm.gameai/Samples~/Harbor/harbor.json) · [低配问答](examples/pocket/) | 生成任务和向量匹配任务 |
-| [LLMUnity 适配示例](packages/com.lsm.gameai/Samples~/LLMUnity/LLMUnityModel.cs) | 可选，使用独立的本地 LLMAgent |
-| [本机模型适配器](src/LSM.GameAI.Local/) | 兼容 `/v1/chat/completions` 和 `/v1/embeddings` |
-| [HTTP 桥接](src/LSM.GameAI.Bridge/) · [Godot 4](examples/godot/game_ai.gd) · [Python](examples/python/game_ai.py) | 原生跨引擎调用 |
-| [命令行](tools/GameAI.Cli/) · [回归测试](tests/) | validate、play、bake、bench 和接口测试 |
+| Shipping a game / 游戏交付 | [Bundle guide / 模型打包](docs/BUNDLING.md) · [Godot](godot/addons/gamecue_ai/README.md) · [Unity](packages/com.lsm.gameai/README.md) |
+| Events and models / 事件与模型 | [API](docs/API.md) · [Integration / 开发接入](docs/INTEGRATION.md) · [Models / 模型选型](docs/MODELS.md) · [Python](examples/python/game_ai.py) |
+| Decisions / 选型依据 | [GitHub & YouTube / 对标调研](docs/RESEARCH.md) · [Licensing / 授权详解](docs/LICENSE-GUIDE.md) |
+| Maintenance / 维护 | [Build / 构建](CONTRIBUTING.md) · [Security / 安全](SECURITY.md) · [Changes / 版本](CHANGELOG.md) |
 
-## 当前验证范围
-
-Windows 下实测了 .NET 构建、离线内容、进程内接口、真实本机 HTTP 通信、测试后端、超时与回退，以及打包后的命令行。Unity 2022.3 的编译器和引擎程序集通过了核心库、渡口组件及编辑器测试脚本的编译检查。配套 Mono 环境运行了离线、调度、超时和向量匹配的托管测试。
-
-尚未用真实权重评测模型质量。Unity 编辑器场景、可选 LLMUnity 插件、Godot 运行和 Android / iOS 设备仍待实测。仓库中的 GitHub Actions 用于推送后的多平台检查。
-
----
-
-**LSM Game AI** provides engine-independent game cues, optional local inference and reviewed fallbacks. Authored by **LSM** with partial AI assistance. All rights reserved. No model weights or inference engines are bundled.
+**Rights / 权利** — LSM retains all rights to this project's original work. No public reuse or redistribution license has been granted. Third-party components retain their own licenses. LSM 暂时保留项目原创部分的全部权利，尚未授予公众复用或再分发许可。第三方组件遵循各自许可。

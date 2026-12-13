@@ -22,12 +22,14 @@
 | --- | --- | --- |
 | `id` | 必填，1–64 位，字母、数字、点、下划线和连字符 | 游戏事件 ID，同一内容包不能重复 |
 | `kind` | 必填，见下表，区分大小写 | 任务类型 |
+| `language` | 可选，最长 35，每段 1–8 个英文字母或数字，以短横线分隔 | 如 `en`、`zh-Hans`，省略沿用中文。按语言分别准备场景和台词，生成语言仍取决于模型 |
 | `persona` | 可选，上限 384 | 作者写的角色设定、说话习惯 |
 | `instruction` | 可选，上限 384，custom 必填 | 作者给的额外指示，例如使用某种语言 |
 | `context` | 可选，上限 4096 | 此时角色确实能知道的事实 |
 | `input` | 可选，上限 1024 | 玩家发言或触发事件 |
 | `fallback` | 必填，非空单行纯文本，上限 384 | 游戏直接可用的台词，或选择任务的默认 ID |
 | `options` | choice 和 intent 必填，2–8 项 | 每项是唯一的 `id` 和非空单行 `label`。ID 同上但最多 16 位，标签最多 80 |
+| `routes` | 文本任务可选，省略、空数组或 2–8 项 | 每项含唯一 `id`、匹配用 `label` 和审核过的 `text`。ID 最长 16，标签 80，正文单行 384。配置 `input` 后才能匹配 |
 
 长度由 C# 按 UTF-16 代码单元检查。JSON Schema 对 Unicode 的计数可能不同，最终以 `GameCue.Validate()` 为准。内容包内字段区分大小写。HTTP 和命令行拒绝未知字段与重复键。Unity 的 JsonUtility 会忽略未知字段，内容入库前先用 CLI 校验。
 
@@ -58,11 +60,17 @@ Console.WriteLine(reply.Text);
 
 调用者应当复用一个客户端。客户端本身不存聊天记录。通过 `CuePack.Get(id)` 取得独立副本后，再填入本次对话的输入。无效数据产生 `ArgumentException`，不消耗推理预算。切换场景时取消传入的 `CancellationToken`，调用会抛出 `OperationCanceledException`。不要把已离场的回答写回当前场景。
 
+## 三级策略
+
+默认 `auto` 使用实际注入的能力。`generate` 允许即时生成，`intent` 最多匹配已有条目，`offline` 仅读取保底。配置两个后端和可匹配的 routes 后，生成最多使用总时限的 75%，失败时用剩余预算尝试语义匹配。外部取消直接结束。`choice` 只在生成与保底 ID 之间选择，`intent` 只在匹配与保底 ID 之间选择。
+
+C# 用 `RunWithTierAsync(cue, DeploymentTier.Intent, token)`，Godot 用 `await GameCueAI.run_cue(cue, "intent")`，HTTP 用可选头 `X-GameCue-Tier: intent`。均不能提高宿主上限。`pocket`、`standard` 和 `authoring` 是独立的耗时与长度预算。
+
 ## 本机 HTTP
 
 默认地址为 `http://127.0.0.1:19771`。端口可由启动参数配置。服务只绑定 IPv4 回环，Host 必须是对应的 `127.0.0.1:端口`。浏览器带有 Origin 或 Sec-Fetch-Site 的请求会被拒绝。该服务面向原生客户端，网页游戏应由宿主进程转发或使用内嵌推理。
 
-- `GET /v1/health` 返回 `version`、`mode`、`profile`、`chatConfigured`、`embeddingConfigured` 和 `upstreamChecked: false`。它只确认接口服务存活，模型是否可用要实际发送一次事件。
+- `GET /v1/health` 返回 `version`、`mode`、`tier`、`profile`、`chatConfigured`、`embeddingConfigured` 和 `upstreamChecked: false`。它只确认接口服务存活，模型是否可用要实际发送一次事件。
 - `POST /v1/run` 使用 UTF-8 和 `Content-Type: application/json`，请求体至多 32 KiB。一个请求只能提交一个事件。
 - 如为进程配置了 `GAMEAI_TOKEN`，两个端点都要使用 `Authorization: Bearer <token>`。值为 16–256 位无空格的可打印 ASCII。未配置时，同一台机器上的原生程序可以调用接口。共享电脑建议启用并由启动器传入随机值。
 
@@ -72,12 +80,15 @@ Console.WriteLine(reply.Text);
   "text": null,
   "choiceId": "cover",
   "source": "fallback",
+  "tier": "offline",
+  "routeId": null,
+  "generationFailure": null,
   "reason": "offline",
   "elapsedMs": 0
 }
 ```
 
-模型给出合规结果时 `source` 是 `model`，`reason` 是 `ok`。其余正常返回均来自 `fallback`。游戏应按请求的 kind 读取 text 或 choiceId，另一个字段始终为 null。
+模型生成或语义匹配成功时 `source` 是 `model`，`reason` 是 `ok`。用 `tier` 区分实际返回路径。命中文本路由时 `routeId` 指向审核台词，`generationFailure` 保留转向匹配前的生成失败原因。其余正常返回均来自 `fallback`。游戏按 kind 读取 text 或 choiceId，另一个字段为 null。
 
 | reason | 含义和处理 |
 | --- | --- |

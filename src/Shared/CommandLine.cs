@@ -10,6 +10,15 @@ internal sealed class CommandLine
     public string? EmbedModel { get; private set; }
     public int Rounds { get; private set; } = 3;
     public string? Model { get; private set; }
+    public DeploymentTier Tier { get; private set; } = DeploymentTier.Auto;
+    public static DeploymentTier ParseTier(string tier) => tier switch
+    {
+        "auto" => DeploymentTier.Auto,
+        "offline" => DeploymentTier.Offline,
+        "intent" => DeploymentTier.Intent,
+        "generate" => DeploymentTier.Generate,
+        _ => throw new ArgumentException("Expected tier auto, offline, intent or generate.")
+    };
     public string ProfileName { get; private set; } = "pocket";
     public GameProfile Profile => ProfileName switch
     {
@@ -39,6 +48,7 @@ internal sealed class CommandLine
                 case "--embed-model" when !bake: result.EmbedModel = value; break;
                 case "--embed-port" when !bake: result.EmbedPort = ParsePort(value); break;
                 case "--profile": result.ProfileName = value; break;
+                case "--tier" when !bake: result.Tier = ParseTier(value); break;
                 case "--rounds" when bench:
                     if (!int.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out var rounds)
                         || rounds is < 1 or > 50)
@@ -49,9 +59,24 @@ internal sealed class CommandLine
             }
         }
 
-        if (result.Model == null && (seen.Contains("--upstream-port") || bake))
+        switch (result.Tier)
+        {
+            case DeploymentTier.Offline:
+                result.Model = null;
+                result.EmbedModel = null;
+                break;
+            case DeploymentTier.Intent:
+                result.Model = null;
+                result.EmbedModel ??= "game-intent";
+                break;
+            case DeploymentTier.Generate:
+                result.Model ??= "game-chat";
+                result.EmbedModel ??= "game-intent";
+                break;
+        }
+        if (result.Model == null && ((result.Tier == DeploymentTier.Auto && seen.Contains("--upstream-port")) || bake))
             throw new ArgumentException("Provide --model with bake or --upstream-port.");
-        if (result.EmbedModel == null && seen.Contains("--embed-port"))
+        if (result.EmbedModel == null && result.Tier != DeploymentTier.Offline && seen.Contains("--embed-port"))
             throw new ArgumentException("Provide --embed-model with --embed-port.");
         if (bench && result.Model == null && result.EmbedModel == null)
             throw new ArgumentException("Provide --model or --embed-model with bench.");

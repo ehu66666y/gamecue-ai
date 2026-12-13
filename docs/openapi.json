@@ -1,8 +1,8 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "LSM Game AI",
-    "version": "0.1.0",
+    "title": "GameCue AI",
+    "version": "0.2.0",
     "description": "Loopback-only native game interface. Authored by LSM with partial AI assistance. All rights reserved. Limits on strings are also checked as UTF-16 code units."
   },
   "servers": [
@@ -89,7 +89,23 @@
           "415": {
             "description": "Expected JSON."
           }
-        }
+        },
+        "parameters": [
+          {
+            "name": "X-GameCue-Tier",
+            "in": "header",
+            "required": false,
+            "description": "Optional per-event ceiling. Cannot raise the host deployment.",
+            "schema": {
+              "enum": [
+                "auto",
+                "offline",
+                "intent",
+                "generate"
+              ]
+            }
+          }
+        ]
       }
     }
   },
@@ -111,7 +127,8 @@
           "profile",
           "upstreamChecked",
           "chatConfigured",
-          "embeddingConfigured"
+          "embeddingConfigured",
+          "tier"
         ],
         "properties": {
           "version": {
@@ -138,6 +155,13 @@
           },
           "embeddingConfigured": {
             "type": "boolean"
+          },
+          "tier": {
+            "enum": [
+              "offline",
+              "intent",
+              "generate"
+            ]
           }
         }
       },
@@ -231,6 +255,34 @@
               "$ref": "#/components/schemas/GameOption"
             },
             "maxItems": 8
+          },
+          "language": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 35,
+            "pattern": "^[A-Za-z0-9]{1,8}(-[A-Za-z0-9]{1,8})*$",
+            "description": "Requested output language. Defaults to zh. Use localized scene data."
+          },
+          "routes": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/GameRoute"
+            },
+            "maxItems": 8,
+            "anyOf": [
+              {
+                "maxItems": 0
+              },
+              {
+                "minItems": 2
+              }
+            ],
+            "description": "Optional reviewed text routes for semantic fallback. IDs must be unique."
           }
         },
         "allOf": [
@@ -260,6 +312,9 @@
                   "minLength": 1,
                   "maxLength": 16,
                   "pattern": "^[A-Za-z0-9._-]+$"
+                },
+                "routes": {
+                  "maxItems": 0
                 }
               }
             },
@@ -339,7 +394,10 @@
           "choiceId",
           "source",
           "reason",
-          "elapsedMs"
+          "elapsedMs",
+          "tier",
+          "routeId",
+          "generationFailure"
         ],
         "properties": {
           "id": {
@@ -384,6 +442,32 @@
             "type": "integer",
             "format": "int64",
             "minimum": 0
+          },
+          "tier": {
+            "enum": [
+              "offline",
+              "intent",
+              "generate"
+            ]
+          },
+          "routeId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 16
+          },
+          "generationFailure": {
+            "enum": [
+              null,
+              "offline",
+              "busy",
+              "promptTooLong",
+              "timeout",
+              "backendError",
+              "invalidOutput",
+              "lowConfidence"
+            ]
           }
         },
         "oneOf": [
@@ -411,6 +495,33 @@
             }
           }
         ]
+      },
+      "GameRoute": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label",
+          "text"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16,
+            "pattern": "^[A-Za-z0-9._-]+$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 384
+          }
+        }
       }
     }
   }

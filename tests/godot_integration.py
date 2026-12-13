@@ -1,0 +1,72 @@
+"""Run a real Godot 4 project against isolated local fixtures. No model or engine downloads."""
+import argparse
+import os
+from pathlib import Path
+import secrets
+import shutil
+import subprocess
+import tempfile
+import threading
+
+from integration import ROOT, Fixture, ThreadingHTTPServer, bridge, free_port, HOST, FLAGS
+
+
+def verify(engine, project):
+    token = secrets.token_hex(24)
+    env = {**os.environ, "GAMEAI_TOKEN": token}
+
+    def run(*args, marker="GAMECUE_GODOT"):
+        proc = subprocess.run([engine, "--headless", "--path", project, *args], encoding="utf-8",
+                              errors="replace", stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                              timeout=35, env=env, creationflags=FLAGS)
+        lines = proc.stdout.splitlines()
+        if (proc.returncode or "ERROR:" in proc.stdout or "FAIL:" in proc.stdout
+                or (marker and marker not in proc.stdout)):
+            raise RuntimeError("\n".join(lines[-24:]))
+        if marker:
+            print(next(text for text in lines if marker in text))
+
+    # Simulate adding the plugin to a new game. Do this only in the disposable copy.
+    config = project / "project.godot"
+    entry_line = 'GameCueAI="*res://addons/gamecue_ai/client.gd"'
+    config.write_text(config.read_text("utf-8").replace(entry_line, ""), encoding="utf-8")
+    run("--editor", "--quit", marker="")
+    if config.read_text("utf-8").count(entry_line) != 1:
+        raise RuntimeError("The addon must register its autoload in a fresh project.")
+    run("--quit-after", "5", marker="")
+    entry = ["--script", "res://tests/check.gd"]
+    run(*entry)
+    with bridge(token=token) as port:
+        run(*entry, "--", str(port), "offline", "offline")
+    run(*entry, "--", str(free_port()), "offline", "unavailable")
+
+    with ThreadingHTTPServer((HOST, 0), Fixture) as server:
+        server.mode = "ok"
+        server.calls = []
+        server.reply = "船随潮走。"
+        worker = threading.Thread(target=server.serve_forever, daemon=True)
+        worker.start()
+        try:
+            upstream = str(server.server_port)
+            with bridge("--tier", "generate", "--upstream-port", upstream,
+                        "--embed-port", upstream, token=token) as port:
+                run(*entry, "--", str(port), "generate")
+                server.reply = "<think>test</think>"
+                run(*entry, "--", str(port), "intent")
+            if [p for p, _ in server.calls] != ["/v1/chat/completions", "/v1/embeddings"] * 2:
+                raise RuntimeError("The engine sent extra requests or used the wrong backend.")
+        finally:
+            server.shutdown()
+            worker.join(timeout=2)
+    print("Godot project and authenticated bridge passed.")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--engine", type=Path, required=True)
+    parser.add_argument("--project", type=Path, default=ROOT / "godot")
+    args = parser.parse_args()
+    with tempfile.TemporaryDirectory() as folder:
+        game = Path(folder) / "project"
+        shutil.copytree(args.project, game, ignore=shutil.ignore_patterns(".godot"))
+        verify(args.engine.resolve(strict=True), game)

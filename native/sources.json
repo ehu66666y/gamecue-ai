@@ -1,0 +1,74 @@
+{
+  "windows.tpz": {
+    "url": "https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_export_templates.tpz",
+    "sha256": "b8469c093e25fab3b78c8e3e12474cd962550116ba363eac7bb83adc9c730c78"
+  },
+  "llama-cpu.zip": {
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13171/llama-b13171-bin-win-cpu-x64.zip",
+    "sha256": "5d91f747a77f5418ba825ec7f6b7a51c31fdbada720a51ad6ba3c3982525fbef"
+  },
+  "licenses/Godot-LICENSE.txt": {
+    "url": "https://raw.githubusercontent.com/godotengine/godot/4.8-stable/LICENSE.txt",
+    "sha256": "b0435e3b3e4e55238f05f4b306f30524a1b2e20147810d436eaa554fa6855c80"
+  },
+  "licenses/Godot-COPYRIGHT.txt": {
+    "url": "https://raw.githubusercontent.com/godotengine/godot/4.8-stable/COPYRIGHT.txt",
+    "sha256": "6acd88cfabbcdca0e435cb90b2f90145e06bdd84231b63a420a9ee3585f1a07a"
+  },
+  "licenses/llama.cpp-LICENSE.txt": {
+    "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/b13171/LICENSE",
+    "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+  },
+  "licenses/ggml-LICENSE.txt": {
+    "url": "https://raw.githubusercontent.com/ggml-org/ggml/master/LICENSE",
+    "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+  },
+  "licenses/BGE-LICENSE.txt": {
+    "url": "https://raw.githubusercontent.com/FlagOpen/FlagEmbedding/master/LICENSE",
+    "sha256": "587a673933425dbc36ec61268d3b954051b2d3ef3c9b322ede357976055ffdd5"
+  },
+  "licenses/Qwen-LICENSE.txt": {
+    "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/raw/9217f5db79a29953eb74d5343926648285ec7e67/LICENSE",
+    "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
+  },
+  "include/ggml-alloc.h": {
+    "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/b13171/ggml/include/ggml-alloc.h",
+    "sha256": "d114067f9099c4a0e2bbc0625c676d4894d9cf0ea27168ee072c7de0e71bb51d"
+  },
+  "include/ggml-backend.h": {
+    "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/b13171/ggml/include/ggml-backend.h",
+    "sha256": "31879e16308b7894f2156d34d0fb4fbf62e919c11799ebe656e5f9b2d2415052"
+  },
+  "include/ggml-cpp.h": {
+    "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/b13171/ggml/include/ggml-cpp.h",
+    "sha256": "bc15ba002c68685df23faae42df0d2b3d58032011f88b649021ab92485862c72"
+  },
+  "include/ggml-cpu.h": {
+    "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/b13171/ggml/include/ggml-cpu.h",
+    "sha256": "316279e004cdeb8e6ef78599acb602bf79a8abdf897fed9fd1914808c1518c6e"
+  },
+  "include/ggml-opt.h": {
+    "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/b13171/ggml/include/ggml-opt.h",
+    "sha256": "3586de1bc8a934b5c72339e2b6937b0641e8f149b512231e666f67de0736eea2"
+  },
+  "include/ggml.h": {
+    "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/b13171/ggml/include/ggml.h",
+    "sha256": "2c37ae7e63c6b1db28891fea892d5001d24c27b9bc13dfad8b487f3909b2ba35"
+  },
+  "include/gguf.h": {
+    "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/b13171/ggml/include/gguf.h",
+    "sha256": "108cb431b4e2c04e1ff1f1f21a8588a019da7d1f24ceca610d0d1ff0e24769fa"
+  },
+  "include/llama.h": {
+    "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/b13171/include/llama.h",
+    "sha256": "95139e4abb8300c3d2b13b37499a834bf8cf1a3bb00a53b93f133ab48632c8a4"
+  },
+  "bge-small-zh-v1.5-q8_0.gguf": {
+    "url": "https://huggingface.co/CompendiumLabs/bge-small-zh-v1.5-gguf/resolve/5bf683e6a1bd454bbb60ba051088c50731d63fcb/bge-small-zh-v1.5-q8_0.gguf",
+    "sha256": "5a88d266870fbd27c6f329df60de80e2d4cf3bbd5e6f080bd5c1b2e5abb12039"
+  },
+  "qwen2.5-0.5b-instruct-q4_k_m.gguf": {
+    "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/9217f5db79a29953eb74d5343926648285ec7e67/qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"
+  }
+}

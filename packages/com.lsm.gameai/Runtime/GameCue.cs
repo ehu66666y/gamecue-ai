@@ -23,16 +23,26 @@ namespace LSM.GameAI
     }
 
     [Serializable]
+    public sealed class GameRoute
+    {
+        public string id;
+        public string label;
+        public string text;
+    }
+
+    [Serializable]
     public sealed class GameCue
     {
         public string id;
         public string kind;
+        public string language;
         public string persona;
         public string instruction;
         public string context;
         public string input;
         public string fallback;
         public GameOption[] options;
+        public GameRoute[] routes;
         internal bool SelectsOption => kind == GameTask.Choice || kind == GameTask.Intent;
 
         public GameCue Copy()
@@ -48,18 +58,49 @@ namespace LSM.GameAI
                         copy.options[i] = new GameOption { id = option.id, label = option.label };
                 }
             }
+            if (routes != null)
+            {
+                copy.routes = new GameRoute[routes.Length];
+                for (int i = 0; i < routes.Length; i++)
+                {
+                    var route = routes[i];
+                    if (route != null)
+                        copy.routes[i] = new GameRoute { id = route.id, label = route.label, text = route.text };
+                }
+            }
             return copy;
         }
 
         public void Validate()
         {
             Rules.Identifier(id, 64, "id");
+            if (language != null)
+            {
+                Rules.Identifier(language, 35, "language");
+                foreach (string part in language.Split('-'))
+                    if (part.Length == 0 || part.Length > 8 || part.Contains("_") || part.Contains("."))
+                        throw new ArgumentException("Expected a language tag such as en or zh-Hans.");
+            }
             Rules.Field(persona, 384, "persona");
             Rules.Field(instruction, 384, "instruction");
             Rules.Field(context, 4096, "context");
             Rules.Field(input, 1024, "input");
             if (!Rules.PlainLine(fallback, 384))
                 throw new ArgumentException("fallback must be one nonempty plain-text line (max 384).");
+            if (routes != null && routes.Length > 0)
+            {
+                if (SelectsOption || routes.Length < 2 || routes.Length > 8)
+                    throw new ArgumentException("Text cues accept 2 to 8 routes.");
+                var ids = new HashSet<string>(StringComparer.Ordinal);
+                foreach (var route in routes)
+                {
+                    if (route == null) throw new ArgumentException("Missing route.");
+                    Rules.Identifier(route.id, 16, "route.id");
+                    if (!ids.Add(route.id) || !Rules.PlainLine(route.label, 80) ||
+                        !Rules.PlainLine(route.text, 384))
+                        throw new ArgumentException("Duplicate route.id or invalid route.label/route.text.");
+                }
+            }
 
             switch (kind)
             {
