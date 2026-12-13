@@ -240,6 +240,8 @@ func _refresh() -> void:
 func _physics_process(delta: float) -> void:
 	if not ready_room:
 		return
+	if w.current.is_empty() and not turns.composing:
+		turns.prewarm(client)
 	w.step(delta)
 	var prior := camp.path.state
 	camp.advance(delta)
@@ -361,7 +363,7 @@ func _language() -> void:
 
 
 func _exit_tree() -> void:
-	turns.reader.close()
+	turns.close()
 	if is_instance_valid(client):
 		client.cancel_current()
 		client.min_similarity = previous_threshold
@@ -421,6 +423,9 @@ func _test() -> void:
 		await get_tree().process_frame
 	if "--with-encoder" in OS.get_cmdline_user_args():
 		ok = client.bundle_status.state == "ready"
+		turns.prewarm(client)
+		while turns.warming and Time.get_ticks_msec() < deadline:
+			await get_tree().physics_frame
 	for english in [false,true]:
 		if en != english:
 			_language()

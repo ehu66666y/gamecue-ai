@@ -34,8 +34,9 @@ def package_unity(target):
     with target.open("wb") as output, gzip.GzipFile(fileobj=output, mode="wb", mtime=0) as gz:
         with tarfile.open(fileobj=gz, mode="w", format=tarfile.USTAR_FORMAT) as archive:
             examples = GODOT / "data/edge"
-            for path in [*checked_files(PACK), *checked_files(examples)]:
+            for path in [*checked_files(PACK), *checked_files(examples), GODOT / "data/side_dialogue.json"]:
                 relative = (path.relative_to(PACK).as_posix() if path.is_relative_to(PACK)
+                            else "Samples~/Harbor/" + path.name if path.parent == GODOT / "data"
                             else "Samples~/Harbor/Edge/" + path.relative_to(examples).as_posix())
                 entry = tarfile.TarInfo("package/" + relative)
                 data = path.read_bytes()
@@ -44,9 +45,9 @@ def package_unity(target):
                 archive.addfile(entry, io.BytesIO(data))
     with tarfile.open(target) as archive:
         for name in ("package.json", "Runtime/GameAIClient.cs", "Runtime/GameBundle.cs", "Samples~/Harbor/harbor.json",
-                     "Runtime/InteractionSession.cs", "Runtime/Affordances.cs", "Samples~/Harbor/SceneAffordance.cs",
+                     "Runtime/SideDialogue.cs", "Runtime/InteractionSession.cs", "Runtime/Affordances.cs", "Samples~/Harbor/SceneAffordance.cs",
                      "Runtime/Search.cs", "Runtime/Control.cs", "Runtime/ControlPanel.cs", "Runtime/ControlChecks.cs", "Runtime/Media.cs", "Samples~/Harbor/GuideMotor.cs",
-                     "Samples~/Harbor/Edge/control.json", "Samples~/Harbor/Edge/checks.en.json",
+                     "Samples~/Harbor/side_dialogue.json", "Samples~/Harbor/Edge/control.json", "Samples~/Harbor/Edge/checks.en.json",
                      "LICENSE.md", "NOTICE.md", "Samples~/LLMUnity/LLMUnityModel.cs"):
             archive.getmember("package/" + name)
 
@@ -145,6 +146,10 @@ def training_files():
     names = set(locked) | {
         "LICENSE", "NOTICE", "AUTHORS.md", "docs/GODOT-QUICKSTART.md", "docs/SPECIALIZATION.md",
         "docs/BUNDLING.md", "docs/INTERACTION-ROADMAP.md", "docs/VERIFICATION.md",
+        "docs/COMPANIONS.md", "docs/aside-zh.png", "docs/camp-en.png", "benchmarks/TURNS.md",
+        "benchmarks/turns.py", "benchmarks/reader-inputs.json", "benchmarks/turns-inputs.json",
+        "benchmarks/turns-followup.json", "godot/tests/turns_probe.gd", "godot/tests/read_probe.gd",
+        "godot/tests/companions.gd", "packages/com.lsm.gameai/Runtime/SideDialogue.cs",
         "docs/COMMAND-CHECKS.md", "docs/LICENSE-GUIDE.md", "CONTRIBUTING.md", "native/sources.json",
         "packages/com.lsm.gameai/Samples~/Harbor/GuideMotor.cs",
         "packages/com.lsm.gameai/Samples~/Harbor/SceneAffordance.cs",
@@ -193,6 +198,8 @@ def snapshot_files():
         for name in ("complete.json", "frame/decisions.csv", "frame/evaluation.json", "frame/training.json",
                      "relaxed/decisions.csv", "relaxed/evaluation.json"):
             files.add(base + "transfer/" + role + "/" + name)
+    for name in ("first","reused","followup","five-way","five-way-config","binary","budgets","summary"):
+        files.add(f"benchmarks/results/2026-12-13-turns/{name}.json")
     return files
 
 
@@ -248,6 +255,7 @@ def package_benchmarks(target, work):
             raise RuntimeError("Benchmark archive failed its CRC check.")
         archive.extractall(work)
     subprocess.run([sys.executable, "benchmarks/cabin.py", "--check"], cwd=work, check=True)
+    subprocess.run([sys.executable, "benchmarks/turns.py", "--check"], cwd=work, check=True)
     subprocess.run([sys.executable, "benchmarks/render.py", "--check"], cwd=work, check=True)
     subprocess.run([sys.executable, "benchmarks/compare.py", "--check"], cwd=work, check=True)
     subprocess.run([sys.executable, "benchmarks/resource_report.py", "--check"], cwd=work, check=True)

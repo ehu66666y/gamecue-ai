@@ -16,6 +16,16 @@ func run() -> void:
 	while client.bundle_status.state == "warming" and Time.get_ticks_usec()-start<30000000:
 		await process_frame
 	var inputs: Array = JSON.parse_string(FileAccess.get_file_as_string(OS.get_environment("GAMECUE_TURN_CASES")))
+	var warm_us := 0
+	if "--prewarm" in OS.get_cmdline_user_args():
+		var begin := Time.get_ticks_usec()
+		if not host.prewarm(client):
+			quit(2)
+			return
+		while host.warming and Time.get_ticks_usec()-begin < 4000000:
+			await process_frame
+			host.poll()
+		warm_us = Time.get_ticks_usec()-begin
 	var rows := []
 	for test in inputs:
 		var row := {}
@@ -53,6 +63,6 @@ func run() -> void:
 			row = {"us":elapsed,"previousState":old,"actual":actual,"provider":host.source,"worker":worker,
 				"same":w.current.get("token") == original,"state":w.current.state,"effects":w.inventory.size()+int(w.lit)+int(w.body.position.x!=w.HOME)}
 		rows.append(row)
-	host.reader.close()
-	print("GAMECUE_TURNS ",JSON.stringify({"tier":client.bundle_status.tier,"rows":rows}))
+	host.close()
+	print("GAMECUE_TURNS ",JSON.stringify({"tier":client.bundle_status.tier,"rows":rows,"warmUs":warm_us}))
 	quit()

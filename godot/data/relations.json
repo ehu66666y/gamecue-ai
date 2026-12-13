@@ -1,8 +1,8 @@
 {
-  "near":["近","最近","旁边","身边","手边","跟前","nearest","near","closer","closest","beside","next to","by your side","by my side"],
+  "near":["近","最近","旁边","身边","手边","跟前","靠你","靠我","靠他","靠她","靠它","靠小梅","nearer","nearest","near","closer","closest","beside","next to","by your side","by my side"],
   "far":["远","far","furthest","farthest","farther","further"],
-  "actor":["离你","离它","离他","离她","离小梅","离同伴","你身边","你旁边","你手边","你跟前","to you","from you","near you","beside you","by your side","to mei","from mei","to her","to it","your side"],
-  "player":["离我","离玩家","我身边","我旁边","我手边","我跟前","to me","from me","near me","beside me","by my side","to the player","from the player","my side"],
+  "actor":["离你","离它","离他","离她","离小梅","离同伴","你身边","你旁边","你手边","你跟前","靠你","靠他","靠她","靠它","靠小梅","to you","from you","near you","beside you","by your side","to mei","from mei","to her","to it","your side"],
+  "player":["离我","离玩家","我身边","我旁边","我手边","我跟前","靠我","to me","from me","near me","beside me","by my side","to the player","from the player","my side"],
   "effort":["少走","省点路","fewest steps","least walking","shortest walk"],
   "beneficiary":["你少走","让你","帮你","for you","takes you","saves you"],
   "indirect":["省点路","省得你","少走","不用跑","顺手","省力","够得着","顺路","fewest steps","least walking","easiest to reach","shortest walk","at arm's reach","save yourself","within reach"],

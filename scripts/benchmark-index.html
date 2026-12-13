@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>GameCue AI 0.5 preview · Benchmark archive / 端侧实测</title>
+<title>GameCue AI 0.6 preview · Benchmark archive / 端侧实测</title>
 <style>
 * {box-sizing:border-box}
 body {margin:0; background:#fbfaf4; color:#15383a; font:17px/1.65 "Segoe UI","Microsoft YaHei",sans-serif}
@@ -21,11 +21,37 @@ img {width:100%;display:block}
 section,footer {border-top:1px solid #adc6b9;padding-top:1.4em;margin-top:2em}
 footer {font-size:15px;color:#456362}
 code {overflow-wrap:anywhere}
+.pair {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;margin-bottom:1.4rem}
+.pair figure {margin:0}
+.pair figcaption {font-size:1.12rem;font-weight:650;margin-bottom:.7rem}
+.pair b {display:flex;justify-content:space-between;gap:.5em;font-size:.92em}
+.pair i {display:block;background:#dce9e4;height:14px;margin:.35em 0 .7em}
+.pair i::before {content:"";display:block;width:var(--fill);height:100%;background:var(--ink,#147367)}
+small {color:#405d59;line-height:1.45;display:block}
+@media(max-width:785px){.pair {grid-template-columns:1fr}.pair b{flex-wrap:wrap}}
 </style>
 <main>
 <header>
-<p>GAMECUE AI &nbsp; / &nbsp; 0.5 PREVIEW &nbsp; / &nbsp; 2026.12.13</p>
-<h1>Rain House &nbsp;·&nbsp; 雨夜小屋实测</h1>
+<p>GAMECUE AI &nbsp; / &nbsp; 0.6 PREVIEW &nbsp; / &nbsp; 2026.12.13</p>
+<h1>One question later &nbsp;·&nbsp; 聊完早餐，还记得要拿哪把伞吗？</h1>
+<p>All 15 digressions kept the original offer. The first run missed two references and one breakfast question.<br>
+<span lang="zh">15 次岔开话题都保留了原选择。新题首测漏掉两次指代和一次早餐问法。未观察到错误提议或实际执行。</span></p>
+<div class="pair">
+<figure><figcaption>32 utterances / 整句命中</figcaption>
+<b>First exposure · 新题首次 <span>29 / 32</span></b><i style="--fill:90.625%"></i>
+<b>Retest · 修正后同题 <span>32 / 32</span></b><i style="--fill:100%;--ink:#507b89"></i>
+<b>No weights · 同题无模型 <span>24 / 32</span></b><i style="--fill:75%;--ink:#ab6136"></i>
+<small>Replaying the same phrases measures regression. 同题复测不能代表新玩家的准确率。</small></figure>
+<figure><figcaption>KV cache / 二选一打分中位耗时</figcaption>
+<b>Off · 关闭 <span>170.22 ms</span></b><i style="--fill:85.11%;--ink:#ab6136"></i>
+<b>On · 开启 <span>24.95 ms</span></b><i style="--fill:12.475%"></i>
+<small>0–200 ms · CPU × 4 threads · 40 calls each. One cold fill took 170.92 ms. 模型单次打分，不含启动、界面和动画。两种配置各 40 次，缓存组含首次填充。</small>
+</figure></div>
+<nav><a href="benchmarks/TURNS.md">Method / 复测方法</a><a href="benchmarks/results/2026-12-13-turns/summary.json">Metrics / 指标</a>
+<a href="benchmarks/results/2026-12-13-turns/followup.json">Untuned / 首测</a><a href="benchmarks/results/2026-12-13-turns/budgets.json">CPU limits / 分级原始数据</a>
+<a href="docs/COMPANIONS.md">Godot + C# / 接入</a></nav>
+<figure><img src="docs/aside-zh.png" alt="Mei answers a breakfast question while both umbrella choices stay available"><figcaption>Mei waits for a selection. 小梅回答早餐问题后，仍等玩家选伞。</figcaption></figure>
+<h2>0.5 · Rain House &nbsp;·&nbsp; 雨夜小屋实测</h2>
 <p>28 of 32 new requests matched. Two statements about the player’s own plans produced unwanted suggestions. Two commands were missed. The character waited for confirmation.<br>
 <span lang="zh">第二组 32 条口令命中 28 条，其中两次把玩家自己的打算当成了指令，另有两次遗漏。两种模式成绩相同。未确认时没有执行。</span></p>
 <nav><a href="benchmarks/CABIN.md">Protocol / 口径</a>

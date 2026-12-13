@@ -1,5 +1,11 @@
 # GameCue AI
 
+## 0.6 · Conversations / 话题切换
+
+Load the sample `side_dialogue.json` with `JsonUtility.FromJson<DialogueCatalog>`. Keep a `SideDialogue` instance per character. Only complete options can return `choice`. Never pass the reply text back into a controller. Call `Invalidate()` on scene changes.
+
+从 Harbor 示例读取对话表，按角色建立会话。对话和角色控制相互独立。用当前观察重新测量距离，`Pick` 遇到并列会返回空值，交给玩家决定。
+
 ## 0.5 · Dynamic objects / 动态物体
 
 In the Harbor sample add `SceneAffordance` to each interaction point. Provide its ID, verbs, tags, names and wall layers. Filter visibility before calling `InteractionSession.Observe`. Resolve on the game thread with `Affordances.Resolve`. Use `Advance(tick)` every simulation tick. Confirm only after player input. Check `SceneAffordance.Matches` and current permissions in both guards. On arrival call `Settle` with a synchronous callback that checks the actual game effect. Use `Fail` for a blocked path and `Cancel` for manual takeover.

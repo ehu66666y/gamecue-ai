@@ -1,5 +1,11 @@
 # GameCue AI for Godot
 
+## 0.6 · Conversations / 话题切换
+
+Keep one `side_dialogue.gd` instance per actor. Load `side_dialogue.json` from `gamecue_examples/` (addon ZIP) or `data/` (demo). Feed complete utterances to `turn`. Only the host can confirm. Resolve live distances with `spatial_choice.gd`. See `demo/room_turns.gd` in the demo.
+
+每位说话者单独建立会话。选项只匹配完整回答。闲聊记录最多 32 条，默认不留原文。环境变化后调用 `invalidate()`，用新的事实表重新配置。图省事可以从示例工程的 `demo/room_turns.gd` 接入。
+
 ## 0.5 · Dynamic objects / 动态物体
 
 Attach `smart_object.gd` to an interaction point. Assign a unique object ID, public description, names, tags, verbs and an occlusion mask. Sample on the physics step after filtering access. Share one `interaction.gd` ledger per world. Start a new epoch on load. Match a goal with `affordances.gd`, show a preview and verify generation and permission at both confirmation and settlement. Never send hidden objects to search. Use `data/cabin.json` from the sample or `gamecue_examples/cabin.json` from the standalone addon.

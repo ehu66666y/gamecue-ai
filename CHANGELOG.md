@@ -1,5 +1,11 @@
 # 更新记录
 
+## 0.6.0 · Local preview / 本地预览
+
+- Keep a live choice while answering unrelated questions. Add host-local dialogue APIs and distance selection in C# and Godot.
+- Add interruptible delivery, model-assisted interpretation of indirect spatial requests and optional native KV prefix reuse.
+- 新增 42 条开发用例、32 条后续用例、缓存对照、1/2/4 逻辑处理器回放和三种 Windows 本地包。详见[验收边界](docs/FEATURE-AUDIT.md)。
+
 ## [0.5.0](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.5.0) · 2026-12-13
 
 - Add dynamic references, per-actor observations, exclusive claims and verified effects in Godot and C#. Fixed dialogue and action tables remain available.

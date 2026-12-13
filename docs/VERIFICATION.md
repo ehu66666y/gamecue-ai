@@ -1,5 +1,12 @@
 # Verification record / 验收记录
 
+## 0.6.0 · Local preview / 本地预览 · 2026-12-13
+
+- .NET Release built without warnings or errors. All 50 groups passed. Unity 2022.3 managed compilation and Mono checks passed. No Unity editor playtest or mobile test.
+- Godot 4.8 ran the bilingual UI, 237 existing checks, 230 interaction checks and 52 new [companion checks](../godot/tests/companions.gd). The latter include 100 concurrent claimants processed on the game thread and one verified handoff.
+- Windows Full, Fitted Kit and Review passed fresh extraction tests. Review used the Chinese BGE encoder and Qwen2.5-0.5B Q4_K_M. Its isolated verifier reported 1,374 ms on first load, 1,249 ms on cache reuse and 1,304 ms after intentional model-cache damage. These are startup observations from one sequence.
+- [新题首测](../benchmarks/TURNS.md)严格命中 29/32。修正后同题 32/32。仅凭预写逻辑为 24/32。无附加权重时仍可回答预设早餐问题和处理明确指代。参见[接入](COMPANIONS.md)。
+
 ## [0.5.0 · Release / 正式版](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.5.0) · 2026-12-13
 
 Eight packages use the code at [eaecb7c](https://github.com/ehu66666y/gamecue-ai/commit/eaecb7ca0f3f95633820cbf909f5fcff28e67c7b). The source archive adds only release documentation. 8 个验收包对应上述代码，独立源码包只另含三份文档的发布更新。

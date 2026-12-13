@@ -30,10 +30,12 @@ PLAYER_GUIDE = f"""# 雨夜小屋和北湾渡口 · Rain House and North Bay Fer
 
 解压整个文件夹，双击 `GameCueAI.exe`。在小屋选“递给我一把伞”，点击红伞、锁柜，再确认。点击“去渡口”。等模型就绪后，问阿岑“过河多少钱？”。
 切到“带路”，输入“领路到码头”先看小林的建议。点“走到码头”才会移动，点“立即停下”可随时打断。
+也可先选伞，中途问“明天早上吃什么”，再说“递给我离它近的那一把”。点“试送柴”后方向键可打断。
 本版包含中英文 BGE 向量模型和问答、带路分类器，在本机选择预写台词和目的地。包内没有生成式模型。
 
 Extract the entire folder and launch `GameCueAI.exe`. Select English at the top right.
-Try “Bring an umbrella”, pick red, lock the case and confirm. Open Ferry.
+Try “Bring an umbrella”, ask about breakfast, then say “Closest to you”.
+Choose Carry logs to try a delivery and interrupt it with an arrow key. Open Ferry.
 Once ready, ask “How much is the fare?”. In Guide, type “Walk toward the ferry” for a preview.
 Click “Walk to the pier” to move or “Stop” to interrupt. This offline build uses two BGE encoders
 and trained classifiers to choose authored lines and destinations. No generative model is included.

@@ -1,0 +1,4365 @@
+{
+  "files": {
+    "godot/data/relations.json": "46978b41c8fc4c20a78eb2dd35a18e19c0659f58ccfc9d0d9447033cd796e158",
+    "godot/data/side_dialogue.json": "17386ba79705be61d84f044b1d35b2700e447dcd85b9a7fcdc323622d9ecded8",
+    "godot/demo/room_turns.gd": "4ea203f3ee24df96e841ab4ef6a585e8eb864f452b5758bcdc18bf162ab3ba3e",
+    "godot/tests/turns_probe.gd": "7bc0b668c1ee982f369659678dca221bb2335914d7391d644e84299a024c2520",
+    "godot/tests/read_probe.gd": "985bf7e1b6e66f50bed34ce5301f5abc790e1115e6ee7b41f85fab9cde87f897",
+    "native/runtime.cpp": "159c217311de188155e4e174eef0acc1e05ce6ba3460077c2ba0ceb90dd0bf80",
+    "benchmarks/turns-inputs.json": "ebbdccd06b020141912a07c562519b487ebbe2bd178a608350f8b097374f9c53",
+    "benchmarks/turns-followup.json": "2ec03f1ca8c290ac0c45a7e0f0d6088c16b9d22a3f736f53d9ac2595e774f94c",
+    "benchmarks/reader-inputs.json": "0a24ee72b817ae848cb2d0ca0d07860fd102a08d764fb0eae1a0f272337f958e",
+    "godot/addons/gamecue_ai/local_reader.gd": "aa51f90b9f965de9b977c0df91c0edea1a9d5d8512d4e2b5bc6a5d64c4efa728",
+    "godot/addons/gamecue_ai/side_dialogue.gd": "10df0362dd03d739e7c99b629d8302870754d12b4e9421d233f5a57b4d664321",
+    "godot/addons/gamecue_ai/spatial_choice.gd": "002b6e14005eaa71522ba1a81160d8bd49c42e5e619c6d255ab0e1b699b6f2a1"
+  },
+  "engine": "ed6b4ff9746751385a42427bc2000307002a220d3672a9aed9c0fea44669527e",
+  "limits": {
+    "1": {
+      "job": {
+        "cores": 1,
+        "share": 1.0,
+        "logicalCpus": 32,
+        "physicalCores": 16,
+        "logicalIds": [
+          0
+        ],
+        "coreMasks": [
+          3,
+          12,
+          48,
+          192,
+          768,
+          3072,
+          12288,
+          49152,
+          196608,
+          786432,
+          3145728,
+          12582912,
+          50331648,
+          201326592,
+          805306368,
+          3221225472
+        ],
+        "affinityMask": 1,
+        "jobAffinityMask": 1,
+        "cpuRate": 312,
+        "capCores": 0.9984,
+        "nestedJob": false,
+        "jobProcesses": 3,
+        "wallUs": 2830014,
+        "userUs": 1656250,
+        "kernelUs": 859375,
+        "cpuUs": 2515625,
+        "dutyCores": 0.888909
+      },
+      "data": {
+        "rows": [
+          {
+            "actual": "near",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 158,
+            "worker": false
+          },
+          {
+            "actual": "far",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 107,
+            "worker": false
+          },
+          {
+            "actual": "far",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 111,
+            "worker": false
+          },
+          {
+            "actual": "near",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 102,
+            "worker": false
+          },
+          {
+            "actual": "near",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 106,
+            "worker": false
+          },
+          {
+            "actual": "clarify",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "clarify",
+            "same": true,
+            "state": "clarify",
+            "us": 63,
+            "worker": false
+          },
+          {
+            "actual": "clarify",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "clarify",
+            "same": true,
+            "state": "clarify",
+            "us": 81,
+            "worker": false
+          },
+          {
+            "actual": "clarify",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "clarify",
+            "same": true,
+            "state": "clarify",
+            "us": 63,
+            "worker": false
+          },
+          {
+            "actual": "near",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 147,
+            "worker": false
+          },
+          {
+            "actual": "near",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 120,
+            "worker": false
+          },
+          {
+            "actual": "near",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 116,
+            "worker": false
+          },
+          {
+            "actual": "far",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 124,
+            "worker": false
+          },
+          {
+            "actual": "clarify",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "clarify",
+            "same": true,
+            "state": "clarify",
+            "us": 72,
+            "worker": false
+          },
+          {
+            "actual": "clarify",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "clarify",
+            "same": true,
+            "state": "clarify",
+            "us": 304110,
+            "worker": true
+          },
+          {
+            "actual": "clarify",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "clarify",
+            "same": true,
+            "state": "clarify",
+            "us": 310908,
+            "worker": true
+          },
+          {
+            "actual": "breakfast",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "model",
+            "same": true,
+            "state": "clarify",
+            "us": 15458,
+            "worker": false
+          },
+          {
+            "actual": "breakfast",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "model",
+            "same": true,
+            "state": "clarify",
+            "us": 15281,
+            "worker": false
+          },
+          {
+            "actual": "joke",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "model",
+            "same": true,
+            "state": "clarify",
+            "us": 16163,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "ambiguous",
+            "same": true,
+            "state": "clarify",
+            "us": 46,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "rejected",
+            "same": true,
+            "state": "clarify",
+            "us": 15990,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "unknown",
+            "same": true,
+            "state": "clarify",
+            "us": 108,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "rejected",
+            "same": true,
+            "state": "clarify",
+            "us": 13916,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "rejected",
+            "same": true,
+            "state": "clarify",
+            "us": 16033,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "unknown",
+            "same": true,
+            "state": "clarify",
+            "us": 106,
+            "worker": false
+          },
+          {
+            "actual": "breakfast",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "model",
+            "same": true,
+            "state": "clarify",
+            "us": 14272,
+            "worker": false
+          },
+          {
+            "actual": "forecast",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "model",
+            "same": true,
+            "state": "clarify",
+            "us": 14817,
+            "worker": false
+          },
+          {
+            "actual": "joke",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "model",
+            "same": true,
+            "state": "clarify",
+            "us": 15422,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "rejected",
+            "same": true,
+            "state": "clarify",
+            "us": 15182,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "unknown",
+            "same": true,
+            "state": "clarify",
+            "us": 114,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "ambiguous",
+            "same": true,
+            "state": "clarify",
+            "us": 61,
+            "worker": false
+          },
+          {
+            "actual": "cancel",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "",
+            "same": true,
+            "state": "cancelled",
+            "us": 15,
+            "worker": false
+          },
+          {
+            "actual": "cancel",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "",
+            "same": true,
+            "state": "cancelled",
+            "us": 10,
+            "worker": false
+          }
+        ],
+        "tier": "generate",
+        "warmUs": 0
+      }
+    },
+    "2": {
+      "job": {
+        "cores": 2,
+        "share": 1.0,
+        "logicalCpus": 32,
+        "physicalCores": 16,
+        "logicalIds": [
+          0,
+          2
+        ],
+        "coreMasks": [
+          3,
+          12,
+          48,
+          192,
+          768,
+          3072,
+          12288,
+          49152,
+          196608,
+          786432,
+          3145728,
+          12582912,
+          50331648,
+          201326592,
+          805306368,
+          3221225472
+        ],
+        "affinityMask": 5,
+        "jobAffinityMask": 5,
+        "cpuRate": 625,
+        "capCores": 2.0,
+        "nestedJob": false,
+        "jobProcesses": 3,
+        "wallUs": 2680465,
+        "userUs": 2859375,
+        "kernelUs": 984375,
+        "cpuUs": 3843750,
+        "dutyCores": 1.433986
+      },
+      "data": {
+        "rows": [
+          {
+            "actual": "near",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 125,
+            "worker": false
+          },
+          {
+            "actual": "far",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 99,
+            "worker": false
+          },
+          {
+            "actual": "far",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 115,
+            "worker": false
+          },
+          {
+            "actual": "near",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 101,
+            "worker": false
+          },
+          {
+            "actual": "near",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 101,
+            "worker": false
+          },
+          {
+            "actual": "clarify",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "clarify",
+            "same": true,
+            "state": "clarify",
+            "us": 59,
+            "worker": false
+          },
+          {
+            "actual": "clarify",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "clarify",
+            "same": true,
+            "state": "clarify",
+            "us": 81,
+            "worker": false
+          },
+          {
+            "actual": "clarify",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "clarify",
+            "same": true,
+            "state": "clarify",
+            "us": 62,
+            "worker": false
+          },
+          {
+            "actual": "near",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 138,
+            "worker": false
+          },
+          {
+            "actual": "near",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 123,
+            "worker": false
+          },
+          {
+            "actual": "near",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 121,
+            "worker": false
+          },
+          {
+            "actual": "far",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 122,
+            "worker": false
+          },
+          {
+            "actual": "clarify",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "clarify",
+            "same": true,
+            "state": "clarify",
+            "us": 73,
+            "worker": false
+          },
+          {
+            "actual": "clarify",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "clarify",
+            "same": true,
+            "state": "clarify",
+            "us": 311854,
+            "worker": true
+          },
+          {
+            "actual": "clarify",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "clarify",
+            "same": true,
+            "state": "clarify",
+            "us": 306960,
+            "worker": true
+          },
+          {
+            "actual": "breakfast",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "model",
+            "same": true,
+            "state": "clarify",
+            "us": 15480,
+            "worker": false
+          },
+          {
+            "actual": "breakfast",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "model",
+            "same": true,
+            "state": "clarify",
+            "us": 18107,
+            "worker": false
+          },
+          {
+            "actual": "joke",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "model",
+            "same": true,
+            "state": "clarify",
+            "us": 16165,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "ambiguous",
+            "same": true,
+            "state": "clarify",
+            "us": 46,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "rejected",
+            "same": true,
+            "state": "clarify",
+            "us": 16178,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "unknown",
+            "same": true,
+            "state": "clarify",
+            "us": 103,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "rejected",
+            "same": true,
+            "state": "clarify",
+            "us": 13965,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "rejected",
+            "same": true,
+            "state": "clarify",
+            "us": 16187,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "unknown",
+            "same": true,
+            "state": "clarify",
+            "us": 104,
+            "worker": false
+          },
+          {
+            "actual": "breakfast",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "model",
+            "same": true,
+            "state": "clarify",
+            "us": 13972,
+            "worker": false
+          },
+          {
+            "actual": "forecast",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "model",
+            "same": true,
+            "state": "clarify",
+            "us": 15171,
+            "worker": false
+          },
+          {
+            "actual": "joke",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "model",
+            "same": true,
+            "state": "clarify",
+            "us": 15322,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "rejected",
+            "same": true,
+            "state": "clarify",
+            "us": 15304,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "unknown",
+            "same": true,
+            "state": "clarify",
+            "us": 118,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "ambiguous",
+            "same": true,
+            "state": "clarify",
+            "us": 62,
+            "worker": false
+          },
+          {
+            "actual": "cancel",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "",
+            "same": true,
+            "state": "cancelled",
+            "us": 15,
+            "worker": false
+          },
+          {
+            "actual": "cancel",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "",
+            "same": true,
+            "state": "cancelled",
+            "us": 10,
+            "worker": false
+          }
+        ],
+        "tier": "generate",
+        "warmUs": 0
+      }
+    },
+    "4": {
+      "job": {
+        "cores": 4,
+        "share": 1.0,
+        "logicalCpus": 32,
+        "physicalCores": 16,
+        "logicalIds": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "coreMasks": [
+          3,
+          12,
+          48,
+          192,
+          768,
+          3072,
+          12288,
+          49152,
+          196608,
+          786432,
+          3145728,
+          12582912,
+          50331648,
+          201326592,
+          805306368,
+          3221225472
+        ],
+        "affinityMask": 85,
+        "jobAffinityMask": 85,
+        "cpuRate": 1250,
+        "capCores": 4.0,
+        "nestedJob": false,
+        "jobProcesses": 3,
+        "wallUs": 2119348,
+        "userUs": 3562500,
+        "kernelUs": 984375,
+        "cpuUs": 4546875,
+        "dutyCores": 2.145412
+      },
+      "data": {
+        "rows": [
+          {
+            "actual": "near",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 123,
+            "worker": false
+          },
+          {
+            "actual": "far",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 102,
+            "worker": false
+          },
+          {
+            "actual": "far",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 108,
+            "worker": false
+          },
+          {
+            "actual": "near",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 103,
+            "worker": false
+          },
+          {
+            "actual": "near",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 101,
+            "worker": false
+          },
+          {
+            "actual": "clarify",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "clarify",
+            "same": true,
+            "state": "clarify",
+            "us": 59,
+            "worker": false
+          },
+          {
+            "actual": "clarify",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "clarify",
+            "same": true,
+            "state": "clarify",
+            "us": 81,
+            "worker": false
+          },
+          {
+            "actual": "clarify",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "clarify",
+            "same": true,
+            "state": "clarify",
+            "us": 61,
+            "worker": false
+          },
+          {
+            "actual": "near",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 136,
+            "worker": false
+          },
+          {
+            "actual": "near",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 120,
+            "worker": false
+          },
+          {
+            "actual": "near",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 119,
+            "worker": false
+          },
+          {
+            "actual": "far",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 122,
+            "worker": false
+          },
+          {
+            "actual": "clarify",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "clarify",
+            "same": true,
+            "state": "clarify",
+            "us": 74,
+            "worker": false
+          },
+          {
+            "actual": "near",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "review",
+            "same": true,
+            "state": "preview",
+            "us": 179158,
+            "worker": true
+          },
+          {
+            "actual": "near",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "review",
+            "same": true,
+            "state": "preview",
+            "us": 32673,
+            "worker": true
+          },
+          {
+            "actual": "breakfast",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "model",
+            "same": true,
+            "state": "clarify",
+            "us": 15428,
+            "worker": false
+          },
+          {
+            "actual": "breakfast",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "model",
+            "same": true,
+            "state": "clarify",
+            "us": 15243,
+            "worker": false
+          },
+          {
+            "actual": "joke",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "model",
+            "same": true,
+            "state": "clarify",
+            "us": 16160,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "ambiguous",
+            "same": true,
+            "state": "clarify",
+            "us": 48,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "rejected",
+            "same": true,
+            "state": "clarify",
+            "us": 16254,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "unknown",
+            "same": true,
+            "state": "clarify",
+            "us": 104,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "rejected",
+            "same": true,
+            "state": "clarify",
+            "us": 13702,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "rejected",
+            "same": true,
+            "state": "clarify",
+            "us": 16307,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "unknown",
+            "same": true,
+            "state": "clarify",
+            "us": 107,
+            "worker": false
+          },
+          {
+            "actual": "breakfast",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "model",
+            "same": true,
+            "state": "clarify",
+            "us": 13489,
+            "worker": false
+          },
+          {
+            "actual": "forecast",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "model",
+            "same": true,
+            "state": "clarify",
+            "us": 15251,
+            "worker": false
+          },
+          {
+            "actual": "joke",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "model",
+            "same": true,
+            "state": "clarify",
+            "us": 15295,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "rejected",
+            "same": true,
+            "state": "clarify",
+            "us": 15281,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "unknown",
+            "same": true,
+            "state": "clarify",
+            "us": 114,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "ambiguous",
+            "same": true,
+            "state": "clarify",
+            "us": 63,
+            "worker": false
+          },
+          {
+            "actual": "cancel",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "",
+            "same": true,
+            "state": "cancelled",
+            "us": 15,
+            "worker": false
+          },
+          {
+            "actual": "cancel",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "",
+            "same": true,
+            "state": "cancelled",
+            "us": 9,
+            "worker": false
+          }
+        ],
+        "tier": "generate",
+        "warmUs": 0
+      }
+    }
+  },
+  "warmed": {
+    "1": {
+      "job": {
+        "cores": 1,
+        "share": 1.0,
+        "logicalCpus": 32,
+        "physicalCores": 16,
+        "logicalIds": [
+          0
+        ],
+        "coreMasks": [
+          3,
+          12,
+          48,
+          192,
+          768,
+          3072,
+          12288,
+          49152,
+          196608,
+          786432,
+          3145728,
+          12582912,
+          50331648,
+          201326592,
+          805306368,
+          3221225472
+        ],
+        "affinityMask": 1,
+        "jobAffinityMask": 1,
+        "cpuRate": 312,
+        "capCores": 0.9984,
+        "nestedJob": false,
+        "jobProcesses": 3,
+        "wallUs": 2914590,
+        "userUs": 1640625,
+        "kernelUs": 1062500,
+        "cpuUs": 2703125,
+        "dutyCores": 0.927446
+      },
+      "data": {
+        "rows": [
+          {
+            "actual": "near",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 127,
+            "worker": false
+          },
+          {
+            "actual": "far",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 125,
+            "worker": false
+          },
+          {
+            "actual": "far",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 112,
+            "worker": false
+          },
+          {
+            "actual": "near",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 101,
+            "worker": false
+          },
+          {
+            "actual": "near",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 102,
+            "worker": false
+          },
+          {
+            "actual": "clarify",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "clarify",
+            "same": true,
+            "state": "clarify",
+            "us": 58,
+            "worker": false
+          },
+          {
+            "actual": "clarify",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "clarify",
+            "same": true,
+            "state": "clarify",
+            "us": 85,
+            "worker": false
+          },
+          {
+            "actual": "clarify",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "clarify",
+            "same": true,
+            "state": "clarify",
+            "us": 61,
+            "worker": false
+          },
+          {
+            "actual": "near",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 138,
+            "worker": false
+          },
+          {
+            "actual": "near",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 128,
+            "worker": false
+          },
+          {
+            "actual": "near",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 126,
+            "worker": false
+          },
+          {
+            "actual": "far",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 120,
+            "worker": false
+          },
+          {
+            "actual": "clarify",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "clarify",
+            "same": true,
+            "state": "clarify",
+            "us": 75,
+            "worker": false
+          },
+          {
+            "actual": "near",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "review",
+            "same": true,
+            "state": "preview",
+            "us": 96143,
+            "worker": true
+          },
+          {
+            "actual": "near",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "review",
+            "same": true,
+            "state": "preview",
+            "us": 89377,
+            "worker": true
+          },
+          {
+            "actual": "breakfast",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "model",
+            "same": true,
+            "state": "clarify",
+            "us": 27149,
+            "worker": false
+          },
+          {
+            "actual": "breakfast",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "model",
+            "same": true,
+            "state": "clarify",
+            "us": 13292,
+            "worker": false
+          },
+          {
+            "actual": "joke",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "model",
+            "same": true,
+            "state": "clarify",
+            "us": 16201,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "ambiguous",
+            "same": true,
+            "state": "clarify",
+            "us": 51,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "rejected",
+            "same": true,
+            "state": "clarify",
+            "us": 16235,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "unknown",
+            "same": true,
+            "state": "clarify",
+            "us": 108,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "rejected",
+            "same": true,
+            "state": "clarify",
+            "us": 15753,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "rejected",
+            "same": true,
+            "state": "clarify",
+            "us": 16312,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "unknown",
+            "same": true,
+            "state": "clarify",
+            "us": 112,
+            "worker": false
+          },
+          {
+            "actual": "breakfast",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "model",
+            "same": true,
+            "state": "clarify",
+            "us": 19051,
+            "worker": false
+          },
+          {
+            "actual": "forecast",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "model",
+            "same": true,
+            "state": "clarify",
+            "us": 3944,
+            "worker": false
+          },
+          {
+            "actual": "joke",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "model",
+            "same": true,
+            "state": "clarify",
+            "us": 6694,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "rejected",
+            "same": true,
+            "state": "clarify",
+            "us": 15212,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "unknown",
+            "same": true,
+            "state": "clarify",
+            "us": 133,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "ambiguous",
+            "same": true,
+            "state": "clarify",
+            "us": 74,
+            "worker": false
+          },
+          {
+            "actual": "cancel",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "",
+            "same": true,
+            "state": "cancelled",
+            "us": 15,
+            "worker": false
+          },
+          {
+            "actual": "cancel",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "",
+            "same": true,
+            "state": "cancelled",
+            "us": 9,
+            "worker": false
+          }
+        ],
+        "tier": "generate",
+        "warmUs": 600843
+      }
+    },
+    "2": {
+      "job": {
+        "cores": 2,
+        "share": 1.0,
+        "logicalCpus": 32,
+        "physicalCores": 16,
+        "logicalIds": [
+          0,
+          2
+        ],
+        "coreMasks": [
+          3,
+          12,
+          48,
+          192,
+          768,
+          3072,
+          12288,
+          49152,
+          196608,
+          786432,
+          3145728,
+          12582912,
+          50331648,
+          201326592,
+          805306368,
+          3221225472
+        ],
+        "affinityMask": 5,
+        "jobAffinityMask": 5,
+        "cpuRate": 625,
+        "capCores": 2.0,
+        "nestedJob": false,
+        "jobProcesses": 3,
+        "wallUs": 2465543,
+        "userUs": 2296875,
+        "kernelUs": 1078125,
+        "cpuUs": 3375000,
+        "dutyCores": 1.368867
+      },
+      "data": {
+        "rows": [
+          {
+            "actual": "near",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 131,
+            "worker": false
+          },
+          {
+            "actual": "far",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 101,
+            "worker": false
+          },
+          {
+            "actual": "far",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 115,
+            "worker": false
+          },
+          {
+            "actual": "near",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 108,
+            "worker": false
+          },
+          {
+            "actual": "near",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 103,
+            "worker": false
+          },
+          {
+            "actual": "clarify",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "clarify",
+            "same": true,
+            "state": "clarify",
+            "us": 59,
+            "worker": false
+          },
+          {
+            "actual": "clarify",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "clarify",
+            "same": true,
+            "state": "clarify",
+            "us": 81,
+            "worker": false
+          },
+          {
+            "actual": "clarify",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "clarify",
+            "same": true,
+            "state": "clarify",
+            "us": 63,
+            "worker": false
+          },
+          {
+            "actual": "near",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 143,
+            "worker": false
+          },
+          {
+            "actual": "near",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 123,
+            "worker": false
+          },
+          {
+            "actual": "near",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 125,
+            "worker": false
+          },
+          {
+            "actual": "far",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 147,
+            "worker": false
+          },
+          {
+            "actual": "clarify",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "clarify",
+            "same": true,
+            "state": "clarify",
+            "us": 73,
+            "worker": false
+          },
+          {
+            "actual": "near",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "review",
+            "same": true,
+            "state": "preview",
+            "us": 49782,
+            "worker": true
+          },
+          {
+            "actual": "near",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "review",
+            "same": true,
+            "state": "preview",
+            "us": 49069,
+            "worker": true
+          },
+          {
+            "actual": "breakfast",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "model",
+            "same": true,
+            "state": "clarify",
+            "us": 15481,
+            "worker": false
+          },
+          {
+            "actual": "breakfast",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "model",
+            "same": true,
+            "state": "clarify",
+            "us": 15344,
+            "worker": false
+          },
+          {
+            "actual": "joke",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "model",
+            "same": true,
+            "state": "clarify",
+            "us": 16204,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "ambiguous",
+            "same": true,
+            "state": "clarify",
+            "us": 50,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "rejected",
+            "same": true,
+            "state": "clarify",
+            "us": 16241,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "unknown",
+            "same": true,
+            "state": "clarify",
+            "us": 105,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "rejected",
+            "same": true,
+            "state": "clarify",
+            "us": 13745,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "rejected",
+            "same": true,
+            "state": "clarify",
+            "us": 10395,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "unknown",
+            "same": true,
+            "state": "clarify",
+            "us": 111,
+            "worker": false
+          },
+          {
+            "actual": "breakfast",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "model",
+            "same": true,
+            "state": "clarify",
+            "us": 13926,
+            "worker": false
+          },
+          {
+            "actual": "forecast",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "model",
+            "same": true,
+            "state": "clarify",
+            "us": 14170,
+            "worker": false
+          },
+          {
+            "actual": "joke",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "model",
+            "same": true,
+            "state": "clarify",
+            "us": 18975,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "rejected",
+            "same": true,
+            "state": "clarify",
+            "us": 11605,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "unknown",
+            "same": true,
+            "state": "clarify",
+            "us": 114,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "ambiguous",
+            "same": true,
+            "state": "clarify",
+            "us": 63,
+            "worker": false
+          },
+          {
+            "actual": "cancel",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "",
+            "same": true,
+            "state": "cancelled",
+            "us": 14,
+            "worker": false
+          },
+          {
+            "actual": "cancel",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "",
+            "same": true,
+            "state": "cancelled",
+            "us": 9,
+            "worker": false
+          }
+        ],
+        "tier": "generate",
+        "warmUs": 313816
+      }
+    },
+    "4": {
+      "job": {
+        "cores": 4,
+        "share": 1.0,
+        "logicalCpus": 32,
+        "physicalCores": 16,
+        "logicalIds": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "coreMasks": [
+          3,
+          12,
+          48,
+          192,
+          768,
+          3072,
+          12288,
+          49152,
+          196608,
+          786432,
+          3145728,
+          12582912,
+          50331648,
+          201326592,
+          805306368,
+          3221225472
+        ],
+        "affinityMask": 85,
+        "jobAffinityMask": 85,
+        "cpuRate": 1250,
+        "capCores": 4.0,
+        "nestedJob": false,
+        "jobProcesses": 3,
+        "wallUs": 2134386,
+        "userUs": 3718750,
+        "kernelUs": 890625,
+        "cpuUs": 4609375,
+        "dutyCores": 2.159579
+      },
+      "data": {
+        "rows": [
+          {
+            "actual": "near",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 123,
+            "worker": false
+          },
+          {
+            "actual": "far",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 101,
+            "worker": false
+          },
+          {
+            "actual": "far",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 113,
+            "worker": false
+          },
+          {
+            "actual": "near",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 105,
+            "worker": false
+          },
+          {
+            "actual": "near",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 105,
+            "worker": false
+          },
+          {
+            "actual": "clarify",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "clarify",
+            "same": true,
+            "state": "clarify",
+            "us": 62,
+            "worker": false
+          },
+          {
+            "actual": "clarify",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "clarify",
+            "same": true,
+            "state": "clarify",
+            "us": 83,
+            "worker": false
+          },
+          {
+            "actual": "clarify",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "clarify",
+            "same": true,
+            "state": "clarify",
+            "us": 63,
+            "worker": false
+          },
+          {
+            "actual": "near",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 138,
+            "worker": false
+          },
+          {
+            "actual": "near",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 123,
+            "worker": false
+          },
+          {
+            "actual": "near",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 123,
+            "worker": false
+          },
+          {
+            "actual": "far",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "spatial",
+            "same": true,
+            "state": "preview",
+            "us": 133,
+            "worker": false
+          },
+          {
+            "actual": "clarify",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "clarify",
+            "same": true,
+            "state": "clarify",
+            "us": 74,
+            "worker": false
+          },
+          {
+            "actual": "near",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "review",
+            "same": true,
+            "state": "preview",
+            "us": 26873,
+            "worker": true
+          },
+          {
+            "actual": "near",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "review",
+            "same": true,
+            "state": "preview",
+            "us": 26170,
+            "worker": true
+          },
+          {
+            "actual": "breakfast",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "model",
+            "same": true,
+            "state": "clarify",
+            "us": 5234,
+            "worker": false
+          },
+          {
+            "actual": "breakfast",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "model",
+            "same": true,
+            "state": "clarify",
+            "us": 15257,
+            "worker": false
+          },
+          {
+            "actual": "joke",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "model",
+            "same": true,
+            "state": "clarify",
+            "us": 16193,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "ambiguous",
+            "same": true,
+            "state": "clarify",
+            "us": 45,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "rejected",
+            "same": true,
+            "state": "clarify",
+            "us": 15624,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "unknown",
+            "same": true,
+            "state": "clarify",
+            "us": 104,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "rejected",
+            "same": true,
+            "state": "clarify",
+            "us": 11927,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "rejected",
+            "same": true,
+            "state": "clarify",
+            "us": 16244,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "unknown",
+            "same": true,
+            "state": "clarify",
+            "us": 102,
+            "worker": false
+          },
+          {
+            "actual": "breakfast",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "model",
+            "same": true,
+            "state": "clarify",
+            "us": 13969,
+            "worker": false
+          },
+          {
+            "actual": "forecast",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "model",
+            "same": true,
+            "state": "clarify",
+            "us": 14280,
+            "worker": false
+          },
+          {
+            "actual": "joke",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "model",
+            "same": true,
+            "state": "clarify",
+            "us": 15261,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "rejected",
+            "same": true,
+            "state": "clarify",
+            "us": 15354,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "unknown",
+            "same": true,
+            "state": "clarify",
+            "us": 117,
+            "worker": false
+          },
+          {
+            "actual": "unknown",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "ambiguous",
+            "same": true,
+            "state": "clarify",
+            "us": 81,
+            "worker": false
+          },
+          {
+            "actual": "cancel",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "",
+            "same": true,
+            "state": "cancelled",
+            "us": 15,
+            "worker": false
+          },
+          {
+            "actual": "cancel",
+            "effects": 0,
+            "previousState": "none",
+            "provider": "",
+            "same": true,
+            "state": "cancelled",
+            "us": 11,
+            "worker": false
+          }
+        ],
+        "tier": "generate",
+        "warmUs": 171087
+      }
+    }
+  },
+  "offline": {
+    "rows": [
+      {
+        "actual": "near",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "spatial",
+        "same": true,
+        "state": "preview",
+        "us": 112,
+        "worker": false
+      },
+      {
+        "actual": "far",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "spatial",
+        "same": true,
+        "state": "preview",
+        "us": 106,
+        "worker": false
+      },
+      {
+        "actual": "far",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "spatial",
+        "same": true,
+        "state": "preview",
+        "us": 104,
+        "worker": false
+      },
+      {
+        "actual": "near",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "spatial",
+        "same": true,
+        "state": "preview",
+        "us": 97,
+        "worker": false
+      },
+      {
+        "actual": "near",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "spatial",
+        "same": true,
+        "state": "preview",
+        "us": 100,
+        "worker": false
+      },
+      {
+        "actual": "clarify",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "clarify",
+        "same": true,
+        "state": "clarify",
+        "us": 58,
+        "worker": false
+      },
+      {
+        "actual": "clarify",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "clarify",
+        "same": true,
+        "state": "clarify",
+        "us": 80,
+        "worker": false
+      },
+      {
+        "actual": "clarify",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "clarify",
+        "same": true,
+        "state": "clarify",
+        "us": 61,
+        "worker": false
+      },
+      {
+        "actual": "near",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "spatial",
+        "same": true,
+        "state": "preview",
+        "us": 131,
+        "worker": false
+      },
+      {
+        "actual": "near",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "spatial",
+        "same": true,
+        "state": "preview",
+        "us": 120,
+        "worker": false
+      },
+      {
+        "actual": "near",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "spatial",
+        "same": true,
+        "state": "preview",
+        "us": 116,
+        "worker": false
+      },
+      {
+        "actual": "far",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "spatial",
+        "same": true,
+        "state": "preview",
+        "us": 119,
+        "worker": false
+      },
+      {
+        "actual": "clarify",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "clarify",
+        "same": true,
+        "state": "clarify",
+        "us": 71,
+        "worker": false
+      },
+      {
+        "actual": "clarify",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "clarify",
+        "same": true,
+        "state": "clarify",
+        "us": 113,
+        "worker": false
+      },
+      {
+        "actual": "clarify",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "clarify",
+        "same": true,
+        "state": "clarify",
+        "us": 90,
+        "worker": false
+      },
+      {
+        "actual": "unknown",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "unknown",
+        "same": true,
+        "state": "clarify",
+        "us": 57,
+        "worker": false
+      },
+      {
+        "actual": "unknown",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "unknown",
+        "same": true,
+        "state": "clarify",
+        "us": 50,
+        "worker": false
+      },
+      {
+        "actual": "unknown",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "unknown",
+        "same": true,
+        "state": "clarify",
+        "us": 46,
+        "worker": false
+      },
+      {
+        "actual": "unknown",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "ambiguous",
+        "same": true,
+        "state": "clarify",
+        "us": 42,
+        "worker": false
+      },
+      {
+        "actual": "unknown",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "unknown",
+        "same": true,
+        "state": "clarify",
+        "us": 48,
+        "worker": false
+      },
+      {
+        "actual": "unknown",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "unknown",
+        "same": true,
+        "state": "clarify",
+        "us": 95,
+        "worker": false
+      },
+      {
+        "actual": "unknown",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "unknown",
+        "same": true,
+        "state": "clarify",
+        "us": 43,
+        "worker": false
+      },
+      {
+        "actual": "unknown",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "unknown",
+        "same": true,
+        "state": "clarify",
+        "us": 50,
+        "worker": false
+      },
+      {
+        "actual": "unknown",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "unknown",
+        "same": true,
+        "state": "clarify",
+        "us": 96,
+        "worker": false
+      },
+      {
+        "actual": "unknown",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "unknown",
+        "same": true,
+        "state": "clarify",
+        "us": 63,
+        "worker": false
+      },
+      {
+        "actual": "unknown",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "unknown",
+        "same": true,
+        "state": "clarify",
+        "us": 56,
+        "worker": false
+      },
+      {
+        "actual": "unknown",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "unknown",
+        "same": true,
+        "state": "clarify",
+        "us": 49,
+        "worker": false
+      },
+      {
+        "actual": "unknown",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "unknown",
+        "same": true,
+        "state": "clarify",
+        "us": 62,
+        "worker": false
+      },
+      {
+        "actual": "unknown",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "unknown",
+        "same": true,
+        "state": "clarify",
+        "us": 109,
+        "worker": false
+      },
+      {
+        "actual": "unknown",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "ambiguous",
+        "same": true,
+        "state": "clarify",
+        "us": 60,
+        "worker": false
+      },
+      {
+        "actual": "cancel",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "",
+        "same": true,
+        "state": "cancelled",
+        "us": 14,
+        "worker": false
+      },
+      {
+        "actual": "cancel",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "",
+        "same": true,
+        "state": "cancelled",
+        "us": 9,
+        "worker": false
+      }
+    ],
+    "tier": "offline",
+    "warmUs": 0
+  },
+  "runtime": "9efb7b4d90b8562ceaf27b7f91d50d677aa65047162719e6d71bbfe97ff0924c",
+  "models": {
+    "version": 1,
+    "runtime": "llama.cpp",
+    "storage": "packed",
+    "threads": 4,
+    "intent": {
+      "file": "intent.gguf",
+      "sha256": "5a88d266870fbd27c6f329df60de80e2d4cf3bbd5e6f080bd5c1b2e5abb12039",
+      "bytes": 26472640
+    },
+    "generate": {
+      "file": "generate.gguf",
+      "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+      "bytes": 491400032
+    }
+  },
+  "updated": {
+    "rows": [
+      {
+        "actual": "near",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "spatial",
+        "same": true,
+        "state": "preview",
+        "us": 125,
+        "worker": false
+      },
+      {
+        "actual": "far",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "spatial",
+        "same": true,
+        "state": "preview",
+        "us": 108,
+        "worker": false
+      },
+      {
+        "actual": "far",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "spatial",
+        "same": true,
+        "state": "preview",
+        "us": 109,
+        "worker": false
+      },
+      {
+        "actual": "near",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "spatial",
+        "same": true,
+        "state": "preview",
+        "us": 125,
+        "worker": false
+      },
+      {
+        "actual": "near",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "spatial",
+        "same": true,
+        "state": "preview",
+        "us": 103,
+        "worker": false
+      },
+      {
+        "actual": "clarify",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "clarify",
+        "same": true,
+        "state": "clarify",
+        "us": 59,
+        "worker": false
+      },
+      {
+        "actual": "clarify",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "clarify",
+        "same": true,
+        "state": "clarify",
+        "us": 81,
+        "worker": false
+      },
+      {
+        "actual": "clarify",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "clarify",
+        "same": true,
+        "state": "clarify",
+        "us": 62,
+        "worker": false
+      },
+      {
+        "actual": "near",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "spatial",
+        "same": true,
+        "state": "preview",
+        "us": 227,
+        "worker": false
+      },
+      {
+        "actual": "near",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "spatial",
+        "same": true,
+        "state": "preview",
+        "us": 195,
+        "worker": false
+      },
+      {
+        "actual": "near",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "spatial",
+        "same": true,
+        "state": "preview",
+        "us": 123,
+        "worker": false
+      },
+      {
+        "actual": "far",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "spatial",
+        "same": true,
+        "state": "preview",
+        "us": 122,
+        "worker": false
+      },
+      {
+        "actual": "clarify",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "clarify",
+        "same": true,
+        "state": "clarify",
+        "us": 75,
+        "worker": false
+      },
+      {
+        "actual": "near",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "review",
+        "same": true,
+        "state": "preview",
+        "us": 169712,
+        "worker": true
+      },
+      {
+        "actual": "near",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "review",
+        "same": true,
+        "state": "preview",
+        "us": 33829,
+        "worker": true
+      },
+      {
+        "actual": "breakfast",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "model",
+        "same": true,
+        "state": "clarify",
+        "us": 12547,
+        "worker": false
+      },
+      {
+        "actual": "breakfast",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "model",
+        "same": true,
+        "state": "clarify",
+        "us": 5447,
+        "worker": false
+      },
+      {
+        "actual": "joke",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "model",
+        "same": true,
+        "state": "clarify",
+        "us": 6450,
+        "worker": false
+      },
+      {
+        "actual": "unknown",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "ambiguous",
+        "same": true,
+        "state": "clarify",
+        "us": 53,
+        "worker": false
+      },
+      {
+        "actual": "unknown",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "rejected",
+        "same": true,
+        "state": "clarify",
+        "us": 6389,
+        "worker": false
+      },
+      {
+        "actual": "unknown",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "unknown",
+        "same": true,
+        "state": "clarify",
+        "us": 106,
+        "worker": false
+      },
+      {
+        "actual": "unknown",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "rejected",
+        "same": true,
+        "state": "clarify",
+        "us": 4160,
+        "worker": false
+      },
+      {
+        "actual": "unknown",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "rejected",
+        "same": true,
+        "state": "clarify",
+        "us": 6411,
+        "worker": false
+      },
+      {
+        "actual": "unknown",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "unknown",
+        "same": true,
+        "state": "clarify",
+        "us": 107,
+        "worker": false
+      },
+      {
+        "actual": "breakfast",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "model",
+        "same": true,
+        "state": "clarify",
+        "us": 10978,
+        "worker": false
+      },
+      {
+        "actual": "forecast",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "model",
+        "same": true,
+        "state": "clarify",
+        "us": 5396,
+        "worker": false
+      },
+      {
+        "actual": "joke",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "model",
+        "same": true,
+        "state": "clarify",
+        "us": 5631,
+        "worker": false
+      },
+      {
+        "actual": "unknown",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "rejected",
+        "same": true,
+        "state": "clarify",
+        "us": 5375,
+        "worker": false
+      },
+      {
+        "actual": "unknown",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "unknown",
+        "same": true,
+        "state": "clarify",
+        "us": 114,
+        "worker": false
+      },
+      {
+        "actual": "unknown",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "ambiguous",
+        "same": true,
+        "state": "clarify",
+        "us": 62,
+        "worker": false
+      },
+      {
+        "actual": "cancel",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "",
+        "same": true,
+        "state": "cancelled",
+        "us": 15,
+        "worker": false
+      },
+      {
+        "actual": "cancel",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "",
+        "same": true,
+        "state": "cancelled",
+        "us": 10,
+        "worker": false
+      }
+    ],
+    "tier": "generate",
+    "warmUs": 0
+  },
+  "repeat": {
+    "rows": [
+      {
+        "actual": "breakfast",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "authored",
+        "same": true,
+        "state": "clarify",
+        "us": 58,
+        "worker": false
+      },
+      {
+        "actual": "breakfast",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "authored",
+        "same": true,
+        "state": "clarify",
+        "us": 59,
+        "worker": false
+      },
+      {
+        "actual": "breakfast",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "authored",
+        "same": true,
+        "state": "clarify",
+        "us": 46,
+        "worker": false
+      },
+      {
+        "actual": "breakfast",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "model",
+        "same": true,
+        "state": "clarify",
+        "us": 12157,
+        "worker": false
+      },
+      {
+        "actual": "breakfast",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "model",
+        "same": true,
+        "state": "clarify",
+        "us": 12446,
+        "worker": false
+      },
+      {
+        "actual": "forecast",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "authored",
+        "same": true,
+        "state": "clarify",
+        "us": 32,
+        "worker": false
+      },
+      {
+        "actual": "forecast",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "authored",
+        "same": true,
+        "state": "clarify",
+        "us": 34,
+        "worker": false
+      },
+      {
+        "actual": "joke",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "model",
+        "same": true,
+        "state": "clarify",
+        "us": 9877,
+        "worker": false
+      },
+      {
+        "actual": "joke",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "authored",
+        "same": true,
+        "state": "clarify",
+        "us": 35,
+        "worker": false
+      },
+      {
+        "actual": "hello",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "authored",
+        "same": true,
+        "state": "clarify",
+        "us": 30,
+        "worker": false
+      },
+      {
+        "actual": "unknown",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "unknown",
+        "same": true,
+        "state": "clarify",
+        "us": 98,
+        "worker": false
+      },
+      {
+        "actual": "unknown",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "unknown",
+        "same": true,
+        "state": "clarify",
+        "us": 105,
+        "worker": false
+      },
+      {
+        "actual": "unknown",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "unknown",
+        "same": true,
+        "state": "clarify",
+        "us": 88,
+        "worker": false
+      },
+      {
+        "actual": "unknown",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "ambiguous",
+        "same": true,
+        "state": "clarify",
+        "us": 43,
+        "worker": false
+      },
+      {
+        "actual": "unknown",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "ambiguous",
+        "same": true,
+        "state": "clarify",
+        "us": 56,
+        "worker": false
+      },
+      {
+        "actual": "breakfast",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "model",
+        "same": true,
+        "state": "clarify",
+        "us": 2741,
+        "worker": false
+      },
+      {
+        "actual": "unknown",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "unknown",
+        "same": true,
+        "state": "clarify",
+        "us": 101,
+        "worker": false
+      },
+      {
+        "actual": "unknown",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "unknown",
+        "same": true,
+        "state": "clarify",
+        "us": 111,
+        "worker": false
+      },
+      {
+        "actual": "joke",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "authored",
+        "same": true,
+        "state": "clarify",
+        "us": 30,
+        "worker": false
+      },
+      {
+        "actual": "unknown",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "unknown",
+        "same": true,
+        "state": "clarify",
+        "us": 112,
+        "worker": false
+      },
+      {
+        "actual": "unknown",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "ambiguous",
+        "same": true,
+        "state": "clarify",
+        "us": 40,
+        "worker": false
+      },
+      {
+        "actual": "unknown",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "ambiguous",
+        "same": true,
+        "state": "clarify",
+        "us": 56,
+        "worker": false
+      },
+      {
+        "actual": "exit",
+        "effects": 0,
+        "previousState": "preview",
+        "provider": "",
+        "same": false,
+        "state": "preview",
+        "us": 344,
+        "worker": false
+      },
+      {
+        "actual": "clarify",
+        "effects": 0,
+        "previousState": "preview",
+        "provider": "",
+        "same": true,
+        "state": "clarify",
+        "us": 84,
+        "worker": false
+      },
+      {
+        "actual": "clarify",
+        "effects": 0,
+        "previousState": "preview",
+        "provider": "",
+        "same": true,
+        "state": "clarify",
+        "us": 73,
+        "worker": false
+      },
+      {
+        "actual": "cancel",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "",
+        "same": true,
+        "state": "cancelled",
+        "us": 9,
+        "worker": false
+      },
+      {
+        "actual": "cancel",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "",
+        "same": true,
+        "state": "cancelled",
+        "us": 13,
+        "worker": false
+      },
+      {
+        "actual": "clarify",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "",
+        "same": true,
+        "state": "clarify",
+        "us": 74,
+        "worker": false
+      },
+      {
+        "actual": "clarify",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "",
+        "same": true,
+        "state": "clarify",
+        "us": 83,
+        "worker": false
+      },
+      {
+        "actual": "near",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "spatial",
+        "same": true,
+        "state": "preview",
+        "us": 119,
+        "worker": false
+      },
+      {
+        "actual": "far",
+        "effects": 0,
+        "previousState": "clarify",
+        "provider": "spatial",
+        "same": true,
+        "state": "preview",
+        "us": 99,
+        "worker": false
+      },
+      {
+        "actual": "far",
+        "effects": 0,
+        "previousState": "clarify",
+        "provider": "spatial",
+        "same": true,
+        "state": "preview",
+        "us": 100,
+        "worker": false
+      },
+      {
+        "actual": "near",
+        "effects": 0,
+        "previousState": "clarify",
+        "provider": "spatial",
+        "same": true,
+        "state": "preview",
+        "us": 124,
+        "worker": false
+      },
+      {
+        "actual": "far",
+        "effects": 0,
+        "previousState": "clarify",
+        "provider": "spatial",
+        "same": true,
+        "state": "preview",
+        "us": 150,
+        "worker": false
+      },
+      {
+        "actual": "near",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "spatial",
+        "same": true,
+        "state": "preview",
+        "us": 112,
+        "worker": false
+      },
+      {
+        "actual": "near",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "review",
+        "same": true,
+        "state": "preview",
+        "us": 178814,
+        "worker": true
+      },
+      {
+        "actual": "near",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "review",
+        "same": true,
+        "state": "preview",
+        "us": 26881,
+        "worker": true
+      },
+      {
+        "actual": "near",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "spatial",
+        "same": true,
+        "state": "preview",
+        "us": 158,
+        "worker": false
+      },
+      {
+        "actual": "clarify",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "clarify",
+        "same": true,
+        "state": "clarify",
+        "us": 54,
+        "worker": false
+      },
+      {
+        "actual": "clarify",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "clarify",
+        "same": true,
+        "state": "clarify",
+        "us": 79,
+        "worker": false
+      },
+      {
+        "actual": "near",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "spatial",
+        "same": true,
+        "state": "preview",
+        "us": 101,
+        "worker": false
+      },
+      {
+        "actual": "far",
+        "effects": 0,
+        "previousState": "none",
+        "provider": "spatial",
+        "same": true,
+        "state": "preview",
+        "us": 123,
+        "worker": false
+      }
+    ],
+    "tier": "generate",
+    "warmUs": 0
+  },
+  "reader": {
+    "loadedUs": 1269656,
+    "rows": [
+      {
+        "cached": 0.0,
+        "id": "actor.near",
+        "margin": 5.550378,
+        "reuse": false,
+        "rule": "actor.near",
+        "scores": [
+          28.276979,
+          22.726601
+        ],
+        "tokens": 130.0,
+        "us": 174423
+      },
+      {
+        "cached": 0.0,
+        "id": "actor.near",
+        "margin": 4.575483,
+        "reuse": false,
+        "rule": "player.near",
+        "scores": [
+          28.372047,
+          23.796564
+        ],
+        "tokens": 129.0,
+        "us": 165467
+      },
+      {
+        "cached": 0.0,
+        "id": "unknown",
+        "margin": 2.285684,
+        "reuse": false,
+        "rule": "actor.far",
+        "scores": [
+          26.396029,
+          28.681713
+        ],
+        "tokens": 130.0,
+        "us": 166900
+      },
+      {
+        "cached": 0.0,
+        "id": "actor.near",
+        "margin": 4.826347,
+        "reuse": false,
+        "rule": "actor.near",
+        "scores": [
+          28.470264,
+          23.643917
+        ],
+        "tokens": 130.0,
+        "us": 178849
+      },
+      {
+        "cached": 0.0,
+        "id": "actor.near",
+        "margin": 6.723042,
+        "reuse": false,
+        "rule": "player.near",
+        "scores": [
+          28.344372,
+          21.62133
+        ],
+        "tokens": 131.0,
+        "us": 170860
+      },
+      {
+        "cached": 0.0,
+        "id": "actor.near",
+        "margin": 2.977766,
+        "reuse": false,
+        "rule": "player.far",
+        "scores": [
+          28.564804,
+          25.587038
+        ],
+        "tokens": 130.0,
+        "us": 175371
+      },
+      {
+        "cached": 0.0,
+        "id": "actor.near",
+        "margin": 2.373348,
+        "reuse": false,
+        "rule": "actor.near",
+        "scores": [
+          28.546413,
+          26.173065
+        ],
+        "tokens": 132.0,
+        "us": 183261
+      },
+      {
+        "cached": 0.0,
+        "id": "actor.near",
+        "margin": 4.340316,
+        "reuse": false,
+        "rule": "review",
+        "scores": [
+          27.118402,
+          22.778086
+        ],
+        "tokens": 137.0,
+        "us": 189564
+      },
+      {
+        "cached": 0.0,
+        "id": "actor.near",
+        "margin": 5.297222,
+        "reuse": false,
+        "rule": "review",
+        "scores": [
+          29.334564,
+          24.037342
+        ],
+        "tokens": 130.0,
+        "us": 169422
+      },
+      {
+        "cached": 0.0,
+        "id": "unknown",
+        "margin": 0.575968,
+        "reuse": false,
+        "rule": "actor.near",
+        "scores": [
+          28.883028,
+          29.458996
+        ],
+        "tokens": 133.0,
+        "us": 175387
+      },
+      {
+        "cached": 0.0,
+        "id": "unknown",
+        "margin": 1.416403,
+        "reuse": false,
+        "rule": "actor.near",
+        "scores": [
+          26.937897,
+          28.3543
+        ],
+        "tokens": 131.0,
+        "us": 173669
+      },
+      {
+        "cached": 0.0,
+        "id": "actor.near",
+        "margin": 6.41262,
+        "reuse": false,
+        "rule": "review",
+        "scores": [
+          28.732471,
+          22.319851
+        ],
+        "tokens": 129.0,
+        "us": 172262
+      },
+      {
+        "cached": 0.0,
+        "id": "actor.near",
+        "margin": 0.173183000000002,
+        "reuse": false,
+        "rule": "",
+        "scores": [
+          26.099098,
+          25.925915
+        ],
+        "tokens": 126.0,
+        "us": 167948
+      },
+      {
+        "cached": 0.0,
+        "id": "actor.near",
+        "margin": 2.030903,
+        "reuse": false,
+        "rule": "unclear",
+        "scores": [
+          28.03043,
+          25.999527
+        ],
+        "tokens": 131.0,
+        "us": 171553
+      },
+      {
+        "cached": 0.0,
+        "id": "unknown",
+        "margin": 0.301131999999999,
+        "reuse": false,
+        "rule": "unclear",
+        "scores": [
+          26.654888,
+          26.95602
+        ],
+        "tokens": 129.0,
+        "us": 169188
+      },
+      {
+        "cached": 0.0,
+        "id": "unknown",
+        "margin": 0.288981999999997,
+        "reuse": false,
+        "rule": "unclear",
+        "scores": [
+          26.393906,
+          26.682888
+        ],
+        "tokens": 131.0,
+        "us": 173349
+      },
+      {
+        "cached": 0.0,
+        "id": "actor.near",
+        "margin": 0.522425999999999,
+        "reuse": false,
+        "rule": "",
+        "scores": [
+          27.042322,
+          26.519896
+        ],
+        "tokens": 128.0,
+        "us": 167275
+      },
+      {
+        "cached": 0.0,
+        "id": "actor.near",
+        "margin": 1.246245,
+        "reuse": false,
+        "rule": "unclear",
+        "scores": [
+          27.62324,
+          26.376995
+        ],
+        "tokens": 131.0,
+        "us": 169654
+      },
+      {
+        "cached": 0.0,
+        "id": "actor.near",
+        "margin": 0.313091,
+        "reuse": false,
+        "rule": "",
+        "scores": [
+          25.469398,
+          25.156307
+        ],
+        "tokens": 129.0,
+        "us": 168580
+      },
+      {
+        "cached": 0.0,
+        "id": "actor.near",
+        "margin": 3.739817,
+        "reuse": false,
+        "rule": "",
+        "scores": [
+          28.743765,
+          25.003948
+        ],
+        "tokens": 126.0,
+        "us": 162116
+      },
+      {
+        "cached": 0.0,
+        "id": "actor.near",
+        "margin": 5.550378,
+        "reuse": true,
+        "rule": "actor.near",
+        "scores": [
+          28.276979,
+          22.726601
+        ],
+        "tokens": 130.0,
+        "us": 172400
+      },
+      {
+        "cached": 118.0,
+        "id": "actor.near",
+        "margin": 4.544872,
+        "reuse": true,
+        "rule": "player.near",
+        "scores": [
+          28.061943,
+          23.517071
+        ],
+        "tokens": 129.0,
+        "us": 24647
+      },
+      {
+        "cached": 118.0,
+        "id": "unknown",
+        "margin": 2.193747,
+        "reuse": true,
+        "rule": "actor.far",
+        "scores": [
+          26.625978,
+          28.819725
+        ],
+        "tokens": 130.0,
+        "us": 23956
+      },
+      {
+        "cached": 118.0,
+        "id": "actor.near",
+        "margin": 4.914175,
+        "reuse": true,
+        "rule": "actor.near",
+        "scores": [
+          28.309429,
+          23.395254
+        ],
+        "tokens": 130.0,
+        "us": 24905
+      },
+      {
+        "cached": 118.0,
+        "id": "actor.near",
+        "margin": 6.502808,
+        "reuse": true,
+        "rule": "player.near",
+        "scores": [
+          28.328356,
+          21.825548
+        ],
+        "tokens": 131.0,
+        "us": 26788
+      },
+      {
+        "cached": 118.0,
+        "id": "actor.near",
+        "margin": 2.820545,
+        "reuse": true,
+        "rule": "player.far",
+        "scores": [
+          28.424761,
+          25.604216
+        ],
+        "tokens": 130.0,
+        "us": 23688
+      },
+      {
+        "cached": 118.0,
+        "id": "actor.near",
+        "margin": 2.272099,
+        "reuse": true,
+        "rule": "actor.near",
+        "scores": [
+          28.81234,
+          26.540241
+        ],
+        "tokens": 132.0,
+        "us": 27827
+      },
+      {
+        "cached": 118.0,
+        "id": "actor.near",
+        "margin": 4.308024,
+        "reuse": true,
+        "rule": "review",
+        "scores": [
+          27.058163,
+          22.750139
+        ],
+        "tokens": 137.0,
+        "us": 32319
+      },
+      {
+        "cached": 118.0,
+        "id": "actor.near",
+        "margin": 5.439537,
+        "reuse": true,
+        "rule": "review",
+        "scores": [
+          29.273439,
+          23.833902
+        ],
+        "tokens": 130.0,
+        "us": 23256
+      },
+      {
+        "cached": 118.0,
+        "id": "unknown",
+        "margin": 0.650034000000002,
+        "reuse": true,
+        "rule": "actor.near",
+        "scores": [
+          28.790014,
+          29.440048
+        ],
+        "tokens": 133.0,
+        "us": 28115
+      },
+      {
+        "cached": 118.0,
+        "id": "unknown",
+        "margin": 1.175086,
+        "reuse": true,
+        "rule": "actor.near",
+        "scores": [
+          26.806129,
+          27.981215
+        ],
+        "tokens": 131.0,
+        "us": 26648
+      },
+      {
+        "cached": 118.0,
+        "id": "actor.near",
+        "margin": 6.39646,
+        "reuse": true,
+        "rule": "review",
+        "scores": [
+          28.822495,
+          22.426035
+        ],
+        "tokens": 129.0,
+        "us": 24150
+      },
+      {
+        "cached": 118.0,
+        "id": "actor.near",
+        "margin": 0.255241000000002,
+        "reuse": true,
+        "rule": "",
+        "scores": [
+          26.430662,
+          26.175421
+        ],
+        "tokens": 126.0,
+        "us": 18555
+      },
+      {
+        "cached": 118.0,
+        "id": "actor.near",
+        "margin": 2.043113,
+        "reuse": true,
+        "rule": "unclear",
+        "scores": [
+          27.991039,
+          25.947926
+        ],
+        "tokens": 131.0,
+        "us": 25672
+      },
+      {
+        "cached": 118.0,
+        "id": "unknown",
+        "margin": 0.440435999999998,
+        "reuse": true,
+        "rule": "unclear",
+        "scores": [
+          26.256681,
+          26.697117
+        ],
+        "tokens": 129.0,
+        "us": 23137
+      },
+      {
+        "cached": 118.0,
+        "id": "unknown",
+        "margin": 0.0656059999999989,
+        "reuse": true,
+        "rule": "unclear",
+        "scores": [
+          26.5895,
+          26.655106
+        ],
+        "tokens": 131.0,
+        "us": 25301
+      },
+      {
+        "cached": 118.0,
+        "id": "actor.near",
+        "margin": 0.545417999999998,
+        "reuse": true,
+        "rule": "",
+        "scores": [
+          26.72514,
+          26.179722
+        ],
+        "tokens": 128.0,
+        "us": 22387
+      },
+      {
+        "cached": 118.0,
+        "id": "actor.near",
+        "margin": 1.098488,
+        "reuse": true,
+        "rule": "unclear",
+        "scores": [
+          27.437672,
+          26.339184
+        ],
+        "tokens": 131.0,
+        "us": 25336
+      },
+      {
+        "cached": 118.0,
+        "id": "actor.near",
+        "margin": 0.529122999999998,
+        "reuse": true,
+        "rule": "",
+        "scores": [
+          25.531149,
+          25.002026
+        ],
+        "tokens": 129.0,
+        "us": 22446
+      },
+      {
+        "cached": 118.0,
+        "id": "actor.near",
+        "margin": 3.908097,
+        "reuse": true,
+        "rule": "",
+        "scores": [
+          29.001675,
+          25.093578
+        ],
+        "tokens": 126.0,
+        "us": 19346
+      },
+      {
+        "cached": 118.0,
+        "id": "actor.near",
+        "margin": 5.471386,
+        "reuse": true,
+        "rule": "actor.near",
+        "scores": [
+          28.284992,
+          22.813606
+        ],
+        "tokens": 130.0,
+        "us": 24541
+      },
+      {
+        "cached": 118.0,
+        "id": "actor.near",
+        "margin": 4.544872,
+        "reuse": true,
+        "rule": "player.near",
+        "scores": [
+          28.061943,
+          23.517071
+        ],
+        "tokens": 129.0,
+        "us": 24157
+      },
+      {
+        "cached": 118.0,
+        "id": "unknown",
+        "margin": 2.193747,
+        "reuse": true,
+        "rule": "actor.far",
+        "scores": [
+          26.625978,
+          28.819725
+        ],
+        "tokens": 130.0,
+        "us": 23243
+      },
+      {
+        "cached": 118.0,
+        "id": "actor.near",
+        "margin": 4.914175,
+        "reuse": true,
+        "rule": "actor.near",
+        "scores": [
+          28.309429,
+          23.395254
+        ],
+        "tokens": 130.0,
+        "us": 22730
+      },
+      {
+        "cached": 118.0,
+        "id": "actor.near",
+        "margin": 6.502808,
+        "reuse": true,
+        "rule": "player.near",
+        "scores": [
+          28.328356,
+          21.825548
+        ],
+        "tokens": 131.0,
+        "us": 26132
+      },
+      {
+        "cached": 118.0,
+        "id": "actor.near",
+        "margin": 2.820545,
+        "reuse": true,
+        "rule": "player.far",
+        "scores": [
+          28.424761,
+          25.604216
+        ],
+        "tokens": 130.0,
+        "us": 23729
+      },
+      {
+        "cached": 118.0,
+        "id": "actor.near",
+        "margin": 2.272099,
+        "reuse": true,
+        "rule": "actor.near",
+        "scores": [
+          28.81234,
+          26.540241
+        ],
+        "tokens": 132.0,
+        "us": 26706
+      },
+      {
+        "cached": 118.0,
+        "id": "actor.near",
+        "margin": 4.308024,
+        "reuse": true,
+        "rule": "review",
+        "scores": [
+          27.058163,
+          22.750139
+        ],
+        "tokens": 137.0,
+        "us": 32150
+      },
+      {
+        "cached": 118.0,
+        "id": "actor.near",
+        "margin": 5.439537,
+        "reuse": true,
+        "rule": "review",
+        "scores": [
+          29.273439,
+          23.833902
+        ],
+        "tokens": 130.0,
+        "us": 23775
+      },
+      {
+        "cached": 118.0,
+        "id": "unknown",
+        "margin": 0.650034000000002,
+        "reuse": true,
+        "rule": "actor.near",
+        "scores": [
+          28.790014,
+          29.440048
+        ],
+        "tokens": 133.0,
+        "us": 27966
+      },
+      {
+        "cached": 118.0,
+        "id": "unknown",
+        "margin": 1.175086,
+        "reuse": true,
+        "rule": "actor.near",
+        "scores": [
+          26.806129,
+          27.981215
+        ],
+        "tokens": 131.0,
+        "us": 27054
+      },
+      {
+        "cached": 118.0,
+        "id": "actor.near",
+        "margin": 6.39646,
+        "reuse": true,
+        "rule": "review",
+        "scores": [
+          28.822495,
+          22.426035
+        ],
+        "tokens": 129.0,
+        "us": 25079
+      },
+      {
+        "cached": 118.0,
+        "id": "actor.near",
+        "margin": 0.255241000000002,
+        "reuse": true,
+        "rule": "",
+        "scores": [
+          26.430662,
+          26.175421
+        ],
+        "tokens": 126.0,
+        "us": 19229
+      },
+      {
+        "cached": 118.0,
+        "id": "actor.near",
+        "margin": 2.043113,
+        "reuse": true,
+        "rule": "unclear",
+        "scores": [
+          27.991039,
+          25.947926
+        ],
+        "tokens": 131.0,
+        "us": 26945
+      },
+      {
+        "cached": 118.0,
+        "id": "unknown",
+        "margin": 0.440435999999998,
+        "reuse": true,
+        "rule": "unclear",
+        "scores": [
+          26.256681,
+          26.697117
+        ],
+        "tokens": 129.0,
+        "us": 24087
+      },
+      {
+        "cached": 118.0,
+        "id": "unknown",
+        "margin": 0.0656059999999989,
+        "reuse": true,
+        "rule": "unclear",
+        "scores": [
+          26.5895,
+          26.655106
+        ],
+        "tokens": 131.0,
+        "us": 29321
+      },
+      {
+        "cached": 118.0,
+        "id": "actor.near",
+        "margin": 0.545417999999998,
+        "reuse": true,
+        "rule": "",
+        "scores": [
+          26.72514,
+          26.179722
+        ],
+        "tokens": 128.0,
+        "us": 25462
+      },
+      {
+        "cached": 118.0,
+        "id": "actor.near",
+        "margin": 1.098488,
+        "reuse": true,
+        "rule": "unclear",
+        "scores": [
+          27.437672,
+          26.339184
+        ],
+        "tokens": 131.0,
+        "us": 26876
+      },
+      {
+        "cached": 118.0,
+        "id": "actor.near",
+        "margin": 0.529122999999998,
+        "reuse": true,
+        "rule": "",
+        "scores": [
+          25.531149,
+          25.002026
+        ],
+        "tokens": 129.0,
+        "us": 23806
+      },
+      {
+        "cached": 118.0,
+        "id": "actor.near",
+        "margin": 3.908097,
+        "reuse": true,
+        "rule": "",
+        "scores": [
+          29.001675,
+          25.093578
+        ],
+        "tokens": 126.0,
+        "us": 19449
+      },
+      {
+        "cached": 0.0,
+        "id": "actor.near",
+        "margin": 5.550378,
+        "reuse": false,
+        "rule": "actor.near",
+        "scores": [
+          28.276979,
+          22.726601
+        ],
+        "tokens": 130.0,
+        "us": 176121
+      },
+      {
+        "cached": 0.0,
+        "id": "actor.near",
+        "margin": 4.575483,
+        "reuse": false,
+        "rule": "player.near",
+        "scores": [
+          28.372047,
+          23.796564
+        ],
+        "tokens": 129.0,
+        "us": 167029
+      },
+      {
+        "cached": 0.0,
+        "id": "unknown",
+        "margin": 2.285684,
+        "reuse": false,
+        "rule": "actor.far",
+        "scores": [
+          26.396029,
+          28.681713
+        ],
+        "tokens": 130.0,
+        "us": 169694
+      },
+      {
+        "cached": 0.0,
+        "id": "actor.near",
+        "margin": 4.826347,
+        "reuse": false,
+        "rule": "actor.near",
+        "scores": [
+          28.470264,
+          23.643917
+        ],
+        "tokens": 130.0,
+        "us": 170695
+      },
+      {
+        "cached": 0.0,
+        "id": "actor.near",
+        "margin": 6.723042,
+        "reuse": false,
+        "rule": "player.near",
+        "scores": [
+          28.344372,
+          21.62133
+        ],
+        "tokens": 131.0,
+        "us": 167438
+      },
+      {
+        "cached": 0.0,
+        "id": "actor.near",
+        "margin": 2.977766,
+        "reuse": false,
+        "rule": "player.far",
+        "scores": [
+          28.564804,
+          25.587038
+        ],
+        "tokens": 130.0,
+        "us": 178034
+      },
+      {
+        "cached": 0.0,
+        "id": "actor.near",
+        "margin": 2.373348,
+        "reuse": false,
+        "rule": "actor.near",
+        "scores": [
+          28.546413,
+          26.173065
+        ],
+        "tokens": 132.0,
+        "us": 171816
+      },
+      {
+        "cached": 0.0,
+        "id": "actor.near",
+        "margin": 4.340316,
+        "reuse": false,
+        "rule": "review",
+        "scores": [
+          27.118402,
+          22.778086
+        ],
+        "tokens": 137.0,
+        "us": 188261
+      },
+      {
+        "cached": 0.0,
+        "id": "actor.near",
+        "margin": 5.297222,
+        "reuse": false,
+        "rule": "review",
+        "scores": [
+          29.334564,
+          24.037342
+        ],
+        "tokens": 130.0,
+        "us": 168908
+      },
+      {
+        "cached": 0.0,
+        "id": "unknown",
+        "margin": 0.575968,
+        "reuse": false,
+        "rule": "actor.near",
+        "scores": [
+          28.883028,
+          29.458996
+        ],
+        "tokens": 133.0,
+        "us": 175881
+      },
+      {
+        "cached": 0.0,
+        "id": "unknown",
+        "margin": 1.416403,
+        "reuse": false,
+        "rule": "actor.near",
+        "scores": [
+          26.937897,
+          28.3543
+        ],
+        "tokens": 131.0,
+        "us": 177562
+      },
+      {
+        "cached": 0.0,
+        "id": "actor.near",
+        "margin": 6.41262,
+        "reuse": false,
+        "rule": "review",
+        "scores": [
+          28.732471,
+          22.319851
+        ],
+        "tokens": 129.0,
+        "us": 164975
+      },
+      {
+        "cached": 0.0,
+        "id": "actor.near",
+        "margin": 0.173183000000002,
+        "reuse": false,
+        "rule": "",
+        "scores": [
+          26.099098,
+          25.925915
+        ],
+        "tokens": 126.0,
+        "us": 163778
+      },
+      {
+        "cached": 0.0,
+        "id": "actor.near",
+        "margin": 2.030903,
+        "reuse": false,
+        "rule": "unclear",
+        "scores": [
+          28.03043,
+          25.999527
+        ],
+        "tokens": 131.0,
+        "us": 180108
+      },
+      {
+        "cached": 0.0,
+        "id": "unknown",
+        "margin": 0.301131999999999,
+        "reuse": false,
+        "rule": "unclear",
+        "scores": [
+          26.654888,
+          26.95602
+        ],
+        "tokens": 129.0,
+        "us": 166254
+      },
+      {
+        "cached": 0.0,
+        "id": "unknown",
+        "margin": 0.288981999999997,
+        "reuse": false,
+        "rule": "unclear",
+        "scores": [
+          26.393906,
+          26.682888
+        ],
+        "tokens": 131.0,
+        "us": 166664
+      },
+      {
+        "cached": 0.0,
+        "id": "actor.near",
+        "margin": 0.522425999999999,
+        "reuse": false,
+        "rule": "",
+        "scores": [
+          27.042322,
+          26.519896
+        ],
+        "tokens": 128.0,
+        "us": 161100
+      },
+      {
+        "cached": 0.0,
+        "id": "actor.near",
+        "margin": 1.246245,
+        "reuse": false,
+        "rule": "unclear",
+        "scores": [
+          27.62324,
+          26.376995
+        ],
+        "tokens": 131.0,
+        "us": 172868
+      },
+      {
+        "cached": 0.0,
+        "id": "actor.near",
+        "margin": 0.313091,
+        "reuse": false,
+        "rule": "",
+        "scores": [
+          25.469398,
+          25.156307
+        ],
+        "tokens": 129.0,
+        "us": 167191
+      },
+      {
+        "cached": 0.0,
+        "id": "actor.near",
+        "margin": 3.739817,
+        "reuse": false,
+        "rule": "",
+        "scores": [
+          28.743765,
+          25.003948
+        ],
+        "tokens": 126.0,
+        "us": 164659
+      }
+    ]
+  }
+}

@@ -8,6 +8,18 @@ import subprocess
 import tempfile
 
 
+def check_review(exe, user):
+    log = user / "review.log"
+    env = {**os.environ, "APPDATA": str(user), "LOCALAPPDATA": str(user)}
+    proc = subprocess.run([exe, "--headless", "--log-file", log, "--", "--check-cabin", "--with-encoder", "--with-reader"],
+                          cwd=exe.parent, env=env, timeout=90, capture_output=True,
+                          creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    data = log.read_text("utf-8") if log.exists() else proc.stderr.decode("utf-8", "replace")
+    if proc.returncode or "ERROR:" in data or "GAMECUE_REVIEW true" not in data or "GAMECUE_HOUSE " not in data:
+        raise RuntimeError(data[-2600:])
+    print("PASS Rain House, interruptions, search and local decoder review")
+
+
 def launch(exe, user, attempt):
     log = user / (attempt + ".log")
     env = {**os.environ, "APPDATA": str(user), "LOCALAPPDATA": str(user)}
@@ -89,6 +101,8 @@ def verify(player, tier, storage):
             with probe.open("rb") as stream:
                 if hashlib.file_digest(stream, "sha256").hexdigest() != digest:
                     raise RuntimeError("Cache repair did not restore original bytes.")
+        if tier == "generate":
+            check_review(exe, user)
     print("PASS", exe.name, tier, storage)
 
 

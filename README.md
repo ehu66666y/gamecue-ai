@@ -8,6 +8,14 @@
 
 **[Play on Windows / 下载试玩](#downloads--下载)** · **[10 minutes with Godot / 10 分钟接入](docs/GODOT-QUICKSTART.md)** · [English](#english) · [简体中文](#简体中文) · [Feedback / 反馈](https://github.com/ehu66666y/gamecue-ai/issues/new/choose)
 
+## 0.6 preview · Follow-up questions / 插话与指代
+
+**[Try the new scene / 接入与试玩](docs/COMPANIONS.md)** · [CPU timings and mistakes / 实测与错例](benchmarks/TURNS.md) · [Feature audit / 逐项核验](docs/FEATURE-AUDIT.md)
+
+Ask for an umbrella. Ask about breakfast. Then say “Closest to you”. Mei answers the aside, remembers the original offer and checks the positions of the umbrellas. Switch the layout or interrupt a delivery before the gate. Windows downloads below still refer to the published 0.5 release.
+
+先说“递给我一把伞”，中途问“明天早上吃什么”，再说“递给我离它近的那一把”。小梅记得你还在选伞，按现场距离重新判断。新题首测 29/32，修正后同题 32/32。以下公开下载仍对应 0.5。
+
 ## [0.5.0 · Rain House / 雨夜小屋](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.5.0)
 
 Give a new object a name, an interaction point and a few capabilities. Ask for an umbrella, choose the red one, then lock its case before confirming. Mei waits and explains why. Swap the layout to give both umbrellas new IDs without retraining. Open **Ferry** for the earlier scene.

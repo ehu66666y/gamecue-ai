@@ -7,6 +7,25 @@ const Match := preload("res://addons/gamecue_ai/affordances.gd")
 const World := preload("res://demo/cabin_world.gd")
 var talk := Talk.new()
 var reader := Reader.new()
+var _prefill := Reader.new()
+var warming := false
+var _tried := false
+
+## Idle work on a second thread handle. The native decoder is serialized.
+## Never put a player request behind prefill, or start a second warmup.
+func prewarm(client: Node) -> bool:
+	if _tried or review != "" or client == null or client.bundle_status.tier != "generate":
+		return false
+	_tried = true
+	warming = _prefill.start(config.prompt,"…",config.ids,2500)
+	return warming
+
+
+func close() -> void:
+	_prefill.close()
+	reader.close()
+
+
 var config: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/relations.json"))
 var w: World
 var answer := ""
@@ -82,6 +101,8 @@ func _select(relation: String, model := false) -> void:
 
 
 func poll() -> bool:
+	if warming and not _prefill.poll().is_empty():
+		warming = false
 	var expired := talk.expire()
 	if not expired.is_empty():
 		_show(expired)
@@ -104,6 +125,8 @@ func _show(reply: Dictionary) -> void:
 
 
 func _search(client: Node, reply: Dictionary) -> void:
+	# Normalize regional wording only for lookup. Never rewrite the player’s control input.
+	reply.request.input = reply.request.input.replace("明儿早","明天早上").replace("啥","什么")
 	var result: Dictionary = await client.search(reply.request,"intent")
 	var ids: Array = result.get("matches",[])
 	var id: String = ids[0] if ids.size() == 1 and result.get("source") == "model" else ""
@@ -113,7 +136,7 @@ func _search(client: Node, reply: Dictionary) -> void:
 
 
 func _aside(text: String, client: Node, waiting: bool) -> void:
-	var local: bool = client != null and client.bundle_status.state == "ready"
+	var local: bool = not warming and client != null and client.bundle_status.state == "ready"
 	var reply := talk.turn(text,"room",waiting,"rank" if local else "offline",100)
 	match reply.route:
 		"cancel":
@@ -157,7 +180,7 @@ func ask(text: String, client: Node = null) -> void:
 		if relation == "unclear" or speech or question or (not giving and not choosing) or (forbidden and "不用跑" not in lower):
 			_explain()
 			return
-		if Match._any(lower,["红","蓝","red","blue","door","wood","门","炉","柜子"]):
+		if Match._any(lower,["红","蓝","red","blue","door","wood","门","炉","柜子","灯","箱","lamp","box","bicycle","coat","bike","钥匙","吃","dinner","lunch"]):
 			_explain()
 			return
 		if not choosing:
@@ -168,7 +191,7 @@ func ask(text: String, client: Node = null) -> void:
 				_explain()
 			return
 		if relation == "review":
-			if client != null and client.bundle_status.tier == "generate" and reader.start(config.prompt,text,config.ids,300):
+			if not warming and client != null and client.bundle_status.tier == "generate" and reader.start(config.prompt,text,config.ids,300):
 				review = w.current.token
 				_review_rows = _rows(w.current.options)
 				answer = "Let me check which one I can reach." if w.en else "我看看哪把好拿。"
@@ -198,4 +221,4 @@ func ask(text: String, client: Node = null) -> void:
 	if not command or not named or question or forbidden or (waiting and lower in ["去","go"]):
 		await _aside(text,client,waiting)
 		return
-	await w.ask(text,client)
+	await w.ask(text,null if warming else client)

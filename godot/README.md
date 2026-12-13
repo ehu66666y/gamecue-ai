@@ -1,6 +1,10 @@
 # GameCue AI · Rain House / 雨夜小屋
 
-**0.5** · Press F5. Ask for an umbrella, choose red and lock the case before confirmation. Click Aisle while Mei heads to the door. Swap layout to try new object IDs without training. Select Ferry to try the earlier scene. The plain project includes no model weights.
+**0.6 preview** · Ask for an umbrella, tap Breakfast, then say “Closest to you”. Play Carry logs and use an arrow key to interrupt before the camp boundary. The plain project handles direct references and scripted facts. The optional Review build adds a local decoder for indirect requests.
+
+先说“递给我一把伞”，问“明天早上吃什么”，再说“递给我离它近的那一把”。试送柴时方向键可接管，到门前必须确认。基础工程可离线判断远近，Review 版可额外复核“拿把伸手就够得着的”。
+
+**Rain House** · Press F5. Ask for an umbrella, choose red and lock the case before confirmation. Click Aisle while Mei heads to the door. Swap layout to try new object IDs without training. Select Ferry to try the earlier scene. The plain project includes no model weights.
 
 按 F5 进入小屋。先点“递给我一把伞”，点红伞，再点“红伞柜”落锁，最后按确认。也可以让小梅走向门口，途中点击“过道”放下木箱。切换布局会重建物品并清空这张地图的交付记录。点击“去渡口”进入旧示例。
 

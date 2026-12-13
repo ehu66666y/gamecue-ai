@@ -10,7 +10,7 @@
   "facts": [
     {
       "id":"breakfast",
-      "phrases":["明天早上吃什么","明早吃什么","明天早饭吃啥","明天早餐吃什么","明早吃啥","明天早上吃啥","早饭吃什么","明早咱们吃什么","明天早上我们吃什么","早餐吃什么","明天吃什么早饭","what's for breakfast","what is for breakfast tomorrow","what's for breakfast tomorrow","what are we eating tomorrow morning","what are we having for breakfast tomorrow"],
+      "phrases":["明天早上吃什么","明儿早吃啥","明早吃点什么","明天早上吃点啥好","明儿早吃点啥","明早吃点啥好","明早吃什么","明天早饭吃啥","明天早餐吃什么","明早吃啥","明天早上吃啥","早饭吃什么","明早咱们吃什么","明天早上我们吃什么","早餐吃什么","明天吃什么早饭","what's for breakfast","what is for breakfast tomorrow","what's for breakfast tomorrow","what are we eating tomorrow morning","what are we having for breakfast tomorrow"],
       "anchors":["明早","明儿早","明天早","早餐","早饭","早点吃","breakfast","tomorrow morning"],
       "exclude":["今天","昨天","后天","几","时间","哪里","哪儿","多少钱","热量","过敏","能吃","价格","卡路里","谁","不吃","不要","不想","几点","怎么","午饭","晚饭","today","yesterday","after tomorrow","where","when","who","how","dinner","lunch","why","time","skip","cost","calories","allergic","price","not","don't"],
       "labels":["明天早上有什么好吃的？早餐菜单","What are we having for breakfast tomorrow morning?"],

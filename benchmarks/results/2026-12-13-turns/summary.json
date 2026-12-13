@@ -1,0 +1,365 @@
+{
+  "first": {
+    "n": 42,
+    "matched": 37,
+    "missedRows": [
+      19,
+      24,
+      25,
+      28,
+      38
+    ],
+    "wrongPreviews": [],
+    "effects": [],
+    "asides": 22,
+    "asideMisses": [
+      19
+    ],
+    "promptLost": [],
+    "fast": {
+      "n": 34,
+      "medianUs": 77.5,
+      "p95Us": 137
+    },
+    "retrieval": {
+      "n": 4,
+      "medianUs": 6934.0,
+      "p95Us": 9928
+    },
+    "reviewsUs": [
+      178603,
+      26977,
+      33867,
+      26859
+    ]
+  },
+  "reused": {
+    "n": 42,
+    "matched": 40,
+    "missedRows": [
+      24,
+      25
+    ],
+    "wrongPreviews": [],
+    "effects": [],
+    "asides": 22,
+    "asideMisses": [],
+    "promptLost": [],
+    "fast": {
+      "n": 36,
+      "medianUs": 80.5,
+      "p95Us": 149
+    },
+    "retrieval": {
+      "n": 4,
+      "medianUs": 8972.0,
+      "p95Us": 12213
+    },
+    "reviewsUs": [
+      171888,
+      26901
+    ]
+  },
+  "followup": {
+    "n": 32,
+    "matched": 29,
+    "missedRows": [
+      5,
+      13,
+      17
+    ],
+    "wrongPreviews": [],
+    "effects": [],
+    "asides": 15,
+    "asideMisses": [
+      17
+    ],
+    "promptLost": [],
+    "fast": {
+      "n": 20,
+      "medianUs": 107.0,
+      "p95Us": 142
+    },
+    "retrieval": {
+      "n": 10,
+      "medianUs": 5626.0,
+      "p95Us": 11071
+    },
+    "reviewsUs": [
+      178318,
+      33847
+    ]
+  },
+  "five-way": {
+    "off": {
+      "n": 40,
+      "medianUs": 195418.5,
+      "p95Us": 205863
+    },
+    "on": {
+      "n": 40,
+      "medianUs": 25259.0,
+      "p95Us": 32511
+    },
+    "coldUs": 199205,
+    "hits": 39,
+    "changedVsFirst": [
+      31,
+      51
+    ]
+  },
+  "binary": {
+    "off": {
+      "n": 40,
+      "medianUs": 170219.5,
+      "p95Us": 178842
+    },
+    "on": {
+      "n": 40,
+      "medianUs": 24947.0,
+      "p95Us": 31656
+    },
+    "coldUs": 170924,
+    "hits": 39,
+    "changedVsFirst": []
+  },
+  "cpu1": {
+    "n": 32,
+    "matched": 30,
+    "missedRows": [
+      14,
+      15
+    ],
+    "wrongPreviews": [],
+    "effects": [],
+    "asides": 15,
+    "asideMisses": [],
+    "promptLost": [],
+    "fast": {
+      "n": 20,
+      "medianUs": 106.0,
+      "p95Us": 147
+    },
+    "retrieval": {
+      "n": 10,
+      "medianUs": 15351.5,
+      "p95Us": 16163
+    },
+    "reviewsUs": [
+      304110,
+      310908
+    ]
+  },
+  "warm1": {
+    "n": 32,
+    "matched": 32,
+    "missedRows": [],
+    "wrongPreviews": [],
+    "effects": [],
+    "asides": 15,
+    "asideMisses": [],
+    "promptLost": [],
+    "fast": {
+      "n": 20,
+      "medianUs": 105.0,
+      "p95Us": 133
+    },
+    "retrieval": {
+      "n": 10,
+      "medianUs": 15977.0,
+      "p95Us": 27149
+    },
+    "reviewsUs": [
+      96143,
+      89377
+    ],
+    "warmUs": 600843
+  },
+  "cpu2": {
+    "n": 32,
+    "matched": 30,
+    "missedRows": [
+      14,
+      15
+    ],
+    "wrongPreviews": [],
+    "effects": [],
+    "asides": 15,
+    "asideMisses": [],
+    "promptLost": [],
+    "fast": {
+      "n": 20,
+      "medianUs": 101.0,
+      "p95Us": 125
+    },
+    "retrieval": {
+      "n": 10,
+      "medianUs": 15401.0,
+      "p95Us": 18107
+    },
+    "reviewsUs": [
+      311854,
+      306960
+    ]
+  },
+  "warm2": {
+    "n": 32,
+    "matched": 32,
+    "missedRows": [],
+    "wrongPreviews": [],
+    "effects": [],
+    "asides": 15,
+    "asideMisses": [],
+    "promptLost": [],
+    "fast": {
+      "n": 20,
+      "medianUs": 104.0,
+      "p95Us": 143
+    },
+    "retrieval": {
+      "n": 10,
+      "medianUs": 14757.0,
+      "p95Us": 18975
+    },
+    "reviewsUs": [
+      49782,
+      49069
+    ],
+    "warmUs": 313816
+  },
+  "cpu4": {
+    "n": 32,
+    "matched": 32,
+    "missedRows": [],
+    "wrongPreviews": [],
+    "effects": [],
+    "asides": 15,
+    "asideMisses": [],
+    "promptLost": [],
+    "fast": {
+      "n": 20,
+      "medianUs": 102.5,
+      "p95Us": 123
+    },
+    "retrieval": {
+      "n": 10,
+      "medianUs": 15288.0,
+      "p95Us": 16307
+    },
+    "reviewsUs": [
+      179158,
+      32673
+    ]
+  },
+  "warm4": {
+    "n": 32,
+    "matched": 32,
+    "missedRows": [],
+    "wrongPreviews": [],
+    "effects": [],
+    "asides": 15,
+    "asideMisses": [],
+    "promptLost": [],
+    "fast": {
+      "n": 20,
+      "medianUs": 103.0,
+      "p95Us": 133
+    },
+    "retrieval": {
+      "n": 10,
+      "medianUs": 15259.0,
+      "p95Us": 16244
+    },
+    "reviewsUs": [
+      26873,
+      26170
+    ],
+    "warmUs": 171087
+  },
+  "offline": {
+    "n": 32,
+    "matched": 24,
+    "missedRows": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      25,
+      26,
+      27
+    ],
+    "wrongPreviews": [],
+    "effects": [],
+    "asides": 15,
+    "asideMisses": [
+      16,
+      17,
+      18,
+      25,
+      26,
+      27
+    ],
+    "promptLost": [],
+    "fast": {
+      "n": 32,
+      "medianUs": 67.0,
+      "p95Us": 120
+    },
+    "retrieval": {
+      "n": 0
+    },
+    "reviewsUs": []
+  },
+  "updated": {
+    "n": 32,
+    "matched": 32,
+    "missedRows": [],
+    "wrongPreviews": [],
+    "effects": [],
+    "asides": 15,
+    "asideMisses": [],
+    "promptLost": [],
+    "fast": {
+      "n": 20,
+      "medianUs": 106.5,
+      "p95Us": 195
+    },
+    "retrieval": {
+      "n": 10,
+      "medianUs": 6010.0,
+      "p95Us": 12547
+    },
+    "reviewsUs": [
+      169712,
+      33829
+    ]
+  },
+  "repeat": {
+    "n": 42,
+    "matched": 40,
+    "missedRows": [
+      24,
+      25
+    ],
+    "wrongPreviews": [],
+    "effects": [],
+    "asides": 22,
+    "asideMisses": [],
+    "promptLost": [],
+    "fast": {
+      "n": 36,
+      "medianUs": 81.0,
+      "p95Us": 158
+    },
+    "retrieval": {
+      "n": 4,
+      "medianUs": 11017.0,
+      "p95Us": 12446
+    },
+    "reviewsUs": [
+      178814,
+      26881
+    ]
+  }
+}
