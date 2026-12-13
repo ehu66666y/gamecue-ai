@@ -8,6 +8,20 @@
 
 **[Play on Windows / 下载试玩](#downloads--下载)** · **[10 minutes with Godot / 10 分钟接入](docs/GODOT-QUICKSTART.md)** · [English](#english) · [简体中文](#简体中文) · [Feedback / 反馈](https://github.com/ehu66666y/gamecue-ai/issues/new/choose)
 
+## 0.5 preview · Rain House / 雨夜小屋
+
+Give a new object a name, an interaction point and a few capabilities. Ask for an umbrella, choose the red one, then lock its case before confirming. Mei waits and explains why. Swap the layout to give both umbrellas new IDs without retraining. Open **Ferry** for the earlier scene.
+
+给物体挂组件，填用途、名字和支持的动作。说“递给我一把伞”，选红伞，再把柜门锁上。小梅会解释为什么拿不到。还可以在她走向门口时放下木箱，看引擎如何回报未能到达。下方 0.4 下载仍是渡口版本。
+
+**[Integrate / 接入动态物体](docs/INTERACTIONS.md)** · [中文实机画面](docs/rain-house-zh.png) · [Headless replay / 无头回放](examples/cabin/replay.json) · [Results and misses / 成绩与错例](benchmarks/CABIN.md)
+
+![Rain House, an offline Godot interaction demo](docs/rain-house-en.png)
+
+On the second set of 32 bilingual requests, **28 matched** and **two incorrectly suggested a concrete action**. Both require player confirmation. Adding local retrieval made no difference on that set. The [24 simulated interactions](benchmarks/CABIN.md) cross-check each receipt against inventory, stove state and position.
+
+第二批 32 句中命中 28 句，两次误建议、两次遗漏。本批加入向量检索没有提高命中率。确认权保留在玩家手中。物理测试使用 24 个状态与任务组合，逐一核对实际效果。
+
 ## [0.4.0 · Fitted reactions / 场景特化与角色反应](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.4.0)
 
 Fit local encoders to your own scene. Give the tool examples of **when to act**, **which target to suggest** and **when to stay quiet**. The game still supplies every destination and answer. In Guide, Lin waits for a button press before moving.

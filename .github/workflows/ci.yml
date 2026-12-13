@@ -39,6 +39,8 @@ jobs:
       - run: python tests/bundles.py
       - run: python tests/fit.py
       - run: python tests/motion.py
+      - run: python tests/drafts.py
+      - run: python benchmarks/cabin.py --check
       - run: python benchmarks/motion.py --check
       - run: python benchmarks/resource_report.py --check
       - run: python tests/package_fitted.py

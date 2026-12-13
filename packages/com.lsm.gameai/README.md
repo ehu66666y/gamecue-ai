@@ -1,5 +1,11 @@
 # GameCue AI
 
+## 0.5 · Dynamic objects / 动态物体
+
+In the Harbor sample add `SceneAffordance` to each interaction point. Provide its ID, verbs, tags, names and wall layers. Filter visibility before calling `InteractionSession.Observe`. Resolve on the game thread with `Affordances.Resolve`. Use `Advance(tick)` every simulation tick. Confirm only after player input. Check `SceneAffordance.Matches` and current permissions in both guards. On arrival call `Settle` with a synchronous callback that checks the actual game effect. Use `Fail` for a blocked path and `Cancel` for manual takeover.
+
+场景内共用一个会话，读档递增代次。角色只能观察宿主授权的对象。根据地形设置遮挡层。角色动作被取消或失败时不要发放物品。模型只协助筛选候选，不能代替游戏回执。完整示例见源码仓库的 `docs/INTERACTIONS.md`。Unity 包不含 Windows 原生推理插件。
+
 ## 0.4 · Review a control suggestion / 多模型动作建议
 
 Pass one to five independent asynchronous `IGameModel` instances to `new ControlPanel(models)`. Call `await panel.ProposeAsync(request, ControlMode.Auto, 34, cancellationToken)`. Fast uses the first adapter. Auto retries disagreement only when there is time. Review requests a second check even after agreement. All passes share one budget. Inspect `FirstVotes`, `ReviewVotes` and `Proposal.IsCurrent(actor, revision)`. A proposal never moves an actor.

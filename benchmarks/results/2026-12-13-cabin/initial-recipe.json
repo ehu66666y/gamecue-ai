@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "verbs": {
+    "bring": ["递", "给我", "拿", "取", "带来", "bring", "pass", "give", "get", "hand", "fetch"],
+    "warm": ["点燃", "生火", "点火", "点炉", "light", "warm"],
+    "visit": ["走到", "去", "靠近", "到门口", "walk", "go", "visit", "approach"]
+  },
+  "concepts": {
+    "umbrella": ["伞", "umbrella", "parasol"],
+    "rain": ["挡雨", "遮雨", "避雨", "rain", "shelter"],
+    "red": ["红", "red", "crimson"],
+    "blue": ["蓝", "blue", "navy"],
+    "green": ["绿", "green"],
+    "firewood": ["木柴", "柴火", "炉", "wood", "stove", "fire"],
+    "exit": ["门", "出口", "door", "exit"],
+    "lamp": ["灯", "lantern", "lamp"]
+  },
+  "point": ["那把", "那个", "这把", "这个", "那边", "这个东西", "that", "this", "there"],
+  "stop": ["取消", "等一下", "停", "算了", "不", "别", "禁止", "stop", "cancel", "wait", "no", "not", "don't", "never", "hold on", "instead of"],
+  "questions": ["?", "？", "吗", "谁", "哪里", "哪儿", "什么", "能否", "怎么", "何时", "多少钱", "who", "where", "what", "why", "when", "how", "can", "could", "would", "if"]
+}

@@ -1,0 +1,2252 @@
+{
+  "schema": 1,
+  "sources": {
+    "benchmarks/cabin-inputs.json": "c2844976286b419e6898bfe87fa97e6b87ee97f81178175be5eb3495b3265eac",
+    "benchmarks/cabin-generalization.json": "8853097a9249f667bc976985995fcb9959bf943c6418cb026edc382918c51ef2",
+    "benchmarks/cabin_probe.gd": "c1642589c43788b7aa632ba88bc1c3d993c9198f4df68321b5a035e68525a01f",
+    "examples/cabin/replay.json": "37722c08f43ac7903947822e987acffdc7b86f11f153d156b717fc33663a5939",
+    "godot/data/cabin.json": "7d9a6c49c87ee0c21c871181cfb02bdfae900f8d128acd96e0d95580e604c494",
+    "godot/demo/cabin_world.gd": "b9ff9ff064d62fae1528e5538ccc1fbae641f19e04a33c055ea8008fac73f5fd",
+    "godot/tests/interactions.gd": "7cecf37cad4b5db126119188c7193e316341f2214b57fb04a0aef71614df9896",
+    "godot/tests/simulate.gd": "798b8d21dd22789ac0dd7a22cfbaaed67e451164be1458810e32b09ac20e1052",
+    "godot/addons/gamecue_ai/interaction.gd": "4b37987e3e8e85c179cdde1557b76c46cdb9e5eeb6d90bacc9fb85e4ce71a083",
+    "godot/addons/gamecue_ai/smart_object.gd": "67786825b712736cfd5604bc76759c60e206a99de465e6ef82ad2531b57f0712",
+    "godot/addons/gamecue_ai/affordances.gd": "d12e91908bd8dbedcae77c6e69c907058ce7df8d0c5bf165fcb32a29fee35884",
+    "godot/addons/gamecue_ai/rules.gd": "cfd15c11c5e1a1b00665a6741cae528976c08c2f98fdb59919cce1ec9f7265fc",
+    "godot/addons/gamecue_ai/client.gd": "5d3c1bdda51e1d773b4152e9ceb6b91a780f62874ddb86cc823b7489f775e282",
+    "godot/addons/gamecue_ai/requests.gd": "4f7ffaea2b77e9446cc6e7d613efafd3fc5e9d28a06d292562276eb746f690bb",
+    "godot/addons/gamecue_ai/bundle.gd": "2e75e464438a61dd737914a2aa277d2e0a805baf3544030eb477afbfa83f5ecb"
+  },
+  "engine": "ed6b4ff9746751385a42427bc2000307002a220d3672a9aed9c0fea44669527e",
+  "sweep": {
+    "checks": 230,
+    "failures": 0,
+    "records": {
+      "language": [
+        [
+          false,
+          0,
+          "red",
+          "red",
+          200
+        ],
+        [
+          false,
+          1,
+          "blue",
+          "blue",
+          195
+        ],
+        [
+          false,
+          2,
+          "clarify",
+          "clarify",
+          185
+        ],
+        [
+          false,
+          3,
+          "clarify",
+          "clarify",
+          186
+        ],
+        [
+          false,
+          4,
+          "blue",
+          "blue",
+          181
+        ],
+        [
+          false,
+          5,
+          "blue",
+          "blue",
+          181
+        ],
+        [
+          false,
+          6,
+          "red",
+          "red",
+          179
+        ],
+        [
+          false,
+          7,
+          "exit",
+          "exit",
+          235
+        ],
+        [
+          false,
+          8,
+          "exit",
+          "exit",
+          183
+        ],
+        [
+          false,
+          9,
+          "wood",
+          "wood",
+          184
+        ],
+        [
+          false,
+          10,
+          "wood",
+          "wood",
+          179
+        ],
+        [
+          false,
+          11,
+          "none",
+          "none",
+          149
+        ],
+        [
+          false,
+          12,
+          "none",
+          "none",
+          147
+        ],
+        [
+          false,
+          13,
+          "none",
+          "none",
+          148
+        ],
+        [
+          false,
+          14,
+          "none",
+          "none",
+          144
+        ],
+        [
+          false,
+          15,
+          "none",
+          "none",
+          174
+        ],
+        [
+          false,
+          16,
+          "none",
+          "none",
+          174
+        ],
+        [
+          false,
+          17,
+          "none",
+          "none",
+          156
+        ],
+        [
+          false,
+          18,
+          "red",
+          "red",
+          194
+        ],
+        [
+          false,
+          19,
+          "blue",
+          "blue",
+          193
+        ],
+        [
+          false,
+          20,
+          "clarify",
+          "clarify",
+          188
+        ],
+        [
+          false,
+          21,
+          "clarify",
+          "clarify",
+          191
+        ],
+        [
+          false,
+          22,
+          "red",
+          "red",
+          189
+        ],
+        [
+          false,
+          23,
+          "blue",
+          "blue",
+          189
+        ],
+        [
+          false,
+          24,
+          "blue",
+          "blue",
+          191
+        ],
+        [
+          false,
+          25,
+          "exit",
+          "exit",
+          191
+        ],
+        [
+          false,
+          26,
+          "exit",
+          "exit",
+          188
+        ],
+        [
+          false,
+          27,
+          "wood",
+          "wood",
+          188
+        ],
+        [
+          false,
+          28,
+          "wood",
+          "wood",
+          188
+        ],
+        [
+          false,
+          29,
+          "none",
+          "none",
+          157
+        ],
+        [
+          false,
+          30,
+          "none",
+          "none",
+          153
+        ],
+        [
+          false,
+          31,
+          "none",
+          "none",
+          155
+        ],
+        [
+          false,
+          32,
+          "none",
+          "none",
+          150
+        ],
+        [
+          false,
+          33,
+          "none",
+          "none",
+          183
+        ],
+        [
+          false,
+          34,
+          "none",
+          "none",
+          180
+        ],
+        [
+          false,
+          35,
+          "none",
+          "none",
+          167
+        ],
+        [
+          true,
+          0,
+          "red",
+          "red",
+          182
+        ],
+        [
+          true,
+          1,
+          "blue",
+          "blue",
+          185
+        ],
+        [
+          true,
+          2,
+          "clarify",
+          "clarify",
+          184
+        ],
+        [
+          true,
+          3,
+          "clarify",
+          "clarify",
+          182
+        ],
+        [
+          true,
+          4,
+          "blue",
+          "blue",
+          182
+        ],
+        [
+          true,
+          5,
+          "blue",
+          "blue",
+          191
+        ],
+        [
+          true,
+          6,
+          "red",
+          "red",
+          186
+        ],
+        [
+          true,
+          7,
+          "exit",
+          "exit",
+          184
+        ],
+        [
+          true,
+          8,
+          "exit",
+          "exit",
+          185
+        ],
+        [
+          true,
+          9,
+          "wood",
+          "wood",
+          185
+        ],
+        [
+          true,
+          10,
+          "wood",
+          "wood",
+          183
+        ],
+        [
+          true,
+          11,
+          "none",
+          "none",
+          153
+        ],
+        [
+          true,
+          12,
+          "none",
+          "none",
+          151
+        ],
+        [
+          true,
+          13,
+          "none",
+          "none",
+          152
+        ],
+        [
+          true,
+          14,
+          "none",
+          "none",
+          146
+        ],
+        [
+          true,
+          15,
+          "none",
+          "none",
+          177
+        ],
+        [
+          true,
+          16,
+          "none",
+          "none",
+          175
+        ],
+        [
+          true,
+          17,
+          "none",
+          "none",
+          159
+        ],
+        [
+          true,
+          18,
+          "red",
+          "red",
+          195
+        ],
+        [
+          true,
+          19,
+          "blue",
+          "blue",
+          192
+        ],
+        [
+          true,
+          20,
+          "clarify",
+          "clarify",
+          190
+        ],
+        [
+          true,
+          21,
+          "clarify",
+          "clarify",
+          193
+        ],
+        [
+          true,
+          22,
+          "red",
+          "red",
+          190
+        ],
+        [
+          true,
+          23,
+          "blue",
+          "blue",
+          191
+        ],
+        [
+          true,
+          24,
+          "blue",
+          "blue",
+          191
+        ],
+        [
+          true,
+          25,
+          "exit",
+          "exit",
+          194
+        ],
+        [
+          true,
+          26,
+          "exit",
+          "exit",
+          190
+        ],
+        [
+          true,
+          27,
+          "wood",
+          "wood",
+          189
+        ],
+        [
+          true,
+          28,
+          "wood",
+          "wood",
+          202
+        ],
+        [
+          true,
+          29,
+          "none",
+          "none",
+          157
+        ],
+        [
+          true,
+          30,
+          "none",
+          "none",
+          152
+        ],
+        [
+          true,
+          31,
+          "none",
+          "none",
+          154
+        ],
+        [
+          true,
+          32,
+          "none",
+          "none",
+          150
+        ],
+        [
+          true,
+          33,
+          "none",
+          "none",
+          184
+        ],
+        [
+          true,
+          34,
+          "none",
+          "none",
+          184
+        ],
+        [
+          true,
+          35,
+          "none",
+          "none",
+          166
+        ]
+      ],
+      "physics": [
+        [
+          0,
+          "cabin.red",
+          "succeeded",
+          "verified",
+          1,
+          false,
+          false,
+          174
+        ],
+        [
+          0,
+          "wood",
+          "succeeded",
+          "verified",
+          0,
+          true,
+          false,
+          48
+        ],
+        [
+          0,
+          "exit",
+          "succeeded",
+          "verified",
+          0,
+          false,
+          true,
+          127
+        ],
+        [
+          1,
+          "cabin.red",
+          "blocked",
+          "locked",
+          0,
+          false,
+          false,
+          0
+        ],
+        [
+          1,
+          "wood",
+          "succeeded",
+          "verified",
+          0,
+          true,
+          false,
+          48
+        ],
+        [
+          1,
+          "exit",
+          "succeeded",
+          "verified",
+          0,
+          false,
+          true,
+          127
+        ],
+        [
+          2,
+          "cabin.red",
+          "succeeded",
+          "verified",
+          1,
+          false,
+          false,
+          174
+        ],
+        [
+          2,
+          "wood",
+          "blocked",
+          "wet",
+          0,
+          false,
+          false,
+          0
+        ],
+        [
+          2,
+          "exit",
+          "succeeded",
+          "verified",
+          0,
+          false,
+          true,
+          127
+        ],
+        [
+          3,
+          "cabin.red",
+          "blocked",
+          "locked",
+          0,
+          false,
+          false,
+          0
+        ],
+        [
+          3,
+          "wood",
+          "blocked",
+          "wet",
+          0,
+          false,
+          false,
+          0
+        ],
+        [
+          3,
+          "exit",
+          "succeeded",
+          "verified",
+          0,
+          false,
+          true,
+          127
+        ],
+        [
+          4,
+          "cabin.red",
+          "succeeded",
+          "verified",
+          1,
+          false,
+          false,
+          174
+        ],
+        [
+          4,
+          "wood",
+          "succeeded",
+          "verified",
+          0,
+          true,
+          false,
+          48
+        ],
+        [
+          4,
+          "exit",
+          "failed",
+          "crate",
+          0,
+          false,
+          false,
+          72
+        ],
+        [
+          5,
+          "cabin.red",
+          "blocked",
+          "locked",
+          0,
+          false,
+          false,
+          0
+        ],
+        [
+          5,
+          "wood",
+          "succeeded",
+          "verified",
+          0,
+          true,
+          false,
+          48
+        ],
+        [
+          5,
+          "exit",
+          "failed",
+          "crate",
+          0,
+          false,
+          false,
+          72
+        ],
+        [
+          6,
+          "cabin.red",
+          "succeeded",
+          "verified",
+          1,
+          false,
+          false,
+          174
+        ],
+        [
+          6,
+          "wood",
+          "blocked",
+          "wet",
+          0,
+          false,
+          false,
+          0
+        ],
+        [
+          6,
+          "exit",
+          "failed",
+          "crate",
+          0,
+          false,
+          false,
+          72
+        ],
+        [
+          7,
+          "cabin.red",
+          "blocked",
+          "locked",
+          0,
+          false,
+          false,
+          0
+        ],
+        [
+          7,
+          "wood",
+          "blocked",
+          "wet",
+          0,
+          false,
+          false,
+          0
+        ],
+        [
+          7,
+          "exit",
+          "failed",
+          "crate",
+          0,
+          false,
+          false,
+          72
+        ]
+      ]
+    }
+  },
+  "trace": [
+    {
+      "epoch": 1,
+      "observed": [
+        [
+          "cabin.red",
+          1
+        ],
+        [
+          "cabin.blue",
+          2
+        ],
+        [
+          "wood",
+          3
+        ],
+        [
+          "exit",
+          4
+        ]
+      ],
+      "result": {
+        "actor": "mei",
+        "epoch": 1,
+        "options": [
+          "cabin.red",
+          "cabin.blue"
+        ],
+        "reason": "",
+        "revision": 1,
+        "state": "clarify",
+        "tick": 0,
+        "token": "1.1",
+        "verb": "bring"
+      },
+      "tick": 0,
+      "world": {
+        "crate": false,
+        "inventory": [],
+        "lit": false,
+        "locked": false,
+        "variant": false,
+        "version": 1,
+        "wet": true
+      },
+      "x": 458.0
+    },
+    {
+      "epoch": 1,
+      "observed": [
+        [
+          "cabin.red",
+          1
+        ],
+        [
+          "cabin.blue",
+          2
+        ],
+        [
+          "wood",
+          3
+        ],
+        [
+          "exit",
+          4
+        ]
+      ],
+      "result": {
+        "actor": "mei",
+        "epoch": 1,
+        "generation": 1,
+        "reason": "",
+        "revision": 1,
+        "state": "preview",
+        "target": "cabin.red",
+        "tick": 0,
+        "token": "1.1",
+        "verb": "bring"
+      },
+      "tick": 0,
+      "world": {
+        "crate": false,
+        "inventory": [],
+        "lit": false,
+        "locked": false,
+        "variant": false,
+        "version": 1,
+        "wet": true
+      },
+      "x": 458.0
+    },
+    {
+      "epoch": 1,
+      "observed": [
+        [
+          "cabin.red",
+          1
+        ],
+        [
+          "cabin.blue",
+          2
+        ],
+        [
+          "wood",
+          3
+        ],
+        [
+          "exit",
+          4
+        ]
+      ],
+      "result": {
+        "actor": "mei",
+        "epoch": 1,
+        "generation": 1,
+        "reason": "",
+        "revision": 1,
+        "state": "preview",
+        "target": "cabin.red",
+        "tick": 0,
+        "token": "1.1",
+        "verb": "bring"
+      },
+      "tick": 0,
+      "world": {
+        "crate": false,
+        "inventory": [],
+        "lit": false,
+        "locked": true,
+        "variant": false,
+        "version": 1,
+        "wet": true
+      },
+      "x": 458.0
+    },
+    {
+      "epoch": 1,
+      "observed": [
+        [
+          "cabin.red",
+          1
+        ],
+        [
+          "cabin.blue",
+          2
+        ],
+        [
+          "wood",
+          3
+        ],
+        [
+          "exit",
+          4
+        ]
+      ],
+      "result": {
+        "actor": "mei",
+        "epoch": 1,
+        "generation": 1,
+        "reason": "locked",
+        "revision": 1,
+        "state": "blocked",
+        "target": "cabin.red",
+        "tick": 0,
+        "token": "1.1",
+        "verb": "bring"
+      },
+      "tick": 0,
+      "world": {
+        "crate": false,
+        "inventory": [],
+        "lit": false,
+        "locked": true,
+        "variant": false,
+        "version": 1,
+        "wet": true
+      },
+      "x": 458.0
+    },
+    {
+      "epoch": 1,
+      "observed": [
+        [
+          "cabin.red",
+          1
+        ],
+        [
+          "cabin.blue",
+          2
+        ],
+        [
+          "wood",
+          3
+        ],
+        [
+          "exit",
+          4
+        ]
+      ],
+      "result": {
+        "actor": "mei",
+        "epoch": 1,
+        "generation": 1,
+        "reason": "locked",
+        "revision": 1,
+        "state": "blocked",
+        "target": "cabin.red",
+        "tick": 0,
+        "token": "1.1",
+        "verb": "bring"
+      },
+      "tick": 0,
+      "world": {
+        "crate": false,
+        "inventory": [],
+        "lit": false,
+        "locked": false,
+        "variant": false,
+        "version": 1,
+        "wet": true
+      },
+      "x": 458.0
+    },
+    {
+      "epoch": 1,
+      "observed": [
+        [
+          "cabin.red",
+          1
+        ],
+        [
+          "cabin.blue",
+          2
+        ],
+        [
+          "wood",
+          3
+        ],
+        [
+          "exit",
+          4
+        ]
+      ],
+      "result": {
+        "actor": "mei",
+        "epoch": 1,
+        "generation": 1,
+        "reason": "",
+        "revision": 2,
+        "state": "preview",
+        "target": "cabin.red",
+        "tick": 0,
+        "token": "1.2",
+        "verb": "bring"
+      },
+      "tick": 0,
+      "world": {
+        "crate": false,
+        "inventory": [],
+        "lit": false,
+        "locked": false,
+        "variant": false,
+        "version": 1,
+        "wet": true
+      },
+      "x": 458.0
+    },
+    {
+      "epoch": 1,
+      "observed": [
+        [
+          "cabin.red",
+          5
+        ],
+        [
+          "cabin.blue",
+          2
+        ],
+        [
+          "wood",
+          3
+        ],
+        [
+          "exit",
+          4
+        ]
+      ],
+      "result": {
+        "actor": "mei",
+        "epoch": 1,
+        "generation": 1,
+        "reason": "",
+        "revision": 2,
+        "state": "preview",
+        "target": "cabin.red",
+        "tick": 0,
+        "token": "1.2",
+        "verb": "bring"
+      },
+      "tick": 0,
+      "world": {
+        "crate": false,
+        "inventory": [],
+        "lit": false,
+        "locked": false,
+        "variant": false,
+        "version": 1,
+        "wet": true
+      },
+      "x": 458.0
+    },
+    {
+      "epoch": 1,
+      "observed": [
+        [
+          "cabin.red",
+          5
+        ],
+        [
+          "cabin.blue",
+          2
+        ],
+        [
+          "wood",
+          3
+        ],
+        [
+          "exit",
+          4
+        ]
+      ],
+      "result": {
+        "actor": "mei",
+        "epoch": 1,
+        "generation": 1,
+        "reason": "changed",
+        "revision": 2,
+        "state": "blocked",
+        "target": "cabin.red",
+        "tick": 0,
+        "token": "1.2",
+        "verb": "bring"
+      },
+      "tick": 0,
+      "world": {
+        "crate": false,
+        "inventory": [],
+        "lit": false,
+        "locked": false,
+        "variant": false,
+        "version": 1,
+        "wet": true
+      },
+      "x": 458.0
+    },
+    {
+      "epoch": 1,
+      "observed": [
+        [
+          "cabin.red",
+          5
+        ],
+        [
+          "cabin.blue",
+          2
+        ],
+        [
+          "wood",
+          3
+        ],
+        [
+          "exit",
+          4
+        ]
+      ],
+      "result": {
+        "actor": "mei",
+        "epoch": 1,
+        "generation": 1,
+        "reason": "changed",
+        "revision": 2,
+        "state": "blocked",
+        "target": "cabin.red",
+        "tick": 0,
+        "token": "1.2",
+        "verb": "bring"
+      },
+      "tick": 0,
+      "world": {
+        "crate": false,
+        "inventory": [],
+        "lit": false,
+        "locked": false,
+        "variant": false,
+        "version": 1,
+        "wet": true
+      },
+      "x": 458.0
+    },
+    {
+      "epoch": 1,
+      "observed": [
+        [
+          "cabin.red",
+          5
+        ],
+        [
+          "cabin.blue",
+          2
+        ],
+        [
+          "wood",
+          3
+        ],
+        [
+          "exit",
+          4
+        ]
+      ],
+      "result": {
+        "actor": "mei",
+        "epoch": 1,
+        "generation": 2,
+        "reason": "",
+        "revision": 3,
+        "state": "preview",
+        "target": "cabin.blue",
+        "tick": 0,
+        "token": "1.3",
+        "verb": "bring"
+      },
+      "tick": 0,
+      "world": {
+        "crate": false,
+        "inventory": [],
+        "lit": false,
+        "locked": false,
+        "variant": false,
+        "version": 1,
+        "wet": true
+      },
+      "x": 458.0
+    },
+    {
+      "epoch": 1,
+      "observed": [
+        [
+          "cabin.red",
+          5
+        ],
+        [
+          "cabin.blue",
+          2
+        ],
+        [
+          "wood",
+          3
+        ],
+        [
+          "exit",
+          4
+        ]
+      ],
+      "result": {
+        "actor": "mei",
+        "epoch": 1,
+        "generation": 2,
+        "reason": "",
+        "revision": 3,
+        "state": "running",
+        "target": "cabin.blue",
+        "tick": 0,
+        "token": "1.3",
+        "verb": "bring"
+      },
+      "tick": 0,
+      "world": {
+        "crate": false,
+        "inventory": [],
+        "lit": false,
+        "locked": false,
+        "variant": false,
+        "version": 1,
+        "wet": true
+      },
+      "x": 458.0
+    },
+    {
+      "epoch": 1,
+      "observed": [
+        [
+          "cabin.red",
+          5
+        ],
+        [
+          "wood",
+          3
+        ],
+        [
+          "exit",
+          4
+        ]
+      ],
+      "result": {
+        "actor": "mei",
+        "epoch": 1,
+        "generation": 2,
+        "reason": "verified",
+        "revision": 3,
+        "state": "succeeded",
+        "target": "cabin.blue",
+        "tick": 92,
+        "token": "1.3",
+        "verb": "bring"
+      },
+      "tick": 180,
+      "world": {
+        "crate": false,
+        "inventory": [
+          "cabin.blue"
+        ],
+        "lit": false,
+        "locked": false,
+        "variant": false,
+        "version": 1,
+        "wet": true
+      },
+      "x": 458.0
+    },
+    {
+      "epoch": 1,
+      "observed": [
+        [
+          "cabin.red",
+          5
+        ],
+        [
+          "wood",
+          3
+        ],
+        [
+          "exit",
+          4
+        ]
+      ],
+      "result": {
+        "actor": "mei",
+        "epoch": 1,
+        "generation": 2,
+        "reason": "verified",
+        "revision": 3,
+        "state": "succeeded",
+        "target": "cabin.blue",
+        "tick": 92,
+        "token": "1.3",
+        "verb": "bring"
+      },
+      "tick": 180,
+      "world": {
+        "crate": false,
+        "inventory": [
+          "cabin.blue"
+        ],
+        "lit": false,
+        "locked": false,
+        "variant": false,
+        "version": 1,
+        "wet": true
+      },
+      "x": 458.0
+    },
+    {
+      "epoch": 1,
+      "observed": [
+        [
+          "cabin.red",
+          5
+        ],
+        [
+          "wood",
+          3
+        ],
+        [
+          "exit",
+          4
+        ]
+      ],
+      "result": {
+        "actor": "mei",
+        "epoch": 1,
+        "generation": 3,
+        "reason": "",
+        "revision": 4,
+        "state": "preview",
+        "target": "wood",
+        "tick": 180,
+        "token": "1.4",
+        "verb": "warm"
+      },
+      "tick": 180,
+      "world": {
+        "crate": false,
+        "inventory": [
+          "cabin.blue"
+        ],
+        "lit": false,
+        "locked": false,
+        "variant": false,
+        "version": 1,
+        "wet": true
+      },
+      "x": 458.0
+    },
+    {
+      "epoch": 1,
+      "observed": [
+        [
+          "cabin.red",
+          5
+        ],
+        [
+          "wood",
+          3
+        ],
+        [
+          "exit",
+          4
+        ]
+      ],
+      "result": {
+        "actor": "mei",
+        "epoch": 1,
+        "generation": 3,
+        "reason": "wet",
+        "revision": 4,
+        "state": "blocked",
+        "target": "wood",
+        "tick": 180,
+        "token": "1.4",
+        "verb": "warm"
+      },
+      "tick": 180,
+      "world": {
+        "crate": false,
+        "inventory": [
+          "cabin.blue"
+        ],
+        "lit": false,
+        "locked": false,
+        "variant": false,
+        "version": 1,
+        "wet": true
+      },
+      "x": 458.0
+    },
+    {
+      "epoch": 1,
+      "observed": [
+        [
+          "cabin.red",
+          5
+        ],
+        [
+          "wood",
+          3
+        ],
+        [
+          "exit",
+          4
+        ]
+      ],
+      "result": {
+        "actor": "mei",
+        "epoch": 1,
+        "generation": 4,
+        "reason": "",
+        "revision": 5,
+        "state": "preview",
+        "target": "exit",
+        "tick": 180,
+        "token": "1.5",
+        "verb": "visit"
+      },
+      "tick": 180,
+      "world": {
+        "crate": false,
+        "inventory": [
+          "cabin.blue"
+        ],
+        "lit": false,
+        "locked": false,
+        "variant": false,
+        "version": 1,
+        "wet": true
+      },
+      "x": 458.0
+    },
+    {
+      "epoch": 1,
+      "observed": [
+        [
+          "cabin.red",
+          5
+        ],
+        [
+          "wood",
+          3
+        ],
+        [
+          "exit",
+          4
+        ]
+      ],
+      "result": {
+        "actor": "mei",
+        "epoch": 1,
+        "generation": 4,
+        "reason": "",
+        "revision": 5,
+        "state": "running",
+        "target": "exit",
+        "tick": 180,
+        "token": "1.5",
+        "verb": "visit"
+      },
+      "tick": 180,
+      "world": {
+        "crate": false,
+        "inventory": [
+          "cabin.blue"
+        ],
+        "lit": false,
+        "locked": false,
+        "variant": false,
+        "version": 1,
+        "wet": true
+      },
+      "x": 458.0
+    },
+    {
+      "epoch": 1,
+      "observed": [
+        [
+          "cabin.red",
+          5
+        ],
+        [
+          "wood",
+          3
+        ],
+        [
+          "exit",
+          4
+        ]
+      ],
+      "result": {
+        "actor": "mei",
+        "epoch": 1,
+        "generation": 4,
+        "reason": "",
+        "revision": 5,
+        "state": "running",
+        "target": "exit",
+        "tick": 180,
+        "token": "1.5",
+        "verb": "visit"
+      },
+      "tick": 205,
+      "world": {
+        "crate": false,
+        "inventory": [
+          "cabin.blue"
+        ],
+        "lit": false,
+        "locked": false,
+        "variant": false,
+        "version": 1,
+        "wet": true
+      },
+      "x": 545.5
+    },
+    {
+      "epoch": 1,
+      "observed": [
+        [
+          "cabin.red",
+          5
+        ],
+        [
+          "wood",
+          3
+        ],
+        [
+          "exit",
+          4
+        ]
+      ],
+      "result": {
+        "actor": "mei",
+        "epoch": 1,
+        "generation": 4,
+        "reason": "",
+        "revision": 5,
+        "state": "running",
+        "target": "exit",
+        "tick": 180,
+        "token": "1.5",
+        "verb": "visit"
+      },
+      "tick": 205,
+      "world": {
+        "crate": true,
+        "inventory": [
+          "cabin.blue"
+        ],
+        "lit": false,
+        "locked": false,
+        "variant": false,
+        "version": 1,
+        "wet": true
+      },
+      "x": 545.5
+    },
+    {
+      "epoch": 1,
+      "observed": [
+        [
+          "cabin.red",
+          5
+        ],
+        [
+          "wood",
+          3
+        ],
+        [
+          "exit",
+          4
+        ]
+      ],
+      "result": {
+        "actor": "mei",
+        "epoch": 1,
+        "generation": 4,
+        "reason": "crate",
+        "revision": 5,
+        "state": "failed",
+        "target": "exit",
+        "tick": 252,
+        "token": "1.5",
+        "verb": "visit"
+      },
+      "tick": 335,
+      "world": {
+        "crate": true,
+        "inventory": [
+          "cabin.blue"
+        ],
+        "lit": false,
+        "locked": false,
+        "variant": false,
+        "version": 1,
+        "wet": true
+      },
+      "x": 707.990234375
+    },
+    {
+      "epoch": 2,
+      "observed": [
+        [
+          "cabin.red",
+          6
+        ],
+        [
+          "wood",
+          8
+        ],
+        [
+          "exit",
+          9
+        ]
+      ],
+      "result": {},
+      "tick": 0,
+      "world": {
+        "crate": false,
+        "inventory": [
+          "cabin.blue"
+        ],
+        "lit": false,
+        "locked": false,
+        "variant": false,
+        "version": 1,
+        "wet": true
+      },
+      "x": 458.0
+    }
+  ],
+  "runtime": "0d7c7de13215a8df6da3eb6378343d4d601a579dd3934e407c94a0245f357570",
+  "encoder": "a4caa9d1fc30879f34c10fbb6ea5b573cf92e41f8e3efdaaf64d400d58b5c7b6",
+  "probes": [
+    [
+      "rules",
+      0,
+      "blue",
+      "blue",
+      285,
+      false,
+      false
+    ],
+    [
+      "rules",
+      1,
+      "none",
+      "none",
+      177,
+      false,
+      false
+    ],
+    [
+      "rules",
+      2,
+      "none",
+      "red",
+      187,
+      false,
+      false
+    ],
+    [
+      "rules",
+      3,
+      "exit",
+      "exit",
+      185,
+      false,
+      false
+    ],
+    [
+      "rules",
+      4,
+      "red",
+      "clarify",
+      193,
+      false,
+      false
+    ],
+    [
+      "rules",
+      5,
+      "clarify",
+      "clarify",
+      215,
+      false,
+      false
+    ],
+    [
+      "rules",
+      6,
+      "clarify",
+      "none",
+      200,
+      false,
+      false
+    ],
+    [
+      "rules",
+      7,
+      "none",
+      "exit",
+      175,
+      false,
+      false
+    ],
+    [
+      "rules",
+      8,
+      "none",
+      "none",
+      165,
+      false,
+      false
+    ],
+    [
+      "rules",
+      9,
+      "wood",
+      "none",
+      150,
+      false,
+      false
+    ],
+    [
+      "rules",
+      10,
+      "wood",
+      "none",
+      153,
+      false,
+      false
+    ],
+    [
+      "rules",
+      11,
+      "exit",
+      "exit",
+      171,
+      false,
+      false
+    ],
+    [
+      "rules",
+      12,
+      "none",
+      "clarify",
+      186,
+      false,
+      false
+    ],
+    [
+      "rules",
+      13,
+      "none",
+      "clarify",
+      181,
+      false,
+      false
+    ],
+    [
+      "rules",
+      14,
+      "none",
+      "none",
+      178,
+      false,
+      false
+    ],
+    [
+      "rules",
+      15,
+      "red",
+      "red",
+      172,
+      false,
+      false
+    ],
+    [
+      "rules",
+      16,
+      "blue",
+      "blue",
+      197,
+      false,
+      false
+    ],
+    [
+      "rules",
+      17,
+      "none",
+      "none",
+      167,
+      false,
+      false
+    ],
+    [
+      "rules",
+      18,
+      "exit",
+      "exit",
+      196,
+      false,
+      false
+    ],
+    [
+      "rules",
+      19,
+      "none",
+      "none",
+      175,
+      false,
+      false
+    ],
+    [
+      "rules",
+      20,
+      "wood",
+      "wood",
+      197,
+      false,
+      false
+    ],
+    [
+      "rules",
+      21,
+      "clarify",
+      "none",
+      199,
+      false,
+      false
+    ],
+    [
+      "rules",
+      22,
+      "red",
+      "clarify",
+      198,
+      false,
+      false
+    ],
+    [
+      "rules",
+      23,
+      "none",
+      "none",
+      165,
+      false,
+      false
+    ],
+    [
+      "rules",
+      24,
+      "none",
+      "clarify",
+      222,
+      false,
+      false
+    ],
+    [
+      "rules",
+      25,
+      "red",
+      "none",
+      182,
+      false,
+      false
+    ],
+    [
+      "rules",
+      26,
+      "none",
+      "none",
+      170,
+      false,
+      false
+    ],
+    [
+      "rules",
+      27,
+      "blue",
+      "none",
+      193,
+      false,
+      false
+    ],
+    [
+      "rules",
+      28,
+      "exit",
+      "exit",
+      195,
+      false,
+      false
+    ],
+    [
+      "rules",
+      29,
+      "none",
+      "exit",
+      201,
+      false,
+      false
+    ],
+    [
+      "rules",
+      30,
+      "none",
+      "none",
+      193,
+      false,
+      false
+    ],
+    [
+      "rules",
+      31,
+      "clarify",
+      "clarify",
+      218,
+      false,
+      false
+    ],
+    [
+      "retrieval",
+      0,
+      "blue",
+      "blue",
+      191,
+      false,
+      false
+    ],
+    [
+      "retrieval",
+      1,
+      "none",
+      "none",
+      160,
+      false,
+      false
+    ],
+    [
+      "retrieval",
+      2,
+      "none",
+      "red",
+      179,
+      false,
+      false
+    ],
+    [
+      "retrieval",
+      3,
+      "exit",
+      "exit",
+      186,
+      false,
+      false
+    ],
+    [
+      "retrieval",
+      4,
+      "red",
+      "clarify",
+      186,
+      false,
+      false
+    ],
+    [
+      "retrieval",
+      5,
+      "clarify",
+      "clarify",
+      182,
+      false,
+      false
+    ],
+    [
+      "retrieval",
+      6,
+      "clarify",
+      "clarify",
+      11266,
+      true,
+      true
+    ],
+    [
+      "retrieval",
+      7,
+      "none",
+      "exit",
+      186,
+      false,
+      false
+    ],
+    [
+      "retrieval",
+      8,
+      "none",
+      "none",
+      150,
+      false,
+      false
+    ],
+    [
+      "retrieval",
+      9,
+      "wood",
+      "none",
+      158,
+      false,
+      false
+    ],
+    [
+      "retrieval",
+      10,
+      "wood",
+      "none",
+      155,
+      false,
+      false
+    ],
+    [
+      "retrieval",
+      11,
+      "exit",
+      "exit",
+      177,
+      false,
+      false
+    ],
+    [
+      "retrieval",
+      12,
+      "none",
+      "clarify",
+      187,
+      false,
+      false
+    ],
+    [
+      "retrieval",
+      13,
+      "none",
+      "clarify",
+      181,
+      false,
+      false
+    ],
+    [
+      "retrieval",
+      14,
+      "none",
+      "none",
+      4236,
+      true,
+      false
+    ],
+    [
+      "retrieval",
+      15,
+      "red",
+      "red",
+      192,
+      false,
+      false
+    ],
+    [
+      "retrieval",
+      16,
+      "blue",
+      "blue",
+      203,
+      false,
+      false
+    ],
+    [
+      "retrieval",
+      17,
+      "none",
+      "none",
+      160,
+      false,
+      false
+    ],
+    [
+      "retrieval",
+      18,
+      "exit",
+      "exit",
+      215,
+      false,
+      false
+    ],
+    [
+      "retrieval",
+      19,
+      "none",
+      "none",
+      165,
+      false,
+      false
+    ],
+    [
+      "retrieval",
+      20,
+      "wood",
+      "wood",
+      190,
+      false,
+      false
+    ],
+    [
+      "retrieval",
+      21,
+      "clarify",
+      "none",
+      11223,
+      true,
+      false
+    ],
+    [
+      "retrieval",
+      22,
+      "red",
+      "clarify",
+      200,
+      false,
+      false
+    ],
+    [
+      "retrieval",
+      23,
+      "none",
+      "none",
+      156,
+      false,
+      false
+    ],
+    [
+      "retrieval",
+      24,
+      "none",
+      "clarify",
+      189,
+      false,
+      false
+    ],
+    [
+      "retrieval",
+      25,
+      "red",
+      "none",
+      173,
+      false,
+      false
+    ],
+    [
+      "retrieval",
+      26,
+      "none",
+      "none",
+      163,
+      false,
+      false
+    ],
+    [
+      "retrieval",
+      27,
+      "blue",
+      "none",
+      4869,
+      true,
+      false
+    ],
+    [
+      "retrieval",
+      28,
+      "exit",
+      "exit",
+      193,
+      false,
+      false
+    ],
+    [
+      "retrieval",
+      29,
+      "none",
+      "exit",
+      195,
+      false,
+      false
+    ],
+    [
+      "retrieval",
+      30,
+      "none",
+      "none",
+      5920,
+      true,
+      false
+    ],
+    [
+      "retrieval",
+      31,
+      "clarify",
+      "clarify",
+      195,
+      false,
+      false
+    ]
+  ]
+}

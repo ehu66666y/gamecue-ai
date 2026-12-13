@@ -1,5 +1,11 @@
 # 更新记录
 
+## 0.5.0 · Local preview / 本地预览
+
+- Add dynamic references, per-actor observations, exclusive claims and verified effects in Godot and C#. Fixed dialogue and action tables remain available.
+- Play Rain House offline or replay a trace headlessly. The game checks inventory, collision and stove state independently of language labels.
+- 雨夜小屋支持指物、澄清、确认、取消、运行中失败与读档失效。提供 72 条待审核的语言草稿生成示例和两批中英文实测，保留原始错误。详见[接入指南](docs/INTERACTIONS.md)。
+
 ## [0.4.0](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.4.0) · 2026-12-13
 
 - Train int8 task heads on frozen embeddings, compare compatible GGUF quantizations and export an offline Godot kit. Hosts can also supply vectors or 1–5 independent async C# generators.

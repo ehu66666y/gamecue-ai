@@ -1,5 +1,11 @@
 # GameCue AI for Godot
 
+## 0.5 · Dynamic objects / 动态物体
+
+Attach `smart_object.gd` to an interaction point. Assign a unique object ID, public description, names, tags, verbs and an occlusion mask. Sample on the physics step after filtering access. Share one `interaction.gd` ledger per world. Start a new epoch on load. Match a goal with `affordances.gd`, show a preview and verify generation and permission at both confirmation and settlement. Never send hidden objects to search. Use `data/cabin.json` from the sample or `gamecue_examples/cabin.json` from the standalone addon.
+
+按交互点设置组件，宿主先过滤感知和权限。遮挡层默认为空，按地图指定墙体。每次动作都要重新核对目标代次与当前状态。内置的语义检索只帮助玩家选物品，不能自行执行。接入示例见完整工程的 `demo/cabin_world.gd`。
+
 ## 0.4 · Fitted specialists / 场景特化
 
 Use one `preload("res://addons/gamecue_ai/frame_policy.gd").new()` per scene. Call `await policy.suggest(GameCueAI, request)` with a fitted kit. It returns a proposed action or an authored answer. Call `policy.clear()` and `GameCueAI.cancel_current()` when leaving the scene. See the source guide at `docs/SPECIALIZATION.md`.

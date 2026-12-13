@@ -1,5 +1,12 @@
 # Verification record / 验收记录
 
+## 0.5.0 · Local preview / 本地预览 · 2026-12-13
+
+- 49 managed test groups, 15 process tests, five bundle tests, seven fit tests, six motion tests, three draft tests and nine reference packaging tests passed. The .NET build had no warnings. Unity 2022.3 compilation and the existing Mono smoke suite passed. The new Unity scene component has not been tested in Editor play mode.
+- Godot 4.8 passed 237 existing project and bridge checks including the return link, 230 [interaction checks](../benchmarks/CABIN.md) and a separate bilingual UI scenario. The 21-step save and obstruction replay produced identical logs across two runs.
+- Fresh extractions of both Windows bundles exercised the local BGE shortlist using “给我拿件雨具” and “Hand me some rainwear”. The original ferry, first launch, cached launch, repair and blank-project tests passed. Those two model phrases were used during development.
+- [第二组语句](../benchmarks/cabin-followup.json)的新口令命中 28/32。两次误建议、两次遗漏。Windows 玩家包使用 CPU。未验证手机或主机性能。2D 小屋演示受阻和交付，尚未验证大型关卡导航、跨进程存档事务或真实设备。
+
 ## [0.4.0 · Release / 正式版](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.4.0) · 2026-12-13
 
 - .NET Release build had no warnings or errors. 48 managed test groups, 15 integration tests and five bundle tests passed. Unity 2022.3 compilation and Mono managed checks passed. Unity Editor play mode was not exercised.

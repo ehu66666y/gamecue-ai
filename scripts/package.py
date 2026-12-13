@@ -44,6 +44,7 @@ def package_unity(target):
                 archive.addfile(entry, io.BytesIO(data))
     with tarfile.open(target) as archive:
         for name in ("package.json", "Runtime/GameAIClient.cs", "Runtime/GameBundle.cs", "Samples~/Harbor/harbor.json",
+                     "Runtime/InteractionSession.cs", "Runtime/Affordances.cs", "Samples~/Harbor/SceneAffordance.cs",
                      "Runtime/Search.cs", "Runtime/Control.cs", "Runtime/ControlPanel.cs", "Runtime/ControlChecks.cs", "Runtime/Media.cs", "Samples~/Harbor/GuideMotor.cs",
                      "Samples~/Harbor/Edge/control.json", "Samples~/Harbor/Edge/checks.en.json",
                      "LICENSE.md", "NOTICE.md", "Samples~/LLMUnity/LLMUnityModel.cs"):
@@ -78,13 +79,16 @@ def package_godot(target, demo):
     with zipfile.ZipFile(target) as archive:
         if archive.testzip() is not None:
             raise RuntimeError("Godot archive failed its CRC check.")
-        for name in ("plugin.cfg", "client.gd", "rules.gd", "requests.gd", "control_checks.gd", "control_access.gd", "bundle.gd",
+        for name in ("smart_object.gd", "interaction.gd", "affordances.gd", "plugin.cfg", "client.gd", "rules.gd", "requests.gd", "control_checks.gd", "control_access.gd", "bundle.gd",
                      "frame_policy.gd", "specialists.gd", "motion_timeline.gd", "motion_clips.gd", "micro_motion.gd", "LICENSE.md", "NOTICE.md", "README.md"):
             archive.getinfo("addons/gamecue_ai/" + name)
         archive.getinfo(("data/" if demo else "gamecue_examples/") + "ferry.en.json")
         for sample in ("control", "checks", "image", "video", "search", "gameplay"):
             archive.getinfo(("data/" if demo else "gamecue_examples/") + "edge/" + sample + ".json")
         if demo:
+            for cabin in ("cabin.tscn", "cabin.gd", "cabin_world.gd", "cabin_art.gd"):
+                archive.getinfo("demo/" + cabin)
+            archive.getinfo("data/cabin.json")
             archive.getinfo("demo/ferry.tscn")
             archive.getinfo("demo/guide.gd")
 
@@ -141,6 +145,13 @@ def training_files():
         "docs/BUNDLING.md", "docs/INTERACTION-ROADMAP.md", "docs/VERIFICATION.md",
         "docs/COMMAND-CHECKS.md", "docs/LICENSE-GUIDE.md", "CONTRIBUTING.md", "native/sources.json",
         "packages/com.lsm.gameai/Samples~/Harbor/GuideMotor.cs",
+        "packages/com.lsm.gameai/Samples~/Harbor/SceneAffordance.cs",
+        "packages/com.lsm.gameai/Runtime/Affordances.cs", "packages/com.lsm.gameai/Runtime/InteractionSession.cs",
+        "docs/INTERACTIONS.md", "docs/rain-house-zh.png", "docs/rain-house-en.png",
+        "benchmarks/cabin.py", "benchmarks/cabin_probe.gd", "benchmarks/cabin-inputs.json",
+        "benchmarks/cabin-generalization.json", "benchmarks/cabin-followup.json", "benchmarks/CABIN.md",
+        "godot/tests/simulate.gd", "godot/tests/interactions.gd", "examples/cabin/replay.json",
+        "examples/cabin/drafts.json", "tools/gamecue_fit/drafts.py", "tests/drafts.py",
         "examples/fit/query.json", "skills/gamecue-integrate/SKILL.md",
         "skills/gamecue-integrate/agents/openai.yaml", "benchmarks/transfer.lock.json",
         "benchmarks/SPECIALISTS.md", "benchmarks/compare.py", "benchmarks/access.gd", "benchmarks/holdout.json",
@@ -171,6 +182,8 @@ def snapshot_files():
                                        "burst.json", "burst.jsonl", "motion.json", "resources/resources.svg",
                                        "resources/gpu.json", "resources/gpu.jsonl",
                                        "live/decisions.csv", "live/evaluation.json", "live/limits.json", "live/limits.jsonl")}
+    for name in ("initial.json", "records.json", "followup.json", "initial-recipe.json", "initial-world.gd"):
+        files.add("benchmarks/results/2026-12-13-cabin/" + name)
     for version in ("baseline", "current"):
         for ext in ("json", "jsonl"):
             files.add(base + f"resources/{version}/limits.{ext}")
@@ -198,6 +211,8 @@ def package_fit(target, work):
     subprocess.run([sys.executable, "tests/fit.py"], cwd=work, check=True)
     subprocess.run([sys.executable, "tests/package_fitted.py"], cwd=work, check=True)
     subprocess.run([sys.executable, "tests/motion.py"], cwd=work, check=True)
+    subprocess.run([sys.executable, "tests/drafts.py"], cwd=work, check=True)
+    subprocess.run([sys.executable, "benchmarks/cabin.py", "--check"], cwd=work, check=True)
     subprocess.run([sys.executable, "benchmarks/run_locked.py", "--check"], cwd=work, check=True)
     subprocess.run([sys.executable, "tools/gamecue_fit/fit.py", "inspect", "--spec", "examples/fit/ferry.json"],
                    cwd=work, check=True, stdout=subprocess.DEVNULL)
@@ -230,6 +245,7 @@ def package_benchmarks(target, work):
         if archive.testzip() is not None:
             raise RuntimeError("Benchmark archive failed its CRC check.")
         archive.extractall(work)
+    subprocess.run([sys.executable, "benchmarks/cabin.py", "--check"], cwd=work, check=True)
     subprocess.run([sys.executable, "benchmarks/render.py", "--check"], cwd=work, check=True)
     subprocess.run([sys.executable, "benchmarks/compare.py", "--check"], cwd=work, check=True)
     subprocess.run([sys.executable, "benchmarks/resource_report.py", "--check"], cwd=work, check=True)

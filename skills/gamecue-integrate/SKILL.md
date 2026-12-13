@@ -15,6 +15,12 @@ Use a trusted GameCue AI checkout or its Fit developer kit. Locate its root by t
 
 - For custom reactions, read `docs/MOTION.md`. Use the game's own event tags and clock. Fit authorized CSV demonstrations into a shared clip library and test separate takes. Keep animation sampling independent of inference.
 
+## Dynamic objects and receipts
+
+- Read `docs/INTERACTIONS.md` when runtime objects can change. Filter observations before inference. Never extend the frozen menu with live instances. Use a fresh world epoch on load and a new generation on respawn.
+- Start with descriptions and capabilities. Keep semantic results as a shortlist. Confirm against the game and settle only after verifying an actual effect. Recheck locked, hidden, cancelled, stale and duplicate cases.
+- Run `python benchmarks/cabin.py --check` to verify the supplied captures. Use the documented headless trace to exercise the game. Drafts require a human decision. Never auto-approve them or train on the probe sets.
+
 ## Prepare and validate
 
 1. Copy `examples/fit/ferry.json` outside the reference fixture. Point it at the game's real action IDs, routes, languages and three disjoint labeled datasets. Keep the same IDs across languages. Keep unseen evaluation cases out of training and calibration.

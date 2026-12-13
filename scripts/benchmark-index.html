@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>GameCue AI 0.4 preview · Benchmark archive / 端侧实测</title>
+<title>GameCue AI 0.5 preview · Benchmark archive / 端侧实测</title>
 <style>
 * {box-sizing:border-box}
 body {margin:0; background:#fbfaf4; color:#15383a; font:17px/1.65 "Segoe UI","Microsoft YaHei",sans-serif}
@@ -24,8 +24,20 @@ code {overflow-wrap:anywhere}
 </style>
 <main>
 <header>
-<p>GAMECUE AI &nbsp; / &nbsp; 0.4 PREVIEW &nbsp; / &nbsp; 2026.12.13</p>
-<h1>North Bay Ferry &nbsp;·&nbsp; 北湾渡口实测</h1>
+<p>GAMECUE AI &nbsp; / &nbsp; 0.5 PREVIEW &nbsp; / &nbsp; 2026.12.13</p>
+<h1>Rain House &nbsp;·&nbsp; 雨夜小屋实测</h1>
+<p>28 of 32 new requests matched. Two statements about the player’s own plans produced unwanted suggestions. Two commands were missed. The character waited for confirmation.<br>
+<span lang="zh">第二组 32 条口令命中 28 条，其中两次把玩家自己的打算当成了指令，另有两次遗漏。两种模式成绩相同。未确认时没有执行。</span></p>
+<nav><a href="benchmarks/CABIN.md">Protocol / 口径</a>
+<a href="benchmarks/results/2026-12-13-cabin/initial.json">First run / 初测 19 / 32</a>
+<a href="benchmarks/results/2026-12-13-cabin/records.json">Reused cases / 同题 31 / 32</a>
+<a href="benchmarks/results/2026-12-13-cabin/followup.json">New cases / 新题 28 / 32</a></nav>
+<figure><img src="docs/rain-house-en.png" alt="Rain House in Godot">
+<figcaption>24 physics cases · 12 successful, 8 blocked, 4 stopped by a crate.<br>
+<span lang="zh">核对了背包、炉火和角色位置。12 次成功、8 次在执行前受阻、4 次因木箱阻挡而失败。</span></figcaption></figure>
+<nav><a href="docs/rain-house-zh.png">中文画面</a><a href="docs/INTERACTIONS.md">Integration / 接入</a>
+<a href="examples/cabin/replay.json">Trace / 回放</a><a href="benchmarks/cabin-followup.json">Prompts / 口令</a></nav>
+<h2 style="margin-top:2em">0.4 · North Bay Ferry / 北湾渡口</h2>
 <p>72 guide requests, 32 questions, 1,776 timed calls. Windows CPU inference, RTX 5090 head training.<br>
 <span lang="zh">72 条带路口令，32 条问答，1,776 次计时。显卡用于训练分类器，游戏端使用 CPU。</span></p>
 <nav><a href="benchmarks/SPECIALISTS.md">Methods / 测试方法</a>
@@ -107,6 +119,7 @@ code {overflow-wrap:anywhere}
 </section>
 <footer>
 <p>Verify the charts offline from this folder using Python 3.11+ / <span lang="zh">在解压目录用 Python 3.11 或更新版本离线校验图表</span><br>
+<code>python benchmarks/cabin.py --check</code><br>
 <code>python benchmarks/compare.py --check</code><br>
 <code>python benchmarks/render.py --check</code></p>
 <p>© 2026 LSM · <a href="LICENSE">Apache-2.0</a> · <a href="NOTICE">NOTICE</a> · <a href="AUTHORS.md">AI assistance / AI 辅助声明</a></p>

@@ -1,6 +1,10 @@
-# GameCue AI · North Bay Ferry / 北湾渡口
+# GameCue AI · Rain House / 雨夜小屋
 
-**0.4 preview** · Switch between Talk, Guide and Bag. A typed direction previews a destination. Press its button to move. The guide buttons work without weights. Search by item name offline or describe what you need with an embedder. [Test your command table](https://github.com/ehu66666y/gamecue-ai/blob/main/docs/COMMAND-CHECKS.md).
+**0.5** · Press F5. Ask for an umbrella, choose red and lock the case before confirmation. Click Aisle while Mei heads to the door. Swap layout to try new object IDs without training. Select Ferry to try the earlier scene. The plain project includes no model weights.
+
+按 F5 进入小屋。先点“递给我一把伞”，点红伞，再点“红伞柜”落锁，最后按确认。也可以让小梅走向门口，途中点击“过道”放下木箱。切换布局会重建物品并清空这张地图的交付记录。点击“去渡口”进入旧示例。
+
+**North Bay Ferry / 北湾渡口** · Switch between Talk, Guide and Bag. A typed direction previews a destination. Press its button to move. The guide buttons work without weights. Search by item name offline or describe what you need with an embedder. [Test your command table](https://github.com/ehu66666y/gamecue-ai/blob/main/docs/COMMAND-CHECKS.md).
 
 **问船、带路、行囊**三个入口在场景上方。接好向量模型后输入“带我去坐船”预览目的地，点击按钮才会出发。手动控制不需要模型。行囊支持按名称查找，有向量模型时可以问“能挡雨的东西”。[检查角色口令](https://github.com/ehu66666y/gamecue-ai/blob/main/docs/COMMAND-CHECKS.md)。
 
@@ -8,7 +12,7 @@
 
 ## English
 
-Open `project.godot` in Godot 4.8 and press F5. Ask Cen a question using the presets or the input box. The top-right button switches languages. This project runs using the authored fallback until a provider is registered. It includes no neural weights or native inference binaries.
+Open `project.godot` in Godot 4.8 and press F5, then select Ferry. Ask Cen a question using the presets or the input box. The top-right button switches languages. This project runs using the authored fallback until a provider is registered. It includes no neural weights or native inference binaries.
 
 - `data/ferry.en.json` and `data/ferry.json` use the same event and route IDs.
 - `demo/ferry.gd` handles the interface and calls the [GameCue AI addon](addons/gamecue_ai/README.md).
@@ -17,7 +21,7 @@ Open `project.godot` in Godot 4.8 and press F5. Ask Cen a question using the pre
 
 ## 简体中文
 
-用 Godot 4.8 打开 `project.godot`，按 F5，点击问题或在输入框里问阿岑。右上角切换语言。此工程在未注册模型时使用预写保底台词，不含模型权重与原生推理库。
+用 Godot 4.8 打开 `project.godot`，按 F5，选择“去渡口”，点击问题或在输入框里问阿岑。右上角切换语言。此工程在未注册模型时使用预写保底台词，不含模型权重与原生推理库。
 
 - `data/ferry.json` 和 `data/ferry.en.json` 使用相同的事件与路由 ID。
 - `demo/ferry.gd` 管理界面并调用 [GameCue AI 插件](addons/gamecue_ai/README.md)。
