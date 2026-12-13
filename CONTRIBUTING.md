@@ -42,4 +42,4 @@ python tests/unity_smoke.py --editor $editor
 - 更新版本时同步 Directory.Build.props、package.json、Godot 插件和示例、OpenAPI、README 和 CHANGELOG。Unity、Godot、工具包和 Windows 玩家包中的 LICENSE 和 NOTICE 内容应与仓库根目录一致。
 - 不要提交模型权重、用户对话、令牌、存档或生成的私有草稿。提交前检查暂存区、文件体积和作者信息。
 - GitHub Actions 在 Windows、Linux、macOS 执行构建和验证。仅非拉取请求的 Linux 作业保存临时包，工作流不创建 Release，不推送分支。
-- 初次绑定远端前核实仓库所有者和可见性。Git 作者名使用 LSM，邮箱应由 LSM 指定或使用已核实的 GitHub 隐私地址。
+- 用你自己的 Git 身份提交。希望贡献记录关联到个人主页时，请使用与账号关联的邮箱，或使用 GitHub 提供的 [noreply 隐私地址](https://docs.github.com/en/account-and-profile/reference/email-addresses-reference)。

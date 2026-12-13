@@ -1,10 +1,10 @@
 # 作者与 AI 使用声明
 
-作者为 **LSM**。
+作者为 **[LSM](https://github.com/ehu66666y)**。
 
 本项目的部分代码、测试、技术文档和示例文本在 AI 辅助下编写与校对。运行接口无需访问该辅助工具。仓库不含自研大模型、第三方模型权重或推理引擎。
 
-**Author — LSM.** AI tools assisted with portions of the implementation, tests, documentation and sample text. The tools used during development are not runtime dependencies.
+**Author — [LSM](https://github.com/ehu66666y).** AI tools assisted with portions of the implementation, tests, documentation and sample text. The tools used during development are not runtime dependencies.
 
 Copyright 2026 LSM. GameCue AI is licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for attribution. Third-party components and model weights retain their own licenses.
 
