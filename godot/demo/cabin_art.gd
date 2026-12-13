@@ -270,5 +270,17 @@ func _draw() -> void:
 			shape([x-8,y,x+8,y,x,y+8],"fff3b2")
 			line(x-13,304,x+13,304,"ffe195",3)
 	actor()
+	if w.current.get("state") in ["camp","delivered"]:
+		for i in 5:
+			line(855,287+i*5,855,289+i*5,"ffcc76",2)
+		var bx: float = w.body.position.x+22*w.facing if w.current.state == "camp" else 945.0
+		var by: float = 264.0 if w.current.state == "camp" else 292.0
+		for i in 3:
+			line(bx-15,by+i*5,bx+15,by+i*5,"853f30",6)
+			line(bx-14,by+i*5-2,bx+14,by+i*5-2,"e09c60",2)
+			dot(bx+15,by+i*5,3,"f1bc79")
+		line(bx+7,by-3,bx+7,by+12,"5c352d",2)
+		if w.current.state == "camp":
+			dot(bx-5*w.facing,by+8,5,"f0ac71")
 	for i in w.inventory.size():
 		umbrella(33+i*25,292,"red" in w.inventory[i],0.59)

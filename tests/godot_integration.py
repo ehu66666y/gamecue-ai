@@ -35,6 +35,7 @@ def verify(engine, project):
         raise RuntimeError("The addon must register its autoload in a fresh project.")
     run("--quit-after", "5", marker="")
     run("--", "--check-cabin", marker='GAMECUE_HOUSE {"languages":2,"model":[],"ok":true}')
+    run("--script", "res://tests/companions.gd", marker="GAMECUE_COMPANIONS ")
     env["GAMECUE_CABIN_CASES"] = str(ROOT / "benchmarks/cabin-inputs.json")
     run("--script", "res://tests/interactions.gd", marker="GAMECUE_CABIN ")
     entry = ["--script", "res://tests/check.gd"]

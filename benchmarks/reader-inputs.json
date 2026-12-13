@@ -1,0 +1,22 @@
+[
+  ["递给我离它近的那一把","actor.near"],
+  ["给我离我最近的伞","player.near"],
+  ["挑把离你最远的","actor.far"],
+  ["Bring me the one closest to you","actor.near"],
+  ["I'll take the one nearest to me","player.near"],
+  ["Get the umbrella farthest from me","player.far"],
+  ["挑一把你少走几步就能拿到的","actor.near"],
+  ["省得你跑来跑去，就拿顺手的那把","actor.near"],
+  ["拿把伸手就够得着的","actor.near"],
+  ["Grab the one that takes you the fewest steps","actor.near"],
+  ["Get whichever means the least walking for you","actor.near"],
+  ["Pass whichever is easiest to reach","actor.near"],
+  ["明天早上吃什么","unknown"],
+  ["离你最近的伞是什么颜色？","unknown"],
+  ["别给我最近的那把","unknown"],
+  ["明早你顺路去吃饭吗","unknown"],
+  ["Why is it raining?","unknown"],
+  ["No, don't bring the nearest one","unknown"],
+  ["What is for breakfast tomorrow?","unknown"],
+  ["我想看星星","unknown"]
+]

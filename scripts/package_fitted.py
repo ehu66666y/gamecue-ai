@@ -12,7 +12,7 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.5.0"
+VERSION = "0.6.0"
 OUT = ROOT / "dist" / VERSION
 TRAINING = ROOT / "benchmarks/results/2026-12-13-specialists/training.json"
 ADDON = "addons/gamecue_ai/"
@@ -124,6 +124,8 @@ LSM · 部分开发使用 AI 辅助 / Developed with partial AI assistance · Wi
 
 解压整个目录，在 Godot 4.8 项目管理器中导入 `project.godot`。等编辑器完成首次索引，再按 F5。
 先选“递给我一把伞”，点红伞，再点红伞柜上锁，确认。代码见 demo/cabin_world.gd。
+选“递给我一把伞”，中途问“明天早上吃什么”，再说“递给我离它近的那一把”。点击“试送柴”体验送柴，方向键可接管。
+Ask for an umbrella, ask about breakfast, then choose “Closest to you”. Try Carry logs and interrupt with the arrow keys.
 点“去渡口”。等模型就绪，输入“过河多少钱？”试试船费回答。在“带路”页输入“领路到码头”，先看建议，
 点“走到码头”才会出发。“立即停下”会打断移动。右上角可切换语言。
 
@@ -182,10 +184,12 @@ def project_files():
     # Only reviewed scene files. Never take plugin scripts, editor state or export secrets from a fit run.
     godot = ROOT / "godot"
     names = {"demo/cabin.tscn", "demo/cabin.gd", "demo/cabin_art.gd", "demo/cabin_world.gd",
+             "demo/room_turns.gd", "demo/delivery.gd", "data/relations.json", "data/side_dialogue.json",
              "data/cabin.json", "project.godot", "demo/ferry.tscn", "demo/ferry.gd", "demo/guide.gd",
              "data/edge/image.json", "data/edge/video.json", "data/edge/clips.json",
              "data/edge/motion.json", "data/edge/personality.json"}
     names.update(ADDON + name for name in ("interaction.gd", "smart_object.gd", "affordances.gd",
+                                          "side_dialogue.gd", "spatial_choice.gd", "local_reader.gd", "approach.gd",
                                           "bundle.gd", "client.gd", "control_checks.gd", "control_access.gd", "frame_policy.gd",
                                           "plugin.cfg", "plugin.gd", "requests.gd", "rules.gd", "specialists.gd",
                                           "micro_motion.gd", "motion_timeline.gd", "motion_clips.gd",

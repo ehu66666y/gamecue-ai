@@ -5,6 +5,7 @@ const ASK_EN := ["When is the first boat?", "How much is the fare?", "Where can 
 const INK := Color("173238")
 const CREAM := Color("fff1cd")
 
+var _side := preload("res://addons/gamecue_ai/side_dialogue.gd").new()
 var _font := SystemFont.new()
 var _input: LineEdit
 var _answer: Label
@@ -176,6 +177,7 @@ func _language(english: bool) -> void:
 		push_error("Unable to load " + path)
 		return
 	_en = english
+	_side.configure(JSON.parse_string(FileAccess.get_file_as_string("res://data/side_dialogue.json")),int(_en))
 	var cue: Dictionary = _client.get_cue("ferry.ask")
 	cue.language = "en" if english else "zh-CN"
 	var questions := ASK_EN if english else ASK
@@ -383,6 +385,13 @@ func _ask(question: String) -> void:
 	if question.strip_edges().is_empty() or not _input.editable:
 		return
 	_input.text = question
+	if _side.recognizes(question) and not _side.is_stop(question):
+		var aside := _side.turn(question,["ferry","guide","bag"][_mode],false)
+		if aside.route == "unrelated":
+			_answer.text = aside.text
+			_answer.add_theme_font_size_override("font_size", 16 if aside.text.length() > 60 else 22)
+			_status.text = ("Aside · local" if _en else "闲聊 · 本地")
+			return
 	_input.editable = false
 	for button in _buttons:
 		button.disabled = true

@@ -79,16 +79,18 @@ def package_godot(target, demo):
     with zipfile.ZipFile(target) as archive:
         if archive.testzip() is not None:
             raise RuntimeError("Godot archive failed its CRC check.")
-        for name in ("smart_object.gd", "interaction.gd", "affordances.gd", "plugin.cfg", "client.gd", "rules.gd", "requests.gd", "control_checks.gd", "control_access.gd", "bundle.gd",
+        for name in ("side_dialogue.gd", "local_reader.gd", "spatial_choice.gd", "approach.gd", "smart_object.gd", "interaction.gd", "affordances.gd", "plugin.cfg", "client.gd", "rules.gd", "requests.gd", "control_checks.gd", "control_access.gd", "bundle.gd",
                      "frame_policy.gd", "specialists.gd", "motion_timeline.gd", "motion_clips.gd", "micro_motion.gd", "LICENSE.md", "NOTICE.md", "README.md"):
             archive.getinfo("addons/gamecue_ai/" + name)
         archive.getinfo(("data/" if demo else "gamecue_examples/") + "ferry.en.json")
         for sample in ("control", "checks", "image", "video", "search", "gameplay"):
             archive.getinfo(("data/" if demo else "gamecue_examples/") + "edge/" + sample + ".json")
         if demo:
-            for cabin in ("cabin.tscn", "cabin.gd", "cabin_world.gd", "cabin_art.gd"):
+            for cabin in ("cabin.tscn", "cabin.gd", "cabin_world.gd", "cabin_art.gd", "delivery.gd", "room_turns.gd"):
                 archive.getinfo("demo/" + cabin)
             archive.getinfo("data/cabin.json")
+            archive.getinfo("data/relations.json")
+            archive.getinfo("data/side_dialogue.json")
             archive.getinfo("demo/ferry.tscn")
             archive.getinfo("demo/guide.gd")
 

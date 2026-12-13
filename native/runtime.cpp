@@ -62,6 +62,7 @@ struct Session {
     std::unique_ptr<llama_batch_ext, decltype(&llama_batch_ext_free)> batch{nullptr, llama_batch_ext_free};
     const llama_vocab * vocab = nullptr;
     bool encoder = false;
+    std::vector<llama_token> prefix; // Only the fixed part of a ranking request.
 
     Session(const std::string& path, bool embeddings, int threads) {
         auto mp = llama_model_default_params();
@@ -131,6 +132,7 @@ struct Session {
     }
 
     void reset() {
+        prefix.clear();
         if (auto memory = llama_get_memory(ctx.get())) llama_memory_clear(memory, true);
     }
 
@@ -155,8 +157,7 @@ struct Session {
         return result;
     }
 
-    std::string generate(const std::string& system, const std::string& user, int limit,
-                         bool deterministic, bool warmup = false) {
+    std::vector<llama_token> render(const std::string& system, const std::string& user) {
         const llama_chat_message messages[] = {{"system", system.c_str()}, {"user", user.c_str()}};
         const char * tmpl = llama_model_chat_template(model.get(), nullptr);
         std::string prompt(32768, '\0');
@@ -165,7 +166,53 @@ struct Session {
         if (written < 1 || written > static_cast<int>(prompt.size()))
             throw std::runtime_error("Unsupported chat template");
         prompt.resize(written);
-        auto ids = tokens(prompt, true);
+        return tokens(prompt, true);
+    }
+
+    // Score up to eight single-token labels in one forward pass. Never generate
+    // instructions or call a game API. Drop all player tokens before returning.
+    std::string rank(const std::string& system, const std::string& user, int count, bool reuse) {
+        if (count < 2 || count > 8 || system.empty() || user.empty()) return {};
+        auto ids = render(system, user);
+        auto fixed = render(system, "!");
+        auto other = render(system, "X");
+        size_t keep = 0;
+        while (keep + 1 < ids.size() && keep < fixed.size() && keep < other.size()
+                && fixed[keep] == other[keep] && ids[keep] == fixed[keep]) ++keep;
+        auto mem = llama_get_memory(ctx.get());
+        if (!mem || !reuse) keep = 0;
+        size_t cached = 0;
+        if (keep && keep == prefix.size() && std::equal(prefix.begin(), prefix.end(), ids.begin()))
+            cached = keep;
+        else reset();
+        try {
+            process(ids.data() + cached, static_cast<int>(ids.size() - cached), static_cast<int>(cached), false);
+            const float * logits = llama_get_logits_ith(ctx.get(), -1);
+            if (!logits || stop_requested()) throw std::runtime_error("No ranking logits");
+            std::string result = "{\"tokens\":" + std::to_string(ids.size()) + ",\"cached\":" +
+                                 std::to_string(cached) + ",\"scores\":[";
+            for (int i = 0; i < count; ++i) {
+                const char letter = static_cast<char>('A' + i);
+                llama_token id = 0;
+                if (llama_tokenize(vocab, &letter, 1, &id, 1, false, false) != 1 ||
+                    id < 0 || id >= llama_vocab_n_tokens(vocab) || !std::isfinite(logits[id]))
+                    throw std::runtime_error("Unsupported label");
+                if (i) result.push_back(',');
+                result += std::to_string(logits[id]);
+            }
+            if (keep && llama_memory_seq_rm(mem, 0, static_cast<llama_pos>(keep), -1))
+                prefix.assign(ids.begin(), ids.begin() + keep);
+            else reset();
+            return result + "]}";
+        } catch (...) {
+            reset();
+            throw;
+        }
+    }
+
+    std::string generate(const std::string& system, const std::string& user, int limit,
+                         bool deterministic, bool warmup = false) {
+        auto ids = render(system, user);
         if (ids.size() + limit > llama_n_ctx(ctx.get())) throw std::runtime_error("Context overflow");
         reset();
         int position = static_cast<int>(ids.size());
@@ -258,6 +305,12 @@ std::string run(const std::vector<std::string>& a) {
         auto values = "[" + selected.front()->embed(a[1]);
         for (auto& job : jobs) values += "," + job.get();
         return stop_requested() ? std::string{} : values + "]";
+    }
+    if (a.size() == 5 && (a[0] == "rank" || a[0] == "rank_cold") && chat) {
+        ScopedExpiry deadline(submitted + 1000LL * std::clamp(std::stoi(a[4]), 1, 3000));
+        if (stop_requested()) return {};
+        auto result = chat->rank(a[1], a[2], std::stoi(a[3]), a[0] == "rank");
+        return stop_requested() ? std::string{} : result;
     }
     if (a.size() == 5 && a[0] == "chat" && chat)
         return chat->generate(a[1], a[2], std::clamp(std::stoi(a[3]), 1, 512), a[4] == "greedy");

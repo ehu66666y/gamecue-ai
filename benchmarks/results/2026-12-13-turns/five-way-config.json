@@ -1,0 +1,10 @@
+{
+  "near":["近","最近","旁边","身边","手边","跟前","nearest","near","closer","closest","beside","next to","by your side","by my side"],
+  "far":["远","far","furthest","farthest","farther","further"],
+  "actor":["离你","离它","离他","离她","离小梅","离同伴","你身边","你旁边","你手边","你跟前","to you","from you","near you","beside you","by your side","to mei","from mei","to her","to it","your side"],
+  "player":["离我","离玩家","我身边","我旁边","我手边","我跟前","to me","from me","near me","beside me","by my side","to the player","from the player","my side"],
+  "indirect":["省点路","省得你","少走","不用跑","顺手","省力","够得着","顺路","fewest steps","least walking","easiest to reach","shortest walk","at arm's reach","save yourself","within reach"],
+  "exclude":["不想","不要","别","不要去","不是","不近","不远","不拿","不递","谁","哪","什么","为什么","怎么","想去","打算","听说","昨天","假如","如果","吗","?","？","don't","do not","not","never","which","what","why","where","if","yesterday","plan to","instead","no"],
+  "prompt":"玩家正在让同伴从多把雨伞中选一把。只判断玩家说的空间关系。A=同伴走最少的路，离同伴最近，顺手或伸手可及。B=离玩家最近。C=离同伴最远。D=离玩家最远。E=无关、否定、提问、条件、无法判断。Select one letter only. A: nearest to the companion, least effort for you. B: nearest to me, the player. C: farthest from you. D: farthest from me. E: no clear request. Answer only A, B, C, D or E.",
+  "ids":["actor.near","player.near","actor.far","player.far","unknown"]
+}

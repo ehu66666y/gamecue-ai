@@ -13,7 +13,7 @@ namespace LSM.GameAI
 
         private static bool Word(char c) => (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '_';
 
-        private static bool Contains(string input, string phrase)
+        internal static bool Contains(string input, string phrase)
         {
             if (!Rules.PlainLine(phrase, 128)) return false;
             var term = phrase.Trim().ToLowerInvariant();

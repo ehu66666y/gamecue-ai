@@ -52,6 +52,11 @@ static MotionReaction Reaction(string eventId, string repeat, params (string id,
 
 var tests = new (string, Func<Task>)[]
 {
+    ("unrelated speech, stale replies and anchored distance", () =>
+    {
+        SideDialogueTests.Run();
+        return Task.CompletedTask;
+    }),
     ("dynamic references, lifetimes, simultaneous claims and verified effects", () =>
     {
         InteractionTests.Run();

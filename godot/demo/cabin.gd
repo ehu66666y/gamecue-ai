@@ -14,10 +14,13 @@ var labels := {}
 var controls := {}
 var input: LineEdit
 var status_key := ""
+var _reader_passed := false
 var tween: Tween
 var client: Node
 var ready_room := false
 var previous_threshold := 0.72
+var camp := preload("res://demo/delivery.gd").new()
+var turns := preload("res://demo/room_turns.gd").new()
 
 
 func say(zh: String, english: String) -> String:
@@ -41,12 +44,15 @@ func _ready() -> void:
 	font.font_names = PackedStringArray(["Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC","Segoe UI","sans-serif"])
 	w.en = en
 	add_child(w)
+	turns.setup(w)
 	art.w = w
 	add_child(art)
 	timeline.configure("mei", 1, [{"eventId":"proposal","beats":[{"intentId":"lean","delayMs":0}]}])
 	timeline.due.connect(_react)
-	_label("title",32,6,340,42,25,PAPER)
-	_label("mode",364,9,274,35,14,HONEY)
+	_label("title",32,6,188,42,25,PAPER)
+	_button("camp",205,10,115,35,_camp,false,15)
+	_label("mode",330,9,181,35,14,HONEY)
+	_button("aside",516,10,128,35,_aside,false,15)
 	_button("ferry",653,10,112,35,_ferry)
 	_button("reset",774,10,99,35,_reset)
 	_button("language",882,10,90,35,_language)
@@ -81,6 +87,13 @@ func _ready() -> void:
 	if "--check-cabin" in OS.get_cmdline_user_args():
 		_test.call_deferred()
 	elif "--capture-cabin" in OS.get_cmdline_user_args() and OS.has_feature("editor"):
+		if "--capture-camp" in OS.get_cmdline_user_args():
+			_camp()
+			for i in 175:
+				_physics_process(1.0/60)
+		elif "--capture-aside" in OS.get_cmdline_user_args():
+			_preset(0)
+			_aside()
 		_capture.call_deferred()
 
 
@@ -139,12 +152,15 @@ func _ids() -> Array:
 
 
 func _refresh() -> void:
-	labels.title.text = say("雨夜小屋   /   北湾","Rain House   /   North Bay")
-	labels.mode.text = say("本地   ·   ","Local   ·   ") + (say("模型检索","Model search") if w.model_used else say("物体与感知","Objects & perception"))
+	labels.title.text = say("雨夜小屋","Rain House")
+	controls.camp.text = say("试送柴","Carry logs")
+	controls.camp.disabled = camp.active()
+	labels.mode.text = say("本地   ·   ","Local   ·   ") + (say("模型检索","Model search") if w.model_used else say("物体与感知","Room"))
 	controls.language.text = say("English","中文")
 	controls.reset.text = say("重置","Reset")
 	controls.ferry.text = say("去渡口","Ferry")
-	controls.ask.text = say("提议","Suggest")
+	controls.ask.text = say("发送","Send")
+	controls.aside.text = say("明早吃什么？","Breakfast?")
 	controls.go.text = say("确认行动","Confirm")
 	controls.stop.text = say("停下","Stop")
 	labels.name.text = say("小梅   /   同伴","MEI   /   COMPANION")
@@ -165,7 +181,7 @@ func _refresh() -> void:
 	var selected: String = w.current.get("target", "")
 	var state: String = w.current.get("state","")
 	var name_of_item: String = w.objects[selected].description if w._seen(selected) else ""
-	controls.go.disabled = state != "preview"
+	controls.go.disabled = not turns.can_confirm()
 	controls.stop.disabled = state not in ["preview","running","thinking","clarify"]
 	labels.info.text = say("已收到 %d 把伞     /     下方可切换环境状态","Umbrellas received  %d     /     Change the room below") % w.inventory.size()
 	var voice := say("外面雨大。要哪把伞？点一下伞，或直接告诉我。","It’s pouring. Point to an umbrella or tell me which one to bring.")
@@ -190,6 +206,33 @@ func _refresh() -> void:
 			var zh := {"locked":"红伞柜上锁了。等你打开，我再去拿。","wet":"柴还湿着，点不起来。","crate":"木箱把过道挡住了，走不过去。","already":"火已经烧起来啦。","question":"你是在问我吗？我先不动。","stop":"好，我停下。","cancelled":"好，我停下。","expired":"等得有点久了，再说一次吧。","unknown":"没听明白，试试下面的说法。"}
 			var english := {"locked":"The red umbrella is locked away. Open its case and ask again.","wet":"The wood is too wet to light.","crate":"There’s a crate in my way. I can’t get through.","already":"The fire is already going.","question":"Was that a question? I’ll wait.","stop":"I’ll stop here.","cancelled":"I’ll stop here.","expired":"That took a while. Please ask again.","unknown":"I’m not sure what you mean. Try an example below."}
 			voice = (english if en else zh).get(w.current.reason,say("这里变了，先等一下。","Something changed. Let’s wait."))
+	if camp.active():
+		controls.stop.disabled = false
+		labels.mode.text = say("同伴 · 等待确认","At camp gate") if camp.path.state == "boundary" else say("同伴 · 送柴中","Carrying logs")
+		controls.go.disabled = camp.path.state != "boundary" or turns.composing
+		labels.info.text = say("营地送柴    /    移动键可随时接管","Camp delivery    /    Move to take over")
+		voice = say("门口那位客人冷得直搓手。我给他送捆干柴。","That guest by the door looks cold. I’ll take over some dry wood.")
+		if camp.path.state == "boundary":
+			voice = say("再往前就要进营地了。要我把柴送过去吗？","The camp starts at this line. Shall I cross and deliver the wood?")
+	elif state == "delivered":
+		voice = say("柴已经送到。今晚他能睡个暖和觉了。","He’s got the wood. At least he’ll be warm tonight.")
+	if state == "clarify" and w.current.get("verb") == "bring":
+		labels.info.text = say("你在左窗边   /   说离谁近，或直接点伞","You’re by the left window   /   Say who it’s closest to")
+		controls.preset0.text = say("递给我离它近的那一把","Closest to you")
+		controls.preset3.text = say("拿把伸手就够得着的","Easiest to reach") if client.bundle_status.tier == "generate" else say("挑一把你少走几步就能拿到的","Closest to me")
+		input.placeholder_text = say("试试“离你最近的”或“离我最近的”","Try “closest to you” or “closest to me”")
+	if turns.source in ["spatial","review"] and state == "preview":
+		var origin := say("我","me") if turns._relation.begins_with("actor.") else say("你","you")
+		var distance := say("最远","farthest from") if turns._relation.ends_with(".far") else say("最近","closest to")
+		voice = say("离%s%s的是%s。要我拿来吗？","The one %s %s is the %s. Shall I bring it?") % ([distance,origin,name_of_item] if en else [origin,distance,name_of_item])
+	if turns.answer != "":
+		voice = turns.answer
+		if state == "preview":
+			labels.info.text = say("待确认   /   %s     ·     确认或停下","Still pending   /   %s     ·     Confirm or stop") % name_of_item
+		elif state == "clarify":
+			labels.info.text = say("还在等你选伞   /   你在左窗边，或直接点一下伞","You’re by the left window   /   Choose an umbrella")
+	if turns.source != "":
+		labels.mode.text = {"spatial":say("现场距离","Live distance"), "review":say("模型复核 + 距离","Model + distance"),"clarify":say("请说具体些","Clarify"),"pending":say("本地判断中","Checking"),"model":say("闲聊 · 本地检索","Aside · search")}.get(turns.source,say("闲聊 · 本地","Aside · local"))
 	labels.voice.text = voice
 	status_key = state
 
@@ -198,7 +241,14 @@ func _physics_process(delta: float) -> void:
 	if not ready_room:
 		return
 	w.step(delta)
+	var prior := camp.path.state
+	camp.advance(delta)
+	var changed := turns.poll() or prior != camp.path.state
 	if w.current.get("state","") != status_key:
+		if w.current.get("state") in ["expired","cancelled","failed","succeeded","blocked"]:
+			turns.clear()
+		_refresh()
+	elif changed:
 		_refresh()
 	timeline.tick(Time.get_ticks_msec())
 
@@ -212,19 +262,45 @@ func _react(_cue: Dictionary) -> void:
 
 
 func _editing(_text: String) -> void:
-	if w.current.get("state") in ["thinking", "preview", "clarify"]:
-		_stop()
+	turns.clear()
+	if w.current.get("state") == "thinking":
+		w.cancel()
+	turns.composing = not _text.strip_edges().is_empty()
+	_refresh()
+
+
+func _camp() -> void:
+	turns.clear()
+	input.text = ""
+	if camp.begin(w):
+		timeline.trigger("proposal",[],1,Time.get_ticks_msec())
+	else:
+		turns.answer = say("先确认过道畅通。重置小屋可以重新试送。","Check the aisle. Reset the room to try the delivery again.")
+	_refresh()
+
+
+func _aside() -> void:
+	_ask(say("明天早上吃什么？","What’s for breakfast tomorrow?"))
 
 
 func _ask(text: String) -> void:
 	if text.strip_edges().is_empty():
 		return
 	input.text = text
-	var result := await w.ask(text, client)
-	if not result.is_empty():
-		if result.state == "preview":
-			timeline.trigger("proposal",[],1,Time.get_ticks_msec())
-		_refresh()
+	var before := w.current.get("state","") as String
+	if camp.active():
+		if turns.talk.is_stop(text) or text.strip_edges().to_lower() in ["不去","no","stay","不要","算了"]:
+			_stop()
+			return
+		turns.clear()
+		await turns._aside(text,client,camp.path.state == "boundary")
+	else:
+		await turns.ask(text,client)
+	if not is_inside_tree():
+		return
+	if w.current.get("state") == "preview" and before != "preview":
+		timeline.trigger("proposal",[],1,Time.get_ticks_msec())
+	_refresh()
 
 
 func _preset(i: int) -> void:
@@ -232,22 +308,36 @@ func _preset(i: int) -> void:
 
 
 func _confirm() -> void:
+	if camp.active():
+		if not turns.composing and camp.path.resume(w.epoch):
+			turns.clear()
+			_refresh()
+		return
+	if not turns.can_confirm():
+		return
+	turns.clear()
 	w.confirm()
 	_refresh()
 
 
 func _stop() -> void:
+	camp.cancel()
+	turns.clear()
 	w.cancel()
 	_refresh()
 
 
 func _reset() -> void:
+	camp.cancel()
 	w.restore({})
+	turns.setup(w)
 	input.text = ""
 	_refresh()
 
 
 func _toggle(i: int) -> void:
+	camp.cancel()
+	turns.clear()
 	match i:
 		0: w.locked = not w.locked
 		1: w.wet = not w.wet
@@ -261,25 +351,32 @@ func _toggle(i: int) -> void:
 
 
 func _language() -> void:
+	camp.cancel()
 	en = not en
 	w.en = en
 	w.restore(w.save_state())
+	turns.setup(w)
 	input.text = ""
 	_refresh()
 
 
 func _exit_tree() -> void:
+	turns.reader.close()
 	if is_instance_valid(client):
 		client.cancel_current()
 		client.min_similarity = previous_threshold
 
 
 func _ferry() -> void:
+	camp.cancel()
+	turns.clear()
 	w.cancel()
 	get_tree().change_scene_to_file("res://demo/ferry.tscn")
 
 
 func _point(i: int) -> void:
+	camp.cancel()
+	turns.clear()
 	var id: String = _ids()[i]
 	if not w._seen(id):
 		return
@@ -295,6 +392,11 @@ func _point(i: int) -> void:
 func _input(event: InputEvent) -> void:
 	if not ready_room:
 		return
+	if camp.active():
+		var key_move: bool = event is InputEventKey and event.pressed and (event.keycode in [KEY_UP,KEY_LEFT,KEY_DOWN,KEY_RIGHT] or (not input.has_focus() and event.keycode in [KEY_A,KEY_W,KEY_S,KEY_D]))
+		var stick: bool = event is InputEventJoypadMotion and event.axis in [JOY_AXIS_LEFT_X,JOY_AXIS_LEFT_Y] and absf(event.axis_value)>0.2
+		if key_move or stick or event.is_action_pressed("ui_left") or event.is_action_pressed("ui_right"):
+			_stop()
 	if event.is_action_pressed("ui_cancel"):
 		_stop()
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT and event.position.y > 96 and event.position.y < 310:
@@ -331,8 +433,18 @@ func _test() -> void:
 			_stop()
 			_reset()
 		controls.preset3.pressed.emit()
+		var previous: String = w.current.token
 		input.text_changed.emit("new request")
+		ok = ok and controls.go.disabled and w.current.state == "preview"
+		controls.aside.pressed.emit()
+		ok = ok and w.current.token == previous and turns.talk.events().back().fact == "breakfast" and not controls.go.disabled
+		controls.stop.pressed.emit()
 		ok = ok and controls.go.disabled and w.current.state == "cancelled"
+		controls.preset0.pressed.emit()
+		controls.aside.pressed.emit()
+		controls.preset0.pressed.emit()
+		ok = ok and w.current.get("target") == "cabin.blue" and w.current.state == "preview" and w.inventory.is_empty()
+		controls.stop.pressed.emit()
 		controls.preset0.pressed.emit()
 		ok = ok and w.current.state == "clarify"
 		controls.object0.pressed.emit()
@@ -356,5 +468,33 @@ func _test() -> void:
 		controls.setting3.pressed.emit()
 		controls.preset3.pressed.emit()
 		ok = ok and w.current.target == "loft.red"
+		_reset()
+		controls.camp.pressed.emit()
+		for i in 210:
+			_physics_process(1.0/60)
+		ok = ok and camp.path.state == "boundary" and w.body.position.x == 795.0 and not camp.delivered
+		controls.aside.pressed.emit()
+		ok = ok and camp.path.state == "boundary" and not controls.go.disabled and turns.source == "authored"
+		controls.go.pressed.emit()
+		for i in 70:
+			_physics_process(1.0/60)
+		ok = ok and camp.delivered and camp.receipt.get("state") == "succeeded"
+		_reset()
+		_camp()
+		var key := InputEventKey.new()
+		key.keycode = KEY_LEFT
+		key.pressed = true
+		_input(key)
+		ok = ok and not camp.active() and w.body.position.x == w.HOME
+	if "--with-reader" in OS.get_cmdline_user_args():
+		_reset()
+		await _ask("递给我一把伞")
+		await _ask("拿把伸手就够得着的")
+		var until := Time.get_ticks_msec() + 3000
+		while turns.review != "" and Time.get_ticks_msec() < until:
+			await get_tree().physics_frame
+		_reader_passed = turns.source == "review" and w.current.get("target") == "cabin.blue"
+		ok = ok and _reader_passed
+		print("GAMECUE_REVIEW ",_reader_passed)
 	print("GAMECUE_HOUSE ", JSON.stringify({"ok":ok,"languages":2,"model":probes}))
 	get_tree().quit(0 if ok else 2)

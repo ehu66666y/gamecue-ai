@@ -1,0 +1,12 @@
+{
+  "near":["近","最近","旁边","身边","手边","跟前","nearest","near","closer","closest","beside","next to","by your side","by my side"],
+  "far":["远","far","furthest","farthest","farther","further"],
+  "actor":["离你","离它","离他","离她","离小梅","离同伴","你身边","你旁边","你手边","你跟前","to you","from you","near you","beside you","by your side","to mei","from mei","to her","to it","your side"],
+  "player":["离我","离玩家","我身边","我旁边","我手边","我跟前","to me","from me","near me","beside me","by my side","to the player","from the player","my side"],
+  "effort":["少走","省点路","fewest steps","least walking","shortest walk"],
+  "beneficiary":["你少走","让你","帮你","for you","takes you","saves you"],
+  "indirect":["省点路","省得你","少走","不用跑","顺手","省力","够得着","顺路","fewest steps","least walking","easiest to reach","shortest walk","at arm's reach","save yourself","within reach"],
+  "exclude":["不想","不要","别","不要去","不是","不近","不远","不拿","不递","谁","哪","什么","为什么","怎么","想去","打算","听说","昨天","假如","如果","吗","?","？","don't","do not","not","never","which","what","why","where","if","yesterday","plan to","instead","no"],
+  "prompt":"你是同伴，帮玩家拿伞。根据玩家的话，只选一个字母。A 表示拿你最容易够到或走最少路就能拿到的那把伞。B 表示其他意思、问题、不拿或不确定。Examples: 拿你手边那把 → A。你带伞了吗 → B。Pick one within easy reach → A. Do not move → B. Answer A for an explicit request for the umbrella easiest for YOU to reach. Otherwise answer B. Reply A or B only.",
+  "ids":["actor.near","unknown"]
+}

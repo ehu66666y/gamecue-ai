@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "choices": [
+    {"id":"go","phrases":["去","去吧","走吧","好","可以","要去","go","yes","let's go","go ahead"]},
+    {"id":"stay","phrases":["不去","算了","不要","不用了","留下","no","stay","no thanks","don't go"]}
+  ],
+  "stops": ["停下","停","马上停","取消","别走","别去","不要去","不要走","先别动","stop","halt","wait","cancel","hold on","do not go","don't move"],
+  "uncertain": ["去不去","去还是不去","不知道","随便","都行","再想想","等等看","maybe","either","not sure","go or stay","yes or no","up to you"],
+  "fallback": ["这事我还不知道。你再给点线索？","I don’t know that one. Can you give me a clue?"],
+  "facts": [
+    {
+      "id":"breakfast",
+      "phrases":["明天早上吃什么","明早吃什么","明天早饭吃啥","明天早餐吃什么","明早吃啥","明天早上吃啥","早饭吃什么","明早咱们吃什么","明天早上我们吃什么","早餐吃什么","明天吃什么早饭","what's for breakfast","what is for breakfast tomorrow","what's for breakfast tomorrow","what are we eating tomorrow morning","what are we having for breakfast tomorrow"],
+      "anchors":["明早","明儿早","明天早","早餐","早饭","早点吃","breakfast","tomorrow morning"],
+      "exclude":["今天","昨天","后天","几","时间","哪里","哪儿","多少钱","热量","过敏","能吃","价格","卡路里","谁","不吃","不要","不想","几点","怎么","午饭","晚饭","today","yesterday","after tomorrow","where","when","who","how","dinner","lunch","why","time","skip","cost","calories","allergic","price","not","don't"],
+      "labels":["明天早上有什么好吃的？早餐菜单","What are we having for breakfast tomorrow morning?"],
+      "answers":["明早有小米粥和煎蛋。我给你留一份。","Millet porridge and a fried egg tomorrow. I’ll save you some."]
+    },
+    {
+      "id":"forecast",
+      "phrases":["明天天气怎么样","明天会下雨吗","明天还下雨吗","明早会下雨吗","will it rain tomorrow","what's the weather tomorrow","what will the weather be like tomorrow"],
+      "anchors":["天气","下雨","还会下","weather","rain tomorrow","forecast"],
+      "exclude":["昨天","今天","现在","气温","多少","why","how much","yesterday","today","temperature","right now"],
+      "labels":["明天的天气预报说还会下雨吗？","Is there rain in tomorrow's weather forecast?"],
+      "answers":["渡口的预报说，明早雨就停了。","The ferry forecast says the rain should stop by morning."]
+    },
+    {
+      "id":"joke",
+      "phrases":["讲个笑话","说个笑话","逗我笑","讲个冷笑话","要不要给我讲个笑话","tell me a joke","make me laugh","say something funny"],
+      "anchors":["笑话","逗我","joke","laugh"],
+      "exclude":["不要","别讲","不想","not","don't","no"],
+      "labels":["给我讲一个好笑的笑话","Tell me a funny joke"],
+      "answers":["鱼为什么不上渡船？它嫌买了票还得下水。","Why did the fish skip the ferry? It was saving up for a bicycle."]
+    },
+    {
+      "id":"hello",
+      "phrases":["你好","嗨","哈喽","晚上好","hello","hi","hey","good evening"],
+      "anchors":[], "exclude":[],
+      "labels":["你好","Hello"],
+      "answers":["嗨！雨声这么大，亏你还听得见我。","Hey! I’m glad you can hear me over that rain."]
+    }
+  ]
+}
