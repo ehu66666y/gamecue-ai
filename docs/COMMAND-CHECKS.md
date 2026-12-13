@@ -9,11 +9,11 @@
 | BGE small zh v1.5 Q8_0 · CPU | ZH passed / 中文通过 | EN passed / 英文通过 | Wrong nonstationary actions / 错误非静止动作 |
 | --- | --- | --- | --- |
 | Optional `haltOn` removed / 去掉停步词 | 5 / 10 | 3 / 6 | 8 |
-| Shipped sample rules / 示例规则 | 10 / 10 | 6 / 6 | 0 |
+| Initial sample rules / 初版示例规则 | 10 / 10 | 6 / 6 | 0 |
 
-Measured in the Godot 4.8 demo with the same model, candidate table, 0.60 similarity and 0.10 margin. The eight stop cases were intercepted before inference. Of the other eight, six used model decisions and two fell back on low confidence. These are regression examples used to design the rules. They do not measure accuracy on unseen commands. See [verification](VERIFICATION.md).
+Measured in the [initial Godot 4.8 demo](https://github.com/ehu66666y/gamecue-ai/tree/3bf234bbec43327a021d70bf183b4ad9fb6ad8c3) with the same model, candidate table, 0.60 similarity and 0.10 margin. The eight stop cases were intercepted before inference. Of the other eight, six used model decisions and two fell back on low confidence. The current guide uses 0.55 / 0.05 and revised labels. It has 4 wrong movements with the phrase list disabled and 0 with the list enabled on these 16 cases. See the [separate test sets](https://github.com/ehu66666y/gamecue-ai/tree/main/benchmarks) and [verification](VERIFICATION.md).
 
-同一模型、同一候选表、相似度门槛 0.60、领先差值 0.10。八条停步用例在推理前被拦截。其余八条中，六条由模型选中，两条因低置信度停步。这批用例参与了规则设计，不能拿来宣称任意新口令的识别率。复现对照时请在独立副本移除两份 control 文件的 `haltOn`，保留原检查文件、阈值和模型。
+上表为初版对照，相似度门槛 0.60、领先差值 0.10。八条停步用例在推理前被拦截。其余八条中，六条由模型选中，两条因低置信度停步。现版带路场景单独调为 0.55 / 0.05 并扩充标签，同一批口令关闭停步词时有 4 次误走，开启后 0 次。这批用例参与了规则设计，不能用来宣称任意新口令的识别率。另见[新口令与原始数据](https://github.com/ehu66666y/gamecue-ai/tree/main/benchmarks)。
 
 ### Exported Windows game / Windows 导出游戏
 
@@ -41,7 +41,7 @@ dotnet cli/GameAI.Cli.dll check-control godot/data/edge/control.en.json godot/da
 
 ```csharp
 // Run on a test client with the provider you ship.
-var client = new GameAIClient(intents: new IntentMatcher(embedder, 0.60, 0.10));
+var client = new GameAIClient(intents: new IntentMatcher(embedder, 0.55, 0.05));
 ControlReport report = await checks.RunAsync(client, request, DeploymentTier.Intent, token);
 if (!report.Ok) throw new InvalidOperationException("Check command routing before export.");
 ```

@@ -13,7 +13,7 @@ Local Windows x64 results from this source tree. Public downloads below still re
 | Windows offline / 纯离线 | Manual movement and item-name search work. Automatic control chooses stationary fallback. |
 | Windows intent / 语义版 | BGE small zh v1.5 Q8_0 returned umbrella, lamp and ticket IDs. A stable-upgrade query had no inventory match. Quest menu, captions, missing material and letter hint matched. |
 | Windows generate / 生成版 | Qwen2.5 0.5B Q4_K_M answered the fare question in both languages. Movement and search were capped at intent. Both model builds passed cache reuse and repair. |
-| [Stop regression / 停步对照](COMMAND-CHECKS.md) | With the same Godot test data, 8 wrong moves without the sample phrases, 0 with them. All 16 cases were replayed in the exported builds against their expected tiers. |
+| [Stop regression / 停步对照](COMMAND-CHECKS.md) | Current guide, 4 wrong moves without the phrases, 0 with them on 16 known cases. On the 30 later examples, 23 matched, 6 missed movement and 1 triggered an unintended move. [Raw data / 原始记录](https://github.com/ehu66666y/gamecue-ai/tree/main/benchmarks) |
 
 ## 0.2.1 · Published / 公开版
 

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="575" viewBox="0 0 1080 575" role="img" aria-labelledby="title desc">
+<title id="title">What ships and how fast it loads    包体与模型就绪时间</title><desc id="desc">Median time from scene ready to model ready in 12 paired launches per tier. No model is loaded in the offline configuration. ZIP size in decimal MB.</desc>
+<style>text{font-family:"Segoe UI","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0.00" y="0" width="1080.00" height="575" fill="#FBFAF4"/>
+<text x="38.00" y="40" font-size="15" font-weight="600" text-anchor="start" fill="#147367">GAMECUE AI     /     NORTH BAY FERRY      +      GODOT 4.8</text>
+<text x="1042.00" y="40" font-size="15" font-weight="400" text-anchor="end" fill="#456362">WINDOWS x64     /     CPU     /     2026.12.13</text>
+<text x="38.00" y="89" font-size="32" font-weight="600" text-anchor="start" fill="#15383A">What ships and how fast it loads    包体与模型就绪时间</text>
+<rect x="38.00" y="111" width="1004.00" height="1" fill="#CDDBD2"/>
+<text x="38.00" y="147" font-size="20" font-weight="600" text-anchor="start" fill="#15383A">Compressed ZIP   /   压缩包大小</text>
+<text x="527.00" y="147" font-size="20" font-weight="600" text-anchor="start" fill="#15383A">Model ready   /   模型就绪中位数</text>
+<rect x="531.00" y="166" width="13.00" height="13" fill="#147367"/>
+<text x="554.00" y="179" font-size="16" font-weight="400" text-anchor="start" fill="#15383A">First  首次</text>
+<rect x="705.00" y="166" width="13.00" height="13" fill="#4F6992"/>
+<text x="728.00" y="179" font-size="16" font-weight="400" text-anchor="start" fill="#15383A">Cached  已缓存</text>
+<text x="38.00" y="179" font-size="16" font-weight="400" text-anchor="start" fill="#456362">MB = 1,000,000 bytes</text>
+<text x="38.00" y="227" font-size="18" font-weight="600" text-anchor="start" fill="#15383A">Offline  纯离线</text>
+<rect x="196.00" y="211" width="13.37" height="20" fill="#147367"/>
+<text x="402.00" y="227" font-size="17" font-weight="400" text-anchor="start" fill="#15383A">38.0 MB</text>
+<text x="530.00" y="227" font-size="18" font-weight="400" text-anchor="start" fill="#456362">No model   /   无模型</text>
+<rect x="38.00" y="258" width="1004.00" height="1" fill="#CDDBD2"/>
+<text x="38.00" y="303" font-size="18" font-weight="600" text-anchor="start" fill="#15383A">Intent  语义</text>
+<rect x="196.00" y="287" width="25.86" height="20" fill="#147367"/>
+<text x="402.00" y="303" font-size="17" font-weight="400" text-anchor="start" fill="#15383A">73.5 MB</text>
+<rect x="531.00" y="277" width="24.54" height="16" fill="#147367"/>
+<text x="567.54" y="291" font-size="17" font-weight="400" text-anchor="start" fill="#15383A">90 ms</text>
+<rect x="531.00" y="301" width="22.63" height="16" fill="#4F6992"/>
+<text x="565.63" y="315" font-size="17" font-weight="400" text-anchor="start" fill="#15383A">83 ms</text>
+<rect x="38.00" y="334" width="1004.00" height="1" fill="#CDDBD2"/>
+<text x="38.00" y="379" font-size="18" font-weight="600" text-anchor="start" fill="#15383A">Generate  生成</text>
+<rect x="196.00" y="363" width="194.00" height="20" fill="#147367"/>
+<text x="402.00" y="379" font-size="17" font-weight="400" text-anchor="start" fill="#15383A">551.1 MB</text>
+<rect x="531.00" y="353" width="380.00" height="16" fill="#147367"/>
+<text x="923.00" y="367" font-size="17" font-weight="400" text-anchor="start" fill="#15383A">1393.5 ms</text>
+<rect x="531.00" y="377" width="337.73" height="16" fill="#4F6992"/>
+<text x="880.73" y="391" font-size="17" font-weight="400" text-anchor="start" fill="#15383A">1238.5 ms</text>
+<rect x="38.00" y="415" width="1004.00" height="1" fill="#CDDBD2"/>
+<text x="38.00" y="452" font-size="20" font-weight="600" text-anchor="start" fill="#15383A">12 fresh profiles per build   /   每档 12 个独立用户目录，分别首次和重复启动</text>
+<text x="38.00" y="490" font-size="18" font-weight="400" text-anchor="start" fill="#456362">AMD Ryzen 9 9950X3D2   ·   4 inference threads   ·   Models prepared after the scene starts.</text>
+<text x="38.00" y="526" font-size="18" font-weight="400" text-anchor="start" fill="#456362">Timing excludes OS process launch. These are desktop CPU measurements.</text>
+<text x="38.00" y="555" font-size="18" font-weight="400" text-anchor="start" fill="#456362">只计场景启动后的模型准备时间，不含系统启动进程的耗时。未测手机。</text>
+</svg>

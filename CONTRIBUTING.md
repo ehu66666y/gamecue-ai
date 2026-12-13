@@ -14,6 +14,7 @@ dotnet build GameCueAI.sln -c Release --no-restore
 dotnet tests/GameAI.Tests/bin/Release/net10.0/GameAI.Tests.dll
 python tests/integration.py
 python tests/bundles.py
+python benchmarks/render.py --check
 python scripts/package.py
 ```
 

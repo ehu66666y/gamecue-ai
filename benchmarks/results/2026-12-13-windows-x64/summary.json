@@ -1,0 +1,306 @@
+{
+  "baseline": {
+    "timings": {
+      "offline": {
+        "zipBytes": 37971958,
+        "first": {
+          "n": 12,
+          "min": 0,
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        },
+        "repeat": {
+          "n": 12,
+          "min": 0,
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        },
+        "fare.zh.auto": null,
+        "fare.en.auto": null,
+        "move.pier": null,
+        "bag.rain": null
+      },
+      "intent": {
+        "zipBytes": 73469504,
+        "first": {
+          "n": 12,
+          "min": 89,
+          "median": 97.0,
+          "p95": 193,
+          "max": 193
+        },
+        "repeat": {
+          "n": 12,
+          "min": 76,
+          "median": 83.0,
+          "p95": 242,
+          "max": 242
+        },
+        "fare.zh.auto": {
+          "n": 24,
+          "min": 6,
+          "median": 6.0,
+          "p95": 7,
+          "max": 13
+        },
+        "fare.en.auto": {
+          "n": 24,
+          "min": 5,
+          "median": 6.0,
+          "p95": 6,
+          "max": 6
+        },
+        "move.pier": {
+          "n": 24,
+          "min": 6,
+          "median": 7.0,
+          "p95": 7,
+          "max": 7
+        },
+        "bag.rain": {
+          "n": 24,
+          "min": 6,
+          "median": 6.5,
+          "p95": 14,
+          "max": 14
+        }
+      },
+      "generate": {
+        "zipBytes": 551058447,
+        "first": {
+          "n": 12,
+          "min": 1380,
+          "median": 1425.0,
+          "p95": 1483,
+          "max": 1483
+        },
+        "repeat": {
+          "n": 12,
+          "min": 1235,
+          "median": 1266.5,
+          "p95": 1477,
+          "max": 1477
+        },
+        "fare.zh.auto": {
+          "n": 24,
+          "min": 165,
+          "median": 179.0,
+          "p95": 186,
+          "max": 193
+        },
+        "fare.en.auto": {
+          "n": 24,
+          "min": 185,
+          "median": 192.0,
+          "p95": 199,
+          "max": 213
+        },
+        "move.pier": {
+          "n": 24,
+          "min": 6,
+          "median": 7.0,
+          "p95": 7,
+          "max": 7
+        },
+        "bag.rain": {
+          "n": 24,
+          "min": 6,
+          "median": 7.0,
+          "p95": 13,
+          "max": 14
+        }
+      }
+    },
+    "commands": {
+      "regression_off": {
+        "n": 16,
+        "correct": 8,
+        "missed": 0,
+        "wrong": 8,
+        "stops": 0
+      },
+      "additional_off": {
+        "n": 48,
+        "correct": 21,
+        "missed": 24,
+        "wrong": 3,
+        "stops": 0
+      },
+      "regression_on": {
+        "n": 16,
+        "correct": 16,
+        "missed": 0,
+        "wrong": 0,
+        "stops": 8
+      },
+      "additional_on": {
+        "n": 48,
+        "correct": 22,
+        "missed": 24,
+        "wrong": 2,
+        "stops": 8
+      }
+    }
+  },
+  "current": {
+    "timings": {
+      "offline": {
+        "zipBytes": 37972476,
+        "first": {
+          "n": 12,
+          "min": 0,
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        },
+        "repeat": {
+          "n": 12,
+          "min": 0,
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        },
+        "fare.zh.auto": null,
+        "fare.en.auto": null,
+        "move.pier": null,
+        "bag.rain": null
+      },
+      "intent": {
+        "zipBytes": 73469862,
+        "first": {
+          "n": 12,
+          "min": 90,
+          "median": 90.0,
+          "p95": 104,
+          "max": 104
+        },
+        "repeat": {
+          "n": 12,
+          "min": 76,
+          "median": 83.0,
+          "p95": 138,
+          "max": 138
+        },
+        "fare.zh.auto": {
+          "n": 24,
+          "min": 6,
+          "median": 7.0,
+          "p95": 7,
+          "max": 14
+        },
+        "fare.en.auto": {
+          "n": 24,
+          "min": 6,
+          "median": 6.0,
+          "p95": 7,
+          "max": 7
+        },
+        "move.pier": {
+          "n": 24,
+          "min": 6,
+          "median": 7.0,
+          "p95": 7,
+          "max": 7
+        },
+        "bag.rain": {
+          "n": 24,
+          "min": 6,
+          "median": 7.0,
+          "p95": 7,
+          "max": 13
+        }
+      },
+      "generate": {
+        "zipBytes": 551060181,
+        "first": {
+          "n": 12,
+          "min": 1366,
+          "median": 1393.5,
+          "p95": 1421,
+          "max": 1421
+        },
+        "repeat": {
+          "n": 12,
+          "min": 1221,
+          "median": 1238.5,
+          "p95": 1276,
+          "max": 1276
+        },
+        "fare.zh.auto": {
+          "n": 24,
+          "min": 172,
+          "median": 179.0,
+          "p95": 186,
+          "max": 186
+        },
+        "fare.en.auto": {
+          "n": 24,
+          "min": 185,
+          "median": 186.0,
+          "p95": 193,
+          "max": 199
+        },
+        "move.pier": {
+          "n": 24,
+          "min": 6,
+          "median": 7.0,
+          "p95": 7,
+          "max": 7
+        },
+        "bag.rain": {
+          "n": 24,
+          "min": 6,
+          "median": 7.0,
+          "p95": 14,
+          "max": 14
+        }
+      }
+    },
+    "commands": {
+      "regression_off": {
+        "n": 16,
+        "correct": 12,
+        "missed": 0,
+        "wrong": 4,
+        "stops": 0
+      },
+      "additional_off": {
+        "n": 48,
+        "correct": 26,
+        "missed": 13,
+        "wrong": 9,
+        "stops": 0
+      },
+      "holdout_off": {
+        "n": 30,
+        "correct": 22,
+        "missed": 6,
+        "wrong": 2,
+        "stops": 0
+      },
+      "regression_on": {
+        "n": 16,
+        "correct": 16,
+        "missed": 0,
+        "wrong": 0,
+        "stops": 8
+      },
+      "additional_on": {
+        "n": 48,
+        "correct": 35,
+        "missed": 13,
+        "wrong": 0,
+        "stops": 12
+      },
+      "holdout_on": {
+        "n": 30,
+        "correct": 23,
+        "missed": 6,
+        "wrong": 1,
+        "stops": 6
+      }
+    }
+  }
+}

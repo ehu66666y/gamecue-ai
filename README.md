@@ -22,9 +22,15 @@
 
 **0.3.0 on `main`** · [Open the Godot project](godot/) · [Unity package](packages/com.lsm.gameai/) · [中文实机截图](docs/godot-guide.png)
 
-The ferryman understood a fare question. The same embedding model sent a guide to the pier even when asked **not** to go. We added game-defined stop phrases and a check you can run against an exported build. On our 16 bilingual examples, incorrect movements fell from 8 to 0. Eight cases took the explicit stop path. [Reproduce the result and see its limits](docs/COMMAND-CHECKS.md).
+The ferryman understood a fare question. The same embedding model sent a guide to the pier even when asked **not** to go. Game-defined stop phrases and [a check inside the exported game](docs/COMMAND-CHECKS.md) now catch those examples. The guide still makes mistakes on new wording.
 
-同一个向量模型能答对船费，却会把“别带我去码头”听成“去码头”。现在游戏可以先拦截停步词，再交给模型。16 条中英文样例中，错误移动从 8 次降至 0 次，其中 8 条直接命中规则。你可以用自己的指令替换样例，在导出的游戏里复测。[复现步骤与适用范围](docs/COMMAND-CHECKS.md)。
+同一个向量模型能答对船费，却会把“别带我去码头”听成“去码头”。现在游戏先拦截停步词，再交给模型。你可以用自己的指令替换样例，[在导出的游戏里复测](docs/COMMAND-CHECKS.md)。
+
+![Correct decisions, missed directions and wrong movements. 48 条调校口令由 22 条命中提升至 35 条，另写的 30 条中 23 条符合预期。](benchmarks/results/2026-12-13-windows-x64/commands.svg)
+
+**23 of 30 new commands matched.** Six missed movements and one wrong destination remain. “Who runs that hotel?” sent Lin to the inn. The 16 known release checks pass. [Raw decisions](benchmarks/results/2026-12-13-windows-x64/commands.csv) · [Methods and limitations](benchmarks/)
+
+**另写的 30 条新口令中，23 条符合预期。** 6 条该走却停下，1 条询问旅馆经营者的英语问题触发了误走。已知的 16 条发版检查全部通过。[查看原始结果与测试方法](benchmarks/)
 
 | Try it / 试一试 | Where to start / 入口 |
 | --- | --- |
@@ -33,6 +39,14 @@ The ferryman understood a fare question. The same embedding model sent a guide t
 | Give a crafting hint or locate the subtitle setting / 提示缺少的材料，定位字幕设置 | [English events](godot/data/edge/gameplay.en.json) · [中文事件](godot/data/edge/gameplay.json) |
 | Request a postcard or short clip from your own local adapter / 接入自有图像、视频模型，未接入时用预置素材 | [Media adapters / 媒体接口](docs/CONTROL-MEDIA.md#media) |
 | Plan an offline RPG or open world / 规划大型单机游戏的端侧功能 | [72 use cases / 72 项端侧清单](docs/ON-DEVICE.md) · [Related projects / 同类项目](docs/ALTERNATIVES.md) |
+
+## Windows measurements / Windows 实测
+
+![Windows CPU benchmarks. 12 paired launches per tier. 每档 12 对启动记录，首次模型准备中位数为语义版 90 ms、生成版 1393.5 ms。](benchmarks/results/2026-12-13-windows-x64/performance.svg)
+
+0.3.0 development builds on one desktop. [72 launches](benchmarks/results/2026-12-13-windows-x64/runs.csv) · [1,008 events](benchmarks/results/2026-12-13-windows-x64/events.csv) · [Rebuild the charts](benchmarks/)
+
+以上为同一台开发机上的 0.3.0 开发版。首次模型准备时间从场景启动后计起，未测手机。[原始数据、硬件和模型摘要](benchmarks/)
 
 ## Downloads / 下载
 
