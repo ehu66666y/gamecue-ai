@@ -1,0 +1,16 @@
+{
+  "cues": [
+    {
+      "id": "dock.intent",
+      "kind": "intent",
+      "input": "我想搭第一班船，几点要到渡口？",
+      "options": [
+        { "id": "schedule", "label": "下一班船什么时候出发，船期怎么安排？" },
+        { "id": "fare", "label": "船票多少钱，过河怎么收费？" },
+        { "id": "inn", "label": "哪里能住一晚，还有空房吗？" },
+        { "id": "clarify", "label": "我想问别的事。" }
+      ],
+      "fallback": "clarify"
+    }
+  ]
+}

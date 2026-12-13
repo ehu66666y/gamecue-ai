@@ -1,0 +1,22 @@
+{
+  "name": "com.lsm.gameai",
+  "version": "0.1.0",
+  "displayName": "LSM Game AI",
+  "description": "Local game inference contracts, authored cues and bounded asynchronous execution. Portions developed with AI assistance.",
+  "unity": "2021.3",
+  "author": { "name": "LSM" },
+  "license": "UNLICENSED",
+  "keywords": ["npc", "local", "inference", "dialogue"],
+  "samples": [
+    {
+      "displayName": "Harbor cues",
+      "description": "Offline dialogue, short reactions, hints, decisions and recaps.",
+      "path": "Samples~/Harbor"
+    },
+    {
+      "displayName": "LLMUnity local adapter",
+      "description": "Optional. Import only after LLMUnity 3.0.3 is available.",
+      "path": "Samples~/LLMUnity"
+    }
+  ]
+}

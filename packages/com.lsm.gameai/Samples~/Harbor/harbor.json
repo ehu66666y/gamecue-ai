@@ -1,0 +1,52 @@
+{
+  "cues": [
+    {
+      "id": "harbor.last_ferry",
+      "kind": "dialogue",
+      "persona": "你是摆渡人阿岑，惜字，习惯拿潮水说事。",
+      "context": "末班船已离岸，天亮才有下一班。今晚客栈还有床铺。",
+      "input": "我多给两枚铜钱，能赶上船吗？",
+      "fallback": "钱收回去。潮水都掉头了，去客栈睡一晚吧。"
+    },
+    {
+      "id": "harbor.rope",
+      "kind": "bark",
+      "persona": "码头学徒，正在抢收晾晒的渔网。",
+      "context": "暴雨刚落第一滴，风把绳结扯松了。",
+      "fallback": "搭把手！网要跑了！"
+    },
+    {
+      "id": "harbor.bell",
+      "kind": "hint",
+      "context": "雾里有两座钟楼。旧钟楼只能敲响两声。玩家刚捡到刻着三道凹痕的铜片。",
+      "input": "走到岔口我应该留意什么？",
+      "fallback": "先别看灯。数一数雾里的钟响，再摸摸那块铜片。"
+    },
+    {
+      "id": "harbor.porter",
+      "kind": "choice",
+      "persona": "搬运工，优先保护怕水的货物。",
+      "context": "暴雨将至，棉布还在船边，仓库大门敞开。",
+      "options": [
+        { "id": "store", "label": "把棉布搬进仓库" },
+        { "id": "wait", "label": "原地等领班" },
+        { "id": "cover", "label": "先盖好防雨布" }
+      ],
+      "fallback": "cover"
+    },
+    {
+      "id": "harbor.journal",
+      "kind": "recap",
+      "context": "旅人错过末班船，在渡口捡到铜片。旅人没有登上钟楼。",
+      "instruction": "用第一人称记在旅行日志里。",
+      "fallback": "我到渡口时只剩一道船痕。石阶上有块铜片，先收着。"
+    },
+    {
+      "id": "harbor.board",
+      "kind": "custom",
+      "instruction": "替码头写一条十六字以内的木牌告示，说明停航原因和复航时间。",
+      "context": "浓雾停航，明早复航。",
+      "fallback": "雾重停渡，明早开船。"
+    }
+  ]
+}

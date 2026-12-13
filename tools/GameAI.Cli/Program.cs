@@ -1,0 +1,80 @@
+using System.Text;
+using System.Text.Json;
+using LSM.GameAI;
+using LSM.GameAI.Local;
+
+Console.OutputEncoding = new UTF8Encoding(false);
+const string usage = """
+    GameAI.Cli validate PACK.json
+    GameAI.Cli play PACK.json [--profile pocket|standard|authoring] [--model NAME [--upstream-port 8080]]
+    GameAI.Cli bake PACK.json NEW.draft.json --model NAME [--upstream-port 8080] [--profile authoring]
+    GameAI.Cli bench PACK.json [--model NAME [--upstream-port 8080]] [--profile pocket] [--rounds 3]
+    play and bench also accept --embed-model NAME [--embed-port 8081] for intent cues.
+    """;
+
+if (args is ["--help"] or ["-h"] or [])
+{
+    Console.WriteLine(usage);
+    return 0;
+}
+
+using var stop = new CancellationTokenSource();
+Console.CancelKeyPress += (_, e) => { e.Cancel = true; stop.Cancel(); };
+try
+{
+    bool bake = args[0] == "bake";
+    bool bench = args[0] == "bench";
+    if (args.Length < (bake ? 3 : 2) || args[0] is not ("play" or "validate" or "bake" or "bench")
+        || (args[0] == "validate" && args.Length != 2))
+        throw new ArgumentException(usage);
+
+    var pack = GameJson.ReadPack(args[1]);
+    if (args[0] == "validate")
+    {
+        Console.WriteLine($"OK | {pack.cues.Length} cues");
+        return 0;
+    }
+
+    if (bake && (File.Exists(args[2]) || !args[2].EndsWith(".draft.json", StringComparison.OrdinalIgnoreCase)))
+        throw new ArgumentException("Select a new *.draft.json file. Existing files are never overwritten.");
+
+    var settings = CommandLine.Parse(args[(bake ? 3 : 2)..], bake: bake, bench: bench);
+    using var model = settings.OpenModel();
+    using var embedder = settings.OpenEmbedder();
+    var client = new GameAIClient(model, settings.Profile, embedder == null ? null : new IntentMatcher(embedder));
+    var json = GameJson.CreateOptions();
+    if (bench)
+        return await Benchmark.RunAsync(client, pack, settings, stop.Token);
+    int failures = 0;
+    foreach (var cue in pack.cues)
+    {
+        stop.Token.ThrowIfCancellationRequested();
+        // Authoring never changes a gameplay decision or its default.
+        if (bake && cue.kind is GameTask.Choice or GameTask.Intent) continue;
+        var reply = await client.RunAsync(cue, stop.Token);
+        Console.WriteLine(JsonSerializer.Serialize(reply, json));
+        if ((model != null || embedder != null) && reply.Reason != ReplyReason.Ok) failures++;
+        if (bake && reply.Reason == ReplyReason.Ok) cue.fallback = reply.Text;
+    }
+
+    if (failures > 0)
+    {
+        Console.Error.WriteLine($"{failures} cue(s) used fallback. No draft written.");
+        return 3;
+    }
+    if (bake)
+    {
+        if (pack.cues.All(x => x.kind is GameTask.Choice or GameTask.Intent))
+            throw new ArgumentException("The pack has no text to generate.");
+        stop.Token.ThrowIfCancellationRequested();
+        GameJson.WriteNewPack(args[2], pack);
+        Console.Error.WriteLine("Draft saved. Review the text before shipping it.");
+    }
+    return 0;
+}
+catch (OperationCanceledException) { return 130; }
+catch (Exception error) when (error is JsonException or ArgumentException or IOException or UnauthorizedAccessException)
+{
+    Console.Error.WriteLine(error.Message);
+    return 2;
+}

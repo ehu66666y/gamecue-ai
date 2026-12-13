@@ -1,0 +1,36 @@
+# Local builds, editors and Unity state
+[Bb]in/
+[Oo]bj/
+.artifacts/
+dist/
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.log
+*.tmp
+.DS_Store
+__pycache__/
+Library/
+Temp/
+.godot/
+
+# No prompts, credentials, generated drafts or model weights in Git
+.env
+.env.*
+*.local.json
+*.draft.json
+models/
+*.gguf
+*.safetensors
+*.onnx
+*.onnx_data
+*.litertlm
+*.tflite
+*.pte
+*.bin
+*.pt
+*.key
+*.pfx
+*.pem

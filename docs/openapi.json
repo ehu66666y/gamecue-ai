@@ -1,0 +1,417 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "LSM Game AI",
+    "version": "0.1.0",
+    "description": "Loopback-only native game interface. Authored by LSM with partial AI assistance. All rights reserved. Limits on strings are also checked as UTF-16 code units."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:19771"
+    }
+  ],
+  "security": [
+    {},
+    {
+      "localToken": []
+    }
+  ],
+  "paths": {
+    "/v1/health": {
+      "get": {
+        "operationId": "health",
+        "summary": "Check the bridge without contacting the model",
+        "responses": {
+          "200": {
+            "description": "Bridge ready.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid optional bearer token."
+          },
+          "403": {
+            "description": "Invalid Host or browser-originated request."
+          }
+        }
+      }
+    },
+    "/v1/run": {
+      "post": {
+        "operationId": "runCue",
+        "summary": "Run one validated game cue or return its authored fallback",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GameCue"
+              },
+              "example": {
+                "id": "ferry",
+                "kind": "dialogue",
+                "persona": "摆渡人",
+                "context": "船已离港。",
+                "input": "还能赶上吗？",
+                "fallback": "潮退了，明早再来吧。"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Check source and reason. A fallback is still a valid game result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GameReply"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid cue or malformed JSON."
+          },
+          "401": {
+            "description": "Missing or invalid optional bearer token."
+          },
+          "403": {
+            "description": "Invalid Host or browser-originated request."
+          },
+          "413": {
+            "description": "Request exceeds 32 KiB."
+          },
+          "415": {
+            "description": "Expected JSON."
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "localToken": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Required only when GAMEAI_TOKEN is configured by the host."
+      }
+    },
+    "schemas": {
+      "Health": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "version",
+          "mode",
+          "profile",
+          "upstreamChecked",
+          "chatConfigured",
+          "embeddingConfigured"
+        ],
+        "properties": {
+          "version": {
+            "const": 1
+          },
+          "mode": {
+            "enum": [
+              "offline",
+              "local"
+            ]
+          },
+          "profile": {
+            "enum": [
+              "pocket",
+              "standard",
+              "authoring"
+            ]
+          },
+          "upstreamChecked": {
+            "const": false
+          },
+          "chatConfigured": {
+            "type": "boolean"
+          },
+          "embeddingConfigured": {
+            "type": "boolean"
+          }
+        }
+      },
+      "GameOption": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16,
+            "pattern": "^[A-Za-z0-9._-]+$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        }
+      },
+      "GameCue": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "fallback"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9._-]+$"
+          },
+          "kind": {
+            "enum": [
+              "dialogue",
+              "bark",
+              "hint",
+              "recap",
+              "choice",
+              "custom",
+              "intent"
+            ]
+          },
+          "persona": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 384
+          },
+          "instruction": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 384
+          },
+          "context": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 4096
+          },
+          "input": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 1024
+          },
+          "fallback": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 384,
+            "description": "Plain line, or an exact allowed option ID for choice and intent."
+          },
+          "options": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/GameOption"
+            },
+            "maxItems": 8
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "choice",
+                    "intent"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "options"
+              ],
+              "properties": {
+                "options": {
+                  "type": "array",
+                  "minItems": 2,
+                  "description": "IDs must be unique."
+                },
+                "fallback": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 16,
+                  "pattern": "^[A-Za-z0-9._-]+$"
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "options": {
+                  "maxItems": 0
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "custom"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "instruction"
+              ],
+              "properties": {
+                "instruction": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "intent"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "input"
+              ],
+              "properties": {
+                "input": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        ]
+      },
+      "CuePack": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "cues"
+        ],
+        "properties": {
+          "cues": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/components/schemas/GameCue"
+            },
+            "description": "Unique cue IDs."
+          }
+        }
+      },
+      "GameReply": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "text",
+          "choiceId",
+          "source",
+          "reason",
+          "elapsedMs"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9._-]+$"
+          },
+          "text": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 384
+          },
+          "choiceId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 16
+          },
+          "source": {
+            "enum": [
+              "model",
+              "fallback"
+            ]
+          },
+          "reason": {
+            "enum": [
+              "ok",
+              "offline",
+              "busy",
+              "promptTooLong",
+              "timeout",
+              "backendError",
+              "invalidOutput",
+              "lowConfidence"
+            ]
+          },
+          "elapsedMs": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        },
+        "oneOf": [
+          {
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "choiceId": {
+                "type": "null"
+              }
+            }
+          },
+          {
+            "properties": {
+              "text": {
+                "type": "null"
+              },
+              "choiceId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 16,
+                "pattern": "^[A-Za-z0-9._-]+$"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

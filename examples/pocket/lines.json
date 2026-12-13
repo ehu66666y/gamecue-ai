@@ -1,0 +1,8 @@
+{
+  "cues": [
+    { "id": "schedule", "kind": "dialogue", "fallback": "鸡叫头遍就来。缆绳一解，我可不等人。" },
+    { "id": "fare", "kind": "dialogue", "fallback": "人两文，箱笼另算。那只小竹篓算你随身的。" },
+    { "id": "inn", "kind": "dialogue", "fallback": "顺着晒网的竹竿走，挂蓝布帘的那家还留着灯。" },
+    { "id": "clarify", "kind": "dialogue", "fallback": "风太大，没听真切。你问船，还是问住处？" }
+  ]
+}

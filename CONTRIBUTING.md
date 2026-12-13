@@ -1,0 +1,38 @@
+# 构建、验证与 GitHub 发布准备
+
+本仓库目前由 LSM 保留全部权利。本页供有权维护项目的人员使用。更改对外授权前，应先向 LSM 逐项说明许可对商用、修改、再分发、源码公开、署名和专利的影响，并由 LSM 明确决定。
+
+## 从干净的检出目录开始
+
+使用 .NET 10 SDK 与 Python 3.11 或更高版本。NuGet.Config 清空外部包源，项目只使用 SDK、共享框架与 Python 标准库。测试会短暂启动隔离的回环服务，使用随机可用端口和固定测试数据，不访问外部模型服务。
+
+```powershell
+dotnet restore GameAI.sln --configfile NuGet.Config
+dotnet build GameAI.sln -c Release --no-restore
+dotnet tests/GameAI.Tests/bin/Release/net10.0/GameAI.Tests.dll
+python tests/integration.py
+python scripts/package.py
+```
+
+测试程序是零依赖可执行工程。不要用 `dotnet test` 的空结果作为通过依据。打包后在 dist 下生成 Unity tgz、桌面工具 zip 和 SHA256SUMS.txt。脚本会重建同版本的本地产物，不会上传或发布。
+
+## 可选 Unity 检查
+
+Windows 上已安装 Unity 2022.3 时可以分别做编译检查和编辑器验证。后者需要有效的 Unity 编辑器许可，脚本在 .artifacts 下创建一次性空工程，只复制当前包与渡口示例。
+
+```powershell
+$editor = 'C:\Program Files\Unity 2022.3.62f2c1\Editor\Unity.exe'
+python tests/unity_compile.py --editor $editor
+python tests/unity_smoke.py --editor $editor
+```
+
+第一条命令还会使用配套 Mono 运行不涉及场景的托管测试。两条命令均不包含可选第三方 LLMUnity。新增推理后端应在目标设备上测加载、连续请求、切场景、挂起恢复、超时与释放。记录模型文件摘要、设备、运行时版本、档位以及是否发生回退。
+
+## 修改清单
+
+- 核心保持 C# 8 与 .NET Standard 2.1 兼容，放在 packages/com.lsm.gameai/Runtime，Unity 和 SDK 使用同一份源码。
+- 保持 API、OpenAPI、CLI、引擎示例和测试同步。破坏兼容性的变更使用新协议版本。
+- 更新版本时同步 Directory.Build.props、package.json、OpenAPI、README 和 CHANGELOG。Unity 包内的许可必须与仓库根目录保持一致。
+- 不要提交模型权重、用户对话、令牌、存档或生成的私有草稿。提交前检查暂存区、文件体积和作者信息。
+- GitHub Actions 在 Windows、Linux、macOS 执行构建和验证。仅非拉取请求的 Linux 作业保存临时包，工作流不创建 Release，不推送分支。
+- 初次绑定远端前核实仓库所有者和可见性。Git 作者名使用 LSM，邮箱应由 LSM 指定或使用已核实的 GitHub 隐私地址。

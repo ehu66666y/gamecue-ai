@@ -1,0 +1,105 @@
+using System.Net;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json;
+using LSM.GameAI;
+using LSM.GameAI.Local;
+using HttpProtocols = Microsoft.AspNetCore.Server.Kestrel.Core.HttpProtocols;
+
+if (args is ["--help"] or ["-h"])
+{
+    Console.WriteLine("GameAI.Bridge [--port 19771] [--profile pocket|standard|authoring] " +
+                      "[--model NAME [--upstream-port 8080]] [--embed-model NAME [--embed-port 8081]]");
+    return 0;
+}
+
+try
+{
+    var settings = CommandLine.Parse(args, bridge: true);
+    using var model = settings.OpenModel();
+    using var embedder = settings.OpenEmbedder();
+    var client = new GameAIClient(model, settings.Profile, embedder == null ? null : new IntentMatcher(embedder));
+    string mode = model == null && embedder == null ? "offline" : "local";
+    var json = GameJson.CreateOptions();
+    var token = Environment.GetEnvironmentVariable("GAMEAI_TOKEN");
+    if (token != null && (token.Length < 16 || token.Length > 256 || token.Any(c => c < 33 || c > 126)))
+        throw new ArgumentException("GAMEAI_TOKEN must be 16 to 256 printable ASCII characters without spaces.");
+    var requiredAuth = token == null ? null : Encoding.ASCII.GetBytes("Bearer " + token);
+    var host = $"127.0.0.1:{settings.Port}";
+
+    var builder = WebApplication.CreateSlimBuilder(Array.Empty<string>());
+    // Never import listening endpoints from appsettings, command line or ASPNETCORE_URLS.
+    builder.Configuration.Sources.Clear();
+    builder.Logging.ClearProviders();
+    builder.WebHost.ConfigureKestrel(server =>
+    {
+        server.AddServerHeader = false;
+        server.Limits.MaxRequestBodySize = 32 * 1024;
+        server.Limits.MaxRequestHeadersTotalSize = 8192;
+        server.Limits.MaxConcurrentConnections = 32;
+        server.Limits.RequestHeadersTimeout = TimeSpan.FromSeconds(5);
+        server.Listen(IPAddress.Loopback, settings.Port, x => x.Protocols = HttpProtocols.Http1);
+    });
+
+    await using var app = builder.Build();
+    app.Use(async (context, next) =>
+    {
+        var request = context.Request;
+        context.Response.Headers.CacheControl = "no-store";
+        if (request.Host.Value != host || request.Headers.ContainsKey("Origin") ||
+            request.Headers.ContainsKey("Sec-Fetch-Site"))
+        {
+            context.Response.StatusCode = StatusCodes.Status403Forbidden;
+            return;
+        }
+        if (requiredAuth != null && !CryptographicOperations.FixedTimeEquals(requiredAuth,
+                Encoding.UTF8.GetBytes(request.Headers.Authorization.ToString())))
+        {
+            context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+            return;
+        }
+        await next(context);
+    });
+
+    app.MapGet("/v1/health", () => Results.Json(new
+    {
+        version = 1,
+        mode,
+        profile = settings.ProfileName,
+        chatConfigured = model != null,
+        embeddingConfigured = embedder != null,
+        upstreamChecked = false
+    }, json));
+
+    app.MapPost("/v1/run", async (HttpContext http) =>
+    {
+        if (!http.Request.HasJsonContentType())
+            return Results.StatusCode(StatusCodes.Status415UnsupportedMediaType);
+        try
+        {
+            var cue = await JsonSerializer.DeserializeAsync<GameCue>(
+                http.Request.Body, json, http.RequestAborted);
+            if (cue == null) return Results.BadRequest(new { error = "Missing cue." });
+            var reply = await client.RunAsync(cue, http.RequestAborted);
+            return Results.Json(reply, json);
+        }
+        catch (BadHttpRequestException error) { return Results.StatusCode(error.StatusCode); }
+        catch (JsonException) { return Results.BadRequest(new { error = "Invalid cue JSON." }); }
+        catch (ArgumentException error) { return Results.BadRequest(new { error = error.Message }); }
+        catch (OperationCanceledException) when (http.RequestAborted.IsCancellationRequested)
+        {
+            return Results.Empty;
+        }
+    });
+
+    await app.StartAsync();
+    Console.WriteLine($"LSM Game AI v1 | http://{host} | {settings.ProfileName} | " +
+        mode + (requiredAuth == null ? "" : " | token required"));
+    await app.WaitForShutdownAsync();
+    return 0;
+}
+catch (Exception error) when (error is ArgumentException or IOException or InvalidOperationException)
+{
+    Console.Error.WriteLine(error.Message);
+    return 2;
+}
