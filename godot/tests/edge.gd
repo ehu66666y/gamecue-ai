@@ -139,8 +139,18 @@ func _scene() -> void:
 	await physics_frame
 	check(guide.velocity.is_zero_approx() and guide.position == stopped, "Stop now")
 	var r := example("control")
+	var no_profile: Dictionary = await client.specialize(r, "auto", 16)
+	check(no_profile.action == "stop" and not no_profile.requiresConfirmation, "Missing profile is stationary")
+	var negated := r.duplicate(true)
+	negated.input = "别去码头"
+	check((await client.specialize(negated)).reason == "halted", "Stop bypasses any specialist")
+	check((await client.specialize(r, "unknown")).is_empty(), "Reject invalid review mode")
+	check((await client.specialize(r, "auto", 0)).is_empty(), "Reject invalid budget")
 	r.revision = guide.halt()
 	var reply: Dictionary = await client.decide_control(r, "intent")
+	ferry.call("_display_result", reply)
+	await physics_frame
+	check(guide.position == stopped and "建议" in ferry.get("_answer").text, "Preview never starts movement")
 	guide.halt()
 	check(not guide.apply_decision(reply, ferry.get("_targets")), "Ignore stale revision")
 	var leader := Marker2D.new()

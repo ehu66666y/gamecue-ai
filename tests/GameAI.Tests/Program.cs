@@ -40,6 +40,48 @@ static T Example<T>(string file) => JsonSerializer.Deserialize<T>(
 
 var tests = new (string, Func<Task>)[]
 {
+    ("control panel fans out five requests and waits for independent checks", async () =>
+    {
+        int started = 0;
+        var all = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var models = Enumerable.Range(0, 5).Select(i => (IGameModel)new DelegateModel(async (prompt, token) =>
+        {
+            if (prompt.System.Contains("Check for a direct command")) return i < 3 ? "pier" : "wait";
+            if (Interlocked.Increment(ref started) == 5) all.SetResult(true);
+            await all.Task.WaitAsync(token);
+            return i < 2 ? "pier" : "shore";
+        })).ToArray();
+        var panel = new ControlPanel(models);
+        var request = Example<ControlRequest>("control.en");
+        var reviewed = await panel.ProposeAsync(request, ControlMode.Auto, 1500);
+        Equal(5, started);
+        Equal(5, reviewed.ReviewVotes.Length);
+        Equal("dock_end", reviewed.Proposal.TargetId);
+        Check(reviewed.RequiresConfirmation);
+        Equal("pier", request.options[0].id);
+        request.input = "do not move";
+        Equal(ReplyReason.Halted, (await panel.ProposeAsync(request)).Proposal.Reason);
+        Equal(5, started);
+        await Reject<ArgumentException>(() => Task.FromResult(new ControlPanel([models[0], models[0]])));
+    }),
+    ("review cannot invent a new target and timeouts cannot authorize movement", async () =>
+    {
+        var r = Example<ControlRequest>("control.en");
+        var panel = new ControlPanel([new DelegateModel((p, _) =>
+            Task.FromResult(p.System.Contains("Check for a direct command") ? "shore" : "pier"))]);
+        var refused = await panel.ProposeAsync(r, ControlMode.Review, 1000);
+        Equal("stop", refused.Proposal.Action);
+        Check(!refused.RequiresConfirmation);
+        Equal("pier", (await panel.ProposeAsync(r, ControlMode.Fast, 1000)).Proposal.ChoiceId);
+        var late = new TaskCompletionSource<string>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var slow = new ControlPanel([new DelegateModel((_, _) => late.Task)]);
+        var reply = await slow.ProposeAsync(r, ControlMode.Auto, 20);
+        Check(!reply.RequiresConfirmation && reply.ReviewVotes.Length == 0);
+        late.SetResult("pier");
+        using var token = new CancellationTokenSource();
+        token.Cancel();
+        await Reject<OperationCanceledException>(() => slow.ProposeAsync(r, cancellationToken: token.Token));
+    }),
     ("halt phrases preempt providers and protect the control regression suite", async () =>
     {
         int calls = 0;

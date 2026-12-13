@@ -1,0 +1,16 @@
+{
+  "zh": {
+    "repo": "CompendiumLabs/bge-small-zh-v1.5-gguf",
+    "revision": "5bf683e6a1bd454bbb60ba051088c50731d63fcb",
+    "file": "bge-small-zh-v1.5-f16.gguf",
+    "sha256": "ab9b81d9cd329c712eee379cf0068eabe6a5e2a01d0def61535eba9384085e2c",
+    "bytes": 47886240
+  },
+  "en": {
+    "repo": "CompendiumLabs/bge-small-en-v1.5-gguf",
+    "revision": "d32f8c040ea3b516330eeb75b72bcc2d3a780ab7",
+    "file": "bge-small-en-v1.5-f16.gguf",
+    "sha256": "f0b2fef971e8366438bfd2d9aefea1b0115919389448806d290237f638bae999",
+    "bytes": 67308128
+  }
+}

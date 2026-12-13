@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "environment": "north-bay",
+  "tasks": [
+    {
+      "id": "ferry.guide",
+      "kind": "control",
+      "fallback": "wait",
+      "block": {
+        "zh-CN": ["谁", "多大", "什么", "哪儿有", "哪家", "如果", "假如", "要是", "说过", "听说", "已经", "去过", "告诉我", "介绍", "讲讲", "或者", "还是", "等我", "「", "“"],
+        "en": ["who ", "who's", "what ", "whose ", "which ", "why ", "is there ", "does ", "have you ", "if ", "unless ", "already ", "said ", "told me ", "tell me ", "wait ", "stay ", "didn't", "didn’t", " or "]
+      },
+      "sources": {
+        "zh-CN": "../../godot/data/edge/control.json",
+        "en": "../../godot/data/edge/control.en.json"
+      },
+      "train": "guide-train.json",
+      "validation": "../../benchmarks/commands.json",
+      "test": "../../benchmarks/guide-v4-test.json"
+    },
+    {
+      "id": "ferry.ask",
+      "kind": "answer",
+      "fallback": "unknown",
+      "sources": {
+        "zh-CN": "../../godot/data/ferry.json",
+        "en": "../../godot/data/ferry.en.json"
+      },
+      "train": "answers-train.json",
+      "validation": "answers-valid.json",
+      "test": "../../benchmarks/answers-v4-test.json"
+    }
+  ]
+}

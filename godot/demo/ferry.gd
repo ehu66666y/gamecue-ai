@@ -124,7 +124,7 @@ func _select(mode: int) -> void:
 		var presets: Array
 		if mode == 1:
 			_nameplate.text = "Lin  /  Guide" if _en else "引路人 · 小林"
-			_answer.text = "Use the buttons to move Lin directly. Type a request to try the local model." if _en else "按下方按钮直接指挥小林，或输入一句话让本地模型判断去哪儿。"
+			_answer.text = "Type a direction to preview a destination. Press a button to move or stop." if _en else "输入一句话，先看看小林打算去哪儿。点下方按钮才会出发，随时可以停下。"
 			presets = ["Walk to the pier", "Run to the inn", "Stop"] if _en else ["走到码头", "跑回客栈", "立即停下"]
 			_buttons[3].text = "Request" if _en else "请带路"
 		else:
@@ -273,7 +273,10 @@ func _ask(question: String) -> void:
 		if _mode == 1:
 			_buttons[2].disabled = false
 			request.revision = _guide.halt()
-			result = await _client.decide_control(request, "intent")
+			if _client.has_specialists():
+				result = await _client.specialize(request, "auto", 34)
+			else:
+				result = await _client.decide_control(request, "intent")
 		else:
 			result = await _client.search(request, "intent")
 		if serial != _serial or not is_inside_tree():
@@ -284,7 +287,12 @@ func _ask(question: String) -> void:
 	_status.text = "Waiting for Cen…" if _en else "等阿岑回话……"
 	var cue: Dictionary = _client.get_cue("ferry.ask")
 	cue.input = question
-	var reply: Dictionary = await _client.run_cue(cue)
+	var reply: Dictionary
+	if _client.has_specialists():
+		cue.language = "en" if _en else "zh-CN"
+		reply = await _client.specialize(cue, "auto", 34)
+	else:
+		reply = await _client.run_cue(cue)
 	if not is_inside_tree() or serial != _serial:
 		return
 	if not reply.is_empty():
@@ -307,9 +315,16 @@ func _display_result(result: Dictionary) -> void:
 		return
 	var source: String = "Semantic match" if _en else "语义匹配"
 	if _mode == 1:
-		if not _guide.apply_decision(result, _targets):
+		if result.actorId != _guide.actor_id or result.revision != _guide.revision:
 			return
-		if result.reason == "halted":
+		if result.action not in ["idle", "stop"]:
+			# Only a new manual button event can move Lin. Never replay an old prediction.
+			for i in _request.options.size():
+				if _request.options[i].id == result.choiceId:
+					var name_of_action: String = _buttons[i].text
+					_answer.text = ("Suggested: %s. Press the matching button to go." if _en else "建议「%s」。点击下方同名按钮出发。") % name_of_action
+					source = "Preview" if _en else "待确认"
+		elif result.reason == "halted":
 			source = "Stop phrase" if _en else "命中停步词"
 			_answer.text = "Lin stops here." if _en else "小林停下脚步，等你下一句。"
 		elif result.source == "model":

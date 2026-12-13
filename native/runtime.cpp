@@ -9,6 +9,7 @@
 #include <charconv>
 #include <cmath>
 #include <filesystem>
+#include <future>
 #include <memory>
 #include <mutex>
 #include <stdexcept>
@@ -168,6 +169,8 @@ struct Session {
 
 std::unique_ptr<Session> chat;
 std::unique_ptr<Session> embedding;
+// Index zero shares the ordinary intent encoder. Each additional encoder owns its context.
+std::vector<std::unique_ptr<Session>> peers;
 } // namespace
 
 std::string run(const std::vector<std::string>& a) {
@@ -175,14 +178,16 @@ std::string run(const std::vector<std::string>& a) {
     if (a[0] == "cancel") { cancelled.store(true); return "ok"; }
     std::lock_guard<std::mutex> lock(gate);
     cancelled.store(false);
-    if (a[0] == "close") { chat.reset(); embedding.reset(); return "ok"; }
-    if (a.size() == 3 && (a[0] == "open_chat" || a[0] == "open_intent")) {
+    if (a[0] == "close") { chat.reset(); embedding.reset(); peers.clear(); return "ok"; }
+    if (a.size() == 3 && (a[0] == "open_chat" || a[0] == "open_intent" || a[0] == "open_peer")) {
         start_backend();
-        bool embed = a[0] == "open_intent";
+        bool embed = a[0] != "open_chat";
+        if (a[0] == "open_peer" && (!embedding || peers.size() >= 4)) return {};
         auto instance = std::make_unique<Session>(a[1], embed, std::stoi(a[2]));
         if (embed) {
             instance->embed("渡口");
-            embedding = std::move(instance);
+            if (a[0] == "open_peer") peers.push_back(std::move(instance));
+            else { peers.clear(); embedding = std::move(instance); }
         } else {
             instance->generate("只答一句。", "你好。", 1, true, true);
             chat = std::move(instance);
@@ -190,6 +195,25 @@ std::string run(const std::vector<std::string>& a) {
         return "ready";
     }
     if (a.size() == 2 && a[0] == "embed" && embedding) return embedding->embed(a[1]);
+    if (a.size() == 3 && a[0] == "panel" && embedding) {
+        const auto& indices = a[2];
+        if (indices.empty() || indices.size() > 5) return {};
+        std::vector<Session*> selected;
+        for (const char digit : indices) {
+            const auto index = static_cast<size_t>(digit - '0');
+            if (index > peers.size()) return {};
+            Session* model = index ? peers[index - 1].get() : embedding.get();
+            if (std::find(selected.begin(), selected.end(), model) != selected.end()) return {};
+            selected.push_back(model);
+        }
+        // Keep the lifecycle lock until all workers join, including on exception.
+        std::vector<std::future<std::string>> jobs;
+        for (size_t i = 1; i < selected.size(); ++i)
+            jobs.push_back(std::async(std::launch::async, &Session::embed, selected[i], std::cref(a[1])));
+        auto values = "[" + selected.front()->embed(a[1]);
+        for (auto& job : jobs) values += "," + job.get();
+        return values + "]";
+    }
     if (a.size() == 5 && a[0] == "chat" && chat)
         return chat->generate(a[1], a[2], std::clamp(std::stoi(a[3]), 1, 512), a[4] == "greedy");
     return {};
@@ -200,6 +224,7 @@ void shutdown() {
     std::lock_guard<std::mutex> lock(gate);
     chat.reset();
     embedding.reset();
+    peers.clear();
     if (initialized) { llama_backend_free(); initialized = false; }
 }
 } // namespace gamecue

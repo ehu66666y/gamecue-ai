@@ -149,6 +149,66 @@ func decide_control(request: Dictionary, cap := "auto") -> Dictionary:
 	return await _decide_control(request, cap, true)
 
 
+func has_specialists() -> bool:
+	return not _manual and tier != "offline" and _bundle != null and bundle_status.state == "ready" and _bundle.specialists != null
+
+
+## Bounded decision support. This method never emits control_ready or moves an actor.
+## The caller owns the preview, confirmation, current revision and frame deadline.
+func specialize(request: Dictionary, mode := "auto", budget_ms := 16) -> Dictionary:
+	var started := Time.get_ticks_usec()
+	if mode not in ["fast", "auto", "parallel", "review"] or budget_ms < 1 or budget_ms > 2000:
+		return {}
+	var control := request.has("actorId")
+	var snapshot := request.duplicate(true)
+	var cue := Requests.control_cue(snapshot) if control else snapshot
+	if not Rules.valid_cue(cue) or (not control and cue.kind != "dialogue"):
+		return {}
+	var info := {}
+	if control and Requests.should_halt(snapshot):
+		info.reason = "halted"
+	elif not has_specialists():
+		info.reason = "offline"
+	elif not _bundle.specialists.accepts(snapshot, "control" if control else "answer"):
+		info.reason = "profileMismatch"
+	elif not Rules.plain(snapshot.get("input"), mini(256, max_input_chars)):
+		info.reason = "invalidInput"
+	elif control and _bundle.specialists.blocked(snapshot):
+		info.reason = "halted"
+	elif _busy:
+		info.reason = "busy"
+	else:
+		_busy = true
+		var job := {"id": snapshot.id, "language": snapshot.language, "input": snapshot.input,
+			"mode": mode, "expiresUs": started + budget_ms * 1000}
+		var op := await _invoke(_bundle.predict, job, budget_ms, "specialize")
+		_active = null
+		_busy = false
+		if op.reason == "cancelled" or not is_inside_tree():
+			return {}
+		if Time.get_ticks_usec() >= job.expiresUs or op.reason == "timeout":
+			info.reason = "timeout"
+		elif not op.value is Dictionary:
+			info.reason = "backendError"
+		else:
+			info = op.value
+	var reply := Rules.result(cue, cue.fallback, info.reason)
+	if info.reason == "ok":
+		if control and Rules.has_id(cue.options, info.choice):
+			reply = Rules.result(cue, info.choice, "ok", "intent")
+		elif not control:
+			for route in cue.routes:
+				if route.id == info.choice:
+					reply = Rules.result(cue, route.text, "ok", "intent")
+					reply.routeId = route.id
+	if control:
+		reply = Requests.control_reply(snapshot, reply)
+		reply.requiresConfirmation = reply.action not in ["stop", "idle"]
+	reply.elapsedMs = (Time.get_ticks_usec() - started) / 1000.0
+	reply.review = info
+	return reply
+
+
 func check_control(request: Dictionary, plan: Dictionary, cap: String) -> Dictionary:
 	return await preload("res://addons/gamecue_ai/control_checks.gd").run(self, request, plan, cap)
 

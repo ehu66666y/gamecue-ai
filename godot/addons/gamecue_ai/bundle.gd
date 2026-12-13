@@ -10,6 +10,7 @@ var _stopping := false
 var _mutex := Mutex.new()
 var _cached_labels := PackedStringArray()
 var _cached_rows: Array = []
+var specialists: RefCounted
 
 
 func begin(allow_generation := true) -> bool:
@@ -49,7 +50,41 @@ func _prepare(allow_generation: bool) -> Dictionary:
 		var command := "open_chat" if role == "generate" else "open_intent"
 		result[role] = ClassDB.class_call_static(NATIVE, "dispatch", command, source.path, threads) == "ready"
 		result.files[role] = source.origin if result[role] else "incompatible"
+	if result.intent and bundle.has("profile") and not _stopped():
+		result.files["profile"] = "ready" if _specialize(bundle, threads) else "invalid"
 	return result
+
+
+func _specialize(bundle: Dictionary, threads: String) -> bool:
+	var path := "res://gamecue/profile.json"
+	var entry: Variant = bundle.profile
+	if not entry is Dictionary or not entry.get("peers") is Array or entry.peers.size() > 4:
+		return false
+	var size := int(entry.get("bytes", 0))
+	if size < 1 or size > 16777216 or not _matches(path, size, str(entry.get("sha256", ""))):
+		return false
+	var digests := [bundle.intent.sha256]
+	var sources := []
+	for peer in entry.peers:
+		if not peer is Dictionary or peer.get("sha256") in digests or _stopped():
+			return false
+		var source := _locate(peer, bundle.get("storage", "packed"))
+		if source.is_empty():
+			return false
+		digests.append(peer.sha256)
+		sources.append(source.path)
+	var panel := preload("res://addons/gamecue_ai/specialists.gd").new()
+	if not panel.load_profile(JSON.parse_string(FileAccess.get_file_as_string(path)), digests):
+		return false
+	for source in sources:
+		if _stopped() or ClassDB.class_call_static(NATIVE, "dispatch", "open_peer", source, threads) != "ready":
+			return false
+	specialists = panel
+	return true
+
+
+func predict(job: Dictionary, deliver: Callable) -> void:
+	_dispatch("specialize", specialists.infer.bind(job, deliver), deliver)
 
 
 func _matches(path: String, size: int, digest: String) -> bool:
