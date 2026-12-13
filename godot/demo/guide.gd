@@ -28,6 +28,8 @@ func halt() -> int:
 
 
 func apply_decision(reply: Dictionary, targets: Dictionary) -> bool:
+	if reply.get("requiresConfirmation", false):
+		return false
 	if not is_inside_tree() or reply.get("actorId") != actor_id or reply.get("revision") != revision:
 		return false
 	halt() # Consume this revision once, including interaction requests.

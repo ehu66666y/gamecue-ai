@@ -22,6 +22,7 @@ var _guide := preload("res://demo/guide.gd").new()
 var _targets := {}
 var _request := {}
 var _serial := 0
+var _frames := preload("res://addons/gamecue_ai/frame_policy.gd").new()
 
 
 func _ready() -> void:
@@ -86,6 +87,45 @@ func _ready() -> void:
 		_verify_bundle.call_deferred()
 	elif "--check-control" in OS.get_cmdline_user_args():
 		_check_control.call_deferred()
+	elif "--check-specialists" in OS.get_cmdline_user_args():
+		_check_specialists.call_deferred()
+
+
+func _check_specialists() -> void:
+	var limit := Time.get_ticks_msec() + 60000
+	while _client.bundle_status.state == "warming" and Time.get_ticks_msec() < limit:
+		await get_tree().process_frame
+	var ok: bool = _client.has_specialists()
+	var checks := []
+	for english in [false, true]:
+		_language(english)
+		var cue: Dictionary = _client.get_cue("ferry.ask")
+		cue.language = "en" if english else "zh-CN"
+		cue.input = ASK_EN[1] if english else ASK[1]
+		var a: Dictionary = await _client.specialize(cue, "fast", 100)
+		var r := _example("control", english)
+		r.input = "Who runs that hotel?" if english else "别带我去码头"
+		var stop: Dictionary = await _client.specialize(r, "review", 100)
+		r.input = "Walk toward the ferry" if english else "领路到码头"
+		var move: Dictionary = await _client.specialize(r, "fast", 100)
+		var panel: Dictionary = await _client.specialize(r, "review", 100)
+		var votes: Array = panel.review.get("votes", [])
+		ok = ok and a.routeId == "fare" and stop.action == "stop" and not stop.requiresConfirmation
+		ok = ok and move.choiceId == "pier" and move.requiresConfirmation and votes.size() > 0
+		_select(1)
+		var position_before := _guide.position
+		await _ask(r.input)
+		await get_tree().physics_frame
+		ok = ok and _guide.position == position_before and _buttons[0].text in _answer.text
+		_preset(0)
+		await get_tree().physics_frame
+		await get_tree().physics_frame
+		ok = ok and _guide.position.x > position_before.x
+		_preset(2)
+		ok = ok and _guide.velocity.is_zero_approx()
+		checks.append([a.routeId, stop.choiceId, move.choiceId, votes])
+	print("GAMECUE_SPECIALISTS " + JSON.stringify({"ok": ok, "checks": checks, "status": _client.bundle_status}))
+	get_tree().quit(0 if ok else 3)
 
 
 func _language(english: bool) -> void:
@@ -94,11 +134,16 @@ func _language(english: bool) -> void:
 		push_error("Unable to load " + path)
 		return
 	_en = english
+	var cue: Dictionary = _client.get_cue("ferry.ask")
+	cue.language = "en" if english else "zh-CN"
+	var questions := ASK_EN if english else ASK
+	_frames.bind_answers(cue, {questions[0]: "time", questions[1]: "fare", questions[2]: "inn"})
 	_select(_mode)
 
 
 func _select(mode: int) -> void:
 	_serial += 1
+	_frames.clear()
 	if not _input.editable:
 		_client.cancel_current()
 	_unlock()
@@ -149,6 +194,7 @@ func _matching(guide: bool) -> void:
 
 func _preset(index: int) -> void:
 	if _mode == 1:
+		_frames.clear()
 		_serial += 1
 		if not _input.editable:
 			_client.cancel_current()
@@ -274,9 +320,9 @@ func _ask(question: String) -> void:
 			_buttons[2].disabled = false
 			request.revision = _guide.halt()
 			if _client.has_specialists():
-				result = await _client.specialize(request, "auto", 34)
+				result = await _frames.suggest(_client, request)
 			else:
-				result = await _client.decide_control(request, "intent")
+				result = await _client.preview_control(request, "intent")
 		else:
 			result = await _client.search(request, "intent")
 		if serial != _serial or not is_inside_tree():
@@ -288,9 +334,9 @@ func _ask(question: String) -> void:
 	var cue: Dictionary = _client.get_cue("ferry.ask")
 	cue.input = question
 	var reply: Dictionary
-	if _client.has_specialists():
-		cue.language = "en" if _en else "zh-CN"
-		reply = await _client.specialize(cue, "auto", 34)
+	cue.language = "en" if _en else "zh-CN"
+	if _client.has_specialists() or question in (ASK_EN if _en else ASK):
+		reply = await _frames.suggest(_client, cue)
 	else:
 		reply = await _client.run_cue(cue)
 	if not is_inside_tree() or serial != _serial:
@@ -299,7 +345,7 @@ func _ask(question: String) -> void:
 		_answer.text = reply.text
 		_answer.add_theme_font_size_override("font_size", 16 if reply.text.length() > 74 else 22)
 		var label: String = _copy[reply.tier]
-		var reasons := {"ok": "已回应", "offline": "离线", "unavailable": "服务未连接", "timeout": "超时",
+		var reasons := {"ok": "已回应", "authored": "预设问题", "offline": "离线", "unavailable": "服务未连接", "timeout": "超时",
 			"lowConfidence": "未听清", "busy": "忙碌", "invalidOutput": "回答无效", "backendError": "模型不可用",
 			"promptTooLong": "问题过长"}
 		var reason: String = reply.reason.capitalize() if _en else reasons.get(reply.reason, reply.reason)

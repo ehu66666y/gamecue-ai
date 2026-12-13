@@ -93,12 +93,18 @@ func _test_local(cue: Dictionary) -> void:
 		ferry.call("_language", false)
 		buttons[0].pressed.emit()
 		await process_frame
-		verify(ferry.get("_answer").text == cue.fallback, "Scene dispatched an actual button signal")
+		verify(ferry.get("_answer").text == cue.routes[0].text and "预设问题" in ferry.get("_status").text,
+			"Button selects the authored first-boat line without a provider")
+		await ferry.call("_ask", "头班船几点开？还是别说了")
+		verify(ferry.get("_answer").text == cue.fallback, "No partial match for an edited question")
 		buttons[4].pressed.emit()
 		await process_frame
 		buttons[1].pressed.emit()
 		await process_frame
-		verify(ferry.get("_answer").text.begins_with("First boat"), "Switch language and preserve the cue ID")
+		verify(ferry.get("_answer").text == client.get_cue("ferry.ask").routes[1].text and "Authored" in ferry.get("_status").text,
+			"Language switch binds the English fare line")
+		await ferry.call("_ask", "过河多少钱？")
+		verify(ferry.get("_answer").text == client.get_cue("ferry.ask").fallback, "Old language binding is gone")
 		verify(client.get_cue("ferry.ask").language == "en", "Localized pack was loaded")
 		var bad := cue.duplicate(true)
 		bad.language = "en\nBad"

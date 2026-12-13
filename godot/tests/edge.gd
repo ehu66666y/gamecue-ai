@@ -30,6 +30,7 @@ func _run() -> void:
 	if args.is_empty():
 		await _local()
 		await _scene()
+		await _specialists()
 	else:
 		check(client.configure_bridge(int(args[0]), OS.get_environment("GAMEAI_TOKEN")), "Connect with token")
 		var route: Dictionary = await client.decide_control(example("control"))
@@ -146,8 +147,15 @@ func _scene() -> void:
 	check((await client.specialize(negated)).reason == "halted", "Stop bypasses any specialist")
 	check((await client.specialize(r, "unknown")).is_empty(), "Reject invalid review mode")
 	check((await client.specialize(r, "auto", 0)).is_empty(), "Reject invalid budget")
+	var sent := published
+	await ferry.call("_ask", "带我上船")
+	check(sent == published and guide.position == stopped, "Legacy preview cannot notify an execution listener")
 	r.revision = guide.halt()
-	var reply: Dictionary = await client.decide_control(r, "intent")
+	var reply: Dictionary = await client.preview_control(r, "intent")
+	check(reply.requiresConfirmation and not guide.apply_decision(reply, ferry.get("_targets")), "Reject unconfirmed preview")
+	check(sent == published and guide.revision == r.revision, "Preview does not publish or consume a revision")
+	reply = await client.decide_control(r, "intent")
+	check(sent + 1 == published, "Explicit control decision still publishes")
 	ferry.call("_display_result", reply)
 	await physics_frame
 	check(guide.position == stopped and "建议" in ferry.get("_answer").text, "Preview never starts movement")
@@ -181,4 +189,114 @@ func _scene() -> void:
 	buttons[1].pressed.emit()
 	check("Lantern" in ferry.get("_answer").text, "Language switch keeps bag mode")
 	ferry.queue_free()
+	await process_frame
+
+
+class FixtureEncoder extends RefCounted:
+	func encode(text: String, slots: PackedInt32Array, expiry: int) -> Array:
+		var rows := []
+		if text == "short":
+			return []
+		if text == "slow":
+			OS.delay_msec(45)
+		for index in slots:
+			rows.append([1.0, 0.0] if index < 3 else [0.0, 1.0])
+		return rows if expiry > 0 else []
+
+
+func _collect(policy: RefCounted, sample: Node, request: Dictionary, collected: Array) -> void:
+	collected.append(await policy.suggest(sample, request, "fast", 150))
+
+
+func _specialists() -> void:
+	var r := example("control")
+	var fingerprints := []
+	var heads := []
+	var adapter := FixtureEncoder.new()
+	for i in 5:
+		fingerprints.append(str(i).sha256_text())
+		heads.append({
+			"direct": {"weights": [[0,0],[4,0],[0,4]], "scale": [1,1,1], "bias": [0,0,0]},
+			"gate": {"weights": [[0,0],[2,2]], "scale": [1,1], "bias": [0,0]},
+			"target": {"weights": [[2,0],[0,2]], "scale": [1,1], "bias": [0,0]}})
+	var plan := {"order": "01234", "margins": [1,1,1,1,1], "costUs": [1500,1500,1500,1500,1500],
+		"binding": {"actorId": r.actorId, "options": r.options, "haltOn": r.haltOn},
+		"block": ["ignore"], "policy": "direct", "eligible": 5}
+	var profile := {"version": 1, "environment": "test", "models": fingerprints, "tasks": {
+		"ferry.guide": {"kind": "control", "labels": ["wait","pier","shore"],
+			"plans": {"zh-CN": plan}, "heads": heads}}}
+	var sample := preload("res://addons/gamecue_ai/client.gd").new()
+	sample.configure_local()
+	root.add_child(sample)
+	check(not sample.configure_specialists(profile, ["bad"], adapter.encode), "Reject mismatched encoder hashes")
+	var mismatch := profile.duplicate(true)
+	mismatch.tasks["ferry.guide"].labels[1] = "invalid"
+	check(not sample.configure_specialists(mismatch, fingerprints, adapter.encode), "Reject missing action labels")
+	check(sample.configure_specialists(profile, fingerprints, adapter.encode), "Host encoder registration")
+	var reply: Dictionary = await sample.specialize(r, "review", 150)
+	check(reply.requiresConfirmation and reply.choiceId == "pier" and reply.review.votes.size() == 5, "Host five-way voting")
+	check(reply.review.checks.size() == 5, "Independent verification pass")
+	var frames := preload("res://addons/gamecue_ai/frame_policy.gd").new()
+	var initial: Dictionary = await frames.suggest(sample, r, "fast", 100)
+	r.revision += 1
+	var reused: Dictionary = await frames.suggest(sample, r, "fast", 4)
+	check(not initial.cached and reused.cached and reused.revision == r.revision and reused.requiresConfirmation, "Cache only the choice")
+	sample.tier = "offline"
+	sample.tier = "auto"
+	check(not (await frames.suggest(sample, r, "fast", 100)).cached, "Changing tier invalidates the previous ID")
+	r.context = "New world state"
+	var changed: Dictionary = await frames.suggest(sample, r, "fast", 100)
+	check(not changed.cached, "Context invalidates cached predictions")
+	frames.clear()
+	check(not (await frames.suggest(sample, r, "fast", 100)).cached, "Scene clears the cache")
+	var first_revision: int = int(r.revision)
+	var calls := []
+	frames.clear()
+	_collect(frames, sample, r, calls)
+	r.revision += 1
+	_collect(frames, sample, r, calls)
+	for frame in 60:
+		if calls.size() == 2:
+			break
+		await process_frame
+	check(calls.size() == 2 and calls.filter(func(a): return a.get("shared", false)).size() == 1,
+		"Identical calls use one worker")
+	check(calls.all(func(a): return a.get("requiresConfirmation", false) and a.choiceId == "pier")
+		and calls[0].revision + calls[1].revision == 2 * first_revision + 1,
+		"Shared decisions use each caller's current revision")
+	var slow := r.duplicate(true)
+	slow.input = "slow"
+	calls.clear()
+	_collect(frames, sample, slow, calls)
+	_collect(frames, sample, slow, calls)
+	sample.tier = "offline"
+	for frame in 60:
+		if calls.size() == 2:
+			break
+		await process_frame
+	check(calls.size() == 2 and calls.all(func(a): return a.is_empty()), "Disable provider during shared call")
+	sample.tier = "auto"
+	calls.clear()
+	_collect(frames, sample, slow, calls)
+	_collect(frames, sample, slow, calls)
+	frames.clear()
+	for frame in 60:
+		if calls.size() == 2:
+			break
+		await process_frame
+	check(calls.size() == 2 and calls.all(func(a): return a.is_empty()), "Clearing discards pending actions")
+	var wrong_scene: Dictionary = r.duplicate(true)
+	wrong_scene.options[0].targetId = "moved"
+	check((await sample.specialize(wrong_scene)).reason == "profileMismatch", "Reject changed scene")
+	check((await sample.specialize(r, "fast", 1)).reason == "budget", "Bypass work over budget")
+	r.input = "ignore"
+	check((await sample.specialize(r)).reason == "halted", "Game profile guard")
+	r.input = "short"
+	check((await sample.specialize(r, "review", 150)).reason == "backendError", "Incomplete batch refused")
+	r.input = "slow"
+	var timed: Dictionary = await sample.specialize(r, "fast", 12)
+	check(timed.reason == "timeout" and timed.action == "stop", "Expired action never returned")
+	sample.tier = "offline"
+	check((await sample.specialize(r)).reason == "offline", "Tier ceiling includes specialists")
+	sample.queue_free()
 	await process_frame

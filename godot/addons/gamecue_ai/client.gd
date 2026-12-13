@@ -15,7 +15,13 @@ const Rules := preload("res://addons/gamecue_ai/rules.gd")
 const Requests := preload("res://addons/gamecue_ai/requests.gd")
 const Bundle := preload("res://addons/gamecue_ai/bundle.gd")
 
-@export_enum("auto", "offline", "intent", "generate") var tier := "auto"
+var _specialist_revision := 0
+
+@export_enum("auto", "offline", "intent", "generate") var tier := "auto":
+	set(value):
+		if tier != value:
+			tier = value
+			_specialist_revision += 1
 @export_range(20, 120000) var timeout_ms := 2500
 @export_range(1, 120000) var media_timeout_ms := 30000
 @export_range(1, 16384) var max_input_chars := 640
@@ -94,6 +100,18 @@ class Pending extends RefCounted:
 		drained.emit(self)
 		resolve(response)
 
+	func expire(tree: SceneTree, deadline: int) -> void:
+		# SceneTree timers can consume the current frame's entire delta immediately.
+		# Recheck monotonic time before reporting an actual timeout.
+		if ended:
+			return
+		var left := deadline - Time.get_ticks_usec()
+		if left <= 0:
+			fail("timeout")
+		else:
+			var timer := tree.create_timer(left / 1000000.0, true, false, true)
+			timer.timeout.connect(expire.bind(tree, deadline), CONNECT_ONE_SHOT)
+
 
 # Bind a strong reference to the operation, never to a scene node. It stays safe to
 # deliver on a worker after a manual stop, a timeout or scene teardown.
@@ -150,6 +168,14 @@ func decide_control(request: Dictionary, cap := "auto") -> Dictionary:
 	return await _decide_control(request, cap, true)
 
 
+## For player input. No control_ready signal is published, even with a bridge or a legacy model.
+func preview_control(request: Dictionary, cap := "auto") -> Dictionary:
+	var reply := await _decide_control(request, cap, false)
+	if not reply.is_empty():
+		reply.requiresConfirmation = reply.action not in ["stop", "idle"]
+	return reply
+
+
 ## Register a thread-safe local encoder. No model code is loaded from the profile.
 func configure_specialists(profile: Dictionary, digests: Array, encode: Callable) -> bool:
 	if _busy or _external != null or not encode.is_valid():
@@ -157,10 +183,30 @@ func configure_specialists(profile: Dictionary, digests: Array, encode: Callable
 	var trained := preload("res://addons/gamecue_ai/specialists.gd").new()
 	if not trained.load_profile(profile.duplicate(true), digests):
 		return false
+	for task: Dictionary in trained.tasks.values():
+		for plan: Dictionary in task.plans.values():
+			var choices: Variant = plan.binding.get("options" if task.kind == "control" else "routes")
+			if not choices is Array:
+				return false
+			var missing: Array = task.labels.duplicate()
+			if task.kind == "answer":
+				missing.pop_front()
+			for item in choices:
+				if not item is Dictionary or not missing.has(item.get("id")):
+					return false
+				missing.erase(item.id)
+			if not missing.is_empty():
+				return false
 	trained.encoder = encode
 	_external = Bundle.new()
 	_external.specialists = trained
+	_specialist_revision += 1
 	return true
+
+
+## A profile change or a temporary tier switch invalidates scene-local suggestions.
+func specialist_revision() -> int:
+	return _specialist_revision
 
 
 func has_specialists() -> bool:
@@ -182,6 +228,7 @@ func specialize(request: Dictionary, mode := "fast", budget_ms := 16) -> Diction
 		return {}
 	var info := {}
 	var active_bundle := _external if _external != null else _bundle
+	var version := _specialist_revision
 	if control and Requests.should_halt(snapshot):
 		info.reason = "halted"
 	elif not has_specialists():
@@ -206,12 +253,16 @@ func specialize(request: Dictionary, mode := "fast", budget_ms := 16) -> Diction
 		_busy = false
 		if op.reason == "cancelled" or not is_inside_tree():
 			return {}
-		if Time.get_ticks_usec() >= job.expiresUs or op.reason == "timeout":
+		if not has_specialists() or version != _specialist_revision:
+			info.reason = "offline" if not has_specialists() else "providerChanged"
+		elif Time.get_ticks_usec() >= job.expiresUs or op.reason == "timeout":
 			info.reason = "timeout"
 		elif not op.value is Dictionary:
 			info.reason = "backendError"
 		else:
 			info = op.value
+	if info.reason == "ok" and not Rules.has_id(cue.options if control else cue.get("routes", []), info.get("choice")):
+		info.reason = "invalidOutput"
 	var reply := Rules.result(cue, cue.fallback, info.reason)
 	if info.reason == "ok":
 		if control and Rules.has_id(cue.options, info.choice):
@@ -500,13 +551,12 @@ func _local(cue: Dictionary, limit: int, started: int, control: bool) -> Diction
 func _invoke(provider: Callable, input: Variant, window: int, kind: String) -> Pending:
 	var op := Pending.new()
 	_active = op
-	var started := Time.get_ticks_msec()
-	var timer := get_tree().create_timer(window / 1000.0, true, false, true)
-	timer.timeout.connect(op.fail.bind("timeout"), CONNECT_ONE_SHOT)
+	var deadline := Time.get_ticks_usec() + window * 1000
+	op.expire(get_tree(), deadline)
 	provider.call(input, _deliver.bind(op))
 	if not op.ended:
 		await op.done
-	if op.reason.is_empty() and Time.get_ticks_msec() - started >= window:
+	if op.reason.is_empty() and Time.get_ticks_usec() >= deadline:
 		op.reason = "timeout"
 	if op.reason in ["timeout", "cancelled"]:
 		provider_cancelled.emit(kind)
@@ -534,10 +584,12 @@ func _post(op: Pending, path: String, payload: Dictionary, limit: int, window: i
 	if not op.ended:
 		# Loopback handshakes should be quick. Do not shorten a connected model's deadline.
 		var dial := get_tree().create_timer(0.35, true, false, true)
+		var connection := weakref(http) as WeakRef
 		dial.timeout.connect(func() -> void:
-			if op.ended or not is_instance_valid(http):
+			var active := connection.get_ref() as HTTPRequest
+			if op.ended or active == null:
 				return
-			if http.get_http_client_status() in [HTTPClient.STATUS_CONNECTING, HTTPClient.STATUS_RESOLVING, HTTPClient.STATUS_CANT_CONNECT]:
+			if active.get_http_client_status() in [HTTPClient.STATUS_CONNECTING, HTTPClient.STATUS_RESOLVING, HTTPClient.STATUS_CANT_CONNECT]:
 				op.fail("unavailable")
 		, CONNECT_ONE_SHOT)
 		await op.done
