@@ -74,6 +74,8 @@ func umbrella(color: String) -> void:
 		label = "红色雨伞" if red else "蓝色雨伞"
 	place(_key(color), x, ["rain", "umbrella", color], ["bring"], label,
 		["red umbrella", "红伞"] if red else ["blue umbrella", "蓝伞"])
+	if red and not variant:
+		objects[_key(color)].tags.append("cabinet")
 	objects[_key(color)].search_label = label + (" · portable rain cover for wet weather" if en else " · 雨具，下雨天带着出门可以遮雨防水")
 
 
