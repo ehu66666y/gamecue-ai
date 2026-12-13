@@ -1,6 +1,6 @@
 # 更新记录
 
-## 0.4.0 · In development / 开发中
+## [0.4.0](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.4.0) · 2026-12-13
 
 - Train int8 task heads on frozen embeddings, compare compatible GGUF quantizations and export an offline Godot kit. Hosts can also supply vectors or 1–5 independent async C# generators.
 - Separate authored answers from action proposals. The guide now waits for manual confirmation. Measure harmful reviews, false positives, misses and callback deadlines.

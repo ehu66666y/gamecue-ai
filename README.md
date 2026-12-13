@@ -1,6 +1,6 @@
 # GameCue AI
 
-[![Build and verify](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml) · [v0.3.0](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.3.0) · [Apache-2.0](LICENSE) · [LSM](https://github.com/ehu66666y) · [AI assistance / AI 辅助开发说明](AUTHORS.md)
+[![Build and verify](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml) · [v0.4.0](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.4.0) · [Apache-2.0](LICENSE) · [LSM](https://github.com/ehu66666y) · [AI assistance / AI 辅助开发说明](AUTHORS.md)
 
 **Ship local AI with your game and test what it makes characters do.** GameCue AI lets Godot and Unity developers keep movement, inventory and story rules in the engine. The Windows demo runs on the CPU with no account, server or extra downloads.
 
@@ -8,11 +8,11 @@
 
 **[Play on Windows / 下载试玩](#downloads--下载)** · **[10 minutes with Godot / 10 分钟接入](docs/GODOT-QUICKSTART.md)** · [English](#english) · [简体中文](#简体中文) · [Feedback / 反馈](https://github.com/ehu66666y/gamecue-ai/issues/new/choose)
 
-## 0.4 development preview / 开发预览
+## [0.4.0 · Fitted reactions / 场景特化与角色反应](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.4.0)
 
-Fit local encoders to your own scene. Give the tool examples of **when to act**, **which target to suggest** and **when to stay quiet**. The game still supplies every destination and answer. The 0.3.0 downloads below are unchanged.
+Fit local encoders to your own scene. Give the tool examples of **when to act**, **which target to suggest** and **when to stay quiet**. The game still supplies every destination and answer. In Guide, Lin waits for a button press before moving.
 
-用游戏自己的例句训练小分类器，分别判断该不该行动、该去哪个目标、该选哪句回答。模型只提建议。示例要等玩家点击按钮才移动。下方 0.3.0 下载包保持原样。
+用游戏自己的例句训练小分类器，分别判断该不该行动、该去哪个目标、该选哪句回答。模型只提建议。示例要等玩家点击按钮才移动。
 
 **[Fit a model / 特化流程](docs/SPECIALIZATION.md)** · [Agent Skill](skills/gamecue-integrate/SKILL.md) · [Harness input](examples/fit/query.json) · [Godot](godot/addons/gamecue_ai/README.md) · [Unity / C#](packages/com.lsm.gameai/README.md)
 
@@ -60,7 +60,7 @@ The ferryman understood a fare question. The same embedding model sent a guide t
 | Request a postcard or short clip from your own local adapter / 接入自有图像、视频模型，未接入时用预置素材 | [Media adapters / 媒体接口](docs/CONTROL-MEDIA.md#media) |
 | Plan an offline RPG or open world / 规划大型单机游戏的端侧功能 | [72 use cases / 72 项端侧清单](docs/ON-DEVICE.md) · [Related projects / 同类项目](docs/ALTERNATIVES.md) |
 
-## Windows measurements / Windows 实测
+## 0.3.0 · Windows measurements / Windows 实测
 
 ![Windows CPU benchmarks. 12 paired launches per tier. 每档 12 对启动记录，首次模型准备中位数为语义版 90 ms、生成版 1393.5 ms。](benchmarks/results/2026-12-13-windows-x64/performance.svg)
 
@@ -70,26 +70,33 @@ The ferryman understood a fare question. The same embedding model sent a guide t
 
 ## Downloads / 下载
 
-**[Download the benchmark archive / 下载独立实测附加包](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.3.0/GameCueAI-benchmarks-0.3.0.zip)** · Extract and open `index.html` to browse the charts, raw records and failure cases offline.
+**[Play on Windows x64 / 下载 Windows 试玩](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.4.0/GameCueAI-Windows-Full-0.4.0.zip)** · **[Edit the fitted Godot project / 下载带模型的 Godot 工程](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.4.0/GameCueAI-Windows-Fitted-Kit-0.4.0.zip)**
 
-附加包解压后打开 `index.html`，可离线查看图表、原始记录和失败样例。试玩请选下方一个 Windows 版本。
+Extract **Full** and launch `GameCueAI.exe`. To edit the same scene, import **Fitted Kit** in Godot 4.8. Both bundles run offline with Chinese and English BGE encoders. The classifiers select lines and destinations. No generative model is included.
 
-Extract one ZIP in full, then open `GameCueAI.exe`. All three builds work offline.<br>
-任选一版完整解压，双击 `GameCueAI.exe`。三个版本都能离线玩。
+完整解压 **Full** 后打开 `GameCueAI.exe`。想改关卡就用 Godot 4.8 导入 **Fitted Kit**。两包均含中英文 BGE 向量模型，可离线选择预写台词和目的地，不含生成式模型。
+
 
 | Windows x64 | What's included / 内容 | ZIP |
 | --- | --- | ---: |
-| [Full / 即时生成](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.3.0/GameCueAI-Windows-0.3.0.zip) | Qwen2.5 + BGE + scripted lines / 生成、匹配和预写台词 | 551.1 MB |
-| [Light / 语义匹配](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.3.0/GameCueAI-Windows-Intent-0.3.0.zip) | BGE + scripted lines / 语义选句和预写台词 | 73.5 MB |
-| [Scripted / 纯台词](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.3.0/GameCueAI-Windows-Offline-0.3.0.zip) | No model weights / 无模型权重 | 38.0 MB |
+| [Full / 玩家版](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.4.0/GameCueAI-Windows-Full-0.4.0.zip) | North Bay Ferry, CPU runtime and fitted models / 渡口试玩、CPU 运行库和已训练的分类器 | 100.1 MB |
+| [Fitted Kit / 开发版](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.4.0/GameCueAI-Windows-Fitted-Kit-0.4.0.zip) | Editable scene, addon and fitted models / 可编辑场景、插件和同一套模型 | 62.5 MB |
+
+[Earlier Windows builds with generation, matching or scripted lines / 旧版生成、匹配和纯台词下载](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.3.0)
 
 | Developer kits / 开发包 | Download / 下载 | Start here / 接入指南 |
 | --- | --- | --- |
-| Godot 4.8 | [Addon / 插件](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.3.0/GameCueAI-Godot-0.3.0.zip) · [Demo / 示例工程](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.3.0/GameCueAI-Godot-demo-0.3.0.zip) | [First dialogue / 第一句对白](godot/addons/gamecue_ai/README.md) · [Bundle models / 打包模型](docs/BUNDLING.md) |
-| Unity / C# | [Unity package / Unity 包](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.3.0/com.lsm.gameai-0.3.0.tgz) | [Managed SDK / 托管接口](packages/com.lsm.gameai/README.md) |
-| Other engines / 其他引擎 | [CLI & SDK](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.3.0/GameCueAI-tools-0.3.0.zip) · [Source / 源码](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.3.0/GameCueAI-source-0.3.0.zip) | [Tools / 工具](TOOLS.md) · [OpenAPI](docs/openapi.json) |
+| Godot 4.8 · no weights / 不含权重 | [Addon / 插件](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.4.0/GameCueAI-Godot-0.4.0.zip) · [Demo / 示例工程](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.4.0/GameCueAI-Godot-demo-0.4.0.zip) | [First dialogue / 第一句对白](godot/addons/gamecue_ai/README.md) · [Bundle models / 打包模型](docs/BUNDLING.md) |
+| Unity / C# | [Unity package / Unity 包](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.4.0/com.lsm.gameai-0.4.0.tgz) | [Managed SDK / 托管接口](packages/com.lsm.gameai/README.md) |
+| Other engines / 其他引擎 | [CLI & SDK](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.4.0/GameCueAI-tools-0.4.0.zip) · [Source / 源码](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.4.0/GameCueAI-source-0.4.0.zip) | [Tools / 工具](TOOLS.md) · [OpenAPI](docs/openapi.json) |
+| Training / 训练 | [Fit](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.4.0/GameCueAI-Fit-0.4.0.zip) | [Specialization / 场景特化](docs/SPECIALIZATION.md) |
+| Measurements / 实测 | [Benchmarks](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.4.0/GameCueAI-benchmarks-0.4.0.zip) | Open `index.html` offline / 解压后离线打开 `index.html` |
 
-[SHA-256 checksums / 文件校验](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.3.0/SHA256SUMS.txt) · [Help / 使用帮助](SUPPORT.md) · [Report a bug / 报告故障](https://github.com/ehu66666y/gamecue-ai/issues/new?template=01-bug.yml)
+The eight tested packages use the code at [5b9075e](https://github.com/ehu66666y/gamecue-ai/commit/5b9075ef0401485e34d3fa152642602ed081dd3a). The [source ZIP](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.4.0/GameCueAI-source-0.4.0.zip) tracks the release tag, which adds only release documentation. Check all nine archives against the SHA-256 list below.
+
+8 个验收包对应上面的代码提交。源码包与 v0.4.0 标签一致，额外改动仅涉及首页、更新记录和验收记录。下方校验表覆盖全部 9 个压缩包。
+
+[SHA-256 checksums / 文件校验](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.4.0/SHA256SUMS.txt) · [Help / 使用帮助](SUPPORT.md) · [Report a bug / 报告故障](https://github.com/ehu66666y/gamecue-ai/issues/new?template=01-bug.yml)
 
 ## English
 
@@ -97,19 +104,19 @@ Write what an NPC knows and what they should say if a model can’t answer. The 
 
 ### Play North Bay Ferry on Windows x64
 
-1. For the full experience, choose `GameCueAI-Windows-0.3.0.zip`. Keep the DLLs and `Licenses` directory next to `GameCueAI.exe`.
+1. Extract `GameCueAI-Windows-Full-0.4.0.zip`. Keep the DLLs and `Licenses` directory next to `GameCueAI.exe`.
 2. Ask Cen “How much is the fare?” Then try your own wording. The top-right button switches languages.
-3. Read the label above the answer. You can play while the model loads. Try the same question in the light and scripted builds to compare how the line is chosen.
-4. Select Guide to walk Lin to the pier or stop mid-step. In Bag, search for “ticket”. The Light and Full builds also accept descriptions of what you need.
+3. In Guide, type “Walk toward the ferry”. Read Lin’s suggestion, click “Walk to the pier” and try “Stop” while moving.
+4. Switch reaction styles to replay the greeting. Open Bag and search for “ticket” or “Something to keep the rain off”.
 
-The first launch of the full build caches about 518 MB of embedded weights in the user's game data directory. Later starts verify and reuse the cache. The [source project](godot/) runs without weights. Download the Windows builds from [Releases](https://github.com/ehu66666y/gamecue-ai/releases).
+On first launch the game caches about 54 MB of encoder weights in the user’s game data directory. Later launches verify and reuse them. The [source project](godot/) runs with scripted lines until you add a provider.
 
-### Three deployment tiers
+### Three deployment tiers for custom builds
 
 | Build | What ships | What the player gets |
 | --- | --- | --- |
-| `generate` · full | Qwen2.5-0.5B-Instruct Q4_K_M + BGE-small-zh-v1.5 Q8_0 | Fresh dialogue. If generation fails, try a reviewed line, then the fallback. |
-| `intent` · light | BGE + localized lines | Match a question to an authored answer. Unclear matches use the fallback. |
+| `generate` | Qwen2.5-0.5B-Instruct Q4_K_M + BGE-small-zh-v1.5 Q8_0 | Fresh dialogue. If generation fails, try a reviewed line, then the fallback. |
+| `intent` | BGE + localized lines | Match a question to an authored answer. Unclear matches use the fallback. |
 | `offline` · smallest | Scripted content, no weights | Immediate responses with no inference cost. |
 
 All three builds work offline. The default `auto` policy selects available providers within the game's ceiling. Each event can lower that ceiling. For story-critical decisions, check the returned ID against current game state. Generated dialogue can get facts wrong.
@@ -146,14 +153,14 @@ Windows x64 is the tested native target. Android and iOS still need an appropria
 
 ### 试玩《北湾渡口》
 
-1. 想体验三种回答方式，选完整版 `GameCueAI-Windows-0.3.0.zip`。保留 `GameCueAI.exe` 旁边的 DLL 和 `Licenses` 文件夹。
+1. 完整解压 `GameCueAI-Windows-Full-0.4.0.zip`。保留 `GameCueAI.exe` 旁边的 DLL 和 `Licenses` 文件夹。
 2. 先问阿岑「渡一次船要多少钱？」再试试「我想赶最早的船」。可以点预设问题，也可以自由输入后按回车。右上角可切换中英文。
-3. 看对话上方的回答来源。模型加载时就能玩，也可以在轻量版和纯台词版问同一个问题，比较阿岑的回答。
-4. 在“带路”里让小林走向码头，途中随时可以叫停。在“行囊”里搜“船票”。轻量版和完整版还可以试试“能挡雨的东西”。
+3. 在“带路”里输入“领路到码头”，看小林的建议。点“走到码头”才会出发，途中可点“立即停下”。
+4. 切换反应风格，看看小林如何打招呼。再到“行囊”里搜“船票”，也可以试试“能挡雨的东西”。
 
-完整版第一次启动会在用户游戏数据目录缓存约 518 MB 权重，后续启动校验并复用。仓库里的 [Godot 示例源码](godot/) 不带权重，直接运行会使用预写内容。带模型的玩家包请从 [Releases](https://github.com/ehu66666y/gamecue-ai/releases) 下载。
+首次启动会在当前用户的游戏数据目录缓存约 54 MB 向量模型，后续启动校验并复用。仓库里的 [Godot 示例源码](godot/) 不带权重，直接运行会使用预写内容。
 
-### 默认三级部署
+### 自行打包时可选的三级部署
 
 | 档位 | 默认内容 | 游戏内表现 |
 | --- | --- | --- |
