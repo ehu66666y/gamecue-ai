@@ -36,6 +36,6 @@ Windows 玩家版已从新解压的 ZIP 实测。两种默认 GGUF 都在游戏�
 
 ## Limits / 未验证范围
 
-The repository includes a Godot Windows native implementation, a portable managed interface and a separate optional development bridge. Android, iOS, macOS and Linux player builds, Unity native inference, broad multilingual quality, long sessions, code signing and store distribution remain unverified. No release or remote GitHub CI run is claimed.
+The repository includes a Godot Windows native implementation, a portable managed interface and a separate optional development bridge. Android, iOS, macOS and Linux player builds, Unity native inference, broad multilingual quality, long sessions, code signing and store distribution remain unverified. See [GitHub Actions](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml) for CI results.
 
 尚未完成手机、其他桌面平台的原生玩家包与真机测试，Unity 端未提供同等的原生加载器。没有做大规模多语言准确率评估、长时功耗测试、代码签名或商店发布。GitHub Actions 已配置，本地验证不能替代远端矩阵运行。复测参见[构建步骤](../CONTRIBUTING.md)和[玩家包导出步骤](BUNDLING.md)。

@@ -4,7 +4,17 @@
 
 [English](#english) · [简体中文](#简体中文) · [Godot](godot/addons/gamecue_ai/README.md) · [Unity / C#](packages/com.lsm.gameai/README.md) · [Build / 打包](docs/BUNDLING.md) · [API](docs/openapi.json)
 
-**LSM** · v0.2.1 · [Apache-2.0](LICENSE) · [NOTICE / 署名](NOTICE) · [Partly developed with AI assistance / 部分开发使用 AI 辅助](AUTHORS.md)
+**LSM** · [v0.2.1](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.2.1) · [Apache-2.0](LICENSE) · [NOTICE / 署名](NOTICE) · [Partly developed with AI assistance / 部分开发使用 AI 辅助](AUTHORS.md)
+
+## Downloads / 下载
+
+| Windows x64 | What's included / 内容 | ZIP |
+| --- | --- | ---: |
+| [Full / 即时生成](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.2.1/GameCueAI-Windows-0.2.1.zip) | Qwen2.5 + BGE + scripted lines / 生成、匹配和预写台词 | 551 MB |
+| [Light / 语义匹配](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.2.1/GameCueAI-Windows-Intent-0.2.1.zip) | BGE + scripted lines / 语义选句和预写台词 | 73 MB |
+| [Scripted / 纯台词](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.2.1/GameCueAI-Windows-Offline-0.2.1.zip) | No model weights / 无模型权重 | 38 MB |
+
+**Developer kits / 开发包** · [Godot addon / 插件](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.2.1/GameCueAI-Godot-0.2.1.zip) · [Godot demo / 示例](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.2.1/GameCueAI-Godot-demo-0.2.1.zip) · [Unity](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.2.1/com.lsm.gameai-0.2.1.tgz) · [CLI & SDK](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.2.1/GameCueAI-tools-0.2.1.zip) · [Source / 源码](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.2.1/GameCueAI-source-0.2.1.zip) · [SHA-256](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.2.1/SHA256SUMS.txt)
 
 ## English
 
@@ -18,7 +28,7 @@ GameCue AI gives games one way to request dialogue, short reactions, hints, reca
 2. Ask Cen how much the crossing costs. Try the three buttons or type a question and press Enter. Switch languages at the top right.
 3. Watch the response label. You can play while the model loads. The full build runs on the CPU inside the game with no account, service, port, runtime installation or first-run download.
 
-The first launch of the full build caches about 518 MB of embedded weights in the user's game data directory. Later starts verify and reuse the cache. The [source project](godot/) runs without weights. Player builds are separate local artifacts, excluded from Git.
+The first launch of the full build caches about 518 MB of embedded weights in the user's game data directory. Later starts verify and reuse the cache. The [source project](godot/) runs without weights. Download the Windows builds from [Releases](https://github.com/ehu66666y/gamecue-ai/releases).
 
 ### Three deployment tiers
 
@@ -64,7 +74,7 @@ GameCue AI 把本地小模型接进游戏。策划给角色写好能知道的事
 2. 问阿岑「渡一次船要多少钱？」也可以点预设问题，或输入自己的问题按回车。右上角可切换中英文。
 3. 留意对话框右上角的回答来源。模型加载期间就能玩，加载完自动接手。完整版在游戏进程内使用 CPU，玩家无需账号、服务、端口、额外安装或首次联网。
 
-完整版第一次启动会在用户游戏数据目录缓存约 518 MB 权重，后续启动校验并复用。仓库里的 [Godot 示例源码](godot/) 不带权重，直接运行会使用预写内容。带模型的玩家包在本地单独生成，未提交到 Git。
+完整版第一次启动会在用户游戏数据目录缓存约 518 MB 权重，后续启动校验并复用。仓库里的 [Godot 示例源码](godot/) 不带权重，直接运行会使用预写内容。带模型的玩家包请从 [Releases](https://github.com/ehu66666y/gamecue-ai/releases) 下载。
 
 ### 默认三级部署
 
