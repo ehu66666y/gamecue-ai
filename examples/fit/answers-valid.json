@@ -1,0 +1,18 @@
+[
+  {"id":"valid-001","language":"zh-CN","input":"坐船要多少钱","expected":"fare"},
+  {"id":"valid-002","language":"zh-CN","input":"船费多少","expected":"fare"},
+  {"id":"valid-003","language":"zh-CN","input":"开船时间是几点","expected":"time"},
+  {"id":"valid-004","language":"zh-CN","input":"几点能搭第一艘船","expected":"time"},
+  {"id":"valid-005","language":"zh-CN","input":"哪里有旅馆","expected":"inn"},
+  {"id":"valid-006","language":"zh-CN","input":"今晚能住在哪","expected":"inn"},
+  {"id":"valid-007","language":"zh-CN","input":"可否借我一支笔","expected":"unknown"},
+  {"id":"valid-008","language":"zh-CN","input":"你会唱歌吗","expected":"unknown"},
+  {"id":"valid-009","language":"en","input":"What do I owe you for a crossing?","expected":"fare"},
+  {"id":"valid-010","language":"en","input":"Ticket price, please.","expected":"fare"},
+  {"id":"valid-011","language":"en","input":"Earliest sailing?","expected":"time"},
+  {"id":"valid-012","language":"en","input":"When is your first crossing?","expected":"time"},
+  {"id":"valid-013","language":"en","input":"Any beds for tonight?","expected":"inn"},
+  {"id":"valid-014","language":"en","input":"Is there a place to stay?","expected":"inn"},
+  {"id":"valid-015","language":"en","input":"Do you have a map?","expected":"unknown"},
+  {"id":"valid-016","language":"en","input":"I lost my bag","expected":"unknown"}
+]
