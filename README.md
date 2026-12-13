@@ -1,12 +1,25 @@
 # GameCue AI
 
-**Ship offline AI with your game.** · **让本地 AI 随游戏一起交付。**
+[![Build and verify](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml) · [v0.2.1](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.2.1) · [Apache-2.0](LICENSE) · [LSM](https://github.com/ehu66666y) · [AI assistance / AI 辅助开发说明](AUTHORS.md)
 
-[English](#english) · [简体中文](#简体中文) · [Godot](godot/addons/gamecue_ai/README.md) · [Unity / C#](packages/com.lsm.gameai/README.md) · [Build / 打包](docs/BUNDLING.md) · [API](docs/openapi.json)
+**Ship a small language model with your game.** Players can talk to NPCs offline. The Windows demo runs on the CPU, with no account, server or extra downloads.
 
-**LSM** · [v0.2.1](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.2.1) · [Apache-2.0](LICENSE) · [NOTICE / 署名](NOTICE) · [Partly developed with AI assistance / 部分开发使用 AI 辅助](AUTHORS.md)
+**把小模型装进游戏，让玩家断网也能和角色聊天。** Windows 示例解压即玩，模型随游戏在 CPU 上运行，无需登录、搭建服务或另下权重。
+
+**[Play on Windows / 下载试玩](#downloads--下载)** · [English](#english) · [简体中文](#简体中文) · [Godot](godot/addons/gamecue_ai/README.md) · [Unity / C#](packages/com.lsm.gameai/README.md) · [Feedback / 反馈](https://github.com/ehu66666y/gamecue-ai/issues/new/choose)
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/godot-ferry-en.png">
+  <img src="docs/north-bay-ferry.gif" width="760" alt="North Bay Ferry in Godot. Cen answers in English and Chinese using generation, semantic matching and scripted lines. 北湾渡口实机演示，阿岑用三种方式回答玩家的问题。">
+</picture>
+
+*North Bay Ferry · Godot on Windows. Each question has a preset tier limit. Pauses are edited for readability.* [Still image](docs/godot-ferry-en.png)<br>
+*《北湾渡口》Godot 实录。每次提问预设了可用档位上限，画面停留时间经过调整。* [静态截图](docs/godot-ferry.png)
 
 ## Downloads / 下载
+
+Extract one ZIP in full, then open `GameCueAI.exe`. All three builds work offline.<br>
+任选一版完整解压，双击 `GameCueAI.exe`。三个版本都能离线玩。
 
 | Windows x64 | What's included / 内容 | ZIP |
 | --- | --- | ---: |
@@ -14,19 +27,23 @@
 | [Light / 语义匹配](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.2.1/GameCueAI-Windows-Intent-0.2.1.zip) | BGE + scripted lines / 语义选句和预写台词 | 73 MB |
 | [Scripted / 纯台词](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.2.1/GameCueAI-Windows-Offline-0.2.1.zip) | No model weights / 无模型权重 | 38 MB |
 
-**Developer kits / 开发包** · [Godot addon / 插件](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.2.1/GameCueAI-Godot-0.2.1.zip) · [Godot demo / 示例](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.2.1/GameCueAI-Godot-demo-0.2.1.zip) · [Unity](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.2.1/com.lsm.gameai-0.2.1.tgz) · [CLI & SDK](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.2.1/GameCueAI-tools-0.2.1.zip) · [Source / 源码](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.2.1/GameCueAI-source-0.2.1.zip) · [SHA-256](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.2.1/SHA256SUMS.txt)
+| Developer kits / 开发包 | Download / 下载 | Start here / 接入指南 |
+| --- | --- | --- |
+| Godot 4.8 | [Addon / 插件](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.2.1/GameCueAI-Godot-0.2.1.zip) · [Demo / 示例工程](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.2.1/GameCueAI-Godot-demo-0.2.1.zip) | [First dialogue / 第一句对白](godot/addons/gamecue_ai/README.md) · [Bundle models / 打包模型](docs/BUNDLING.md) |
+| Unity / C# | [Unity package / Unity 包](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.2.1/com.lsm.gameai-0.2.1.tgz) | [Managed SDK / 托管接口](packages/com.lsm.gameai/README.md) |
+| Other engines / 其他引擎 | [CLI & SDK](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.2.1/GameCueAI-tools-0.2.1.zip) · [Source / 源码](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.2.1/GameCueAI-source-0.2.1.zip) | [Tools / 工具](TOOLS.md) · [OpenAPI](docs/openapi.json) |
+
+[SHA-256 checksums / 文件校验](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.2.1/SHA256SUMS.txt) · [Help / 使用帮助](SUPPORT.md) · [Report a bug / 报告故障](https://github.com/ehu66666y/gamecue-ai/issues/new?template=01-bug.yml)
 
 ## English
 
-GameCue AI gives games one way to request dialogue, short reactions, hints, recaps and decisions. Ship the model with the game, swap it at build time, or play the same scene on a device that can only afford scripted lines. The game owns the story, the available actions and the final decision.
-
-![North Bay Ferry in Godot, with a choice of questions and a free-text field](docs/godot-ferry-en.png)
+Write what an NPC knows and what they should say if a model can’t answer. The same call can generate dialogue, match a question to a line you wrote, or return a scripted reply. You can change models at build time without rewriting the scene. Use the same interface for hints, reactions, recaps and choices. Your game decides which actions are allowed.
 
 ### Play North Bay Ferry on Windows x64
 
-1. Extract the **entire** `GameCueAI-Windows-0.2.1.zip` and open `GameCueAI.exe`. Keep the DLLs and `Licenses` directory beside it.
-2. Ask Cen how much the crossing costs. Try the three buttons or type a question and press Enter. Switch languages at the top right.
-3. Watch the response label. You can play while the model loads. The full build runs on the CPU inside the game with no account, service, port, runtime installation or first-run download.
+1. For the full experience, choose `GameCueAI-Windows-0.2.1.zip`. Keep the DLLs and `Licenses` directory next to `GameCueAI.exe`.
+2. Ask Cen “How much is the fare?” Then try your own wording. The top-right button switches languages.
+3. Read the label above the answer. You can play while the model loads. Try the same question in the light and scripted builds to compare how the line is chosen.
 
 The first launch of the full build caches about 518 MB of embedded weights in the user's game data directory. Later starts verify and reuse the cache. The [source project](godot/) runs without weights. Download the Windows builds from [Releases](https://github.com/ehu66666y/gamecue-ai/releases).
 
@@ -42,16 +59,20 @@ All three builds work offline. The default `auto` policy selects available provi
 
 ### Integrate a game
 
-Open `godot/project.godot` in **Godot 4.8** and press F5 to run the example. In an existing game, copy `godot/addons/gamecue_ai` into `res://addons/`, enable **GameCue AI** in Plugins and copy `godot/data/ferry.en.json` to `res://data/`. Include JSON files in the export filter.
+Open `godot/project.godot` in **Godot 4.8** and press F5 to run the example. In an existing game, copy `godot/addons/gamecue_ai` into `res://addons/`, enable **GameCue AI** in Plugins and copy `godot/data/ferry.en.json` to `res://data/`. Include JSON files in the export filter. This example expects a child named `Label`. Call `ask_ferryman` with the player’s question.
 
 ```gdscript
-func ask_ferryman(question: String) -> void:
+func _ready() -> void:
     if GameCueAI.load_pack("res://data/ferry.en.json") != OK:
-        return
+        push_error("Could not load North Bay Ferry")
+
+func ask_ferryman(question: String) -> void:
     var cue := GameCueAI.get_cue("ferry.ask")
+    if cue.is_empty():
+        return
     cue.input = question
     var reply := await GameCueAI.run_cue(cue)
-    if not reply.is_empty():
+    if is_inside_tree() and not reply.is_empty():
         $Label.text = reply.text
 ```
 
@@ -64,15 +85,13 @@ Windows x64 is the tested native target. Android and iOS still need an appropria
 
 ## 简体中文
 
-GameCue AI 把本地小模型接进游戏。策划给角色写好能知道的事实和保底回答，开发者可以在打包时换模型。游戏用同一个接口处理 NPC 对话、路人短句、解谜提示、日志回顾、意图识别和候选行动。任务推进、物品发放、存档变更仍由游戏判断。
-
-![北湾渡口的 Godot 实机画面，包含预设问题与自由输入框](docs/godot-ferry.png)
+先写清楚角色知道什么、答不上来时说什么。游戏调用同一个接口，既能让模型临场生成对白，也能按玩家的意思选一句写好的台词，还能在没有模型时直接给出保底回答。换模型时无需重写场景。这个接口也能用于路人短句、解谜提示、日志回顾和行动选择。能否推进任务、发放物品或改动存档，由游戏判断。
 
 ### 试玩《北湾渡口》
 
-1. 在 Windows x64 上完整解压 `GameCueAI-Windows-0.2.1.zip`，双击 `GameCueAI.exe`。保留旁边的 DLL 和 `Licenses` 文件夹。
-2. 问阿岑「渡一次船要多少钱？」也可以点预设问题，或输入自己的问题按回车。右上角可切换中英文。
-3. 留意对话框右上角的回答来源。模型加载期间就能玩，加载完自动接手。完整版在游戏进程内使用 CPU，玩家无需账号、服务、端口、额外安装或首次联网。
+1. 想体验三种回答方式，选完整版 `GameCueAI-Windows-0.2.1.zip`。保留 `GameCueAI.exe` 旁边的 DLL 和 `Licenses` 文件夹。
+2. 先问阿岑「渡一次船要多少钱？」再试试「我想赶最早的船」。可以点预设问题，也可以自由输入后按回车。右上角可切换中英文。
+3. 看对话上方的回答来源。模型加载时就能玩，也可以在轻量版和纯台词版问同一个问题，比较阿岑的回答。
 
 完整版第一次启动会在用户游戏数据目录缓存约 518 MB 权重，后续启动校验并复用。仓库里的 [Godot 示例源码](godot/) 不带权重，直接运行会使用预写内容。带模型的玩家包请从 [Releases](https://github.com/ehu66666y/gamecue-ai/releases) 下载。
 
@@ -88,16 +107,20 @@ GameCue AI 把本地小模型接进游戏。策划给角色写好能知道的事
 
 ### 接入自己的游戏
 
-用 **Godot 4.8** 打开 `godot/project.godot`，按 F5 试玩。已有项目可复制 `godot/addons/gamecue_ai` 到 `res://addons/`，在插件页面启用 **GameCue AI**。把 `godot/data/ferry.json` 放进 `res://data/`，导出时包含 JSON 文件。
+用 **Godot 4.8** 打开 `godot/project.godot`，按 F5 试玩。已有项目可复制 `godot/addons/gamecue_ai` 到 `res://addons/`，在插件页面启用 **GameCue AI**。把 `godot/data/ferry.json` 放进 `res://data/`，导出时包含 JSON 文件。下面的示例需要名为 `Label` 的子节点。把玩家的问题传给 `ask_ferryman` 即可。
 
 ```gdscript
-func ask_ferryman(question: String) -> void:
+func _ready() -> void:
     if GameCueAI.load_pack("res://data/ferry.json") != OK:
-        return
+        push_error("无法加载《北湾渡口》内容包")
+
+func ask_ferryman(question: String) -> void:
     var cue := GameCueAI.get_cue("ferry.ask")
+    if cue.is_empty():
+        return
     cue.input = question
     var reply := await GameCueAI.run_cue(cue)
-    if not reply.is_empty():
+    if is_inside_tree() and not reply.is_empty():
         $Label.text = reply.text
 ```
 
@@ -107,6 +130,19 @@ func ask_ferryman(question: String) -> void:
 - **本地化**可保持事件 ID 一致，按语言加载不同内容包。`language` 指定输出语言，事实、标签、台词和保底句由各语言包提供。附带的 BGE 以中文为主，其他语言要另测匹配质量。
 
 原生推理已在 Windows x64 实测。Android 和 iOS 需要相应的原生库、资源读取方式和真机验收。[验证记录](docs/VERIFICATION.md)列出了各项测试的实际范围。
+
+## Feedback / 反馈
+
+[Troubleshooting / 常见问题](SUPPORT.md) · [Search issues / 搜索已有问题](https://github.com/ehu66666y/gamecue-ai/issues) · [Report a security issue privately / 私下报告安全问题](https://github.com/ehu66666y/gamecue-ai/security/advisories/new)
+
+| Open an issue / 提交反馈 | What helps / 建议附上 |
+| --- | --- |
+| [Bug report / 报告故障](https://github.com/ehu66666y/gamecue-ai/issues/new?template=01-bug.yml) | Build, steps and actual reply / 版本、复现步骤和实际回答 |
+| [Setup or integration / 运行与接入求助](https://github.com/ehu66666y/gamecue-ai/issues/new?template=02-integration.yml) | Platform, engine and the step that failed / 目标平台、引擎和卡住的步骤 |
+| [Feature request / 功能建议](https://github.com/ehu66666y/gamecue-ai/issues/new?template=03-feature.yml) | A game scenario and the behavior you want / 一个游戏场景和你期待的表现 |
+
+Public issues welcome in English or Chinese. Please use made-up examples.<br>
+公开反馈支持中英文。请用虚构示例，避免泄露玩家数据、密钥或未公开的剧情。
 
 ## Reference / 资料索引
 

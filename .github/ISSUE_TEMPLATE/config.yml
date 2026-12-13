@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: "Private security report / 私下报告安全问题"
+    url: "https://github.com/ehu66666y/gamecue-ai/security/advisories/new"
+    about: "Send vulnerability details directly to the maintainer. 漏洞细节请私下提交给维护者。"
+  - name: "Quick help / 常见问题"
+    url: "https://github.com/ehu66666y/gamecue-ai/blob/main/SUPPORT.md"
+    about: "Choose a build or check why a model did not load. 选择下载版本，排查模型加载与回退问题。"

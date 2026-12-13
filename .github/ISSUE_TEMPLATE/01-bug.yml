@@ -1,0 +1,52 @@
+name: "Bug report / 报告故障"
+description: "Crashes, incorrect replies, broken exports or failed fallbacks. 崩溃、回复异常、导出或回退失败。"
+title: "[Bug] "
+labels:
+  - "bug"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English or 中文. This issue will be public. Use fictional examples and remove tokens, player data and private files.
+        中英文均可。内容会公开，请使用虚构示例，移除令牌、玩家数据和私有文件。[Report a vulnerability privately / 私下报告漏洞](https://github.com/ehu66666y/gamecue-ai/security/advisories/new)
+  - type: dropdown
+    id: component
+    attributes:
+      label: "Where are you using GameCue AI? / 你在用哪个版本或接口？"
+      options:
+        - "Windows · Full / 即时生成"
+        - "Windows · Light / 语义匹配"
+        - "Windows · Scripted / 纯台词"
+        - "Godot · Addon or source demo / 插件或源码示例"
+        - "Unity / C#"
+        - "CLI / SDK / HTTP"
+        - "Other or unsure / 其他或不确定"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "Version and device / 版本与设备"
+      description: "A ZIP name, release or commit is enough. 可以填压缩包名、版本号或提交号。"
+      placeholder: "v0.2.1 · Windows 11 x64 · 8 GB RAM"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "How can we reproduce it? / 怎样复现？"
+      description: "Start with a fresh launch. Include the language, a sample question or command, and how often it happens. 从启动开始，写明语言、示例问题或命令，以及复现频率。"
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "What happened? What did you expect? / 实际结果和预期有什么不同？"
+      description: "Mention the response label or reason code if shown. 如有回答来源或 reason 错误码，请一并写出。"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: "Technical details, if available / 可选的技术信息"
+      description: "Engine, runtime, model, quantization and a short redacted error excerpt. 引擎、运行时、模型、量化方式及脱敏的报错片段。"

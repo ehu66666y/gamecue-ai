@@ -1,0 +1,30 @@
+name: "Feature request / 功能建议"
+description: "Describe a game scenario, device or workflow that needs support. 提出新的玩法、设备或开发流程需求。"
+title: "[Feature] "
+labels:
+  - "enhancement"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English or 中文. This issue will be public. Use fictional examples and remove tokens, player data and private files.
+        中英文均可。内容会公开，请使用虚构示例，移除令牌、玩家数据和私有文件。[Report a vulnerability privately / 私下报告漏洞](https://github.com/ehu66666y/gamecue-ai/security/advisories/new)
+  - type: textarea
+    id: scenario
+    attributes:
+      label: "Which game or development task needs this? / 哪个游戏场景或开发环节需要它？"
+      description: "Tell us what the player or developer is trying to do. 描述玩家或开发者想完成的事。"
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: "How should it work? / 你希望它怎样工作？"
+      description: "Give one example and the result you would expect, including what should happen offline. 举一个例子，说明预期结果和断网时的行为。"
+    validations:
+      required: true
+  - type: textarea
+    id: limits
+    attributes:
+      label: "Constraints and workarounds / 限制与现有办法"
+      description: "Engine, device, memory, download size, latency or an existing workaround. 可写引擎、设备、内存、包体、延迟或当前解决办法。"

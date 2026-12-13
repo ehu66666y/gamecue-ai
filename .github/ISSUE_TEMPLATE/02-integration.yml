@@ -1,0 +1,44 @@
+name: "Setup or integration / 运行与接入求助"
+description: "Get a demo running, add an engine or bundle a model. 试玩、引擎接入、换模型或随游戏打包。"
+title: "[Help] "
+labels:
+  - "question"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English or 中文. This issue will be public. Use fictional examples and remove tokens, player data and private files.
+        中英文均可。内容会公开，请使用虚构示例，移除令牌、玩家数据和私有文件。[Report a vulnerability privately / 私下报告漏洞](https://github.com/ehu66666y/gamecue-ai/security/advisories/new)
+  - type: dropdown
+    id: component
+    attributes:
+      label: "Where are you using GameCue AI? / 你在用哪个版本或接口？"
+      options:
+        - "Windows · Full / 即时生成"
+        - "Windows · Light / 语义匹配"
+        - "Windows · Scripted / 纯台词"
+        - "Godot · Addon or source demo / 插件或源码示例"
+        - "Unity / C#"
+        - "CLI / SDK / HTTP"
+        - "Other or unsure / 其他或不确定"
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: "Target platform and versions / 目标平台与版本"
+      placeholder: "Godot 4.8 · Windows x64 · GameCue AI v0.2.1"
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: "What do you want to do, and where did you get stuck? / 你想实现什么，卡在哪一步？"
+      description: "If relevant, name the model, runtime and last working step. 如涉及模型，请注明模型、运行时和最后成功的一步。"
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: "What have you tried? / 已尝试的方法"
+      description: "A short snippet or a link to the guide you followed can help. 可贴一小段示例或所参考的文档链接。"
