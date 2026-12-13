@@ -1,6 +1,6 @@
-# GameCue AI runtime notices
+# GameCue AI third-party notices
 
-GameCue AI is authored by LSM with partial AI assistance. All rights to this project's own code are reserved. Third-party licenses remain in effect.
+GameCue AI is authored by LSM with partial AI assistance and licensed under Apache-2.0. The following components have separate licenses. See the accompanying license files for their full terms.
 
 The Windows build uses Godot 4.8, llama.cpp b13171, ggml, LLVM OpenMP and app-local Microsoft Visual C++ runtime files. Copyright notices for Godot, its components, llama.cpp, ggml and OpenMP accompany this file. Microsoft runtime components remain subject to the applicable Microsoft software terms.
 

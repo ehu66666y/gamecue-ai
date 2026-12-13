@@ -4,7 +4,7 @@
 
 [English](#english) · [简体中文](#简体中文) · [Godot](godot/addons/gamecue_ai/README.md) · [Unity / C#](packages/com.lsm.gameai/README.md) · [Build / 打包](docs/BUNDLING.md) · [API](docs/openapi.json)
 
-**LSM** · v0.2.0 · [Partly developed with AI assistance / 部分开发使用 AI 辅助](AUTHORS.md) · [All rights reserved / 保留全部权利](LICENSE)
+**LSM** · v0.2.1 · [Apache-2.0](LICENSE) · [NOTICE / 署名](NOTICE) · [Partly developed with AI assistance / 部分开发使用 AI 辅助](AUTHORS.md)
 
 ## English
 
@@ -14,7 +14,7 @@ GameCue AI gives games one way to request dialogue, short reactions, hints, reca
 
 ### Play North Bay Ferry on Windows x64
 
-1. Extract the **entire** `GameCueAI-Windows-0.2.0.zip` and open `GameCueAI.exe`. Keep the DLLs and `Licenses` directory beside it.
+1. Extract the **entire** `GameCueAI-Windows-0.2.1.zip` and open `GameCueAI.exe`. Keep the DLLs and `Licenses` directory beside it.
 2. Ask Cen how much the crossing costs. Try the three buttons or type a question and press Enter. Switch languages at the top right.
 3. Watch the response label. You can play while the model loads. The full build runs on the CPU inside the game with no account, service, port, runtime installation or first-run download.
 
@@ -60,7 +60,7 @@ GameCue AI 把本地小模型接进游戏。策划给角色写好能知道的事
 
 ### 试玩《北湾渡口》
 
-1. 在 Windows x64 上完整解压 `GameCueAI-Windows-0.2.0.zip`，双击 `GameCueAI.exe`。保留旁边的 DLL 和 `Licenses` 文件夹。
+1. 在 Windows x64 上完整解压 `GameCueAI-Windows-0.2.1.zip`，双击 `GameCueAI.exe`。保留旁边的 DLL 和 `Licenses` 文件夹。
 2. 问阿岑「渡一次船要多少钱？」也可以点预设问题，或输入自己的问题按回车。右上角可切换中英文。
 3. 留意对话框右上角的回答来源。模型加载期间就能玩，加载完自动接手。完整版在游戏进程内使用 CPU，玩家无需账号、服务、端口、额外安装或首次联网。
 
@@ -107,4 +107,8 @@ func ask_ferryman(question: String) -> void:
 | Decisions / 选型依据 | [GitHub & YouTube / 对标调研](docs/RESEARCH.md) · [Licensing / 授权详解](docs/LICENSE-GUIDE.md) |
 | Maintenance / 维护 | [Build / 构建](CONTRIBUTING.md) · [Security / 安全](SECURITY.md) · [Changes / 版本](CHANGELOG.md) |
 
-**Rights / 权利** — LSM retains all rights to this project's original work. No public reuse or redistribution license has been granted. Third-party components retain their own licenses. LSM 暂时保留项目原创部分的全部权利，尚未授予公众复用或再分发许可。第三方组件遵循各自许可。
+## License / 许可
+
+Copyright 2026 LSM. Starting with v0.2.1, GameCue AI's original code, examples and documentation are licensed under the [Apache License 2.0](LICENSE). You may use, modify and distribute them in commercial and closed-source games. Include the license, preserve applicable attribution from [NOTICE](NOTICE) and mark modified files. Third-party models, libraries and engine components retain their own licenses.
+
+版权所有 © 2026 LSM。自 0.2.1 起，GameCue AI 的原创代码、示例和文档采用 [Apache-2.0](LICENSE) 许可，可用于收费和闭源游戏，也可修改、再分发。发行时请附许可原文，保留 [NOTICE](NOTICE) 中适用的署名信息，在修改过的文件中明确标注改动。第三方模型、运行库和引擎组件继续遵循各自的许可。详见[发行核对表](docs/LICENSE-GUIDE.md)。

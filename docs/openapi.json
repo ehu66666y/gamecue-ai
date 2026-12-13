@@ -2,8 +2,12 @@
   "openapi": "3.1.0",
   "info": {
     "title": "GameCue AI",
-    "version": "0.2.0",
-    "description": "Loopback-only native game interface. Authored by LSM with partial AI assistance. All rights reserved. Limits on strings are also checked as UTF-16 code units."
+    "version": "0.2.1",
+    "license": {
+      "name": "Apache License 2.0",
+      "identifier": "Apache-2.0"
+    },
+    "description": "Loopback-only native game interface. Authored by LSM with partial AI assistance. Limits on strings are also checked as UTF-16 code units."
   },
   "servers": [
     {

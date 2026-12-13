@@ -2,7 +2,7 @@
 
 ## English
 
-By LSM, with partial AI assistance. [All rights reserved](LICENSE). This developer archive includes a .NET Standard 2.1 SDK, CLI, loopback bridge and examples. Models and native runtimes are distributed separately. Install the .NET 10 SDK on a development machine or use the corresponding .NET and ASP.NET Core 10 runtimes.
+By LSM, with partial AI assistance. Licensed under [Apache-2.0](LICENSE). See [NOTICE](NOTICE) for attribution. This developer archive includes a .NET Standard 2.1 SDK, CLI, loopback bridge and examples. Models and native runtimes are distributed separately. Install the .NET 10 SDK on a development machine or use the corresponding .NET and ASP.NET Core 10 runtimes.
 
 ```powershell
 dotnet cli/GameAI.Cli.dll validate godot/data/ferry.en.json
@@ -14,7 +14,7 @@ The last command starts a local developer service. Use Ctrl+C to stop it. `--tie
 
 ## 简体中文
 
-作者 LSM。开发过程部分使用 AI 辅助，保留全部权利。详见 [作者声明](AUTHORS.md) 和 [LICENSE](LICENSE)。
+作者 LSM。开发过程部分使用 AI 辅助。采用 [Apache-2.0](LICENSE) 许可，详见 [作者声明](AUTHORS.md) 与 [NOTICE](NOTICE)。
 
 此包不含模型和运行时。命令行使用 .NET 10 运行时，HTTP 桥接使用 ASP.NET Core 10 运行时。已安装 .NET 10 SDK 的开发机可以直接运行两者。Unity 项目可单独使用同版本的 `com.lsm.gameai-*.tgz`。
 

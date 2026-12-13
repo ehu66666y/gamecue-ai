@@ -10,7 +10,9 @@ The player extracts one folder and opens `GameCueAI.exe`. No model manager, acco
 
 Run these commands at the root of the source repository. The reference build uses Python 3.11+, [Godot 4.8 stable for Windows x64](https://github.com/godotengine/godot-builds/releases/tag/4.8-stable), Visual Studio C++ x64 tools, the Windows SDK and the VC143 redistributable directory. Extract the portable Godot editor under `.artifacts/godot-4.8/`. The official standard Windows x64 editor ZIP has SHA-256 `a7e86c1dcbf8a1846f5f26c3d35a2bdd222459b5fc74c52f13f4422941e38001`.
 
-Review [pinned inputs](../native/sources.json) and the [third-party notices](../native/NOTICE.md). Only the explicit `--fetch` command downloads missing inputs, approximately 1.9 GB for the full build. Omit that line when the assets are already available. The ordinary check and the game do not download anything. Existing files with wrong digests cause a failure.
+Review [pinned inputs](../native/sources.json) and the [third-party notices](../native/THIRD-PARTY.md). Only the explicit `--fetch` command downloads missing inputs, approximately 1.9 GB for the full build. Omit that line when the assets are already available. The ordinary check and the game do not download anything. Existing files with wrong digests cause a failure.
+
+Keep `Licenses/LICENSE`, `Licenses/NOTICE` and the third-party license files with the game. Apache-2.0 covers the original GameCue AI work. See the [distribution checklist](LICENSE-GUIDE.md) for separate model and runtime terms.
 
 ```powershell
 $engine = (Resolve-Path '.artifacts/godot-4.8/Godot_v4.8-stable_win64_console.exe').Path
@@ -67,6 +69,8 @@ The second command creates files and a manifest only. It does not provide an ONN
 **玩家只要完整解压并双击游戏。** 开发时把权重、推理库、事件内容和说明一起打包。启动时游戏自己校验、加载、预热。加载完成前可以正常操作和阅读保底台词。关闭游戏会取消任务，等待后台工作结束并释放模型。
 
 ### 在 Windows x64 重建
+
+每种玩家包均附 `Licenses/LICENSE` 和 `Licenses/NOTICE`。模型版另附 `Licenses/THIRD-PARTY.md` 及实际依赖的许可。正式发行时请保留整个许可目录，按[发行核对表](LICENSE-GUIDE.md)复核替换过的依赖。
 
 按上方英文段落的第一组 PowerShell 命令依次执行。开发机使用 Python 3.11 以上、官方 Godot 4.8 标准版、Visual Studio C++ x64 工具、Windows SDK 和 VC143 Redist。开发机所需工具不需要装到玩家电脑。编辑器 ZIP 的官方摘要和目录见上方。脚本只提取导出模板中的 Windows x64 release 文件。
 

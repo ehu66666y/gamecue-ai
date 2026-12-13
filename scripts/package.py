@@ -12,7 +12,8 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 PACK = ROOT / "packages/com.lsm.gameai"
-VERSION = json.loads((PACK / "package.json").read_text(encoding="utf-8"))["version"]
+UNITY = json.loads((PACK / "package.json").read_text(encoding="utf-8"))
+VERSION = UNITY["version"]
 OUT = ROOT / "dist" / VERSION
 GODOT = ROOT / "godot"
 
@@ -39,7 +40,7 @@ def package_unity(target):
                 archive.addfile(entry, io.BytesIO(data))
     with tarfile.open(target) as archive:
         for name in ("package.json", "Runtime/GameAIClient.cs", "Runtime/GameBundle.cs", "Samples~/Harbor/harbor.json",
-                     "LICENSE.md", "Samples~/LLMUnity/LLMUnityModel.cs"):
+                     "LICENSE.md", "NOTICE.md", "Samples~/LLMUnity/LLMUnityModel.cs"):
             archive.getmember("package/" + name)
 
 
@@ -62,6 +63,7 @@ def package_godot(target, demo):
         files["project.godot"] = GODOT / "project.godot"
         files["README.md"] = GODOT / "README.md"
         files["LICENSE"] = ROOT / "LICENSE"
+        files["NOTICE"] = ROOT / "NOTICE"
     with zipfile.ZipFile(target, "w") as archive:
         for name, path in sorted(files.items()):
             entry = zipfile.ZipInfo(name)
@@ -70,7 +72,7 @@ def package_godot(target, demo):
     with zipfile.ZipFile(target) as archive:
         if archive.testzip() is not None:
             raise RuntimeError("Godot archive failed its CRC check.")
-        for name in ("plugin.cfg", "client.gd", "rules.gd", "bundle.gd", "LICENSE.md", "README.md"):
+        for name in ("plugin.cfg", "client.gd", "rules.gd", "bundle.gd", "LICENSE.md", "NOTICE.md", "README.md"):
             archive.getinfo("addons/gamecue_ai/" + name)
         archive.getinfo(("data/" if demo else "gamecue_examples/") + "ferry.en.json")
         if demo:
@@ -91,7 +93,7 @@ def package_tools(target, work):
 
         for path in checked_files(work):
             write(path, path.relative_to(work).as_posix())
-        for name in ("LICENSE", "AUTHORS.md", "docs/API.md", "docs/MODELS.md", "docs/INTEGRATION.md",
+        for name in ("LICENSE", "NOTICE", "AUTHORS.md", "docs/API.md", "docs/MODELS.md", "docs/INTEGRATION.md",
                      "docs/openapi.json", "examples/godot/game_ai.gd", "examples/python/game_ai.py",
                      "examples/pocket/intent.json", "examples/pocket/lines.json",
                      "godot/data/ferry.json", "godot/data/ferry.en.json",
@@ -116,13 +118,21 @@ def package_tools(target, work):
 
 
 def main():
-    version = ET.parse(ROOT / "Directory.Build.props").findtext(".//Version")
-    if VERSION != version or (PACK / "LICENSE.md").read_bytes() != (ROOT / "LICENSE").read_bytes():
-        raise RuntimeError("Version or license mismatch between SDK and Unity package.")
+    props = ET.parse(ROOT / "Directory.Build.props")
+    info = json.loads((ROOT / "docs/openapi.json").read_text(encoding="utf-8"))["info"]
+    if VERSION != props.findtext(".//Version") or VERSION != info["version"]:
+        raise RuntimeError("Version mismatch between SDK, Unity and OpenAPI.")
+    if {UNITY["license"], props.findtext(".//PackageLicenseExpression"), info["license"]["identifier"]} != {"Apache-2.0"}:
+        raise RuntimeError("License mismatch between SDK, Unity and OpenAPI.")
     plugin = GODOT / "addons/gamecue_ai"
-    if (plugin / "LICENSE.md").read_bytes() != (ROOT / "LICENSE").read_bytes() or \
-            f'version="{VERSION}"' not in (plugin / "plugin.cfg").read_text("utf-8"):
-        raise RuntimeError("Godot version or license mismatch.")
+    for name in ("LICENSE", "NOTICE"):
+        expected = (ROOT / name).read_bytes()
+        for location in (PACK, plugin):
+            if (location / (name + ".md")).read_bytes() != expected:
+                raise RuntimeError(f"{name} mismatch in {location.name}.")
+    for config in (plugin / "plugin.cfg", GODOT / "project.godot"):
+        if f'version="{VERSION}"' not in config.read_text("utf-8"):
+            raise RuntimeError(f"Godot version mismatch in {config.name}.")
     OUT.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=OUT) as folder:
         stage = Path(folder)

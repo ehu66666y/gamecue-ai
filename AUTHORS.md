@@ -6,4 +6,6 @@
 
 **Author — LSM.** AI tools assisted with portions of the implementation, tests, documentation and sample text. The tools used during development are not runtime dependencies.
 
-版权所有 © 2026 LSM。暂时保留全部权利，详见 [LICENSE](LICENSE)。
+Copyright 2026 LSM. GameCue AI is licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for attribution. Third-party components and model weights retain their own licenses.
+
+版权所有 © 2026 LSM。GameCue AI 原创部分采用 [Apache-2.0](LICENSE) 许可，署名信息见 [NOTICE](NOTICE)。第三方组件和模型权重适用各自的许可。

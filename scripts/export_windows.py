@@ -64,7 +64,7 @@ def export(engine, vendor, runtime, output, tier, storage, chat, intent, license
         notices.mkdir()
         for name in ["Godot-LICENSE.txt", "Godot-COPYRIGHT.txt"]:
             shutil.copyfile(vendor / "licenses" / name, notices / name)
-        for name in ["LICENSE", "AUTHORS.md"]:
+        for name in ["LICENSE", "NOTICE", "AUTHORS.md"]:
             shutil.copyfile(ROOT / name, notices / name)
 
         if tier != "offline":
@@ -85,7 +85,7 @@ def export(engine, vendor, runtime, output, tier, storage, chat, intent, license
             for name in ("llama.cpp-LICENSE.txt", "ggml-LICENSE.txt"):
                 shutil.copyfile(vendor / "licenses" / name, notices / name)
             shutil.copyfile(runtime / "LICENSE-LLVM-OpenMP", notices / "OpenMP.txt")
-            shutil.copyfile(ROOT / "native/NOTICE.md", notices / "NOTICE.md")
+            shutil.copyfile(ROOT / "native/THIRD-PARTY.md", notices / "THIRD-PARTY.md")
             if licenses:
                 shutil.copytree(licenses, notices / "Models")
             for name, path in (("Qwen", chat), ("BGE", intent)):

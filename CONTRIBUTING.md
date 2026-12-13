@@ -1,6 +1,8 @@
 # 构建、验证与 GitHub 发布准备
 
-本仓库目前由 LSM 保留全部权利。本页供有权维护项目的人员使用。更改对外授权前，应先向 LSM 逐项说明许可对商用、修改、再分发、源码公开、署名和专利的影响，并由 LSM 明确决定。
+本项目由 LSM 创建，采用 [Apache-2.0](LICENSE) 许可。提交前确认你有权提供相关代码、文档或素材。除非明确另有说明，为纳入本项目而有意提交的贡献适用 Apache-2.0 第 5 条。引用第三方内容时记录来源和条款，不要移除适用声明。
+
+GameCue AI is licensed under [Apache-2.0](LICENSE). Only submit work you have the right to contribute. Section 5 governs contributions intentionally submitted for inclusion unless expressly stated otherwise. Retain applicable notices and document third-party sources.
 
 ## 从干净的检出目录开始
 
@@ -37,7 +39,7 @@ python tests/unity_smoke.py --editor $editor
 
 - 核心保持 C# 8 与 .NET Standard 2.1 兼容，放在 packages/com.lsm.gameai/Runtime，Unity 和 SDK 使用同一份源码。
 - 保持 API、OpenAPI、CLI、引擎示例和测试同步。破坏兼容性的变更使用新协议版本。
-- 更新版本时同步 Directory.Build.props、package.json、OpenAPI、README 和 CHANGELOG。Unity 包内的许可必须与仓库根目录保持一致。
+- 更新版本时同步 Directory.Build.props、package.json、Godot 插件和示例、OpenAPI、README 和 CHANGELOG。Unity、Godot、工具包和 Windows 玩家包中的 LICENSE 和 NOTICE 内容应与仓库根目录一致。
 - 不要提交模型权重、用户对话、令牌、存档或生成的私有草稿。提交前检查暂存区、文件体积和作者信息。
 - GitHub Actions 在 Windows、Linux、macOS 执行构建和验证。仅非拉取请求的 Linux 作业保存临时包，工作流不创建 Release，不推送分支。
 - 初次绑定远端前核实仓库所有者和可见性。Git 作者名使用 LSM，邮箱应由 LSM 指定或使用已核实的 GitHub 隐私地址。

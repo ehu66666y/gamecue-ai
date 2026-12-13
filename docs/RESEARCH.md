@@ -4,7 +4,7 @@
 
 Suggested GitHub description — **Bundle small local AI models with games for offline NPC dialogue, intent matching and authored fallbacks. Godot and C# / Unity.**
 
-建议 Topics 为 `game-ai`、`godot`、`gdscript`、`unity`、`csharp`、`offline-ai`、`npc-dialogue`、`llama-cpp`、`gguf`、`embeddings`。没有公开代码许可前，不使用 open-source 标签。这里给出仓库展示建议，尚未注册 GitHub 名称或进行商标核查。
+建议 Topics 为 `game-ai`、`godot`、`gdscript`、`unity`、`csharp`、`offline-ai`、`npc-dialogue`、`llama-cpp`、`gguf`、`embeddings` 和 `apache-2-0`。这里给出仓库展示建议，尚未注册 GitHub 名称或进行商标核查。
 
 ## GitHub 高 Star 样本
 

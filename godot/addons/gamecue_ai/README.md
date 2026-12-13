@@ -1,8 +1,10 @@
 # GameCue AI for Godot
 
-[English](#english) · [简体中文](#简体中文) · Godot 4.8 · LSM · [All rights reserved / 保留全部权利](LICENSE.md)
+[English](#english) · [简体中文](#简体中文) · Godot 4.8 · LSM · [Apache-2.0](LICENSE.md) · [NOTICE / 署名](NOTICE.md)
 
 ## English
+
+Commercial and closed-source games can use the addon under Apache-2.0. Include the license and applicable notices with your distribution, mark modified files and check third-party models and runtimes separately.
 
 Copy `addons/gamecue_ai/` into your project, then enable **GameCue AI** in **Project Settings → Plugins**. The plugin registers the `GameCueAI` autoload. To run without the editor plugin, register `client.gd` as that autoload yourself. Keep a single owner for the bundled native runtime.
 
@@ -31,6 +33,8 @@ func speak(question: String) -> void:
 - For development only, `configure_bridge(19771, token)` uses a separately started loopback service. Never ship private tokens. The normal player build runs in-process.
 
 ## 简体中文
+
+本插件按 Apache-2.0 授权，可集成到收费和闭源游戏。发行时随附许可与适用的署名声明，标明修改过的文件，另行核对第三方模型和运行库的条款。
 
 将 `addons/gamecue_ai/` 复制到工程，在项目设置的插件页启用 **GameCue AI**，由插件注册 `GameCueAI` 自动加载节点。也可以手动把 `client.gd` 注册为同名节点。内置原生运行时应当只由一个节点管理。
 

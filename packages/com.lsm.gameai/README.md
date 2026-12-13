@@ -4,7 +4,7 @@
 
 ## English
 
-By **LSM**, with partial AI assistance. [All rights reserved](LICENSE.md).
+By **LSM**, with partial AI assistance. Licensed under [Apache-2.0](LICENSE.md). See [NOTICE](NOTICE.md) for attribution. Commercial and closed-source games may use this SDK under its terms. Model and runtime licenses apply separately.
 
 1. In Package Manager, choose **Add package from disk** and select `package.json`. For a packaged release use **Add package from tarball**.
 2. Import **Harbor cues**. Add `HarborExample` to a scene object, assign `harbor.json` and connect a button to `AskFerryman(string)` or `AskPorter()`. Turn off rich text and check each decision ID against game state.
@@ -14,7 +14,7 @@ By **LSM**, with partial AI assistance. [All rights reserved](LICENSE.md).
 
 ## 简体中文
 
-作者 LSM。部分代码、测试和示例使用了 AI 辅助。保留全部权利，见 [LICENSE.md](LICENSE.md)。
+作者 LSM。部分代码、测试和示例使用了 AI 辅助。采用 [Apache-2.0](LICENSE.md) 许可，署名见 [NOTICE](NOTICE.md)。遵守许可即可用于收费和闭源游戏。模型和运行库各自适用独立条款。
 
 在 Unity 的 Package Manager 中用 **Add package from disk** 选择此目录的 `package.json`。核心使用 .NET Standard 2.1，独立于任何模型插件。
 

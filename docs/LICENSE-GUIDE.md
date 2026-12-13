@@ -1,8 +1,8 @@
-# GameCue AI 授权决策指南
+# GameCue AI 授权与发行指南
 
-**当前决定保持不变。** LSM 暂时保留本项目原创部分的全部权利。唯一的项目权利声明见[根目录 LICENSE](../LICENSE)，[作者和 AI 辅助说明](../AUTHORS.md)独立保留。下文讨论未来可选的许可，不授予公众新权利，也没有把项目改成开源项目。
+**当前许可为 Apache-2.0。** LSM 自 0.2.1 起将 GameCue AI 的原创代码、示例与文档按 [Apache License 2.0](../LICENSE) 授权。允许修改、再分发、商用和闭源游戏集成。版权及署名见 [NOTICE](../NOTICE)，开发过程见[作者与 AI 辅助说明](../AUTHORS.md)。旧归档保持原样。第三方组件、模型及其他权利人提供的内容适用各自的条款。
 
-**Current status.** LSM reserves all rights to the original project. No public reuse license has been granted. The comparison below is a decision aid. Third-party licenses apply independently to the actual components shipped.
+**Current license.** Starting with v0.2.1, LSM licenses the original code, examples and documentation under [Apache-2.0](../LICENSE). Commercial and closed-source integration is allowed. When redistributing, provide the license, mark modified files, retain applicable notices in source and preserve relevant attribution from [NOTICE](../NOTICE). Check third-party licenses separately. The alternatives below are for comparison only.
 
 核对日期为 2026-12-13。以下按软件和模型发行中的常见场景说明。涉及组合边界、商店条款或合同中的特别约定时，要对照实际文件、链接方式和合同文本判断。
 
@@ -11,12 +11,12 @@
 | 对象 | 实际行为 | 需要处理的权利 |
 | --- | --- | --- |
 | LSM 自己制作游戏 | 把接口移植到多款自有游戏并出售 | 对自己有权控制的原创部分可自行决定。另行核对第三方库、引擎、运行时、权重、字体和素材 |
-| 普通玩家 | 下载、安装、运行成品、备份、更新 | 对外发成品前写清玩家使用范围、设备范围和退款或服务条款。可单独授予运行权，SDK 仍可保持受限 |
-| 其他开发者 | 复制插件、改源码、编译、随商业游戏发给玩家 | 需要覆盖这些行为的许可。仅允许个人试玩通常不能覆盖开发者再分发 |
-| 工作室或外包商 | 共享私有源码、交付定制版、把组件交给客户 | 逐项写清员工与外包访问、客户能否继续编译、几款作品、哪些平台、期限、更新和转授权 |
+| 普通玩家 | 下载、安装、运行成品、备份、更新 | 发行商可为自己的游戏设置玩家条款。GameCue AI 及第三方组件已授予的权利分别保留 |
+| 其他开发者 | 复制插件、改源码、编译、随商业游戏发给玩家 | Apache-2.0 允许这些行为。分发时按第 4 条保留许可、适用声明和变更标记 |
+| 工作室或外包商 | 共享私有源码、交付定制版、把组件交给客户 | 在合同中区分项目私有资产与开源组件，并将许可和署名材料交给客户 |
 | 贡献者 | 提交代码、测试、示例、美术或翻译 | 记录权利来源与许可范围。若以后要双重授权，需要足够的再授权权利，不能自动假定贡献的版权归 LSM |
 
-**仓库可见性与代码许可是两件事。** GitHub 公开仓库允许平台用户按服务条款查看和 fork。未授予公共代码许可时，这些平台功能不会自动赋予把 SDK 嵌入商业游戏的权利。若想在决策前控制接触面，建议先用私有仓库。见 [GitHub 仓库授权说明](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository) 和 [无公共许可的效果](https://choosealicense.com/no-permission/)。
+**仓库可见性与代码许可独立。** GitHub 公开仓库允许用户按平台条款查看和 fork。GameCue AI 的使用、修改和分发权来自本项目的 Apache-2.0 许可。选择许可不会自动创建或公开远端仓库。见 [GitHub 仓库授权说明](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository) 和 [无公共许可的效果](https://choosealicense.com/no-permission/)。
 
 ## 二、常用许可横向比较
 
@@ -24,13 +24,13 @@
 
 | 许可或模式 | 别人能否收费使用 | 能否保持其游戏闭源 | 分发时最重要的义务 |
 | --- | --- | --- | --- |
-| **当前保留全部权利** | 未获公共授权 | 取决于另行签署的许可 | 事先取得必要授权。免费项目也不能仅凭免费就复制分发 |
+| 保留全部权利且无公共许可 | 未获公共授权 | 取决于另行签署的许可 | 事先取得必要授权。免费项目也不能仅凭免费就复制分发 |
 | **定制商业许可** | 按合同 | 可以约定 | 约定计费、项目范围、平台、更新、转授权和可再分发文件 |
 | **仅非商业 / 源码可见** | 条款一般会限制收费或商业场景 | 由条款决定 | 必须定义广告、打赏、发行商合作、内部商业使用等边界。限制用途的协议不符合 [OSI 开源定义](https://opensource.org/osd) |
 | [MIT](https://opensource.org/license/mit) | 可以 | 通常可以 | 在软件副本或实质性部分保留版权与许可声明，实务中随包附完整文本 |
 | [BSD-2-Clause](https://opensource.org/license/bsd-2-clause) | 可以 | 通常可以 | 源码保留声明、条件和免责内容。二进制在文档或随附材料中再现这些内容 |
 | [BSD-3-Clause](https://opensource.org/license/bsd-3-clause) | 可以 | 通常可以 | 在 BSD 两条款基础上，未经书面许可不得用权利人或贡献者名义为产品背书 |
-| [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) | 可以 | 通常可以 | 附许可证、标明修改，保留适用声明，处理上游 NOTICE，含明确的有限专利授权 |
+| **[Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0)（当前）** | 可以 | 通常可以 | 附许可证、标明修改，保留适用声明，处理上游 NOTICE，含明确的有限专利授权 |
 | [MPL-2.0](https://www.mozilla.org/en-US/MPL/2.0/FAQ/) | 可以 | 独立游戏文件通常可以 | 分发时让收件人取得受 MPL 覆盖的文件源码及其修改。新建文件若包含覆盖代码，也可能被覆盖 |
 | [LGPL-3.0](https://opensource.org/license/lgpl-3-0) | 可以 | 满足组合和重新链接条件时可以 | 交付库的相应源码、声明和修改，允许用户替换库或重新组合，并保留调试库修改所需的权利 |
 | [GPL-3.0](https://opensource.org/license/gpl-3-0) | 可以 | 若属于受覆盖的整体作品，通常不能 | 传递组合程序时按 GPL 授权受覆盖整体，并以合规方式向接收者提供对应源码等材料 |
@@ -69,7 +69,7 @@ MIT、Apache、GPL 都允许商业使用。GPL 软件可以收费出售，接收
 
 一种做法是向符合公开条件的用户提供一套许可，同时向需要不同义务的商业客户另签合同。若已经按 MIT 或 Apache 发布同一版本，很多闭源商业场景已经获得充分权限，不能指望对同样的使用再强制收费。可收费的对象仍可包括维护、定制、支持和额外权利。
 
-改变未来版本的许可前，先确认所有权利人、贡献授权、引用的第三方文件和既有合同。已经合法发出的旧版副本可能仍能按原许可继续使用。删除仓库或改掉 LICENSE 并不会自动收回已授予的权利。当前先保留权利可以给未来决定留下空间。
+改变未来版本的许可前，先确认所有权利人、贡献授权、引用的第三方文件和既有合同。删除仓库或改掉 LICENSE 并不会自动收回已按 Apache-2.0 授予的权利。使用本次授权时建议从 0.2.1 或后续适用同一许可的版本获取代码，并保留相应版本的许可记录。
 
 ## 四、这次随游戏交付的组件
 
@@ -77,7 +77,7 @@ MIT、Apache、GPL 都允许商业使用。GPL 软件可以收费出售，接收
 
 | 组件 | 来源与条款 | 打包时的处理 |
 | --- | --- | --- |
-| GameCue AI 原创代码、示例、文档 | [LSM 权利声明](../LICENSE)和[AI 辅助声明](../AUTHORS.md) | `Licenses/LICENSE` 与 `AUTHORS.md`。项目声明不覆盖下列第三方内容 |
+| GameCue AI 原创代码、示例、文档 | [Apache-2.0](../LICENSE)、[署名](../NOTICE)和[AI 辅助声明](../AUTHORS.md) | `Licenses/` 内含 `LICENSE`、`NOTICE` 与 `AUTHORS.md`。项目声明不覆盖下列第三方内容 |
 | Godot 4.8 | [Godot MIT](https://godotengine.org/license/) 及[引擎第三方许可说明](https://docs.godotengine.org/en/stable/about/complying_with_licenses.html) | 附 `Godot-LICENSE.txt` 和 `Godot-COPYRIGHT.txt`。Godot 允许制作闭源游戏，仍须履行引擎及所用组件的声明要求 |
 | llama.cpp b13171、ggml | [llama.cpp MIT](https://github.com/ggml-org/llama.cpp/blob/b13171/LICENSE)、[ggml MIT](https://github.com/ggml-org/ggml/blob/master/LICENSE) | 随运行库附两份原文。它们的许可不授予模型权重的权利 |
 | LLVM OpenMP | [LLVM 许可及例外](https://llvm.org/LICENSE.txt) | 按实际 CPU 发布包附带的 `LICENSE-LLVM-OpenMP` 保存为 `OpenMP.txt`，包含 LLVM 例外 |
@@ -91,9 +91,12 @@ MIT、Apache、GPL 都允许商业使用。GPL 软件可以收费出售，接收
 
 AI 辅助开发说明用于披露创作过程。它不自动授予第三方素材、角色、声音、训练数据或生成内容的商业权利。示例里的角色与文本应和游戏实际素材一起进入发布前审查。玩家协议中的使用限制也应为第三方许可已授予的权利留出空间。
 
-## 五、对 LSM 的建议
+## 五、把 GameCue AI 随游戏发行
 
-1. **现在维持保留全部权利。** 当前只做本地开发与验收。未来想先发游戏试玩版时，给玩家单独写明安装、运行和更新权限即可。可以继续控制 SDK 源码。
-2. **如果希望以后各类闭源游戏广泛接入，首选 Apache-2.0。** 它允许收费和闭源集成，专利授权边界与改动声明较清楚。若首要目标是压低引入时的文件和流程成本，MIT 更简单。
-3. **如果希望别人必须分享对 SDK 的文件级修改，优先考虑 MPL-2.0。** 若希望按工作室、项目或平台收取强制授权费，继续采用专有商业许可，明确是否允许把运行时交给玩家。
-4. **真正决定时再改仓库。** 对照授权对象、可商用、再发行、收费、源码范围、专利与贡献权利逐项确认，随后同步根许可、Unity 与 Godot 包、包元数据、玩家条款和第三方声明。当前没有执行许可切换。
+1. **附许可。** 给接收者提供完整 [LICENSE](../LICENSE)。Godot 和 Unity 包内为 `LICENSE.md`。Windows 示例把原文放在 `Licenses/LICENSE`。
+2. **保留署名和适用声明。** 分发衍生作品时保留 [NOTICE](../NOTICE) 中适用的署名信息。可以随包提供可读文本，也可以使用第 4 条规定的文档或通常展示第三方声明的界面。分发衍生作品源码时保留与该作品有关的版权、专利、商标和署名声明。
+3. **标出改动。** 若对 GameCue AI 的文件做修改并分发，在修改过的文件中显著说明已修改。可以在相应源码文件头记录修改方与修改内容。Apache-2.0 本身不要求公开游戏或 SDK 修改版源码。
+4. **区分其他组件。** 对照上表逐项核验实际装入游戏的引擎、DLL、模型和素材。游戏自有内容可以有单独许可。项目名称和标识的商标使用不因代码许可自动放开。
+5. **检查最终安装包。** 确认玩家解压后能看到许可和署名。模型版保留 `Licenses/THIRD-PARTY.md` 及相关许可。自定义模型通过 `--licenses` 加入相应文件。
+
+具体条件见 [Apache-2.0 第 2 至 6 条](https://www.apache.org/licenses/LICENSE-2.0)。

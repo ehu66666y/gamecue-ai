@@ -1,6 +1,6 @@
 # GameCue AI · North Bay Ferry / 北湾渡口
 
-**LSM** · Godot 4.8 · Partly developed with AI assistance / 部分内容使用 AI 辅助 · [All rights reserved / 保留全部权利](addons/gamecue_ai/LICENSE.md)
+**LSM** · Godot 4.8 · Partly developed with AI assistance / 部分内容使用 AI 辅助 · [Apache-2.0](addons/gamecue_ai/LICENSE.md) · [NOTICE / 署名](addons/gamecue_ai/NOTICE.md)
 
 ## English
 

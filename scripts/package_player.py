@@ -11,6 +11,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def package(folder, tier, storage, output):
     folder = folder.resolve(strict=True)
+    for name in ("LICENSE", "NOTICE"):
+        if (folder / "Licenses" / name).read_bytes() != (ROOT / name).read_bytes():
+            raise ValueError("Re-export the game with the current " + name + " before packaging.")
     output = output.resolve()
     if output.exists() or output.is_relative_to(folder) or output.suffix != ".zip":
         raise ValueError("Choose a new ZIP outside the exported game directory.")

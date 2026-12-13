@@ -1,11 +1,11 @@
 {
   "name": "com.lsm.gameai",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "displayName": "GameCue AI",
   "description": "Local game inference contracts, authored cues and bounded asynchronous execution. Portions developed with AI assistance.",
   "unity": "2021.3",
   "author": { "name": "LSM" },
-  "license": "UNLICENSED",
+  "license": "Apache-2.0",
   "keywords": ["npc", "local", "inference", "dialogue"],
   "samples": [
     {

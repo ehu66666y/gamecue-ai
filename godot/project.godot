@@ -3,6 +3,7 @@ config_version=5
 [application]
 
 config/name="GameCue AI · 北湾渡口"
+config/version="0.2.1"
 run/main_scene="res://demo/ferry.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")
 

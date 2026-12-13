@@ -1,5 +1,6 @@
 GameCue AI · 北湾渡口
 作者 LSM，部分开发使用 AI 辅助。
+GameCue AI 原创部分采用 Apache-2.0 许可。许可、署名和第三方条款见 Licenses 文件夹。
 
 解压整个目录，双击 GameCueAI.exe。请保留同目录的 DLL 和 Licenses 文件夹。
 可用右上角按钮切换中文或英文。
@@ -13,6 +14,8 @@ GameCue AI · 北湾渡口
 
 GameCue AI · North Bay Ferry
 By LSM, developed with partial AI assistance.
+GameCue AI is licensed under Apache-2.0. See Licenses for the license, attribution
+and separate third-party terms.
 
 Extract the whole folder and double-click GameCueAI.exe. Keep the DLLs and Licenses
 folder beside the game. Use the top-right button to switch between English and Chinese.
