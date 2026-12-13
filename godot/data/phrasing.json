@@ -1,0 +1,22 @@
+{
+  "version":1,
+  "cancel":["停下","停一","暂停","停吧","停手","收手","算了","算啦","算咯","拉倒","打住","不用了","先不用","别去了","别去","别动","别拿","别走","别跑","别忙","别给","别递","别管","先不","放下","等会","等等","等下","等一下","缓缓","取消","撤回","不要了","不要去","不要拿","不拿了","不去了","不要动","不用拿","不用给","不用递","不必了","我自己来","我自己拿","待着","待命","原地","stop","hold up","hold on","wait","hang on","stay put","never mind","nevermind","nvm","cancel","scratch that","leave it","forget it","forget about it","stand down","don't bother","don't move","don't go","don't grab","don't bring","i got it","all good","no need","not now","freeze"],
+  "uncertain":["随便","都可以","都行","任意","不知道","哪个都","哪个来着","随你","你选","拿一个","拿一把","挑一个","那一个","就它","那把","那边的","随意","看你","没想好","都要","换一把","either","whatever","any one","whichever","that one","the other","your pick","you choose","you decide","not sure","doesn't matter","dunno","up to you","any will do","both"],
+  "narrative":["我想去","我要去","我是说","计划","准备去","打算","刚才","刚刚","昨天","之前","原来","上次","听说","看见","本来","记得","说过","假设","假如","要是","如果","万一","好像","好看","喜欢","颜色","好漂亮","太旧","真漂亮","要不要","谁的","谁拿","买的","贵不","多少钱","说了","if","suppose","planning","plan to","i'll go","i'm going","i went","i walked","i was","i thought","he said","she said","heard","earlier","said","told","yesterday","remember","last time","love","pretty","looks","expensive","color","colour","nice","preferably not"],
+  "question":["谁","哪里","哪儿","什么","啥","几","为啥","为什么","怎么","怎么样","在哪","哪把","咋","是否","是不是","了吗","有吗","了没","在哪边","还在","谁能","where","who","why","how","whose","which","what","is it","are they","did you","have you","can i","could i","do you","is the","are the"],
+  "red":["红","赤色","red","crimson","scarlet"],
+  "blue":["蓝","藍","青色","blue","navy","azure"],
+  "left":["左边","左手","左侧","左面","靠左","最左","left","leftmost","on the left","lhs"],
+  "right":["右边","右手","右侧","右面","靠右","最右","right one","rightmost","on the right","the right","rhs"],
+  "actor":["你那","你这","你边","你跟","你旁","你身","你脚","你手","你面前","小梅身","你够","你最近","你更近","靠近你","靠你","离小梅","离你","离她","离它","离他","to you","near you","by you","your end","your side","your feet","next to you","beside you","by mei","to her","to mei","from you","nearest you","closest you","near mei","within your reach"],
+  "player":["我这","我身","我旁","我边","我跟","我脚","我手","我面前","离我","靠我","靠近我","离玩家","to me","near me","beside me","by me","my end","my side","my feet","next to me","from me","nearest me","closest me"],
+  "near":["近","旁","手边","身边","跟前","那边的","这边的","那头的","面前","脚边","最近","closest","closer","close","nearest","nearer","near","beside","by you","by me","next to","your side","my side","your feet","my feet"],
+  "far":["远","far","farthest","furthest","farther","further"],
+  "exit":["门","出口","door","doorway","entrance","exit","threshold","gate"],
+  "wood":["火","炉","柴","篝","壁炉","暖炉","fire","firewood","stove","wood","logs","fireplace","campfire","kindling"],
+  "visit":["走","去","到","靠近","过来","跑","过去","挪","移","站","前往","move","head","come","go","walk","get","run","stand","step","approach","visit","make your way","meet me","wait by"],
+  "warm":["点","生","烧","引燃","弄","升","燃","暖","着","起火","热","light","make","start","ignite","stoke","kindle","warm","fire up","get","burn","heat"],
+  "negative":["别","不要","不用","不许","不想","不能","没让","没叫","并不","没有","忘了","不准","不拿","不动","不点","不是","不去","don't","do not","never","not","won't","can't","wouldn't","didn't","no","instead of"],
+  "pick":["给","递","来","拿","选","要","用","借","就","带","取","挑","帮","please","pls","plz","get","give","pass","pick","take","grab","toss","hand","bring","want","gimme","lemme","i'll","one","can you","could you","the","fetch","choose","prefer"],
+  "idle":["伞","伞架","雨具","柜子","umbrella","umbrellas","parasol","cabinet","brolly"]
+}
