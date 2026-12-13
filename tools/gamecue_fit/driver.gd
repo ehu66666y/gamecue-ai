@@ -11,6 +11,7 @@ func _run() -> void:
 		if ClassDB.class_call_static("GameCueNative", "dispatch", "open_intent", job.model, str(job.threads)) != "ready":
 			quit(4)
 			return
+		var pooling: String = ClassDB.class_call_static("GameCueNative", "dispatch", "pooling")
 		for text in job.inputs:
 			var started := Time.get_ticks_usec()
 			var data: String = ClassDB.class_call_static("GameCueNative", "dispatch", "embed", text)
@@ -18,7 +19,7 @@ func _run() -> void:
 			if data.is_empty():
 				quit(5)
 				return
-			file.store_line("[%d,%s]" % [elapsed, data])
+			file.store_line("[%d,%s,%s]" % [elapsed, data, pooling])
 		file.close()
 		ClassDB.class_call_static("GameCueNative", "dispatch", "close")
 		quit(0)

@@ -1,5 +1,4 @@
 """Read tensor types, never infer precision from a file name or requantize packed weights."""
-from pathlib import Path
 import re
 import struct
 import subprocess

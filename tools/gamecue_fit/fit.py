@@ -1,6 +1,8 @@
 """Local GameCue specialization workflow. One JSON response on stdout per command."""
 import argparse
+import hashlib
 import json
+import math
 from pathlib import Path
 import shutil
 import sys
@@ -20,8 +22,14 @@ def prepare(engine, kit, model, tasks, threads, device, work):
     texts = list(dict.fromkeys(row["input"] for t in tasks.values()
                                for split in ("train", "validation") for row in t["splits"][split]))
     raw = run(engine, kit, {"inputs": texts, "threads": threads, "model": str(model)}, work)
-    vectors = {s: normalized(x) for s, (_, x) in zip(texts, raw, strict=True)}
+    pooling = {1: "mean", 2: "cls", 3: "last"}[raw[0][2]]
+    vectors = {s: normalized(x) for s, (_, x, _) in zip(texts, raw, strict=True)}
     cost = max(1, p95([v[0] for v in raw]))
+    heads, results = fit_vectors(vectors, tasks, device)
+    return heads, results, cost, pooling
+
+
+def fit_vectors(vectors, tasks, device):
     heads, results = {}, {}
     for key, t in tasks.items():
         def rows(split, language=None):
@@ -31,19 +39,19 @@ def prepare(engine, kit, model, tasks, threads, device, work):
         validation = {lang: calibrate(heads[key], t["keys"], rows("validation", lang))
                       for lang in t["contexts"]}
         results[key] = {"loss": curve, "validation": validation}
-    return heads, results, cost
+    return heads, results
 
 
 def select(args, kit, work, tasks, source, slot, device):
     combinations = []
     for precision, model, warnings in candidates(source, args.quantizer, work, args.threads):
-        heads, results, cost = prepare(args.engine, kit, model, tasks, args.threads, device, work)
+        heads, results, cost, pooling = prepare(args.engine, kit, model, tasks, args.threads, device, work)
         # Prioritize languages where this model can actually be a useful specialist.
         priority = sum(min(0.5, score(group)[0] / group["n"])
                        for task in results.values() for group in task["validation"].values())
         size = model.stat().st_size
         report = {"precision": precision, "bytes": size, "sha256": digest(model), "tasks": results,
-                  "nativeP95Us": cost, "penalty": priority, "warnings": warnings}
+                  "nativeP95Us": cost, "pooling": pooling, "penalty": priority, "warnings": warnings}
         combinations.append(((priority, size, cost), heads, model, report))
     _, heads, model, report = min(combinations, key=lambda item: item[0])
     return {"sourceSha256": digest(source), "slot": slot, "selected": report["precision"],
@@ -73,6 +81,48 @@ def make_profile(tasks, environment, selected):
         doc["tasks"][key] = {"kind": t["kind"], "labels": t["keys"], "plans": plans,
                              "heads": [m[1][key] for m in selected]}
     return doc
+
+
+def vector_request(tasks):
+    # Deliberately exclude the test set, labels, split names and local paths.
+    texts = list(dict.fromkeys(row["input"] for t in tasks.values()
+                               for split in ("train", "validation") for row in t["splits"][split]))
+    fingerprint = hashlib.sha256(json.dumps(texts, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
+    return {"schema": 1, "batchSha256": fingerprint, "inputs": texts}
+
+
+def external_fit(args, environment, tasks):
+    import torch
+    device = args.device if args.device != "auto" else ("cuda" if torch.cuda.is_available() else "cpu")
+    torch.manual_seed(42)
+    torch.set_num_threads(2)
+    if device == "cuda":
+        torch.backends.cuda.matmul.allow_tf32 = False
+    request = vector_request(tasks)
+    selected = []
+    if not 1 <= len(args.vectors) <= 5:
+        raise ValueError("Supply one response per independent encoder, up to five.")
+    for slot, path in enumerate(args.vectors):
+        data = read(path)
+        if data.get("schema") != 1 or data.get("batchSha256") != request["batchSha256"]:
+            raise ValueError("Embedding batch mismatch.")
+        fingerprint = data["modelSha256"]
+        if not isinstance(fingerprint, str) or len(fingerprint) != 64 or any(c not in "0123456789abcdef" for c in fingerprint):
+            raise ValueError("Provide a lowercase model SHA-256.")
+        cost = data["p95Us"]
+        if not isinstance(cost, int) or isinstance(cost, bool) or not 0 < cost < 100000000:
+            raise ValueError("Expected measured encoder p95 in microseconds.")
+        width = len(data["vectors"][0])
+        if not 1 <= width <= 2048 or any(len(v) != width or any(
+                type(x) not in (int, float) or not math.isfinite(x) for x in v) for v in data["vectors"]):
+            raise ValueError("Use finite, fixed-width features.")
+        vectors = {s: normalized(x) for s, x in zip(request["inputs"], data["vectors"], strict=True)}
+        heads, results = fit_vectors(vectors, tasks, device)
+        selected.append((slot, heads, None, {"sha256": fingerprint, "nativeP95Us": cost, "tasks": results}))
+    profile = make_profile(tasks, environment, selected)
+    save(args.out, profile)
+    return {"ok": True, "models": profile["models"], "device": device,
+            "profileSha256": digest(args.out), "evaluation": "requires host replay"}
 
 
 def build(args, tasks, environment, work):
@@ -128,11 +178,17 @@ def build(args, tasks, environment, work):
 def options():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
-    for action in ("inspect", "fit", "evaluate", "query"):
+    for action in ("inspect", "fit", "evaluate", "query", "vector-request", "fit-vectors"):
         p = sub.add_parser(action)
         if action != "query":
             p.add_argument("--spec", type=Path, required=True)
         if action == "inspect":
+            continue
+        if action in ("vector-request", "fit-vectors"):
+            p.add_argument("--out", type=Path, required=True)
+            if action == "fit-vectors":
+                p.add_argument("--vectors", type=Path, action="append", required=True)
+                p.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto")
             continue
         p.add_argument("--engine", type=Path, required=True)
         p.add_argument("--budget-ms", type=int, default=16)
@@ -158,6 +214,12 @@ def execute(args):
         environment, tasks = load_spec(args.spec.resolve())
         if args.command == "inspect":
             return {"ok": True, "environment": environment, "tasks": summary(tasks)}
+        if args.command == "vector-request":
+            request = vector_request(tasks)
+            save(args.out, request)
+            return {"ok": True, "batchSha256": request["batchSha256"], "count": len(request["inputs"])}
+        if args.command == "fit-vectors":
+            return external_fit(args, environment, tasks)
     args.engine = args.engine.resolve(strict=True)
     if not 1 <= args.budget_ms <= 2000:
         raise ValueError("Budget must be 1–2000 ms.")

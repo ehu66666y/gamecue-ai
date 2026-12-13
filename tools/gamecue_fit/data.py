@@ -3,7 +3,6 @@ import hashlib
 import json
 import re
 import unicodedata
-from pathlib import Path
 
 
 def digest(path):
@@ -58,7 +57,8 @@ def load_spec(path):
             context["language"] = language
             ids = [check_id(x["id"]) for x in options]
             current = [fallback] + [v for v in ids if v != fallback]
-            if len(set(ids)) != len(ids) or not 3 <= len(current) <= 9 or (keys and keys != current):
+            if (len(set(ids)) != len(ids) or not 3 <= len(current) <= 9 or len(ids) > 8 or
+                    any(len(token) > 16 for token in ids) or (keys and keys != current)):
                 raise ValueError("Provide 2–8 distinct targets in the same order in each language.")
             keys = current
             contexts[language] = context
@@ -78,7 +78,9 @@ def load_spec(path):
                 raise ValueError(f"Missing {split} rows for {key}")
             for row in rows:
                 phrase, name = row["input"], check_id(row["id"])
-                if row["language"] not in contexts or row["expected"] not in keys or not 1 <= len(phrase) <= 256:
+                if (row["language"] not in contexts or row["expected"] not in keys or not isinstance(phrase, str)
+                        or not 1 <= len(phrase.encode("utf-16-le")) <= 512
+                        or any(ord(ch) < 32 or ch in "<>" for ch in phrase) or "```" in phrase):
                     raise ValueError(f"Bad {split} case {name}")
                 token = "".join(x for x in unicodedata.normalize("NFKC", phrase).casefold() if x.isalnum())
                 if not token or token in seen or name in names:

@@ -67,7 +67,21 @@ struct Session {
         params.offload_kqv = false;
         params.op_offload = false;
         params.abort_callback = [](void *) { return cancelled.load(std::memory_order_relaxed); };
-        if (embeddings && encoder) params.pooling_type = LLAMA_POOLING_TYPE_CLS;
+        // Prefer GGUF sequence pooling metadata. Without metadata use mean for
+        // bidirectional encoders and last-token pooling for causal embeddings.
+        if (embeddings) {
+            char architecture[128] = {}, pooling[32] = {};
+            llama_model_meta_val_str(model.get(), "general.architecture", architecture, sizeof(architecture));
+            const auto key = std::string(architecture) + ".pooling_type";
+            llama_model_meta_val_str(model.get(), key.c_str(), pooling, sizeof(pooling));
+            const std::string mode(pooling);
+            if (mode == "1") params.pooling_type = LLAMA_POOLING_TYPE_MEAN;
+            else if (mode == "2") params.pooling_type = LLAMA_POOLING_TYPE_CLS;
+            else if (mode == "3") params.pooling_type = LLAMA_POOLING_TYPE_LAST;
+            else if (mode.empty() || mode == "0")
+                params.pooling_type = encoder ? LLAMA_POOLING_TYPE_MEAN : LLAMA_POOLING_TYPE_LAST;
+            else throw std::runtime_error("Expected an embedding model with sequence pooling");
+        }
         ctx.reset(llama_init_from_model(model.get(), params));
         if (!ctx) throw std::runtime_error("Unable to initialize context");
         batch.reset(llama_batch_ext_init(ctx.get()));
@@ -195,6 +209,8 @@ std::string run(const std::vector<std::string>& a) {
         return "ready";
     }
     if (a.size() == 2 && a[0] == "embed" && embedding) return embedding->embed(a[1]);
+    if (a.size() == 1 && a[0] == "pooling" && embedding)
+        return std::to_string(static_cast<int>(llama_pooling_type(embedding->ctx.get())));
     if (a.size() == 3 && a[0] == "panel" && embedding) {
         const auto& indices = a[2];
         if (indices.empty() || indices.size() > 5) return {};

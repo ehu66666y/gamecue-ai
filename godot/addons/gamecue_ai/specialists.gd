@@ -3,6 +3,7 @@ extends RefCounted
 const Rules := preload("res://addons/gamecue_ai/rules.gd")
 var tasks := {}
 var environment := ""
+var encoder: Callable
 
 
 func load_profile(data: Variant, digests: Array) -> bool:
@@ -12,6 +13,9 @@ func load_profile(data: Variant, digests: Array) -> bool:
 		return false
 	if data.tasks.size() < 1 or data.tasks.size() > 32 or digests.size() < 1 or digests.size() > 5:
 		return false
+	for hash_value in digests:
+		if not hash_value is String or hash_value.length() != 64 or not hash_value.is_valid_hex_number(false) or digests.count(hash_value) != 1:
+			return false
 	for id in data.tasks:
 		var task: Variant = data.tasks[id]
 		if not Rules.valid_id(id, 64) or not task is Dictionary or task.get("kind") not in ["control", "answer"]:
@@ -91,6 +95,13 @@ func blocked(request: Dictionary) -> bool:
 	return false
 
 
+func minimum_us(request: Dictionary, mode: String) -> int:
+	var plan: Dictionary = tasks[request.id].plans[request.language]
+	if mode in ["fast", "auto"]:
+		return int(plan.costUs[int(plan.order[0])])
+	return int(plan.costUs.max())
+
+
 static func _top(head: Dictionary, x: Array) -> Array:
 	var best := -INF
 	var second := -INF
@@ -117,15 +128,23 @@ static func _majority(votes: Array, default_id: String) -> String:
 	return default_id
 
 
-static func _batch(text: String, order: String) -> Array:
-	var raw: String = ClassDB.class_call_static("GameCueNative", "dispatch", "panel", text, order)
-	if raw.is_empty():
-		return []
-	var result: Variant = JSON.parse_string(raw)
+func _batch(text: String, order: String, expiry: int) -> Array:
+	var result: Variant
+	if encoder.is_valid():
+		var slots := PackedInt32Array()
+		for digit in order:
+			slots.append(int(digit))
+		result = encoder.call(text, slots, expiry)
+	elif encoder.is_null() and ClassDB.class_exists("GameCueNative"):
+		var raw: String = ClassDB.class_call_static("GameCueNative", "dispatch", "panel", text, order)
+		if raw.is_empty():
+			return []
+		result = JSON.parse_string(raw)
 	if not result is Array or result.size() != order.length():
 		return []
+	result = result.duplicate(true)
 	for row in result:
-		if not row is Array:
+		if not row is Array or row.size() > 2048:
 			return []
 		var norm := 0.0
 		for v in row:
@@ -168,7 +187,7 @@ func _predict(job: Dictionary) -> Dictionary:
 			cost = maxi(cost, int(plan.costUs[int(digit)]))
 		if Time.get_ticks_usec() + cost >= expiry:
 			return {"reason": "budget", "votes": votes, "checks": checks}
-		var rows := _batch(job.input, batch)
+		var rows := _batch(job.input, batch, expiry)
 		if rows.is_empty():
 			return {"reason": "backendError"}
 		var active := batch

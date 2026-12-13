@@ -35,6 +35,7 @@ var _images: Callable
 var _videos: Callable
 var _busy := false
 var _bundle: Bundle
+var _external: Bundle
 var bundle_status := {"state": "offline", "tier": "offline"}
 var _manual := false
 
@@ -149,13 +150,28 @@ func decide_control(request: Dictionary, cap := "auto") -> Dictionary:
 	return await _decide_control(request, cap, true)
 
 
+## Register a thread-safe local encoder. No model code is loaded from the profile.
+func configure_specialists(profile: Dictionary, digests: Array, encode: Callable) -> bool:
+	if _busy or _external != null or not encode.is_valid():
+		return false
+	var trained := preload("res://addons/gamecue_ai/specialists.gd").new()
+	if not trained.load_profile(profile.duplicate(true), digests):
+		return false
+	trained.encoder = encode
+	_external = Bundle.new()
+	_external.specialists = trained
+	return true
+
+
 func has_specialists() -> bool:
-	return not _manual and tier != "offline" and _bundle != null and bundle_status.state == "ready" and _bundle.specialists != null
+	if tier == "offline":
+		return false
+	return _external != null or (not _manual and _bundle != null and bundle_status.state == "ready" and _bundle.specialists != null)
 
 
 ## Bounded decision support. This method never emits control_ready or moves an actor.
 ## The caller owns the preview, confirmation, current revision and frame deadline.
-func specialize(request: Dictionary, mode := "auto", budget_ms := 16) -> Dictionary:
+func specialize(request: Dictionary, mode := "fast", budget_ms := 16) -> Dictionary:
 	var started := Time.get_ticks_usec()
 	if mode not in ["fast", "auto", "parallel", "review"] or budget_ms < 1 or budget_ms > 2000:
 		return {}
@@ -165,23 +181,27 @@ func specialize(request: Dictionary, mode := "auto", budget_ms := 16) -> Diction
 	if not Rules.valid_cue(cue) or (not control and cue.kind != "dialogue"):
 		return {}
 	var info := {}
+	var active_bundle := _external if _external != null else _bundle
 	if control and Requests.should_halt(snapshot):
 		info.reason = "halted"
 	elif not has_specialists():
 		info.reason = "offline"
-	elif not _bundle.specialists.accepts(snapshot, "control" if control else "answer"):
+	elif not active_bundle.specialists.accepts(snapshot, "control" if control else "answer"):
 		info.reason = "profileMismatch"
 	elif not Rules.plain(snapshot.get("input"), mini(256, max_input_chars)):
 		info.reason = "invalidInput"
-	elif control and _bundle.specialists.blocked(snapshot):
+	elif control and active_bundle.specialists.blocked(snapshot):
 		info.reason = "halted"
+	elif not is_inside_tree() or Time.get_ticks_usec() + active_bundle.specialists.minimum_us(snapshot, mode) >= started + budget_ms * 1000:
+		# Skip even the worker dispatch when there is no room for one measured pass.
+		info.reason = "budget"
 	elif _busy:
 		info.reason = "busy"
 	else:
 		_busy = true
 		var job := {"id": snapshot.id, "language": snapshot.language, "input": snapshot.input,
 			"mode": mode, "expiresUs": started + budget_ms * 1000}
-		var op := await _invoke(_bundle.predict, job, budget_ms, "specialize")
+		var op := await _invoke(active_bundle.predict, job, budget_ms, "specialize")
 		_active = null
 		_busy = false
 		if op.reason == "cancelled" or not is_inside_tree():
@@ -408,6 +428,9 @@ func _media_response(request: Dictionary, op: Pending) -> Dictionary:
 func _exit_tree() -> void:
 	cancel_current()
 	cancel_media()
+	if _external != null:
+		_external.close()
+		_external = null
 	if _bundle != null:
 		_bundle.close()
 		_bundle = null

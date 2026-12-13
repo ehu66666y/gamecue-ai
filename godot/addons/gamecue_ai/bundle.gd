@@ -233,11 +233,13 @@ func close() -> void:
 	_mutex.lock()
 	_stopping = true
 	_mutex.unlock()
-	cancel("all")
+	if specialists == null or specialists.encoder.is_null():
+		cancel("all")
 	if _loader.is_started():
 		_loader.wait_to_finish()
 	for worker: Thread in _workers.values():
 		if worker.is_started():
 			worker.wait_to_finish()
-	ClassDB.class_call_static(NATIVE, "dispatch", "close")
+	if specialists == null or specialists.encoder.is_null():
+		ClassDB.class_call_static(NATIVE, "dispatch", "close")
 	_workers.clear()
