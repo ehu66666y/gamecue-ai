@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>GameCue AI 0.3.0 · Benchmark archive / 端侧实测</title>
+<title>GameCue AI 0.4 preview · Benchmark archive / 端侧实测</title>
 <style>
 * {box-sizing:border-box}
 body {margin:0; background:#fbfaf4; color:#15383a; font:17px/1.65 "Segoe UI","Microsoft YaHei",sans-serif}
@@ -24,15 +24,64 @@ code {overflow-wrap:anywhere}
 </style>
 <main>
 <header>
-<p>GAMECUE AI &nbsp; / &nbsp; 0.3.0 &nbsp; / &nbsp; 2026.12.13</p>
+<p>GAMECUE AI &nbsp; / &nbsp; 0.4 PREVIEW &nbsp; / &nbsp; 2026.12.13</p>
 <h1>North Bay Ferry &nbsp;·&nbsp; 北湾渡口实测</h1>
+<p>72 guide requests, 32 questions, 1,776 timed calls. Windows CPU inference, RTX 5090 head training.<br>
+<span lang="zh">72 条带路口令，32 条问答，1,776 次计时。显卡用于训练分类器，游戏端使用 CPU。</span></p>
+<nav><a href="benchmarks/SPECIALISTS.md">Methods / 测试方法</a>
+<a href="benchmarks/results/2026-12-13-specialists/evaluation.json">Metrics / 指标</a>
+<a href="benchmarks/results/2026-12-13-specialists/training.json">Training / 训练记录</a>
+<a href="benchmarks/results/2026-12-13-specialists/decisions.csv">Decisions / 逐条结果</a></nav>
+</header>
+<figure>
+<a href="benchmarks/results/2026-12-13-specialists/specialists.svg"><img src="benchmarks/results/2026-12-13-specialists/specialists.svg" alt="Fast matched 67 of 72 guide requests. 快速模式命中 67 条，漏走 5 条。"></a>
+<figcaption>Two models agreed on two wrong guide decisions. Review also overturned two correct answers.<br>
+<span lang="zh">两个模型在两条带路口令上同时判断错误。问答复核还改错了两条原本正确的结果。</span></figcaption>
+</figure>
+<nav><a href="benchmarks/guide-v4-test.json">Guide / 带路</a>
+<a href="benchmarks/answers-v4-test.json">Answers / 问答</a>
+<a href="benchmarks/results/2026-12-13-specialists/cadence.csv">60 · 120 FPS</a>
+<a href="benchmarks/results/2026-12-13-specialists/regression.csv">Prior cases / 旧版回归</a></nav>
+<section>
+<h2>Model transfer · 换模型实测</h2>
+<p>Three development encoders and one held-out model. Each ran alone under the same two deadlines.<br>
+<span lang="zh">三份研发权重、一份独立验收权重。每次只接入一个模型，统一测试 16 毫秒和 250 毫秒两档预算。</span></p>
+<figure><a href="benchmarks/results/2026-12-13-specialists/transfer.svg"><img src="benchmarks/results/2026-12-13-specialists/transfer.svg" alt="Transfer across four fixed encoders / 四个固定模型的独立成绩"></a></figure>
+<nav><a href="benchmarks/transfer.lock.json">Frozen inputs / 固定输入</a>
+<a href="benchmarks/results/2026-12-13-specialists/transfer/zh/frame/decisions.csv">BGE zh</a>
+<a href="benchmarks/results/2026-12-13-specialists/transfer/en/frame/decisions.csv">BGE en</a>
+<a href="benchmarks/results/2026-12-13-specialists/transfer/nomic/frame/decisions.csv">Nomic</a>
+<a href="benchmarks/results/2026-12-13-specialists/transfer/heldout/frame/decisions.csv">Qwen3 · 16 ms</a>
+<a href="benchmarks/results/2026-12-13-specialists/transfer/heldout/relaxed/decisions.csv">Qwen3 · 250 ms</a></nav>
+</section>
+<section>
+<h2>Frame budgets · 限额实测</h2>
+<p>One desktop, two CPU sweeps and 12 CUDA fits. The third CPU sweep is linked separately. The GPU trained the small classifiers. The player used the CPU.<br>
+<span lang="zh">图中是前两轮 CPU 限额与 12 次 CUDA 训练。第三轮另附原始记录。开发机配额无法代替手机实测。</span></p>
+<figure><a href="benchmarks/results/2026-12-13-specialists/resources/resources.svg"><img src="benchmarks/results/2026-12-13-specialists/resources/resources.svg" alt="CPU limits and CUDA training / CPU 限额和 CUDA 训练"></a></figure>
+<nav><a href="benchmarks/RESOURCES.md">Methods / 方法</a>
+<a href="benchmarks/results/2026-12-13-specialists/live/limits.json">Third sweep / 第三轮</a>
+<a href="benchmarks/results/2026-12-13-specialists/burst.json">Burst / 同帧请求</a>
+<a href="benchmarks/results/2026-12-13-specialists/motion.json">Motion / 角色采样</a></nav>
+</section>
+<section>
+<h2>What changed · 后续回放</h2>
+<p>With a 34 ms budget, Auto matched 67/72 requests with five misses. In the closed-inn replay 15/20 inn requests produced a reason and five produced no suggestion. No one was redirected.<br>
+<span lang="zh">预算 34 毫秒的同题复测中，Auto 命中 67/72。客栈关门时，15 条返回受阻原因，5 条未给建议，没有改送其他目标。问答仍有两次错答、一次漏答。</span></p>
+<nav><a href="benchmarks/results/2026-12-13-specialists/live/decisions.csv">592 calls / 逐条数据</a>
+<a href="benchmarks/results/2026-12-13-specialists/live/evaluation.json">Results / 指标</a>
+<a href="docs/MOTION.md">Import movement / 导入动作</a>
+<a href="docs/INTERACTION-ROADMAP.md">0.4–0.6 roadmap / 三版路线</a></nav>
+</section>
+<section>
+<h2>0.3.0 archive · 上一版本</h2>
 <p>Windows 11 x64 · AMD Ryzen 9 9950X3D2 · Godot 4.8 · llama.cpp b13171 · CPU × 4 threads</p>
 <p>One desktop, three offline builds. Each chart opens at full size. The CSV files include failed decisions.<br>
 <span lang="zh">同一台电脑，三档离线构建。点击图表可查看原图，原始记录保留了错误决策。</span></p>
 <nav><a href="benchmarks/README.md">Method / 测试方法</a>
 <a href="benchmarks/results/2026-12-13-windows-x64/summary.json">Summary / 汇总</a>
 <a href="benchmarks/results/2026-12-13-windows-x64/environment.json">System &amp; SHA-256 / 环境与摘要</a></nav>
-</header>
+</section>
 <figure>
 <a href="benchmarks/results/2026-12-13-windows-x64/commands.svg"><img src="benchmarks/results/2026-12-13-windows-x64/commands.svg" alt="The guide matched 23 of 30 new commands with six missed moves and one wrong move. 新口令命中 23 条、漏走 6 条、误走 1 条。"></a>
 <figcaption>On the 30 new cases the guide matched 14 of 15 Chinese requests and 9 of 15 English requests. “Who runs that hotel?” led to an unintended trip to the inn.<br>
@@ -58,6 +107,7 @@ code {overflow-wrap:anywhere}
 </section>
 <footer>
 <p>Verify the charts offline from this folder using Python 3.11+ / <span lang="zh">在解压目录用 Python 3.11 或更新版本离线校验图表</span><br>
+<code>python benchmarks/compare.py --check</code><br>
 <code>python benchmarks/render.py --check</code></p>
 <p>© 2026 LSM · <a href="LICENSE">Apache-2.0</a> · <a href="NOTICE">NOTICE</a> · <a href="AUTHORS.md">AI assistance / AI 辅助声明</a></p>
 </footer>

@@ -1,0 +1,9 @@
+clip,take,ms,nod,blink,shift
+greet,check,0,0,0,0
+greet,check,80,0.18,0,0.07
+greet,check,175,0.63,0.96,0.16
+greet,check,240,0.51,0.01,0.23
+greet,check,340,0,0,0.17
+greet,check,432,-0.065,0,0.11
+greet,check,532,0,0,0.025
+greet,check,610,0,0,0

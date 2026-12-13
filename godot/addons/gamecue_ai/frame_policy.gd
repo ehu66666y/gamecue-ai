@@ -131,8 +131,9 @@ func suggest(client: Node, request: Dictionary, mode := "fast", budget_ms := 0) 
 			return {}
 		reply = _project(snapshot, cue, open.decision.id, open.decision.reason)
 		reply.shared = true
-	elif window < frame_ms or Time.get_ticks_usec() - start >= window * 1000:
-		# Do not submit an inference that cannot be delivered before the next frame.
+	elif (Engine.max_fps > 0 and window * Engine.max_fps < 1000) or Time.get_ticks_usec() - start >= window * 1000:
+		# A slow load depresses the rolling FPS estimate. Only a configured cap
+		# can rule out an entire frame before we have tried the current request.
 		reply = _project(snapshot, cue, "", "budget")
 	else:
 		var group := RequestGroup.new()

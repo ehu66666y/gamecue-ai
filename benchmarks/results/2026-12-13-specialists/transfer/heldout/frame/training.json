@@ -1,0 +1,375 @@
+{
+  "schema": 1,
+  "environment": "north-bay",
+  "tasks": {
+    "ferry.guide": {
+      "kind": "control",
+      "labels": [
+        "wait",
+        "pier",
+        "shore"
+      ],
+      "sha256": {
+        "train": "fee4ae4bbf974db1fb655b9e86696ec534720aa11a872abd1d268968cafcaba3",
+        "validation": "b69a165a5439aa51f7cdd1780770932ce45728eb447b9fbb2062b312c589453e",
+        "test": "2117a7640455a07b5be42e462dabd4f60f5f8fce6416bfd725b5f7adcf094b13"
+      },
+      "counts": {
+        "train": 112,
+        "validation": 48,
+        "test": 72
+      }
+    },
+    "ferry.ask": {
+      "kind": "answer",
+      "labels": [
+        "unknown",
+        "time",
+        "fare",
+        "inn"
+      ],
+      "sha256": {
+        "train": "6f0fbd310229963a28f03899c97dba4b8d15d71dc288b94e4529c1ce103e847b",
+        "validation": "374ac86c42c5f12db85383a4ae4dd987305db6e86e8b2aca659bf66a15522fb9",
+        "test": "0c944698cd49c4cea3e26179537ecfd1777c1dfa0e00db512486e182bda4134f"
+      },
+      "counts": {
+        "train": 80,
+        "validation": 16,
+        "test": 32
+      }
+    }
+  },
+  "torch": "2.14.1+cu130",
+  "device": "cuda",
+  "threadsPerEncoder": 2,
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "peakTensorBytes": 68031488,
+  "training": {
+    "epochs": 80,
+    "optimizer": "AdamW",
+    "lr": 0.055,
+    "seed": 42,
+    "weightDecay": 0.015,
+    "lossAtSteps": [
+      1,
+      20,
+      40,
+      60,
+      80
+    ]
+  },
+  "models": [
+    {
+      "sourceSha256": "421a27e58d165478cc7acb984a688c2aa41404968b0203e7cd743ece44c54340",
+      "slot": 0,
+      "selected": "Q4_K_M",
+      "candidates": [
+        {
+          "precision": "Q8_0",
+          "bytes": 639150592,
+          "sha256": "06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439",
+          "tasks": {
+            "ferry.guide": {
+              "loss": {
+                "direct": [
+                  1.098612,
+                  0.046657,
+                  0.014031,
+                  0.009025,
+                  0.007145
+                ],
+                "gate": [
+                  0.693147,
+                  0.032484,
+                  0.010473,
+                  0.00688,
+                  0.005451
+                ],
+                "target": [
+                  0.693147,
+                  0.004238,
+                  0.00139,
+                  0.001112,
+                  0.001036
+                ]
+              },
+              "validation": {
+                "zh-CN": {
+                  "margin": 0.1,
+                  "policy": "direct",
+                  "n": 24,
+                  "wrong": 2,
+                  "wrongActive": 0,
+                  "missed": 2,
+                  "errorRate": 0.08333
+                },
+                "en": {
+                  "margin": 0.6,
+                  "policy": "direct",
+                  "n": 24,
+                  "wrong": 3,
+                  "wrongActive": 1,
+                  "missed": 2,
+                  "errorRate": 0.125
+                }
+              }
+            },
+            "ferry.ask": {
+              "loss": {
+                "direct": [
+                  1.386294,
+                  0.008898,
+                  0.002689,
+                  0.002105,
+                  0.001951
+                ],
+                "gate": [
+                  0.693147,
+                  0.017221,
+                  0.005222,
+                  0.003632,
+                  0.00306
+                ],
+                "target": [
+                  1.098612,
+                  0.002407,
+                  0.000773,
+                  0.000665,
+                  0.000667
+                ]
+              },
+              "validation": {
+                "zh-CN": {
+                  "margin": 0.1,
+                  "policy": "direct",
+                  "n": 8,
+                  "wrong": 0,
+                  "wrongActive": 0,
+                  "missed": 0,
+                  "errorRate": 0.0
+                },
+                "en": {
+                  "margin": 0.1,
+                  "policy": "direct",
+                  "n": 8,
+                  "wrong": 0,
+                  "wrongActive": 0,
+                  "missed": 0,
+                  "errorRate": 0.0
+                }
+              }
+            }
+          },
+          "nativeP95Us": 43905,
+          "pooling": "last",
+          "penalty": 0.375,
+          "warnings": []
+        },
+        {
+          "precision": "Q4_K_M",
+          "bytes": 396474560,
+          "sha256": "470901844f8cb73a3e0479ea1dd57ad1baba7072481f1897b2dc4b132b9051a7",
+          "tasks": {
+            "ferry.guide": {
+              "loss": {
+                "direct": [
+                  1.098612,
+                  0.050229,
+                  0.015197,
+                  0.009664,
+                  0.007589
+                ],
+                "gate": [
+                  0.693147,
+                  0.03654,
+                  0.011973,
+                  0.007749,
+                  0.006086
+                ],
+                "target": [
+                  0.693147,
+                  0.003599,
+                  0.001207,
+                  0.000984,
+                  0.000927
+                ]
+              },
+              "validation": {
+                "zh-CN": {
+                  "margin": 0.3,
+                  "policy": "direct",
+                  "n": 24,
+                  "wrong": 3,
+                  "wrongActive": 0,
+                  "missed": 3,
+                  "errorRate": 0.125
+                },
+                "en": {
+                  "margin": 2.0,
+                  "policy": "direct",
+                  "n": 24,
+                  "wrong": 4,
+                  "wrongActive": 0,
+                  "missed": 4,
+                  "errorRate": 0.16667
+                }
+              }
+            },
+            "ferry.ask": {
+              "loss": {
+                "direct": [
+                  1.386294,
+                  0.007797,
+                  0.002375,
+                  0.001892,
+                  0.001777
+                ],
+                "gate": [
+                  0.693147,
+                  0.01624,
+                  0.004873,
+                  0.003412,
+                  0.002894
+                ],
+                "target": [
+                  1.098612,
+                  0.002137,
+                  0.000693,
+                  0.000604,
+                  0.000613
+                ]
+              },
+              "validation": {
+                "zh-CN": {
+                  "margin": 0.1,
+                  "policy": "direct",
+                  "n": 8,
+                  "wrong": 0,
+                  "wrongActive": 0,
+                  "missed": 0,
+                  "errorRate": 0.0
+                },
+                "en": {
+                  "margin": 0.1,
+                  "policy": "direct",
+                  "n": 8,
+                  "wrong": 0,
+                  "wrongActive": 0,
+                  "missed": 0,
+                  "errorRate": 0.0
+                }
+              }
+            }
+          },
+          "nativeP95Us": 23056,
+          "pooling": "last",
+          "penalty": 0.29166666666666663,
+          "warnings": []
+        }
+      ]
+    }
+  ],
+  "profile": {
+    "bytes": 344258,
+    "sha256": "55ac8faf0bef27c869fb16d93c9022481f31e2447b6758c522355f62f7b96c30",
+    "peers": []
+  },
+  "routing": {
+    "ferry.guide": {
+      "zh-CN": {
+        "order": "0",
+        "eligible": 1,
+        "policy": "direct",
+        "block": [
+          "谁",
+          "多大",
+          "什么",
+          "哪儿有",
+          "哪家",
+          "如果",
+          "假如",
+          "要是",
+          "说过",
+          "听说",
+          "已经",
+          "去过",
+          "告诉我",
+          "介绍",
+          "讲讲",
+          "或者",
+          "还是",
+          "等我",
+          "「",
+          "“"
+        ],
+        "costUs": [
+          23056
+        ],
+        "margins": [
+          0.3
+        ]
+      },
+      "en": {
+        "order": "0",
+        "eligible": 1,
+        "policy": "direct",
+        "block": [
+          "who ",
+          "who's",
+          "what ",
+          "whose ",
+          "which ",
+          "why ",
+          "is there ",
+          "does ",
+          "have you ",
+          "if ",
+          "unless ",
+          "already ",
+          "said ",
+          "told me ",
+          "tell me ",
+          "wait ",
+          "stay ",
+          "didn't",
+          "didn’t",
+          " or "
+        ],
+        "costUs": [
+          23056
+        ],
+        "margins": [
+          2.0
+        ]
+      }
+    },
+    "ferry.ask": {
+      "zh-CN": {
+        "order": "0",
+        "eligible": 1,
+        "policy": "direct",
+        "block": [],
+        "costUs": [
+          23056
+        ],
+        "margins": [
+          0.1
+        ]
+      },
+      "en": {
+        "order": "0",
+        "eligible": 1,
+        "policy": "direct",
+        "block": [],
+        "costUs": [
+          23056
+        ],
+        "margins": [
+          0.1
+        ]
+      }
+    }
+  },
+  "fitSeconds": 39.805
+}

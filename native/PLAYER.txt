@@ -5,7 +5,7 @@ GameCue AI 原创部分采用 Apache-2.0 许可。许可、署名和第三方条
 解压整个目录，双击 GameCueAI.exe。请保留同目录的 DLL 和 Licenses 文件夹。
 可用右上角按钮切换中文或英文。
 可点击三个问题，也可以写下一句话，按回车和摆渡人交谈。
-切到“带路”，按按钮控制小林，也可以输入“带我去坐船”。“立即停下”会打断等待中的指令。
+切到“带路”，输入“带我去坐船”可以预览目的地。点击目的地按钮才会移动。“立即停下”会打断等待中的指令。
 “行囊”可按物品名查找。带语义模型时，试试输入“能挡雨的东西”。
 
 这个示例可以离线运行。带模型的版本在游戏启动时自动准备本地模型。
@@ -26,6 +26,7 @@ Pick a question or type one and press Enter. The game works offline.
 In builds with bundled models, the game starts inference automatically. Embedded
 weights are cached in your game data folder on first launch and checked on reuse.
 While loading, or if a model is unavailable, Cen uses lines written for the scene.
-Choose Guide to move Lin with buttons. Stop interrupts pending directions.
+Choose Guide and type a request to preview the destination. Only the buttons
+move Lin. Stop interrupts pending directions.
 In Bag, search by item name. With embeddings, try “Something to keep the rain off”.
 Generated answers can be wrong. Closing the game also stops inference.

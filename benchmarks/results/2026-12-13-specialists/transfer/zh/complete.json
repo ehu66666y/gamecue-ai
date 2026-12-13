@@ -1,0 +1,16 @@
+{
+  "model": "ab9b81d9cd329c712eee379cf0068eabe6a5e2a01d0def61535eba9384085e2c",
+  "environment": {
+    "engine": "ed6b4ff9746751385a42427bc2000307002a220d3672a9aed9c0fea44669527e",
+    "runtime": "a9861bcc58c3e29cb9afec430b0ef0a45848cdce628dfb218a2f4805ebf9cd2b",
+    "quantizer": "cc19b8ac29f22a6ef27085bd9a7a1928ad524483752716de09840d668ce7b00c",
+    "lock": "d83ab0d5d93499e579fe759a3f3ae6527d7eed1f2fcbf7ac54bd6f86a497e6b4"
+  },
+  "files": {
+    "frame/decisions.csv": "dd257b9ac2b46860e01e40bec31a666d3c53fd16a8bc75bd3fac48e57c39c230",
+    "frame/evaluation.json": "6b126e77048f0d0ac974ed48cc54dad4fd1e179084a5bd1eeb5a3bfbf382b451",
+    "frame/training.json": "4a0e586cf15107890dd6a7022c620198fae134828f26101299093a28043862ae",
+    "relaxed/decisions.csv": "8b8ed47814d9260f48903e91e608f7c084ecea18253ecf9713b8d20c954e5dc7",
+    "relaxed/evaluation.json": "96cc9aa6aedd2ff0eb6f443da2b2cda6c49bf94f27a2b72616d076b231725cfc"
+  }
+}

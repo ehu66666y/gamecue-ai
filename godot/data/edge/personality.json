@@ -1,0 +1,157 @@
+{
+  "styles": [
+    {
+      "id": "reserved",
+      "rules": [
+        {
+          "eventId": "thought.route",
+          "require": ["pier"],
+          "exclude": [],
+          "repeat": "replace",
+          "cooldownMs": 0,
+          "beats": [
+            { "intentId": "look.pier", "delayMs": 0 },
+            { "intentId": "listen", "delayMs": 160 }
+          ]
+        },
+        {
+          "eventId": "thought.route",
+          "require": ["shore"],
+          "exclude": [],
+          "repeat": "replace",
+          "cooldownMs": 0,
+          "beats": [
+            { "intentId": "look.inn", "delayMs": 0 },
+            { "intentId": "listen", "delayMs": 160 }
+          ]
+        },
+        {
+          "eventId": "encounter.traveler",
+          "require": ["familiar"],
+          "exclude": ["busy"],
+          "repeat": "ignore",
+          "cooldownMs": 1600,
+          "beats": [
+            { "intentId": "ack", "delayMs": 140 }
+          ]
+        },
+        {
+          "eventId": "encounter.traveler",
+          "require": [],
+          "exclude": [],
+          "repeat": "ignore",
+          "cooldownMs": 1600,
+          "beats": [
+            { "intentId": "blink", "delayMs": 30 },
+            { "intentId": "curious", "delayMs": 220 }
+          ]
+        },
+        {
+          "eventId": "guide.confirm",
+          "require": [],
+          "exclude": [],
+          "repeat": "replace",
+          "cooldownMs": 0,
+          "beats": [
+            { "intentId": "ack", "delayMs": 60 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "warm",
+      "rules": [
+        {
+          "eventId": "thought.route",
+          "require": ["pier"],
+          "exclude": [],
+          "repeat": "replace",
+          "cooldownMs": 0,
+          "beats": [
+            { "intentId": "look.pier", "delayMs": 0 },
+            { "intentId": "ack", "delayMs": 105 }
+          ]
+        },
+        {
+          "eventId": "thought.route",
+          "require": ["shore"],
+          "exclude": [],
+          "repeat": "replace",
+          "cooldownMs": 0,
+          "beats": [
+            { "intentId": "look.inn", "delayMs": 0 },
+            { "intentId": "ack", "delayMs": 105 }
+          ]
+        },
+        {
+          "eventId": "encounter.traveler",
+          "require": [],
+          "exclude": ["busy"],
+          "repeat": "queue",
+          "cooldownMs": 700,
+          "beats": [
+            { "intentId": "listen", "delayMs": 0 },
+            { "intentId": "ack", "delayMs": 105 },
+            { "intentId": "blink", "delayMs": 420 }
+          ]
+        },
+        {
+          "eventId": "guide.confirm",
+          "require": [],
+          "exclude": [],
+          "repeat": "replay",
+          "cooldownMs": 0,
+          "beats": [
+            { "intentId": "ack", "delayMs": 0 },
+            { "intentId": "blink", "delayMs": 240 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recorded",
+      "rules": [
+        {
+          "eventId": "thought.route",
+          "require": ["pier"],
+          "exclude": [],
+          "repeat": "replace",
+          "cooldownMs": 0,
+          "beats": [
+            { "intentId": "look.pier", "delayMs": 0 }
+          ]
+        },
+        {
+          "eventId": "thought.route",
+          "require": ["shore"],
+          "exclude": [],
+          "repeat": "replace",
+          "cooldownMs": 0,
+          "beats": [
+            { "intentId": "look.inn", "delayMs": 0 }
+          ]
+        },
+        {
+          "eventId": "encounter.traveler",
+          "require": [],
+          "exclude": ["busy"],
+          "repeat": "queue",
+          "cooldownMs": 700,
+          "beats": [
+            { "intentId": "greet", "delayMs": 0 }
+          ]
+        },
+        {
+          "eventId": "guide.confirm",
+          "require": [],
+          "exclude": [],
+          "repeat": "replay",
+          "cooldownMs": 0,
+          "beats": [
+            { "intentId": "greet", "delayMs": 0 }
+          ]
+        }
+      ]
+    }
+  ]
+}

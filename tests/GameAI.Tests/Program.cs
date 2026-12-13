@@ -38,8 +38,397 @@ static async Task Reject<T>(Func<Task> run) where T : Exception
 static T Example<T>(string file) => JsonSerializer.Deserialize<T>(
     File.ReadAllText($"godot/data/edge/{file}.json"), GameJson.CreateOptions())!;
 
+static MicroMotionCue Motion(string intent, int sequence, long issuedMs, int revision = 3, string actor = "lin") =>
+    new() { actorId = actor, revision = revision, sequence = sequence, intentId = intent, issuedMs = issuedMs };
+
+static void Near(float expected, float actual) =>
+    Check(MathF.Abs(expected - actual) <= 0.00001f, $"Expected {expected}, got {actual}.");
+
+static MotionReaction Reaction(string eventId, string repeat, params (string id, int delay)[] beats) => new()
+{
+    eventId = eventId, repeat = repeat,
+    beats = beats.Select(x => new MotionBeat { intentId = x.id, delayMs = x.delay }).ToArray()
+};
+
 var tests = new (string, Func<Task>)[]
 {
+    ("motion clips preserve authored keyframes and interpolate custom channels", () =>
+    {
+        MotionClipTests.Run();
+        return Task.CompletedTask;
+    }),
+    ("the same thought gives two authored personalities different per-frame reactions", () =>
+    {
+        var scene = Example<MotionScene>("motion");
+        var styles = Example<MotionStyles>("personality").Styles;
+        var quiet = new MicroMotionMixer(scene.ActorId, scene.Revision, scene.Intents);
+        var lively = new MicroMotionMixer(scene.ActorId, scene.Revision, scene.Intents);
+        var reserved = new MotionPersonality(quiet, styles.Single(x => x.Id == "reserved").Rules);
+        var warm = new MotionPersonality(lively, styles.Single(x => x.Id == "warm").Rules);
+        Check(!reserved.Trigger("thought.route", ["Pier"], 3, 1000));
+        Check(!reserved.Trigger("thought.route", ["pier"], 2, 1000));
+        Check(reserved.Trigger("thought.route", ["pier"], 3, 1000));
+        Check(warm.Trigger("thought.route", ["pier"], 3, 1000));
+        Equal(0, quiet.LastSequence);
+        reserved.Sample(1000);
+        warm.Sample(1000);
+        Equal(1, quiet.LastSequence);
+        Near(0.8f, warm.Sample(1105).gaze);
+        Near(0.8f, reserved.Sample(1160).gaze);
+        var a = reserved.Sample(1225);
+        var b = warm.Sample(1225);
+        Check(a.shift > 0 && a.nod == 0 && b.shift == 0);
+        Near(0.6f, b.nod);
+        Check(warm.Trigger("thought.route", ["pier"], 3, 1300));
+        Check(warm.Trigger("thought.route", ["shore"], 3, 1300));
+        warm.Sample(1300);
+        Near(-0.8f, warm.Sample(1400).gaze);
+        Equal(3, lively.LastSequence);
+        return Task.CompletedTask;
+    }),
+    ("encounters choose the first matching rule and keep cooldowns separate", () =>
+    {
+        var rules = Example<MotionStyles>("personality").Styles.Single(x => x.Id == "reserved").Rules;
+        var seen = new List<MicroMotionCue>();
+        var timeline = new MotionTimeline("lin", 3, rules, seen.Add);
+        const string encounter = "encounter.traveler";
+        Check(timeline.Trigger(encounter, ["familiar"], 3, 0));
+        Check(!timeline.Trigger(encounter, ["busy", "familiar"], 3, 10)); // Ignore while pending.
+        Equal(0, timeline.Tick(139));
+        Equal(1, timeline.Tick(140));
+        Check(!timeline.Trigger(encounter, ["familiar"], 3, 150)); // No fallthrough during cooldown.
+        Check(timeline.Trigger(encounter, ["busy", "familiar"], 3, 150));
+        Equal(2, timeline.Tick(370));
+        Check(seen.Select(x => x.intentId).SequenceEqual(["ack", "blink", "curious"]));
+        Check(!timeline.Trigger(encounter, ["familiar"], 3, 1599));
+        Check(timeline.Trigger(encounter, ["familiar"], 3, 1600));
+        Check(!timeline.Reset(3));
+        Check(timeline.Reset(4));
+        Check(timeline.Trigger(encounter, ["familiar"], 4, 1600));
+        Equal(1, timeline.Tick(1740));
+        Equal(1, seen[^1].sequence);
+        Equal(4, seen[^1].revision);
+        return Task.CompletedTask;
+    }),
+    ("a callback timeline queues and replays custom IDs in deadline and insertion order", () =>
+    {
+        var queued = Reaction("think", "queue", ("late", 7), ("first", 0), ("tie", 0));
+        queued.require = ["a", "b"];
+        queued.exclude = ["c"];
+        var replay = Reaction("custom", "replay", ("game.only", 0));
+        var seen = new List<MicroMotionCue>();
+        var timeline = new MotionTimeline("scene.01", 0, [queued, replay], seen.Add);
+        queued.require[0] = "edited";
+        queued.exclude[0] = "b";
+        queued.beats[0].delayMs = 0;
+        queued.beats[0].intentId = "edited";
+        queued.repeat = "replace";
+        Check(!timeline.Trigger("think", ["a"], 0, 10));
+        Check(!timeline.Trigger("think", ["a", "b", "c"], 0, 10));
+        Check(timeline.Trigger("think", ["b", "a"], 0, 10));
+        Check(timeline.Trigger("custom", [], 0, 10));
+        Check(timeline.Trigger("custom", null, 0, 10));
+        Check(timeline.Trigger("think", ["a", "b"], 0, 11));
+        Equal(0, timeline.Tick(10));
+        Equal(4, timeline.Tick(11));
+        Equal(1, timeline.Tick(17));
+        Equal(3, timeline.Tick(25));
+        Equal(0, timeline.Tick(25));
+        Check(seen.Select(x => x.intentId).SequenceEqual(
+            ["first", "tie", "game.only", "game.only", "late", "first", "tie", "late"]));
+        Check(seen.Select(x => x.issuedMs).SequenceEqual([10L, 10, 10, 10, 17, 18, 18, 25]));
+        Check(seen.Select(x => x.sequence).SequenceEqual(Enumerable.Range(1, 8)));
+        Check(seen.All(x => x.actorId == "scene.01" && x.revision == 0));
+        Check(!ReferenceEquals(seen[0], seen[1]));
+        return Task.CompletedTask;
+    }),
+    ("full queues reject whole batches without deleting pending beats or consuming cooldown", () =>
+    {
+        var fills = Reaction("fill", "replay", Enumerable.Repeat(("f", 0), 8).ToArray());
+        var seven = Reaction("rest", "replay", Enumerable.Repeat(("r", 0), 7).ToArray());
+        var prior = Reaction("change", "", ("old", 10));
+        prior.require = ["one"];
+        var pair = Reaction("change", "replace", ("new", 1), ("new", 2));
+        pair.cooldownMs = 60000;
+        var seen = new List<MicroMotionCue>();
+        var timeline = new MotionTimeline("scene", 0, [fills, seven, prior, pair], seen.Add);
+        for (int i = 0; i < 3; ++i) Check(timeline.Trigger("fill", [], 0, 0));
+        Check(timeline.Trigger("rest", [], 0, 0));
+        Check(timeline.Trigger("change", ["one"], 0, 0));
+        Check(!timeline.Trigger("change", [], 0, 0));
+        Equal(31, timeline.Tick(0));
+        Equal(1, timeline.Tick(10));
+        Equal("old", seen[^1].intentId);
+        Check(timeline.Trigger("change", [], 0, 10));
+        Equal(2, timeline.Tick(12));
+        return Task.CompletedTask;
+    }),
+    ("reentrant callbacks cannot loop forever or emit a previous revision after reset", () =>
+    {
+        var rule = Reaction("chain", "replay", ("one", 0));
+        MotionTimeline loop = null!;
+        loop = new MotionTimeline("scene", 0, [rule], cue =>
+        {
+            Equal(0, loop.Tick(0));
+            Check(loop.Trigger("chain", [], cue.revision, 0));
+        });
+        Check(loop.Trigger("chain", [], 0, 0));
+        Equal(32, loop.Tick(0));
+        MotionTimeline reset = null!;
+        var seen = new List<MicroMotionCue>();
+        reset = new MotionTimeline("scene", 0, [rule], cue =>
+        {
+            seen.Add(cue);
+            if (cue.revision != 0) return;
+            Check(reset.Reset(1));
+            Check(reset.Trigger("chain", [], 1, 0));
+        });
+        Check(reset.Trigger("chain", [], 0, 0));
+        Check(reset.Trigger("chain", [], 0, 0));
+        Equal(1, reset.Tick(0));
+        Equal(1, reset.Tick(0));
+        Equal(1, seen[^1].revision);
+        Equal(1, seen[^1].sequence);
+        return Task.CompletedTask;
+    }),
+    ("delayed beats preserve freshness, shared sequence and revision without per-frame allocations", () =>
+    {
+        var mixer = new MicroMotionMixer("lin", 3, Example<MotionScene>("motion").Intents, ["nod"]);
+        var rule = Reaction("listen", "replace", ("blink", 0), ("ack", 10));
+        rule.cooldownMs = 4000;
+        var style = new MotionPersonality(mixer, [rule]);
+        Check(style.Trigger("listen", [], 3, 0));
+        style.Sample(160); // ack was due at 10 and expires after 150 ms.
+        Equal(0, mixer.LastSequence);
+        Check(mixer.Reset(4));
+        Check(style.Trigger("listen", [], 4, 160));
+        Check(mixer.Reset(5));
+        style.Sample(170); // The externally reset mixer must not receive old beats.
+        Equal(0, mixer.LastSequence);
+        Check(mixer.TryOffer(Motion("ack", 17, 180, 5), 180));
+        Check(!style.Trigger("listen", [], 5, 179));
+        Check(style.Trigger("listen", [], 5, 180));
+        style.Sample(180); // Disabled blink consumes no sequence number.
+        Equal(17, mixer.LastSequence);
+        style.Sample(190);
+        Equal(18, mixer.LastSequence);
+        Check(style.Reset(6));
+        Check(style.Trigger("listen", [], 6, 190));
+        float sum = 0;
+        long before = GC.GetAllocatedBytesForCurrentThread();
+        for (int i = 190; i < 3500; ++i) sum += style.Sample(i).nod;
+        long allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+        Check(sum > 0);
+        Equal(0L, allocated);
+        Equal(1, mixer.LastSequence);
+        return Task.CompletedTask;
+    }),
+    ("reaction tags, timing, counts and mixer-owned IDs are validated", () =>
+    {
+        static void Invalid(MotionReaction[] rules)
+        {
+            try { _ = new MotionTimeline("scene", 0, rules, _ => { }); }
+            catch (ArgumentException) { return; }
+            throw new Exception("Invalid timeline was accepted.");
+        }
+        var single = Reaction("event", "replace", ("game.only", 4000));
+        Invalid([]);
+        Invalid([null!]);
+        Invalid(Enumerable.Repeat(single, 65).ToArray());
+        Invalid([Reaction("event", "queue")]);
+        Invalid([Reaction("event", "ignore", Enumerable.Repeat(("a", 0), 9).ToArray())]);
+        Invalid([Reaction("event", "Queue", ("a", 0))]);
+        Invalid([Reaction("bad event", "queue", ("a", 0))]);
+        Invalid([Reaction("event", "queue", ("bad/id", 0))]);
+        Invalid([Reaction("event", "queue", ("a", -1))]);
+        Invalid([Reaction("event", "queue", ("a", 4001))]);
+        Invalid([new MotionReaction { eventId = "a", cooldownMs = 60001, beats = single.beats }]);
+        Invalid([new MotionReaction { eventId = "a", cooldownMs = -1, beats = single.beats }]);
+        Invalid([new MotionReaction { eventId = "a", require = ["x"], exclude = ["x"], beats = single.beats }]);
+        var timeline = new MotionTimeline("scene", 0, [single], _ => { });
+        Check(!timeline.Trigger("event", ["x", "x"], 0, 0));
+        Check(!timeline.Trigger("event", ["bad tag"], 0, 0));
+        Check(!timeline.Trigger("event", Enumerable.Range(1, 17).Select(i => "t" + i).ToArray(), 0, 0));
+        Check(!timeline.Trigger("event", [], 0, (1L << 53) - 4000));
+        var mixer = new MicroMotionMixer("lin", 3, Example<MotionScene>("motion").Intents);
+        try { _ = new MotionPersonality(mixer, [single]); }
+        catch (ArgumentException) { return Task.CompletedTask; }
+        throw new Exception("An unknown ID was accepted by a mixer-bound personality.");
+    }),
+    ("a simulated observer follows the shared motion samples with only gaze and nod enabled", () =>
+    {
+        var scene = Example<MotionScene>("motion");
+        var observer = new SimulatedObserver(scene);
+        Equal(2, scene.Cues.Length);
+        foreach (var cue in scene.Cues) Check(observer.TryOffer(cue, 1000));
+        Check(!observer.TryOffer(Motion("blink", 3, 1000), 1000));
+        Equal(8, scene.Samples.Length);
+        foreach (var sample in scene.Samples)
+        {
+            var observation = observer.Observe(sample.NowMs);
+            Near(sample.Gaze, observation.Gaze);
+            Near(sample.Nod, observation.Nod);
+        }
+        return Task.CompletedTask;
+    }),
+    ("only an authored ID can select a copied preset and one accepted sequence covers every channel", async () =>
+    {
+        var scene = Example<MotionScene>("motion");
+        string[] channels = ["gaze", "nod"];
+        var mixer = new MicroMotionMixer(scene.ActorId, scene.Revision, scene.Intents, channels);
+        channels[0] = "blink";
+        scene.Intents[0].id = "changed";
+        scene.Intents[0].amount = -1;
+        scene.Intents[0].channel = "blink";
+        scene.Intents[0].attackMs = 1;
+        scene.Intents[0] = null!;
+        Check(!mixer.TryOffer(null, 1000));
+        Check(!mixer.TryOffer(Motion("changed", 1, 1000), 1000));
+        Check(!mixer.TryOffer(Motion("LOOK.PIER", 1, 1000), 1000));
+        Check(!mixer.TryOffer(Motion("look.pier", 0, 1000), 1000));
+        Check(!mixer.TryOffer(Motion("look.pier", -1, 1000), 1000));
+        Check(!mixer.TryOffer(Motion("blink", 1, 1000), 1000));
+        Check(!mixer.TryOffer(Motion("look.pier", 1, 1000, actor: "Lin"), 1000));
+        Check(!mixer.TryOffer(Motion("look.pier", 1, 1000, 2), 1000));
+        Check(!mixer.TryOffer(Motion("look.pier", 1, 1000, 4), 1000));
+        Check(!mixer.TryOffer(Motion("look.pier", 1, 1001), 1000));
+        Check(!mixer.TryOffer(Motion("look.pier", 1, 820), 1000));
+        Equal(0, mixer.LastSequence);
+        var accepted = Motion("look.pier", 1, 821);
+        Check(mixer.TryOffer(accepted, 1000));
+        accepted.intentId = "look.inn";
+        accepted.sequence = 99;
+        Check(!mixer.TryOffer(Motion("ack", 1, 1000), 1000));
+        Check(mixer.TryOffer(Motion("ack", 2, 1000), 1000));
+        Equal(2, mixer.LastSequence);
+        Near(0f, mixer.Sample(1000).gaze);
+        Near(0.4f, mixer.Sample(1050).gaze);
+        Near(0.8f, mixer.Sample(1250).gaze);
+        await Reject<JsonException>(() => Task.FromResult(JsonSerializer.Deserialize<MicroMotionCue>(
+            """{"actorId":"lin","revision":3,"sequence":3,"issuedMs":1250,"intentId":"ack","amount":1}""",
+            GameJson.CreateOptions())));
+    }),
+    ("priority applies through release and replacing a motion preserves its instantaneous weight", () =>
+    {
+        var mixer = new MicroMotionMixer("lin", 3, Example<MotionScene>("motion").Intents);
+        Check(mixer.TryOffer(Motion("look.pier", 1, 1000), 1000));
+        Check(mixer.TryOffer(Motion("ack", 2, 1000), 1000));
+        Check(!mixer.TryOffer(Motion("curious", 3, 1050), 1050));
+        Check(mixer.TryOffer(Motion("look.inn", 3, 1050), 1050));
+        Near(0.4f, mixer.Sample(1050).gaze);
+        Near(0.2125f, mixer.Sample(1075).gaze);
+        Near(-0.2f, mixer.Sample(1100).gaze);
+        Near(0.6f, mixer.Sample(1120).nod);
+        Near(-0.8f, mixer.Sample(1150).gaze);
+        Near(-0.4f, mixer.Sample(1450).gaze);
+        Check(!mixer.TryOffer(Motion("curious", 4, 1549), 1549));
+        Check(mixer.TryOffer(Motion("curious", 4, 1550), 1550));
+        Near(0.25f, mixer.Sample(1820).gaze);
+        Check(mixer.TryOffer(Motion("look.pier", 5, 1820), 1820));
+        Near(0.25f, mixer.Sample(1820).gaze);
+        Near(0.525f, mixer.Sample(1870).gaze);
+        Check(mixer.TryOffer(Motion("look.inn", 6, 2220), 2220));
+        Near(0.4f, mixer.Sample(2220).gaze);
+        return Task.CompletedTask;
+    }),
+    ("the local clock never rewinds and a new revision restarts only the accepted sequence", () =>
+    {
+        var catalog = Example<MotionScene>("motion").Intents;
+        var mixer = new MicroMotionMixer("lin", 3, catalog);
+        Check(!mixer.TryOffer(Motion("ack", 1, -1), 0));
+        Check(mixer.TryOffer(Motion("ack", int.MaxValue, 0), 0));
+        Near(0.6f, mixer.Sample(120).nod);
+        Check(!mixer.Reset(3) && !mixer.Reset(2));
+        Equal(int.MaxValue, mixer.LastSequence);
+        Near(0.6f, mixer.Sample(120).nod);
+        Equal(default(MicroMotionFrame), mixer.Sample(300));
+        Equal(default(MicroMotionFrame), mixer.Sample(120));
+        Check(mixer.Reset(4));
+        Equal(4, mixer.Revision);
+        Equal(0, mixer.LastSequence);
+        Check(!mixer.TryOffer(Motion("ack", 1, 299, 4), 299));
+        Check(!mixer.TryOffer(Motion("ack", 1, 300, 3), 300));
+        Check(mixer.TryOffer(Motion("ack", 1, 300, 4), 300));
+        Near(0.6f, mixer.Sample(420).nod);
+        Check(mixer.Reset(5));
+        Equal(default(MicroMotionFrame), mixer.Sample(420));
+        const long maxExact = (1L << 53) - 1;
+        Check(mixer.TryOffer(Motion("blink", 1, maxExact, 5), maxExact));
+        Check(!mixer.TryOffer(Motion("blink", 2, maxExact + 1, 5), maxExact + 1));
+        Equal(1, mixer.LastSequence);
+        return Task.CompletedTask;
+    }),
+    ("invalid motion catalogs are rejected before sampling", () =>
+    {
+        static MicroMotionIntent Preset(string id) => new()
+        {
+            id = id, channel = "shift", amount = -1, attackMs = 1, holdMs = 0, releaseMs = 1,
+            validForMs = 1, priority = 0
+        };
+        static void Invalid(MicroMotionIntent[] intents, string actor = "lin", int revision = 3,
+            string[]? channels = null)
+        {
+            try { _ = new MicroMotionMixer(actor, revision, intents, channels); }
+            catch (ArgumentException) { return; }
+            throw new Exception("Invalid motion catalog was accepted.");
+        }
+        Invalid(null!);
+        Invalid([]);
+        Invalid([null!]);
+        Invalid([Preset("a"), Preset("a")]);
+        Invalid([Preset("a")], actor: "林");
+        Invalid([Preset("a")], revision: -1);
+        Invalid([Preset("a")], channels: ["unlisted"]);
+        Invalid([Preset("a")], channels: ["shift", "shift"]);
+        foreach (string bad in new[] { "", "a/b", "a ", "a\n", "姿态", new string('x', 65) })
+            Invalid([Preset(bad)]);
+        Action<MicroMotionIntent>[] corrupt =
+        [
+            x => x.channel = "Gaze", x => x.channel = "blink", x => x.amount = float.NaN,
+            x => x.amount = float.PositiveInfinity, x => x.amount = float.NegativeInfinity,
+            x => x.amount = -1.01f, x => x.amount = 1.01f,
+            x => x.attackMs = 0, x => x.attackMs = 2001, x => x.holdMs = -1, x => x.holdMs = 4001,
+            x => x.releaseMs = 0, x => x.releaseMs = 2001, x => x.validForMs = 0,
+            x => x.validForMs = 2001, x => x.priority = -1, x => x.priority = 11
+        ];
+        foreach (var change in corrupt)
+        {
+            var preset = Preset("valid.ID_0-1");
+            change(preset);
+            Invalid([preset]);
+        }
+        var many = Enumerable.Range(1, 65).Select(i => Preset("shift." + i)).ToArray();
+        Invalid(many);
+        var edge = new MicroMotionMixer("lin", 3, many[..64]);
+        Check(edge.TryOffer(Motion("shift.64", 1, 0), 0));
+        Near(-1, edge.Sample(1).shift);
+        Near(0, edge.Sample(2).shift);
+        Check(!new MicroMotionMixer("lin", 3, [Preset("a")], []).TryOffer(Motion("a", 1, 0), 0));
+        return Task.CompletedTask;
+    }),
+    ("five concurrent animation channels sample without managed allocations", () =>
+    {
+        var mixer = new MicroMotionMixer("lin", 3, Example<MotionScene>("motion").Intents);
+        string[] ids = ["look.pier", "ack", "blink", "listen", "inhale"];
+        for (int i = 0; i < ids.Length; ++i) Check(mixer.TryOffer(Motion(ids[i], i + 1, 0), 0));
+        Near(1, mixer.Sample(55).blink);
+        Near(0.35f, mixer.Sample(240).shift);
+        Near(0.42f, mixer.Sample(620).breath);
+        Check(mixer.Reset(4));
+        for (int i = 0; i < ids.Length; ++i) Check(mixer.TryOffer(Motion(ids[i], i + 1, 700, 4), 700));
+        float total = 0;
+        long before = GC.GetAllocatedBytesForCurrentThread();
+        for (int i = 0; i < 32768; ++i)
+        {
+            var frame = mixer.Sample(700 + i / 16);
+            total += frame.gaze + frame.nod + frame.blink + frame.shift + frame.breath;
+        }
+        long allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+        Check(total > 0);
+        Equal(0L, allocated);
+        Equal(default(MicroMotionFrame), mixer.Sample(3000));
+        return Task.CompletedTask;
+    }),
     ("control panel fans out five requests and waits for independent checks", async () =>
     {
         int started = 0;
@@ -635,6 +1024,26 @@ foreach (var (name, run) in tests)
 }
 Console.WriteLine($"{tests.Length - failed}/{tests.Length} groups passed");
 return failed == 0 ? 0 : 1;
+
+internal sealed record MotionScene(string ActorId, int Revision, MicroMotionIntent[] Intents,
+    MicroMotionCue[] Cues, MotionSample[] Samples);
+internal sealed record MotionSample(long NowMs, float Gaze, float Nod);
+internal sealed record MotionStyles(MotionStyle[] Styles);
+internal sealed record MotionStyle(string Id, MotionReaction[] Rules);
+
+// A simulated observer has two normalized inputs. It cannot receive model-specified amplitudes.
+internal sealed class SimulatedObserver(MotionScene scene)
+{
+    private readonly MicroMotionMixer _mixer = new(scene.ActorId, scene.Revision, scene.Intents, ["gaze", "nod"]);
+
+    public bool TryOffer(MicroMotionCue cue, long nowMs) => _mixer.TryOffer(cue, nowMs);
+
+    public (float Gaze, float Nod) Observe(long nowMs)
+    {
+        var sample = _mixer.Sample(nowMs);
+        return (sample.gaze, sample.nod);
+    }
+}
 
 internal sealed class TestMedia(Func<MediaPrompt, CancellationToken, Task<string>> run) : IMediaGenerator
 {

@@ -1,0 +1,4 @@
+interface:
+  display_name: "GameCue AI"
+  short_description: "Fit and verify game-specific local AI"
+  default_prompt: "Use $gamecue-integrate to add low-latency local action suggestions and authored answers to my game."

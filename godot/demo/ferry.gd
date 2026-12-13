@@ -15,6 +15,8 @@ var _en := false
 var _title: Label
 var _nameplate: Label
 var _bridge := false
+@export var inn_closed := false
+const Access := preload("res://addons/gamecue_ai/control_access.gd")
 var _copy := {}
 var _mode := 0
 var _modes: Array[Button] = []
@@ -22,6 +24,9 @@ var _guide := preload("res://demo/guide.gd").new()
 var _targets := {}
 var _request := {}
 var _serial := 0
+var _style_button := Button.new()
+var _style_index := 0
+const STYLES := ["reserved", "warm", "recorded"]
 var _frames := preload("res://addons/gamecue_ai/frame_policy.gd").new()
 
 
@@ -33,6 +38,8 @@ func _ready() -> void:
 	for arg in OS.get_cmdline_user_args():
 		if arg in ["--en", "--zh"]:
 			_en = arg == "--en"
+		if arg == "--inn-closed":
+			inn_closed = true
 		if arg.begins_with("--bridge="):
 			var port := int(arg.get_slice("=", 1))
 			if _client.configure_bridge(port, OS.get_environment("GAMEAI_TOKEN")):
@@ -74,6 +81,14 @@ func _ready() -> void:
 		button.pressed.connect(_select.bind(i))
 		modes.add_child(button)
 		_modes.append(button)
+	_style_button.custom_minimum_size = Vector2(153, 38)
+	_style_button.add_theme_font_override("font", _font)
+	_style_button.add_theme_font_size_override("font_size", 15)
+	_style_button.add_theme_color_override("font_color", CREAM)
+	_style_button.add_theme_stylebox_override("normal", _style(Color("72432c"), CREAM))
+	_style_button.add_theme_stylebox_override("hover", _style(Color("875434"), CREAM))
+	_style_button.pressed.connect(_switch_style)
+	modes.add_child(_style_button)
 	for key in ["dock_end", "inn_gate"]:
 		var marker := Marker2D.new()
 		marker.position = Vector2(283 if key == "dock_end" else 51, 259)
@@ -106,6 +121,11 @@ func _check_specialists() -> void:
 		var r := _example("control", english)
 		r.input = "Who runs that hotel?" if english else "别带我去码头"
 		var stop: Dictionary = await _client.specialize(r, "review", 100)
+		if english:
+			r.input = "What's the name of that lodge?"
+			var uncertain: Dictionary = await _client.specialize(r, "auto", 100)
+			ok = ok and uncertain.action == "stop" and not uncertain.requiresConfirmation
+			ok = ok and uncertain.reason == "lowConfidence" and uncertain.review.get("recoveryBlocked", false)
 		r.input = "Walk toward the ferry" if english else "领路到码头"
 		var move: Dictionary = await _client.specialize(r, "fast", 100)
 		var panel: Dictionary = await _client.specialize(r, "review", 100)
@@ -114,6 +134,13 @@ func _check_specialists() -> void:
 		ok = ok and move.choiceId == "pier" and move.requiresConfirmation and votes.size() > 0
 		_select(1)
 		var position_before := _guide.position
+		_style_button.pressed.emit()
+		_style_button.pressed.emit()
+		await get_tree().create_timer(0.14).timeout
+		ok = ok and _guide.get("_clip_id") == "greet" and _guide.get("_signals").nod > 0.1
+		ok = ok and _guide.position == position_before
+		_style_button.pressed.emit()
+		ok = ok and _guide.get("_clip_id") == ""
 		await _ask(r.input)
 		await get_tree().physics_frame
 		ok = ok and _guide.position == position_before and _buttons[0].text in _answer.text
@@ -123,6 +150,13 @@ func _check_specialists() -> void:
 		ok = ok and _guide.position.x > position_before.x
 		_preset(2)
 		ok = ok and _guide.velocity.is_zero_approx()
+		var was_closed := inn_closed
+		inn_closed = true
+		var halted := _guide.position
+		_preset(1)
+		await get_tree().physics_frame
+		ok = ok and _guide.position == halted and ("locked" if english else "落锁") in _answer.text
+		inn_closed = was_closed
 		checks.append([a.routeId, stop.choiceId, move.choiceId, votes])
 	print("GAMECUE_SPECIALISTS " + JSON.stringify({"ok": ok, "checks": checks, "status": _client.bundle_status}))
 	get_tree().quit(0 if ok else 3)
@@ -141,6 +175,11 @@ func _language(english: bool) -> void:
 	_select(_mode)
 
 
+func _switch_style() -> void:
+	_style_index = (_style_index + 1) % STYLES.size()
+	_select(1)
+
+
 func _select(mode: int) -> void:
 	_serial += 1
 	_frames.clear()
@@ -151,6 +190,12 @@ func _select(mode: int) -> void:
 	_matching(mode == 1)
 	_guide.halt()
 	_guide.visible = mode == 1
+	_style_button.visible = mode == 1
+	if mode == 1:
+		_style_button.text = (["Style · Reserved", "Style · Warm", "Style · Recorded"] if _en else ["反应 · 克制", "反应 · 亲切", "反应 · 示范曲线"])[_style_index]
+		_style_button.tooltip_text = "Switch style and replay the greeting" if _en else "切换反应风格，重新播放问候"
+		_guide.set_style(STYLES[_style_index])
+		_guide.react("encounter.traveler", [], _guide.revision)
 	for i in _modes.size():
 		_modes[i].text = ["Talk", "Guide", "Bag"][i] if _en else ["问船", "带路", "行囊"][i]
 		_modes[i].add_theme_stylebox_override("normal", _style(INK if i == mode else Color("49675f"), CREAM if i == mode else Color("57756f")))
@@ -192,6 +237,24 @@ func _matching(guide: bool) -> void:
 		_client.min_margin = 0.10
 
 
+func _access(_id: String, target: String) -> String:
+	if inn_closed and target == "inn_gate":
+		return "inn.locked"
+	var destination: Variant = _targets.get(target)
+	if not is_instance_valid(destination) or not destination.is_inside_tree() or destination.is_queued_for_deletion():
+		return "unavailable"
+	return ""
+
+
+func _blocked(reason: String) -> void:
+	_guide.halt()
+	_status.text = "Blocked" if _en else "暂时过不去"
+	if reason == "inn.locked":
+		_answer.text = "The inn is locked for the night. We'll have to wait here." if _en else "客栈已经落锁了。咱先在这儿等一等。"
+	else:
+		_answer.text = "That path is closed." if _en else "这条路现在走不通。"
+
+
 func _preset(index: int) -> void:
 	if _mode == 1:
 		_frames.clear()
@@ -200,6 +263,11 @@ func _preset(index: int) -> void:
 			_client.cancel_current()
 			_unlock()
 		var option: Dictionary = _request.options[index]
+		if option.action not in ["stop", "idle"]:
+			var denied := _access(option.id, option.targetId)
+			if not denied.is_empty():
+				_blocked(denied)
+				return
 		_guide.apply_decision({"actorId": _guide.actor_id, "revision": _guide.halt(),
 			"action": option.action, "targetId": option.get("targetId"), "pace": option.get("pace", 0)}, _targets)
 		_answer.text = _buttons[index].text
@@ -313,6 +381,7 @@ func _ask(question: String) -> void:
 	var serial := _serial
 	if _mode > 0:
 		_status.text = "Checking…" if _en else "正在判断…"
+		var issued_ms := Time.get_ticks_msec()
 		var request := _request.duplicate(true)
 		request.input = question
 		var result: Dictionary
@@ -327,7 +396,7 @@ func _ask(question: String) -> void:
 			result = await _client.search(request, "intent")
 		if serial != _serial or not is_inside_tree():
 			return
-		_display_result(result)
+		_display_result(result, issued_ms, request)
 		_unlock()
 		return
 	_status.text = "Waiting for Cen…" if _en else "等阿岑回话……"
@@ -355,7 +424,7 @@ func _ask(question: String) -> void:
 	_unlock()
 
 
-func _display_result(result: Dictionary) -> void:
+func _display_result(result: Dictionary, issued_ms := -1, snapshot := {}) -> void:
 	if result.is_empty():
 		_status.text = "Invalid or cancelled" if _en else "请求无效或已取消"
 		return
@@ -364,9 +433,19 @@ func _display_result(result: Dictionary) -> void:
 		if result.actorId != _guide.actor_id or result.revision != _guide.revision:
 			return
 		if result.action not in ["idle", "stop"]:
+			var world: Dictionary = (_request if snapshot.is_empty() else snapshot).duplicate(true)
+			world.revision = _guide.revision
+			var state := Access.assess(world, result, _access)
+			if state.get("state") == "blocked":
+				_blocked(state.blockReasonId)
+				return
+			if state.get("state") != "preview":
+				return
 			# Only a new manual button event can move Lin. Never replay an old prediction.
 			for i in _request.options.size():
 				if _request.options[i].id == result.choiceId:
+					if issued_ms >= 0 and Time.get_ticks_msec() - issued_ms < 180:
+						_guide.react("thought.route", [result.choiceId], result.revision)
 					var name_of_action: String = _buttons[i].text
 					_answer.text = ("Suggested: %s. Press the matching button to go." if _en else "建议「%s」。点击下方同名按钮出发。") % name_of_action
 					source = "Preview" if _en else "待确认"

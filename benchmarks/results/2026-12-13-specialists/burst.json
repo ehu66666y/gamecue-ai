@@ -1,0 +1,200 @@
+{
+  "format": 1,
+  "profileSha256": "3b261f0d0d95a1d1a1af67204a261633f7941593c1507ab285ff82903848fec2",
+  "bundleSha256": "167b18f68ebdb387d1d9615b3475ff27b42a3c2d20376fc5e29059b6d4a9ed02",
+  "scripts": {
+    "bundle.gd": "2e75e464438a61dd737914a2aa277d2e0a805baf3544030eb477afbfa83f5ecb",
+    "client.gd": "a305a9abbf23c327972477d496931df5e73c4b2e92a3252ea4987f5b434794d4",
+    "control_checks.gd": "425bb84756cb6a9f2359bf51be30cc8c96343de4c4a4f0018e8ec82245d7bf90",
+    "frame_policy.gd": "23d1ddd495d690e7b3da0cad7ae4821af7cbab2bc0f7299d0e12571a597b078d",
+    "plugin.gd": "9407b74021c03aadc21ccfab9c29e454724eb8e51611939d53c8df9a28c60fdd",
+    "requests.gd": "4f7ffaea2b77e9446cc6e7d613efafd3fc5e9d28a06d292562276eb746f690bb",
+    "rules.gd": "cfd15c11c5e1a1b00665a6741cae528976c08c2f98fdb59919cce1ec9f7265fc",
+    "specialists.gd": "0578fde960d5a98cfefe8126eac0f44d0e70752bdb1d3de69d4685f4ec001f2c",
+    "burst.gd": "50b4c7fa26df4679a69db090dc94348c632d5cb0b33b2d1273f44f2840576e18"
+  },
+  "fixtures": {
+    "control.en.json": "dc5ddbb443108455300ddc8fc1f258d6032d155d561f40f3a1ce8bcaf73db557",
+    "ferry.en.json": "3766fc197969a5a6c5c7c813b90586e40583c89b1236da7cae4131c1ba074c0a"
+  },
+  "engine": "4.8-stable (official)",
+  "rawSha256": "93995ee7e80efa61f7aa7d2a587ff1c7d61ad5f00f3e1ed5eac8f849ef3fb926",
+  "records": [
+    {
+      "fpsCap": 60,
+      "test": "serial",
+      "budgetMs": 100,
+      "batches": 20,
+      "calls": 160,
+      "complete": 20,
+      "correct": 160,
+      "invalid": 0,
+      "timeouts": 0,
+      "lateActive": 0,
+      "cacheHits": 0,
+      "workerReports": 160,
+      "shared": 0,
+      "authored": 0,
+      "reasons": {
+        "ok": 160
+      },
+      "medianUs": 133347.5,
+      "p95Us": 133374,
+      "medianFrames": 8.0
+    },
+    {
+      "fpsCap": 60,
+      "test": "shared",
+      "budgetMs": 100,
+      "batches": 20,
+      "calls": 160,
+      "complete": 20,
+      "correct": 160,
+      "invalid": 0,
+      "timeouts": 0,
+      "lateActive": 0,
+      "cacheHits": 0,
+      "workerReports": 20,
+      "shared": 140,
+      "authored": 0,
+      "reasons": {
+        "ok": 160
+      },
+      "medianUs": 16514.5,
+      "p95Us": 16781,
+      "medianFrames": 1.0
+    },
+    {
+      "fpsCap": 60,
+      "test": "unbound",
+      "budgetMs": 100,
+      "batches": 20,
+      "calls": 20,
+      "complete": 20,
+      "correct": 20,
+      "invalid": 0,
+      "timeouts": 0,
+      "lateActive": 0,
+      "cacheHits": 0,
+      "workerReports": 20,
+      "shared": 0,
+      "authored": 0,
+      "reasons": {
+        "ok": 20
+      },
+      "medianUs": 16409.5,
+      "p95Us": 16461,
+      "medianFrames": 1.0
+    },
+    {
+      "fpsCap": 60,
+      "test": "authored",
+      "budgetMs": 100,
+      "batches": 20,
+      "calls": 20,
+      "complete": 20,
+      "correct": 20,
+      "invalid": 0,
+      "timeouts": 0,
+      "lateActive": 0,
+      "cacheHits": 0,
+      "workerReports": 0,
+      "shared": 0,
+      "authored": 20,
+      "reasons": {
+        "authored": 20
+      },
+      "medianUs": 49.0,
+      "p95Us": 61,
+      "medianFrames": 0.0
+    },
+    {
+      "fpsCap": 120,
+      "test": "serial",
+      "budgetMs": 100,
+      "batches": 20,
+      "calls": 160,
+      "complete": 20,
+      "correct": 160,
+      "invalid": 0,
+      "timeouts": 0,
+      "lateActive": 0,
+      "cacheHits": 0,
+      "workerReports": 160,
+      "shared": 0,
+      "authored": 0,
+      "reasons": {
+        "ok": 160
+      },
+      "medianUs": 66684.0,
+      "p95Us": 66692,
+      "medianFrames": 8.0
+    },
+    {
+      "fpsCap": 120,
+      "test": "shared",
+      "budgetMs": 100,
+      "batches": 20,
+      "calls": 160,
+      "complete": 20,
+      "correct": 160,
+      "invalid": 0,
+      "timeouts": 0,
+      "lateActive": 0,
+      "cacheHits": 0,
+      "workerReports": 20,
+      "shared": 140,
+      "authored": 0,
+      "reasons": {
+        "ok": 160
+      },
+      "medianUs": 8422.0,
+      "p95Us": 8508,
+      "medianFrames": 1.0
+    },
+    {
+      "fpsCap": 120,
+      "test": "unbound",
+      "budgetMs": 100,
+      "batches": 20,
+      "calls": 20,
+      "complete": 20,
+      "correct": 20,
+      "invalid": 0,
+      "timeouts": 0,
+      "lateActive": 0,
+      "cacheHits": 0,
+      "workerReports": 20,
+      "shared": 0,
+      "authored": 0,
+      "reasons": {
+        "ok": 20
+      },
+      "medianUs": 8354.5,
+      "p95Us": 8360,
+      "medianFrames": 1.0
+    },
+    {
+      "fpsCap": 120,
+      "test": "authored",
+      "budgetMs": 100,
+      "batches": 20,
+      "calls": 20,
+      "complete": 20,
+      "correct": 20,
+      "invalid": 0,
+      "timeouts": 0,
+      "lateActive": 0,
+      "cacheHits": 0,
+      "workerReports": 0,
+      "shared": 0,
+      "authored": 20,
+      "reasons": {
+        "authored": 20
+      },
+      "medianUs": 63.5,
+      "p95Us": 89,
+      "medianFrames": 0.0
+    }
+  ]
+}

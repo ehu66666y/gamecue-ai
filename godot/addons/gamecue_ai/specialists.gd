@@ -136,7 +136,14 @@ func _batch(text: String, order: String, expiry: int) -> Array:
 			slots.append(int(digit))
 		result = encoder.call(text, slots, expiry)
 	elif encoder.is_null() and ClassDB.class_exists("GameCueNative"):
-		var raw: String = ClassDB.class_call_static("GameCueNative", "dispatch", "panel", text, order)
+		var raw: String
+		if ClassDB.class_call_static("GameCueNative", "dispatch", "panel_deadline") == "1":
+			var left := expiry - Time.get_ticks_usec()
+			if left <= 0:
+				return []
+			raw = ClassDB.class_call_static("GameCueNative", "dispatch", "panel", text, order, str(left))
+		else:
+			raw = ClassDB.class_call_static("GameCueNative", "dispatch", "panel", text, order)
 		if raw.is_empty():
 			return []
 		result = JSON.parse_string(raw)
@@ -189,7 +196,7 @@ func _predict(job: Dictionary) -> Dictionary:
 			return {"reason": "budget", "votes": votes, "checks": checks}
 		var rows := _batch(job.input, batch, expiry)
 		if rows.is_empty():
-			return {"reason": "backendError"}
+			return {"reason": "timeout" if Time.get_ticks_usec() >= expiry else "backendError"}
 		var active := batch
 		batch = ""
 		for j in rows.size():

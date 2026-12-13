@@ -1,5 +1,7 @@
 """Stage a copy of the Godot demo, embed a verified model pack, then export a portable game."""
 import argparse
+import hashlib
+import json
 from pathlib import Path
 import shutil
 import subprocess
@@ -25,7 +27,38 @@ def run_engine(engine, project, *args):
                                      + log.splitlines()[-5:]))
 
 
-def export(engine, vendor, runtime, output, tier, storage, chat, intent, licenses, threads):
+def import_specialists(kit, destination, threads=None):
+    root = kit / "gamecue"
+    manifest = json.loads((root / "bundle.json").read_text("utf-8"))
+    if manifest.get("storage") != "packed" or manifest.get("runtime") != "llama.cpp" or "generate" in manifest:
+        raise ValueError("Expected a packed specialist kit.")
+    profile = manifest["profile"]
+    peers = profile["peers"]
+    if len(peers) > 4:
+        raise ValueError("Too many peer encoders.")
+    destination.mkdir()
+    for i, entry in enumerate([manifest["intent"], *peers, profile]):
+        name = "profile.json" if entry is profile else ("intent.gguf" if not i else f"peer{i}.gguf")
+        if entry is not profile and entry["file"] != name:
+            raise ValueError("Unexpected fitted model name.")
+        source = root / name
+        if source.is_symlink() or source.stat().st_size != entry["bytes"]:
+            raise ValueError(f"Wrong size or link for {name}")
+        with source.open("rb") as data:
+            if hashlib.file_digest(data, "sha256").hexdigest() != entry["sha256"]:
+                raise ValueError(f"Digest mismatch for {name}")
+        shutil.copyfile(source, destination / name)
+    if threads is None:
+        shutil.copyfile(root / "bundle.json", destination / "bundle.json")
+    else:
+        if type(threads) is not int or not 1 <= threads <= 8:
+            raise ValueError("Choose one to eight threads per encoder.")
+        manifest["threads"] = threads
+        (destination / "bundle.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n")
+    return manifest
+
+
+def export(engine, vendor, runtime, output, tier, storage, chat, intent, licenses, threads, fit_kit=None):
     if output.exists():
         raise FileExistsError("Use a new destination. Player builds are never overwritten.")
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -92,7 +125,10 @@ def export(engine, vendor, runtime, output, tier, storage, chat, intent, license
                 if path and path.name in (QWEN, BGE):
                     shutil.copyfile(vendor / "licenses" / (name + "-LICENSE.txt"), notices / (name + ".txt"))
             bundle_dir = (game if storage == "sidecar" else project) / "gamecue"
-            manifest = create(bundle_dir, chat=chat, intent=intent, storage=storage, threads=threads)
+            if fit_kit:
+                manifest = import_specialists(fit_kit, bundle_dir, threads)
+            else:
+                manifest = create(bundle_dir, chat=chat, intent=intent, storage=storage, threads=threads)
             if storage == "sidecar":
                 (project / "gamecue").mkdir()
                 shutil.copyfile(bundle_dir / "bundle.json", project / "gamecue/bundle.json")
@@ -104,6 +140,7 @@ def export(engine, vendor, runtime, output, tier, storage, chat, intent, license
             raise RuntimeError("Missing game binary or native adapter.")
         if tier != "offline" and storage == "packed":
             payload_size = sum(m.get("bytes", 0) for m in manifest.values() if isinstance(m, dict))
+            payload_size += sum(p["bytes"] for p in manifest.get("profile", {}).get("peers", []))
             if target.stat().st_size <= payload_size:
                 raise RuntimeError("Embedded payload is incomplete.")
         shutil.copyfile(ROOT / "native/PLAYER.txt", game / "Play - 开始游戏.txt")
@@ -122,10 +159,20 @@ if __name__ == "__main__":
     parser.add_argument("--chat", type=Path)
     parser.add_argument("--intent", type=Path)
     parser.add_argument("--licenses", type=Path)
-    parser.add_argument("--threads", type=int, default=4)
+    parser.add_argument("--fit-kit", type=Path, help="Pack the fitted intent encoders and task profile.")
+    parser.add_argument("--threads", type=int, choices=range(1, 9),
+                        help="Per encoder. Defaults to 1 for fitted kits and 4 for legacy bundles.")
     args = parser.parse_args()
+    if args.threads is None:
+        args.threads = 1 if args.fit_kit else 4
     args.engine = args.engine.resolve(strict=True)
     args.output, args.vendor = args.output.resolve(), args.vendor.resolve()
     args.chat = (args.chat or args.vendor / QWEN) if args.tier == "generate" else None
     args.intent = (args.intent or args.vendor / BGE) if args.tier != "offline" else None
+    if args.fit_kit:
+        if args.tier != "intent" or args.storage != "packed" or not args.licenses or not any(
+                p.is_file() for p in args.licenses.rglob("*")):
+            parser.error("--fit-kit needs --tier intent, packed storage and --licenses for the fitted models.")
+        args.intent = None
+        args.runtime = args.fit_kit / "addons/gamecue_ai/native"
     export(**vars(args))

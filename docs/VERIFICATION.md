@@ -1,5 +1,14 @@
 # Verification record / 验收记录
 
+## 0.4.0 · Local preview / 本地预览 · 2026-12-13
+
+- .NET Release build had no warnings or errors. 48 managed test groups, 15 integration tests and five bundle tests passed. Unity 2022.3 compilation and Mono managed checks passed. Unity Editor play mode was not exercised.
+- Godot 4.8 headless passed 236 checks across eight groups. Separately, the [night replay](../benchmarks/SPECIALISTS.md#runtime-follow-up--运行时复测) checked 72 recorded suggestions. A locked door retained its identity. The demo rechecks access at confirmation.
+- Python checks passed for fitting (7), motion (6), Windows CPU limits (3) and reference packaging (8). The transfer protocol still verifies 33 frozen inputs. [Resource data](../benchmarks/RESOURCES.md) includes failures.
+- Windows x64 Full and Fitted Kit passed fresh extraction checks with local BGE encoders. The player tested bilingual requests, same-vector fallback, blocked inn, manual movement and recorded gestures. The kit ran in a blank project and the included scene.
+
+这是开发机上的本地预览。玩家端 CPU 推理，显卡仅用于开发期训练。尚未验收手机、Unity 编辑器实玩、真实机器人或开放环境交互。现有示范动作数据为人工构造的曲线。[三版规划与十二项架构评审](INTERACTION-ROADMAP.md)中的后续功能均待验证。
+
 ## [0.3.0 · Release / 正式版](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.3.0) · 2026-12-13
 
 The three Windows x64 ZIPs match the hashes in the [benchmark archive](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.3.0/GameCueAI-benchmarks-0.3.0.zip). All were tested after fresh extraction. The media contract used deterministic in-process and loopback providers. These tests did not run image or video generation models, a phone build or a Unity editor play session.

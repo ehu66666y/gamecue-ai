@@ -1,5 +1,14 @@
 # 更新记录
 
+## 0.4.0 · In development / 开发中
+
+- Train int8 task heads on frozen embeddings, compare compatible GGUF quantizations and export an offline Godot kit. Hosts can also supply vectors or 1–5 independent async C# generators.
+- Separate authored answers from action proposals. The guide now waits for manual confirmation. Measure harmful reviews, false positives, misses and callback deadlines.
+- 同一套流程支持不同编码器、外部向量和按场景训练。新增 Harness 批量调用、Agent Skill、帧预算测试和固定模型验收协议。参考模型原始权重保留在本机。
+
+- Fit shared movement curves from CSV. Godot and Unity can play clips, layer small offsets or receive events with their own timing. Added a closed-inn check at preview and confirmation.
+- 自动复核不能再用同一向量把停步改成移动。增加原生运行时限、角色反应与动作导入、CPU 配额和 CUDA 训练记录，以及带权重的 Windows 参考包和可编辑 Godot 工程。动态物体与执行回执仍在评审。
+
 ## [0.3.0](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.3.0) · 2026-12-13
 
 - NPC control with a game-owned action table, revision checks, immediate stop phrases and bilingual regression cases. 角色控制加入允许动作表、过期检查、停步词和中英文发版测试。

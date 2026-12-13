@@ -1,0 +1,56 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "modelSha256": "a4caa9d1fc30879f34c10fbb6ea5b573cf92e41f8e3efdaaf64d400d58b5c7b6",
+  "batchSha256": "43b788ac3dd596b10803eed226cfb251dab4ddce19320fd6c5aca0853b5cbfa6",
+  "warmupNs": 1973144400,
+  "steps": 480,
+  "block": 4,
+  "units": [
+    "activeNs",
+    "yieldNs",
+    "eventUs"
+  ],
+  "rawSha256": "66ccc15da436b32ad93030e6474a5495a87e91f185eaf3d6b81726fdbbdf09ca",
+  "records": [
+    {
+      "targetDuty": 1.0,
+      "measuredDuty": 0.99841,
+      "allocatorMiB": 4096,
+      "peakReserved": 69206016,
+      "eventsMs": 251.12,
+      "pacedMs": 255.537,
+      "totalMs": 258.849
+    },
+    {
+      "targetDuty": 0.5,
+      "measuredDuty": 0.4714,
+      "allocatorMiB": 2048,
+      "peakReserved": 69206016,
+      "eventsMs": 255.531,
+      "pacedMs": 571.845,
+      "totalMs": 575.305
+    },
+    {
+      "targetDuty": 0.25,
+      "measuredDuty": 0.24243,
+      "allocatorMiB": 1024,
+      "peakReserved": 69206016,
+      "eventsMs": 257.387,
+      "pacedMs": 1124.465,
+      "totalMs": 1127.655
+    },
+    {
+      "targetDuty": 0.125,
+      "measuredDuty": 0.1232,
+      "allocatorMiB": 512,
+      "peakReserved": 69206016,
+      "eventsMs": 258.767,
+      "pacedMs": 2241.551,
+      "totalMs": 2244.946
+    }
+  ],
+  "uniqueHeads": 1,
+  "uniqueMetrics": 1
+}

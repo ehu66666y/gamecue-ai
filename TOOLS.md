@@ -1,6 +1,10 @@
 # GameCue AI · Developer tools / 本地工具包
 
-## 0.3.0 · Try it without a model / 无模型试用
+## 0.4.0 preview · Try it without a model / 无模型试用
+
+This archive contains the .NET CLI, bridge and SDK. For scene training use the separate Fit archive. The Windows Full player runs without these developer tools.
+
+本包包含 .NET 命令行、桥接与 SDK。训练场景分类器使用单独的 Fit 开发包。Windows Full 玩家包无需安装这些工具。
 
 ```powershell
 dotnet cli/GameAI.Cli.dll control godot/data/edge/control.json

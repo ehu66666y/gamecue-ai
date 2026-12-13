@@ -1,5 +1,11 @@
 # GameCue AI for Godot
 
+## 0.4 · Fitted specialists / 场景特化
+
+Use one `preload("res://addons/gamecue_ai/frame_policy.gd").new()` per scene. Call `await policy.suggest(GameCueAI, request)` with a fitted kit. It returns a proposed action or an authored answer. Call `policy.clear()` and `GameCueAI.cancel_current()` when leaving the scene. See the source guide at `docs/SPECIALIZATION.md`.
+
+每个场景单独创建策略对象。收到建议先检查角色、场景版本和目标，再由游戏确认。调用 `GameCueAI.specialize(request, "review", 34)` 可强制复核，预算单位为毫秒。
+
 ## 0.3.0 · Guide, Bag and local assets / 带路、行囊和素材
 
 Use `res://gamecue_examples/edge/` from the addon ZIP or `res://data/edge/` in the demo. Use a separate request for each event. [API guide / 接口示例](https://github.com/ehu66666y/gamecue-ai/blob/main/docs/CONTROL-MEDIA.md)

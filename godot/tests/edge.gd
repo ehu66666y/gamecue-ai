@@ -31,6 +31,9 @@ func _run() -> void:
 		await _local()
 		await _scene()
 		await _specialists()
+		_motion()
+		_timeline()
+		_clips()
 	else:
 		check(client.configure_bridge(int(args[0]), OS.get_environment("GAMEAI_TOKEN")), "Connect with token")
 		var route: Dictionary = await client.decide_control(example("control"))
@@ -150,6 +153,22 @@ func _scene() -> void:
 	var sent := published
 	await ferry.call("_ask", "带我上船")
 	check(sent == published and guide.position == stopped, "Legacy preview cannot notify an execution listener")
+	ferry.get("_style_button").pressed.emit()
+	ferry.get("_style_button").pressed.emit()
+	await create_timer(0.15).timeout
+	check(guide.get("_clip_id") == "greet" and guide.get("_signals").nod > 0.1 and guide.position == stopped,
+		"Replay the imported greeting without consuming movement")
+	buttons[2].pressed.emit()
+	check(guide.get("_clip_id") == "" and guide.get("_signals").nod == 0, "Stop clears recorded offsets")
+	ferry.get("_style_button").pressed.emit()
+	var pose_revision: int = guide.revision
+	check(guide.suggest_motion("look.pier", pose_revision, Time.get_ticks_msec()), "Offer a cosmetic layer")
+	await create_timer(0.065).timeout
+	check(guide.get("_signals").gaze > 0.0 and guide.position == stopped and guide.revision == pose_revision,
+		"Animated gaze cannot move the body or consume the guide revision")
+	guide.halt()
+	check(guide.get("_signals").gaze == 0.0 and not guide.suggest_motion("ack", pose_revision, Time.get_ticks_msec()),
+		"Manual stop clears cosmetic state and rejects stale offers")
 	r.revision = guide.halt()
 	var reply: Dictionary = await client.preview_control(r, "intent")
 	check(reply.requiresConfirmation and not guide.apply_decision(reply, ferry.get("_targets")), "Reject unconfirmed preview")
@@ -161,6 +180,21 @@ func _scene() -> void:
 	check(guide.position == stopped and "建议" in ferry.get("_answer").text, "Preview never starts movement")
 	guide.halt()
 	check(not guide.apply_decision(reply, ferry.get("_targets")), "Ignore stale revision")
+	var inn: Dictionary = r.duplicate(true)
+	inn.revision = guide.halt()
+	var suggestion := {"id": inn.id, "actorId": inn.actorId, "revision": inn.revision,
+		"action": "run", "targetId": "inn_gate", "choiceId": "shore", "reason": "ok", "elapsedMs": 1}
+	ferry.call("_display_result", suggestion, -1, inn)
+	check("建议" in ferry.get("_answer").text, "Reachable destination may be previewed")
+	ferry.inn_closed = true
+	buttons[1].pressed.emit()
+	await physics_frame
+	check("落锁" in ferry.get("_answer").text and guide.position == stopped, "Recheck availability at confirmation")
+	suggestion.revision = guide.revision
+	inn.revision = guide.revision
+	ferry.call("_display_result", suggestion, -1, inn)
+	check("落锁" in ferry.get("_answer").text and guide.position == stopped, "Explain blocked target without rerouting")
+	ferry.inn_closed = false
 	var leader := Marker2D.new()
 	leader.position = Vector2(300, 259)
 	ferry.add_child(leader)
@@ -190,6 +224,99 @@ func _scene() -> void:
 	check("Lantern" in ferry.get("_answer").text, "Language switch keeps bag mode")
 	ferry.queue_free()
 	await process_frame
+
+
+func _motion() -> void:
+	var mixer := preload("res://addons/gamecue_ai/micro_motion.gd").new()
+	var data := example("motion")
+	var intents: Array = data.intents
+	check(not mixer.configure("lin", 3, intents, ["gaze", "gaze"]), "No duplicate capability")
+	check(not mixer.configure("lin", 3, intents, ["unknown"]), "No unsupported capability")
+	var broken := intents.duplicate(true)
+	broken[4].amount = -0.2
+	check(not mixer.configure("lin", 3, broken), "Blink is unsigned")
+	check(mixer.configure(data.actorId, int(data.revision), intents, ["gaze", "nod"]), "Cosmetic receiver")
+	intents[0].amount = -1.0
+	for cue in data.cues:
+		check(mixer.try_offer(cue, 1000), "Accepted local intent")
+		check(not mixer.try_offer(cue, 1000), "No replay")
+	for point in data.samples:
+		var frame: Dictionary = mixer.sample(int(point.nowMs))
+		check(absf(frame.gaze - point.gaze) < 0.00001 and absf(frame.nod - point.nod) < 0.00001,
+			"Shared C# and Godot envelope at " + str(point.nowMs))
+	check(mixer.sample(1110).gaze == 0.0, "No time reversal")
+	var msg := {"actorId": "lin", "revision": 3, "sequence": 3, "issuedMs": 1600, "intentId": "inhale"}
+	check(not mixer.try_offer(msg, 1600), "Unsupported channel")
+	msg.intentId = "look.pier"
+	check(not mixer.try_offer(msg, 1780), "Freshness boundary")
+	msg.issuedMs = 1800
+	check(not mixer.try_offer(msg, 1799), "Future event")
+	check(mixer.try_offer(msg, 1800), "Failed offers do not advance sequence")
+	msg.sequence = 4
+	msg.intentId = "curious"
+	check(not mixer.try_offer(msg, 1850), "Priority protects active lane")
+	msg.intentId = "look.inn"
+	check(mixer.try_offer(msg, 1850) and is_equal_approx(mixer.sample(1850).gaze, 0.4),
+		"Equal priority starts from current offset")
+	check(not mixer.reset(3) and mixer.reset(4) and not mixer.try_offer(msg, 1900), "Revision invalidation")
+	check(mixer.sample(1900).gaze == 0.0, "Reset to neutral")
+
+
+func _timeline() -> void:
+	var library := example("personality")
+	for style in library.styles:
+		var line := preload("res://addons/gamecue_ai/motion_timeline.gd").new()
+		var received := []
+		line.due.connect(func(cue): received.append(cue))
+		check(line.configure("lin", 3, style.rules), "Load " + style.id)
+		check(not line.trigger("thought.route", ["pier"], 2, 0), "Drop stale style")
+		check(line.trigger("thought.route", ["pier"], 3, 0) and line.tick(0) == 1, "Immediate cue")
+		line.tick(225)
+		var expected: Array = {"reserved": ["look.pier", "listen"], "warm": ["look.pier", "ack"],
+			"recorded": ["look.pier"]}[style.id]
+		check(received.map(func(c): return c.intentId) == expected, "Style controls the reaction")
+	for policy in ["replace", "queue", "ignore", "replay"]:
+		var line := preload("res://addons/gamecue_ai/motion_timeline.gd").new()
+		var received := []
+		line.due.connect(func(cue): received.append(cue))
+		var rule := {"eventId": "visitor", "require": ["near"], "exclude": ["busy"], "repeat": policy,
+			"beats": [{"intentId": "custom.clip", "delayMs": 25}]}
+		check(line.configure("actor", 0, [rule]), "Developer-defined event adapter")
+		check(not line.trigger("visitor", ["near", "busy"], 0, 10), "Excluded context")
+		check(line.trigger("visitor", ["near"], 0, 10), "First trigger")
+		check(line.trigger("visitor", ["near"], 0, 20) == (policy != "ignore"), "Repeat " + policy)
+		var expected: Array = {"replace": [45], "queue": [35, 61], "ignore": [35], "replay": [35, 45]}[policy]
+		check(line.tick(70) == expected.size() and received.map(func(c): return c.issuedMs) == expected, "Due order")
+		check(line.trigger("visitor", ["near"], 0, 71) and line.reset(1) and line.tick(100) == 0, "Clear delayed events")
+	var bounded := preload("res://addons/gamecue_ai/motion_timeline.gd").new()
+	var packs := []
+	packs.resize(8)
+	packs.fill({"intentId": "any"})
+	bounded.configure("a", 1, [{"eventId":"x", "repeat":"replay", "beats":packs}])
+	for i in 4:
+		bounded.trigger("x", [], 1, 0)
+	check(not bounded.trigger("x", [], 1, 0) and bounded.tick(0) == 32, "No partial overflow")
+	var reentrant := preload("res://addons/gamecue_ai/motion_timeline.gd").new()
+	reentrant.configure("a", 0, [{"eventId": "x", "beats": packs}])
+	reentrant.due.connect(func(_cue): reentrant.reset(1), CONNECT_ONE_SHOT)
+	reentrant.trigger("x", null, 0, 0)
+	check(reentrant.tick(0) == 1 and reentrant.tick(1) == 0, "Reset during callback")
+
+
+func _clips() -> void:
+	var bank := preload("res://addons/gamecue_ai/motion_clips.gd").new()
+	var pack := example("clips")
+	check(bank.load_pack(pack) and bank.duration_ms("greet") == 600, "Import local curve library")
+	for track in pack.clips[0].channels:
+		for key in track.keys:
+			check(absf(bank.sample("greet", track.name, key.ms) - key.value) < 0.00001, "Reconstruct stored key")
+		var a: Dictionary = track.keys[0]
+		var b: Dictionary = track.keys[1]
+		var halfway := float(bank.sample("greet", track.name, 0.5 * b.ms))
+		check(absf(halfway - (a.value + b.value) * 0.5) < 0.00001, "Interpolate between samples")
+	check(bank.sample("greet", "other", 0) == null and bank.sample("greet", "nod", 601) == null, "Missing sample")
+	pack.clips[0].channels[0].keys[1].ms = 0
+	check(not bank.load_pack(pack) and bank.duration_ms("greet") == 600, "Reject invalid library atomically")
 
 
 class FixtureEncoder extends RefCounted:

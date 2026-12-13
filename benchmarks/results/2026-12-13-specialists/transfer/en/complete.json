@@ -1,0 +1,16 @@
+{
+  "model": "f0b2fef971e8366438bfd2d9aefea1b0115919389448806d290237f638bae999",
+  "environment": {
+    "engine": "ed6b4ff9746751385a42427bc2000307002a220d3672a9aed9c0fea44669527e",
+    "runtime": "a9861bcc58c3e29cb9afec430b0ef0a45848cdce628dfb218a2f4805ebf9cd2b",
+    "quantizer": "cc19b8ac29f22a6ef27085bd9a7a1928ad524483752716de09840d668ce7b00c",
+    "lock": "d83ab0d5d93499e579fe759a3f3ae6527d7eed1f2fcbf7ac54bd6f86a497e6b4"
+  },
+  "files": {
+    "frame/decisions.csv": "f91c77c6ea0d504739f8096a1ffef156f55344959f5edcd1fefbab710d7d07cd",
+    "frame/evaluation.json": "eea9ee7f97cdc39efdb00af50986bf377488725b775f3c154460f6a1beb8c49e",
+    "frame/training.json": "8b6d6b980040f89537a0b82a11c4f3d80fd4615353e13d210af64288cd9e5c38",
+    "relaxed/decisions.csv": "a41649c816ca74da40f991687a098431c5c657aa9dc5649c01bdc7a8eb4287d5",
+    "relaxed/evaluation.json": "0a542c590fd69945610abe6862ce09876be215cb0ca7d1abffbd678d53f1bc89"
+  }
+}

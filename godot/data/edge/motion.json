@@ -1,0 +1,134 @@
+{
+  "actorId": "lin",
+  "revision": 3,
+  "intents": [
+    {
+      "id": "look.pier",
+      "channel": "gaze",
+      "amount": 0.8,
+      "attackMs": 100,
+      "holdMs": 200,
+      "releaseMs": 200,
+      "validForMs": 180,
+      "priority": 4
+    },
+    {
+      "id": "look.inn",
+      "channel": "gaze",
+      "amount": -0.8,
+      "attackMs": 100,
+      "holdMs": 200,
+      "releaseMs": 200,
+      "validForMs": 180,
+      "priority": 4
+    },
+    {
+      "id": "ack",
+      "channel": "nod",
+      "amount": 0.6,
+      "attackMs": 120,
+      "holdMs": 20,
+      "releaseMs": 160,
+      "validForMs": 150,
+      "priority": 3
+    },
+    {
+      "id": "listen",
+      "channel": "shift",
+      "amount": 0.35,
+      "attackMs": 240,
+      "holdMs": 200,
+      "releaseMs": 350,
+      "validForMs": 350,
+      "priority": 1
+    },
+    {
+      "id": "blink",
+      "channel": "blink",
+      "amount": 1,
+      "attackMs": 55,
+      "holdMs": 14,
+      "releaseMs": 85,
+      "validForMs": 120,
+      "priority": 1
+    },
+    {
+      "id": "inhale",
+      "channel": "breath",
+      "amount": 0.42,
+      "attackMs": 620,
+      "holdMs": 60,
+      "releaseMs": 920,
+      "validForMs": 600,
+      "priority": 1
+    },
+    {
+      "id": "curious",
+      "channel": "gaze",
+      "amount": 0.25,
+      "attackMs": 270,
+      "holdMs": 240,
+      "releaseMs": 350,
+      "validForMs": 400,
+      "priority": 1
+    }
+  ],
+  "cues": [
+    {
+      "actorId": "lin",
+      "revision": 3,
+      "intentId": "look.pier",
+      "sequence": 1,
+      "issuedMs": 1000
+    },
+    {
+      "actorId": "lin",
+      "revision": 3,
+      "intentId": "ack",
+      "sequence": 2,
+      "issuedMs": 1000
+    }
+  ],
+  "samples": [
+    {
+      "nowMs": 1000,
+      "gaze": 0,
+      "nod": 0
+    },
+    {
+      "nowMs": 1050,
+      "gaze": 0.4,
+      "nod": 0.22569
+    },
+    {
+      "nowMs": 1100,
+      "gaze": 0.8,
+      "nod": 0.55556
+    },
+    {
+      "nowMs": 1120,
+      "gaze": 0.8,
+      "nod": 0.6
+    },
+    {
+      "nowMs": 1220,
+      "gaze": 0.8,
+      "nod": 0.3
+    },
+    {
+      "nowMs": 1300,
+      "gaze": 0.8,
+      "nod": 0
+    },
+    {
+      "nowMs": 1400,
+      "gaze": 0.4,
+      "nod": 0
+    },
+    {
+      "nowMs": 1500,
+      "gaze": 0,
+      "nod": 0
+    }
+  ]
+}

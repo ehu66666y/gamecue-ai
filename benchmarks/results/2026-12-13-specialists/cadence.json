@@ -1,0 +1,137 @@
+{
+  "profileSha256": "3b261f0d0d95a1d1a1af67204a261633f7941593c1507ab285ff82903848fec2",
+  "records": [
+    {
+      "fpsCap": 60,
+      "test": "1",
+      "n": 40,
+      "correct": 0,
+      "timeouts": 0,
+      "skipped": 40,
+      "lateActive": 0,
+      "cacheHits": 0,
+      "p95Us": 170
+    },
+    {
+      "fpsCap": 60,
+      "test": "8",
+      "n": 40,
+      "correct": 0,
+      "timeouts": 40,
+      "skipped": 0,
+      "lateActive": 0,
+      "cacheHits": 0,
+      "p95Us": 16711
+    },
+    {
+      "fpsCap": 60,
+      "test": "16",
+      "n": 40,
+      "correct": 0,
+      "timeouts": 40,
+      "skipped": 0,
+      "lateActive": 0,
+      "cacheHits": 0,
+      "p95Us": 16696
+    },
+    {
+      "fpsCap": 60,
+      "test": "34",
+      "n": 40,
+      "correct": 40,
+      "timeouts": 0,
+      "skipped": 0,
+      "lateActive": 0,
+      "cacheHits": 0,
+      "p95Us": 16683
+    },
+    {
+      "fpsCap": 60,
+      "test": "adaptive",
+      "n": 40,
+      "correct": 40,
+      "timeouts": 0,
+      "skipped": 0,
+      "lateActive": 0,
+      "cacheHits": 0,
+      "p95Us": 16710
+    },
+    {
+      "fpsCap": 60,
+      "test": "repeat",
+      "n": 40,
+      "correct": 40,
+      "timeouts": 0,
+      "skipped": 0,
+      "lateActive": 0,
+      "cacheHits": 40,
+      "p95Us": 159
+    },
+    {
+      "fpsCap": 120,
+      "test": "1",
+      "n": 40,
+      "correct": 0,
+      "timeouts": 0,
+      "skipped": 40,
+      "lateActive": 0,
+      "cacheHits": 0,
+      "p95Us": 224
+    },
+    {
+      "fpsCap": 120,
+      "test": "8",
+      "n": 40,
+      "correct": 0,
+      "timeouts": 40,
+      "skipped": 0,
+      "lateActive": 0,
+      "cacheHits": 0,
+      "p95Us": 8379
+    },
+    {
+      "fpsCap": 120,
+      "test": "16",
+      "n": 40,
+      "correct": 40,
+      "timeouts": 0,
+      "skipped": 0,
+      "lateActive": 0,
+      "cacheHits": 0,
+      "p95Us": 8372
+    },
+    {
+      "fpsCap": 120,
+      "test": "34",
+      "n": 40,
+      "correct": 40,
+      "timeouts": 0,
+      "skipped": 0,
+      "lateActive": 0,
+      "cacheHits": 0,
+      "p95Us": 8527
+    },
+    {
+      "fpsCap": 120,
+      "test": "adaptive",
+      "n": 40,
+      "correct": 40,
+      "timeouts": 0,
+      "skipped": 0,
+      "lateActive": 0,
+      "cacheHits": 0,
+      "p95Us": 8371
+    },
+    {
+      "fpsCap": 120,
+      "test": "repeat",
+      "n": 40,
+      "correct": 40,
+      "timeouts": 0,
+      "skipped": 0,
+      "lateActive": 0,
+      "cacheHits": 40,
+      "p95Us": 244
+    }
+  ]
+}

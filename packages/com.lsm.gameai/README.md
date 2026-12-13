@@ -1,5 +1,11 @@
 # GameCue AI
 
+## 0.4 · Review a control suggestion / 多模型动作建议
+
+Pass one to five independent asynchronous `IGameModel` instances to `new ControlPanel(models)`. Call `await panel.ProposeAsync(request, ControlMode.Auto, 34, cancellationToken)`. Fast uses the first adapter. Auto retries disagreement only when there is time. Review requests a second check even after agreement. All passes share one budget. Inspect `FirstVotes`, `ReviewVotes` and `Proposal.IsCurrent(actor, revision)`. A proposal never moves an actor.
+
+允许 1–5 个独立异步适配器。复核采用不同提示和逆序选项。检查提议目标和时效，再由游戏确认执行。Godot 的 GGUF 加载器和训练产物不随 Unity SDK 安装。
+
 ## 0.3.0 · Controller, search and local media / 控制、检索和媒体
 
 The packaged Harbor sample includes `GuideMotor.cs` and an `Edge` folder of [bilingual requests](https://github.com/ehu66666y/gamecue-ai/tree/main/godot/data/edge). In a source checkout, use `godot/data/edge`. Load JSON on the main thread. Attach the motor to a dedicated NavMeshAgent on a baked mesh. Call `Begin` before awaiting the decision, `TryApply` with currently valid markers and `Stop` on manual override.

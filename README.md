@@ -6,7 +6,27 @@
 
 **让本地小模型随游戏出货，发版前就能查出角色有没有走错。** 支持 Godot 和 Unity / C#。游戏保留移动、背包和剧情的控制权。Windows 示例解压即玩，无需登录、搭建服务或另下权重。
 
-**[Play on Windows / 下载试玩](#downloads--下载)** · [English](#english) · [简体中文](#简体中文) · [Godot](godot/addons/gamecue_ai/README.md) · [Unity / C#](packages/com.lsm.gameai/README.md) · [Feedback / 反馈](https://github.com/ehu66666y/gamecue-ai/issues/new/choose)
+**[Play on Windows / 下载试玩](#downloads--下载)** · **[10 minutes with Godot / 10 分钟接入](docs/GODOT-QUICKSTART.md)** · [English](#english) · [简体中文](#简体中文) · [Feedback / 反馈](https://github.com/ehu66666y/gamecue-ai/issues/new/choose)
+
+## 0.4 development preview / 开发预览
+
+Fit local encoders to your own scene. Give the tool examples of **when to act**, **which target to suggest** and **when to stay quiet**. The game still supplies every destination and answer. The 0.3.0 downloads below are unchanged.
+
+用游戏自己的例句训练小分类器，分别判断该不该行动、该去哪个目标、该选哪句回答。模型只提建议。示例要等玩家点击按钮才移动。下方 0.3.0 下载包保持原样。
+
+**[Fit a model / 特化流程](docs/SPECIALIZATION.md)** · [Agent Skill](skills/gamecue-integrate/SKILL.md) · [Harness input](examples/fit/query.json) · [Godot](godot/addons/gamecue_ai/README.md) · [Unity / C#](packages/com.lsm.gameai/README.md)
+
+**[Import your own motion / 导入角色动作](docs/MOTION.md)** · [Transfer across four encoders / 四个模型交叉测试](benchmarks/results/2026-12-13-specialists/transfer.svg) · [CPU and CUDA measurements / 资源占用](benchmarks/RESOURCES.md) · [0.4–0.6 roadmap / 三版路线](docs/INTERACTION-ROADMAP.md)
+
+The ferry can play a glance, nod or blink on an event, with no per-frame model call. A closed inn stays the intended destination. The [later replay](benchmarks/SPECIALISTS.md#runtime-follow-up--运行时复测) caught 15 of 20 inn requests and never redirected a player to the pier. The chart below preserves the original 16 ms comparison.
+
+游戏可以直接触发注视、点头和眨眼，多个角色可共用一份动作示范。客栈关门时，系统能保留玩家原意。后续回放认出 15/20 条去客栈的请求，剩余 5 条未给建议。下图保留原始 16 毫秒实验。独立验收的 Qwen3 在这一预算下没完成一次 Fast 模型推理，放宽到 250 毫秒后共命中 93/104。
+
+![72 navigation commands and 32 questions, including missed actions, false suggestions and response time](benchmarks/results/2026-12-13-specialists/specialists.svg)
+
+On 72 new guide requests, **Fast matched 67**, with five misses and zero false moves proposed. Requiring both models to agree missed 22. A second pass recovered 16 of those misses. On 32 questions, review fixed five votes and broke two. [Protocol and limitations](benchmarks/SPECIALISTS.md) · [1,776 measured calls](benchmarks/results/2026-12-13-specialists/decisions.csv)
+
+72 条新口令里，快速路径答对 **67 条**，漏走 5 条，没有误建议移动。双模型一致才放行时漏走 22 条，第二轮纠回其中 16 条。32 条问答里，复核纠正了 5 条，也改错了 2 条。[查看测试边界和原始数据](benchmarks/SPECIALISTS.md)
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/godot-ferry-en.png">
@@ -16,7 +36,7 @@
 *North Bay Ferry · Godot on Windows. Each question has a preset tier limit. Pauses are edited for readability.* [Still image](docs/godot-ferry-en.png)<br>
 *《北湾渡口》Godot 实录。每次提问预设了可用档位上限，画面停留时间经过调整。* [静态截图](docs/godot-ferry.png)
 
-## Would your NPC stop? / 玩家说“别去码头”，角色会停吗？
+## 0.3.0 · Would your NPC stop? / 玩家说“别去码头”，角色会停吗？
 
 <img src="docs/godot-guide-en.png" width="760" alt="Lin walks along the pier in the Godot demo. Manual stop remains available while an AI command is pending.">
 

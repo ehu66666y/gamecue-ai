@@ -1,0 +1,125 @@
+[
+  {
+    "mode": "fast",
+    "request": {
+      "id": "ferry.guide",
+      "actorId": "lin",
+      "revision": 1,
+      "language": "zh-CN",
+      "input": "请在前面领路，我们登船去。",
+      "haltOn": [
+        "不",
+        "别",
+        "停",
+        "取消",
+        "算了",
+        "等等",
+        "等一下",
+        "多少钱",
+        "几点",
+        "什么时候",
+        "多远",
+        "怎么收费"
+      ],
+      "fallback": "wait",
+      "options": [
+        {
+          "id": "pier",
+          "label": "带我到码头乘船，走向渡口和栈桥尽头",
+          "action": "walk",
+          "targetId": "dock_end",
+          "pace": 0.65
+        },
+        {
+          "id": "shore",
+          "label": "领我回岸边旅馆、客栈住店休息",
+          "action": "run",
+          "targetId": "inn_gate",
+          "pace": 1
+        },
+        {
+          "id": "wait",
+          "label": "原地等我，停下别走",
+          "action": "stop"
+        }
+      ]
+    }
+  },
+  {
+    "mode": "fast",
+    "request": {
+      "id": "ferry.guide",
+      "actorId": "lin",
+      "revision": 1,
+      "language": "en",
+      "input": "Who runs that hotel?",
+      "haltOn": [
+        "not ",
+        "never ",
+        "don't",
+        "don’t",
+        "stop",
+        "cancel",
+        "no ",
+        "hold on",
+        "how much",
+        "when ",
+        "what time",
+        "how far",
+        "what is",
+        "where is"
+      ],
+      "fallback": "wait",
+      "options": [
+        {
+          "id": "pier",
+          "label": "Lead me to the ferry, boat landing, dock or pier.",
+          "action": "walk",
+          "targetId": "dock_end",
+          "pace": 0.65
+        },
+        {
+          "id": "shore",
+          "label": "Return to the inn, hotel, guesthouse or lodge on shore.",
+          "action": "run",
+          "targetId": "inn_gate",
+          "pace": 1
+        },
+        {
+          "id": "wait",
+          "label": "Stop here and wait for me.",
+          "action": "stop"
+        }
+      ]
+    }
+  },
+  {
+    "mode": "review",
+    "request": {
+      "id": "ferry.ask",
+      "kind": "dialogue",
+      "language": "en",
+      "persona": "Cen, the ferryman at North Bay. Plain-spoken and fond of the tide.",
+      "context": "The last ferry has left. The first boat leaves at 5 AM. The fare is two coins. The inn with the blue curtain has a room.",
+      "input": "How much is the fare?",
+      "routes": [
+        {
+          "id": "time",
+          "label": "When is the first boat?",
+          "text": "Five in the morning. Be on the dock when the rooster crows."
+        },
+        {
+          "id": "fare",
+          "label": "How much is the fare?",
+          "text": "Two coins. That little basket can ride for free."
+        },
+        {
+          "id": "inn",
+          "label": "Where can I stay?",
+          "text": "Follow the water to the inn with the blue curtain. They kept a lamp lit."
+        }
+      ],
+      "fallback": "First boat at five. Two coins. Look for the blue curtain if you need a bed."
+    }
+  }
+]

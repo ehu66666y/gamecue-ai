@@ -7,6 +7,8 @@
 #include <algorithm>
 #include <atomic>
 #include <charconv>
+#include <chrono>
+#include <cstdint>
 #include <cmath>
 #include <filesystem>
 #include <future>
@@ -19,6 +21,21 @@ namespace {
 std::mutex gate;
 std::atomic<bool> cancelled{false};
 bool initialized = false;
+
+// The lifecycle mutex serializes invocations. A panel shares one expiry across its CPU jobs.
+std::atomic<int64_t> expires{0};
+int64_t clock_us() {
+    using namespace std::chrono;
+    return duration_cast<microseconds>(steady_clock::now().time_since_epoch()).count();
+}
+bool stop_requested() {
+    const auto end = expires.load(std::memory_order_relaxed);
+    return cancelled.load(std::memory_order_relaxed) || (end && clock_us() >= end);
+}
+struct ScopedExpiry {
+    explicit ScopedExpiry(int64_t end) { expires.store(end); }
+    ~ScopedExpiry() { expires.store(0); }
+};
 
 void start_backend() {
     if (initialized) return;
@@ -66,7 +83,7 @@ struct Session {
         params.embeddings = embeddings;
         params.offload_kqv = false;
         params.op_offload = false;
-        params.abort_callback = [](void *) { return cancelled.load(std::memory_order_relaxed); };
+        params.abort_callback = [](void *) { return stop_requested(); };
         // Prefer GGUF sequence pooling metadata. Without metadata use mean for
         // bidirectional encoders and last-token pooling for causal embeddings.
         if (embeddings) {
@@ -98,7 +115,7 @@ struct Session {
     }
 
     void process(const llama_token * ids, int count, int position, bool embeddings) {
-        if (cancelled.load()) throw std::runtime_error("Cancelled");
+        if (stop_requested()) throw std::runtime_error("Cancelled");
         llama_batch_ext_clear(batch.get());
         for (int i = 0; i < count; ++i) {
             const int index = llama_batch_ext_add_token(batch.get(), 0, ids[i]);
@@ -190,6 +207,8 @@ std::vector<std::unique_ptr<Session>> peers;
 std::string run(const std::vector<std::string>& a) {
     if (a.empty()) return {};
     if (a[0] == "cancel") { cancelled.store(true); return "ok"; }
+    if (a[0] == "panel_deadline") return "1";
+    const auto submitted = clock_us();
     std::lock_guard<std::mutex> lock(gate);
     cancelled.store(false);
     if (a[0] == "close") { chat.reset(); embedding.reset(); peers.clear(); return "ok"; }
@@ -211,7 +230,17 @@ std::string run(const std::vector<std::string>& a) {
     if (a.size() == 2 && a[0] == "embed" && embedding) return embedding->embed(a[1]);
     if (a.size() == 1 && a[0] == "pooling" && embedding)
         return std::to_string(static_cast<int>(llama_pooling_type(embedding->ctx.get())));
-    if (a.size() == 3 && a[0] == "panel" && embedding) {
+    if ((a.size() == 3 || a.size() == 4) && a[0] == "panel" && embedding) {
+        int64_t until = 0;
+        if (a.size() == 4) {
+            int left = 0;
+            const auto tail = a[3].data() + a[3].size();
+            auto parsed = std::from_chars(a[3].data(), tail, left);
+            if (parsed.ec != std::errc{} || parsed.ptr != tail || left <= 0 || left > 2000000) return {};
+            until = submitted + left;
+        }
+        ScopedExpiry deadline(until);
+        if (stop_requested()) return {};
         const auto& indices = a[2];
         if (indices.empty() || indices.size() > 5) return {};
         std::vector<Session*> selected;
@@ -228,7 +257,7 @@ std::string run(const std::vector<std::string>& a) {
             jobs.push_back(std::async(std::launch::async, &Session::embed, selected[i], std::cref(a[1])));
         auto values = "[" + selected.front()->embed(a[1]);
         for (auto& job : jobs) values += "," + job.get();
-        return values + "]";
+        return stop_requested() ? std::string{} : values + "]";
     }
     if (a.size() == 5 && a[0] == "chat" && chat)
         return chat->generate(a[1], a[2], std::clamp(std::stoi(a[3]), 1, 512), a[4] == "greedy");

@@ -1,5 +1,9 @@
 # GameCue AI measurements / 端侧实测
 
+**[0.4 development measurements / 特化与复核](SPECIALISTS.md)** · [CSV](results/2026-12-13-specialists/decisions.csv) · [Chart / 图表](results/2026-12-13-specialists/specialists.svg). The original 0.3.0 snapshot below remains a separate experiment. 下方保留 0.3.0 当时的完整记录。
+
+[Live replay / 关门与误动作复测](SPECIALISTS.md#runtime-follow-up--运行时复测) · [CPU and GPU / 资源配额](RESOURCES.md) · [Motion / 动作采样](../docs/MOTION.md)
+
 **North Bay Ferry · Windows 11 x64 (build 26200) · 2026-12-13 · Godot 4.8 · llama.cpp b13171 · AMD Ryzen 9 9950X3D2 · 4 CPU inference threads**
 
 Project-maintained measurements on one desktop. These results describe the 0.3.0 Windows release builds. They cover neither phone performance nor other engines. No competing product was timed. Input sentences are authored bilingual test cases written with AI assistance. No player logs, microphone data or generated dialogue are included.

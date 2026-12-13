@@ -44,7 +44,7 @@ def package_unity(target):
                 archive.addfile(entry, io.BytesIO(data))
     with tarfile.open(target) as archive:
         for name in ("package.json", "Runtime/GameAIClient.cs", "Runtime/GameBundle.cs", "Samples~/Harbor/harbor.json",
-                     "Runtime/Search.cs", "Runtime/Control.cs", "Runtime/ControlChecks.cs", "Runtime/Media.cs", "Samples~/Harbor/GuideMotor.cs",
+                     "Runtime/Search.cs", "Runtime/Control.cs", "Runtime/ControlPanel.cs", "Runtime/ControlChecks.cs", "Runtime/Media.cs", "Samples~/Harbor/GuideMotor.cs",
                      "Samples~/Harbor/Edge/control.json", "Samples~/Harbor/Edge/checks.en.json",
                      "LICENSE.md", "NOTICE.md", "Samples~/LLMUnity/LLMUnityModel.cs"):
             archive.getmember("package/" + name)
@@ -78,7 +78,8 @@ def package_godot(target, demo):
     with zipfile.ZipFile(target) as archive:
         if archive.testzip() is not None:
             raise RuntimeError("Godot archive failed its CRC check.")
-        for name in ("plugin.cfg", "client.gd", "rules.gd", "requests.gd", "control_checks.gd", "bundle.gd", "LICENSE.md", "NOTICE.md", "README.md"):
+        for name in ("plugin.cfg", "client.gd", "rules.gd", "requests.gd", "control_checks.gd", "control_access.gd", "bundle.gd",
+                     "frame_policy.gd", "specialists.gd", "motion_timeline.gd", "motion_clips.gd", "micro_motion.gd", "LICENSE.md", "NOTICE.md", "README.md"):
             archive.getinfo("addons/gamecue_ai/" + name)
         archive.getinfo(("data/" if demo else "gamecue_examples/") + "ferry.en.json")
         for sample in ("control", "checks", "image", "video", "search", "gameplay"):
@@ -133,6 +134,75 @@ def package_tools(target, work):
                         f"godot/data/edge/checks{suffix}.json", "--tier", "offline"], cwd=work / "smoke", check=True)
 
 
+def training_files():
+    locked = json.loads((ROOT / "benchmarks/transfer.lock.json").read_text("utf-8"))["files"]
+    names = set(locked) | {
+        "LICENSE", "NOTICE", "AUTHORS.md", "docs/GODOT-QUICKSTART.md", "docs/SPECIALIZATION.md",
+        "docs/BUNDLING.md", "docs/INTERACTION-ROADMAP.md", "docs/VERIFICATION.md",
+        "docs/COMMAND-CHECKS.md", "docs/LICENSE-GUIDE.md", "CONTRIBUTING.md", "native/sources.json",
+        "packages/com.lsm.gameai/Samples~/Harbor/GuideMotor.cs",
+        "examples/fit/query.json", "skills/gamecue-integrate/SKILL.md",
+        "skills/gamecue-integrate/agents/openai.yaml", "benchmarks/transfer.lock.json",
+        "benchmarks/SPECIALISTS.md", "benchmarks/compare.py", "benchmarks/access.gd", "benchmarks/holdout.json",
+        "benchmarks/run_locked.py", "benchmarks/fixtures/transfer-client.gd",
+        "benchmarks/fixtures/transfer-specialists.gd", "benchmarks/fixtures/transfer-runtime.cpp",
+        "benchmarks/cadence.py", "benchmarks/cadence.gd", "benchmarks/burst.py", "benchmarks/burst.gd",
+        "benchmarks/RESOURCES.md", "benchmarks/resource_report.py", "benchmarks/gpu_budget.py",
+        "benchmarks/limits.py", "benchmarks/limits.gd", "benchmarks/win_budget.py", "tests/win_budget.py",
+        "benchmarks/motion.py", "benchmarks/motion.gd", "tools/gamecue_fit/motion.py", "tests/motion.py",
+        "examples/motion/gestures.csv", "examples/motion/check.csv", "docs/MOTION.md",
+        "packages/com.lsm.gameai/Runtime/MicroMotion.cs", "packages/com.lsm.gameai/Runtime/MotionPersonality.cs",
+        "packages/com.lsm.gameai/Runtime/MotionClips.cs", "packages/com.lsm.gameai/Samples~/Harbor/HarborMotion.cs",
+        "scripts/prepare_vendor.py", "scripts/package_fitted.py", "tests/package_fitted.py",
+        "scripts/bundle_models.py", "scripts/export_windows.py", "tests/quickstart.py",
+        "tests/verify_specialists.py", "tests/fit.py", "native/THIRD-PARTY.md", "native/PLAYER.txt",
+        "native/export_presets.cfg", "godot/project.godot", "godot/README.md"}
+    for folder in ("godot/addons/gamecue_ai", "godot/data", "godot/demo"):
+        for path in (ROOT / folder).rglob("*"):
+            if path.is_file() and "native" not in path.parts and path.suffix in (".gd", ".json", ".md", ".uid", ".tscn", ".cfg"):
+                names.add(path.relative_to(ROOT).as_posix())
+    return names
+
+
+def snapshot_files():
+    base = "benchmarks/results/2026-12-13-specialists/"
+    files = {base + name for name in ("training.json", "evaluation.json", "specialists.svg", "decisions.csv",
+                                       "regression.csv", "cadence.json", "cadence.csv", "transfer.svg",
+                                       "burst.json", "burst.jsonl", "motion.json", "resources/resources.svg",
+                                       "resources/gpu.json", "resources/gpu.jsonl",
+                                       "live/decisions.csv", "live/evaluation.json", "live/limits.json", "live/limits.jsonl")}
+    for version in ("baseline", "current"):
+        for ext in ("json", "jsonl"):
+            files.add(base + f"resources/{version}/limits.{ext}")
+    for role in ("zh", "en", "nomic", "heldout"):
+        for name in ("complete.json", "frame/decisions.csv", "frame/evaluation.json", "frame/training.json",
+                     "relaxed/decisions.csv", "relaxed/evaluation.json"):
+            files.add(base + "transfer/" + role + "/" + name)
+    return files
+
+
+def package_fit(target, work):
+    names = training_files() | snapshot_files()
+    with zipfile.ZipFile(target, "w") as archive:
+        for name in sorted(names):
+            path = ROOT / name
+            if path.is_symlink() or not path.resolve().is_relative_to(ROOT) or path.suffix in (".exe", ".dll", ".gguf"):
+                raise ValueError("Unexpected fitting kit file")
+            entry = zipfile.ZipInfo(name)
+            entry.external_attr = 0o100644 << 16
+            archive.writestr(entry, path.read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
+    with zipfile.ZipFile(target) as archive:
+        if archive.testzip() is not None:
+            raise RuntimeError("Fit kit CRC failure")
+        archive.extractall(work)
+    subprocess.run([sys.executable, "tests/fit.py"], cwd=work, check=True)
+    subprocess.run([sys.executable, "tests/package_fitted.py"], cwd=work, check=True)
+    subprocess.run([sys.executable, "tests/motion.py"], cwd=work, check=True)
+    subprocess.run([sys.executable, "benchmarks/run_locked.py", "--check"], cwd=work, check=True)
+    subprocess.run([sys.executable, "tools/gamecue_fit/fit.py", "inspect", "--spec", "examples/fit/ferry.json"],
+                   cwd=work, check=True, stdout=subprocess.DEVNULL)
+
+
 def package_benchmarks(target, work):
     # Only reviewed data files, the chart builder and its inputs belong in this archive.
     results = "benchmarks/results/2026-12-13-windows-x64/"
@@ -142,6 +212,8 @@ def package_benchmarks(target, work):
         "godot/data/edge/checks.en.json", "godot/data/edge/control.json", "godot/data/edge/control.en.json",
     )}
     files["index.html"] = ROOT / "scripts/benchmark-index.html"
+    for name in snapshot_files() | training_files():
+        files[name] = ROOT / name
     for prefix in (results, results + "baseline/"):
         for name in ("runs.csv", "events.csv", "commands.csv", "environment.json"):
             files[prefix + name] = ROOT / (prefix + name)
@@ -159,6 +231,9 @@ def package_benchmarks(target, work):
             raise RuntimeError("Benchmark archive failed its CRC check.")
         archive.extractall(work)
     subprocess.run([sys.executable, "benchmarks/render.py", "--check"], cwd=work, check=True)
+    subprocess.run([sys.executable, "benchmarks/compare.py", "--check"], cwd=work, check=True)
+    subprocess.run([sys.executable, "benchmarks/resource_report.py", "--check"], cwd=work, check=True)
+    subprocess.run([sys.executable, "benchmarks/motion.py", "--check"], cwd=work, check=True)
 
 
 def main():
@@ -190,7 +265,9 @@ def main():
         package_godot(demo, True)
         package_tools(tools, stage / "tools")
         package_benchmarks(benchmarks, stage / "benchmarks-check")
-        packages = (unity, tools, addon, demo, benchmarks)
+        fit = stage / f"GameCueAI-Fit-{VERSION}.zip"
+        package_fit(fit, stage / "fit-check")
+        packages = (unity, tools, addon, demo, benchmarks, fit)
         sums = stage / "SHA256SUMS.txt"
         other = sorted(OUT.glob(f"GameCueAI-Windows*-{VERSION}.zip")) + sorted(OUT.glob(f"GameCueAI-source-{VERSION}.zip"))
         with sums.open("w", encoding="ascii", newline="\n") as stream:

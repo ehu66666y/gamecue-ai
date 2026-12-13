@@ -261,6 +261,11 @@ func specialize(request: Dictionary, mode := "fast", budget_ms := 16) -> Diction
 			info.reason = "backendError"
 		else:
 			info = op.value
+	# A second head on the same vector is not an independent vote for starting movement.
+	if control and mode == "auto" and info.reason == "ok" and info.get("votes", []) == [cue.fallback]:
+		info.reason = "lowConfidence"
+		info.choice = cue.fallback
+		info.recoveryBlocked = true
 	if info.reason == "ok" and not Rules.has_id(cue.options if control else cue.get("routes", []), info.get("choice")):
 		info.reason = "invalidOutput"
 	var reply := Rules.result(cue, cue.fallback, info.reason)
