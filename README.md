@@ -1,6 +1,6 @@
 # GameCue AI
 
-[![Build and verify](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml) · [v0.4.0](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.4.0) · [Apache-2.0](LICENSE) · [LSM](https://github.com/ehu66666y) · [AI assistance / AI 辅助开发说明](AUTHORS.md)
+[![Build and verify](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml) · [v0.5.0](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.5.0) · [Apache-2.0](LICENSE) · [LSM](https://github.com/ehu66666y) · [AI assistance / AI 辅助开发说明](AUTHORS.md)
 
 **Ship local AI with your game and test what it makes characters do.** GameCue AI lets Godot and Unity developers keep movement, inventory and story rules in the engine. The Windows demo runs on the CPU with no account, server or extra downloads.
 
@@ -8,11 +8,11 @@
 
 **[Play on Windows / 下载试玩](#downloads--下载)** · **[10 minutes with Godot / 10 分钟接入](docs/GODOT-QUICKSTART.md)** · [English](#english) · [简体中文](#简体中文) · [Feedback / 反馈](https://github.com/ehu66666y/gamecue-ai/issues/new/choose)
 
-## 0.5 preview · Rain House / 雨夜小屋
+## [0.5.0 · Rain House / 雨夜小屋](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.5.0)
 
 Give a new object a name, an interaction point and a few capabilities. Ask for an umbrella, choose the red one, then lock its case before confirming. Mei waits and explains why. Swap the layout to give both umbrellas new IDs without retraining. Open **Ferry** for the earlier scene.
 
-给物体挂组件，填用途、名字和支持的动作。说“递给我一把伞”，选红伞，再把柜门锁上。小梅会解释为什么拿不到。还可以在她走向门口时放下木箱，看引擎如何回报未能到达。下方 0.4 下载仍是渡口版本。
+给物体挂组件，填用途、名字和支持的动作。说“递给我一把伞”，选红伞，再把柜门锁上。小梅会解释为什么拿不到。还可以在她走向门口时放下木箱，看引擎如何回报未能到达。点“去渡口”还可以试玩上一版的场景。
 
 **[Integrate / 接入动态物体](docs/INTERACTIONS.md)** · [中文实机画面](docs/rain-house-zh.png) · [Headless replay / 无头回放](examples/cabin/replay.json) · [Results and misses / 成绩与错例](benchmarks/CABIN.md)
 
@@ -84,44 +84,44 @@ The ferryman understood a fare question. The same embedding model sent a guide t
 
 ## Downloads / 下载
 
-**[Play on Windows x64 / 下载 Windows 试玩](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.4.0/GameCueAI-Windows-Full-0.4.0.zip)** · **[Edit the fitted Godot project / 下载带模型的 Godot 工程](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.4.0/GameCueAI-Windows-Fitted-Kit-0.4.0.zip)**
+**[Play on Windows x64 / 下载 Windows 试玩](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.5.0/GameCueAI-Windows-Full-0.5.0.zip)** · **[Edit the fitted Godot project / 下载带模型的 Godot 工程](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.5.0/GameCueAI-Windows-Fitted-Kit-0.5.0.zip)**
 
-Extract **Full** and launch `GameCueAI.exe`. To edit the same scene, import **Fitted Kit** in Godot 4.8. Both bundles run offline with Chinese and English BGE encoders. The classifiers select lines and destinations. No generative model is included.
+Extract **Full** and launch `GameCueAI.exe`. Import **Fitted Kit** in Godot 4.8 to edit both scenes. Rain House combines game rules with optional local object retrieval. The ferry uses classifiers for answers and directions. Both packages run offline and include the two BGE encoders. No generative model is included.
 
-完整解压 **Full** 后打开 `GameCueAI.exe`。想改关卡就用 Godot 4.8 导入 **Fitted Kit**。两包均含中英文 BGE 向量模型，可离线选择预写台词和目的地，不含生成式模型。
+完整解压 **Full** 后打开 `GameCueAI.exe`。用 Godot 4.8 导入 **Fitted Kit** 可编辑两个场景。小屋用游戏规则和可选的本地向量检索筛选物体，渡口用分类器选台词和目的地。两个包均可离线运行，含中英文 BGE 向量模型，不含生成式模型。
 
 
 | Windows x64 | What's included / 内容 | ZIP |
 | --- | --- | ---: |
-| [Full / 玩家版](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.4.0/GameCueAI-Windows-Full-0.4.0.zip) | North Bay Ferry, CPU runtime and fitted models / 渡口试玩、CPU 运行库和已训练的分类器 | 100.1 MB |
-| [Fitted Kit / 开发版](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.4.0/GameCueAI-Windows-Fitted-Kit-0.4.0.zip) | Editable scene, addon and fitted models / 可编辑场景、插件和同一套模型 | 62.5 MB |
+| [Full / 玩家版](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.5.0/GameCueAI-Windows-Full-0.5.0.zip) | Rain House and North Bay Ferry, CPU runtime and models / 雨夜小屋、北湾渡口、CPU 运行库和模型 | 100.1 MB |
+| [Fitted Kit / 开发版](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.5.0/GameCueAI-Windows-Fitted-Kit-0.5.0.zip) | Editable scenes, addon and fitted models / 可编辑场景、插件和同一套模型 | 62.6 MB |
 
-[Earlier Windows builds with generation, matching or scripted lines / 旧版生成、匹配和纯台词下载](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.3.0)
+[North Bay Ferry 0.4.0 / 旧版渡口](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.4.0) · [Earlier Windows builds with generation, matching or scripted lines / 旧版生成、匹配和纯台词下载](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.3.0)
 
 | Developer kits / 开发包 | Download / 下载 | Start here / 接入指南 |
 | --- | --- | --- |
-| Godot 4.8 · no weights / 不含权重 | [Addon / 插件](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.4.0/GameCueAI-Godot-0.4.0.zip) · [Demo / 示例工程](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.4.0/GameCueAI-Godot-demo-0.4.0.zip) | [First dialogue / 第一句对白](godot/addons/gamecue_ai/README.md) · [Bundle models / 打包模型](docs/BUNDLING.md) |
-| Unity / C# | [Unity package / Unity 包](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.4.0/com.lsm.gameai-0.4.0.tgz) | [Managed SDK / 托管接口](packages/com.lsm.gameai/README.md) |
-| Other engines / 其他引擎 | [CLI & SDK](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.4.0/GameCueAI-tools-0.4.0.zip) · [Source / 源码](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.4.0/GameCueAI-source-0.4.0.zip) | [Tools / 工具](TOOLS.md) · [OpenAPI](docs/openapi.json) |
-| Training / 训练 | [Fit](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.4.0/GameCueAI-Fit-0.4.0.zip) | [Specialization / 场景特化](docs/SPECIALIZATION.md) |
-| Measurements / 实测 | [Benchmarks](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.4.0/GameCueAI-benchmarks-0.4.0.zip) | Open `index.html` offline / 解压后离线打开 `index.html` |
+| Godot 4.8 · no weights / 不含权重 | [Addon / 插件](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.5.0/GameCueAI-Godot-0.5.0.zip) · [Demo / 示例工程](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.5.0/GameCueAI-Godot-demo-0.5.0.zip) | [First dialogue / 第一句对白](godot/addons/gamecue_ai/README.md) · [Bundle models / 打包模型](docs/BUNDLING.md) |
+| Unity / C# | [Unity package / Unity 包](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.5.0/com.lsm.gameai-0.5.0.tgz) | [Managed SDK / 托管接口](packages/com.lsm.gameai/README.md) |
+| Other engines / 其他引擎 | [CLI & SDK](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.5.0/GameCueAI-tools-0.5.0.zip) · [Source / 源码](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.5.0/GameCueAI-source-0.5.0.zip) | [Tools / 工具](TOOLS.md) · [OpenAPI](docs/openapi.json) |
+| Training / 训练 | [Fit](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.5.0/GameCueAI-Fit-0.5.0.zip) | [Specialization / 场景特化](docs/SPECIALIZATION.md) |
+| Measurements / 实测 | [Benchmarks](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.5.0/GameCueAI-benchmarks-0.5.0.zip) | Open `index.html` offline / 解压后离线打开 `index.html` |
 
-The eight tested packages use the code at [5b9075e](https://github.com/ehu66666y/gamecue-ai/commit/5b9075ef0401485e34d3fa152642602ed081dd3a). The [source ZIP](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.4.0/GameCueAI-source-0.4.0.zip) tracks the release tag, which adds only release documentation. Check all nine archives against the SHA-256 list below.
+The eight tested packages use the code at [eaecb7c](https://github.com/ehu66666y/gamecue-ai/commit/eaecb7ca0f3f95633820cbf909f5fcff28e67c7b). The [source ZIP](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.5.0/GameCueAI-source-0.5.0.zip) tracks the release tag, which adds only release documentation. Check all nine archives against the SHA-256 list below.
 
-8 个验收包对应上面的代码提交。源码包与 v0.4.0 标签一致，额外改动仅涉及首页、更新记录和验收记录。下方校验表覆盖全部 9 个压缩包。
+8 个验收包对应上面的代码提交。源码包与 v0.5.0 标签一致，额外改动仅涉及首页、更新记录和验收记录。下方校验表覆盖全部 9 个压缩包。
 
-[SHA-256 checksums / 文件校验](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.4.0/SHA256SUMS.txt) · [Help / 使用帮助](SUPPORT.md) · [Report a bug / 报告故障](https://github.com/ehu66666y/gamecue-ai/issues/new?template=01-bug.yml)
+[SHA-256 checksums / 文件校验](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.5.0/SHA256SUMS.txt) · [Help / 使用帮助](SUPPORT.md) · [Report a bug / 报告故障](https://github.com/ehu66666y/gamecue-ai/issues/new?template=01-bug.yml)
 
 ## English
 
 Write what an NPC knows and what they should say if a model can’t answer. The same call can generate dialogue, match a question to a line you wrote, or return a scripted reply. You can change models at build time without rewriting the scene. Use the same interface for hints, reactions, recaps and choices. Your game decides which actions are allowed.
 
-### Play North Bay Ferry on Windows x64
+### Play Rain House and North Bay Ferry on Windows x64
 
-1. Extract `GameCueAI-Windows-Full-0.4.0.zip`. Keep the DLLs and `Licenses` directory next to `GameCueAI.exe`.
-2. Ask Cen “How much is the fare?” Then try your own wording. The top-right button switches languages.
-3. In Guide, type “Walk toward the ferry”. Read Lin’s suggestion, click “Walk to the pier” and try “Stop” while moving.
-4. Switch reaction styles to replay the greeting. Open Bag and search for “ticket” or “Something to keep the rain off”.
+1. Extract `GameCueAI-Windows-Full-0.5.0.zip`. Keep the DLLs and `Licenses` directory next to `GameCueAI.exe`.
+2. In Rain House, ask “Bring an umbrella”. Pick red, lock the case and confirm. Mei should leave both umbrellas where they are.
+3. Ask Mei to go to the door. Once she starts, click the aisle to block her path. Check the result before moving the crate.
+4. Select Ferry to visit the earlier scene. Ask Cen about the fare, preview a direction in Guide or search for a ticket in Bag.
 
 On first launch the game caches about 54 MB of encoder weights in the user’s game data directory. Later launches verify and reuse them. The [source project](godot/) runs with scripted lines until you add a provider.
 
@@ -165,12 +165,12 @@ Windows x64 is the tested native target. Android and iOS still need an appropria
 
 先写清楚角色知道什么、答不上来时说什么。游戏调用同一个接口，既能让模型临场生成对白，也能按玩家的意思选一句写好的台词，还能在没有模型时直接给出保底回答。换模型时无需重写场景。这个接口也能用于路人短句、解谜提示、日志回顾和行动选择。能否推进任务、发放物品或改动存档，由游戏判断。
 
-### 试玩《北湾渡口》
+### 试玩《雨夜小屋》和《北湾渡口》
 
-1. 完整解压 `GameCueAI-Windows-Full-0.4.0.zip`。保留 `GameCueAI.exe` 旁边的 DLL 和 `Licenses` 文件夹。
-2. 先问阿岑「渡一次船要多少钱？」再试试「我想赶最早的船」。可以点预设问题，也可以自由输入后按回车。右上角可切换中英文。
-3. 在“带路”里输入“领路到码头”，看小林的建议。点“走到码头”才会出发，途中可点“立即停下”。
-4. 切换反应风格，看看小林如何打招呼。再到“行囊”里搜“船票”，也可以试试“能挡雨的东西”。
+1. 完整解压 `GameCueAI-Windows-Full-0.5.0.zip`。保留 `GameCueAI.exe` 旁边的 DLL 和 `Licenses` 文件夹。
+2. 在小屋输入“递给我一把伞”。选红伞，给柜门上锁，再点确认。小梅应说明原因，两把伞都留在原处。
+3. 让小梅走到门口，等她出发后点击过道放下木箱。先看行动结果，再挪走木箱。
+4. 点“去渡口”，问阿岑船费，试试让小林带路，再到“行囊”里搜船票。
 
 首次启动会在当前用户的游戏数据目录缓存约 54 MB 向量模型，后续启动校验并复用。仓库里的 [Godot 示例源码](godot/) 不带权重，直接运行会使用预写内容。
 

@@ -1,6 +1,6 @@
 # 更新记录
 
-## 0.5.0 · Local preview / 本地预览
+## [0.5.0](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.5.0) · 2026-12-13
 
 - Add dynamic references, per-actor observations, exclusive claims and verified effects in Godot and C#. Fixed dialogue and action tables remain available.
 - Play Rain House offline or replay a trace headlessly. The game checks inventory, collision and stove state independently of language labels.

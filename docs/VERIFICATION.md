@@ -1,6 +1,8 @@
 # Verification record / 验收记录
 
-## 0.5.0 · Local preview / 本地预览 · 2026-12-13
+## [0.5.0 · Release / 正式版](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.5.0) · 2026-12-13
+
+Eight packages use the code at [eaecb7c](https://github.com/ehu66666y/gamecue-ai/commit/eaecb7ca0f3f95633820cbf909f5fcff28e67c7b). The source archive adds only release documentation. 8 个验收包对应上述代码，独立源码包只另含三份文档的发布更新。
 
 - 49 managed test groups, 15 process tests, five bundle tests, seven fit tests, six motion tests, three draft tests and nine reference packaging tests passed. The .NET build had no warnings. Unity 2022.3 compilation and the existing Mono smoke suite passed. The new Unity scene component has not been tested in Editor play mode.
 - Godot 4.8 passed 237 existing project and bridge checks including the return link, 230 [interaction checks](../benchmarks/CABIN.md) and a separate bilingual UI scenario. The 21-step save and obstruction replay produced identical logs across two runs.
