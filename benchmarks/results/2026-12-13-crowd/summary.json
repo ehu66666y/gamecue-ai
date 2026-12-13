@@ -1,0 +1,1014 @@
+{
+  "protocol": {
+    "columns": [
+      "totalUs",
+      "senseUs",
+      "selectUs",
+      "resolveUs",
+      "moveUs",
+      "events",
+      "sensed",
+      "acted",
+      "deferred"
+    ],
+    "engine": "4.8-stable (official)",
+    "tickHz": 60,
+    "ticks": 420,
+    "trials": 100
+  },
+  "measurements": [
+    {
+      "actors": 1,
+      "mode": "shared",
+      "phases": 1,
+      "batch": {
+        "totalUs": {
+          "n": 100,
+          "median": 4.0,
+          "p95": 5,
+          "p99": 5,
+          "max": 7
+        },
+        "senseUs": {
+          "n": 100,
+          "median": 1.0,
+          "p95": 2,
+          "p99": 2,
+          "max": 2
+        },
+        "selectUs": {
+          "n": 100,
+          "median": 1.0,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        },
+        "resolveUs": {
+          "n": 100,
+          "median": 0.0,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        },
+        "moveUs": {
+          "n": 100,
+          "median": 0.0,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        }
+      },
+      "maxTickUs": {
+        "n": 100,
+        "median": 4.0,
+        "p95": 5,
+        "p99": 5,
+        "max": 7
+      },
+      "untilArrivalUs": {
+        "n": 22,
+        "median": 2.0,
+        "p95": 6,
+        "p99": 8,
+        "max": 8
+      },
+      "completedTick": 22,
+      "deferred": 0,
+      "outcome": {
+        "cooled": 0,
+        "duplicateSlots": 0,
+        "expired": 0,
+        "glances": 0,
+        "heard": 3,
+        "lostBids": 0,
+        "masked": 0,
+        "merged": 0,
+        "moving": 0,
+        "open": 1,
+        "owner": 0,
+        "receipts": 1,
+        "rejected": 0,
+        "released": 0,
+        "sheltered": 0,
+        "stopped": 0,
+        "unfinished": 0
+      }
+    },
+    {
+      "actors": 1,
+      "mode": "independent",
+      "phases": 1,
+      "batch": {
+        "totalUs": {
+          "n": 100,
+          "median": 4.0,
+          "p95": 5,
+          "p99": 7,
+          "max": 7
+        },
+        "senseUs": {
+          "n": 100,
+          "median": 1.0,
+          "p95": 2,
+          "p99": 2,
+          "max": 5
+        },
+        "selectUs": {
+          "n": 100,
+          "median": 1.0,
+          "p95": 1,
+          "p99": 1,
+          "max": 4
+        },
+        "resolveUs": {
+          "n": 100,
+          "median": 0.0,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        },
+        "moveUs": {
+          "n": 100,
+          "median": 0.0,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        }
+      },
+      "maxTickUs": {
+        "n": 100,
+        "median": 4.0,
+        "p95": 5,
+        "p99": 7,
+        "max": 7
+      },
+      "untilArrivalUs": {
+        "n": 22,
+        "median": 2.0,
+        "p95": 5,
+        "p99": 5,
+        "max": 5
+      },
+      "completedTick": 22,
+      "deferred": 0,
+      "outcome": {
+        "cooled": 0,
+        "duplicateSlots": 0,
+        "expired": 0,
+        "glances": 0,
+        "heard": 3,
+        "lostBids": 0,
+        "masked": 0,
+        "merged": 0,
+        "moving": 0,
+        "open": 1,
+        "owner": 0,
+        "receipts": 1,
+        "rejected": 0,
+        "released": 0,
+        "sheltered": 0,
+        "stopped": 0,
+        "unfinished": 0
+      }
+    },
+    {
+      "actors": 1,
+      "mode": "staggered",
+      "phases": 1,
+      "batch": {
+        "totalUs": {
+          "n": 100,
+          "median": 4.0,
+          "p95": 6,
+          "p99": 7,
+          "max": 7
+        },
+        "senseUs": {
+          "n": 100,
+          "median": 1.0,
+          "p95": 2,
+          "p99": 2,
+          "max": 3
+        },
+        "selectUs": {
+          "n": 100,
+          "median": 1.0,
+          "p95": 1,
+          "p99": 1,
+          "max": 2
+        },
+        "resolveUs": {
+          "n": 100,
+          "median": 0.0,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        },
+        "moveUs": {
+          "n": 100,
+          "median": 0.0,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        }
+      },
+      "maxTickUs": {
+        "n": 100,
+        "median": 4.0,
+        "p95": 6,
+        "p99": 7,
+        "max": 7
+      },
+      "untilArrivalUs": {
+        "n": 22,
+        "median": 2.0,
+        "p95": 4,
+        "p99": 5,
+        "max": 5
+      },
+      "completedTick": 22,
+      "deferred": 0,
+      "outcome": {
+        "cooled": 0,
+        "duplicateSlots": 0,
+        "expired": 0,
+        "glances": 0,
+        "heard": 3,
+        "lostBids": 0,
+        "masked": 0,
+        "merged": 0,
+        "moving": 0,
+        "open": 1,
+        "owner": 0,
+        "receipts": 1,
+        "rejected": 0,
+        "released": 0,
+        "sheltered": 0,
+        "stopped": 0,
+        "unfinished": 0
+      }
+    },
+    {
+      "actors": 32,
+      "mode": "shared",
+      "phases": 1,
+      "batch": {
+        "totalUs": {
+          "n": 100,
+          "median": 54.0,
+          "p95": 62,
+          "p99": 70,
+          "max": 72
+        },
+        "senseUs": {
+          "n": 100,
+          "median": 13.0,
+          "p95": 17,
+          "p99": 19,
+          "max": 21
+        },
+        "selectUs": {
+          "n": 100,
+          "median": 15.0,
+          "p95": 18,
+          "p99": 21,
+          "max": 22
+        },
+        "resolveUs": {
+          "n": 100,
+          "median": 17.0,
+          "p95": 21,
+          "p99": 25,
+          "max": 25
+        },
+        "moveUs": {
+          "n": 100,
+          "median": 7.0,
+          "p95": 8,
+          "p99": 9,
+          "max": 10
+        }
+      },
+      "maxTickUs": {
+        "n": 100,
+        "median": 54.0,
+        "p95": 62,
+        "p99": 70,
+        "max": 72
+      },
+      "untilArrivalUs": {
+        "n": 124,
+        "median": 11.0,
+        "p95": 17,
+        "p99": 38,
+        "max": 58
+      },
+      "completedTick": 124,
+      "deferred": 0,
+      "outcome": {
+        "cooled": 0,
+        "duplicateSlots": 0,
+        "expired": 0,
+        "glances": 0,
+        "heard": 54,
+        "lostBids": 11,
+        "masked": 42,
+        "merged": 0,
+        "moving": 0,
+        "open": 4,
+        "owner": 5,
+        "receipts": 1,
+        "rejected": 0,
+        "released": 0,
+        "sheltered": 28,
+        "stopped": 0,
+        "unfinished": 0
+      }
+    },
+    {
+      "actors": 32,
+      "mode": "independent",
+      "phases": 1,
+      "batch": {
+        "totalUs": {
+          "n": 100,
+          "median": 92.0,
+          "p95": 109,
+          "p99": 144,
+          "max": 146
+        },
+        "senseUs": {
+          "n": 100,
+          "median": 31.0,
+          "p95": 40,
+          "p99": 45,
+          "max": 52
+        },
+        "selectUs": {
+          "n": 100,
+          "median": 15.0,
+          "p95": 21,
+          "p99": 28,
+          "max": 33
+        },
+        "resolveUs": {
+          "n": 100,
+          "median": 17.0,
+          "p95": 25,
+          "p99": 28,
+          "max": 29
+        },
+        "moveUs": {
+          "n": 100,
+          "median": 7.0,
+          "p95": 10,
+          "p99": 11,
+          "max": 12
+        }
+      },
+      "maxTickUs": {
+        "n": 100,
+        "median": 92.0,
+        "p95": 109,
+        "p99": 144,
+        "max": 146
+      },
+      "untilArrivalUs": {
+        "n": 124,
+        "median": 10.0,
+        "p95": 13,
+        "p99": 40,
+        "max": 98
+      },
+      "completedTick": 124,
+      "deferred": 0,
+      "outcome": {
+        "cooled": 0,
+        "duplicateSlots": 0,
+        "expired": 0,
+        "glances": 0,
+        "heard": 54,
+        "lostBids": 11,
+        "masked": 42,
+        "merged": 0,
+        "moving": 0,
+        "open": 4,
+        "owner": 5,
+        "receipts": 1,
+        "rejected": 0,
+        "released": 0,
+        "sheltered": 28,
+        "stopped": 0,
+        "unfinished": 0
+      }
+    },
+    {
+      "actors": 32,
+      "mode": "staggered",
+      "phases": 4,
+      "batch": {
+        "totalUs": {
+          "n": 100,
+          "median": 127.5,
+          "p95": 144,
+          "p99": 154,
+          "max": 181
+        },
+        "senseUs": {
+          "n": 100,
+          "median": 32.0,
+          "p95": 39,
+          "p99": 42,
+          "max": 49
+        },
+        "selectUs": {
+          "n": 100,
+          "median": 28.0,
+          "p95": 34,
+          "p99": 37,
+          "max": 54
+        },
+        "resolveUs": {
+          "n": 100,
+          "median": 17.0,
+          "p95": 21,
+          "p99": 23,
+          "max": 25
+        },
+        "moveUs": {
+          "n": 100,
+          "median": 21.0,
+          "p95": 25,
+          "p99": 30,
+          "max": 36
+        }
+      },
+      "maxTickUs": {
+        "n": 100,
+        "median": 34.0,
+        "p95": 43,
+        "p99": 52,
+        "max": 59
+      },
+      "untilArrivalUs": {
+        "n": 128,
+        "median": 10.5,
+        "p95": 29,
+        "p99": 36,
+        "max": 38
+      },
+      "completedTick": 128,
+      "deferred": 0,
+      "outcome": {
+        "cooled": 0,
+        "duplicateSlots": 0,
+        "expired": 0,
+        "glances": 0,
+        "heard": 54,
+        "lostBids": 2,
+        "masked": 42,
+        "merged": 0,
+        "moving": 0,
+        "open": 4,
+        "owner": 4,
+        "receipts": 1,
+        "rejected": 0,
+        "released": 0,
+        "sheltered": 28,
+        "stopped": 0,
+        "unfinished": 0
+      }
+    },
+    {
+      "actors": 100,
+      "mode": "shared",
+      "phases": 1,
+      "batch": {
+        "totalUs": {
+          "n": 100,
+          "median": 159.0,
+          "p95": 175,
+          "p99": 186,
+          "max": 189
+        },
+        "senseUs": {
+          "n": 100,
+          "median": 40.0,
+          "p95": 48,
+          "p99": 49,
+          "max": 61
+        },
+        "selectUs": {
+          "n": 100,
+          "median": 44.0,
+          "p95": 50,
+          "p99": 56,
+          "max": 58
+        },
+        "resolveUs": {
+          "n": 100,
+          "median": 51.0,
+          "p95": 60,
+          "p99": 63,
+          "max": 65
+        },
+        "moveUs": {
+          "n": 100,
+          "median": 21.0,
+          "p95": 25,
+          "p99": 27,
+          "max": 38
+        }
+      },
+      "maxTickUs": {
+        "n": 100,
+        "median": 159.0,
+        "p95": 175,
+        "p99": 186,
+        "max": 189
+      },
+      "untilArrivalUs": {
+        "n": 142,
+        "median": 29.0,
+        "p95": 41,
+        "p99": 105,
+        "max": 165
+      },
+      "completedTick": 142,
+      "deferred": 0,
+      "outcome": {
+        "cooled": 0,
+        "duplicateSlots": 0,
+        "expired": 0,
+        "glances": 0,
+        "heard": 150,
+        "lostBids": 31,
+        "masked": 150,
+        "merged": 0,
+        "moving": 0,
+        "open": 12,
+        "owner": 29,
+        "receipts": 1,
+        "rejected": 0,
+        "released": 0,
+        "sheltered": 88,
+        "stopped": 0,
+        "unfinished": 0
+      }
+    },
+    {
+      "actors": 100,
+      "mode": "independent",
+      "phases": 1,
+      "batch": {
+        "totalUs": {
+          "n": 100,
+          "median": 274.0,
+          "p95": 306,
+          "p99": 315,
+          "max": 339
+        },
+        "senseUs": {
+          "n": 100,
+          "median": 95.5,
+          "p95": 116,
+          "p99": 121,
+          "max": 122
+        },
+        "selectUs": {
+          "n": 100,
+          "median": 44.0,
+          "p95": 50,
+          "p99": 55,
+          "max": 63
+        },
+        "resolveUs": {
+          "n": 100,
+          "median": 51.0,
+          "p95": 56,
+          "p99": 58,
+          "max": 62
+        },
+        "moveUs": {
+          "n": 100,
+          "median": 21.0,
+          "p95": 24,
+          "p99": 26,
+          "max": 70
+        }
+      },
+      "maxTickUs": {
+        "n": 100,
+        "median": 274.0,
+        "p95": 306,
+        "p99": 315,
+        "max": 339
+      },
+      "untilArrivalUs": {
+        "n": 142,
+        "median": 28.0,
+        "p95": 33,
+        "p99": 99,
+        "max": 279
+      },
+      "completedTick": 142,
+      "deferred": 0,
+      "outcome": {
+        "cooled": 0,
+        "duplicateSlots": 0,
+        "expired": 0,
+        "glances": 0,
+        "heard": 150,
+        "lostBids": 31,
+        "masked": 150,
+        "merged": 0,
+        "moving": 0,
+        "open": 12,
+        "owner": 29,
+        "receipts": 1,
+        "rejected": 0,
+        "released": 0,
+        "sheltered": 88,
+        "stopped": 0,
+        "unfinished": 0
+      }
+    },
+    {
+      "actors": 100,
+      "mode": "staggered",
+      "phases": 4,
+      "batch": {
+        "totalUs": {
+          "n": 100,
+          "median": 366.0,
+          "p95": 380,
+          "p99": 436,
+          "max": 449
+        },
+        "senseUs": {
+          "n": 100,
+          "median": 96.0,
+          "p95": 100,
+          "p99": 151,
+          "max": 174
+        },
+        "selectUs": {
+          "n": 100,
+          "median": 82.0,
+          "p95": 85,
+          "p99": 88,
+          "max": 92
+        },
+        "resolveUs": {
+          "n": 100,
+          "median": 48.0,
+          "p95": 50,
+          "p99": 51,
+          "max": 52
+        },
+        "moveUs": {
+          "n": 100,
+          "median": 62.0,
+          "p95": 66,
+          "p99": 78,
+          "max": 134
+        }
+      },
+      "maxTickUs": {
+        "n": 100,
+        "median": 97.0,
+        "p95": 105,
+        "p99": 169,
+        "max": 176
+      },
+      "untilArrivalUs": {
+        "n": 156,
+        "median": 27.0,
+        "p95": 45,
+        "p99": 97,
+        "max": 98
+      },
+      "completedTick": 156,
+      "deferred": 0,
+      "outcome": {
+        "cooled": 0,
+        "duplicateSlots": 0,
+        "expired": 0,
+        "glances": 0,
+        "heard": 150,
+        "lostBids": 7,
+        "masked": 150,
+        "merged": 0,
+        "moving": 0,
+        "open": 12,
+        "owner": 28,
+        "receipts": 1,
+        "rejected": 0,
+        "released": 0,
+        "sheltered": 88,
+        "stopped": 0,
+        "unfinished": 0
+      }
+    },
+    {
+      "actors": 256,
+      "mode": "shared",
+      "phases": 1,
+      "batch": {
+        "totalUs": {
+          "n": 100,
+          "median": 392.0,
+          "p95": 405,
+          "p99": 463,
+          "max": 491
+        },
+        "senseUs": {
+          "n": 100,
+          "median": 98.0,
+          "p95": 102,
+          "p99": 164,
+          "max": 170
+        },
+        "selectUs": {
+          "n": 100,
+          "median": 110.0,
+          "p95": 115,
+          "p99": 143,
+          "max": 169
+        },
+        "resolveUs": {
+          "n": 100,
+          "median": 129.0,
+          "p95": 135,
+          "p99": 143,
+          "max": 145
+        },
+        "moveUs": {
+          "n": 100,
+          "median": 53.0,
+          "p95": 53,
+          "p99": 57,
+          "max": 59
+        }
+      },
+      "maxTickUs": {
+        "n": 100,
+        "median": 392.0,
+        "p95": 405,
+        "p99": 463,
+        "max": 491
+      },
+      "untilArrivalUs": {
+        "n": 135,
+        "median": 74,
+        "p95": 86,
+        "p99": 239,
+        "max": 390
+      },
+      "completedTick": 135,
+      "deferred": 0,
+      "outcome": {
+        "cooled": 0,
+        "duplicateSlots": 0,
+        "expired": 0,
+        "glances": 0,
+        "heard": 384,
+        "lostBids": 84,
+        "masked": 384,
+        "merged": 0,
+        "moving": 0,
+        "open": 29,
+        "owner": 78,
+        "receipts": 1,
+        "rejected": 0,
+        "released": 0,
+        "sheltered": 227,
+        "stopped": 0,
+        "unfinished": 0
+      }
+    },
+    {
+      "actors": 256,
+      "mode": "independent",
+      "phases": 1,
+      "batch": {
+        "totalUs": {
+          "n": 100,
+          "median": 695.0,
+          "p95": 761,
+          "p99": 874,
+          "max": 946
+        },
+        "senseUs": {
+          "n": 100,
+          "median": 243.5,
+          "p95": 271,
+          "p99": 366,
+          "max": 406
+        },
+        "selectUs": {
+          "n": 100,
+          "median": 110.0,
+          "p95": 114,
+          "p99": 126,
+          "max": 136
+        },
+        "resolveUs": {
+          "n": 100,
+          "median": 130.0,
+          "p95": 136,
+          "p99": 174,
+          "max": 212
+        },
+        "moveUs": {
+          "n": 100,
+          "median": 53.0,
+          "p95": 54,
+          "p99": 57,
+          "max": 71
+        }
+      },
+      "maxTickUs": {
+        "n": 100,
+        "median": 695.0,
+        "p95": 761,
+        "p99": 874,
+        "max": 946
+      },
+      "untilArrivalUs": {
+        "n": 135,
+        "median": 74,
+        "p95": 87,
+        "p99": 246,
+        "max": 704
+      },
+      "completedTick": 135,
+      "deferred": 0,
+      "outcome": {
+        "cooled": 0,
+        "duplicateSlots": 0,
+        "expired": 0,
+        "glances": 0,
+        "heard": 384,
+        "lostBids": 84,
+        "masked": 384,
+        "merged": 0,
+        "moving": 0,
+        "open": 29,
+        "owner": 78,
+        "receipts": 1,
+        "rejected": 0,
+        "released": 0,
+        "sheltered": 227,
+        "stopped": 0,
+        "unfinished": 0
+      }
+    },
+    {
+      "actors": 256,
+      "mode": "staggered",
+      "phases": 4,
+      "batch": {
+        "totalUs": {
+          "n": 100,
+          "median": 925.0,
+          "p95": 1087,
+          "p99": 1309,
+          "max": 1312
+        },
+        "senseUs": {
+          "n": 100,
+          "median": 244.0,
+          "p95": 273,
+          "p99": 368,
+          "max": 373
+        },
+        "selectUs": {
+          "n": 100,
+          "median": 207.0,
+          "p95": 273,
+          "p99": 286,
+          "max": 287
+        },
+        "resolveUs": {
+          "n": 100,
+          "median": 124.0,
+          "p95": 144,
+          "p99": 181,
+          "max": 186
+        },
+        "moveUs": {
+          "n": 100,
+          "median": 158.0,
+          "p95": 199,
+          "p99": 224,
+          "max": 231
+        }
+      },
+      "maxTickUs": {
+        "n": 100,
+        "median": 245.0,
+        "p95": 318,
+        "p99": 349,
+        "max": 414
+      },
+      "untilArrivalUs": {
+        "n": 160,
+        "median": 69.0,
+        "p95": 97,
+        "p99": 245,
+        "max": 252
+      },
+      "completedTick": 160,
+      "deferred": 0,
+      "outcome": {
+        "cooled": 0,
+        "duplicateSlots": 0,
+        "expired": 0,
+        "glances": 0,
+        "heard": 387,
+        "lostBids": 22,
+        "masked": 381,
+        "merged": 0,
+        "moving": 0,
+        "open": 29,
+        "owner": 112,
+        "receipts": 1,
+        "rejected": 0,
+        "released": 0,
+        "sheltered": 227,
+        "stopped": 0,
+        "unfinished": 0
+      }
+    }
+  ],
+  "graphics": {
+    "actors": 100,
+    "columns": [
+      "intervalUs",
+      "updateUs",
+      "drawUs",
+      "throughPostDrawUs"
+    ],
+    "driver": "opengl3",
+    "engine": "4.8-stable (official)",
+    "fpsCap": 60,
+    "outcome": {
+      "cooled": 55,
+      "duplicateSlots": 0,
+      "expired": 0,
+      "glances": 55,
+      "heard": 110,
+      "lostBids": 31,
+      "masked": 90,
+      "merged": 0,
+      "moving": 0,
+      "open": 12,
+      "owner": 29,
+      "receipts": 1,
+      "rejected": 0,
+      "released": 0,
+      "sheltered": 88,
+      "stopped": 0,
+      "unfinished": 0
+    },
+    "rainTick": 55,
+    "fps": 60.003,
+    "timing": {
+      "intervalUs": {
+        "n": 240,
+        "median": 16666.0,
+        "p95": 16725,
+        "p99": 16784,
+        "max": 16825
+      },
+      "updateUs": {
+        "n": 240,
+        "median": 35.0,
+        "p95": 71,
+        "p99": 103,
+        "max": 234
+      },
+      "drawUs": {
+        "n": 240,
+        "median": 3018.5,
+        "p95": 3603,
+        "p99": 3725,
+        "max": 4087
+      },
+      "throughPostDrawUs": {
+        "n": 240,
+        "median": 8062.0,
+        "p95": 9465,
+        "p99": 9831,
+        "max": 10413
+      }
+    },
+    "rainUpdateUs": 234
+  },
+  "sha256": {
+    "crowd.jsonl": "b6c15e899c0b8fdb4643e8dc6912c58da50c013bebf84585da7f025962d0daf6",
+    "frames.json": "4a566ff1e627995bc1ff772c3722be230fe2d25496811ed9add43e83a6b154ce",
+    "crowd.png": "dc85101cd46ab14a969946191cab6a2620928dcee1edbca02d42c812e1ad41a9"
+  }
+}

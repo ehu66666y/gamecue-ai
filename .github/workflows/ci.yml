@@ -40,7 +40,17 @@ jobs:
       - run: python tests/fit.py
       - run: python tests/motion.py
       - run: python tests/drafts.py
+      - run: python tests/behavior.py
+      - run: python tools/gamecue_fit/behavior.py --check
+      - run: python tests/cuepack.py
       - run: python benchmarks/cabin.py --check
+      - run: python tests/package_assets.py
+      - run: python benchmarks/field.py --check
+      - run: python benchmarks/field_audit.py --check
+      - run: python benchmarks/field_chart.py --check
+      - run: python benchmarks/runtime_figures.py --check
+      - run: python benchmarks/crowd.py --check
+      - run: python benchmarks/overview.py --check
       - run: python benchmarks/turns.py --check
       - run: python benchmarks/motion.py --check
       - run: python benchmarks/resource_report.py --check

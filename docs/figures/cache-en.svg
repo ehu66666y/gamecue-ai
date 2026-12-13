@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="652" viewBox="0 0 1120 652" role="img" aria-labelledby="title desc">
+<title id="title">How much time did prefix reuse save?</title><desc id="desc">Qwen2.5-0.5B-Instruct Q4_K_M   /   4 CPU threads   /   20 phrases each block, off–on–on–off</desc>
+<rect width="100%" height="100%" fill="#faf7ef"/>
+<g font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" style="font-variant-numeric: tabular-nums">
+<text x="34" y="48" font-size="32" font-weight="650" text-anchor="start" fill="#143739">How much time did prefix reuse save?</text>
+<text x="34" y="83" font-size="20" font-weight="400" text-anchor="start" fill="#405e5d">Qwen2.5-0.5B-Instruct Q4_K_M   /   4 CPU threads   /   20 phrases each block, off–on–on–off</text>
+<text x="34" y="135" font-size="19" font-weight="600" text-anchor="start" fill="#143739">40 per setting</text>
+<text x="964" y="135" font-size="19" font-weight="650" text-anchor="end" fill="#11675e">Median</text>
+<text x="1086" y="135" font-size="19" font-weight="650" text-anchor="end" fill="#ae4326">P95</text>
+<text x="209" y="135" font-size="17" font-weight="400" text-anchor="middle" fill="#405e5d">0</text>
+<line x1="209.00" y1="149.00" x2="209.00" y2="268.00" stroke="#d4dbd2" stroke-width="1"/>
+<text x="361.5" y="135" font-size="17" font-weight="400" text-anchor="middle" fill="#405e5d">50</text>
+<line x1="361.50" y1="149.00" x2="361.50" y2="268.00" stroke="#d4dbd2" stroke-width="1"/>
+<text x="514" y="135" font-size="17" font-weight="400" text-anchor="middle" fill="#405e5d">100</text>
+<line x1="514.00" y1="149.00" x2="514.00" y2="268.00" stroke="#d4dbd2" stroke-width="1"/>
+<text x="666.5" y="135" font-size="17" font-weight="400" text-anchor="middle" fill="#405e5d">150</text>
+<line x1="666.50" y1="149.00" x2="666.50" y2="268.00" stroke="#d4dbd2" stroke-width="1"/>
+<text x="819" y="135" font-size="17" font-weight="400" text-anchor="middle" fill="#405e5d">200 ms</text>
+<line x1="819.00" y1="149.00" x2="819.00" y2="268.00" stroke="#d4dbd2" stroke-width="1"/>
+<text x="34" y="187" font-size="21" font-weight="600" text-anchor="start" fill="#143739">Cache off</text>
+<line x1="209.00" y1="180.00" x2="754.47" y2="180.00" stroke="#c8dcd4" stroke-width="23"/>
+<line x1="209.00" y1="180.00" x2="728.17" y2="180.00" stroke="#11675e" stroke-width="23"/>
+<line x1="754.47" y1="165.00" x2="754.47" y2="195.00" stroke="#ae4326" stroke-width="4"/>
+<text x="964" y="187" font-size="23" font-weight="650" text-anchor="end" fill="#11675e">170.22</text>
+<text x="1086" y="187" font-size="23" font-weight="650" text-anchor="end" fill="#ae4326">178.84</text>
+<text x="34" y="247" font-size="21" font-weight="600" text-anchor="start" fill="#143739">Cache on</text>
+<line x1="209.00" y1="240.00" x2="305.55" y2="240.00" stroke="#c8dcd4" stroke-width="23"/>
+<line x1="209.00" y1="240.00" x2="285.09" y2="240.00" stroke="#11675e" stroke-width="23"/>
+<line x1="305.55" y1="225.00" x2="305.55" y2="255.00" stroke="#ae4326" stroke-width="4"/>
+<text x="964" y="247" font-size="23" font-weight="650" text-anchor="end" fill="#11675e">24.95</text>
+<text x="1086" y="247" font-size="23" font-weight="650" text-anchor="end" fill="#ae4326">31.66</text>
+<line x1="34.00" y1="290.00" x2="1086.00" y2="290.00" stroke="#d4dbd2" stroke-width="1"/>
+<text x="34" y="330" font-size="24" font-weight="650" text-anchor="start" fill="#143739">All 80 calls in order</text>
+<text x="1086" y="330" font-size="18" font-weight="600" text-anchor="end" fill="#11675e">39 / 40 hits, including the initial miss in the sample</text>
+<text x="108" y="552" font-size="17" font-weight="400" text-anchor="end" fill="#405e5d">0</text>
+<line x1="122.00" y1="546.00" x2="1082.00" y2="546.00" stroke="#d4dbd2" stroke-width="1"/>
+<text x="108" y="511" font-size="17" font-weight="400" text-anchor="end" fill="#405e5d">50</text>
+<line x1="122.00" y1="505.00" x2="1082.00" y2="505.00" stroke="#d4dbd2" stroke-width="1"/>
+<text x="108" y="470" font-size="17" font-weight="400" text-anchor="end" fill="#405e5d">100</text>
+<line x1="122.00" y1="464.00" x2="1082.00" y2="464.00" stroke="#d4dbd2" stroke-width="1"/>
+<text x="108" y="429" font-size="17" font-weight="400" text-anchor="end" fill="#405e5d">150</text>
+<line x1="122.00" y1="423.00" x2="1082.00" y2="423.00" stroke="#d4dbd2" stroke-width="1"/>
+<text x="108" y="388" font-size="17" font-weight="400" text-anchor="end" fill="#405e5d">200 ms</text>
+<line x1="122.00" y1="382.00" x2="1082.00" y2="382.00" stroke="#d4dbd2" stroke-width="1"/>
+<text x="242" y="581" font-size="18" font-weight="600" text-anchor="middle" fill="#143739">Off   ·   1–20</text>
+<circle cx="128.00" cy="405.85" r="4" fill="#405e5d"/>
+<circle cx="140.00" cy="408.03" r="4" fill="#405e5d"/>
+<circle cx="152.00" cy="406.82" r="4" fill="#405e5d"/>
+<circle cx="164.00" cy="406.31" r="4" fill="#405e5d"/>
+<circle cx="176.00" cy="404.97" r="4" fill="#405e5d"/>
+<circle cx="188.00" cy="408.01" r="4" fill="#405e5d"/>
+<circle cx="200.00" cy="403.89" r="4" fill="#405e5d"/>
+<circle cx="212.00" cy="399.35" r="4" fill="#405e5d"/>
+<circle cx="224.00" cy="404.01" r="4" fill="#405e5d"/>
+<circle cx="236.00" cy="402.78" r="4" fill="#405e5d"/>
+<circle cx="248.00" cy="405.92" r="4" fill="#405e5d"/>
+<circle cx="260.00" cy="408.42" r="4" fill="#405e5d"/>
+<circle cx="272.00" cy="402.17" r="4" fill="#405e5d"/>
+<circle cx="284.00" cy="405.34" r="4" fill="#405e5d"/>
+<circle cx="296.00" cy="407.63" r="4" fill="#405e5d"/>
+<circle cx="308.00" cy="407.83" r="4" fill="#405e5d"/>
+<circle cx="320.00" cy="413.93" r="4" fill="#405e5d"/>
+<circle cx="332.00" cy="405.54" r="4" fill="#405e5d"/>
+<circle cx="344.00" cy="404.27" r="4" fill="#405e5d"/>
+<circle cx="356.00" cy="400.59" r="4" fill="#405e5d"/>
+<line x1="362.00" y1="373.00" x2="362.00" y2="550.00" stroke="#405e5d" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="482" y="581" font-size="18" font-weight="600" text-anchor="middle" fill="#143739">On   ·   21–40</text>
+<circle cx="368.00" cy="405.84" r="6" fill="#ae4326"/>
+<line x1="368.00" y1="413.84" x2="387.00" y2="437.84" stroke="#ae4326" stroke-width="1.5"/>
+<text x="393" y="444.842" font-size="18" font-weight="600" text-anchor="start" fill="#ae4326">First fill  170.92 ms</text>
+<circle cx="380.00" cy="526.64" r="4" fill="#11675e"/>
+<circle cx="392.00" cy="526.43" r="4" fill="#11675e"/>
+<circle cx="404.00" cy="526.74" r="4" fill="#11675e"/>
+<circle cx="416.00" cy="523.66" r="4" fill="#11675e"/>
+<circle cx="428.00" cy="525.33" r="4" fill="#11675e"/>
+<circle cx="440.00" cy="523.52" r="4" fill="#11675e"/>
+<circle cx="452.00" cy="519.48" r="4" fill="#11675e"/>
+<circle cx="464.00" cy="525.76" r="4" fill="#11675e"/>
+<circle cx="476.00" cy="522.54" r="4" fill="#11675e"/>
+<circle cx="488.00" cy="523.72" r="4" fill="#11675e"/>
+<circle cx="500.00" cy="527.64" r="4" fill="#11675e"/>
+<circle cx="512.00" cy="530.63" r="4" fill="#11675e"/>
+<circle cx="524.00" cy="524.47" r="4" fill="#11675e"/>
+<circle cx="536.00" cy="526.99" r="4" fill="#11675e"/>
+<circle cx="548.00" cy="525.21" r="4" fill="#11675e"/>
+<circle cx="560.00" cy="528.24" r="4" fill="#11675e"/>
+<circle cx="572.00" cy="524.76" r="4" fill="#11675e"/>
+<circle cx="584.00" cy="527.33" r="4" fill="#11675e"/>
+<circle cx="596.00" cy="530.72" r="4" fill="#11675e"/>
+<line x1="602.00" y1="373.00" x2="602.00" y2="550.00" stroke="#405e5d" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="722" y="581" font-size="18" font-weight="600" text-anchor="middle" fill="#143739">On   ·   41–60</text>
+<circle cx="608.00" cy="526.67" r="4" fill="#11675e"/>
+<circle cx="620.00" cy="525.94" r="4" fill="#11675e"/>
+<circle cx="632.00" cy="527.09" r="4" fill="#11675e"/>
+<circle cx="644.00" cy="527.50" r="4" fill="#11675e"/>
+<circle cx="656.00" cy="524.87" r="4" fill="#11675e"/>
+<circle cx="668.00" cy="527.18" r="4" fill="#11675e"/>
+<circle cx="680.00" cy="523.77" r="4" fill="#11675e"/>
+<circle cx="692.00" cy="520.04" r="4" fill="#11675e"/>
+<circle cx="704.00" cy="523.38" r="4" fill="#11675e"/>
+<circle cx="716.00" cy="521.19" r="4" fill="#11675e"/>
+<circle cx="728.00" cy="524.15" r="4" fill="#11675e"/>
+<circle cx="740.00" cy="526.50" r="4" fill="#11675e"/>
+<circle cx="752.00" cy="530.48" r="4" fill="#11675e"/>
+<circle cx="764.00" cy="523.79" r="4" fill="#11675e"/>
+<circle cx="776.00" cy="526.66" r="4" fill="#11675e"/>
+<circle cx="788.00" cy="523.65" r="4" fill="#11675e"/>
+<circle cx="800.00" cy="527.47" r="4" fill="#11675e"/>
+<circle cx="812.00" cy="523.56" r="4" fill="#11675e"/>
+<circle cx="824.00" cy="524.72" r="4" fill="#11675e"/>
+<circle cx="836.00" cy="530.03" r="4" fill="#11675e"/>
+<line x1="842.00" y1="373.00" x2="842.00" y2="550.00" stroke="#405e5d" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="962" y="581" font-size="18" font-weight="600" text-anchor="middle" fill="#143739">Off   ·   61–80</text>
+<circle cx="848.00" cy="397.28" r="4" fill="#405e5d"/>
+<circle cx="860.00" cy="411.27" r="4" fill="#405e5d"/>
+<circle cx="872.00" cy="400.21" r="4" fill="#405e5d"/>
+<circle cx="884.00" cy="408.46" r="4" fill="#405e5d"/>
+<circle cx="896.00" cy="400.59" r="4" fill="#405e5d"/>
+<circle cx="908.00" cy="404.19" r="4" fill="#405e5d"/>
+<circle cx="920.00" cy="405.17" r="4" fill="#405e5d"/>
+<circle cx="932.00" cy="401.78" r="4" fill="#405e5d"/>
+<circle cx="944.00" cy="407.99" r="4" fill="#405e5d"/>
+<circle cx="956.00" cy="397.37" r="4" fill="#405e5d"/>
+<circle cx="968.00" cy="409.11" r="4" fill="#405e5d"/>
+<circle cx="980.00" cy="410.69" r="4" fill="#405e5d"/>
+<circle cx="992.00" cy="412.93" r="4" fill="#405e5d"/>
+<circle cx="1004.00" cy="410.03" r="4" fill="#405e5d"/>
+<circle cx="1016.00" cy="411.46" r="4" fill="#405e5d"/>
+<circle cx="1028.00" cy="409.68" r="4" fill="#405e5d"/>
+<circle cx="1040.00" cy="414.87" r="4" fill="#405e5d"/>
+<circle cx="1052.00" cy="408.25" r="4" fill="#405e5d"/>
+<circle cx="1064.00" cy="406.53" r="4" fill="#405e5d"/>
+<circle cx="1076.00" cy="406.62" r="4" fill="#405e5d"/>
+<text x="34" y="627" font-size="17" font-weight="400" text-anchor="start" fill="#405e5d">Milliseconds include tokenization, scoring and Godot calls. Loading is excluded. Model-only time was not measured.</text>
+</g>
+</svg>

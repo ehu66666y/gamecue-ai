@@ -14,7 +14,27 @@ dotnet build GameCueAI.sln -c Release --no-restore
 dotnet tests/GameAI.Tests/bin/Release/net10.0/GameAI.Tests.dll
 python tests/integration.py
 python tests/bundles.py
+python tests/fit.py
+python tests/motion.py
+python tests/drafts.py
+python tests/behavior.py
+python tools/gamecue_fit/behavior.py --check
+python tests/cuepack.py
+python benchmarks/cabin.py --check
+python tests/package_assets.py
+python benchmarks/field.py --check
+python benchmarks/field_audit.py --check
+python benchmarks/field_chart.py --check
+python benchmarks/runtime_figures.py --check
+python benchmarks/crowd.py --check
+python benchmarks/overview.py --check
+python benchmarks/turns.py --check
+python benchmarks/motion.py --check
+python benchmarks/resource_report.py --check
+python tests/package_fitted.py
+python benchmarks/run_locked.py --check
 python benchmarks/render.py --check
+python benchmarks/compare.py --check
 python scripts/package.py
 ```
 
@@ -22,7 +42,16 @@ python scripts/package.py
 
 ## Godot 和原生交付检查
 
-在完成 .NET 构建后用 `python tests/godot_integration.py --engine $engine` 检查新工程自动注册、界面操作、超时和桥接。`$engine` 指向 Godot 4.8 标准版控制台可执行文件。带权重的玩家包按[打包说明](docs/BUNDLING.md)单独构建与测试。常规 CI 不下载 Godot 或模型，不运行原生推理，不创建玩家包。
+常规 CI 在 Python 3.12 下复算签入的数据和报告，在本地重新拟合[行为头](docs/BEHAVIOR.md)并核对示例包。它不下载 Godot 或模型，不运行原生推理，不创建玩家包。无引擎执行 `tests/cuepack.py` 会跳过实景回放。保持文本资源为 UTF-8，按 `.gitattributes` 保留换行格式，避免影响归档校验。
+
+完成 .NET 构建后运行 `python tests/godot_integration.py --engine $engine`，其中 `$engine` 指向 Godot 4.8 标准版控制台程序。脚本复制工程和两个行为 CSV 到临时目录，检查自动注册、界面、会话、[导航](docs/NAVIGATION.md)、留出样例回放、超时和桥接。群体测试和 Cuepack 的双场景回放使用仓库源码，各自生成独立工程。集成脚本会调用下面两条命令，排查失败时可单独运行。
+
+```powershell
+python benchmarks/crowd.py --engine $engine --test
+python tests/cuepack.py --engine $engine
+```
+
+带权重的玩家包按[打包说明](docs/BUNDLING.md)单独构建与测试。
 
 ## 可选 Unity 检查
 

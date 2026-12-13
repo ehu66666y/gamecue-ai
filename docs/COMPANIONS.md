@@ -1,12 +1,20 @@
 # One question later / 聊完早餐，继续选伞
 
-**GameCue AI 0.6 local preview · LSM · Apache-2.0**
+**GameCue AI 0.6.0 · LSM · Apache-2.0**
 
 In Rain House press **Bring an umbrella → Breakfast? → Closest to you**. The breakfast answer belongs to the scene. Mei still waits for the same umbrella decision. Swap the layout and repeat. The color changes because the objects moved. Press Confirm to act. Stop or Escape cancels.
 
 **雨夜小屋 → 递给我一把伞 → 明早吃什么？ → 递给我离它近的那一把**。小梅先答早餐，再按当前坐标选离自己近的伞。换布局后颜色会换。玩家在左窗边，说“离我近的”得到另一把。确认前移动物品、换对象或换位置都可能使建议失效。
 
 ![A breakfast question while choosing between two umbrellas](aside-zh.png)
+
+## More experiments / 可以继续试什么
+
+Open the Rain House menu for Rain Market, the latest witnessed event or a room save. F6 saves and F9 restores. After enabling **Tap Mei for hints**, confirm a wet stove attempt and click Mei within three seconds. The optional learned prompt expires in 1.8 seconds. The room maps urgency to 0.8–1.2× walking pace on confirmed commands and intensity to the proposal animation. The spatial axis is available to other hosts. A hint has no power to commit an action.
+
+小屋菜单可回忆、保存、读档或前往百人避雨场景。勾选“点击小梅获取提示”，尝试点燃湿柴并确认，受阻后三秒内点她。提示持续 1.8 秒，冷却 10 秒。当前场景把急迫度映射到确认后的步速，把力度用于预备动作，空间偏移轴保留给宿主。提示本身不改变物品或行动。
+
+[110 held-out turns / 口语实测](SESSION.md) · [Current adapter / 当前会话](../godot/demo/companion_session.gd) · [Journal / 记录](../godot/addons/gamecue_ai/actor_journal.gd) · [Rain Market / 雨市](CROWD.md) · [Behavior / 行为](BEHAVIOR.md) · [3D / 三维导航](NAVIGATION.md) · [Cue packs / 技能包](CUEPACK.md)
 
 ## Which build? / 本地包怎么选
 
@@ -76,4 +84,4 @@ Use the same host-thread pattern with `Expire()` and `Invalidate()`. The text in
 
 The demo button simulates two observations from a cold guest. The [optional policy](../godot/addons/gamecue_ai/approach.gd) checks their order, visibility, recency and cooldown. A 450 ms cue precedes motion. The [host](../godot/demo/delivery.gd) measures progress in pixels. It stops at 795, before the boundary at 855. The player may interrupt with a movement key, a controller axis, Escape or Stop. A separate confirmation is required before crossing and committing the delivery. The host checks the door generation and crates, then settles the claim once.
 
-“试送柴”是手动开启的短场景，模拟两次观察事件。路径是已知直走廊，预留 60 像素。玩家可以在门前插话。游戏需要自行计算真实路径与安全余量，未知风险应禁用自动起步。这里没有通用导航网格扫描，也没有真实机器人控制。
+“试送柴”是手动开启的短场景，模拟两次观察事件。路径是已知直走廊，预留 60 像素。玩家可以在门前插话。游戏需要自行计算真实路径与安全余量，未知风险应禁用自动起步。另有独立的 3D 导航网格示例，适用于平地单胶囊角色。没有测试真实机器人控制。

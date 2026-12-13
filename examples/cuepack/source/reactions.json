@@ -1,0 +1,18 @@
+[
+  {
+    "eventId": "arrive",
+    "require": ["rain"],
+    "exclude": ["busy"],
+    "repeat": "ignore",
+    "cooldownMs": 900,
+    "beats": [{"intentId": "welcome", "delayMs": 50}, {"intentId": "settle", "delayMs": 500}]
+  },
+  {
+    "eventId": "wait",
+    "require": [],
+    "exclude": [],
+    "repeat": "replace",
+    "cooldownMs": 300,
+    "beats": [{"intentId": "settle", "delayMs": 0}]
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "arrive": {
+    "zh-CN": {"terms": ["避雨", "打招呼"], "prompt": "快进来，肩上都湿透了。"},
+    "en": {"terms": ["shelter", "greeting"], "prompt": "Come in out of the rain!"}
+  },
+  "wait": {
+    "zh-CN": {"terms": ["稍等"], "prompt": "等一等，听这雨声。"},
+    "en": {"terms": ["wait"], "prompt": "Wait, hear that rain?"}
+  }
+}

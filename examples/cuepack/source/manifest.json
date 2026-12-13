@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "rain_greeting",
+  "revision": 1,
+  "author": "LSM",
+  "license": "Apache-2.0",
+  "capabilities": ["timeline", "curves"],
+  "role": "host",
+  "rig": "torso2d",
+  "unit": "normalized",
+  "languages": ["zh-CN", "en"]
+}

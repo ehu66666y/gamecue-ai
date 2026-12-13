@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "clips": [
+    {
+      "id": "welcome",
+      "durationMs": 425,
+      "channels": [
+        {
+          "name": "lean",
+          "keys": [
+            {"ms": 0, "value": 0},
+            {"ms": 80, "value": 0.25},
+            {"ms": 160, "value": 0.75},
+            {"ms": 250, "value": 0.625},
+            {"ms": 425, "value": 0}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "settle",
+      "durationMs": 260,
+      "channels": [
+        {
+          "name": "lean",
+          "keys": [
+            {"ms": 0, "value": 0},
+            {"ms": 90, "value": -0.125},
+            {"ms": 260, "value": 0}
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "modelSha256": "915c0c506bfc7cba1b87382980fdd278920950c0811b2d1c8bf88a752925886b",
+  "tokenizerSha256": "01caa681433bd664a56cb2b01db1fb4c75c88ae5af49b65f7a05fba010d0bb43",
+  "pooling": "mean",
+  "width": 2,
+  "normalization": "l2"
+}

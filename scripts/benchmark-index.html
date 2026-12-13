@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>GameCue AI 0.6 preview · Benchmark archive / 端侧实测</title>
+<title>GameCue AI 0.6.0 · Benchmark archive / 端侧实测</title>
 <style>
 * {box-sizing:border-box}
 body {margin:0; background:#fbfaf4; color:#15383a; font:17px/1.65 "Segoe UI","Microsoft YaHei",sans-serif}
@@ -32,8 +32,20 @@ small {color:#405d59;line-height:1.45;display:block}
 </style>
 <main>
 <header>
-<p>GAMECUE AI &nbsp; / &nbsp; 0.6 PREVIEW &nbsp; / &nbsp; 2026.12.13</p>
-<h1>One question later &nbsp;·&nbsp; 聊完早餐，还记得要拿哪把伞吗？</h1>
+<p>GAMECUE AI &nbsp; / &nbsp; 0.6.0 &nbsp; / &nbsp; 2026.12.13</p>
+<h1>110 new follow-ups · 110 条全新口语</h1>
+<p>In the same room with the same 110 inputs, the earlier adapter matched 42 and the new session matched 79. One false preview, four unwanted cancellations, zero unconfirmed movements. No turn invoked the decoder.<br>
+<span lang="zh">同一组 110 条模拟口语中，早期逻辑命中 42 条，新版命中 79 条。改对 40 条，改错 3 条。1 次误提议、4 次误取消、未确认移动 0 次。三档新版命中相同，未触发解码复核。</span></p>
+<figure><img src="benchmarks/results/2026-12-13-field/field.svg" alt="First run results across three tiers / 三档首次结果"></figure>
+<nav><a href="docs/SESSION.md">Protocol / 方法</a><a href="benchmarks/results/2026-12-13-field/trials.csv">1,980 observations / 逐句对照</a><a href="benchmarks/field.lock.json">Protocol lock / 封存规则</a><a href="benchmarks/results/2026-12-13-field/summary.json">All metrics / 汇总</a><a href="benchmarks/field_audit.py">Verifier / 独立复算</a></nav>
+<h2>Rain Market · 百人避雨</h2>
+<figure><img src="benchmarks/results/2026-12-13-crowd/crowd.png" alt="100 pedestrians / 百人雨市"><figcaption>100 pedestrians / 240 frames · P95 update 0.071 ms · frame interval 16.725 ms<br>100 名行人，240 帧。脚本更新和完整帧间隔分开测量。</figcaption></figure>
+<nav><a href="docs/CROWD.md">Method / 测试方法</a><a href="benchmarks/results/2026-12-13-crowd/frames.json">Frames / 逐帧记录</a></nav>
+<h2>Model review · 模型复核</h2>
+<figure><img src="docs/figures/cache-en.svg" alt="KV prefix cache timings"></figure>
+<figure><img src="docs/figures/budget-zh.svg" alt="低算力预热与回调对照"></figure>
+<nav><a href="docs/figures/cache-zh.svg">缓存对照中文版</a><a href="docs/figures/budget-en.svg">CPU budgets in English</a></nav>
+<h2>One question later &nbsp;·&nbsp; 聊完早餐，还记得要拿哪把伞吗？</h2>
 <p>All 15 digressions kept the original offer. The first run missed two references and one breakfast question.<br>
 <span lang="zh">15 次岔开话题都保留了原选择。新题首测漏掉两次指代和一次早餐问法。未观察到错误提议或实际执行。</span></p>
 <div class="pair">

@@ -5,6 +5,7 @@ from pathlib import Path
 import secrets
 import shutil
 import subprocess
+import sys
 import tempfile
 import threading
 
@@ -14,6 +15,11 @@ from integration import ROOT, Fixture, ThreadingHTTPServer, bridge, free_port, H
 def verify(engine, project):
     token = secrets.token_hex(24)
     env = {**os.environ, "GAMEAI_TOKEN": token}
+    # Scene tests exercise user:// saves. Keep them separate from installed games.
+    home = project.parent / "home"
+    home.mkdir()
+    for key in ("APPDATA", "LOCALAPPDATA", "HOME", "XDG_DATA_HOME", "XDG_CONFIG_HOME", "XDG_CACHE_HOME"):
+        env[key] = str(home)
 
     def run(*args, marker="GAMECUE_GODOT"):
         proc = subprocess.run([engine, "--headless", "--path", project, *args], encoding="utf-8",
@@ -36,6 +42,9 @@ def verify(engine, project):
     run("--quit-after", "5", marker="")
     run("--", "--check-cabin", marker='GAMECUE_HOUSE {"languages":2,"model":[],"ok":true}')
     run("--script", "res://tests/companions.gd", marker="GAMECUE_COMPANIONS ")
+    run("--script", "res://tests/session.gd", marker="GAMECUE_SESSION ")
+    run("--script", "res://tests/nav_approach_3d.gd", marker="GAMECUE_NAV ")
+    run("--script", "res://tests/behavior.gd", "--", "--validation", marker="GAMECUE_BEHAVIOR ")
     env["GAMECUE_CABIN_CASES"] = str(ROOT / "benchmarks/cabin-inputs.json")
     run("--script", "res://tests/interactions.gd", marker="GAMECUE_CABIN ")
     entry = ["--script", "res://tests/check.gd"]
@@ -72,7 +81,12 @@ def verify(engine, project):
         finally:
             server.shutdown()
             worker.join(timeout=2)
-    print("Godot project and authenticated bridge passed.")
+    # Each standalone test constructs its own project, bindings and fixture data.
+    subprocess.run([sys.executable, "benchmarks/crowd.py", "--engine", engine, "--test"],
+                   cwd=ROOT, check=True, timeout=90, creationflags=FLAGS)
+    subprocess.run([sys.executable, "tests/cuepack.py", "--engine", engine],
+                   cwd=ROOT, check=True, timeout=150, creationflags=FLAGS)
+    print("Godot project, standalone scene tests and authenticated bridge passed.")
 
 
 if __name__ == "__main__":
@@ -83,4 +97,8 @@ if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as folder:
         game = Path(folder) / "project"
         shutil.copytree(args.project, game, ignore=shutil.ignore_patterns(".godot"))
+        examples = game.parent / "examples/behavior"
+        examples.mkdir(parents=True)
+        for name in ("events.csv", "phrases.csv"):
+            shutil.copyfile(ROOT / "examples/behavior" / name, examples / name)
         verify(args.engine.resolve(strict=True), game)

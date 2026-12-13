@@ -111,14 +111,23 @@ class PackageTests(unittest.TestCase):
             for name in release.NOTICES:
                 self.assertEqual(files["Licenses/" + name], (self.notices / name).read_bytes())
             if "Fitted-Kit" in path.stem:
-                for name in ("client.gd", "frame_policy.gd"):
+                for name in ("client.gd", "frame_policy.gd", "actor_journal.gd", "behavior_heads.gd", "crowd.gd",
+                             "nav_approach_3d.gd", "cuepack.gd", "cuepack_schema.gd"):
                     self.assertEqual(files[release.ADDON + name], (ROOT / "godot" / release.ADDON / name).read_bytes())
+                for name in ("demo/crowd.tscn", "demo/crowd.gd", "demo/crowd_scenario.gd", "demo/companion_session.gd",
+                             "demo/room_history.gd", "data/behavior.json", "data/phrasing.json"):
+                    self.assertEqual(files[name], (ROOT / "godot" / name).read_bytes())
+                for name in ("docs/CUEPACK.md", "examples/cuepack/rain.cuepack", "examples/cuepack/cabin.json",
+                             "examples/cuepack/ferry.json"):
+                    self.assertEqual(files[name], (ROOT / name).read_bytes())
+                self.assertFalse(any(n.startswith(("benchmarks/", "tests/")) for n in files))
                 self.assertEqual(files["gamecue/profile.json"], (self.models / "profile.json").read_bytes())
                 self.assertIn(b"extends Label", files["README.md"])
                 self.assertEqual({n for n in files if n.endswith(".gguf")}, {"gamecue/intent.gguf", "gamecue/peer1.gguf"})
             else:
                 self.assertIn("GameCueAI.exe", files)
                 self.assertFalse(any(n.endswith(".gguf") for n in files))
+                self.assertFalse(any(n.startswith(("examples/", "docs/", "benchmarks/", "tests/")) for n in files))
 
     def test_export_can_choose_one_thread_without_changing_kit(self):
         path = self.notices / "model-manifest.json"

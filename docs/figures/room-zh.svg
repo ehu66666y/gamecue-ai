@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="388" viewBox="0 0 1000 388" role="img">
+<title>小梅听懂了几次？</title><desc>雨夜小屋  ·  每组 32 句  ·  启用本地检索</desc>
+<rect width="100%" height="100%" fill="#faf7ef"/>
+<g font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" fill="#143739">
+<text x="30" y="43" font-size="30" text-anchor="start" font-weight="650">小梅听懂了几次？</text>
+<text x="30" y="77" font-size="20" text-anchor="start" font-weight="400">雨夜小屋  ·  每组 32 句  ·  启用本地检索</text>
+<rect x="30" y="100" width="16" height="16" fill="#11675e"/>
+<text x="55" y="116" font-size="19" text-anchor="start" font-weight="600">符合预期</text>
+<rect x="341" y="100" width="16" height="16" fill="#bc4728"/>
+<text x="366" y="116" font-size="19" text-anchor="start" font-weight="600">错误的具体提议</text>
+<rect x="652" y="100" width="16" height="16" fill="#d5b072"/>
+<text x="677" y="116" font-size="19" text-anchor="start" font-weight="600">其他不匹配</text>
+<text x="30" y="166" font-size="21" text-anchor="start" font-weight="600">初次测试</text>
+<rect x="237" y="144" width="530" height="30" fill="#e6e4dc"/>
+<rect x="237.00" y="144" width="314.69" height="30" fill="#11675e"/>
+<rect x="551.69" y="144" width="49.69" height="30" fill="#bc4728"/>
+<rect x="601.38" y="144" width="165.62" height="30" fill="#d5b072"/>
+<text x="965" y="166" font-size="22" text-anchor="end" font-weight="650">19 / 32</text>
+<text x="30" y="228" font-size="21" text-anchor="start" font-weight="600">调整后复测</text>
+<rect x="237" y="206" width="530" height="30" fill="#e6e4dc"/>
+<rect x="237.00" y="206" width="513.44" height="30" fill="#11675e"/>
+<rect x="750.44" y="206" width="16.56" height="30" fill="#d5b072"/>
+<text x="965" y="228" font-size="22" text-anchor="end" font-weight="650">31 / 32</text>
+<text x="30" y="290" font-size="21" text-anchor="start" font-weight="600">另一组新题</text>
+<rect x="237" y="268" width="530" height="30" fill="#e6e4dc"/>
+<rect x="237.00" y="268" width="463.75" height="30" fill="#11675e"/>
+<rect x="700.75" y="268" width="33.12" height="30" fill="#bc4728"/>
+<rect x="733.88" y="268" width="33.12" height="30" fill="#d5b072"/>
+<text x="965" y="290" font-size="22" text-anchor="end" font-weight="650">28 / 32</text>
+<text x="30" y="366" font-size="18" text-anchor="start" font-weight="400">新题出现两次错误提议和两次遗漏，仍需手动确认。</text>
+</g>
+</svg>

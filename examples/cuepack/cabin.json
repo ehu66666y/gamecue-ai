@@ -1,0 +1,8 @@
+{
+  "role": "host",
+  "actorId": "mei",
+  "rig": "torso2d",
+  "unit": "normalized",
+  "actions": {"welcome": "room_greeting", "settle": "room_rest"},
+  "channels": {"lean": "accent"}
+}

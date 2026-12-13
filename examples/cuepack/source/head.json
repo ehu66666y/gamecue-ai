@@ -1,0 +1,29 @@
+{
+  "encoder": {
+    "modelSha256": "915c0c506bfc7cba1b87382980fdd278920950c0811b2d1c8bf88a752925886b",
+    "tokenizerSha256": "01caa681433bd664a56cb2b01db1fb4c75c88ae5af49b65f7a05fba010d0bb43",
+    "pooling": "mean",
+    "width": 2,
+    "normalization": "l2"
+  },
+  "bindingSha256": "4112b9fe984f9c402291fb9ebcbcab30cfce4b370cfba8307d9db7df9ca68e7e",
+  "labels": [
+    "arrive",
+    "wait"
+  ],
+  "weights": [
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "bias": [
+    0,
+    0
+  ],
+  "margin": 0.25
+}

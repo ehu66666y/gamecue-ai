@@ -1,0 +1,8 @@
+{
+  "role": "host",
+  "actorId": "lin",
+  "rig": "torso2d",
+  "unit": "normalized",
+  "actions": {"welcome": "pier_greeting", "settle": "pier_rest"},
+  "channels": {"lean": "shift"}
+}

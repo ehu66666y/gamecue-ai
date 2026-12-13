@@ -2,9 +2,9 @@
 
 **LSM · 2026-12-13 · Design review / 设计评审**
 
-0.4 is the ferry release. The [0.5 release](INTERACTIONS.md) implements observation, dynamic targeting, host receipts, the cabin and test generation. The [0.6 preview](COMPANIONS.md) demonstrates asides, relative references, optional travel, interruption and a single shared claim. The sections below retain the wider design goals. The [current verification record](VERIFICATION.md) lists what has run. No physical actuator or real-world deployment is covered.
+0.4 is the ferry release. The [0.5 release](INTERACTIONS.md) implements observation, dynamic targeting, host receipts, the cabin and test generation. The [0.6 release](COMPANIONS.md) demonstrates asides, relative references, optional travel, interruption and a single shared claim. The sections below retain the wider design goals. The [current verification record](VERIFICATION.md) lists what has run. No physical actuator or real-world deployment is covered.
 
-优先解决三件事。第一，玩家和开发者能不能相信一次建议。第二，换一张地图，角色能否找对东西、做完它并说清结果。第三，玩家不开口时，角色能否提供帮助又不过度干预。版本号沿用现有 0.x 路线，三个版本可以独立交付。以下设计不改变 0.4 的接口。
+发行版的实现和限制见[逐项核验](FEATURE-AUDIT.md)，下表保留设计时的目标。优先解决三件事。第一，玩家和开发者能不能相信一次建议。第二，换一张地图，角色能否找对东西、做完它并说清结果。第三，玩家不开口时，角色能否提供帮助又不过度干预。版本号沿用现有 0.x 路线，三个版本可以独立交付。以下设计不改变 0.4 的接口。
 
 ## Release sequence / 每版先做什么
 

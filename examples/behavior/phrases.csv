@@ -1,0 +1,57 @@
+split,text,intensity,urgency,spatialDelta
+train,走过去,0.5,0.5,0
+train,wait here,0.5,0.5,0
+train,轻轻放下,0.18,0.44,0
+train,move gently,0.2,0.4,0
+train,speak softly,0.13,0.45,0
+train,轻一点,0.2,0.4,0
+train,再用力点,0.85,0.55,0
+train,pull harder,0.92,0.56,0
+train,press firmly,0.84,0.54,0
+train,稍微动一下,0.32,0.5,0
+train,move a little,0.35,0.48,0
+train,再多一点,0.68,0.5,0
+train,move much more,0.7,0.54,0
+train,赶紧过去,0.55,0.88,0
+train,move quickly,0.55,0.82,0
+train,hurry up,0.62,0.9,0
+train,再快一点,0.55,0.8,0
+train,马上走,0.58,0.95,0
+train,come now,0.55,0.9,0
+train,do it immediately,0.56,0.99,0
+train,慢慢来,0.4,0.12,0
+train,take your time,0.38,0.1,0
+train,no rush,0.43,0.14,0
+train,往我这边靠近,0.5,0.5,0.76
+train,come closer,0.5,0.5,0.8
+train,靠近一点,0.41,0.48,0.65
+train,move nearer,0.52,0.5,0.74
+train,往远处挪,0.5,0.5,-0.75
+train,退后,0.5,0.5,-0.8
+train,step back,0.5,0.5,-0.78
+train,move farther away,0.5,0.5,-0.78
+train,稍微靠近,0.31,0.5,0.45
+train,step back a little,0.35,0.5,-0.45
+train,再靠近很多,0.65,0.5,1
+train,much further,0.67,0.5,-1
+train,现在退后！,0.67,1,-0.82
+train,quickly come closer!,0.72,0.99,0.76
+train,慢慢退后,0.4,0.13,-0.76
+train,move gently and slowly,0.16,0.11,0
+train,用力拉！,0.99,0.71,0
+train,look!,0.63,0.64,0
+train,小心点,0.28,0.35,0
+train,be careful,0.32,0.36,0
+train,小心靠近,0.25,0.28,0.68
+validation,再往我身边靠近些,0.48,0.5,0.72
+validation,退后一点儿,0.36,0.49,-0.56
+validation,请轻轻推,0.16,0.46,0
+validation,慢慢靠近,0.39,0.14,0.73
+validation,快点退后！,0.67,0.91,-0.81
+validation,小心挪远点,0.26,0.32,-0.65
+validation,move a little closer,0.33,0.51,0.48
+validation,step back now!,0.67,1,-0.8
+validation,gently come nearer,0.24,0.41,0.65
+validation,push harder!,0.94,0.67,0
+validation,slowly move further away,0.43,0.12,-0.79
+validation,where is the inn?,0.5,0.5,0

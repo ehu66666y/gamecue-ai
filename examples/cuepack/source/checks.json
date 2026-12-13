@@ -1,0 +1,7 @@
+[
+  {"eventId": "arrive", "tags": ["rain"], "atMs": 49, "expected": []},
+  {"eventId": "arrive", "tags": ["rain"], "atMs": 50, "expected": ["welcome"]},
+  {"eventId": "arrive", "tags": ["rain"], "atMs": 500, "expected": ["welcome", "settle"]},
+  {"eventId": "arrive", "tags": ["rain", "busy"], "atMs": 500, "expected": []},
+  {"eventId": "wait", "tags": [], "atMs": 0, "expected": ["settle"]}
+]

@@ -1,4 +1,4 @@
-"""Package and smoke-test the two local North Bay Windows releases. Python 3.11+."""
+"""Package and smoke-test the two local GameCue Windows releases. Python 3.11+."""
 import argparse
 import hashlib
 import json
@@ -26,7 +26,16 @@ NOTICES = {"LICENSE", "NOTICE", "AUTHORS.md", "Godot-LICENSE.txt", "Godot-COPYRI
            "ggml-LICENSE.txt", "llama.cpp-LICENSE.txt", "OpenMP.txt", "THIRD-PARTY.md",
            "model-manifest.json", "Models/BGE-LICENSE.txt", "Models/Models.txt", "Models/sources.json"}
 PLAY = "Play - 开始游戏.txt"
-PLAYER_GUIDE = f"""# 雨夜小屋和北湾渡口 · Rain House and North Bay Ferry | GameCue AI {VERSION} · Windows x64
+CUEPACK_FILES = ("rain.cuepack", "cabin.json", "ferry.json", "example-encoder.json",
+                 "source/manifest.json", "source/vocabulary.json", "source/reactions.json",
+                 "source/checks.json", "source/clips.json", "source/head.json")
+MARKET_GUIDE = """在左上角打开「雨夜小屋」菜单，可回忆刚发生的事、按 F6 保存小屋或按 F9 读档。
+选择「百人避雨」，按空格让雨落下。左键敲铃，右键让一人停下，Tab 切换事件分发方式，Home 回屋。
+
+Open the Rain House menu at the top left to recall the last event, save (F6) or load (F9).
+Choose Crowd in the rain. Press Space for rain, left-click to ring the bell and right-click to stop
+one person. Tab changes how events are delivered. Home returns to the cabin."""
+PLAYER_GUIDE = f"""# 雨夜小屋 · 北湾雨市 · 渡口 | Rain House · Rain Market · Ferry | GameCue AI {VERSION} · Windows x64
 
 解压整个文件夹，双击 `GameCueAI.exe`。在小屋选“递给我一把伞”，点击红伞、锁柜，再确认。点击“去渡口”。等模型就绪后，问阿岑“过河多少钱？”。
 切到“带路”，输入“领路到码头”先看小林的建议。点“走到码头”才会移动，点“立即停下”可随时打断。
@@ -39,6 +48,8 @@ Choose Carry logs to try a delivery and interrupt it with an arrow key. Open Fer
 Once ready, ask “How much is the fare?”. In Guide, type “Walk toward the ferry” for a preview.
 Click “Walk to the pier” to move or “Stop” to interrupt. This offline build uses two BGE encoders
 and trained classifiers to choose authored lines and destinations. No generative model is included.
+
+{MARKET_GUIDE}
 
 LSM · 部分开发使用 AI 辅助 / Developed with partial AI assistance · [Apache-2.0](Licenses/LICENSE) ·
 [NOTICE](Licenses/NOTICE) · [第三方组件 / Third parties](Licenses/THIRD-PARTY.md) ·
@@ -118,7 +129,7 @@ def check_fit(files, sources):
 
 def guide():
     code = (ROOT / "docs/GODOT-QUICKSTART.md").read_text("utf-8").split("```gdscript\n")[1].split("\n```")[0]
-    return f"""# 雨夜小屋和北湾渡口 · Rain House and North Bay Ferry | GameCue AI {VERSION}
+    return f"""# 雨夜小屋 · 北湾雨市 · 渡口 | Rain House · Rain Market · Ferry | GameCue AI {VERSION}
 
 LSM · 部分开发使用 AI 辅助 / Developed with partial AI assistance · Windows x64 · Godot 4.8
 
@@ -134,6 +145,11 @@ Ask for an umbrella, ask about breakfast, then choose “Closest to you”. Try 
 本包离线运行，包含中、英文两个 BGE 向量模型及独立的问答和带路分类器。
 回答从已有台词中选择，包内没有生成式模型。首次启动会在当前用户的游戏数据目录缓存权重。
 训练批次间的 CPU 耗时估计可能不同。实际文件摘要见 `gamecue/bundle.json`。
+
+{MARKET_GUIDE}
+
+小屋对话与记录见 `demo/companion_session.gd` 和 `demo/room_history.gd`。跨工程动作示例见 [CUEPACK](docs/CUEPACK.md)。
+See [CUEPACK](docs/CUEPACK.md) to reuse one gesture in multiple scenes. The sample head uses synthetic inputs.
 
 ## 接到自己的场景
 
@@ -168,10 +184,10 @@ routes or targets. Check actor, revision and destination again before confirming
 
 ## Windows x64 导出 / Export
 
-安装匹配的导出模板，Windows Desktop 导出时在非资源文件过滤器中包含 `*.json,*.gguf`。
+安装匹配的导出模板，Windows Desktop 导出时在非资源文件过滤器中包含 `*.json,*.gguf,*.cuepack`。
 把 `addons/gamecue_ai/native/` 下所有 DLL 和整个 `Licenses/` 放在导出的 EXE 旁。请用新目录测试。
 
-Install matching Godot export templates. Include `*.json,*.gguf` as non-resource files in Windows Desktop.
+Install matching Godot export templates. Include `*.json,*.gguf,*.cuepack` as non-resource files in Windows Desktop.
 Keep all DLLs from `addons/gamecue_ai/native/` and the entire `Licenses/` folder beside the EXE.
 Test from a fresh folder. If the native extension fails to load, check the editor version, DLLs and paths.
 
@@ -182,15 +198,19 @@ GameCue AI © 2026 LSM · [Apache-2.0](Licenses/LICENSE) · [NOTICE](Licenses/NO
 """.encode("utf-8")
 
 
-def project_files():
+def project_sources():
     # Only reviewed scene files. Never take plugin scripts, editor state or export secrets from a fit run.
     godot = ROOT / "godot"
     names = {"demo/cabin.tscn", "demo/cabin.gd", "demo/cabin_art.gd", "demo/cabin_world.gd",
+             "demo/companion_session.gd", "demo/room_history.gd", "data/behavior.json", "data/phrasing.json",
+             "demo/crowd.tscn", "demo/crowd.gd", "demo/crowd_scenario.gd",
              "demo/room_turns.gd", "demo/delivery.gd", "data/relations.json", "data/side_dialogue.json",
              "data/cabin.json", "project.godot", "demo/ferry.tscn", "demo/ferry.gd", "demo/guide.gd",
              "data/edge/image.json", "data/edge/video.json", "data/edge/clips.json",
              "data/edge/motion.json", "data/edge/personality.json"}
     names.update(ADDON + name for name in ("interaction.gd", "smart_object.gd", "affordances.gd",
+                                          "actor_journal.gd", "behavior_heads.gd", "crowd.gd", "nav_approach_3d.gd",
+                                          "cuepack.gd", "cuepack_schema.gd",
                                           "side_dialogue.gd", "spatial_choice.gd", "local_reader.gd", "approach.gd",
                                           "bundle.gd", "client.gd", "control_checks.gd", "control_access.gd", "frame_policy.gd",
                                           "plugin.cfg", "plugin.gd", "requests.gd", "rules.gd", "specialists.gd",
@@ -205,7 +225,18 @@ def project_files():
     for name in ("project.godot", ADDON + "plugin.cfg"):
         if f'version="{VERSION}"' not in result[name].read_text("utf-8"):
             raise ValueError("Unexpected Godot version in " + name)
-    return {**result, "README.md": guide()}
+    return result
+
+
+def cuepack_files():
+    for folder in ("docs", "examples", "examples/cuepack", "examples/cuepack/source"):
+        checked(ROOT / folder)
+    names = {"examples/cuepack/" + name for name in CUEPACK_FILES} | {"docs/CUEPACK.md"}
+    return {name: checked(ROOT / name) for name in names}
+
+
+def project_files():
+    return {**project_sources(), **cuepack_files(), "README.md": guide()}
 
 
 def collect(player, kit):

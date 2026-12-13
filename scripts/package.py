@@ -11,6 +11,11 @@ import tempfile
 import xml.etree.ElementTree as ET
 import zipfile
 
+if __package__:
+    from . import package_fitted
+else:
+    import package_fitted
+
 ROOT = Path(__file__).resolve().parents[1]
 PACK = ROOT / "packages/com.lsm.gameai"
 UNITY = json.loads((PACK / "package.json").read_text(encoding="utf-8"))
@@ -52,42 +57,58 @@ def package_unity(target):
             archive.getmember("package/" + name)
 
 
-def package_godot(target, demo):
-    files = {}
-    roots = ["addons/gamecue_ai", "data"] + (["demo", "tests"] if demo else [])
-    for folder in roots:
-        for path in sorted((GODOT / folder).rglob("*")):
-            if path.is_symlink() or not path.resolve().is_relative_to(GODOT):
-                raise ValueError(f"Link in Godot package: {path}")
-            if not path.is_file() or "native" in path.relative_to(GODOT).parts:
-                continue
-            if path.suffix not in {".gd", ".uid", ".cfg", ".tscn", ".json", ".md"}:
-                raise ValueError(f"Unexpected Godot asset: {path}")
-            name = path.relative_to(GODOT).as_posix()
-            if not demo and folder == "data":
-                name = "gamecue_examples/" + path.relative_to(GODOT / "data").as_posix()
-            files[name] = path
+def godot_tests():
+    tests = ("behavior", "capture", "check", "companions", "crowd", "cuepack", "edge", "field",
+             "interactions", "memory_provider", "nav_approach_3d", "read_probe", "session", "simulate", "turns_probe")
+    folder = package_fitted.checked(GODOT / "tests")
+    files = {"tests/" + name + ".gd": package_fitted.checked(folder / (name + ".gd")) for name in tests}
+    uids = {name + ".uid": package_fitted.checked(GODOT / (name + ".uid")) for name in files
+            if (GODOT / (name + ".uid")).exists()}
+    return files | uids
+
+
+def godot_files(demo):
+    # Use one reviewed runtime list for standalone, fitted and source distributions.
+    files = package_fitted.cuepack_files()
+    for name, path in package_fitted.project_sources().items():
+        if not demo and name.startswith("data/"):
+            name = "gamecue_examples/" + name.removeprefix("data/")
+        elif not demo and not name.startswith("addons/"):
+            continue
+        files[name] = path
     if demo:
-        files["project.godot"] = GODOT / "project.godot"
+        files.update(godot_tests())
         files["README.md"] = GODOT / "README.md"
         files["LICENSE"] = ROOT / "LICENSE"
         files["NOTICE"] = ROOT / "NOTICE"
+    return files
+
+
+def package_godot(target, demo):
+    files = godot_files(demo)
     with zipfile.ZipFile(target, "w") as archive:
         for name, path in sorted(files.items()):
+            if not package_fitted.checked(path).resolve().is_relative_to(ROOT):
+                raise ValueError(f"Unexpected Godot asset: {path}")
             entry = zipfile.ZipInfo(name)
             entry.external_attr = 0o100644 << 16
             archive.writestr(entry, path.read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
     with zipfile.ZipFile(target) as archive:
         if archive.testzip() is not None:
             raise RuntimeError("Godot archive failed its CRC check.")
-        for name in ("side_dialogue.gd", "local_reader.gd", "spatial_choice.gd", "approach.gd", "smart_object.gd", "interaction.gd", "affordances.gd", "plugin.cfg", "client.gd", "rules.gd", "requests.gd", "control_checks.gd", "control_access.gd", "bundle.gd",
+        for name in ("actor_journal.gd", "behavior_heads.gd", "crowd.gd", "nav_approach_3d.gd", "cuepack.gd", "cuepack_schema.gd",
+                     "side_dialogue.gd", "local_reader.gd", "spatial_choice.gd", "approach.gd", "smart_object.gd", "interaction.gd", "affordances.gd", "plugin.cfg", "client.gd", "rules.gd", "requests.gd", "control_checks.gd", "control_access.gd", "bundle.gd",
                      "frame_policy.gd", "specialists.gd", "motion_timeline.gd", "motion_clips.gd", "micro_motion.gd", "LICENSE.md", "NOTICE.md", "README.md"):
             archive.getinfo("addons/gamecue_ai/" + name)
-        archive.getinfo(("data/" if demo else "gamecue_examples/") + "ferry.en.json")
+        for name in ("ferry.en.json", "behavior.json", "phrasing.json"):
+            archive.getinfo(("data/" if demo else "gamecue_examples/") + name)
+        archive.getinfo("examples/cuepack/rain.cuepack")
+        archive.getinfo("docs/CUEPACK.md")
         for sample in ("control", "checks", "image", "video", "search", "gameplay"):
             archive.getinfo(("data/" if demo else "gamecue_examples/") + "edge/" + sample + ".json")
         if demo:
-            for cabin in ("cabin.tscn", "cabin.gd", "cabin_world.gd", "cabin_art.gd", "delivery.gd", "room_turns.gd"):
+            for cabin in ("cabin.tscn", "cabin.gd", "cabin_world.gd", "cabin_art.gd", "delivery.gd", "room_turns.gd",
+                          "companion_session.gd", "room_history.gd", "crowd.tscn", "crowd.gd", "crowd_scenario.gd"):
                 archive.getinfo("demo/" + cabin)
             archive.getinfo("data/cabin.json")
             archive.getinfo("data/relations.json")
@@ -144,6 +165,18 @@ def package_tools(target, work):
 def training_files():
     locked = json.loads((ROOT / "benchmarks/transfer.lock.json").read_text("utf-8"))["files"]
     names = set(locked) | {
+        "README.md", "README.zh-CN.md", "CHANGELOG.md", "SECURITY.md", "SUPPORT.md", "TOOLS.md",
+        "docs/CROWD.md", "docs/NAVIGATION.md", "docs/BEHAVIOR.md", "docs/SESSION.md", "docs/ALTERNATIVES.md",
+        "docs/API.md", "docs/CONTROL-MEDIA.md", "docs/FEATURE-AUDIT.md", "docs/INTEGRATION.md",
+        "docs/MODELS.md", "docs/ON-DEVICE.md", "docs/RESEARCH.md", "docs/openapi.json",
+        "docs/north-bay-ferry.gif", "docs/godot-ferry.png", "docs/godot-ferry-en.png",
+        "docs/godot-guide.png", "docs/godot-guide-en.png", "examples/python/game_ai.py",
+        "packages/com.lsm.gameai/README.md", "src/LSM.GameAI.Bridge/Program.cs",
+        "benchmarks/README.md", "benchmarks/overview.py", "benchmarks/runtime_figures.py",
+        "benchmarks/crowd.py", "benchmarks/field.py",
+        "benchmarks/field.lock.json", "benchmarks/field_chart.py", "benchmarks/field_audit.py",
+        "tools/gamecue_fit/behavior.py", "examples/behavior/events.csv", "examples/behavior/phrases.csv",
+        "tools/gamecue_fit/cuepack.py", "tests/cuepack.py",
         "LICENSE", "NOTICE", "AUTHORS.md", "docs/GODOT-QUICKSTART.md", "docs/SPECIALIZATION.md",
         "docs/BUNDLING.md", "docs/INTERACTION-ROADMAP.md", "docs/VERIFICATION.md",
         "docs/COMPANIONS.md", "docs/aside-zh.png", "docs/camp-en.png", "benchmarks/TURNS.md",
@@ -175,10 +208,12 @@ def training_files():
         "scripts/bundle_models.py", "scripts/export_windows.py", "tests/quickstart.py",
         "tests/verify_specialists.py", "tests/fit.py", "native/THIRD-PARTY.md", "native/PLAYER.txt",
         "native/export_presets.cfg", "godot/project.godot", "godot/README.md"}
-    for folder in ("godot/addons/gamecue_ai", "godot/data", "godot/demo"):
-        for path in (ROOT / folder).rglob("*"):
-            if path.is_file() and "native" not in path.parts and path.suffix in (".gd", ".json", ".md", ".uid", ".tscn", ".cfg"):
-                names.add(path.relative_to(ROOT).as_posix())
+    names.update("godot/" + name for name in package_fitted.project_sources())
+    names.update("godot/" + name for name in godot_tests())
+    names.update(package_fitted.cuepack_files())
+    charts = ("room", "transfer", "latency", "field", "architecture", "cache", "budget")
+    names.update(f"docs/figures/{chart}-{lang}.svg" for chart in charts
+                 for lang in ("en", "zh"))
     return names
 
 
@@ -200,7 +235,28 @@ def snapshot_files():
             files.add(base + "transfer/" + role + "/" + name)
     for name in ("first","reused","followup","five-way","five-way-config","binary","budgets","summary"):
         files.add(f"benchmarks/results/2026-12-13-turns/{name}.json")
+    # Enumerate only the reviewed public outputs. Do not recurse into experiment workspaces.
+    field = "benchmarks/results/2026-12-13-field/"
+    files.update(field + name for name in ("original.json", "accepted.json", "environment.json", "summary.json",
+                                          "trials.csv", "field.svg"))
+    files.update(f"{field}{tier}-{variant}-{run}.json" for tier in ("generate", "intent", "offline")
+                 for variant in ("candidate", "baseline") for run in (1, 2, 3))
+    files.update("benchmarks/results/2026-12-13-crowd/" + name for name in
+                 ("crowd.png", "crowd.jsonl", "frames.json", "summary.json"))
+    windows = "benchmarks/results/2026-12-13-windows-x64/"
+    files.update(windows + prefix + name for prefix in ("", "baseline/")
+                 for name in ("runs.csv", "events.csv", "commands.csv", "environment.json"))
+    files.update(windows + name for name in ("commands.svg", "performance.svg", "summary.json"))
     return files
+
+
+def check_replays(work):
+    # Run against the extracted files so a missing dependency cannot be masked by the source checkout.
+    subprocess.run([sys.executable, "tests/cuepack.py"], cwd=work, check=True)
+    for script in ("tools/gamecue_fit/behavior.py", "benchmarks/crowd.py", "benchmarks/field.py",
+                   "benchmarks/field_audit.py", "benchmarks/field_chart.py", "benchmarks/overview.py",
+                   "benchmarks/runtime_figures.py"):
+        subprocess.run([sys.executable, script, "--check"], cwd=work, check=True)
 
 
 def package_fit(target, work):
@@ -221,6 +277,7 @@ def package_fit(target, work):
     subprocess.run([sys.executable, "tests/package_fitted.py"], cwd=work, check=True)
     subprocess.run([sys.executable, "tests/motion.py"], cwd=work, check=True)
     subprocess.run([sys.executable, "tests/drafts.py"], cwd=work, check=True)
+    check_replays(work)
     subprocess.run([sys.executable, "benchmarks/cabin.py", "--check"], cwd=work, check=True)
     subprocess.run([sys.executable, "benchmarks/run_locked.py", "--check"], cwd=work, check=True)
     subprocess.run([sys.executable, "tools/gamecue_fit/fit.py", "inspect", "--spec", "examples/fit/ferry.json"],
@@ -228,8 +285,7 @@ def package_fit(target, work):
 
 
 def package_benchmarks(target, work):
-    # Only reviewed data files, the chart builder and its inputs belong in this archive.
-    results = "benchmarks/results/2026-12-13-windows-x64/"
+    # The evidence ZIP includes the fitting and replay sources plus the offline chart index.
     files = {name: ROOT / name for name in (
         "LICENSE", "NOTICE", "AUTHORS.md", "benchmarks/README.md", "benchmarks/render.py",
         "benchmarks/commands.json", "benchmarks/holdout.json", "godot/data/edge/checks.json",
@@ -238,11 +294,6 @@ def package_benchmarks(target, work):
     files["index.html"] = ROOT / "scripts/benchmark-index.html"
     for name in snapshot_files() | training_files():
         files[name] = ROOT / name
-    for prefix in (results, results + "baseline/"):
-        for name in ("runs.csv", "events.csv", "commands.csv", "environment.json"):
-            files[prefix + name] = ROOT / (prefix + name)
-    for name in ("commands.svg", "performance.svg", "summary.json"):
-        files[results + name] = ROOT / (results + name)
     with zipfile.ZipFile(target, "w") as archive:
         for name, path in sorted(files.items()):
             if path.is_symlink() or not path.resolve().is_relative_to(ROOT):
@@ -254,6 +305,7 @@ def package_benchmarks(target, work):
         if archive.testzip() is not None:
             raise RuntimeError("Benchmark archive failed its CRC check.")
         archive.extractall(work)
+    check_replays(work)
     subprocess.run([sys.executable, "benchmarks/cabin.py", "--check"], cwd=work, check=True)
     subprocess.run([sys.executable, "benchmarks/turns.py", "--check"], cwd=work, check=True)
     subprocess.run([sys.executable, "benchmarks/render.py", "--check"], cwd=work, check=True)

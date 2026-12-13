@@ -1,9 +1,12 @@
 # 更新记录
 
-## 0.6.0 · Local preview / 本地预览
+## [0.6.0](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.6.0) · 2026-12-13
 
 - Keep a live choice while answering unrelated questions. Add host-local dialogue APIs and distance selection in C# and Godot.
 - Add interruptible delivery, model-assisted interpretation of indirect spatial requests and optional native KV prefix reuse.
+- Add a bounded actor journal, F6/F9 save and restore, an optional help predictor, three compact language modifiers, a reusable 3D navigation check, data-only cue packs and a playable hundred-character market.
+- Publish [110 sealed follow-ups](docs/SESSION.md), an independent scorer, CPU and frame traces and separate [English](README.md) and [Chinese](README.zh-CN.md) guides. The [integration Skill](skills/gamecue-integrate/SKILL.md) covers the first offline scene.
+- 新增亲历记忆与存读档、可选行为提示、措辞调制、3D 导航边界检查、纯数据技能包和百人雨市。110 条独立编写的模拟口语命中 79 条，保留全部错例。图像、视频保持默认关闭。
 - 新增 42 条开发用例、32 条后续用例、缓存对照、1/2/4 逻辑处理器回放和三种 Windows 本地包。详见[验收边界](docs/FEATURE-AUDIT.md)。
 
 ## [0.5.0](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.5.0) · 2026-12-13

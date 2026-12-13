@@ -20,7 +20,15 @@ var client: Node
 var ready_room := false
 var previous_threshold := 0.72
 var camp := preload("res://demo/delivery.gd").new()
-var turns := preload("res://demo/room_turns.gd").new()
+var turns := preload("res://demo/companion_session.gd").new()
+var menu: MenuButton
+var behavior := preload("res://addons/gamecue_ai/behavior_heads.gd").new()
+var use_hints := false
+var failed_at := -1
+var hint_visible := false
+var pace := 1.0
+var gesture := 1.0
+var modulation_token := ""
 
 
 func say(zh: String, english: String) -> String:
@@ -32,6 +40,8 @@ func _ready() -> void:
 		if arg in ["--verify-bundle","--check-control","--check-specialists","--inn-closed"] or arg.begins_with("--bridge="):
 			get_tree().change_scene_to_file.call_deferred("res://demo/ferry.tscn")
 			return
+	menu = MenuButton.new()
+	behavior.load_profile()
 	w = World.new()
 	art = Art.new()
 	input = LineEdit.new()
@@ -49,7 +59,15 @@ func _ready() -> void:
 	add_child(art)
 	timeline.configure("mei", 1, [{"eventId":"proposal","beats":[{"intentId":"lean","delayMs":0}]}])
 	timeline.due.connect(_react)
-	_label("title",32,6,188,42,25,PAPER)
+	menu.position = Vector2(20,6)
+	menu.size = Vector2(177,42)
+	menu.add_theme_font_override("font",font)
+	menu.add_theme_font_size_override("font_size",20)
+	menu.add_theme_color_override("font_color",PAPER)
+	menu.get_popup().add_theme_font_override("font",font)
+	menu.get_popup().id_pressed.connect(_menu)
+	menu.about_to_popup.connect(_open_menu)
+	add_child(menu)
 	_button("camp",205,10,115,35,_camp,false,15)
 	_label("mode",330,9,181,35,14,HONEY)
 	_button("aside",516,10,128,35,_aside,false,15)
@@ -152,7 +170,12 @@ func _ids() -> Array:
 
 
 func _refresh() -> void:
-	labels.title.text = say("雨夜小屋","Rain House")
+	menu.text = say("雨夜小屋  ▾","Rain House  ▾")
+	if w.current.get("state","") != status_key and w.current.get("reason","") in ["locked","wet","crate"] and use_hints:
+		failed_at = Time.get_ticks_msec()
+	turns.history.observe(w.current)
+	if w.current.get("state")=="delivered":
+		turns.history.observe(camp.receipt)
 	controls.camp.text = say("试送柴","Carry logs")
 	controls.camp.disabled = camp.active()
 	labels.mode.text = say("本地   ·   ","Local   ·   ") + (say("模型检索","Model search") if w.model_used else say("物体与感知","Room"))
@@ -233,6 +256,10 @@ func _refresh() -> void:
 			labels.info.text = say("还在等你选伞   /   你在左窗边，或直接点一下伞","You’re by the left window   /   Choose an umbrella")
 	if turns.source != "":
 		labels.mode.text = {"spatial":say("现场距离","Live distance"), "review":say("模型复核 + 距离","Model + distance"),"clarify":say("请说具体些","Clarify"),"pending":say("本地判断中","Checking"),"model":say("闲聊 · 本地检索","Aside · search")}.get(turns.source,say("闲聊 · 本地","Aside · local"))
+	if turns.source in ["memory","reference","none","cancel"]:
+		labels.mode.text = say("回忆","Memory") if turns.source=="memory" else say("现场 · 本地","Room · local")
+	if hint_visible:
+		voice = {"wet":say("要不要先晾干这捆柴？","Shall we dry those logs first?"),"locked":say("要不要看看另一把伞？","Want to try the other umbrella?"),"crate":say("要不要先把木箱搬开？","Shall we move the crate first?")}.get(w.current.get("reason",""),voice)
 	labels.voice.text = voice
 	status_key = state
 
@@ -242,7 +269,11 @@ func _physics_process(delta: float) -> void:
 		return
 	if w.current.is_empty() and not turns.composing:
 		turns.prewarm(client)
-	w.step(delta)
+	w.step(delta * (pace if w.current.get("state")=="running" and w.current.get("token")==modulation_token else 1.0))
+	if hint_visible and not behavior.pending(Time.get_ticks_msec()):
+		hint_visible = false
+		_refresh()
+	turns.history.clock += 1
 	var prior := camp.path.state
 	camp.advance(delta)
 	var changed := turns.poll() or prior != camp.path.state
@@ -259,19 +290,82 @@ func _react(_cue: Dictionary) -> void:
 	if tween:
 		tween.kill()
 	tween = create_tween()
-	tween.tween_property(art,"accent",1.0,0.14).set_trans(Tween.TRANS_SINE)
+	tween.tween_property(art,"accent",gesture if modulation_token!="" and w.current.get("token")==modulation_token else 1.0,0.14).set_trans(Tween.TRANS_SINE)
 	tween.tween_property(art,"accent",0.0,0.28).set_trans(Tween.TRANS_SINE)
 
 
+func _dismiss_hint() -> void:
+	behavior.cancel()
+	failed_at = -1
+	hint_visible = false
+
+
+func _look_back(now: int) -> void:
+	if not use_hints or failed_at < 0 or now - failed_at > 3000 or camp.active():
+		return
+	if w.current.get("reason","") not in ["locked","wet","crate"]:
+		return
+	var events := [{"ms":failed_at,"subject":"guest","visible":true,"cue":"need"},
+		{"ms":now,"subject":"guest","visible":true,"cue":"look_back"}]
+	if behavior.suggest(events,now):
+		hint_visible = true
+		_refresh()
+
+
 func _editing(_text: String) -> void:
+	_dismiss_hint()
 	turns.clear()
 	if w.current.get("state") == "thinking":
 		w.cancel()
+	if camp.active() and camp.path.state != "boundary":
+		camp.cancel()
 	turns.composing = not _text.strip_edges().is_empty()
 	_refresh()
 
 
+func _open_menu() -> void:
+	if camp.active() or w.current.get("state") in ["running","thinking"]:
+		_stop()
+	var popup := menu.get_popup()
+	popup.clear()
+	popup.add_item(say("回忆最近的事","Recall last event"),0)
+	popup.add_item(say("保存小屋    F6","Save room    F6"),1)
+	popup.add_item(say("读取小屋    F9","Load room    F9"),2)
+	popup.add_check_item(say("点击小梅获取提示","Tap Mei for hints"),4)
+	popup.set_item_checked(popup.get_item_index(4),use_hints)
+	popup.add_separator()
+	popup.add_item(say("百人避雨","Crowd in the rain"),3)
+
+
+func _menu(id: int) -> void:
+	_dismiss_hint()
+	if camp.active() or w.current.get("state") in ["running","thinking"]:
+		_stop()
+	turns.clear()
+	match id:
+		0: turns.answer = turns.history.recall(en)
+		4:
+			use_hints = not use_hints
+			turns.answer = say("行动受阻后，三秒内点我试试。","Tap me within three seconds of a blocked action.") if use_hints else say("好，我会安静些。","I’ll keep quiet.")
+		1:
+			var saved := turns.history.save_room(w,camp.delivered and camp._epoch==w.epoch)
+			turns.answer = say("已保存小屋和小梅的亲历记录。","Saved the room and Mei’s memories.") if saved else say("没有保存成功。","Save failed.")
+		2:
+			if turns.history.load_room(w,camp):
+				input.text = ""
+				turns.answer = say("已读档。","Restored. ") + turns.history.recall(en)
+			else:
+				turns.answer = say("没有可用的存档。","No valid save yet.")
+		3:
+			_stop()
+			get_tree().change_scene_to_file("res://demo/crowd.tscn")
+			return
+	turns.source = "memory"
+	_refresh()
+
+
 func _camp() -> void:
+	_dismiss_hint()
 	turns.clear()
 	input.text = ""
 	if camp.begin(w):
@@ -288,6 +382,7 @@ func _aside() -> void:
 func _ask(text: String) -> void:
 	if text.strip_edges().is_empty():
 		return
+	_dismiss_hint()
 	input.text = text
 	var before := w.current.get("state","") as String
 	if camp.active():
@@ -300,6 +395,11 @@ func _ask(text: String) -> void:
 		await turns.ask(text,client)
 	if not is_inside_tree():
 		return
+	if w.current.get("state") == "preview" and w.current.get("token") != modulation_token:
+		var axes := behavior.modulate(text)
+		pace = clampf(0.8+0.4*axes.urgency,0.8,1.2)
+		gesture = clampf(0.75+0.5*axes.intensity,0.75,1.25)
+		modulation_token = w.current.token
 	if w.current.get("state") == "preview" and before != "preview":
 		timeline.trigger("proposal",[],1,Time.get_ticks_msec())
 	_refresh()
@@ -323,6 +423,7 @@ func _confirm() -> void:
 
 
 func _stop() -> void:
+	_dismiss_hint()
 	camp.cancel()
 	turns.clear()
 	w.cancel()
@@ -330,6 +431,9 @@ func _stop() -> void:
 
 
 func _reset() -> void:
+	_dismiss_hint()
+	behavior.reset()
+	modulation_token = ""
 	camp.cancel()
 	w.restore({})
 	turns.setup(w)
@@ -338,6 +442,7 @@ func _reset() -> void:
 
 
 func _toggle(i: int) -> void:
+	_dismiss_hint()
 	camp.cancel()
 	turns.clear()
 	match i:
@@ -349,15 +454,19 @@ func _toggle(i: int) -> void:
 			save.variant = not w.variant
 			save.inventory = []
 			w.restore(save)
+			turns.setup(w)
 	_refresh()
 
 
 func _language() -> void:
+	_dismiss_hint()
 	camp.cancel()
 	en = not en
 	w.en = en
 	w.restore(w.save_state())
-	turns.setup(w)
+	turns.clear()
+	turns.talk.configure(turns._pack,int(en))
+	camp._epoch = w.epoch
 	input.text = ""
 	_refresh()
 
@@ -377,6 +486,7 @@ func _ferry() -> void:
 
 
 func _point(i: int) -> void:
+	_dismiss_hint()
 	camp.cancel()
 	turns.clear()
 	var id: String = _ids()[i]
@@ -399,9 +509,15 @@ func _input(event: InputEvent) -> void:
 		var stick: bool = event is InputEventJoypadMotion and event.axis in [JOY_AXIS_LEFT_X,JOY_AXIS_LEFT_Y] and absf(event.axis_value)>0.2
 		if key_move or stick or event.is_action_pressed("ui_left") or event.is_action_pressed("ui_right"):
 			_stop()
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode in [KEY_F6,KEY_F9]:
+		_menu(1 if event.keycode==KEY_F6 else 2)
+		return
 	if event.is_action_pressed("ui_cancel"):
 		_stop()
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT and event.position.y > 96 and event.position.y < 310:
+		if absf(event.position.x - w.body.position.x) < 39:
+			_look_back(Time.get_ticks_msec())
+			return
 		for i in 4:
 			if absf(event.position.x - w.objects[_ids()[i]].position.x) < 52:
 				_point(i)
@@ -466,6 +582,15 @@ func _test() -> void:
 		controls.preset1.pressed.emit()
 		controls.go.pressed.emit()
 		ok = ok and w.current.reason == "wet"
+		_menu(4)
+		controls.preset1.pressed.emit()
+		controls.go.pressed.emit()
+		if failed_at < 0:
+			ok = false
+		_look_back(failed_at+500)
+		ok = ok and hint_visible and not w.lit and not w.moving
+		_menu(4)
+		ok = ok and not hint_visible and not use_hints
 		controls.preset2.pressed.emit()
 		controls.go.pressed.emit()
 		controls.stop.pressed.emit()

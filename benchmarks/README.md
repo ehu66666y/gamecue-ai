@@ -1,5 +1,7 @@
 # GameCue AI measurements / 端侧实测
 
+**[0.6 protocol / 新口语测试](../docs/SESSION.md)** · [1,980 observations / 逐句对照](results/2026-12-13-field/trials.csv) · [Cache and CPU / 缓存与算力](TURNS.md) · [Crowd / 百人回放](../docs/CROWD.md)
+
 **[0.5 Rain House / 雨夜小屋](CABIN.md)** · [Raw records / 逐项记录](results/2026-12-13-cabin/followup.json) · [21-step trace / 回放](../examples/cabin/replay.json)
 
 **[0.4 development measurements / 特化与复核](SPECIALISTS.md)** · [CSV](results/2026-12-13-specialists/decisions.csv) · [Chart / 图表](results/2026-12-13-specialists/specialists.svg). The original 0.3.0 snapshot below remains a separate experiment. 下方保留 0.3.0 当时的完整记录。

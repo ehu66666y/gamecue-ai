@@ -1,4 +1,4 @@
 interface:
-  display_name: "GameCue AI"
-  short_description: "Fit and verify game-specific local AI"
-  default_prompt: "Use $gamecue-integrate to add low-latency local action suggestions and authored answers to my game."
+  display_name: "GameCue AI Integration"
+  short_description: "Wire and verify offline NPC scenes in Godot, Unity or C#"
+  default_prompt: "Use $gamecue-integrate to add one offline NPC interaction to my game, verify cancellation and scene changes, and report how to replay it. Keep media off, download no weights and write no secrets."
