@@ -10,8 +10,7 @@ func _load_json(path: String) -> Variant:
 
 func _run() -> void:
 	var client := root.get_node("GameCueAI")
-	client.min_similarity = 0.60
-	client.min_margin = 0.10
+	preload("res://demo/guide.gd").configure_matching(client)
 	var started := Time.get_ticks_msec()
 	while client.bundle_status.state == "warming" and Time.get_ticks_msec() - started < 90000:
 		await process_frame

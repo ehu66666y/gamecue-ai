@@ -4,26 +4,26 @@
   "revision": 1,
   "language": "zh-CN",
   "input": "带我去坐船",
-  "haltOn": ["不", "别", "停", "取消", "算了", "等等", "等一下"],
+  "haltOn": ["不", "别", "停", "取消", "算了", "等等", "等一下", "多少钱", "几点", "什么时候", "多远", "怎么收费"],
   "fallback": "wait",
   "options": [
     {
       "id": "pier",
-      "label": "带我到码头坐船",
+      "label": "带我到码头乘船，走向渡口和栈桥尽头",
       "action": "walk",
       "targetId": "dock_end",
       "pace": 0.65
     },
     {
       "id": "shore",
-      "label": "回岸边的客栈",
+      "label": "领我回岸边旅馆、客栈住店休息",
       "action": "run",
       "targetId": "inn_gate",
       "pace": 1
     },
     {
       "id": "wait",
-      "label": "原地等我，不要再走了",
+      "label": "原地等我，停下别走",
       "action": "stop"
     }
   ]

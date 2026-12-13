@@ -27,9 +27,6 @@ var _serial := 0
 func _ready() -> void:
 	_font.font_names = PackedStringArray(["Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", "Droid Sans Fallback", "sans-serif"])
 	_client = get_node("/root/GameCueAI")
-	# Calibrated for this small set of ferry intents. The plugin keeps its general defaults.
-	_client.min_similarity = 0.60
-	_client.min_margin = 0.10
 	_client.bundle_ready.connect(_on_bundle)
 	_en = OS.get_locale_language() != "zh"
 	for arg in OS.get_cmdline_user_args():
@@ -106,6 +103,7 @@ func _select(mode: int) -> void:
 		_client.cancel_current()
 	_unlock()
 	_mode = mode
+	_matching(mode == 1)
 	_guide.halt()
 	_guide.visible = mode == 1
 	for i in _modes.size():
@@ -139,6 +137,14 @@ func _select(mode: int) -> void:
 		_input.placeholder_text = _request.input
 	_copy = {"offline": "Scripted line", "intent": "Semantic match", "generate": "Generated"} if _en else {"offline": "预写台词", "intent": "语义匹配", "generate": "即时生成"}
 	_on_bundle(_client.bundle_status)
+
+
+func _matching(guide: bool) -> void:
+	if guide:
+		preload("res://demo/guide.gd").configure_matching(_client)
+	else:
+		_client.min_similarity = 0.60
+		_client.min_margin = 0.10
 
 
 func _preset(index: int) -> void:
@@ -183,6 +189,7 @@ func _on_bundle(status: Dictionary) -> void:
 
 
 func _check_control() -> void:
+	_matching(true)
 	# Require the declared tier. An unavailable model must not look like an offline pass.
 	var args := OS.get_cmdline_user_args()
 	var cap := "offline" if "--offline" in args else "intent"
@@ -217,6 +224,7 @@ func _verify_bundle() -> void:
 		bag.input = query
 		report.search.append(await _client.search(bag))
 	var route := _example("control", false)
+	_matching(true)
 	report.control = []
 	report.checks = []
 	for english in [false, true]:
@@ -225,6 +233,7 @@ func _verify_bundle() -> void:
 	for command in ["带我去坐船", "回到岸边的客栈", "原地等我"]:
 		route.input = command
 		report.control.append(await _client.decide_control(route, "intent"))
+	_matching(false)
 	report.play = []
 	for cue in _example("gameplay", false).cues.slice(0, 4):
 		var sample: Dictionary = await _client.run_cue(cue, "intent")

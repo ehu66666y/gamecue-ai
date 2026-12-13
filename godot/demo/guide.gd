@@ -2,6 +2,12 @@ extends CharacterBody2D
 ## Short, obstacle-free pier. Replace the straight segment with navigation on a real map.
 signal interaction_requested(target: Node2D)
 
+
+static func configure_matching(client: Node) -> void:
+	# Calibrated for this destination list, separately from dialogue and item search.
+	client.min_similarity = 0.55
+	client.min_margin = 0.05
+
 var actor_id := "lin"
 var revision := 0
 var max_speed := 132.0

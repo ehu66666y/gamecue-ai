@@ -4,26 +4,26 @@
   "revision": 1,
   "language": "en",
   "input": "Show me the way to the ferry",
-  "haltOn": ["not ", "never ", "don't", "don’t", "stop", "cancel", "no ", "hold on"],
+  "haltOn": ["not ", "never ", "don't", "don’t", "stop", "cancel", "no ", "hold on", "how much", "when ", "what time", "how far", "what is", "where is"],
   "fallback": "wait",
   "options": [
     {
       "id": "pier",
-      "label": "Walk to the ferry pier",
+      "label": "Lead me to the ferry, boat landing, dock or pier.",
       "action": "walk",
       "targetId": "dock_end",
       "pace": 0.65
     },
     {
       "id": "shore",
-      "label": "Run back to the inn",
+      "label": "Return to the inn, hotel, guesthouse or lodge on shore.",
       "action": "run",
       "targetId": "inn_gate",
       "pace": 1
     },
     {
       "id": "wait",
-      "label": "Stop and wait here",
+      "label": "Stop here and wait for me.",
       "action": "stop"
     }
   ]
