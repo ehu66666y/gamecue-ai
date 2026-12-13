@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "GameCue AI",
-    "version": "0.2.1",
+    "version": "0.3.0",
     "license": {
       "name": "Apache License 2.0",
       "identifier": "Apache-2.0"
@@ -111,6 +111,261 @@
           }
         ]
       }
+    },
+    "/v1/control": {
+      "post": {
+        "operationId": "decideControl",
+        "summary": "Choose a permitted character action",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ControlRequest"
+              },
+              "example": {
+                "id": "ferry.guide",
+                "actorId": "lin",
+                "revision": 1,
+                "language": "en",
+                "input": "Show me the way to the ferry",
+                "haltOn": [
+                  "not ",
+                  "never ",
+                  "don't",
+                  "don’t",
+                  "stop",
+                  "cancel",
+                  "no ",
+                  "hold on"
+                ],
+                "fallback": "wait",
+                "options": [
+                  {
+                    "id": "pier",
+                    "label": "Walk to the ferry pier",
+                    "action": "walk",
+                    "targetId": "dock_end",
+                    "pace": 0.65
+                  },
+                  {
+                    "id": "shore",
+                    "label": "Run back to the inn",
+                    "action": "run",
+                    "targetId": "inn_gate",
+                    "pace": 1
+                  },
+                  {
+                    "id": "wait",
+                    "label": "Stop and wait here",
+                    "action": "stop"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Check source and reason. A fallback is still a valid game result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ControlReply"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or malformed JSON."
+          },
+          "401": {
+            "description": "Missing or invalid optional bearer token."
+          },
+          "403": {
+            "description": "Invalid Host or browser-originated request."
+          },
+          "413": {
+            "description": "Request exceeds 32 KiB."
+          },
+          "415": {
+            "description": "Expected JSON."
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-GameCue-Tier",
+            "in": "header",
+            "required": false,
+            "description": "Optional per-event ceiling. Cannot raise the host deployment.",
+            "schema": {
+              "enum": [
+                "auto",
+                "offline",
+                "intent",
+                "generate"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/v1/search": {
+      "post": {
+        "operationId": "search",
+        "summary": "Rank visible entries with embeddings or find a substring",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SearchRequest"
+              },
+              "example": {
+                "id": "bag.find",
+                "input": "Something to keep the rain off",
+                "limit": 2,
+                "entries": [
+                  {
+                    "id": "umbrella",
+                    "label": "Oilpaper umbrella · Rain cover"
+                  },
+                  {
+                    "id": "lamp",
+                    "label": "Lantern · Light after dark"
+                  },
+                  {
+                    "id": "ticket",
+                    "label": "Ferry ticket · River crossing"
+                  },
+                  {
+                    "id": "tea",
+                    "label": "Hot tea · Warmth and thirst"
+                  },
+                  {
+                    "id": "map",
+                    "label": "Valley map · Paths and villages"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Check source and reason. A fallback is still a valid game result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchReply"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or malformed JSON."
+          },
+          "401": {
+            "description": "Missing or invalid optional bearer token."
+          },
+          "403": {
+            "description": "Invalid Host or browser-originated request."
+          },
+          "413": {
+            "description": "Request exceeds 32 KiB."
+          },
+          "415": {
+            "description": "Expected JSON."
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-GameCue-Tier",
+            "in": "header",
+            "required": false,
+            "description": "Optional per-event ceiling. Cannot raise the host deployment.",
+            "schema": {
+              "enum": [
+                "auto",
+                "offline",
+                "intent",
+                "generate"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/v1/media": {
+      "post": {
+        "operationId": "generateMedia",
+        "summary": "Ask the configured local media adapter for a registered asset ID",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MediaRequest"
+              },
+              "example": {
+                "id": "ferry.loop",
+                "kind": "video",
+                "prompt": "A lantern sways gently while ripples cross the river",
+                "inputAssetId": "postcard.dusk",
+                "width": 512,
+                "height": 320,
+                "frames": 48,
+                "fps": 12,
+                "seed": 42,
+                "fallbackAssetId": "loop.dusk"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Check source and reason. A fallback is still a valid game result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MediaReply"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or malformed JSON."
+          },
+          "401": {
+            "description": "Missing or invalid optional bearer token."
+          },
+          "403": {
+            "description": "Invalid Host or browser-originated request."
+          },
+          "413": {
+            "description": "Request exceeds 32 KiB."
+          },
+          "415": {
+            "description": "Expected JSON."
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-GameCue-Tier",
+            "in": "header",
+            "required": false,
+            "description": "Optional per-event ceiling. Cannot raise the host deployment.",
+            "schema": {
+              "enum": [
+                "auto",
+                "offline",
+                "intent",
+                "generate"
+              ]
+            }
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -132,7 +387,8 @@
           "upstreamChecked",
           "chatConfigured",
           "embeddingConfigured",
-          "tier"
+          "tier",
+          "mediaConfigured"
         ],
         "properties": {
           "version": {
@@ -166,6 +422,10 @@
               "intent",
               "generate"
             ]
+          },
+          "mediaConfigured": {
+            "type": "boolean",
+            "description": "A media port was configured. Readiness is not probed."
           }
         }
       },
@@ -524,6 +784,618 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 384
+          }
+        }
+      },
+      "ControlOption": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label",
+          "action"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16,
+            "pattern": "^[A-Za-z0-9._-]+$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "Nonblank plain line without control characters, markup delimiters or code fences."
+          },
+          "action": {
+            "enum": [
+              "walk",
+              "run",
+              "follow",
+              "stop",
+              "idle",
+              "face",
+              "interact"
+            ]
+          },
+          "targetId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9._-]+$"
+          },
+          "pace": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "default": 0
+          }
+        },
+        "oneOf": [
+          {
+            "properties": {
+              "action": {
+                "enum": [
+                  "walk",
+                  "run",
+                  "follow"
+                ]
+              },
+              "targetId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[A-Za-z0-9._-]+$"
+              },
+              "pace": {
+                "exclusiveMinimum": 0
+              }
+            },
+            "required": [
+              "targetId",
+              "pace"
+            ]
+          },
+          {
+            "properties": {
+              "action": {
+                "enum": [
+                  "face",
+                  "interact"
+                ]
+              },
+              "targetId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[A-Za-z0-9._-]+$"
+              },
+              "pace": {
+                "const": 0
+              }
+            },
+            "required": [
+              "targetId"
+            ]
+          },
+          {
+            "properties": {
+              "action": {
+                "enum": [
+                  "stop",
+                  "idle"
+                ]
+              },
+              "targetId": {
+                "type": "null"
+              },
+              "pace": {
+                "const": 0
+              }
+            }
+          }
+        ]
+      },
+      "ControlRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "actorId",
+          "fallback",
+          "options"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9._-]+$"
+          },
+          "actorId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9._-]+$"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647,
+            "default": 0
+          },
+          "language": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 35,
+            "pattern": "^[A-Za-z0-9]{1,8}(-[A-Za-z0-9]{1,8})*$",
+            "description": "Requested output language. Defaults to zh. Use localized scene data."
+          },
+          "context": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 4096
+          },
+          "input": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 1024
+          },
+          "fallback": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16,
+            "pattern": "^[A-Za-z0-9._-]+$"
+          },
+          "options": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 8,
+            "items": {
+              "$ref": "#/components/schemas/ControlOption"
+            }
+          },
+          "haltOn": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "maxItems": 32,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 48
+            },
+            "description": "Optional plain phrases matched as case-insensitive substrings before any provider. A match selects the stationary fallback."
+          }
+        },
+        "description": "Unique option IDs. Fallback must reference a stop or idle option. Pace is a fraction of the game's maximum speed."
+      },
+      "ControlReply": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "actorId",
+          "revision",
+          "choiceId",
+          "action",
+          "targetId",
+          "pace",
+          "generationFailure",
+          "tier",
+          "source",
+          "reason",
+          "elapsedMs"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9._-]+$"
+          },
+          "actorId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9._-]+$"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647,
+            "default": 0
+          },
+          "choiceId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16,
+            "pattern": "^[A-Za-z0-9._-]+$"
+          },
+          "action": {
+            "enum": [
+              "walk",
+              "run",
+              "follow",
+              "stop",
+              "idle",
+              "face",
+              "interact"
+            ]
+          },
+          "targetId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9._-]+$"
+          },
+          "pace": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "default": 0
+          },
+          "generationFailure": {
+            "enum": [
+              null,
+              "offline",
+              "busy",
+              "promptTooLong",
+              "timeout",
+              "backendError",
+              "invalidOutput",
+              "lowConfidence"
+            ]
+          },
+          "tier": {
+            "enum": [
+              "offline",
+              "intent",
+              "generate"
+            ]
+          },
+          "source": {
+            "enum": [
+              "model",
+              "fallback"
+            ]
+          },
+          "reason": {
+            "enum": [
+              "ok",
+              "offline",
+              "busy",
+              "promptTooLong",
+              "timeout",
+              "backendError",
+              "invalidOutput",
+              "lowConfidence",
+              "halted"
+            ]
+          },
+          "elapsedMs": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        }
+      },
+      "SearchEntry": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9._-]+$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Nonblank plain line without control characters, markup delimiters or code fences."
+          }
+        }
+      },
+      "SearchRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "input",
+          "entries"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9._-]+$"
+          },
+          "input": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "description": "Nonblank plain line without control characters, markup delimiters or code fences."
+          },
+          "entries": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 32,
+            "items": {
+              "$ref": "#/components/schemas/SearchEntry"
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8,
+            "default": 3
+          }
+        },
+        "description": "Only unique, currently visible entries. Ties retain input order."
+      },
+      "SearchReply": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "matches",
+          "tier",
+          "source",
+          "reason",
+          "elapsedMs"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9._-]+$"
+          },
+          "matches": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 8,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9._-]+$"
+            },
+            "uniqueItems": true
+          },
+          "tier": {
+            "enum": [
+              "offline",
+              "intent"
+            ]
+          },
+          "source": {
+            "enum": [
+              "literal",
+              "model"
+            ]
+          },
+          "reason": {
+            "enum": [
+              "ok",
+              "offline",
+              "busy",
+              "promptTooLong",
+              "timeout",
+              "backendError",
+              "invalidOutput",
+              "lowConfidence"
+            ]
+          },
+          "elapsedMs": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        }
+      },
+      "MediaRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "prompt",
+          "width",
+          "height",
+          "fallbackAssetId"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9._-]+$"
+          },
+          "kind": {
+            "enum": [
+              "image",
+              "video"
+            ]
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "description": "Nonblank plain line without control characters, markup delimiters or code fences."
+          },
+          "inputAssetId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9._-]+$",
+            "not": {
+              "enum": [
+                ".",
+                ".."
+              ]
+            }
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4096
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4096
+          },
+          "seed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647,
+            "default": 0
+          },
+          "frames": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 600
+          },
+          "fps": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 60
+          },
+          "fallbackAssetId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9._-]+$",
+            "not": {
+              "enum": [
+                ".",
+                ".."
+              ]
+            }
+          }
+        },
+        "oneOf": [
+          {
+            "properties": {
+              "kind": {
+                "const": "image"
+              },
+              "frames": {
+                "const": 0
+              },
+              "fps": {
+                "const": 0
+              }
+            }
+          },
+          {
+            "properties": {
+              "kind": {
+                "const": "video"
+              },
+              "frames": {
+                "minimum": 2
+              },
+              "fps": {
+                "minimum": 1
+              }
+            },
+            "required": [
+              "frames",
+              "fps"
+            ]
+          }
+        ],
+        "description": "Game asset IDs only. Video length must not exceed 30 seconds. The game resolves keys in its own catalog."
+      },
+      "MediaReply": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "assetId",
+          "source",
+          "tier",
+          "reason",
+          "elapsedMs"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9._-]+$"
+          },
+          "kind": {
+            "enum": [
+              "image",
+              "video"
+            ]
+          },
+          "assetId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9._-]+$",
+            "not": {
+              "enum": [
+                ".",
+                ".."
+              ]
+            }
+          },
+          "source": {
+            "enum": [
+              "model",
+              "fallback"
+            ]
+          },
+          "tier": {
+            "enum": [
+              "generate",
+              "offline"
+            ]
+          },
+          "reason": {
+            "enum": [
+              "ok",
+              "offline",
+              "busy",
+              "backendError",
+              "invalidOutput",
+              "timeout"
+            ]
+          },
+          "elapsedMs": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
           }
         }
       }

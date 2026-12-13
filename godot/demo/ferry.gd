@@ -16,6 +16,12 @@ var _title: Label
 var _nameplate: Label
 var _bridge := false
 var _copy := {}
+var _mode := 0
+var _modes: Array[Button] = []
+var _guide := preload("res://demo/guide.gd").new()
+var _targets := {}
+var _request := {}
+var _serial := 0
 
 
 func _ready() -> void:
@@ -56,10 +62,33 @@ func _ready() -> void:
 	_button("", 804, 493, 139, func(): _ask(_input.text), true)
 	_button("", 832, 40, 112, func(): _language(not _en))
 	_buttons[4].size.y = 38
+	var modes := HBoxContainer.new()
+	modes.position = Vector2(364, 40)
+	modes.add_theme_constant_override("separation", 3)
+	add_child(modes)
+	for i in 3:
+		var button := Button.new()
+		button.custom_minimum_size = Vector2(94, 38)
+		button.add_theme_font_override("font", _font)
+		button.add_theme_font_size_override("font_size", 16)
+		button.add_theme_color_override("font_color", CREAM)
+		button.add_theme_stylebox_override("hover", _style(Color("34524f"), CREAM))
+		button.pressed.connect(_select.bind(i))
+		modes.add_child(button)
+		_modes.append(button)
+	for key in ["dock_end", "inn_gate"]:
+		var marker := Marker2D.new()
+		marker.position = Vector2(283 if key == "dock_end" else 51, 259)
+		add_child(marker)
+		_targets[key] = marker
+	_guide.position = Vector2(156, 259)
+	add_child(_guide)
 	_language(_en)
 	queue_redraw()
 	if "--verify-bundle" in OS.get_cmdline_user_args():
 		_verify_bundle.call_deferred()
+	elif "--check-control" in OS.get_cmdline_user_args():
+		_check_control.call_deferred()
 
 
 func _language(english: bool) -> void:
@@ -68,6 +97,20 @@ func _language(english: bool) -> void:
 		push_error("Unable to load " + path)
 		return
 	_en = english
+	_select(_mode)
+
+
+func _select(mode: int) -> void:
+	_serial += 1
+	if not _input.editable:
+		_client.cancel_current()
+	_unlock()
+	_mode = mode
+	_guide.halt()
+	_guide.visible = mode == 1
+	for i in _modes.size():
+		_modes[i].text = ["Talk", "Guide", "Bag"][i] if _en else ["问船", "带路", "行囊"][i]
+		_modes[i].add_theme_stylebox_override("normal", _style(INK if i == mode else Color("49675f"), CREAM if i == mode else Color("57756f")))
 	_title.text = "North Bay Ferry" if _en else "北 湾 渡 口"
 	_nameplate.text = "Cen  /  Ferryman" if _en else "摆渡人 · 阿岑"
 	_answer.text = "Missed it by a bend in the river. What did you want to know?" if _en else "来晚喽，船已经过了那道山口。要问点什么？"
@@ -78,12 +121,46 @@ func _language(english: bool) -> void:
 	_buttons[4].text = "中文" if _en else "English"
 	_input.clear()
 	_input.placeholder_text = "Ask your own question…" if _en else "也可以自己问一句……"
+	if mode > 0:
+		_request = _example("control" if mode == 1 else "search", _en)
+		var presets: Array
+		if mode == 1:
+			_nameplate.text = "Lin  /  Guide" if _en else "引路人 · 小林"
+			_answer.text = "Use the buttons to move Lin directly. Type a request to try the local model." if _en else "按下方按钮直接指挥小林，或输入一句话让本地模型判断去哪儿。"
+			presets = ["Walk to the pier", "Run to the inn", "Stop"] if _en else ["走到码头", "跑回客栈", "立即停下"]
+			_buttons[3].text = "Request" if _en else "请带路"
+		else:
+			_nameplate.text = "Bag  /  5 items" if _en else "随身行囊 · 五件物品"
+			_answer.text = "Umbrella, lantern, ticket, tea, map. Try a name or describe what you need." if _en else "油纸伞、手提灯笼、船票、热茶、河谷地图。试试说出你需要什么。"
+			presets = ["Rain", "Light", "Ticket"] if _en else ["挡雨", "照明", "渡河"]
+			_buttons[3].text = "Search" if _en else "查找"
+		for i in 3:
+			_buttons[i].text = presets[i]
+		_input.placeholder_text = _request.input
 	_copy = {"offline": "Scripted line", "intent": "Semantic match", "generate": "Generated"} if _en else {"offline": "预写台词", "intent": "语义匹配", "generate": "即时生成"}
 	_on_bundle(_client.bundle_status)
 
 
 func _preset(index: int) -> void:
-	_ask(ASK_EN[index] if _en else ASK[index])
+	if _mode == 1:
+		_serial += 1
+		if not _input.editable:
+			_client.cancel_current()
+			_unlock()
+		var option: Dictionary = _request.options[index]
+		_guide.apply_decision({"actorId": _guide.actor_id, "revision": _guide.halt(),
+			"action": option.action, "targetId": option.get("targetId"), "pace": option.get("pace", 0)}, _targets)
+		_answer.text = _buttons[index].text
+		_status.text = "Direct control" if _en else "手动指令"
+	elif _mode == 2:
+		_ask(_buttons[index].text)
+	else:
+		_ask(ASK_EN[index] if _en else ASK[index])
+
+
+func _example(kind: String, english: bool) -> Dictionary:
+	var path := "res://data/edge/" + kind + (".en" if english else "") + ".json"
+	return JSON.parse_string(FileAccess.get_file_as_string(path))
 
 
 func _on_bundle(status: Dictionary) -> void:
@@ -93,8 +170,33 @@ func _on_bundle(status: Dictionary) -> void:
 		_status.text = "Local bridge" if _en else "本机服务"
 	elif status.state == "warming":
 		_status.text = "Loading local models…" if _en else "正在准备离线模型…"
+	elif _mode > 0:
+		var semantic: bool = status.get("files", {}).has("intent")
+		if semantic:
+			_status.text = "Semantic match" if _en else "语义匹配"
+		elif _mode == 1:
+			_status.text = "Direct control only" if _en else "仅手动指令"
+		else:
+			_status.text = "Keyword search" if _en else "关键词检索"
 	else:
 		_status.text = _copy[status.tier] + ("  /  Ready" if _en else "  /  就绪")
+
+
+func _check_control() -> void:
+	# Require the declared tier. An unavailable model must not look like an offline pass.
+	var args := OS.get_cmdline_user_args()
+	var cap := "offline" if "--offline" in args else "intent"
+	var started := Time.get_ticks_msec()
+	while _client.bundle_status.state == "warming" and Time.get_ticks_msec() - started < 90000:
+		await get_tree().process_frame
+	var result := {}
+	var passed := true
+	for english in [false, true]:
+		var report: Dictionary = await _client.check_control(_example("control", english), _example("checks", english), cap)
+		result["en" if english else "zh-CN"] = report
+		passed = passed and report.get("ok", false)
+	print("GAMECUE_CONTROL " + JSON.stringify(result))
+	get_tree().quit(0 if passed else 3)
 
 
 func _verify_bundle() -> void:
@@ -109,6 +211,28 @@ func _verify_bundle() -> void:
 		var reply: Dictionary = await _client.run_cue(cue, cap)
 		report.answers.append(reply)
 	report.routes = []
+	var bag := _example("search", false)
+	report.search = []
+	for query in ["能挡雨的东西", "晚上看不清路用什么照明", "渡河需要出示什么", "船票", "怎么升级马厩"]:
+		bag.input = query
+		report.search.append(await _client.search(bag))
+	var route := _example("control", false)
+	report.control = []
+	report.checks = []
+	for english in [false, true]:
+		var cap := "offline" if _client.bundle_status.tier == "offline" else "intent"
+		report.checks.append(await _client.check_control(_example("control", english), _example("checks", english), cap))
+	for command in ["带我去坐船", "回到岸边的客栈", "原地等我"]:
+		route.input = command
+		report.control.append(await _client.decide_control(route, "intent"))
+	report.play = []
+	for cue in _example("gameplay", false).cues.slice(0, 4):
+		var sample: Dictionary = await _client.run_cue(cue, "intent")
+		report.play.append(sample.get("choiceId") if sample.get("choiceId") != null else sample.get("routeId"))
+	report.media = []
+	for kind in ["image", "video"]:
+		var asset: Dictionary = await _client.generate_media(_example(kind, false))
+		report.media.append(asset.assetId)
 	for question in ["我想赶最早的船", "票价多少？", "我想住店", "今天下雨吗？"]:
 		var trial: Dictionary = _client.get_cue("ferry.ask")
 		trial.input = question
@@ -131,11 +255,28 @@ func _ask(question: String) -> void:
 	_input.editable = false
 	for button in _buttons:
 		button.disabled = true
+	var serial := _serial
+	if _mode > 0:
+		_status.text = "Checking…" if _en else "正在判断…"
+		var request := _request.duplicate(true)
+		request.input = question
+		var result: Dictionary
+		if _mode == 1:
+			_buttons[2].disabled = false
+			request.revision = _guide.halt()
+			result = await _client.decide_control(request, "intent")
+		else:
+			result = await _client.search(request, "intent")
+		if serial != _serial or not is_inside_tree():
+			return
+		_display_result(result)
+		_unlock()
+		return
 	_status.text = "Waiting for Cen…" if _en else "等阿岑回话……"
 	var cue: Dictionary = _client.get_cue("ferry.ask")
 	cue.input = question
 	var reply: Dictionary = await _client.run_cue(cue)
-	if not is_inside_tree():
+	if not is_inside_tree() or serial != _serial:
 		return
 	if not reply.is_empty():
 		_answer.text = reply.text
@@ -148,6 +289,40 @@ func _ask(question: String) -> void:
 		_status.text = "%s   /   %s   ·   %d ms" % [label, reason, reply.elapsedMs]
 	else:
 		_status.text = "Cancelled" if _en else "本次对话已取消"
+	_unlock()
+
+
+func _display_result(result: Dictionary) -> void:
+	if result.is_empty():
+		_status.text = "Invalid or cancelled" if _en else "请求无效或已取消"
+		return
+	var source: String = "Semantic match" if _en else "语义匹配"
+	if _mode == 1:
+		if not _guide.apply_decision(result, _targets):
+			return
+		if result.reason == "halted":
+			source = "Stop phrase" if _en else "命中停步词"
+			_answer.text = "Lin stops here." if _en else "小林停下脚步，等你下一句。"
+		elif result.source == "model":
+			for i in _request.options.size():
+				if _request.options[i].id == result.choiceId:
+					_answer.text = _buttons[i].text
+		else:
+			source = "Stopped" if _en else "已停步"
+			_answer.text = "No clear direction. Choose a destination below." if _en else "没能确认方向。请点下方按钮，直接告诉小林去哪儿。"
+	else:
+		if result.source != "model":
+			source = "Keyword" if _en else "关键词"
+		var found := PackedStringArray()
+		for id in result.matches:
+			for entry in _request.entries:
+				if id == entry.id:
+					found.append(entry.label)
+		_answer.text = "     /     ".join(found) if not found.is_empty() else ("No match. Try an item name." if _en else "没找到相符物品，试试直接搜物品名。")
+	_status.text = "%s   /   %s   ·   %d ms" % [source, result.reason, result.elapsedMs]
+
+
+func _unlock() -> void:
 	_input.editable = true
 	for button in _buttons:
 		button.disabled = false
@@ -241,5 +416,5 @@ func _draw() -> void:
 			rope.append(Vector2(lerpf(spans[0], spans[1], i / 12.0), 237 + 14 * sin(PI * i / 12)))
 		draw_polyline(rope, Color("33413a"), 2.5, true)
 	for i in 5:
-		var p := Vector2(410 + i * 30, 70 + 12 * sin(i * 1.2))
+		var p := Vector2(394 + i * 30, 102 + 12 * sin(i * 1.2))
 		draw_polyline(PackedVector2Array([p - Vector2(8, 4), p, p + Vector2(7, -5)]), INK, 1.5, true)

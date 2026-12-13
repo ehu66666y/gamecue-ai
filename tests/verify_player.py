@@ -30,6 +30,22 @@ def check(report, tier, files):
     routes = [None] * 4 if tier == "offline" else ["time", "fare", "inn", None]
     if report["routes"] != routes:
         raise RuntimeError("Unexpected semantic matches: " + str(report["routes"]))
+    items = [[], [], [], ["ticket"], []] if tier == "offline" else [
+        ["umbrella"], ["lamp"], ["ticket"], ["ticket"], []]
+    actions = ["stop"] * 3 if tier == "offline" else ["walk", "run", "stop"]
+    if [r["matches"] for r in report["search"]] != items:
+        raise RuntimeError("Unexpected bag results: " + str(report["search"]))
+    if [r["action"] for r in report["control"]] != actions:
+        raise RuntimeError("Unexpected directions: " + str(report["control"]))
+    for result, total, halted in zip(report["checks"], (10, 6), (5, 3), strict=True):
+        if (not result.get("ok") or result["passed"] != total or result["halted"] != halted
+                or result["wrongActions"] or (tier == "offline") != (result["modelHits"] == 0)):
+            raise RuntimeError("Command regression: " + str(result))
+    if tier != "offline" and any(r["tier"] != "intent" for r in report["control"] + report["search"][:4]):
+        raise RuntimeError("Expected an actual embedding result.")
+    play = ["menu", "settings", None, None] if tier == "offline" else ["quests", "captions", "missing", "letter"]
+    if report["play"] != play or report["media"] != ["postcard.dusk", "loop.dusk"]:
+        raise RuntimeError("Gameplay routes or authored media changed.")
     for group in ("answers", "english"):
         auto, match, fallback = report[group]
         if auto["tier"] != tier or not auto["text"].strip():

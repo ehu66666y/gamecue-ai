@@ -1,0 +1,9 @@
+{
+  "id": "ferry.card",
+  "kind": "image",
+  "prompt": "Woodblock print of the last ferry crossing a quiet river at dusk",
+  "width": 768,
+  "height": 512,
+  "seed": 42,
+  "fallbackAssetId": "postcard.dusk"
+}

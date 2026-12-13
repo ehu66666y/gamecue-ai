@@ -81,7 +81,7 @@ namespace LSM.GameAI
 
     public enum ReplyReason
     {
-        Ok, Offline, Busy, PromptTooLong, Timeout, BackendError, InvalidOutput, LowConfidence
+        Ok, Offline, Busy, PromptTooLong, Timeout, BackendError, InvalidOutput, LowConfidence, Halted
     }
 
     public sealed class GameReply

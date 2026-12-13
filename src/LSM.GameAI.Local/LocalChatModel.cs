@@ -7,16 +7,20 @@ namespace LSM.GameAI.Local;
 internal sealed class LoopbackEndpoint : IDisposable
 {
     private readonly HttpClient _http;
-    internal string Model { get; }
+    internal string? Model { get; }
 
-    internal LoopbackEndpoint(string model, int port, int maxBytes)
+    internal LoopbackEndpoint(int port, int maxBytes) : this(null, port, maxBytes, false) { }
+
+    internal LoopbackEndpoint(string model, int port, int maxBytes) : this(model, port, maxBytes, true) { }
+
+    private LoopbackEndpoint(string? model, int port, int maxBytes, bool requireModel)
     {
-        if (string.IsNullOrWhiteSpace(model) || model.Length > 160 ||
+        if (requireModel && (string.IsNullOrWhiteSpace(model) || model.Length > 160 ||
             model.Any(char.IsControl) || model.EndsWith(":cloud", StringComparison.OrdinalIgnoreCase)
-            || model.EndsWith("-cloud", StringComparison.OrdinalIgnoreCase))
+            || model.EndsWith("-cloud", StringComparison.OrdinalIgnoreCase)))
             throw new ArgumentException("A local model name is required.", nameof(model));
-        if (port is < 1 or > 65535) throw new ArgumentOutOfRangeException(nameof(port));
         Model = model;
+        if (port is < 1 or > 65535) throw new ArgumentOutOfRangeException(nameof(port));
         _http = new HttpClient(new SocketsHttpHandler
         {
             UseProxy = false,

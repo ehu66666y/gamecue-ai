@@ -7,6 +7,8 @@ internal sealed class CommandLine
     public int Port { get; private set; } = 19771;
     public int UpstreamPort { get; private set; } = 8080;
     public int EmbedPort { get; private set; } = 8081;
+    public int? MediaPort { get; private set; }
+    public int MediaTimeoutMs { get; private set; } = 30000;
     public string? EmbedModel { get; private set; }
     public int Rounds { get; private set; } = 3;
     public string? Model { get; private set; }
@@ -30,8 +32,9 @@ internal sealed class CommandLine
 
     public LocalChatModel? OpenModel() => Model == null ? null : new LocalChatModel(Model, UpstreamPort);
     public LocalEmbedder? OpenEmbedder() => EmbedModel == null ? null : new LocalEmbedder(EmbedModel, EmbedPort);
+    public LocalMediaGenerator? OpenMedia() => MediaPort.HasValue ? new LocalMediaGenerator(MediaPort.Value) : null;
 
-    public static CommandLine Parse(string[] args, bool bridge = false, bool bake = false, bool bench = false)
+    public static CommandLine Parse(string[] args, bool bridge = false, bool bake = false, bool bench = false, bool media = false)
     {
         var result = new CommandLine { ProfileName = bake ? "authoring" : "pocket" };
         var seen = new HashSet<string>();
@@ -43,6 +46,13 @@ internal sealed class CommandLine
             switch (args[i])
             {
                 case "--port" when bridge: result.Port = ParsePort(value); break;
+                case "--media-port" when bridge || media: result.MediaPort = ParsePort(value); break;
+                case "--media-timeout-ms" when bridge || media:
+                    if (!int.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out int timeout)
+                        || timeout is < 1 or > 120000)
+                        throw new ArgumentException("--media-timeout-ms requires 1..120000.");
+                    result.MediaTimeoutMs = timeout;
+                    break;
                 case "--upstream-port": result.UpstreamPort = ParsePort(value); break;
                 case "--model": result.Model = value; break;
                 case "--embed-model" when !bake: result.EmbedModel = value; break;
@@ -80,8 +90,9 @@ internal sealed class CommandLine
             throw new ArgumentException("Provide --embed-model with --embed-port.");
         if (bench && result.Model == null && result.EmbedModel == null)
             throw new ArgumentException("Provide --model or --embed-model with bench.");
+        if (result.Tier is DeploymentTier.Offline or DeploymentTier.Intent) result.MediaPort = null;
         if (bridge && ((result.Model != null && result.Port == result.UpstreamPort)
-            || (result.EmbedModel != null && result.Port == result.EmbedPort)))
+            || (result.EmbedModel != null && result.Port == result.EmbedPort) || result.Port == result.MediaPort))
             throw new ArgumentException("Bridge and upstream ports must differ.");
         _ = result.Profile;
         return result;

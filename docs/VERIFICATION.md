@@ -1,5 +1,22 @@
 # Verification record / 验收记录
 
+## 0.3.0 · Development build / 开发版 · 2026-12-13
+
+Local Windows x64 results from this source tree. Public downloads below still refer to 0.2.1. All three local ZIPs were tested after fresh extraction. No image or video model was loaded. The media contract used deterministic in-process and loopback providers. No phone benchmark or Unity editor play session is claimed.
+
+以下为本地源码导出结果。三个 Windows ZIP 都在独立临时目录解压实测。媒体只测了进程内和回环适配器，未运行图像或视频生成权重。未实测手机或 Unity 编辑器内移动。
+
+| Check / 检查 | Observed / 结果 |
+| --- | --- |
+| .NET 10, Python and Unity | 32 managed groups, 15 process integration tests, 5 bundle tests. Unity 2022.3 compiler + Mono verified the SDK and compiled the NavMesh sample. |
+| Godot 4.8 | Fresh plugin install, authenticated bridge, character physics, stop before completion, target removal, late callback, English and Chinese UI. |
+| Windows offline / 纯离线 | Manual movement and item-name search work. Automatic control chooses stationary fallback. |
+| Windows intent / 语义版 | BGE small zh v1.5 Q8_0 returned umbrella, lamp and ticket IDs. A stable-upgrade query had no inventory match. Quest menu, captions, missing material and letter hint matched. |
+| Windows generate / 生成版 | Qwen2.5 0.5B Q4_K_M answered the fare question in both languages. Movement and search were capped at intent. Both model builds passed cache reuse and repair. |
+| [Stop regression / 停步对照](COMMAND-CHECKS.md) | With the same Godot test data, 8 wrong moves without the sample phrases, 0 with them. All 16 cases were replayed in the exported builds against their expected tiers. |
+
+## 0.2.1 · Published / 公开版
+
 **GameCue AI 0.2.1 · 2026-12-13 · Windows x64 · Godot 4.8 stable · llama.cpp b13171, CPU, 4 threads**
 
 The Windows builds were exported and tested from fresh ZIP extractions. Both reference GGUF files ran inside Godot. No separate inference service was started for the player tests. The test harness created disposable data directories. Timings below measure background model preparation after the scene is ready, excluding OS process startup. They describe one run on this development desktop, not a mobile benchmark.

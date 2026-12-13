@@ -30,6 +30,7 @@ LINE, CHOICE = CUES[0], CUES[3]
 INTENT_FILE = ROOT / "examples/pocket/intent.json"
 INTENT = json.loads(INTENT_FILE.read_text(encoding="utf-8"))["cues"][0]
 HOST = "127.0.0.1"
+EDGE = ROOT / "godot/data/edge"
 FLAGS = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
 
@@ -115,8 +116,17 @@ class Fixture(BaseHTTPRequestHandler):
             message["content"] = "x" * 70000
         reason = "length" if mode == "cut" else "stop"
         raw = json.dumps({"choices": [{"message": message, "finish_reason": reason}]}).encode()
+        if self.path == "/v1/media/generate":
+            result = {"id": body["id"], "kind": body["kind"], "assetId": self.server.reply}
+            if mode == "wrong":
+                result["id"] = "previous.job"
+            if mode == "extra":
+                result["url"] = "file:///unexpected"
+            if mode == "large":
+                result["assetId"] = "x" * 5000
+            raw = json.dumps(result).encode()
         if self.path == "/v1/embeddings":
-            vectors = [[1, 0], [1, 0], [0, 1], [-1, 0], [0, -1]]
+            vectors = [[1, 0], [1, 0], [0, 1], [-1, 0], [0, -1]] + [[0, 1]] * 28
             if mode == "tie":
                 vectors[0] = [1, 1]
             if mode == "fare":
@@ -153,6 +163,91 @@ class EndToEnd(unittest.TestCase):
         self.server.mode = "ok"
         self.server.reply = "船随潮走。"
 
+    def test_local_gameplay_and_tools(self):
+        packs = []
+        for suffix in ("", ".en"):
+            pack = EDGE / ("gameplay" + suffix + ".json")
+            self.assertEqual(cli("validate", pack).returncode, 0)
+            played = cli("play", pack)
+            self.assertEqual(played.returncode, 0, played.stderr)
+            replies = [json.loads(line) for line in played.stdout.splitlines()]
+            self.assertEqual(len(replies), 7)
+            self.assertTrue(all(item["tier"] == "offline" for item in replies))
+            packs.append([item["id"] for item in replies])
+        self.assertEqual(*packs)
+        for file, verb, key, value in [("control","control","action","stop"), ("image","media","assetId","postcard.dusk"),
+                                       ("video","media","assetId","loop.dusk"), ("search","search","matches",[])]:
+            with self.subTest(file=file):
+                path = EDGE / (file + ".json")
+                data = json.loads(path.read_text("utf-8"))
+                result = cli(verb, path)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(json.loads(result.stdout)[key], value)
+                self.assertEqual(send(self.offline, "/v1/" + verb, data)[1][key], value)
+                self.assertEqual(send(self.offline, "/v1/" + verb, dict(data, unknown=1))[0], 400)
+        self.assertFalse(send(self.offline, "/v1/health")[1]["mediaConfigured"])
+        self.assertEqual(self.server.calls, [])
+
+    def test_action_and_search_keep_control_in_the_game(self):
+        port = str(self.server.server_port)
+        route = json.loads((EDGE / "control.json").read_text("utf-8"))
+        bag = json.loads((EDGE / "search.json").read_text("utf-8"))
+        with bridge("--tier", "generate", "--upstream-port", port, "--embed-port", port) as local:
+            stopped = send(local, "/v1/control", dict(route, input="别带我去码头"))[1]
+            self.assertEqual((stopped["action"], stopped["reason"]), ("stop", "halted"))
+            self.assertEqual(self.server.calls, [])
+            self.server.reply = "unsupported"
+            answer = send(local, "/v1/control", route)[1]
+            self.assertEqual((answer["action"], answer["tier"], answer["generationFailure"]),
+                             ("walk", "intent", "invalidOutput"))
+            self.assertNotIn("dock_end", str(self.server.calls))
+            self.assertEqual(send(local, "/v1/search", bag)[1]["matches"], ["umbrella"])
+            large = dict(bag, entries=[dict(id=f"k{i}", label=f"name{i}") for i in range(32)], limit=8)
+            self.server.calls.clear()
+            self.assertEqual(send(local, "/v1/search", large)[1]["matches"], ["k0", "k8", "k16", "k24"])
+            self.assertEqual([len(body["input"]) for _, body in self.server.calls], [9] * 4)
+            self.assertEqual(send(local, "/v1/search", large)[1]["tier"], "intent")
+            self.assertEqual(len(self.server.calls[-1][1]["input"]), 1)
+            last = len(self.server.calls)
+            self.assertEqual(send(local, "/v1/control", dict(route, fallback="pier"))[0], 400)
+            self.assertEqual(send(local, "/v1/search", dict(bag, limit=9))[0], 400)
+            reply = send(local, "/v1/search", dict(bag, input="船票"), {"X-GameCue-Tier": "offline"})[1]
+            self.assertEqual(reply["matches"], ["ticket"])
+            self.assertEqual(last, len(self.server.calls))
+
+    def test_control_release_check(self):
+        args = ("check-control", EDGE / "control.json", EDGE / "checks.json")
+        baseline = cli(*args, "--tier", "offline")
+        self.assertEqual(baseline.returncode, 0, baseline.stderr)
+        self.assertEqual(json.loads(baseline.stdout)["halted"], 5)
+        # This provider always selects the first entry. It must fail the directional checks.
+        failed = cli(*args, "--tier", "intent", "--embed-port", str(self.server.server_port))
+        self.assertEqual(failed.returncode, 3, failed.stderr)
+        report = json.loads(failed.stdout)
+        self.assertEqual((report["modelHits"], report["wrongActions"], report["halted"]), (5, 3, 5))
+        self.assertNotIn("回到岸边", failed.stdout)
+        self.assertEqual(len(self.server.calls), 5)
+        self.assertEqual(cli(*args, "--tier", "auto").returncode, 2)
+
+    def test_game_owned_media_adapter(self):
+        args = ["--media-port", str(self.server.server_port)]
+        self.server.reply = "render.42"
+        clip = json.loads((EDGE / "video.json").read_text("utf-8"))
+        with bridge(*args) as port:
+            self.assertTrue(send(port, "/v1/health")[1]["mediaConfigured"])
+            self.assertEqual(send(port, "/v1/media", clip, {"X-GameCue-Tier":"intent"})[1]["reason"], "offline")
+            self.assertEqual(send(port, "/v1/media", dict(clip, frames=361))[0], 400)
+            self.assertEqual(send(port, "/v1/media", clip)[1]["assetId"], "render.42")
+            self.assertEqual(self.server.calls, [("/v1/media/generate", {k:v for k,v in clip.items() if k != "fallbackAssetId"})])
+            result = cli("media", EDGE / "image.json", *args)
+            self.assertEqual(json.loads(result.stdout)["assetId"], "render.42")
+            for mode in ("wrong", "extra", "large", "redirect", "malformed", "error"):
+                self.server.mode = mode
+                reply = send(port, "/v1/media", clip)[1]
+                self.assertEqual((reply["assetId"], reply["source"]), ("loop.dusk", "fallback"), mode)
+            self.assertNotIn("/trap", [p for p, _ in self.server.calls])
+        self.assertEqual(cli("media", EDGE / "image.json", "--media-timeout-ms", "0").returncode, 2)
+
     def test_three_tiers_aliases_and_replacement(self):
         pack = ROOT / "godot/data/ferry.json"
         cue = json.loads(pack.read_text(encoding="utf-8"))["cues"][0]
@@ -184,7 +279,7 @@ class EndToEnd(unittest.TestCase):
     def test_offline_and_no_network(self):
         code, health = send(self.offline, "/v1/health")
         self.assertEqual((code, health), (200, dict(version=1, mode="offline", tier="offline", profile="pocket",
-                                                    chatConfigured=False, embeddingConfigured=False,
+                                                    chatConfigured=False, embeddingConfigured=False, mediaConfigured=False,
                                                     upstreamChecked=False)))
         for cue in CUES:
             code, reply = send(self.offline, data=cue)

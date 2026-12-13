@@ -2,9 +2,9 @@
 
 [![Build and verify](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml) · [v0.2.1](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.2.1) · [Apache-2.0](LICENSE) · [LSM](https://github.com/ehu66666y) · [AI assistance / AI 辅助开发说明](AUTHORS.md)
 
-**Ship a small language model with your game.** Players can talk to NPCs offline. The Windows demo runs on the CPU, with no account, server or extra downloads.
+**Ship local AI with your game and test what it makes characters do.** GameCue AI lets Godot and Unity developers keep movement, inventory and story rules in the engine. The Windows demo runs on the CPU with no account, server or extra downloads.
 
-**把小模型装进游戏，让玩家断网也能和角色聊天。** Windows 示例解压即玩，模型随游戏在 CPU 上运行，无需登录、搭建服务或另下权重。
+**让本地小模型随游戏出货，发版前就能查出角色有没有走错。** 支持 Godot 和 Unity / C#。游戏保留移动、背包和剧情的控制权。Windows 示例解压即玩，无需登录、搭建服务或另下权重。
 
 **[Play on Windows / 下载试玩](#downloads--下载)** · [English](#english) · [简体中文](#简体中文) · [Godot](godot/addons/gamecue_ai/README.md) · [Unity / C#](packages/com.lsm.gameai/README.md) · [Feedback / 反馈](https://github.com/ehu66666y/gamecue-ai/issues/new/choose)
 
@@ -16,7 +16,29 @@
 *North Bay Ferry · Godot on Windows. Each question has a preset tier limit. Pauses are edited for readability.* [Still image](docs/godot-ferry-en.png)<br>
 *《北湾渡口》Godot 实录。每次提问预设了可用档位上限，画面停留时间经过调整。* [静态截图](docs/godot-ferry.png)
 
+## Would your NPC stop? / 玩家说“别去码头”，角色会停吗？
+
+<img src="docs/godot-guide-en.png" width="760" alt="Lin walks along the pier in the Godot demo. Manual stop remains available while an AI command is pending.">
+
+**0.3.0 on `main`** · [Open the Godot project](godot/) · [Unity package](packages/com.lsm.gameai/) · [中文实机截图](docs/godot-guide.png)
+
+The ferryman understood a fare question. The same embedding model sent a guide to the pier even when asked **not** to go. We added game-defined stop phrases and a check you can run against an exported build. On our 16 bilingual examples, incorrect movements fell from 8 to 0. Eight cases took the explicit stop path. [Reproduce the result and see its limits](docs/COMMAND-CHECKS.md).
+
+同一个向量模型能答对船费，却会把“别带我去码头”听成“去码头”。现在游戏可以先拦截停步词，再交给模型。16 条中英文样例中，错误移动从 8 次降至 0 次，其中 8 条直接命中规则。你可以用自己的指令替换样例，在导出的游戏里复测。[复现步骤与适用范围](docs/COMMAND-CHECKS.md)。
+
+| Try it / 试一试 | Where to start / 入口 |
+| --- | --- |
+| Stop a guide mid-walk or ignore a late reply after switching scenes / 行走中叫停，切场景后拒绝旧指令 | [Character control / 角色控制](docs/CONTROL-MEDIA.md#control) |
+| Find an umbrella without knowing its name / 不知道物品名也能找出挡雨的东西 | [Bag and journal search / 背包和日志检索](docs/CONTROL-MEDIA.md#search) |
+| Give a crafting hint or locate the subtitle setting / 提示缺少的材料，定位字幕设置 | [English events](godot/data/edge/gameplay.en.json) · [中文事件](godot/data/edge/gameplay.json) |
+| Request a postcard or short clip from your own local adapter / 接入自有图像、视频模型，未接入时用预置素材 | [Media adapters / 媒体接口](docs/CONTROL-MEDIA.md#media) |
+| Plan an offline RPG or open world / 规划大型单机游戏的端侧功能 | [72 use cases / 72 项端侧清单](docs/ON-DEVICE.md) · [Related projects / 同类项目](docs/ALTERNATIVES.md) |
+
 ## Downloads / 下载
+
+**Public release 0.2.1** includes the dialogue demo. For Guide, Bag and command checks, use the [current source](https://github.com/ehu66666y/gamecue-ai/archive/refs/heads/main.zip) and [build instructions](CONTRIBUTING.md).
+
+**公开发行版 0.2.1** 提供渡口对话。带路、行囊和口令检查随 `main` 分支的 0.3.0 源码提供。[本地打包方法](docs/BUNDLING.md)。
 
 Extract one ZIP in full, then open `GameCueAI.exe`. All three builds work offline.<br>
 任选一版完整解压，双击 `GameCueAI.exe`。三个版本都能离线玩。

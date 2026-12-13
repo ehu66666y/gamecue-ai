@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 
 namespace LSM.GameAI
 {
-    public sealed class GameAIClient
+    public sealed partial class GameAIClient
     {
         private readonly InferenceSlot _generation;
         private readonly InferenceSlot _matching;
@@ -33,8 +33,28 @@ namespace LSM.GameAI
             => RunWithTierAsync(cue, DeploymentTier.Auto, cancellationToken);
 
         // A per-event cap can restrict the configured deployment, never activate extra providers.
-        public async Task<GameReply> RunWithTierAsync(GameCue cue, DeploymentTier tier,
+        public Task<GameReply> RunWithTierAsync(GameCue cue, DeploymentTier tier,
             CancellationToken cancellationToken = default)
+            => RunCoreAsync(cue, tier, false, cancellationToken);
+
+        public async Task<ControlReply> DecideAsync(ControlRequest request, DeploymentTier tier = DeploymentTier.Auto,
+            CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            if (request == null) throw new ArgumentNullException(nameof(request));
+            if (tier < DeploymentTier.Auto || tier > DeploymentTier.Generate)
+                throw new ArgumentOutOfRangeException(nameof(tier));
+            var cue = request.ToCue();
+            var snapshot = request.Copy();
+            if (snapshot.ShouldHalt())
+                return new ControlReply(snapshot, new GameReply(cue, cue.fallback, ReplyReason.Halted, 0));
+            var decision = await RunCoreAsync(cue, tier, true, cancellationToken);
+            cancellationToken.ThrowIfCancellationRequested();
+            return new ControlReply(snapshot, decision);
+        }
+
+        private async Task<GameReply> RunCoreAsync(GameCue cue, DeploymentTier tier, bool control,
+            CancellationToken cancellationToken)
         {
             cancellationToken.ThrowIfCancellationRequested();
             if (tier < DeploymentTier.Auto || tier > DeploymentTier.Generate)
@@ -49,8 +69,9 @@ namespace LSM.GameAI
             bool intent = cue.kind == GameTask.Intent;
             bool generate = !intent && _generation != null &&
                 (tier == DeploymentTier.Auto || tier == DeploymentTier.Generate);
-            bool match = tier != DeploymentTier.Offline && _matching != null && (intent || (cue.routes != null && cue.routes.Length > 0 &&
-                !string.IsNullOrWhiteSpace(cue.input)));
+            bool hasLabels = control || (cue.routes != null && cue.routes.Length > 0);
+            bool match = tier != DeploymentTier.Offline && _matching != null &&
+                (intent || (hasLabels && !string.IsNullOrWhiteSpace(cue.input)));
             if (!generate && !match) return Fallback(ReplyReason.Offline);
             if (Interlocked.CompareExchange(ref _busy, 1, 0) != 0) return Fallback(ReplyReason.Busy);
             try
@@ -71,7 +92,9 @@ namespace LSM.GameAI
                 }
 
                 GameCue query = cue;
-                if (!intent)
+                if (control)
+                    query = new GameCue { kind = GameTask.Intent, input = cue.input, options = cue.options };
+                else if (!intent)
                 {
                     var options = new GameOption[cue.routes.Length];
                     for (int i = 0; i < options.Length; i++)
@@ -86,8 +109,9 @@ namespace LSM.GameAI
                 if (result.Reason != ReplyReason.Ok)
                     return new GameReply(cue, cue.fallback, result.Reason, clock.ElapsedMilliseconds,
                         generationFailure: failure);
-                if (intent)
-                    return new GameReply(cue, result.Value, ReplyReason.Ok, clock.ElapsedMilliseconds, "intent");
+                if (intent || control)
+                    return new GameReply(cue, result.Value, ReplyReason.Ok, clock.ElapsedMilliseconds,
+                        "intent", generationFailure: failure);
                 foreach (var route in cue.routes)
                     if (route.id == result.Value)
                         return new GameReply(cue, route.text, ReplyReason.Ok, clock.ElapsedMilliseconds,
@@ -104,7 +128,7 @@ namespace LSM.GameAI
         private readonly IGameModel _model;
         private readonly IntentMatcher _intents;
         private readonly GameProfile _profile;
-        private int _busy;
+        private readonly ProviderSlot _slot = new ProviderSlot();
 
         internal InferenceSlot(IGameModel model, IntentMatcher intents, GameProfile profile)
         {
@@ -113,25 +137,47 @@ namespace LSM.GameAI
             _profile = profile;
         }
 
+        internal Task<(string[] Value, ReplyReason Reason)> FindAsync(SearchRequest request, CancellationToken token)
+            => _slot.RunAsync(ct => _intents.FindAsync(request, ct), _profile.TimeoutMs, token);
+
         internal async Task<(string Value, ReplyReason Reason)> AttemptAsync(
             GameCue cue, int timeoutMs, CancellationToken cancellationToken)
         {
+            bool intent = _intents != null;
+            var prompt = intent ? null : Prompts.Build(cue, _profile);
+            int length = intent ? IntentMatcher.InputLength(cue) : prompt.System.Length + prompt.User.Length;
+            if (length > _profile.MaxPromptChars)
+                return (null, ReplyReason.PromptTooLong);
+
+            var result = await _slot.RunAsync(token => intent ? _intents.SelectAsync(cue, token)
+                : _model.GenerateAsync(prompt, token), timeoutMs, cancellationToken).ConfigureAwait(false);
+            if (result.Reason != ReplyReason.Ok) return result;
+            string value = result.Value?.Trim();
+            if (intent && value == null) return (null, ReplyReason.LowConfidence);
+            if (!Prompts.Accept(cue, value, _profile)) return (null, ReplyReason.InvalidOutput);
+            return (value, ReplyReason.Ok);
+        }
+    }
+
+    // Media shares the deadline and late-completion rules, never a dialogue slot.
+    internal sealed class ProviderSlot
+    {
+        private int _busy;
+
+        internal async Task<(T Value, ReplyReason Reason)> RunAsync<T>(
+            Func<CancellationToken, Task<T>> invoke, int timeoutMs, CancellationToken cancellationToken) where T : class
+        {
             if (Interlocked.CompareExchange(ref _busy, 1, 0) != 0) return (null, ReplyReason.Busy);
             var clock = Stopwatch.StartNew();
-            bool intent = _intents != null;
-            Task<string> work = null;
+            Task<T> work = null;
             CancellationTokenSource budget = null;
             try
             {
-                var prompt = intent ? null : Prompts.Build(cue, _profile);
-                int length = intent ? IntentMatcher.InputLength(cue) : prompt.System.Length + prompt.User.Length;
-                if (length > _profile.MaxPromptChars)
-                    return (null, ReplyReason.PromptTooLong);
-
                 budget = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
                 var expired = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
                 budget.CancelAfter(timeoutMs);
-                work = intent ? _intents.SelectAsync(cue, budget.Token) : InvokeAsync(prompt, budget.Token);
+                budget.Token.ThrowIfCancellationRequested();
+                work = invoke(budget.Token);
                 using (budget.Token.Register(() => expired.TrySetResult(true)))
                 {
                     await Task.WhenAny(work, expired.Task).ConfigureAwait(false);
@@ -140,11 +186,8 @@ namespace LSM.GameAI
                 if (budget.IsCancellationRequested || clock.ElapsedMilliseconds >= timeoutMs)
                     return (null, ReplyReason.Timeout);
 
-                string value = (await work.ConfigureAwait(false))?.Trim();
+                T value = await work.ConfigureAwait(false);
                 cancellationToken.ThrowIfCancellationRequested();
-                if (intent && value == null) return (null, ReplyReason.LowConfidence);
-                if (!Prompts.Accept(cue, value, _profile))
-                    return (null, ReplyReason.InvalidOutput);
                 return (value, ReplyReason.Ok);
             }
             catch (Exception ex) when (!(ex is OutOfMemoryException))
@@ -169,13 +212,7 @@ namespace LSM.GameAI
             }
         }
 
-        private async Task<string> InvokeAsync(ModelPrompt prompt, CancellationToken token)
-        {
-            token.ThrowIfCancellationRequested();
-            return await _model.GenerateAsync(prompt, token).ConfigureAwait(false);
-        }
-
-        private async Task DrainAsync(Task<string> work, CancellationTokenSource budget)
+        private async Task DrainAsync(Task work, CancellationTokenSource budget)
         {
             try { await work.ConfigureAwait(false); }
             catch (Exception ex) when (!(ex is OutOfMemoryException))

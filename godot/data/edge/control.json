@@ -1,0 +1,30 @@
+{
+  "id": "ferry.guide",
+  "actorId": "lin",
+  "revision": 1,
+  "language": "zh-CN",
+  "input": "带我去坐船",
+  "haltOn": ["不", "别", "停", "取消", "算了", "等等", "等一下"],
+  "fallback": "wait",
+  "options": [
+    {
+      "id": "pier",
+      "label": "带我到码头坐船",
+      "action": "walk",
+      "targetId": "dock_end",
+      "pace": 0.65
+    },
+    {
+      "id": "shore",
+      "label": "回岸边的客栈",
+      "action": "run",
+      "targetId": "inn_gate",
+      "pace": 1
+    },
+    {
+      "id": "wait",
+      "label": "原地等我，不要再走了",
+      "action": "stop"
+    }
+  ]
+}

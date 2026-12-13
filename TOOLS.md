@@ -1,5 +1,20 @@
 # GameCue AI · Developer tools / 本地工具包
 
+## 0.3.0 · Try it without a model / 无模型试用
+
+```powershell
+dotnet cli/GameAI.Cli.dll control godot/data/edge/control.json
+dotnet cli/GameAI.Cli.dll search godot/data/edge/search.en.json
+dotnet cli/GameAI.Cli.dll media godot/data/edge/image.json
+dotnet cli/GameAI.Cli.dll media godot/data/edge/video.json
+dotnet cli/GameAI.Cli.dll play godot/data/edge/gameplay.en.json
+dotnet cli/GameAI.Cli.dll check-control godot/data/edge/control.json godot/data/edge/checks.json --tier offline
+```
+
+Expect stationary control, literal search (possibly empty) and fallback keys. The last command checks the offline policy, including stop phrases. Use [the command guide](docs/COMMAND-CHECKS.md) to test a real model. See [adapter contracts](docs/CONTROL-MEDIA.md) and [72 local use cases](docs/ON-DEVICE.md).
+
+默认停步、关键词查找和预置素材键。检索可能为空。最后一条验证无模型行为和停步词。[复测实际模型](docs/COMMAND-CHECKS.md) · [适配器约定](docs/CONTROL-MEDIA.md) · [72 项本地用途](docs/ON-DEVICE.md)
+
 ## English
 
 By LSM, with partial AI assistance. Licensed under [Apache-2.0](LICENSE). See [NOTICE](NOTICE) for attribution. This developer archive includes a .NET Standard 2.1 SDK, CLI, loopback bridge and examples. Models and native runtimes are distributed separately. Install the .NET 10 SDK on a development machine or use the corresponding .NET and ASP.NET Core 10 runtimes.

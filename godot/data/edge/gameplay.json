@@ -1,0 +1,130 @@
+{
+  "cues": [
+    {
+      "id": "menu.find",
+      "kind": "intent",
+      "input": "我想看看还有哪些差事没办",
+      "options": [
+        {
+          "id": "quests",
+          "label": "查看任务日志和未完成的差事"
+        },
+        {
+          "id": "map",
+          "label": "打开地图找路"
+        },
+        {
+          "id": "controls",
+          "label": "设置按键和手柄"
+        },
+        {
+          "id": "menu",
+          "label": "回到主菜单"
+        }
+      ],
+      "fallback": "menu",
+      "language": "zh-CN"
+    },
+    {
+      "id": "access.find",
+      "kind": "intent",
+      "input": "字太小，看不清对话",
+      "options": [
+        {
+          "id": "captions",
+          "label": "字幕、对话文字大小"
+        },
+        {
+          "id": "motion",
+          "label": "关闭镜头晃动，缓解晕眩"
+        },
+        {
+          "id": "sound",
+          "label": "调节音乐和人声的音量"
+        },
+        {
+          "id": "settings",
+          "label": "显示全部设置"
+        }
+      ],
+      "fallback": "settings",
+      "language": "zh-CN"
+    },
+    {
+      "id": "craft.help",
+      "kind": "hint",
+      "context": "玩家已学会修灯。灯笼需要一张油纸和一根灯芯。背包只有油纸。",
+      "input": "修灯还缺什么材料？",
+      "routes": [
+        {
+          "id": "missing",
+          "label": "修灯缺什么材料，缺哪一样？",
+          "text": "油纸够了，找一根灯芯就行。"
+        },
+        {
+          "id": "bench",
+          "label": "在哪儿修灯笼？",
+          "text": "码头工具桌能修灯。"
+        }
+      ],
+      "fallback": "打开已学配方，对照背包里的材料。",
+      "language": "zh-CN"
+    },
+    {
+      "id": "journal.hint",
+      "kind": "hint",
+      "context": "玩家已读旧信，知道蓝帘是记号。下一处线索在客栈门边，不能直接透露。",
+      "input": "旧信里说的记号是什么？",
+      "routes": [
+        {
+          "id": "letter",
+          "label": "旧信里的记号是什么？",
+          "text": "再读读信里写布帘颜色的那句。"
+        },
+        {
+          "id": "direction",
+          "label": "下一步去哪找线索？",
+          "text": "沿岸走一段，留意门口挂着的东西。"
+        }
+      ],
+      "fallback": "翻开日志，重读刚拿到的旧信。",
+      "language": "zh-CN"
+    },
+    {
+      "id": "camp.recap",
+      "kind": "recap",
+      "context": "昨天在码头读了旧信，随后在客栈借宿。尚未过河。",
+      "fallback": "昨晚你读完旧信，在岸边住下了。河还没过。",
+      "language": "zh-CN"
+    },
+    {
+      "id": "weather.bark",
+      "kind": "bark",
+      "persona": "引路人小林",
+      "context": "天开始下雨，栈桥上的木板湿了。",
+      "fallback": "桥上滑，慢点儿。",
+      "language": "zh-CN"
+    },
+    {
+      "id": "inn.ambience",
+      "kind": "choice",
+      "context": "打烊后下起小雨，客人已经入睡。只选一个不打扰客人的环境音。",
+      "options": [
+        {
+          "id": "rain",
+          "label": "雨点轻敲屋檐"
+        },
+        {
+          "id": "river",
+          "label": "远处水声"
+        },
+        {
+          "id": "quiet",
+          "label": "保留当前环境音"
+        }
+      ],
+      "fallback": "quiet",
+      "language": "zh-CN"
+    }
+  ]
+}

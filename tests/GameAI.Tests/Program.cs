@@ -35,8 +35,192 @@ static async Task Reject<T>(Func<Task> run) where T : Exception
     throw new Exception($"Expected {typeof(T).Name}");
 }
 
+static T Example<T>(string file) => JsonSerializer.Deserialize<T>(
+    File.ReadAllText($"godot/data/edge/{file}.json"), GameJson.CreateOptions())!;
+
 var tests = new (string, Func<Task>)[]
 {
+    ("halt phrases preempt providers and protect the control regression suite", async () =>
+    {
+        int calls = 0;
+        var client = new GameAIClient(new DelegateModel((_, _) => { calls++; return Task.FromResult("pier"); }));
+        var move = Example<ControlRequest>("control.en");
+        move.input = "DO NOT take me to the pier";
+        var answer = await client.DecideAsync(move);
+        Equal("stop", answer.Action);
+        Equal(ReplyReason.Halted, answer.Reason);
+        Equal(0, calls);
+        move.haltOn = [" "];
+        await Reject<ArgumentException>(() => client.DecideAsync(move));
+        foreach (string suffix in new[] { "", ".en" })
+        {
+            var request = Example<ControlRequest>("control" + suffix);
+            var plan = Example<ControlChecks>("checks" + suffix);
+            var offline = await plan.RunAsync(client, request, DeploymentTier.Offline);
+            Check(offline.Ok && offline.ModelHits == 0 && offline.ModelP95Ms == null);
+            Equal(suffix == "" ? 5 : 3, offline.Halted);
+            int before = calls;
+            var report = await plan.RunAsync(client, request, DeploymentTier.Generate);
+            Equal(plan.cases.Length - offline.Halted, calls - before);
+            Check(!report.Ok && report.WrongActions > 0 && report.Halted == offline.Halted);
+            request.haltOn = null;
+            var unsafeReport = await plan.RunAsync(client, request, DeploymentTier.Generate);
+            Equal(report.WrongActions + offline.Halted, unsafeReport.WrongActions);
+            plan.cases[1].id = plan.cases[0].id;
+            await Reject<ArgumentException>(() => plan.RunAsync(client, request, DeploymentTier.Generate));
+        }
+    }),
+    ("a missing provider cannot pass a model check as a successful stop", async () =>
+    {
+        var plan = Example<ControlChecks>("checks");
+        var report = await plan.RunAsync(new GameAIClient(), Example<ControlRequest>("control"), DeploymentTier.Intent);
+        Equal(5, report.Passed);
+        Equal(0, report.WrongActions);
+        Check(!report.Ok && report.Failures.All(f => f.Reason == ReplyReason.Offline));
+    }),
+    ("guide accepts one of the original actions and never trusts a stale result", async () =>
+    {
+        var move = Example<ControlRequest>("control");
+        var pending = new TaskCompletionSource<string>(TaskCreationOptions.RunContinuationsAsynchronously);
+        string payload = "";
+        var client = new GameAIClient(new DelegateModel((prompt, _) =>
+        {
+            payload = prompt.User + prompt.System;
+            return pending.Task;
+        }));
+        var task = client.DecideAsync(move);
+        move.revision++;
+        move.options[0].targetId = "other";
+        Equal("stop", (await client.DecideAsync(move)).Action);
+        pending.SetResult("pier");
+        var result = await task;
+        Check(result.IsCurrent("lin", 1) && !result.IsCurrent("lin", 2) && !result.IsCurrent("other", 1));
+        Equal("walk", result.Action);
+        Equal("dock_end", result.TargetId);
+        Equal(0.65f, result.Pace);
+        Check(payload.Contains("pier") && !payload.Contains("dock_end"));
+    }),
+    ("control falls back through intent and never executes a made-up command", async () =>
+    {
+        var move = Example<ControlRequest>("control.en");
+        var matcher = new IntentMatcher(new TestEmbeddings(_ => [[1,0],[0,1],[1,0],[-1,0]]));
+        var client = new GameAIClient(new DelegateModel((_, _) => Task.FromResult("teleport")), intents: matcher);
+        var result = await client.DecideAsync(move);
+        Equal("run", result.Action);
+        Equal("intent", result.Tier);
+        Equal(ReplyReason.InvalidOutput, result.GenerationFailure);
+        Equal("stop", (await client.DecideAsync(move, DeploymentTier.Offline)).Action);
+        Equal("stop", (await Respond("walk").DecideAsync(move)).Action);
+        move.input = null;
+        Equal("stop", (await client.DecideAsync(move, DeploymentTier.Intent)).Action);
+    }),
+    ("control rejects unsafe tables before dispatch", async () =>
+    {
+        foreach (var edit in new Action<ControlRequest>[] { m => m.fallback = "pier",
+            m => m.options[0].pace = float.NaN, m => m.options[0].pace = 1.1f, m => m.options[0].pace = 0,
+            m => m.options[0].action = "warp", m => m.options[0].targetId = null,
+            m => m.options[2].targetId = "unexpected", m => m.options[0].id = "wait", m => m.revision = -1 })
+        {
+            var move = Example<ControlRequest>("control");
+            edit(move);
+            await Reject<ArgumentException>(() => new GameAIClient().DecideAsync(move));
+        }
+    }),
+    ("search reuses labels, keeps ties stable and rejects hidden or malformed entries", async () =>
+    {
+        var query = Example<SearchRequest>("search");
+        var counts = new List<int>();
+        var client = new GameAIClient(intents: new IntentMatcher(new TestEmbeddings(texts =>
+        {
+            counts.Add(texts.Length);
+            return texts.Length == 1 ? [[0,1]] : [[1,0],[1,0],[1,0],[0,1],[1,0],[-1,0]];
+        })));
+        var result = await client.SearchAsync(query);
+        Check(result.Matches.SequenceEqual(["umbrella", "lamp"]));
+        query.input = "crossing";
+        Equal("ticket", (await client.SearchAsync(query)).Matches.Single());
+        query.entries[0].label = "rain";
+        await client.SearchAsync(query);
+        Check(counts.SequenceEqual([6,1,6]));
+        query.entries[1].id = "umbrella";
+        await Reject<ArgumentException>(() => client.SearchAsync(query));
+    }),
+    ("unavailable, over-budget or uncertain search still works by name", async () =>
+    {
+        var query = Example<SearchRequest>("search.en");
+        query.input = " LANTERN ";
+        var matcher = new IntentMatcher(new TestEmbeddings(texts => texts.Select((_, i) =>
+            i == 0 ? new float[] { 1,0 } : new float[] { 0,1 }).ToArray()));
+        var client = new GameAIClient(intents: matcher);
+        var result = await client.SearchAsync(query);
+        Equal(ReplyReason.LowConfidence, result.Reason);
+        Equal("lamp", result.Matches.Single());
+        Equal("literal", (await client.SearchAsync(query, DeploymentTier.Offline)).Source);
+        var small = new GameAIClient(profile: new GameProfile(20, 20, 20, 200), intents: matcher);
+        Equal(ReplyReason.PromptTooLong, (await small.SearchAsync(query)).Reason);
+        query.input = "unknown";
+        Equal(0, (await client.SearchAsync(query)).Matches.Length);
+    }),
+    ("media checks capabilities, ceilings, dimensions, duration and asset IDs", async () =>
+    {
+        var image = Example<MediaRequest>("image");
+        var clip = Example<MediaRequest>("video");
+        var client = new MediaClient(videos: new TestMedia((p, _) => Task.FromResult(
+            p.InputAssetId == "postcard.dusk" && p.Frames == 48 && p.Fps == 12 && p.Seed == 42 ? "film.1" : "")));
+        Equal("film.1", (await client.GenerateAsync(clip)).AssetId);
+        Equal(image.fallbackAssetId, (await client.GenerateAsync(image)).AssetId);
+        Equal("loop.dusk", (await client.GenerateAsync(clip, DeploymentTier.Intent)).AssetId);
+        clip.frames = 361;
+        await Reject<ArgumentException>(() => client.GenerateAsync(clip));
+        foreach (var edit in new Action<MediaRequest>[] { r => r.inputAssetId = "..", r => r.fallbackAssetId = "a/b",
+            r => r.fps = 1, r => r.width = 4097, r => r.height = 0, r => r.seed = -1, r => r.prompt = "<html>" })
+        {
+            var broken = Example<MediaRequest>("image");
+            edit(broken);
+            await Reject<ArgumentException>(() => client.GenerateAsync(broken));
+        }
+        var invalid = new MediaClient(new TestMedia((_, _) => Task.FromResult("file:///x")));
+        Equal(ReplyReason.InvalidOutput, (await invalid.GenerateAsync(image)).Reason);
+        var brokenModel = new MediaClient(new TestMedia((_, _) => throw new IOException()));
+        Equal(ReplyReason.BackendError, (await brokenModel.GenerateAsync(image)).Reason);
+    }),
+    ("late media keeps its own slot, leaving dialogue available", async () =>
+    {
+        var late = new TaskCompletionSource<string>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var request = Example<MediaRequest>("image");
+        var client = new MediaClient(new TestMedia((_, _) => late.Task), timeoutMs: 80);
+        var call = client.GenerateAsync(request);
+        request.fallbackAssetId = "changed";
+        Equal("Hello", (await Respond("Hello").RunAsync(Line())).Text);
+        var timed = await call;
+        Equal(ReplyReason.Timeout, timed.Reason);
+        Equal("postcard.dusk", timed.AssetId);
+        Equal(ReplyReason.Busy, (await client.GenerateAsync(request)).Reason);
+        late.SetResult("catalog.card");
+        for (int i = 0; i < 50; ++i)
+        {
+            await Task.Delay(10);
+            var result = await client.GenerateAsync(request);
+            if (result.Reason == ReplyReason.Busy) continue;
+            Equal("catalog.card", result.AssetId);
+            return;
+        }
+        throw new Exception("Media slot did not drain");
+    }),
+    ("scene cancellation propagates without publishing a fallback", async () =>
+    {
+        using var scene = new CancellationTokenSource();
+        var client = new MediaClient(new TestMedia(async (_, token) =>
+        {
+            await Task.Delay(Timeout.Infinite, token);
+            return "stale";
+        }));
+        var call = client.GenerateAsync(Example<MediaRequest>("image"), cancellationToken: scene.Token);
+        scene.Cancel();
+        await Reject<OperationCanceledException>(() => call);
+        await Reject<OperationCanceledException>(() => Respond("wait").DecideAsync(
+            Example<ControlRequest>("control"), cancellationToken: scene.Token));
+    }),
     ("the same event ID accepts localized packs and an explicit output language", async () =>
     {
         var cue = GameJson.ReadPack("godot/data/ferry.en.json").Get("ferry.ask");
@@ -409,6 +593,11 @@ foreach (var (name, run) in tests)
 }
 Console.WriteLine($"{tests.Length - failed}/{tests.Length} groups passed");
 return failed == 0 ? 0 : 1;
+
+internal sealed class TestMedia(Func<MediaPrompt, CancellationToken, Task<string>> run) : IMediaGenerator
+{
+    public Task<string> GenerateAsync(MediaPrompt prompt, CancellationToken token) => run(prompt, token);
+}
 
 internal sealed class TestEmbeddings(Func<string[], float[][]> fixture) : ITextEmbedder
 {

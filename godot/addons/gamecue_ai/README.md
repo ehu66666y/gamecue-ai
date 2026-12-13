@@ -1,5 +1,21 @@
 # GameCue AI for Godot
 
+## 0.3.0 · Guide, Bag and local assets / 带路、行囊和素材
+
+Use `res://gamecue_examples/edge/` from the addon ZIP or `res://data/edge/` in the demo. Use a separate request for each event. [API guide / 接口示例](https://github.com/ehu66666y/gamecue-ai/blob/main/docs/CONTROL-MEDIA.md)
+
+```gdscript
+func check_guide() -> Dictionary:
+    var base := "res://gamecue_examples/edge/"
+    var request: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(base + "control.en.json"))
+    var checks: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(base + "checks.en.json"))
+    return await GameCueAI.check_control(request, checks, "offline")
+```
+
+Use `decide_control` for live actions, `search` for visible entries and `generate_media` for an optional image or clip worker. Check actor and revision before applying movement. Cancel a request on teardown with `cancel_current()` or `cancel_media()`. The command check does not emit `control_ready`.
+
+插件包的样例在 `gamecue_examples/edge/`，示例工程在 `data/edge/`。中文文件省略 `.en`。`decide_control` 只返回动作，应用前核对角色和版本。`search` 查询可见条目，`generate_media` 调用可选图像或视频适配器。退场分别调用 `cancel_current()` 和 `cancel_media()`。口令检查不会把结果发给实时控制信号。
+
 [English](#english) · [简体中文](#简体中文) · Godot 4.8 · LSM · [Apache-2.0](LICENSE.md) · [NOTICE / 署名](NOTICE.md)
 
 ## English

@@ -36,18 +36,39 @@ namespace LSM.GameAI
             return length;
         }
 
-        internal async Task<string> SelectAsync(GameCue cue, CancellationToken token)
+        private async Task<float[][]> EmbedAsync(string[] texts, CancellationToken token)
         {
-            var options = cue.options;
+            // Preserve the original provider contract and response bound. Each batch starts
+            // with the query, including for asymmetric embedders. Only one deadline applies.
+            if (texts.Length <= 9) return await _embedder.EmbedAsync(texts, token).ConfigureAwait(false);
+            var rows = new float[texts.Length][];
+            for (int start = 1; start < texts.Length; start += 8)
+            {
+                token.ThrowIfCancellationRequested();
+                int count = Math.Min(8, texts.Length - start);
+                var batch = new string[count + 1];
+                batch[0] = texts[0];
+                Array.Copy(texts, start, batch, 1, count);
+                var result = await _embedder.EmbedAsync(batch, token).ConfigureAwait(false);
+                if (result == null || result.Length != batch.Length)
+                    throw new InvalidOperationException("Unexpected embedding batch size.");
+                if (start == 1) rows[0] = result[0];
+                Array.Copy(result, 1, rows, start, count);
+            }
+            return rows;
+        }
+
+        private async Task<double[]> ScoresAsync(string input, GameOption[] options, CancellationToken token)
+        {
             Cache cache = Volatile.Read(ref _cache);
             bool hit = cache != null && cache.Matches(options);
             var texts = new string[hit ? 1 : options.Length + 1];
-            texts[0] = cue.input;
+            texts[0] = input;
             if (!hit)
                 for (int i = 0; i < options.Length; i++) texts[i + 1] = options[i].label;
 
             token.ThrowIfCancellationRequested();
-            var response = await _embedder.EmbedAsync(texts, token).ConfigureAwait(false);
+            var response = await EmbedAsync(texts, token).ConfigureAwait(false);
             token.ThrowIfCancellationRequested();
             if (response == null || response.Length != texts.Length)
                 throw new InvalidOperationException("Unexpected embedding batch size.");
@@ -59,8 +80,7 @@ namespace LSM.GameAI
                 Volatile.Write(ref _cache, cache);
             }
 
-            double best = double.NegativeInfinity, second = double.NegativeInfinity;
-            int index = -1;
+            var scores = new double[options.Length];
             for (int i = 0; i < options.Length; i++)
             {
                 var label = cache.Vectors[i];
@@ -68,6 +88,32 @@ namespace LSM.GameAI
                     throw new InvalidOperationException("Embedding dimensions changed.");
                 double score = 0;
                 for (int j = 0; j < query.Length; j++) score += (double)query[j] * label[j];
+                scores[i] = score;
+            }
+            return scores;
+        }
+
+        internal async Task<string[]> FindAsync(SearchRequest request, CancellationToken token)
+        {
+            var scores = await ScoresAsync(request.input, request.entries, token).ConfigureAwait(false);
+            var indices = new System.Collections.Generic.List<int>();
+            for (int i = 0; i < scores.Length; i++)
+                if (scores[i] >= _minSimilarity) indices.Add(i);
+            // Search can show ties. Only a decision needs a winning margin.
+            indices.Sort((a, b) => scores[a] == scores[b] ? a.CompareTo(b) : scores[b].CompareTo(scores[a]));
+            var ids = new string[Math.Min(indices.Count, request.limit)];
+            for (int i = 0; i < ids.Length; i++) ids[i] = request.entries[indices[i]].id;
+            return ids;
+        }
+
+        internal async Task<string> SelectAsync(GameCue cue, CancellationToken token)
+        {
+            var scores = await ScoresAsync(cue.input, cue.options, token).ConfigureAwait(false);
+            double best = double.NegativeInfinity, second = double.NegativeInfinity;
+            int index = -1;
+            for (int i = 0; i < scores.Length; i++)
+            {
+                double score = scores[i];
                 if (score > best)
                 {
                     second = best;
@@ -77,7 +123,7 @@ namespace LSM.GameAI
                 else if (score > second) second = score;
             }
             if (best < _minSimilarity || best <= second || best - second < _minMargin) return null;
-            return options[index].id;
+            return cue.options[index].id;
         }
 
         private static float[] Unit(float[] vector)

@@ -1,0 +1,130 @@
+{
+  "cues": [
+    {
+      "id": "menu.find",
+      "kind": "intent",
+      "input": "Which errands do I still need to finish?",
+      "options": [
+        {
+          "id": "quests",
+          "label": "Quest log and unfinished errands"
+        },
+        {
+          "id": "map",
+          "label": "Open the map for directions"
+        },
+        {
+          "id": "controls",
+          "label": "Set key and controller bindings"
+        },
+        {
+          "id": "menu",
+          "label": "Show the main menu"
+        }
+      ],
+      "fallback": "menu",
+      "language": "en"
+    },
+    {
+      "id": "access.find",
+      "kind": "intent",
+      "input": "The dialogue is too small to read",
+      "options": [
+        {
+          "id": "captions",
+          "label": "Subtitle and dialogue text size"
+        },
+        {
+          "id": "motion",
+          "label": "Disable camera shake to reduce motion sickness"
+        },
+        {
+          "id": "sound",
+          "label": "Music and voice volume"
+        },
+        {
+          "id": "settings",
+          "label": "Show all settings"
+        }
+      ],
+      "fallback": "settings",
+      "language": "en"
+    },
+    {
+      "id": "craft.help",
+      "kind": "hint",
+      "context": "The player knows the repair recipe. A lantern needs oiled paper and one wick. The bag contains only paper.",
+      "input": "What am I missing to fix the lantern?",
+      "routes": [
+        {
+          "id": "missing",
+          "label": "Which repair material am I missing?",
+          "text": "You have the paper. Find one wick."
+        },
+        {
+          "id": "bench",
+          "label": "Where do I repair my lantern?",
+          "text": "Use the tool bench on the pier."
+        }
+      ],
+      "fallback": "Compare your bag with the learned recipe.",
+      "language": "en"
+    },
+    {
+      "id": "journal.hint",
+      "kind": "hint",
+      "context": "The letter mentions a blue curtain. The next clue is by the inn door. Keep its exact location secret.",
+      "input": "What sign did the letter mention?",
+      "routes": [
+        {
+          "id": "letter",
+          "label": "What sign was mentioned in the letter?",
+          "text": "Read the line about the color of the curtain again."
+        },
+        {
+          "id": "direction",
+          "label": "Where do I look for the next clue?",
+          "text": "Walk along the bank and check the doorways."
+        }
+      ],
+      "fallback": "Read the latest letter in your journal.",
+      "language": "en"
+    },
+    {
+      "id": "camp.recap",
+      "kind": "recap",
+      "context": "Yesterday you read the old letter on the pier and stayed at the inn. You have yet to cross the river.",
+      "fallback": "You read the old letter and spent the night on this bank. The crossing still lies ahead.",
+      "language": "en"
+    },
+    {
+      "id": "weather.bark",
+      "kind": "bark",
+      "persona": "Lin, the guide",
+      "context": "Rain starts to fall on the wooden pier.",
+      "fallback": "Watch your step on those wet boards.",
+      "language": "en"
+    },
+    {
+      "id": "inn.ambience",
+      "kind": "choice",
+      "context": "The inn is closed. Rain has started. Choose a quiet sound for sleeping guests.",
+      "options": [
+        {
+          "id": "rain",
+          "label": "Soft rain on the eaves"
+        },
+        {
+          "id": "river",
+          "label": "Distant river"
+        },
+        {
+          "id": "quiet",
+          "label": "Keep the current ambience"
+        }
+      ],
+      "fallback": "quiet",
+      "language": "en"
+    }
+  ]
+}

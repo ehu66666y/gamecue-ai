@@ -36,6 +36,8 @@ def verify(engine, project):
     run("--quit-after", "5", marker="")
     entry = ["--script", "res://tests/check.gd"]
     run(*entry)
+    edge = ["--script", "res://tests/edge.gd"]
+    run(*edge)
     with bridge(token=token) as port:
         run(*entry, "--", str(port), "offline", "offline")
     run(*entry, "--", str(free_port()), "offline", "unavailable")
@@ -55,6 +57,14 @@ def verify(engine, project):
                 run(*entry, "--", str(port), "intent")
             if [p for p, _ in server.calls] != ["/v1/chat/completions", "/v1/embeddings"] * 2:
                 raise RuntimeError("The engine sent extra requests or used the wrong backend.")
+            server.calls.clear()
+            server.reply = "media.ready"
+            with bridge("--tier", "intent", "--embed-port", upstream, token=token) as port:
+                run(*edge, "--", str(port), "intent")
+            with bridge("--embed-port", upstream, "--embed-model", "local", "--media-port", upstream, token=token) as port:
+                run(*edge, "--", str(port), "media")
+            if [p for p, _ in server.calls] != ["/v1/embeddings"] * 4 + ["/v1/media/generate"] * 2:
+                raise RuntimeError("Unexpected search, control or media calls.")
         finally:
             server.shutdown()
             worker.join(timeout=2)

@@ -1,5 +1,9 @@
 # GameCue AI · North Bay Ferry / 北湾渡口
 
+**0.3.0** · Switch between Talk, Guide and Bag. The guide buttons work without weights. Type a destination to use the local embedding model, or press Stop before it replies. Search by item name offline or describe what you need with an embedder. [Test your command table](https://github.com/ehu66666y/gamecue-ai/blob/main/docs/COMMAND-CHECKS.md).
+
+**问船、带路、行囊**三个入口在场景上方。带路按钮不需要模型。接好向量模型后可以输入“带我去坐船”，随时可直接停步。行囊支持按名称查找，有向量模型时可以问“能挡雨的东西”。[检查角色口令](https://github.com/ehu66666y/gamecue-ai/blob/main/docs/COMMAND-CHECKS.md)。
+
 **LSM** · Godot 4.8 · Partly developed with AI assistance / 部分内容使用 AI 辅助 · [Apache-2.0](addons/gamecue_ai/LICENSE.md) · [NOTICE / 署名](addons/gamecue_ai/NOTICE.md)
 
 ## English

@@ -27,7 +27,8 @@ def build(editor):
 
     runtime = compile_library("LSM.GameAI", sorted((PACK / "Runtime").glob("*.cs")))
     references = [runtime, engine / "UnityEngine.CoreModule.dll", engine / "UnityEngine.JSONSerializeModule.dll"]
-    harbor = compile_library("Harbor", [PACK / "Samples~/Harbor/HarborExample.cs"], references)
+    references.append(engine / "UnityEngine.AIModule.dll")
+    harbor = compile_library("Harbor", sorted((PACK / "Samples~/Harbor").glob("*.cs")), references)
     compile_library("Editor.Smoke", [ROOT / "tests/unity/Smoke.cs"],
                     [*references, harbor, *engine.glob("UnityEditor.*Module.dll")])
     mono = data / "MonoBleedingEdge/bin/mono.exe"

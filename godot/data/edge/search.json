@@ -1,0 +1,27 @@
+{
+  "id": "bag.find",
+  "input": "能挡雨的东西",
+  "limit": 2,
+  "entries": [
+    {
+      "id": "umbrella",
+      "label": "油纸伞 · 遮风挡雨"
+    },
+    {
+      "id": "lamp",
+      "label": "手提灯笼 · 晚上走路照明，照亮脚下"
+    },
+    {
+      "id": "ticket",
+      "label": "船票 · 渡河凭证"
+    },
+    {
+      "id": "tea",
+      "label": "热茶 · 暖身解渴"
+    },
+    {
+      "id": "map",
+      "label": "河谷地图 · 山路与村庄"
+    }
+  ]
+}

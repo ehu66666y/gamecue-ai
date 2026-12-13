@@ -4,14 +4,20 @@ extends Node
 ## No engine dependency or network activity is required for authored replies.
 
 signal reply_ready(reply: Dictionary)
+signal control_ready(reply: Dictionary)
+signal search_ready(reply: Dictionary)
+signal media_ready(reply: Dictionary)
+signal media_cancelled(id: String)
 signal provider_cancelled(kind: String)
 signal bundle_ready(status: Dictionary)
 
 const Rules := preload("res://addons/gamecue_ai/rules.gd")
+const Requests := preload("res://addons/gamecue_ai/requests.gd")
 const Bundle := preload("res://addons/gamecue_ai/bundle.gd")
 
 @export_enum("auto", "offline", "intent", "generate") var tier := "auto"
 @export_range(20, 120000) var timeout_ms := 2500
+@export_range(1, 120000) var media_timeout_ms := 30000
 @export_range(1, 16384) var max_input_chars := 640
 @export_range(1, 384) var max_output_chars := 96
 @export_range(1, 1024) var max_tokens := 48
@@ -24,6 +30,9 @@ var _embedder: Callable
 var _port := 0
 var _token := ""
 var _active: Pending
+var _media: Pending
+var _images: Callable
+var _videos: Callable
 var _busy := false
 var _bundle: Bundle
 var bundle_status := {"state": "offline", "tier": "offline"}
@@ -62,6 +71,7 @@ func _process(_delta: float) -> void:
 
 class Pending extends RefCounted:
 	signal done
+	signal drained(operation)
 	var ended := false
 	var reason := ""
 	var value: Variant
@@ -79,13 +89,19 @@ class Pending extends RefCounted:
 		reason = cause
 		resolve(null)
 
-	func deliver(response: Variant) -> void:
-		# Native worker threads must never resume scene code directly.
-		resolve.call_deferred(response)
+	func receive(response: Variant) -> void:
+		drained.emit(self)
+		resolve(response)
+
+
+# Bind a strong reference to the operation, never to a scene node. It stays safe to
+# deliver on a worker after a manual stop, a timeout or scene teardown.
+static func _deliver(value: Variant, op: Pending) -> void:
+	op.receive.call_deferred(value)
 
 
 func configure_local(generator := Callable(), embedder := Callable()) -> bool:
-	if _busy:
+	if _busy or _media != null:
 		return false
 	_manual = true
 	_port = 0
@@ -96,7 +112,7 @@ func configure_local(generator := Callable(), embedder := Callable()) -> bool:
 
 
 func configure_bridge(port := 19771, token := "") -> bool:
-	if _busy or port < 1 or port > 65535 or "\r" in token or "\n" in token:
+	if _busy or _media != null or port < 1 or port > 65535 or "\r" in token or "\n" in token:
 		return false
 	_manual = true
 	_generator = Callable()
@@ -126,6 +142,37 @@ func get_cue(id: String) -> Dictionary:
 
 
 func run_cue(cue: Dictionary, cap := "auto") -> Dictionary:
+	return await _run(cue, cap, {})
+
+
+func decide_control(request: Dictionary, cap := "auto") -> Dictionary:
+	return await _decide_control(request, cap, true)
+
+
+func check_control(request: Dictionary, plan: Dictionary, cap: String) -> Dictionary:
+	return await preload("res://addons/gamecue_ai/control_checks.gd").run(self, request, plan, cap)
+
+
+func _decide_control(request: Dictionary, cap: String, publish: bool) -> Dictionary:
+	var cue := Requests.control_cue(request)
+	if cue.is_empty() or Rules.tier_limit(tier, cap) < 0:
+		return {}
+	var snapshot := request.duplicate(true)
+	snapshot.revision = int(snapshot.get("revision", 0))
+	var decision: Dictionary
+	if Requests.should_halt(snapshot):
+		decision = Rules.result(cue, cue.fallback, "halted")
+	else:
+		decision = await _run(cue, cap, snapshot)
+	if decision.is_empty():
+		return {}
+	var reply := Requests.control_reply(snapshot, decision)
+	if publish:
+		control_ready.emit(reply.duplicate(true))
+	return reply
+
+
+func _run(cue: Dictionary, cap: String, control: Dictionary) -> Dictionary:
 	var limit := Rules.tier_limit(tier, cap)
 	if not Rules.valid_cue(cue) or limit < 0:
 		return {}
@@ -140,14 +187,15 @@ func run_cue(cue: Dictionary, cap := "auto") -> Dictionary:
 	if limit == 0:
 		reply = Rules.result(snapshot, snapshot.fallback, "offline")
 	elif _port > 0:
-		reply = await _bridge(snapshot, limit)
+		reply = await _bridge(snapshot, limit, control)
 	else:
-		reply = await _local(snapshot, limit, started)
+		reply = await _local(snapshot, limit, started, not control.is_empty())
 	_active = null
 	_busy = false
 	if not reply.is_empty():
 		reply.elapsedMs = Time.get_ticks_msec() - started
-		reply_ready.emit(reply.duplicate(true))
+		if control.is_empty():
+			reply_ready.emit(reply.duplicate(true))
 	return reply
 
 
@@ -156,17 +204,159 @@ func cancel_current() -> void:
 		_active.fail("cancelled")
 
 
+## Query only visible journal entries, recipes, map markers or items.
+func search(request: Dictionary, cap := "auto") -> Dictionary:
+	var limit := Rules.tier_limit(tier, cap)
+	if limit < 0 or not Requests.valid_search(request):
+		return {}
+	var snapshot := request.duplicate(true)
+	snapshot.limit = int(snapshot.get("limit", 3))
+	var started := Time.get_ticks_msec()
+	var reply: Dictionary
+	if limit == 0 or (_port == 0 and not _embedder.is_valid()):
+		reply = Requests.search_reply(snapshot, "offline")
+	elif _busy:
+		reply = Requests.search_reply(snapshot, "busy")
+	elif not is_inside_tree():
+		reply = Requests.search_reply(snapshot, "unavailable")
+	else:
+		_busy = true
+		if _port > 0:
+			var op := Pending.new()
+			_active = op
+			await _post(op, "search", snapshot, limit, timeout_ms)
+			reply = _search_response(snapshot, op)
+		else:
+			var texts := PackedStringArray([snapshot.input])
+			var length := Rules.units(snapshot.input)
+			for entry in snapshot.entries:
+				texts.append(entry.label)
+				length += Rules.units(entry.label)
+			if length > max_input_chars:
+				reply = Requests.search_reply(snapshot, "promptTooLong")
+			else:
+				var op := await _invoke(_embedder, texts, timeout_ms, "intent")
+				if op.reason.is_empty():
+					reply = Requests.ranked(snapshot, op.value, min_similarity)
+				elif op.reason != "cancelled":
+					reply = Requests.search_reply(snapshot, op.reason)
+		_active = null
+		_busy = false
+	if not reply.is_empty():
+		reply.elapsedMs = Time.get_ticks_msec() - started
+		search_ready.emit(reply.duplicate(true))
+	return reply
+
+
+func _search_response(request: Dictionary, op: Pending) -> Dictionary:
+	if not op.reason.is_empty():
+		return {} if op.reason == "cancelled" else Requests.search_reply(request, op.reason)
+	var body: Variant = op.value
+	if body is Dictionary and body.get("id") == request.id:
+		if body.get("tier") == "offline" and body.get("reason") in ["offline", "busy", "lowConfidence", "promptTooLong", "timeout", "backendError"]:
+			return Requests.search_reply(request, body.reason)
+		var ids: Variant = body.get("matches")
+		if body.get("source") == "model" and body.get("tier") == "intent" and body.get("reason") == "ok" and ids is Array and not ids.is_empty() and ids.size() <= request.limit:
+			var seen := {}
+			for id in ids:
+				if not id is String or seen.has(id) or not Rules.has_id(request.entries, id):
+					return Requests.search_reply(request, "invalidOutput")
+				seen[id] = true
+			return Requests.search_reply(request, "ok", ids)
+	return Requests.search_reply(request, "invalidOutput")
+
+
+## These local adapters are independent from the installed chat/embedding bundle.
+func configure_media(images := Callable(), videos := Callable()) -> bool:
+	if _media != null:
+		return false
+	_images = images
+	_videos = videos
+	return true
+
+
+func cancel_media() -> void:
+	if _media != null:
+		_media.fail("cancelled")
+
+
+## Providers call deliver(asset_id) once, or deliver(null) when cancellation has drained.
+func generate_media(request: Dictionary, cap := "auto") -> Dictionary:
+	var limit := Rules.tier_limit(tier, cap)
+	if limit < 0 or not Requests.valid_media(request) or media_timeout_ms < 1 or media_timeout_ms > 120000:
+		return {}
+	var snapshot := request.duplicate(true)
+	for key in ["seed", "fps", "frames", "width", "height"]:
+		snapshot[key] = int(snapshot.get(key, 0))
+	var provider := _images if snapshot.kind == "image" else _videos
+	var started := Time.get_ticks_msec()
+	var reply: Dictionary
+	if limit < 2 or (not provider.is_valid() and _port == 0):
+		reply = Requests.media_reply(snapshot, "offline")
+	elif _media != null:
+		reply = Requests.media_reply(snapshot, "busy")
+	elif not is_inside_tree():
+		reply = Requests.media_reply(snapshot, "unavailable")
+	else:
+		var op := Pending.new()
+		_media = op
+		if provider.is_valid():
+			var query := snapshot.duplicate(true)
+			query.erase("fallbackAssetId")
+			var window := media_timeout_ms
+			var timer := get_tree().create_timer(window / 1000.0, true, false, true)
+			timer.timeout.connect(op.fail.bind("timeout"), CONNECT_ONE_SHOT)
+			op.drained.connect(_finish_media, CONNECT_ONE_SHOT)
+			provider.call(query, _deliver.bind(op))
+			if not op.ended:
+				await op.done
+			if op.reason.is_empty() and Time.get_ticks_msec() - started >= window:
+				op.reason = "timeout"
+			if op.reason in ["timeout", "cancelled"]:
+				media_cancelled.emit(snapshot.id)
+			if op.reason.is_empty():
+				op.reason = "ok" if Requests.asset_id(op.value) else "invalidOutput"
+			reply = Requests.media_reply(snapshot, op.reason, op.value)
+		else:
+			await _post(op, "media", snapshot, limit, media_timeout_ms)
+			_media = null
+			reply = _media_response(snapshot, op)
+		if op.reason == "cancelled":
+			return {}
+	reply.elapsedMs = Time.get_ticks_msec() - started
+	media_ready.emit(reply.duplicate(true))
+	return reply
+
+
+func _finish_media(op: Pending) -> void:
+	if _media == op:
+		_media = null
+
+
+func _media_response(request: Dictionary, op: Pending) -> Dictionary:
+	if not op.reason.is_empty():
+		return Requests.media_reply(request, op.reason)
+	var body: Variant = op.value
+	if body is Dictionary and body.get("id") == request.id and body.get("kind") == request.kind:
+		if body.get("tier") == "offline" and body.get("reason") in ["offline", "busy", "timeout", "backendError", "invalidOutput"]:
+			return Requests.media_reply(request, body.reason)
+		if body.get("tier") == "generate" and body.get("source") == "model" and body.get("reason") == "ok" and Requests.asset_id(body.get("assetId")):
+			return Requests.media_reply(request, "ok", body.assetId)
+	return Requests.media_reply(request, "invalidOutput")
+
+
 func _exit_tree() -> void:
 	cancel_current()
+	cancel_media()
 	if _bundle != null:
 		_bundle.close()
 		_bundle = null
 
 
-func _local(cue: Dictionary, limit: int, started: int) -> Dictionary:
+func _local(cue: Dictionary, limit: int, started: int, control: bool) -> Dictionary:
 	var intent: bool = cue.kind == "intent"
 	var choice: bool = cue.kind == "choice"
-	var routes: Variant = cue.get("options" if intent else "routes")
+	var routes: Variant = cue.get("options" if intent or control else "routes")
 	var can_match: bool = _embedder.is_valid() and routes is Array and not routes.is_empty() and cue.get("input") != null and not cue.input.strip_edges().is_empty()
 	var failure := ""
 	if limit == 2 and not intent and _generator.is_valid():
@@ -215,7 +405,7 @@ func _local(cue: Dictionary, limit: int, started: int) -> Dictionary:
 	var reply: Dictionary
 	if matched.reason != "ok":
 		reply = Rules.result(cue, cue.fallback, matched.reason)
-	elif intent:
+	elif intent or control:
 		reply = Rules.result(cue, matched.item.id, "ok", "intent")
 	else:
 		reply = Rules.result(cue, matched.item.text, "ok", "intent")
@@ -230,7 +420,7 @@ func _invoke(provider: Callable, input: Variant, window: int, kind: String) -> P
 	var started := Time.get_ticks_msec()
 	var timer := get_tree().create_timer(window / 1000.0, true, false, true)
 	timer.timeout.connect(op.fail.bind("timeout"), CONNECT_ONE_SHOT)
-	provider.call(input, op.deliver)
+	provider.call(input, _deliver.bind(op))
 	if not op.ended:
 		await op.done
 	if op.reason.is_empty() and Time.get_ticks_msec() - started >= window:
@@ -240,13 +430,11 @@ func _invoke(provider: Callable, input: Variant, window: int, kind: String) -> P
 	return op
 
 
-func _bridge(cue: Dictionary, limit: int) -> Dictionary:
-	var op := Pending.new()
-	_active = op
+func _post(op: Pending, path: String, payload: Dictionary, limit: int, window: int) -> void:
 	var http := HTTPRequest.new()
 	http.max_redirects = 0
 	http.body_size_limit = 8192
-	http.timeout = timeout_ms / 1000.0 + 0.5
+	http.timeout = window / 1000.0 + 0.5
 	add_child(http)
 	http.request_completed.connect(func(status: int, code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
 		if status == HTTPRequest.RESULT_SUCCESS and code == 200:
@@ -257,8 +445,8 @@ func _bridge(cue: Dictionary, limit: int) -> Dictionary:
 	var headers := PackedStringArray(["Content-Type: application/json", "X-GameCue-Tier: " + Rules.TIERS[limit]])
 	if not _token.is_empty():
 		headers.append("Authorization: Bearer " + _token)
-	var url := "http://127.0.0.1:%d/v1/run" % _port
-	if http.request(url, headers, HTTPClient.METHOD_POST, JSON.stringify(cue)) != OK:
+	var url := "http://127.0.0.1:%d/v1/%s" % [_port, path]
+	if http.request(url, headers, HTTPClient.METHOD_POST, JSON.stringify(payload)) != OK:
 		op.fail("unavailable")
 	if not op.ended:
 		# Loopback handshakes should be quick. Do not shorten a connected model's deadline.
@@ -273,6 +461,15 @@ func _bridge(cue: Dictionary, limit: int) -> Dictionary:
 	if op.reason in ["cancelled", "unavailable"]:
 		http.cancel_request()
 	http.queue_free()
+
+
+func _bridge(cue: Dictionary, limit: int, control: Dictionary) -> Dictionary:
+	var op := Pending.new()
+	_active = op
+	if control.is_empty():
+		await _post(op, "run", cue, limit, timeout_ms)
+	else:
+		await _post(op, "control", control, limit, timeout_ms)
 	if op.reason == "cancelled":
 		return {}
 	if not op.reason.is_empty():
@@ -282,6 +479,8 @@ func _bridge(cue: Dictionary, limit: int) -> Dictionary:
 		return Rules.result(cue, cue.fallback, "invalidOutput")
 	if Rules.TIERS.find(reply.tier) > limit:
 		return Rules.result(cue, cue.fallback, "invalidOutput")
+	if not control.is_empty() and (reply.get("actorId") != control.actorId or reply.get("revision") != control.get("revision", 0)):
+		return Rules.result(cue, cue.fallback, "invalidOutput")
 	if reply.tier == "offline":
 		var fallback := Rules.result(cue, cue.fallback, str(reply.get("reason", "offline")))
 		fallback.generationFailure = reply.get("generationFailure")
@@ -290,6 +489,10 @@ func _bridge(cue: Dictionary, limit: int) -> Dictionary:
 		return Rules.result(cue, cue.fallback, "invalidOutput")
 	if cue.kind in ["choice", "intent"]:
 		if Rules.has_id(cue.options, reply.get("choiceId")) and reply.get("text") == null:
+			if not control.is_empty():
+				var safe := Rules.result(cue, reply.choiceId, "ok", reply.tier)
+				safe.generationFailure = reply.get("generationFailure")
+				return safe
 			return reply
 	elif reply.tier == "intent":
 		if cue.get("routes") is Array:

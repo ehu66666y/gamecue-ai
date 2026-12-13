@@ -1,0 +1,12 @@
+{
+  "id": "ferry.loop",
+  "kind": "video",
+  "prompt": "A lantern sways gently while ripples cross the river",
+  "inputAssetId": "postcard.dusk",
+  "width": 512,
+  "height": 320,
+  "frames": 48,
+  "fps": 12,
+  "seed": 42,
+  "fallbackAssetId": "loop.dusk"
+}

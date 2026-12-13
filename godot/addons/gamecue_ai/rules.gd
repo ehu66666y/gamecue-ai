@@ -96,7 +96,7 @@ static func result(cue: Dictionary, value: String, reason: String, tier := "offl
 	}
 
 
-static func match_vectors(rows: Variant, items: Array, minimum: float, margin: float) -> Dictionary:
+static func score_vectors(rows: Variant, items: Array) -> Dictionary:
 	if not rows is Array or rows.size() != items.size() + 1:
 		return {"reason": "backendError"}
 	var vectors: Array[PackedFloat64Array] = []
@@ -117,13 +117,24 @@ static func match_vectors(rows: Variant, items: Array, minimum: float, margin: f
 		for j in normalized.size():
 			normalized[j] /= norm
 		vectors.append(normalized)
-	var highest := -INF
-	var second := -INF
-	var winner := 0
+	var scores := PackedFloat64Array()
 	for i in items.size():
 		var score := 0.0
 		for j in vectors[0].size():
 			score += vectors[0][j] * vectors[i + 1][j]
+		scores.append(score)
+	return {"reason": "ok", "scores": scores}
+
+
+static func match_vectors(rows: Variant, items: Array, minimum: float, margin: float) -> Dictionary:
+	var result := score_vectors(rows, items)
+	if result.reason != "ok":
+		return result
+	var highest := -INF
+	var second := -INF
+	var winner := 0
+	for i in items.size():
+		var score: float = result.scores[i]
 		if score > highest:
 			second = highest
 			highest = score

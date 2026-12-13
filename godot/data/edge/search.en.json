@@ -1,0 +1,27 @@
+{
+  "id": "bag.find",
+  "input": "Something to keep the rain off",
+  "limit": 2,
+  "entries": [
+    {
+      "id": "umbrella",
+      "label": "Oilpaper umbrella · Rain cover"
+    },
+    {
+      "id": "lamp",
+      "label": "Lantern · Light after dark"
+    },
+    {
+      "id": "ticket",
+      "label": "Ferry ticket · River crossing"
+    },
+    {
+      "id": "tea",
+      "label": "Hot tea · Warmth and thirst"
+    },
+    {
+      "id": "map",
+      "label": "Valley map · Paths and villages"
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # GameCue AI 的命名与同类项目调研
 
+游戏本地 AI 的最新专项调研见[同类项目与取舍](ALTERNATIVES.md)，包含竞品能力、实际验证方式和 GameCue 的差异。下文保留早期命名调研。
+
 **建议仓库名为 `gamecue-ai`，展示名为 GameCue AI。** “Cue” 在剧本里表示给表演者的提示。在游戏里，一次过场结束、一个问题或一条任务线索都能触发一个 cue。这个名字适用于对白、提示、回顾和意图识别。保留原有的 `LSM.GameAI` 命名空间与 `com.lsm.gameai` 包 ID，已有工程无需批量改引用。
 
 Suggested GitHub description — **Bundle small local AI models with games for offline NPC dialogue, intent matching and authored fallbacks. Godot and C# / Unity.**

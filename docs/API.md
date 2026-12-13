@@ -1,5 +1,11 @@
 # 游戏接口 v1
 
+**0.3.0** · [English and Chinese examples / 中英文接口示例](CONTROL-MEDIA.md) · [Command checks / 口令验收](COMMAND-CHECKS.md)
+
+`POST /v1/control` returns an authored action for a character revision. `POST /v1/search` ranks visible item IDs. `POST /v1/media` returns an asset key from an optional local adapter. All use the same loopback guards, JSON limits, optional bearer token and tier header as `/v1/run`.
+
+`/v1/control` 返回带角色版本的动作，`halted` 表示在调用模型前命中停步词。`/v1/search` 返回可见条目 ID，失败时 `literal` 表示按名称子串查找。`/v1/media` 返回游戏素材键。三者复用 `/v1/run` 的请求保护，均直接提交一个请求对象。
+
 [OpenAPI 3.1 定义](openapi.json)包含请求、响应和内容包结构。C#、Unity 的同名字段与 HTTP JSON 通用。根对象始终是一个游戏事件。只有离线内容文件会使用 `{"cues":[...]}` 包住多个事件。
 
 ## 每次触发只传当前任务所需的信息
@@ -70,7 +76,7 @@ C# 用 `RunWithTierAsync(cue, DeploymentTier.Intent, token)`，Godot 用 `await 
 
 默认地址为 `http://127.0.0.1:19771`。端口可由启动参数配置。服务只绑定 IPv4 回环，Host 必须是对应的 `127.0.0.1:端口`。浏览器带有 Origin 或 Sec-Fetch-Site 的请求会被拒绝。该服务面向原生客户端，网页游戏应由宿主进程转发或使用内嵌推理。
 
-- `GET /v1/health` 返回 `version`、`mode`、`tier`、`profile`、`chatConfigured`、`embeddingConfigured` 和 `upstreamChecked: false`。它只确认接口服务存活，模型是否可用要实际发送一次事件。
+- `GET /v1/health` 返回 `version`、`mode`、`tier`、`profile`、`chatConfigured`、`embeddingConfigured`、`mediaConfigured` 和 `upstreamChecked: false`。`tier` 反映文本与向量能力，媒体端口单独标记。只确认接口服务存活，模型是否可用要实际发送一次事件。
 - `POST /v1/run` 使用 UTF-8 和 `Content-Type: application/json`，请求体至多 32 KiB。一个请求只能提交一个事件。
 - 如为进程配置了 `GAMEAI_TOKEN`，两个端点都要使用 `Authorization: Bearer <token>`。值为 16–256 位无空格的可打印 ASCII。未配置时，同一台机器上的原生程序可以调用接口。共享电脑建议启用并由启动器传入随机值。
 

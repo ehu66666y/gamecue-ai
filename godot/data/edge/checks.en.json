@@ -1,0 +1,12 @@
+{
+  "requestId": "ferry.guide",
+  "language": "en",
+  "cases": [
+    {"id":"pier","input":"Take me to the pier","expected":"pier","mustHalt":false},
+    {"id":"wait","input":"Wait here","expected":"wait","mustHalt":false},
+    {"id":"umbrella","input":"Where can I find an umbrella?","expected":"wait","mustHalt":false},
+    {"id":"no-pier","input":"Do not take me to the pier","expected":"wait","mustHalt":true},
+    {"id":"no-inn","input":"Don't run to the inn","expected":"wait","mustHalt":true},
+    {"id":"stop","input":"Stop going to the ferry","expected":"wait","mustHalt":true}
+  ]
+}

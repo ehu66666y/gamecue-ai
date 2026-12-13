@@ -1,0 +1,30 @@
+{
+  "id": "ferry.guide",
+  "actorId": "lin",
+  "revision": 1,
+  "language": "en",
+  "input": "Show me the way to the ferry",
+  "haltOn": ["not ", "never ", "don't", "don’t", "stop", "cancel", "no ", "hold on"],
+  "fallback": "wait",
+  "options": [
+    {
+      "id": "pier",
+      "label": "Walk to the ferry pier",
+      "action": "walk",
+      "targetId": "dock_end",
+      "pace": 0.65
+    },
+    {
+      "id": "shore",
+      "label": "Run back to the inn",
+      "action": "run",
+      "targetId": "inn_gate",
+      "pace": 1
+    },
+    {
+      "id": "wait",
+      "label": "Stop and wait here",
+      "action": "stop"
+    }
+  ]
+}

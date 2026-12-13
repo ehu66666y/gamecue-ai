@@ -1,16 +1,16 @@
 {
   "name": "com.lsm.gameai",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "displayName": "GameCue AI",
-  "description": "Local game inference contracts, authored cues and bounded asynchronous execution. Portions developed with AI assistance.",
+  "description": "Offline dialogue, NPC control, semantic search and local image/video adapters. Portions developed with AI assistance.",
   "unity": "2021.3",
   "author": { "name": "LSM" },
   "license": "Apache-2.0",
-  "keywords": ["npc", "local", "inference", "dialogue"],
+  "keywords": ["npc", "local", "inference", "dialogue", "movement", "search", "media"],
   "samples": [
     {
       "displayName": "Harbor cues",
-      "description": "Offline dialogue, short reactions, hints, decisions and recaps.",
+      "description": "Offline dialogue, hints, decisions, recaps and a NavMesh guide motor.",
       "path": "Samples~/Harbor"
     },
     {

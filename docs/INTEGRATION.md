@@ -1,5 +1,7 @@
 # 把接口接进游戏
 
+[Control, search, image and video / 角色、检索、图片与视频](CONTROL-MEDIA.md) · [Check a replacement model / 更换模型后复测](COMMAND-CHECKS.md) · [On-device guide / 单机端侧清单](ON-DEVICE.md)
+
 给玩家交付时，优先使用游戏进程内加载。源码仓库的 `docs/BUNDLING.md` 说明 Godot 直接打包、Unity 启动接口与平台差异。以下内容用于开发机调试、内容制作和跨语言接入。手机里的 127.0.0.1 指手机自己，不能指向开发电脑。
 
 `play` 与桥接服务默认 `--tier auto`，只启用明确指定的模型。`--tier offline` 忽略推理后端，`--tier intent` 默认使用 `game-intent`（8081），`--tier generate` 另启用 `game-chat`（8080）。用 `--model`、`--embed-model`、`--upstream-port`、`--embed-port` 替换别名和端口。这些命令不会代为启动模型服务。

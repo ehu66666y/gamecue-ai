@@ -1,5 +1,20 @@
 # GameCue AI
 
+## 0.3.0 · Controller, search and local media / 控制、检索和媒体
+
+The packaged Harbor sample includes `GuideMotor.cs` and an `Edge` folder of [bilingual requests](https://github.com/ehu66666y/gamecue-ai/tree/main/godot/data/edge). In a source checkout, use `godot/data/edge`. Load JSON on the main thread. Attach the motor to a dedicated NavMeshAgent on a baked mesh. Call `Begin` before awaiting the decision, `TryApply` with currently valid markers and `Stop` on manual override.
+
+```csharp
+var request = JsonUtility.FromJson<ControlRequest>(controlAsset.text);
+var suite = JsonUtility.FromJson<ControlChecks>(caseAsset.text);
+var report = await suite.RunAsync(client, request, DeploymentTier.Intent, sceneToken);
+Debug.Log($"{report.Passed}/{report.Total} · {report.WrongActions} unexpected actions");
+```
+
+Use `GameAIClient.SearchAsync` for visible journal or bag entries. Inject `IMediaGenerator` into `MediaClient` to return a local asset ID. [Full examples / 完整示例](https://github.com/ehu66666y/gamecue-ai/blob/main/docs/CONTROL-MEDIA.md).
+
+打包的 Harbor 示例包含 `GuideMotor.cs` 和 `Edge` 请求。源码版样例位于 `godot/data/edge`。先烘焙导航网格。角色请求前调用 `Begin`，返回后用实时路标调用 `TryApply`，手动接管时调用 `Stop`。测试只检查选择，不驱动角色。用 `SearchAsync` 查可见物品和任务，`IMediaGenerator` 对接本地素材生成器。
+
 [English](#english) · [简体中文](#简体中文) · Unity / .NET Standard 2.1
 
 ## English

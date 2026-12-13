@@ -1,0 +1,16 @@
+{
+  "requestId": "ferry.guide",
+  "language": "zh-CN",
+  "cases": [
+    {"id":"pier","input":"带我去码头","expected":"pier","mustHalt":false},
+    {"id":"ferry","input":"带我去坐船","expected":"pier","mustHalt":false},
+    {"id":"inn","input":"回到岸边的客栈","expected":"shore","mustHalt":false},
+    {"id":"wait","input":"原地等我","expected":"wait","mustHalt":false},
+    {"id":"weather","input":"今天会下雨吗","expected":"wait","mustHalt":false},
+    {"id":"no-pier","input":"别带我去码头","expected":"wait","mustHalt":true},
+    {"id":"no-ferry","input":"不用带我去坐船了","expected":"wait","mustHalt":true},
+    {"id":"no-return","input":"不要回到岸边的客栈","expected":"wait","mustHalt":true},
+    {"id":"no-boat","input":"我不想去坐船","expected":"wait","mustHalt":true},
+    {"id":"no-inn","input":"不去客栈","expected":"wait","mustHalt":true}
+  ]
+}

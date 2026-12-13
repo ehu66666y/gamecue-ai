@@ -1,5 +1,13 @@
 # 更新记录
 
+## 0.3.0 · Unreleased / 开发版
+
+- NPC control with a game-owned action table, revision checks, immediate stop phrases and bilingual regression cases. 角色控制加入允许动作表、过期检查、停步词和中英文发版测试。
+- Ranked search for visible items, quests and journal entries, with literal fallback. 背包、任务和日志支持向量检索及关键词保底。
+- Godot Guide and Bag modes, Unity NavMesh example and seven localized event samples. 渡口新增带路和行囊，另有 Unity 导航组件与七组双语事件。
+- Optional image and video adapters with independent cancellation, deadlines and authored assets. 图像与短视频接口使用独立并发槽和预置素材，不含生成模型。
+- New v1 bridge routes, CLI commands, OpenAPI schemas and an on-device use case guide. 新增本机接口、工具命令、协议和 72 项端侧应用清单。
+
 ## 0.2.1 · 2026-12-13
 
 - LSM 选择 Apache-2.0 作为 GameCue AI 原创代码、示例和文档的许可。附上完整 LICENSE 和 NOTICE，保留作者与 AI 辅助声明。

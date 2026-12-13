@@ -32,14 +32,19 @@ def checked_files(root):
 def package_unity(target):
     with target.open("wb") as output, gzip.GzipFile(fileobj=output, mode="wb", mtime=0) as gz:
         with tarfile.open(fileobj=gz, mode="w", format=tarfile.USTAR_FORMAT) as archive:
-            for path in checked_files(PACK):
-                entry = tarfile.TarInfo("package/" + path.relative_to(PACK).as_posix())
+            examples = GODOT / "data/edge"
+            for path in [*checked_files(PACK), *checked_files(examples)]:
+                relative = (path.relative_to(PACK).as_posix() if path.is_relative_to(PACK)
+                            else "Samples~/Harbor/Edge/" + path.relative_to(examples).as_posix())
+                entry = tarfile.TarInfo("package/" + relative)
                 data = path.read_bytes()
                 entry.size = len(data)
                 entry.mode = 0o644
                 archive.addfile(entry, io.BytesIO(data))
     with tarfile.open(target) as archive:
         for name in ("package.json", "Runtime/GameAIClient.cs", "Runtime/GameBundle.cs", "Samples~/Harbor/harbor.json",
+                     "Runtime/Search.cs", "Runtime/Control.cs", "Runtime/ControlChecks.cs", "Runtime/Media.cs", "Samples~/Harbor/GuideMotor.cs",
+                     "Samples~/Harbor/Edge/control.json", "Samples~/Harbor/Edge/checks.en.json",
                      "LICENSE.md", "NOTICE.md", "Samples~/LLMUnity/LLMUnityModel.cs"):
             archive.getmember("package/" + name)
 
@@ -57,7 +62,7 @@ def package_godot(target, demo):
                 raise ValueError(f"Unexpected Godot asset: {path}")
             name = path.relative_to(GODOT).as_posix()
             if not demo and folder == "data":
-                name = "gamecue_examples/" + path.name
+                name = "gamecue_examples/" + path.relative_to(GODOT / "data").as_posix()
             files[name] = path
     if demo:
         files["project.godot"] = GODOT / "project.godot"
@@ -72,11 +77,14 @@ def package_godot(target, demo):
     with zipfile.ZipFile(target) as archive:
         if archive.testzip() is not None:
             raise RuntimeError("Godot archive failed its CRC check.")
-        for name in ("plugin.cfg", "client.gd", "rules.gd", "bundle.gd", "LICENSE.md", "NOTICE.md", "README.md"):
+        for name in ("plugin.cfg", "client.gd", "rules.gd", "requests.gd", "control_checks.gd", "bundle.gd", "LICENSE.md", "NOTICE.md", "README.md"):
             archive.getinfo("addons/gamecue_ai/" + name)
         archive.getinfo(("data/" if demo else "gamecue_examples/") + "ferry.en.json")
+        for sample in ("control", "checks", "image", "video", "search", "gameplay"):
+            archive.getinfo(("data/" if demo else "gamecue_examples/") + "edge/" + sample + ".json")
         if demo:
             archive.getinfo("demo/ferry.tscn")
+            archive.getinfo("demo/guide.gd")
 
 
 def package_tools(target, work):
@@ -93,7 +101,11 @@ def package_tools(target, work):
 
         for path in checked_files(work):
             write(path, path.relative_to(work).as_posix())
+        for path in checked_files(GODOT / "data/edge"):
+            write(path, path.relative_to(ROOT).as_posix())
         for name in ("LICENSE", "NOTICE", "AUTHORS.md", "docs/API.md", "docs/MODELS.md", "docs/INTEGRATION.md",
+                     "docs/ON-DEVICE.md", "docs/CONTROL-MEDIA.md", "docs/COMMAND-CHECKS.md", "docs/VERIFICATION.md",
+                     "CONTRIBUTING.md", "docs/BUNDLING.md",
                      "docs/openapi.json", "examples/godot/game_ai.gd", "examples/python/game_ai.py",
                      "examples/pocket/intent.json", "examples/pocket/lines.json",
                      "godot/data/ferry.json", "godot/data/ferry.en.json",
@@ -115,6 +127,9 @@ def package_tools(target, work):
     subprocess.run(["dotnet", "cli/GameAI.Cli.dll", "validate",
                     "packages/com.lsm.gameai/Samples~/Harbor/harbor.json"],
                    cwd=work / "smoke", check=True)
+    for suffix in ("", ".en"):
+        subprocess.run(["dotnet", "cli/GameAI.Cli.dll", "check-control", f"godot/data/edge/control{suffix}.json",
+                        f"godot/data/edge/checks{suffix}.json", "--tier", "offline"], cwd=work / "smoke", check=True)
 
 
 def main():
