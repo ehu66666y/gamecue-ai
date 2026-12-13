@@ -1,0 +1,51 @@
+{
+  "source": "ae73d7b79e8ba626101964025688d4329fd8cb04",
+  "cpu": "AMD Ryzen 9 9950X3D2",
+  "os": "Windows-10-10.0.26200-SP0",
+  "architecture": "AMD64",
+  "pairs": 12,
+  "variants": {
+    "offline": {
+      "zipBytes": 37971958,
+      "zipSha256": "a767839dba8d2bc1781b02ad625620b0bfc43d75b90f9e002619c99c3020d7d7",
+      "exeSha256": "13245437331199494a577cad75fd5226a8bf1b657df4c253f386b09ea2553036"
+    },
+    "intent": {
+      "zipBytes": 73469504,
+      "zipSha256": "b74480b0d9c23912f7ea000865c90137eec30aab0353b0a36ac3f0b1c41657a5",
+      "exeSha256": "116a7b6736fd6c28da0c2e995bbf6190c6aea3a6f3e4e5b495140602e6d88817",
+      "manifest": {
+        "version": 1,
+        "runtime": "llama.cpp",
+        "storage": "packed",
+        "threads": 4,
+        "intent": {
+          "file": "intent.gguf",
+          "sha256": "5a88d266870fbd27c6f329df60de80e2d4cf3bbd5e6f080bd5c1b2e5abb12039",
+          "bytes": 26472640
+        }
+      }
+    },
+    "generate": {
+      "zipBytes": 551058447,
+      "zipSha256": "d74c72daf41e9d547de2dcf79a737504078f5b155dac1eff7127d41a54a0bccc",
+      "exeSha256": "91a6e9995f3ffc4b3b9d37c4129fcee2abf4eb572840078d2cbb143efbb09c06",
+      "manifest": {
+        "version": 1,
+        "runtime": "llama.cpp",
+        "storage": "packed",
+        "threads": 4,
+        "intent": {
+          "file": "intent.gguf",
+          "sha256": "5a88d266870fbd27c6f329df60de80e2d4cf3bbd5e6f080bd5c1b2e5abb12039",
+          "bytes": 26472640
+        },
+        "generate": {
+          "file": "generate.gguf",
+          "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+          "bytes": 491400032
+        }
+      }
+    }
+  }
+}
