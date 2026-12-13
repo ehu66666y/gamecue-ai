@@ -91,13 +91,16 @@ class PackageTests(unittest.TestCase):
                 self.assertTrue((options["cwd"] / "project.godot").is_file())
                 self.assertTrue(Path(options["env"]["APPDATA"]).is_relative_to(self.out))
             report = 'GAMECUE_SPECIALISTS {"ok":true,"checks":[[[1,2]],[[1,2]]]}'
+            if "--check-cabin" in cmd:
+                report = 'GAMECUE_HOUSE {"ok":true,"model":[[true,"clarify",100],[true,"clarify",120]]}'
             return subprocess.CompletedProcess(cmd, 0, report, "")
 
         with patch.object(subprocess, "run", side_effect=simulate) as calls, patch("builtins.print"):
             self.publish()
-        self.assertEqual(calls.call_count, 4)
+        self.assertEqual(calls.call_count, 5)
         self.assertIn("--editor", calls.call_args_list[2].args[0])
-        self.assertIn("--check-specialists", calls.call_args_list[3].args[0])
+        self.assertIn("--check-cabin", calls.call_args_list[3].args[0])
+        self.assertIn("--check-specialists", calls.call_args_list[4].args[0])
         self.assertEqual(len(list(self.out.iterdir())), 2)
         for path in self.out.glob("*.zip"):
             with zipfile.ZipFile(path) as archive:
@@ -152,8 +155,15 @@ class PackageTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Bundle"):
             release.collect(self.player, self.kit)
 
+    def test_missing_cabin_checks_cannot_publish(self):
+        with patch.object(subprocess, "run", return_value=subprocess.CompletedProcess([], 0, "", "")):
+            with self.assertRaisesRegex(RuntimeError, "Missing Rain House"):
+                self.publish()
+        self.assertEqual(list(self.out.iterdir()), [])
+
     def test_incomplete_godot_report_cannot_publish(self):
-        report = 'GAMECUE_SPECIALISTS {"ok":true,"checks":[[[1,2]]]}'
+        report = ('GAMECUE_HOUSE {"ok":true,"model":[[true,"clarify",100],[true,"clarify",120]]}\n'
+                  'GAMECUE_SPECIALISTS {"ok":true,"checks":[[[1,2]]]}')
         with patch.object(subprocess, "run", return_value=subprocess.CompletedProcess([], 0, report, "")):
             with self.assertRaisesRegex(RuntimeError, "bilingual checks"):
                 self.publish()

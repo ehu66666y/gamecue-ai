@@ -24,7 +24,7 @@ def verify(engine, project):
                 or (marker and marker not in proc.stdout)):
             raise RuntimeError("\n".join(lines[-24:]))
         if marker:
-            print(next(text for text in lines if marker in text))
+            print(next(text for text in lines if marker in text)[:95])
 
     # Simulate adding the plugin to a new game. Do this only in the disposable copy.
     config = project / "project.godot"
@@ -34,6 +34,9 @@ def verify(engine, project):
     if config.read_text("utf-8").count(entry_line) != 1:
         raise RuntimeError("The addon must register its autoload in a fresh project.")
     run("--quit-after", "5", marker="")
+    run("--", "--check-cabin", marker='GAMECUE_HOUSE {"languages":2,"model":[],"ok":true}')
+    env["GAMECUE_CABIN_CASES"] = str(ROOT / "benchmarks/cabin-inputs.json")
+    run("--script", "res://tests/interactions.gd", marker="GAMECUE_CABIN ")
     entry = ["--script", "res://tests/check.gd"]
     run(*entry)
     edge = ["--script", "res://tests/edge.gd"]

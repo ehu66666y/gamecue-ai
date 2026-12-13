@@ -12,7 +12,7 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.4.0"
+VERSION = "0.5.0"
 OUT = ROOT / "dist" / VERSION
 TRAINING = ROOT / "benchmarks/results/2026-12-13-specialists/training.json"
 ADDON = "addons/gamecue_ai/"
@@ -26,13 +26,14 @@ NOTICES = {"LICENSE", "NOTICE", "AUTHORS.md", "Godot-LICENSE.txt", "Godot-COPYRI
            "ggml-LICENSE.txt", "llama.cpp-LICENSE.txt", "OpenMP.txt", "THIRD-PARTY.md",
            "model-manifest.json", "Models/BGE-LICENSE.txt", "Models/Models.txt", "Models/sources.json"}
 PLAY = "Play - 开始游戏.txt"
-PLAYER_GUIDE = f"""# 北湾渡口 · North Bay Ferry | GameCue AI {VERSION} · Windows x64
+PLAYER_GUIDE = f"""# 雨夜小屋和北湾渡口 · Rain House and North Bay Ferry | GameCue AI {VERSION} · Windows x64
 
-解压整个文件夹，双击 `GameCueAI.exe`。等模型就绪后，问阿岑“过河多少钱？”。
+解压整个文件夹，双击 `GameCueAI.exe`。在小屋选“递给我一把伞”，点击红伞、锁柜，再确认。点击“去渡口”。等模型就绪后，问阿岑“过河多少钱？”。
 切到“带路”，输入“领路到码头”先看小林的建议。点“走到码头”才会移动，点“立即停下”可随时打断。
 本版包含中英文 BGE 向量模型和问答、带路分类器，在本机选择预写台词和目的地。包内没有生成式模型。
 
 Extract the entire folder and launch `GameCueAI.exe`. Select English at the top right.
+Try “Bring an umbrella”, pick red, lock the case and confirm. Open Ferry.
 Once ready, ask “How much is the fare?”. In Guide, type “Walk toward the ferry” for a preview.
 Click “Walk to the pier” to move or “Stop” to interrupt. This offline build uses two BGE encoders
 and trained classifiers to choose authored lines and destinations. No generative model is included.
@@ -115,14 +116,15 @@ def check_fit(files, sources):
 
 def guide():
     code = (ROOT / "docs/GODOT-QUICKSTART.md").read_text("utf-8").split("```gdscript\n")[1].split("\n```")[0]
-    return f"""# 北湾渡口 · North Bay Ferry | GameCue AI {VERSION}
+    return f"""# 雨夜小屋和北湾渡口 · Rain House and North Bay Ferry | GameCue AI {VERSION}
 
 LSM · 部分开发使用 AI 辅助 / Developed with partial AI assistance · Windows x64 · Godot 4.8
 
 ## 先跑示例
 
 解压整个目录，在 Godot 4.8 项目管理器中导入 `project.godot`。等编辑器完成首次索引，再按 F5。
-等模型就绪，输入“过河多少钱？”试试船费回答。在“带路”页输入“领路到码头”，先看建议，
+先选“递给我一把伞”，点红伞，再点红伞柜上锁，确认。代码见 demo/cabin_world.gd。
+点“去渡口”。等模型就绪，输入“过河多少钱？”试试船费回答。在“带路”页输入“领路到码头”，先看建议，
 点“走到码头”才会出发。“立即停下”会打断移动。右上角可切换语言。
 
 本包离线运行，包含中、英文两个 BGE 向量模型及独立的问答和带路分类器。
@@ -140,7 +142,8 @@ LSM · 部分开发使用 AI 辅助 / Developed with partial AI assistance · Wi
 ## Run or integrate
 
 Extract the entire folder. Import `project.godot` into Godot 4.8, wait for indexing and press F5.
-Switch to English at the top right. After the models load, ask “How much is the fare?”.
+Switch to English at the top right. Try asking for an umbrella, pick red, lock the case and confirm.
+Click Ferry. After the models load, ask “How much is the fare?”.
 Under Guide, enter “Walk toward the ferry”. Preview the suggestion, click “Walk to the pier”, then “Stop”.
 The two offline BGE encoders drive separate answer and movement classifiers. Dialogue comes from authored
 lines. No generative model is included. First launch caches the weights in the game's user data folder.
@@ -178,10 +181,12 @@ GameCue AI © 2026 LSM · [Apache-2.0](Licenses/LICENSE) · [NOTICE](Licenses/NO
 def project_files():
     # Only reviewed scene files. Never take plugin scripts, editor state or export secrets from a fit run.
     godot = ROOT / "godot"
-    names = {"project.godot", "demo/ferry.tscn", "demo/ferry.gd", "demo/guide.gd",
+    names = {"demo/cabin.tscn", "demo/cabin.gd", "demo/cabin_art.gd", "demo/cabin_world.gd",
+             "data/cabin.json", "project.godot", "demo/ferry.tscn", "demo/ferry.gd", "demo/guide.gd",
              "data/edge/image.json", "data/edge/video.json", "data/edge/clips.json",
              "data/edge/motion.json", "data/edge/personality.json"}
-    names.update(ADDON + name for name in ("bundle.gd", "client.gd", "control_checks.gd", "control_access.gd", "frame_policy.gd",
+    names.update(ADDON + name for name in ("interaction.gd", "smart_object.gd", "affordances.gd",
+                                          "bundle.gd", "client.gd", "control_checks.gd", "control_access.gd", "frame_policy.gd",
                                           "plugin.cfg", "plugin.gd", "requests.gd", "rules.gd", "specialists.gd",
                                           "micro_motion.gd", "motion_timeline.gd", "motion_clips.gd",
                                           "README.md", "LICENSE.md", "NOTICE.md"))
@@ -258,7 +263,7 @@ def verify(engine, player, project):
     subprocess.run([sys.executable, ROOT / "tests/quickstart.py", "--engine", engine, "--kit", install], check=True)
     user = project.parent / "user"
     user.mkdir()
-    for args in (("--editor", "--quit"), ("--", "--check-specialists")):
+    for args in (("--editor", "--quit"), ("--", "--check-cabin", "--with-encoder"), ("--", "--check-specialists")):
         run = subprocess.run([engine, "--headless", "--path", project, *args], cwd=project,
                              env={**os.environ, "APPDATA": str(user), "LOCALAPPDATA": str(user)},
                              capture_output=True, encoding="utf-8", errors="replace", timeout=120,
@@ -266,6 +271,13 @@ def verify(engine, player, project):
         log = run.stdout + "\n" + run.stderr
         if run.returncode or "ERROR:" in log:
             raise RuntimeError(log[-1600:])
+        if "--check-cabin" in args:
+            if "GAMECUE_HOUSE " not in log:
+                raise RuntimeError("Missing Rain House result.")
+            cabin = json.loads(log.split("GAMECUE_HOUSE ", 1)[1].splitlines()[0])
+            if not cabin["ok"] or len(cabin["model"]) != 2 or not all(t[:2] == [True, "clarify"] for t in cabin["model"]):
+                raise RuntimeError("Missing bilingual model-backed shortlists.")
+            print("PASS unpacked Rain House", cabin["model"])
     if "GAMECUE_SPECIALISTS " not in log:
         raise RuntimeError("No specialist checks from the unpacked project: " + log[-800:])
     report = json.loads(log.split("GAMECUE_SPECIALISTS ", 1)[1].splitlines()[0])

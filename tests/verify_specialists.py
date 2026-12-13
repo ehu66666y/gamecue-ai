@@ -13,6 +13,18 @@ def verify(exe):
     encoders = [manifest["intent"], *manifest["profile"]["peers"]]
     with tempfile.TemporaryDirectory() as temporary:
         user = Path(temporary)
+        cabin_log = user / "room.log"
+        subprocess.run([exe, "--headless", "--log-file", cabin_log, "--", "--check-cabin", "--with-encoder"],
+                       cwd=exe.parent, env={**os.environ, "APPDATA": temporary, "LOCALAPPDATA": temporary},
+                       capture_output=True, timeout=90, check=True, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        log_text = cabin_log.read_text("utf-8")
+        room = json.loads(log_text.split("GAMECUE_HOUSE ", 1)[1].splitlines()[0])
+        if "ERROR:" in log_text or not room["ok"] or len(room["model"]) != 2 or any(
+                r[:2] != [True, "clarify"] for r in room["model"]):
+            raise RuntimeError(log_text[-1200:])
+        print("PASS Rain House", room["model"])
+    with tempfile.TemporaryDirectory() as temporary:
+        user = Path(temporary)
         for i in range(3):
             log = user / f"specialists-{i}.log"
             result = subprocess.run([exe, "--headless", "--log-file", log, "--", "--check-specialists"],

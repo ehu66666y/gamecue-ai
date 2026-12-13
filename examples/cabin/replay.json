@@ -1,0 +1,23 @@
+[
+  ["ask", "递给我一把伞"],
+  ["choose", "cabin.red"],
+  ["locked", true],
+  ["confirm", null],
+  ["locked", false],
+  ["ask", "Bring the red umbrella"],
+  ["respawn", "red"],
+  ["confirm", null],
+  ["point", "cabin.blue"],
+  ["ask", "把那个能挡雨的递给我"],
+  ["confirm", null],
+  ["step", 180],
+  ["save", null],
+  ["ask", "点燃炉里的木柴"],
+  ["confirm", null],
+  ["ask", "Walk to the door"],
+  ["confirm", null],
+  ["step", 25],
+  ["crate", true],
+  ["step", 130],
+  ["load", null]
+]

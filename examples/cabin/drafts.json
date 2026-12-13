@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "objects": [
+    {"verb": "bring", "zh-CN": ["红伞", "蓝色的雨伞"], "en": ["the red umbrella", "the blue umbrella"]},
+    {"verb": "visit", "zh-CN": ["门口", "出口"], "en": ["the front door", "the exit"]},
+    {"verb": "warm", "zh-CN": ["木柴", "炉子"], "en": ["the wood", "the stove"]}
+  ],
+  "phrases": {
+    "bring": {"zh-CN": ["把{}递给我", "帮我拿{}"], "en": ["bring me {}", "pass me {}"]},
+    "visit": {"zh-CN": ["走到{}", "去{}"], "en": ["walk to {}", "go to {}"]},
+    "warm": {"zh-CN": ["点燃{}","帮我点燃{}"], "en": ["light {}", "warm up {}"]}
+  }
+}

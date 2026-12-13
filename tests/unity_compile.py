@@ -27,7 +27,7 @@ def build(editor):
 
     runtime = compile_library("LSM.GameAI", sorted((PACK / "Runtime").glob("*.cs")))
     references = [runtime, engine / "UnityEngine.CoreModule.dll", engine / "UnityEngine.JSONSerializeModule.dll"]
-    references.append(engine / "UnityEngine.AIModule.dll")
+    references.extend([engine / "UnityEngine.AIModule.dll", engine / "UnityEngine.PhysicsModule.dll"])
     harbor = compile_library("Harbor", sorted((PACK / "Samples~/Harbor").glob("*.cs")), references)
     compile_library("Editor.Smoke", [ROOT / "tests/unity/Smoke.cs"],
                     [*references, harbor, *engine.glob("UnityEditor.*Module.dll")])

@@ -1,0 +1,360 @@
+extends Control
+const World := preload("res://demo/cabin_world.gd")
+const Art := preload("res://demo/cabin_art.gd")
+const Timeline := preload("res://addons/gamecue_ai/motion_timeline.gd")
+const INK := Color("173235")
+const PAPER := Color("fff2cf")
+const HONEY := Color("ffc16c")
+var w: World
+var art: Art
+var timeline := Timeline.new()
+var font := SystemFont.new()
+var en := false
+var labels := {}
+var controls := {}
+var input: LineEdit
+var status_key := ""
+var tween: Tween
+var client: Node
+var ready_room := false
+var previous_threshold := 0.72
+
+
+func say(zh: String, english: String) -> String:
+	return english if en else zh
+
+
+func _ready() -> void:
+	for arg in OS.get_cmdline_user_args():
+		if arg in ["--verify-bundle","--check-control","--check-specialists","--inn-closed"] or arg.begins_with("--bridge="):
+			get_tree().change_scene_to_file.call_deferred("res://demo/ferry.tscn")
+			return
+	w = World.new()
+	art = Art.new()
+	input = LineEdit.new()
+	client = get_node("/root/GameCueAI")
+	previous_threshold = client.min_similarity
+	client.min_similarity = 0.60
+	en = OS.get_locale_language() != "zh"
+	if "--en" in OS.get_cmdline_user_args() or "--zh" in OS.get_cmdline_user_args():
+		en = "--en" in OS.get_cmdline_user_args()
+	font.font_names = PackedStringArray(["Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC","Segoe UI","sans-serif"])
+	w.en = en
+	add_child(w)
+	art.w = w
+	add_child(art)
+	timeline.configure("mei", 1, [{"eventId":"proposal","beats":[{"intentId":"lean","delayMs":0}]}])
+	timeline.due.connect(_react)
+	_label("title",32,6,340,42,25,PAPER)
+	_label("mode",364,9,274,35,14,HONEY)
+	_button("ferry",653,10,112,35,_ferry)
+	_button("reset",774,10,99,35,_reset)
+	_button("language",882,10,90,35,_language)
+	for i in 4:
+		_button("object"+str(i), [94,239,558,833][i],311,128,30,_point.bind(i),false,14)
+	_label("name",32,349,190,31,16,HONEY)
+	var info := _label("info",220,350,745,30,14,Color("bccdc3"))
+	info.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	var voice := _label("voice",32,379,935,52,21,PAPER)
+	voice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	input.position = Vector2(32,444)
+	input.size = Vector2(522,46)
+	input.max_length = 160
+	input.add_theme_stylebox_override("normal",_style("102226","4e7874"))
+	input.add_theme_stylebox_override("focus",_style("102226","f0b35d"))
+	input.add_theme_color_override("font_color",PAPER)
+	input.add_theme_color_override("font_placeholder_color",Color("b5c5b9"))
+	input.add_theme_font_override("font",font)
+	input.add_theme_font_size_override("font_size",17)
+	input.text_submitted.connect(_ask)
+	input.text_changed.connect(_editing)
+	add_child(input)
+	_button("ask",564,444,112,46,func(): _ask(input.text),true)
+	_button("go",686,444,165,46,_confirm,true)
+	_button("stop",861,444,107,46,_stop)
+	for i in 4:
+		_button("preset"+str(i),32+i*236,501,227,37,_preset.bind(i),false,16)
+	for i in 4:
+		_button("setting"+str(i),32+i*236,552,227,33,_toggle.bind(i),false,14)
+	ready_room = true
+	_refresh()
+	if "--check-cabin" in OS.get_cmdline_user_args():
+		_test.call_deferred()
+	elif "--capture-cabin" in OS.get_cmdline_user_args() and OS.has_feature("editor"):
+		_capture.call_deferred()
+
+
+func _draw() -> void:
+	draw_rect(Rect2(0,0,1000,600),INK)
+	draw_rect(Rect2(0,0,1000,55),Color("15252a"))
+	draw_rect(Rect2(0,342,1000,4),Color("b67543"))
+	draw_rect(Rect2(0,544,1000,56),Color("142b2e"))
+
+
+func _style(bg: String, edge: String) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(bg)
+	style.set_corner_radius_all(4)
+	style.border_color = Color(edge)
+	style.set_border_width_all(1)
+	style.content_margin_left = 7
+	style.content_margin_right = 7
+	return style
+
+
+func _label(id: String, x, y, width, height, size_px, color) -> Label:
+	var l := Label.new()
+	l.position = Vector2(x,y)
+	l.size = Vector2(width,height)
+	l.add_theme_font_override("font",font)
+	l.add_theme_font_size_override("font_size",size_px)
+	l.add_theme_color_override("font_color",color)
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	l.mouse_filter = MOUSE_FILTER_IGNORE
+	add_child(l)
+	labels[id] = l
+	return l
+
+
+func _button(id: String, x, y, width, height, action: Callable, hot := false, px := 16) -> void:
+	var b := Button.new()
+	b.position = Vector2(x,y)
+	b.size = Vector2(width,height)
+	b.add_theme_font_override("font",font)
+	b.add_theme_font_size_override("font_size",px)
+	for field in ["font_color","font_hover_color","font_focus_color","font_pressed_color"]:
+		b.add_theme_color_override(field, INK if hot else PAPER)
+	b.add_theme_color_override("font_disabled_color",Color("8da19b"))
+	b.add_theme_stylebox_override("normal",_style("ffbf68" if hot else "244246","ffd58d" if hot else "537074"))
+	b.add_theme_stylebox_override("hover",_style("ffdc8c" if hot else "37605d","e0ab60"))
+	b.add_theme_stylebox_override("pressed",_style("dc9e54" if hot else "162626","f7ab52"))
+	b.add_theme_stylebox_override("disabled",_style("203638","385655"))
+	b.pressed.connect(action)
+	controls[id] = b
+	add_child(b)
+
+
+func _ids() -> Array:
+	return [w._key("blue" if w.variant else "red"),w._key("red" if w.variant else "blue"),"wood","exit"]
+
+
+func _refresh() -> void:
+	labels.title.text = say("雨夜小屋   /   北湾","Rain House   /   North Bay")
+	labels.mode.text = say("本地   ·   ","Local   ·   ") + (say("模型检索","Model search") if w.model_used else say("物体与感知","Objects & perception"))
+	controls.language.text = say("English","中文")
+	controls.reset.text = say("重置","Reset")
+	controls.ferry.text = say("去渡口","Ferry")
+	controls.ask.text = say("提议","Suggest")
+	controls.go.text = say("确认行动","Confirm")
+	controls.stop.text = say("停下","Stop")
+	labels.name.text = say("小梅   /   同伴","MEI   /   COMPANION")
+	input.placeholder_text = say("试试“递给我那把能挡雨的”","Try “Bring me that umbrella”")
+	for i in 4:
+		var id: String = _ids()[i]
+		var b: Button = controls["object"+str(i)]
+		b.text = w.objects[id].description if w._seen(id) else say("已交付","Delivered")
+		b.disabled = not w._seen(id)
+		var hint: bool = id in w.current.get("options",[]) or w.focus == id
+		b.add_theme_stylebox_override("normal",_style("86452e" if hint else "302826","ffd695" if hint else "ac7758"))
+		controls["preset"+str(i)].text = say(["递给我一把伞","帮我点燃木柴","走到门口","把红伞递给我"][i],["Bring an umbrella","Light the stove","Walk to the door","Bring the red umbrella"][i])
+	controls.setting0.text = say("红伞柜   ·   ","Red case   /   ")+ (say("已锁","Locked") if w.locked else say("未锁","Open"))
+	controls.setting1.text = say("木柴   ·   ","Wood   /   ")+(say("潮湿","Wet") if w.wet else say("干燥","Dry"))
+	controls.setting2.text = say("过道   ·   ","Aisle   /   ")+(say("木箱挡路","Blocked") if w.crate else say("畅通","Clear"))
+	controls.setting3.text = say("换一个布局","Swap layout")
+	controls.setting1.disabled = w.lit
+	var selected: String = w.current.get("target", "")
+	var state: String = w.current.get("state","")
+	var name_of_item: String = w.objects[selected].description if w._seen(selected) else ""
+	controls.go.disabled = state != "preview"
+	controls.stop.disabled = state not in ["preview","running","thinking","clarify"]
+	labels.info.text = say("已收到 %d 把伞     /     下方可切换环境状态","Umbrellas received  %d     /     Change the room below") % w.inventory.size()
+	var voice := say("外面雨大。要哪把伞？点一下伞，或直接告诉我。","It’s pouring. Point to an umbrella or tell me which one to bring.")
+	match state:
+		"point":
+			voice = say("我看到你指的地方了。要我做什么？","I see where you’re pointing. What do you need?")
+		"thinking":
+			voice = say("我找找看。","Let me look.")
+		"preview":
+			voice = say("你指的是「%s」吧？确认后我就过去。","You mean %s? Confirm and I’ll head over.") % name_of_item
+		"clarify":
+			voice = say("你要哪一个？点一下亮起的物品，我等你确认。","Which one? Pick a highlighted item, then confirm.")
+		"running":
+			voice = say("我这就过去。","On my way.")
+		"succeeded":
+			voice = say("伞给你，路上慢点。","Here’s your umbrella. Watch your step.")
+			if selected == "wood":
+				voice = say("炉子暖起来了。过来烤烤火吧。","The stove is warm now. Come sit by the fire.")
+			elif selected == "exit":
+				voice = say("我到门口了。","I’m at the door.")
+		"blocked","failed","none","cancelled":
+			var zh := {"locked":"红伞柜上锁了。等你打开，我再去拿。","wet":"柴还湿着，点不起来。","crate":"木箱把过道挡住了，走不过去。","already":"火已经烧起来啦。","question":"你是在问我吗？我先不动。","stop":"好，我停下。","cancelled":"好，我停下。","expired":"等得有点久了，再说一次吧。","unknown":"没听明白，试试下面的说法。"}
+			var english := {"locked":"The red umbrella is locked away. Open its case and ask again.","wet":"The wood is too wet to light.","crate":"There’s a crate in my way. I can’t get through.","already":"The fire is already going.","question":"Was that a question? I’ll wait.","stop":"I’ll stop here.","cancelled":"I’ll stop here.","expired":"That took a while. Please ask again.","unknown":"I’m not sure what you mean. Try an example below."}
+			voice = (english if en else zh).get(w.current.reason,say("这里变了，先等一下。","Something changed. Let’s wait."))
+	labels.voice.text = voice
+	status_key = state
+
+
+func _physics_process(delta: float) -> void:
+	if not ready_room:
+		return
+	w.step(delta)
+	if w.current.get("state","") != status_key:
+		_refresh()
+	timeline.tick(Time.get_ticks_msec())
+
+
+func _react(_cue: Dictionary) -> void:
+	if tween:
+		tween.kill()
+	tween = create_tween()
+	tween.tween_property(art,"accent",1.0,0.14).set_trans(Tween.TRANS_SINE)
+	tween.tween_property(art,"accent",0.0,0.28).set_trans(Tween.TRANS_SINE)
+
+
+func _editing(_text: String) -> void:
+	if w.current.get("state") in ["thinking", "preview", "clarify"]:
+		_stop()
+
+
+func _ask(text: String) -> void:
+	if text.strip_edges().is_empty():
+		return
+	input.text = text
+	var result := await w.ask(text, client)
+	if not result.is_empty():
+		if result.state == "preview":
+			timeline.trigger("proposal",[],1,Time.get_ticks_msec())
+		_refresh()
+
+
+func _preset(i: int) -> void:
+	_ask(controls["preset"+str(i)].text)
+
+
+func _confirm() -> void:
+	w.confirm()
+	_refresh()
+
+
+func _stop() -> void:
+	w.cancel()
+	_refresh()
+
+
+func _reset() -> void:
+	w.restore({})
+	input.text = ""
+	_refresh()
+
+
+func _toggle(i: int) -> void:
+	match i:
+		0: w.locked = not w.locked
+		1: w.wet = not w.wet
+		2: w.set_crate(not w.crate)
+		3:
+			var save := w.save_state()
+			save.variant = not w.variant
+			save.inventory = []
+			w.restore(save)
+	_refresh()
+
+
+func _language() -> void:
+	en = not en
+	w.en = en
+	w.restore(w.save_state())
+	input.text = ""
+	_refresh()
+
+
+func _exit_tree() -> void:
+	if is_instance_valid(client):
+		client.cancel_current()
+		client.min_similarity = previous_threshold
+
+
+func _ferry() -> void:
+	w.cancel()
+	get_tree().change_scene_to_file("res://demo/ferry.tscn")
+
+
+func _point(i: int) -> void:
+	var id: String = _ids()[i]
+	if not w._seen(id):
+		return
+	if w.current.get("state") == "clarify" and id in w.current.options:
+		w.choose(id)
+	else:
+		w.cancel()
+		w.focus = "" if w.focus == id else id
+		w.current = {"state":"point"} if w.focus != "" else {}
+	_refresh()
+
+
+func _input(event: InputEvent) -> void:
+	if not ready_room:
+		return
+	if event.is_action_pressed("ui_cancel"):
+		_stop()
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT and event.position.y > 96 and event.position.y < 310:
+		for i in 4:
+			if absf(event.position.x - w.objects[_ids()[i]].position.x) < 52:
+				_point(i)
+				break
+
+
+func _capture() -> void:
+	await get_tree().create_timer(0.4).timeout
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png("user://cabin.png")
+	get_tree().quit()
+
+
+func _test() -> void:
+	var ok := true
+	var probes := []
+	var deadline := Time.get_ticks_msec() + 30000
+	while client.bundle_status.state == "warming" and Time.get_ticks_msec() < deadline:
+		await get_tree().process_frame
+	if "--with-encoder" in OS.get_cmdline_user_args():
+		ok = client.bundle_status.state == "ready"
+	for english in [false,true]:
+		if en != english:
+			_language()
+		_reset()
+		if "--with-encoder" in OS.get_cmdline_user_args():
+			var begin := Time.get_ticks_usec()
+			await _ask(say("给我拿件雨具","Hand me some rainwear"))
+			probes.append([w.model_used, w.current.get("state"), Time.get_ticks_usec()-begin])
+			ok = ok and w.model_used and w.current.state == "clarify" and w.current.options.size() == 2
+			_stop()
+			_reset()
+		controls.preset3.pressed.emit()
+		input.text_changed.emit("new request")
+		ok = ok and controls.go.disabled and w.current.state == "cancelled"
+		controls.preset0.pressed.emit()
+		ok = ok and w.current.state == "clarify"
+		controls.object0.pressed.emit()
+		ok = ok and w.current.state == "preview"
+		controls.setting0.pressed.emit()
+		controls.go.pressed.emit()
+		ok = ok and w.current.reason == "locked"
+		controls.setting0.pressed.emit()
+		controls.preset3.pressed.emit()
+		controls.go.pressed.emit()
+		for i in 210:
+			w.step(1.0/60)
+		ok = ok and w.current.state == "succeeded" and w.inventory == ["cabin.red"]
+		controls.preset1.pressed.emit()
+		controls.go.pressed.emit()
+		ok = ok and w.current.reason == "wet"
+		controls.preset2.pressed.emit()
+		controls.go.pressed.emit()
+		controls.stop.pressed.emit()
+		ok = ok and w.current.state == "cancelled"
+		controls.setting3.pressed.emit()
+		controls.preset3.pressed.emit()
+		ok = ok and w.current.target == "loft.red"
+	print("GAMECUE_HOUSE ", JSON.stringify({"ok":ok,"languages":2,"model":probes}))
+	get_tree().quit(0 if ok else 2)

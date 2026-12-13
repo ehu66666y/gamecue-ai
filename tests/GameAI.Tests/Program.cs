@@ -52,6 +52,11 @@ static MotionReaction Reaction(string eventId, string repeat, params (string id,
 
 var tests = new (string, Func<Task>)[]
 {
+    ("dynamic references, lifetimes, simultaneous claims and verified effects", () =>
+    {
+        InteractionTests.Run();
+        return Task.CompletedTask;
+    }),
     ("motion clips preserve authored keyframes and interpolate custom channels", () =>
     {
         MotionClipTests.Run();

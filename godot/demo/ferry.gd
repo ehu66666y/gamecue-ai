@@ -96,6 +96,8 @@ func _ready() -> void:
 		_targets[key] = marker
 	_guide.position = Vector2(156, 259)
 	add_child(_guide)
+	_button("Rain House", 764, 94, 178, _open_cabin)
+	_buttons[5].size.y = 34
 	_language(_en)
 	queue_redraw()
 	if "--verify-bundle" in OS.get_cmdline_user_args():
@@ -162,7 +164,13 @@ func _check_specialists() -> void:
 	get_tree().quit(0 if ok else 3)
 
 
+func _open_cabin() -> void:
+	_client.cancel_current()
+	get_tree().change_scene_to_file("res://demo/cabin.tscn")
+
+
 func _language(english: bool) -> void:
+	_buttons[5].text = "Rain House" if english else "雨夜小屋"
 	var path := "res://data/ferry.en.json" if english else "res://data/ferry.json"
 	if _client.load_pack(path) != OK:
 		push_error("Unable to load " + path)

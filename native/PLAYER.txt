@@ -1,10 +1,11 @@
-GameCue AI · 北湾渡口
+GameCue AI · 雨夜小屋与北湾渡口
 作者 LSM，部分开发使用 AI 辅助。
 GameCue AI 原创部分采用 Apache-2.0 许可。许可、署名和第三方条款见 Licenses 文件夹。
 
 解压整个目录，双击 GameCueAI.exe。请保留同目录的 DLL 和 Licenses 文件夹。
 可用右上角按钮切换中文或英文。
-可点击三个问题，也可以写下一句话，按回车和摆渡人交谈。
+在小屋试试“递给我一把伞”。点红伞，点红伞柜上锁，再点确认。试试让小梅走到门口，途中点过道放下木箱。
+点击去渡口，可点击三个问题，也可以写下一句话，按回车和摆渡人交谈。
 切到“带路”，输入“带我去坐船”可以预览目的地。点击目的地按钮才会移动。“立即停下”会打断等待中的指令。
 “行囊”可按物品名查找。带语义模型时，试试输入“能挡雨的东西”。
 
@@ -14,13 +15,15 @@ GameCue AI 原创部分采用 Apache-2.0 许可。许可、署名和第三方条
 
 本地模型生成的回答可能不准确。按窗口关闭按钮退出，推理工作随游戏一起结束。
 
-GameCue AI · North Bay Ferry
+GameCue AI · Rain House and North Bay Ferry
 By LSM, developed with partial AI assistance.
 GameCue AI is licensed under Apache-2.0. See Licenses for the license, attribution
 and separate third-party terms.
 
 Extract the whole folder and double-click GameCueAI.exe. Keep the DLLs and Licenses
 folder beside the game. Use the top-right button to switch between English and Chinese.
+Try “Bring an umbrella”, select red, lock the case and confirm. For a moving obstacle,
+ask Mei to walk to the door, confirm, then block the aisle. Select Ferry for the earlier demo.
 Pick a question or type one and press Enter. The game works offline.
 
 In builds with bundled models, the game starts inference automatically. Embedded

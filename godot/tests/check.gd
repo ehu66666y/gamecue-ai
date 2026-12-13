@@ -88,9 +88,10 @@ func _test_local(cue: Dictionary) -> void:
 	root.add_child(ferry)
 	await process_frame
 	var buttons := ferry.find_children("*", "Button", false, false)
-	verify(buttons.size() == 5, "Demo controls ready")
-	if buttons.size() == 5:
+	verify(buttons.size() == 6, "Five ferry controls and a cabin switch")
+	if buttons.size() == 6:
 		ferry.call("_language", false)
+		verify(buttons[5].text == "雨夜小屋" and buttons[5].pressed.is_connected(ferry._open_cabin), "Return to Rain House")
 		buttons[0].pressed.emit()
 		await process_frame
 		verify(ferry.get("_answer").text == cue.routes[0].text and "预设问题" in ferry.get("_status").text,
