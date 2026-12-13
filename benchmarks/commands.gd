@@ -18,12 +18,13 @@ func _run() -> void:
 		quit(2)
 		return
 	var fresh: Array = _load_json("commands")
+	var holdout: Array = _load_json("holdout")
 	for language in ["zh-CN", "en"]:
 		var suffix := ".en" if language == "en" else ""
 		var request: Dictionary = _load_json("data/edge/control" + suffix)
 		var suite: Dictionary = _load_json("data/edge/checks" + suffix)
-		for group in ["regression", "additional"]:
-			var cases: Array = suite.cases if group == "regression" else fresh
+		for group in ["regression", "additional", "holdout"]:
+			var cases: Array = {"regression": suite.cases, "additional": fresh, "holdout": holdout}[group]
 			for sample in cases:
 				if sample.get("language", language) != language:
 					continue

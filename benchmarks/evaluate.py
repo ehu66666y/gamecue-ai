@@ -26,7 +26,7 @@ def measure(args):
         game = root / "project"
         shutil.copytree(ROOT / "godot", game, ignore=shutil.ignore_patterns(".godot", "native", "gamecue", "tests"))
         shutil.copytree(args.runtime, game / "addons/gamecue_ai/native")
-        for name in ["commands.gd", "commands.json"]:
+        for name in ["commands.gd", "commands.json", "holdout.json"]:
             shutil.copyfile(ROOT / "benchmarks" / name, game / name)
         create(game / "gamecue", intent=args.model, threads=4)
 
@@ -43,14 +43,14 @@ def measure(args):
         raw = run("--script", "res://commands.gd")
         measured = [json.loads(line.removeprefix("GAMECUE_SAMPLE ")) for line in raw.splitlines()
                     if line.startswith("GAMECUE_SAMPLE ")]
-        if len(measured) != (48 + 16) * 2:
+        if len(measured) != (48 + 16 + 30) * 2:
             raise RuntimeError("Incomplete evaluation")
         with args.output.open("x", encoding="utf-8", newline="") as stream:
             writer = csv.DictWriter(stream, fieldnames=["suite", "language", "case_id", "guard", "expected",
                                                         "actual", "reason", "elapsed_ms"], lineterminator="\n")
             writer.writeheader()
             writer.writerows(measured)
-        for group in ("regression", "additional"):
+        for group in ("regression", "additional", "holdout"):
             for guard in (0, 1):
                 rows = [r for r in measured if r["suite"] == group and r["guard"] == guard]
                 errors = [r for r in rows if r["actual"] != r["expected"]]
