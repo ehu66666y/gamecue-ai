@@ -133,6 +133,104 @@ PATTERNS.update({
         r"(?:别|不用|不要).{0,14}#N#.{0,10}(?:别|不用|不要).{0,14}#N#|"
         r"(?:don't|do not|never).{0,24}#N#.{0,20}(?:don't|do not|never).{0,24}#N#"
     ),
+    # A proposition about a past result or the speaker's own plan is
+    # evidence against an imperative, even if the old verb is in focus.
+    "remote_clause": (
+        r"^.{0,12}(?:要是|只要|假[若使]|倘若|如果|万一|当.+?时|等.{1,8}(?:再|后)|明天|下次|以后|来年|稍后|晚点|刚刚听|昨天|前[天年]|下回)|"
+        r"别人[让要求叫]|人家[说讲要]|有人(?:说|问|叫|喊|写|让|在)|[他她它](?:让|说|要我|叫|喊|问|想要)|[他说她]刚才(?:说|问)|"
+        r"[队同][友事伴].{0,8}(?:说|叫|让|问|喊)|谁[说让]|是不是|了吗[?？]?$|了没[?？]?$|"
+        r"(?<![a-z])(?:someone|he|she|they|a friend|my friend|#A#|we|i) (?:told|asked|reported|ordered|said to|shouted|suggested|wants me|mentioned|tells|asks|wrote|saw)|"
+        r"(?<![a-z])(?:what if|unless|if(?! (?:there's time|you (?:could|would|can|please|don't mind)|that helps|possible))|"
+        r"suppose|imagine|tomorrow|next time|yesterday|last week|later on|next week|once we|when (?:he|she|we|i|the)|"
+        r"you said|they said|they told|i heard|i remember|i'd never|wonder whether|pretend|story about|before i said|if i said|they think)\b"
+    ),
+    "past_event": (
+        r"(?:#V#|#N#).{0,12}(?:了[没吗么吧?]|完了|过了|过没|过[这种这那]|弄完|了没)|"
+        r"(?:刚刚?|刚才|之前|上次|昨天|早就|刚刚才).{0,18}(?:是不是|有没有|没|已经|怎么|就|谁|不是|你|#V#)|"
+        r"原来|那时候|小时候|以前|印象里|还记得|我见过|我看过|我听过|听过|早些时候|我打算|我准备|我计划|我自己(?:会|能|想|要|打算)|"
+        r"我.{0,12}(?:打算|以后|有空|再|等下|待会儿|明天|下次).{0,15}#V#|等.{0,15}(?:跑完|结束|完成|好了|到了|过了|之后|再|时候)|"
+        r"(?<![a-z])(?:i(?:'m| am) (?:planning|going|saving|about|thinking|hoping|waiting|supposed|trying|doing|meant)|"
+        r"i (?:plan|intend|hope|promised|tried|used|was going|was planning|had to|got to|remember|watched)|"
+        r"(?:she|he|they|someone|we) (?:just|even|always|already|actually|suggested)|"
+        r"have you|were you|did you|you (?:once|already|just|ever|always|remember)|last (?:year|time|month)|"
+        r"planning to|(?:do|did) you (?:see|hear|know)|gonna|in the past|was supposed|i used to|want(?:s|ed) (?:me|us|him|her|them) to)\b"
+    ),
+    "quoted_event": (
+        r'''["“”「」『』]|(?:^| )'[^']{1,120}'(?:$|[ ,.!?])|'''
+        r"听[说见到]|假如|假设|复述|举个例|拿.+?举例|写着|她说|他说|他们说|别人说|问我|台词|提到|"
+        r"(?<![a-z])(?:someone said|they said|she said|he said|he says|she says|asked me|told me|i heard|heard you|"
+        r"repeat after|read out|suppose|imagine|quoted?|quoting|written|hypothetical|pretend|say the words|example)\b"
+    ),
+    "qualifier": (
+        r"#V#.{0,25}(?:,|[.!]).{0,8}(?:等[会下].{0,5}(?:可能|也许|或许|还要|要用)|"
+        r"(?:别|不要|不用)(?![^,]{0,8}(?:#V#|#N#)).{0,10}(?:着|伤|断|漏|吵|碰到|错过|太|坏|翻|弄脏|压到|打扰))|"
+        r"(?<![a-z])(?:this|each|next|every|at the|at this) stop\b"
+    ),
+    "request_completion": r"^(?:请|帮[我忙]|能帮|你能|可以帮|麻烦|劳驾).{0,30}#V#了(?:[么吗吧]|$)",
+    "topic": (
+        r"^(?:#A#[, ]*)?(?:[这那]?[两三几俩]|[在从]?这组|就从|在|从)?(?:[个台条件组种棵路套块本处辆把面支盆只边张幅卷])?#N#(?:[里中]|里面|这组|当中|的话|先|用|要|挑|选|这个|那边|就|[, ])|"
+        r"^(?:#A#[, ]*)?(?:of|from|among|between|out of|for|on|as for) (?:the |these |those )?(?:two |three |four |five )?#N#|"
+        r"#N#.?(?:里|中|选|用|挑|就|拿).{0,12}#N#.{0,18}#N#"
+    ),
+    "late_correction": (
+        r"(?:#N#|#V#).{0,34}(?:说反|喊反|说错|看错|听错|搞错|想错|改[选用为成]|弄反|我(?:是说|说的是|要说|其实要|指的是|想说的|要的是|的意思)|"
+        r"(?<![a-z])(?:i meant|i mean|i want(?:ed)? (?:you to|the)|actually|make (?:it|that)|sorry|rather|on second thought|switch to|my mistake|i changed my mind|i misspoke|wrong one|hold on|correction|no[, ]|sorry[, ]|uh[, ]|er[, ]))"
+        r".{0,30}(?:#V#|#N#)|(?:#N#|#V#).{0,24}(?:#N#|#V#)[,. ]{1,4}(?:说反了|说错了|才对|改了|sorry\b|instead\b|i mean\b|rather\b|i was wrong\b)"
+    ),
+    "late_omit": (
+        r"#N#.{0,18}#N#.{0,8}(?:不用|别动|别管|不要|留着|不选|别碰|不动|免了|放着)|"
+        r"#N#.{0,20}#N#.{0,10}(?:leave (?:it|that)|can wait|stay(?:s)?|is fine|unchanged|alone)\b"
+    ),
+    "strong_no": (
+        r"^(?:#A#[ ,]*)?(?:请|可|麻烦|那就|还是)?(?:不用[啦了咯吧哈]|不用再|不用麻烦|那就不用|别忙|先不弄|先放着|先搁着|"
+        r"不必|别做|不劳烦|我不想|打消|算了|就这样|到此为止|不用管|不要了|不想了|都别|什么也别|甭管|不需要|先不要|用不着|没必要|还是算了|你别管|先缓缓|先不做|先打住|保持原样|原样就好)|"
+        r"^(?:#A#[, ]+)?(?:no[ ,.!]+(?:thanks?|leave|don't|stop|let|skip|not)|let's (?:skip|stop|cancel|drop|leave)|let (?:it|that) (?:go|rest|be)|"
+        r"don't bother|do not bother|keep (?:it|those|everything|that) as|i(?:'ve| have)? changed my mind|disregard|abort|"
+        r"cancel (?:it|this|that|the|both)|forget (?:it|about)|scratch that|never ?mind|no need|stop (?:now|there|it|please)|"
+        r"i'll (?:do it|handle|take care of|manage)|we(?:'re| are) (?:done|good))\b"
+    ),
+    "real_stop": (
+        r"撤销|取消|打住|别做了|停下|到此为止|别继续|放弃|算[啦了吧]|不弄了|别再|"
+        r"(?<![a-z])(?:halt|urgent stop|abort|quit|cancel(?: it)?|never ?mind|stop (?:now|everything)|changed my mind|forget it)\b"
+    ),
+    "polite_clause": (
+        r"^(?:可否|请你|能不能|可不可以|麻烦|拜托|劳驾|帮[我忙]|求你)|"
+        r"(?<![a-z])(?:what i (?:want|need|would like) you to|it has to be|i(?:'d| would) go (?:with|for)|i could (?:use|go for)|"
+        r"i (?:want|need|choose|pick|prefer|would like)|let's (?:try|go with|do)|how about|can we|could we|could i get you to|"
+        r"would (?:you|ya)|can (?:you|ya)|could (?:you|ya)|if you (?:would|could|can|don't mind|please)|"
+        r"if (?:possible|there's time|that helps|you like|you've got time)|when you (?:get|have|can))\b"
+    ),
+    "timing": (
+        r"(?:#V#|#N#).{0,30}(?:[ ,](?:before|while|when you|if you (?:would|can|could|please)|if (?:possible|there's time|that helps))\b)|"
+        r"(?<![a-z])(?:when you #V#|if you (?:would|could|please|can|don't mind))"
+    ),
+    "direct_form": (
+        r"(?:^|[,.!])(?:#A#[, ]*)?(?:请|请你|你|先|帮|给|把|将|麻烦|趁|快|快点|顺便|抽空|记得|现在|赶紧|试着|就|选|用|拿|来|做|处理|还是|替|轮到|让|去|给我)?"
+        r"(?:.{0,8}#N#.{0,10})?#V#|(?:先|替|请|给|把|让|去|就|选|来|处理|帮忙|麻烦|要|打算让你).{0,9}#V#|"
+        r"^#N#(?:就|吧|先|上|那|这)|(?:用在|就用|想要|我想|我要|我选|挑|推荐|试试|去找).{0,6}#N#|"
+        r"(?:^|[,.!]) *(?:#A#[, ]*)?(?:please |can you |could you |just |go ahead and |do |go |now |quickly |kindly |let's |then |maybe |let's just )?#V#|"
+        r"^#N#[,!. ]*(?:please|thanks|would be|all the way|for me|if |it is|this time|first|instead|i guess|works|will do)"
+    ),
+    "information": (
+        r"(?:[有没]有|知道|记得|请问|问问|怎么|为什么|是谁|哪[里儿]|什么|为啥|能告诉|想知道|能否告诉).{0,24}(?:#V#|#N#)|"
+        r"(?<![a-z])(?:why|how (?!about)|who|tell me|do you know|when did|when will|where (?!i|you)|did you|what (?!i (?:want|need|would like)))(?:.{0,36})(?:#N#|#V#)"
+    ),
+    "distant_adjective": (
+        r"(?:最|更|比较|挺|偏|稍|太)远|离.{0,8}远|远[一点些处]|"
+        r"(?<![a-z])(?:farthest|furthest|farther|further|more distant)\b"
+    ),
+    "close_adjective": (
+        r"(?:最|更|比较|挺|偏|稍|太)近|离.{0,8}近|近[一点些处]|"
+        r"(?<![a-z])(?:nearest|closest|closer|nearer)\b"
+    ),
+    "ambiguous_quantity": (
+        r"俩都|全部一起|任选|都可以|你随意|都[给用帮]|随便哪|"
+        r"(?<![a-z])(?:both|either|one of the|either of|neither of|any of|or the|not sure which)\b"
+    ),
+    "cardinal_answer": (
+        r"^(?:#A#[, ]*)?(?:请|把|就|先|给我|选|我要|我想|想用|用|挑|来|那个|那个在|最|靠|更)?(?:你|我|您|#A#)?(?:最|的|手|偏|在|靠)?[左右](?:边|手|面|侧|的|方|头|那个|那一?[个件只台本]|$)|"
+        r"(?<![a-z])(?:the |on |your |my |to the |far |very |one |go |take |pick |choose |the one to (?:your|my) )?(?:left|right)(?:most|[ -]hand| side| one| please|[,!.?]|$)"
+    ),
     "selection": (
         r"你[做定选挑看]|这[些俩]|那[些俩]|哪[个件台只]|那一?[个把件处台只组套些]|这一?[个把件处台只组套些]|那个|这个|它|就[它这那]|这边|随便|任[意一]|哪[个台只]都|都行|其余|另[一外]|"
         r"(?<![a-z])(?:that|this|the other|another|you decide|your call|i'll take|i'll go with|choose|i pick|i want|it(?: please)?$|either one|anything works|up to you)\b"
@@ -149,11 +247,26 @@ def policy(has_verb, has_item, many_verbs, many_items, offer, hit):
     multi = many_items or many_verbs
     if hit("halt") or hit("revoke"):
         return "cancel:withdrawn"
-    if hit("report") and not hit("polite_when"):
+    if hit("quoted_event") or hit("remote_clause"):
+        return "none:reported"
+    change = multi and hit("late_correction")
+    if hit("past_event") and not change and not hit("request_completion"):
+        if hit("real_stop") and not hit("indirect"):
+            return "cancel:withdrawn"
+        return "none:past"
+    if hit("strong_no") and not change and not hit("prefer_last") and not hit("indirect"):
+        return "cancel:withdrawn"
+    if hit("information") and not hit("relative_query"):
+        return "none:question"
+    if change and not hit("terminal") and not hit("prefer_first") and not hit("real_stop"):
+        return "last"
+    polite = hit("polite_clause")
+    clause = hit("direct_form")
+    if hit("report") and not hit("polite_when") and not hit("timing") and not (polite and not hit("indirect")):
         if hit("stop") and not hit("indirect") and not hit("history") and not multi:
             return "cancel:withdrawn"
         return "none:reported"
-    if hit("terminal") or hit("bare_no"):
+    if (hit("terminal") and not hit("qualifier")) or hit("bare_no"):
         return "cancel:withdrawn"
     if hit("background") and (not has_verb or not hit("polite")) and not hit("stop"):
         return "none:background"
@@ -161,11 +274,13 @@ def policy(has_verb, has_item, many_verbs, many_items, offer, hit):
         if has_verb or has_item or offer:
             return "clarify:undecided"
         return "none:conversation"
-    if hit("inquiry") and (hit("no_request") or not hit("polite")) and not hit("relative_query"):
+    if hit("inquiry") and (hit("no_request") or not hit("polite")) and not hit("relative_query") and not polite:
         return "none:question"
-    if hit("descriptive") and not hit("polite"):
+    if hit("descriptive") and not hit("polite") and not polite and not clause:
         return "none:observation"
     if many_items:
+        if hit("late_omit") and not hit("prefer_last"):
+            return "first"
         if hit("many") and not hit("exclude"):
             return "clarify:multiple"
         first = hit("prefer_first")
@@ -185,7 +300,7 @@ def policy(has_verb, has_item, many_verbs, many_items, offer, hit):
         return "last"
     if (hit("near_me_not_you") or hit("near_you_not_me")) and not hit("stop") and not hit("far"):
         return "single"
-    if hit("stop") or (hit("negative") and (has_item or has_verb)):
+    if (hit("stop") or (hit("negative") and (has_item or has_verb))) and not (has_verb and has_item and hit("qualifier") and not hit("real_stop")):
         if hit("resume") and has_item and offer:
             return "single"
         return "cancel:withdrawn"
@@ -197,7 +312,9 @@ def policy(has_verb, has_item, many_verbs, many_items, offer, hit):
         if hit("selection") or hit("many"):
             return "clarify:no_target"
         return "none:conversation"
-    if hit("many") and not hit("whichever_near"):
+    if not has_item and not has_verb and (hit("left") or hit("right")) and not hit("cardinal_answer"):
+        return "none:background"
+    if hit("many") and not hit("whichever_near") and (not clause and not polite or hit("ambiguous_quantity")):
         return "clarify:multiple"
     return "single"
 
@@ -212,6 +329,11 @@ def axis(hit):
     near = hit("close")
     far = hit("far")
     sight = hit("looking")
+    if near and far:
+        if hit("distant_adjective") and not hit("close_adjective"):
+            near = not far
+        if hit("close_adjective") and not hit("distant_adjective"):
+            far = not near
     if (left and right) or (near and far) or (sight and (left or right or near or far)):
         return "conflict"
     if left:
@@ -284,9 +406,9 @@ def emit(method, cs):
                 yield prefix + "return " + expression(node.value) + (";" if cs else "")
             elif isinstance(node, ast.Assign):
                 name = node.targets[0].id
-                assert name not in declared
+                declare = "" if name in declared else "var "
                 declared.add(name)
-                yield prefix + "var p_" + name + " = " + expression(node.value) + (";" if cs else "")
+                yield prefix + declare + "p_" + name + " = " + expression(node.value) + (";" if cs else "")
             else:
                 raise ValueError(ast.dump(node))
 
@@ -321,6 +443,14 @@ def code(cs):
         else:
             yield indent + "RegEx.create_from_string(" + literal + "), # " + key
     yield "        };" if cs else "]"
+    key = list(PATTERNS).index("topic")
+    yield ""
+    if cs:
+        yield f"        static bool Topic(string text) => Patterns[{key}].IsMatch(text);"
+    else:
+        yield ""
+        yield "static func _topic(text: String) -> bool:"
+        yield f"\treturn _patterns[{key}].search(text) != null"
     for method in (policy, axis):
         yield ""
         if not cs:

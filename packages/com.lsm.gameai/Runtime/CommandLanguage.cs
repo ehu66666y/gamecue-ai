@@ -53,9 +53,29 @@ namespace LSM.GameAI
             new Regex("看[见到].{0,10}(?:\ue000|\ue001)|附近有|还?在(?:这个|那个)?(?:旁边|那边|这边|外面|里面)[啊呀呢吧吗]?|^(?:i|we|they|he|she) (?:met|put|bought|remember|left|saw|got|think(?! i(?:'ll| will))|know)|(?<![a-z])(?:that's right|that is right|right about|right answer|right thing|is (?:heavy|broken|empty|full|here|there|mine|yours)|used|took|yesterday|was|were|months? ago|last year|went|failed|has been|keeps|old one is)\\b", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // background
             new Regex("^(?:no|don't|do not|not that|don't (?:touch|do) (?:that|it)(?: after all)?|let's not|not either|不|不了|不行|不要|别|不用|算啦|不必)[ ,.!]*$", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // bare_no
             new Regex("(?:\ue001|\ue000).{0,64}(?:算了|停下|停手|停一下|撤回|取消|别动|别弄|不做了|作废|别[再去]|不用了|还是别|就这样|不要了|当我没说|(?<![a-z])(?:stop|wait|cancel|forget it|no thanks|never ?mind|hold on|scratch that|drop it|don't do it|not now|stand down|changed my mind|leave it))(?:[ ,.!]*(?:please|thanks|for now|谢谢|了|吧|啊))?[ ,.!]*$|(?:别|不用|不要).{0,14}\ue001.{0,10}(?:别|不用|不要).{0,14}\ue001|(?:don't|do not|never).{0,24}\ue001.{0,20}(?:don't|do not|never).{0,24}\ue001", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // terminal
+            new Regex("^.{0,12}(?:要是|只要|假[若使]|倘若|如果|万一|当.+?时|等.{1,8}(?:再|后)|明天|下次|以后|来年|稍后|晚点|刚刚听|昨天|前[天年]|下回)|别人[让要求叫]|人家[说讲要]|有人(?:说|问|叫|喊|写|让|在)|[他她它](?:让|说|要我|叫|喊|问|想要)|[他说她]刚才(?:说|问)|[队同][友事伴].{0,8}(?:说|叫|让|问|喊)|谁[说让]|是不是|了吗[?？]?$|了没[?？]?$|(?<![a-z])(?:someone|he|she|they|a friend|my friend|\ue002|we|i) (?:told|asked|reported|ordered|said to|shouted|suggested|wants me|mentioned|tells|asks|wrote|saw)|(?<![a-z])(?:what if|unless|if(?! (?:there's time|you (?:could|would|can|please|don't mind)|that helps|possible))|suppose|imagine|tomorrow|next time|yesterday|last week|later on|next week|once we|when (?:he|she|we|i|the)|you said|they said|they told|i heard|i remember|i'd never|wonder whether|pretend|story about|before i said|if i said|they think)\\b", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // remote_clause
+            new Regex("(?:\ue000|\ue001).{0,12}(?:了[没吗么吧?]|完了|过了|过没|过[这种这那]|弄完|了没)|(?:刚刚?|刚才|之前|上次|昨天|早就|刚刚才).{0,18}(?:是不是|有没有|没|已经|怎么|就|谁|不是|你|\ue000)|原来|那时候|小时候|以前|印象里|还记得|我见过|我看过|我听过|听过|早些时候|我打算|我准备|我计划|我自己(?:会|能|想|要|打算)|我.{0,12}(?:打算|以后|有空|再|等下|待会儿|明天|下次).{0,15}\ue000|等.{0,15}(?:跑完|结束|完成|好了|到了|过了|之后|再|时候)|(?<![a-z])(?:i(?:'m| am) (?:planning|going|saving|about|thinking|hoping|waiting|supposed|trying|doing|meant)|i (?:plan|intend|hope|promised|tried|used|was going|was planning|had to|got to|remember|watched)|(?:she|he|they|someone|we) (?:just|even|always|already|actually|suggested)|have you|were you|did you|you (?:once|already|just|ever|always|remember)|last (?:year|time|month)|planning to|(?:do|did) you (?:see|hear|know)|gonna|in the past|was supposed|i used to|want(?:s|ed) (?:me|us|him|her|them) to)\\b", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // past_event
+            new Regex("[\"“”「」『』]|(?:^| )'[^']{1,120}'(?:$|[ ,.!?])|听[说见到]|假如|假设|复述|举个例|拿.+?举例|写着|她说|他说|他们说|别人说|问我|台词|提到|(?<![a-z])(?:someone said|they said|she said|he said|he says|she says|asked me|told me|i heard|heard you|repeat after|read out|suppose|imagine|quoted?|quoting|written|hypothetical|pretend|say the words|example)\\b", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // quoted_event
+            new Regex("\ue000.{0,25}(?:,|[.!]).{0,8}(?:等[会下].{0,5}(?:可能|也许|或许|还要|要用)|(?:别|不要|不用)(?![^,]{0,8}(?:\ue000|\ue001)).{0,10}(?:着|伤|断|漏|吵|碰到|错过|太|坏|翻|弄脏|压到|打扰))|(?<![a-z])(?:this|each|next|every|at the|at this) stop\\b", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // qualifier
+            new Regex("^(?:请|帮[我忙]|能帮|你能|可以帮|麻烦|劳驾).{0,30}\ue000了(?:[么吗吧]|$)", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // request_completion
+            new Regex("^(?:\ue002[, ]*)?(?:[这那]?[两三几俩]|[在从]?这组|就从|在|从)?(?:[个台条件组种棵路套块本处辆把面支盆只边张幅卷])?\ue001(?:[里中]|里面|这组|当中|的话|先|用|要|挑|选|这个|那边|就|[, ])|^(?:\ue002[, ]*)?(?:of|from|among|between|out of|for|on|as for) (?:the |these |those )?(?:two |three |four |five )?\ue001|\ue001.?(?:里|中|选|用|挑|就|拿).{0,12}\ue001.{0,18}\ue001", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // topic
+            new Regex("(?:\ue001|\ue000).{0,34}(?:说反|喊反|说错|看错|听错|搞错|想错|改[选用为成]|弄反|我(?:是说|说的是|要说|其实要|指的是|想说的|要的是|的意思)|(?<![a-z])(?:i meant|i mean|i want(?:ed)? (?:you to|the)|actually|make (?:it|that)|sorry|rather|on second thought|switch to|my mistake|i changed my mind|i misspoke|wrong one|hold on|correction|no[, ]|sorry[, ]|uh[, ]|er[, ])).{0,30}(?:\ue000|\ue001)|(?:\ue001|\ue000).{0,24}(?:\ue001|\ue000)[,. ]{1,4}(?:说反了|说错了|才对|改了|sorry\\b|instead\\b|i mean\\b|rather\\b|i was wrong\\b)", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // late_correction
+            new Regex("\ue001.{0,18}\ue001.{0,8}(?:不用|别动|别管|不要|留着|不选|别碰|不动|免了|放着)|\ue001.{0,20}\ue001.{0,10}(?:leave (?:it|that)|can wait|stay(?:s)?|is fine|unchanged|alone)\\b", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // late_omit
+            new Regex("^(?:\ue002[ ,]*)?(?:请|可|麻烦|那就|还是)?(?:不用[啦了咯吧哈]|不用再|不用麻烦|那就不用|别忙|先不弄|先放着|先搁着|不必|别做|不劳烦|我不想|打消|算了|就这样|到此为止|不用管|不要了|不想了|都别|什么也别|甭管|不需要|先不要|用不着|没必要|还是算了|你别管|先缓缓|先不做|先打住|保持原样|原样就好)|^(?:\ue002[, ]+)?(?:no[ ,.!]+(?:thanks?|leave|don't|stop|let|skip|not)|let's (?:skip|stop|cancel|drop|leave)|let (?:it|that) (?:go|rest|be)|don't bother|do not bother|keep (?:it|those|everything|that) as|i(?:'ve| have)? changed my mind|disregard|abort|cancel (?:it|this|that|the|both)|forget (?:it|about)|scratch that|never ?mind|no need|stop (?:now|there|it|please)|i'll (?:do it|handle|take care of|manage)|we(?:'re| are) (?:done|good))\\b", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // strong_no
+            new Regex("撤销|取消|打住|别做了|停下|到此为止|别继续|放弃|算[啦了吧]|不弄了|别再|(?<![a-z])(?:halt|urgent stop|abort|quit|cancel(?: it)?|never ?mind|stop (?:now|everything)|changed my mind|forget it)\\b", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // real_stop
+            new Regex("^(?:可否|请你|能不能|可不可以|麻烦|拜托|劳驾|帮[我忙]|求你)|(?<![a-z])(?:what i (?:want|need|would like) you to|it has to be|i(?:'d| would) go (?:with|for)|i could (?:use|go for)|i (?:want|need|choose|pick|prefer|would like)|let's (?:try|go with|do)|how about|can we|could we|could i get you to|would (?:you|ya)|can (?:you|ya)|could (?:you|ya)|if you (?:would|could|can|don't mind|please)|if (?:possible|there's time|that helps|you like|you've got time)|when you (?:get|have|can))\\b", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // polite_clause
+            new Regex("(?:\ue000|\ue001).{0,30}(?:[ ,](?:before|while|when you|if you (?:would|can|could|please)|if (?:possible|there's time|that helps))\\b)|(?<![a-z])(?:when you \ue000|if you (?:would|could|please|can|don't mind))", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // timing
+            new Regex("(?:^|[,.!])(?:\ue002[, ]*)?(?:请|请你|你|先|帮|给|把|将|麻烦|趁|快|快点|顺便|抽空|记得|现在|赶紧|试着|就|选|用|拿|来|做|处理|还是|替|轮到|让|去|给我)?(?:.{0,8}\ue001.{0,10})?\ue000|(?:先|替|请|给|把|让|去|就|选|来|处理|帮忙|麻烦|要|打算让你).{0,9}\ue000|^\ue001(?:就|吧|先|上|那|这)|(?:用在|就用|想要|我想|我要|我选|挑|推荐|试试|去找).{0,6}\ue001|(?:^|[,.!]) *(?:\ue002[, ]*)?(?:please |can you |could you |just |go ahead and |do |go |now |quickly |kindly |let's |then |maybe |let's just )?\ue000|^\ue001[,!. ]*(?:please|thanks|would be|all the way|for me|if |it is|this time|first|instead|i guess|works|will do)", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // direct_form
+            new Regex("(?:[有没]有|知道|记得|请问|问问|怎么|为什么|是谁|哪[里儿]|什么|为啥|能告诉|想知道|能否告诉).{0,24}(?:\ue000|\ue001)|(?<![a-z])(?:why|how (?!about)|who|tell me|do you know|when did|when will|where (?!i|you)|did you|what (?!i (?:want|need|would like)))(?:.{0,36})(?:\ue001|\ue000)", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // information
+            new Regex("(?:最|更|比较|挺|偏|稍|太)远|离.{0,8}远|远[一点些处]|(?<![a-z])(?:farthest|furthest|farther|further|more distant)\\b", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // distant_adjective
+            new Regex("(?:最|更|比较|挺|偏|稍|太)近|离.{0,8}近|近[一点些处]|(?<![a-z])(?:nearest|closest|closer|nearer)\\b", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // close_adjective
+            new Regex("俩都|全部一起|任选|都可以|你随意|都[给用帮]|随便哪|(?<![a-z])(?:both|either|one of the|either of|neither of|any of|or the|not sure which)\\b", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // ambiguous_quantity
+            new Regex("^(?:\ue002[, ]*)?(?:请|把|就|先|给我|选|我要|我想|想用|用|挑|来|那个|那个在|最|靠|更)?(?:你|我|您|\ue002)?(?:最|的|手|偏|在|靠)?[左右](?:边|手|面|侧|的|方|头|那个|那一?[个件只台本]|$)|(?<![a-z])(?:the |on |your |my |to the |far |very |one |go |take |pick |choose |the one to (?:your|my) )?(?:left|right)(?:most|[ -]hand| side| one| please|[,!.?]|$)", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // cardinal_answer
             new Regex("你[做定选挑看]|这[些俩]|那[些俩]|哪[个件台只]|那一?[个把件处台只组套些]|这一?[个把件处台只组套些]|那个|这个|它|就[它这那]|这边|随便|任[意一]|哪[个台只]都|都行|其余|另[一外]|(?<![a-z])(?:that|this|the other|another|you decide|your call|i'll take|i'll go with|choose|i pick|i want|it(?: please)?$|either one|anything works|up to you)\\b", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // selection
             new Regex("谁知|这[句话]|[他说她]说|有[人些]说|他说|她说|说过|据说|说要|说别|说不|问我|问你|原话|刚才说|假如|如果|昨天|为什么|怎么|何时|[哪什]么|(?<![a-z])(?:if|suppose|said|says|heard|told|wrote|asked|quoting|repeat|yesterday|did|why|how|when|what|who|whether|example|word|phrase|mean[s]?)\\b", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // indirect
         };
+
+        static bool Topic(string text) => Patterns[37].IsMatch(text);
 
         static string Policy(string text, bool p_has_verb, bool p_has_item, bool p_many_verbs, bool p_many_items, bool p_offer)
         {
@@ -64,15 +84,42 @@ namespace LSM.GameAI
             {
                 return "cancel:withdrawn";
             }
-            if ((Patterns[1].IsMatch(text) && (!Patterns[22].IsMatch(text))))
+            if ((Patterns[34].IsMatch(text) || Patterns[32].IsMatch(text)))
             {
-                if ((Patterns[6].IsMatch(text) && (!Patterns[33].IsMatch(text)) && (!Patterns[23].IsMatch(text)) && (!p_multi)))
+                return "none:reported";
+            }
+            var p_change = (p_multi && Patterns[38].IsMatch(text));
+            if ((Patterns[33].IsMatch(text) && (!p_change) && (!Patterns[36].IsMatch(text))))
+            {
+                if ((Patterns[41].IsMatch(text) && (!Patterns[51].IsMatch(text))))
+                {
+                    return "cancel:withdrawn";
+                }
+                return "none:past";
+            }
+            if ((Patterns[40].IsMatch(text) && (!p_change) && (!Patterns[10].IsMatch(text)) && (!Patterns[51].IsMatch(text))))
+            {
+                return "cancel:withdrawn";
+            }
+            if ((Patterns[45].IsMatch(text) && (!Patterns[25].IsMatch(text))))
+            {
+                return "none:question";
+            }
+            if ((p_change && (!Patterns[31].IsMatch(text)) && (!Patterns[11].IsMatch(text)) && (!Patterns[41].IsMatch(text))))
+            {
+                return "last";
+            }
+            var p_polite = Patterns[42].IsMatch(text);
+            var p_clause = Patterns[44].IsMatch(text);
+            if ((Patterns[1].IsMatch(text) && (!Patterns[22].IsMatch(text)) && (!Patterns[43].IsMatch(text)) && (!(p_polite && (!Patterns[51].IsMatch(text))))))
+            {
+                if ((Patterns[6].IsMatch(text) && (!Patterns[51].IsMatch(text)) && (!Patterns[23].IsMatch(text)) && (!p_multi)))
                 {
                     return "cancel:withdrawn";
                 }
                 return "none:reported";
             }
-            if ((Patterns[31].IsMatch(text) || Patterns[30].IsMatch(text)))
+            if (((Patterns[31].IsMatch(text) && (!Patterns[35].IsMatch(text))) || Patterns[30].IsMatch(text)))
             {
                 return "cancel:withdrawn";
             }
@@ -88,16 +135,20 @@ namespace LSM.GameAI
                 }
                 return "none:conversation";
             }
-            if ((Patterns[2].IsMatch(text) && (Patterns[4].IsMatch(text) || (!Patterns[3].IsMatch(text))) && (!Patterns[25].IsMatch(text))))
+            if ((Patterns[2].IsMatch(text) && (Patterns[4].IsMatch(text) || (!Patterns[3].IsMatch(text))) && (!Patterns[25].IsMatch(text)) && (!p_polite)))
             {
                 return "none:question";
             }
-            if ((Patterns[5].IsMatch(text) && (!Patterns[3].IsMatch(text))))
+            if ((Patterns[5].IsMatch(text) && (!Patterns[3].IsMatch(text)) && (!p_polite) && (!p_clause)))
             {
                 return "none:observation";
             }
             if (p_many_items)
             {
+                if ((Patterns[39].IsMatch(text) && (!Patterns[10].IsMatch(text))))
+                {
+                    return "first";
+                }
                 if ((Patterns[13].IsMatch(text) && (!Patterns[12].IsMatch(text))))
                 {
                     return "clarify:multiple";
@@ -134,7 +185,7 @@ namespace LSM.GameAI
             {
                 return "single";
             }
-            if ((Patterns[6].IsMatch(text) || (Patterns[7].IsMatch(text) && (p_has_item || p_has_verb))))
+            if (((Patterns[6].IsMatch(text) || (Patterns[7].IsMatch(text) && (p_has_item || p_has_verb))) && (!(p_has_verb && p_has_item && Patterns[35].IsMatch(text) && (!Patterns[41].IsMatch(text))))))
             {
                 if ((Patterns[26].IsMatch(text) && p_has_item && p_offer))
                 {
@@ -152,13 +203,17 @@ namespace LSM.GameAI
             }
             if (((!p_has_verb) && (!p_has_item) && (!(Patterns[17].IsMatch(text) || Patterns[18].IsMatch(text) || Patterns[15].IsMatch(text) || Patterns[16].IsMatch(text) || Patterns[21].IsMatch(text)))))
             {
-                if ((Patterns[32].IsMatch(text) || Patterns[13].IsMatch(text)))
+                if ((Patterns[50].IsMatch(text) || Patterns[13].IsMatch(text)))
                 {
                     return "clarify:no_target";
                 }
                 return "none:conversation";
             }
-            if ((Patterns[13].IsMatch(text) && (!Patterns[24].IsMatch(text))))
+            if (((!p_has_item) && (!p_has_verb) && (Patterns[15].IsMatch(text) || Patterns[16].IsMatch(text)) && (!Patterns[49].IsMatch(text))))
+            {
+                return "none:background";
+            }
+            if ((Patterns[13].IsMatch(text) && (!Patterns[24].IsMatch(text)) && (((!p_clause) && (!p_polite)) || Patterns[48].IsMatch(text))))
             {
                 return "clarify:multiple";
             }
@@ -180,6 +235,17 @@ namespace LSM.GameAI
             var p_near = Patterns[17].IsMatch(text);
             var p_far = Patterns[18].IsMatch(text);
             var p_sight = Patterns[21].IsMatch(text);
+            if ((p_near && p_far))
+            {
+                if ((Patterns[46].IsMatch(text) && (!Patterns[47].IsMatch(text))))
+                {
+                    p_near = (!p_far);
+                }
+                if ((Patterns[47].IsMatch(text) && (!Patterns[46].IsMatch(text))))
+                {
+                    p_far = (!p_near);
+                }
+            }
             if (((p_left && p_right) || (p_near && p_far) || (p_sight && (p_left || p_right || p_near || p_far))))
             {
                 return "conflict";
@@ -323,9 +389,10 @@ namespace LSM.GameAI
                 Span match = hits[pos];
                 if (match == null) { masked.Append(text[pos++]); continue; }
                 if (match.Kind == '\0') return End("clarify", "alias_collision");
-                if (match.Kind == Verb && (verbs.Count == 0 || masked[masked.Length - 1] != Verb ||
+                if (match.Kind == Verb && (verbs.Count == 0 ||
                     !verbs[verbs.Count - 1].Keys.SetEquals(match.Keys))) verbs.Add(match);
-                if (match.Kind == Noun) names.Add(match);
+                if (match.Kind == Noun && (names.Count == 0 || !names[names.Count - 1].Keys.SetEquals(match.Keys)))
+                    names.Add(match);
                 masked.Append(match.Kind);
                 pos += match.Width;
             }
@@ -333,6 +400,11 @@ namespace LSM.GameAI
             string pick, axis;
             try
             {
+                // "Of the boxes, the small one, not the large one."
+                // The opening group is a restriction, not a third choice.
+                if (names.Count >= 2 && names.Count <= 3 && names[0].Keys.Count > 1 && Topic(line) &&
+                    names.Skip(1).All(n => names[0].Keys.IsProperSupersetOf(n.Keys)))
+                    names.RemoveAt(0);
                 pick = Policy(line, verbs.Count > 0, names.Count > 0, verbs.Count > 1, names.Count > 1, offeredVerb != "");
                 int cut = pick.IndexOf(':');
                 if (cut >= 0) return End(pick.Substring(0, cut), pick.Substring(cut + 1));
