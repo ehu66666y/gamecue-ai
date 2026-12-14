@@ -1,0 +1,1030 @@
+[
+  {
+    "id": "loom_annex",
+    "actor": "aisling",
+    "addresses": [
+      "小绫",
+      "Ash"
+    ],
+    "verbs": {
+      "read_tint": [
+        "sample the color",
+        "取色",
+        "sample",
+        "采色",
+        "read the color",
+        "测色",
+        "check the colour",
+        "读色",
+        "sample the colour",
+        "取个色",
+        "take a color reading",
+        "看色值",
+        "get a color reading",
+        "测一下颜色",
+        "color reading",
+        "取一下色"
+      ],
+      "count_picks": [
+        "count the picks",
+        "数纬线",
+        "count picks",
+        "数一下纬线",
+        "count the weft threads",
+        "测纬密",
+        "check the pick count",
+        "数数纬线",
+        "measure weft density",
+        "看纬密",
+        "get a pick count",
+        "读纬密",
+        "check weft density",
+        "查纬密",
+        "pick count",
+        "纬线数"
+      ],
+      "weave_detail": [
+        "zoom in",
+        "放大",
+        "magnify",
+        "拉近",
+        "get a close-up",
+        "看特写",
+        "zoom",
+        "推近",
+        "close-up",
+        "给个特写",
+        "enlarge",
+        "放大看",
+        "show me a close-up",
+        "特写",
+        "go in close",
+        "拉近点"
+      ],
+      "edge_check": [
+        "scan for frays",
+        "查毛边",
+        "look for fraying",
+        "检查毛边",
+        "check for frays",
+        "查散边",
+        "check the edges",
+        "检查布边",
+        "fray check",
+        "看有没有脱线",
+        "check for fraying",
+        "看毛边",
+        "inspect the edges",
+        "查布边",
+        "inspect the selvage",
+        "验布边"
+      ]
+    },
+    "items": [
+      {
+        "id": "claret_satin",
+        "generation": 1,
+        "label": "Claret satin",
+        "verbs": [
+          "read_tint",
+          "weave_detail",
+          "edge_check"
+        ],
+        "names": [
+          "claret satin",
+          "酒红缎",
+          "wine red satin",
+          "酒红色缎子",
+          "claret",
+          "酒红",
+          "red satin",
+          "红缎",
+          "wine satin",
+          "酒红绸缎",
+          "burgundy satin",
+          "枣红缎子"
+        ],
+        "tags": [
+          "cloth",
+          "satin"
+        ],
+        "distance": 2.2,
+        "player_distance": 5.8,
+        "horizontal": -0.35,
+        "alignment": 0.97
+      },
+      {
+        "id": "pearl_satin",
+        "generation": 1,
+        "label": "Pearl satin",
+        "verbs": [
+          "read_tint",
+          "count_picks",
+          "weave_detail"
+        ],
+        "names": [
+          "pearl satin",
+          "珍珠缎",
+          "ivory satin",
+          "米白缎",
+          "pearl white",
+          "珍珠白",
+          "white satin",
+          "白缎",
+          "pearl-white satin",
+          "珍珠白缎子"
+        ],
+        "tags": [
+          "cloth",
+          "satin"
+        ],
+        "distance": 3.5,
+        "player_distance": 2.6,
+        "horizontal": 0.39,
+        "alignment": 0.86
+      },
+      {
+        "id": "denim_bolt",
+        "generation": 1,
+        "label": "Indigo denim",
+        "verbs": [
+          "read_tint",
+          "count_picks",
+          "weave_detail",
+          "edge_check"
+        ],
+        "names": [
+          "indigo denim",
+          "靛蓝牛仔布",
+          "denim",
+          "牛仔布",
+          "indigo",
+          "靛蓝",
+          "blue denim",
+          "蓝牛仔"
+        ],
+        "tags": [
+          "cloth",
+          "denim"
+        ],
+        "distance": 5.3,
+        "player_distance": 1.7,
+        "horizontal": 0.14,
+        "alignment": 0.24
+      },
+      {
+        "id": "sage_twill",
+        "generation": 1,
+        "label": "Sage twill",
+        "verbs": [
+          "count_picks",
+          "weave_detail",
+          "edge_check"
+        ],
+        "names": [
+          "sage twill",
+          "灰绿斜纹布",
+          "green twill",
+          "绿斜纹",
+          "twill",
+          "斜纹布",
+          "sage green",
+          "灰绿",
+          "sage",
+          "鼠尾草绿"
+        ],
+        "tags": [
+          "cloth",
+          "twill"
+        ],
+        "distance": 1.6,
+        "player_distance": 6.2,
+        "horizontal": 0.88,
+        "alignment": -0.12
+      },
+      {
+        "id": "oat_canvas",
+        "generation": 1,
+        "label": "Oat canvas",
+        "verbs": [
+          "read_tint",
+          "count_picks",
+          "edge_check"
+        ],
+        "names": [
+          "oat canvas",
+          "燕麦帆布",
+          "canvas",
+          "帆布",
+          "oatmeal canvas",
+          "燕麦色",
+          "beige canvas",
+          "米色帆布"
+        ],
+        "tags": [
+          "cloth",
+          "canvas"
+        ],
+        "distance": 6.7,
+        "player_distance": 3.4,
+        "horizontal": -0.93,
+        "alignment": 0.06
+      },
+      {
+        "id": "copper_net",
+        "generation": 1,
+        "label": "Copper mesh",
+        "verbs": [
+          "read_tint",
+          "weave_detail"
+        ],
+        "names": [
+          "copper mesh",
+          "铜色网布",
+          "mesh",
+          "网布",
+          "copper netting",
+          "铜色网纱",
+          "copper",
+          "古铜",
+          "netting",
+          "网纱"
+        ],
+        "tags": [
+          "cloth",
+          "mesh"
+        ],
+        "distance": 4.6,
+        "player_distance": 1.3,
+        "horizontal": -0.61,
+        "alignment": -0.34
+      }
+    ]
+  },
+  {
+    "id": "console_echo",
+    "actor": "fennel",
+    "addresses": [
+      "阿弦",
+      "Fenn"
+    ],
+    "verbs": {
+      "meter_lufs": [
+        "read loudness",
+        "读响度",
+        "check loudness",
+        "测响度",
+        "measure loudness",
+        "看响度",
+        "show loudness",
+        "查响度",
+        "get a loudness reading",
+        "量响度",
+        "loudness reading",
+        "测一下响度",
+        "read the loudness",
+        "响度读数",
+        "check the loudness",
+        "报响度"
+      ],
+      "plot_fft": [
+        "plot the spectrum",
+        "画频谱",
+        "show the spectrum",
+        "看频谱",
+        "bring up the spectrum",
+        "显示频谱",
+        "pull up the spectrum",
+        "调频谱",
+        "plot a spectrum",
+        "出频谱",
+        "spectrum view",
+        "打开频谱",
+        "show me the spectrum",
+        "频谱图",
+        "graph the spectrum",
+        "调出频谱"
+      ],
+      "phase_review": [
+        "check phase",
+        "查相位",
+        "check the phase",
+        "看相位",
+        "run a phase check",
+        "检查相位",
+        "test the phase",
+        "测相位",
+        "phase check",
+        "相位检查",
+        "read phase",
+        "看一下相位",
+        "measure phase",
+        "查一下相位",
+        "test phase",
+        "测一下相位"
+      ],
+      "spot_clips": [
+        "check for clipping",
+        "查削波",
+        "scan for clipping",
+        "检查削波",
+        "clipping scan",
+        "找削波",
+        "look for clipping",
+        "查爆音",
+        "find clipped peaks",
+        "查有没有削波",
+        "flag clipped peaks",
+        "找爆音",
+        "clipping check",
+        "扫削波",
+        "scan for clipped peaks",
+        "检查有没有削波"
+      ]
+    },
+    "items": [
+      {
+        "id": "choir_bus",
+        "generation": 1,
+        "label": "Choir pair",
+        "verbs": [
+          "meter_lufs",
+          "phase_review",
+          "spot_clips"
+        ],
+        "names": [
+          "choir pair",
+          "合唱组",
+          "choir",
+          "合唱",
+          "chorus mics",
+          "合唱麦",
+          "choir mics",
+          "合唱声部"
+        ],
+        "tags": [
+          "stereo",
+          "voices"
+        ],
+        "distance": 5.9,
+        "player_distance": 1.5,
+        "horizontal": -0.72,
+        "alignment": 0.2
+      },
+      {
+        "id": "hall_bus",
+        "generation": 1,
+        "label": "Room pair",
+        "verbs": [
+          "meter_lufs",
+          "plot_fft",
+          "phase_review"
+        ],
+        "names": [
+          "room pair",
+          "大厅环境声",
+          "room mics",
+          "环境麦",
+          "room",
+          "环境声",
+          "ambience",
+          "厅堂声",
+          "ambient pair",
+          "场地麦",
+          "room track",
+          "大厅麦"
+        ],
+        "tags": [
+          "stereo",
+          "ambience"
+        ],
+        "distance": 2.9,
+        "player_distance": 3.2,
+        "horizontal": -0.21,
+        "alignment": 0.96
+      },
+      {
+        "id": "kick_mic",
+        "generation": 1,
+        "label": "Kick drum",
+        "verbs": [
+          "plot_fft",
+          "spot_clips"
+        ],
+        "names": [
+          "kick drum",
+          "底鼓",
+          "kick",
+          "大鼓",
+          "bass drum",
+          "低音鼓",
+          "kick mic",
+          "底鼓麦"
+        ],
+        "tags": [
+          "mono",
+          "drum"
+        ],
+        "distance": 1.2,
+        "player_distance": 5.6,
+        "horizontal": -0.94,
+        "alignment": 0.23
+      },
+      {
+        "id": "cello_mic",
+        "generation": 1,
+        "label": "Cello",
+        "verbs": [
+          "meter_lufs",
+          "plot_fft",
+          "spot_clips"
+        ],
+        "names": [
+          "cello",
+          "大提琴",
+          "cello mic",
+          "大提",
+          "cello track",
+          "大提琴轨"
+        ],
+        "tags": [
+          "mono",
+          "strings"
+        ],
+        "distance": 4.4,
+        "player_distance": 4.6,
+        "horizontal": 0.78,
+        "alignment": -0.35
+      },
+      {
+        "id": "piano_bus",
+        "generation": 1,
+        "label": "Grand piano pair",
+        "verbs": [
+          "meter_lufs",
+          "plot_fft",
+          "phase_review",
+          "spot_clips"
+        ],
+        "names": [
+          "grand piano",
+          "三角钢琴",
+          "piano",
+          "钢琴",
+          "piano pair",
+          "钢琴组",
+          "piano mics",
+          "钢琴麦"
+        ],
+        "tags": [
+          "stereo",
+          "strings"
+        ],
+        "distance": 5.4,
+        "player_distance": 2.8,
+        "horizontal": 0.52,
+        "alignment": 0.67
+      },
+      {
+        "id": "snare_mic",
+        "generation": 1,
+        "label": "Snare drum",
+        "verbs": [
+          "meter_lufs",
+          "plot_fft"
+        ],
+        "names": [
+          "snare drum",
+          "军鼓",
+          "snare",
+          "小军鼓",
+          "snare mic",
+          "军鼓麦",
+          "brush snare",
+          "小鼓"
+        ],
+        "tags": [
+          "mono",
+          "drum"
+        ],
+        "distance": 3.7,
+        "player_distance": 6.1,
+        "horizontal": 0.07,
+        "alignment": 0.94
+      }
+    ]
+  },
+  {
+    "id": "string_fair",
+    "actor": "pippin",
+    "addresses": [
+      "朵朵",
+      "Pip"
+    ],
+    "verbs": {
+      "send_aloft": [
+        "launch",
+        "放飞",
+        "send up",
+        "升空",
+        "fly",
+        "放上去",
+        "put up",
+        "放起来",
+        "get it airborne",
+        "放出去",
+        "lift off",
+        "起飞",
+        "send aloft",
+        "放到天上",
+        "let fly",
+        "升起来"
+      ],
+      "wind_back": [
+        "reel in",
+        "收线",
+        "reel",
+        "收回来",
+        "bring down",
+        "收回",
+        "pull in",
+        "拉回来",
+        "wind in",
+        "收下来",
+        "bring in",
+        "收风筝",
+        "wind back",
+        "往回收",
+        "bring back",
+        "回收"
+      ],
+      "dress_tail": [
+        "add streamers",
+        "挂飘带",
+        "tie on streamers",
+        "系飘带",
+        "add a tail",
+        "加尾巴",
+        "attach a streamer",
+        "挂条彩带",
+        "tie a ribbon",
+        "系彩带",
+        "add a ribbon",
+        "缀彩带",
+        "attach streamers",
+        "挂彩带",
+        "add a streamer",
+        "加飘带"
+      ],
+      "glow_silk": [
+        "light up",
+        "点亮",
+        "switch the lights on",
+        "开灯",
+        "turn on the lights",
+        "亮灯",
+        "illuminate",
+        "开荧光",
+        "switch on the lights",
+        "开彩灯",
+        "turn the lights on",
+        "点灯",
+        "light",
+        "亮起来",
+        "enable the glow",
+        "点一下灯"
+      ],
+      "sky_loop": [
+        "loop",
+        "翻跟头",
+        "do a loop",
+        "翻个跟头",
+        "make a loop",
+        "空翻",
+        "do a flip",
+        "翻一圈",
+        "flip",
+        "翻个筋斗",
+        "loop the loop",
+        "翻筋斗",
+        "pull a loop",
+        "翻个身",
+        "do a somersault",
+        "来个空翻"
+      ]
+    },
+    "items": [
+      {
+        "id": "carp_flier",
+        "generation": 1,
+        "label": "Koi kite",
+        "verbs": [
+          "wind_back",
+          "glow_silk",
+          "sky_loop"
+        ],
+        "names": [
+          "koi kite",
+          "锦鲤风筝",
+          "koi",
+          "锦鲤",
+          "carp kite",
+          "鲤鱼风筝",
+          "carp",
+          "鲤鱼"
+        ],
+        "tags": [
+          "airborne",
+          "silk",
+          "fish"
+        ],
+        "distance": 2.5,
+        "player_distance": 3.8,
+        "horizontal": 0.39,
+        "alignment": 0.39
+      },
+      {
+        "id": "moon_flier",
+        "generation": 1,
+        "label": "Moon moth",
+        "verbs": [
+          "send_aloft",
+          "dress_tail",
+          "glow_silk"
+        ],
+        "names": [
+          "moon moth",
+          "月蛾",
+          "luna moth",
+          "月神蛾",
+          "moon moth kite",
+          "月蛾风筝",
+          "luna",
+          "月亮蛾"
+        ],
+        "tags": [
+          "grounded",
+          "silk",
+          "moth"
+        ],
+        "distance": 5.9,
+        "player_distance": 1.1,
+        "horizontal": -0.37,
+        "alignment": -0.39
+      },
+      {
+        "id": "jelly_flier",
+        "generation": 1,
+        "label": "Jellyfish kite",
+        "verbs": [
+          "wind_back",
+          "glow_silk"
+        ],
+        "names": [
+          "jellyfish kite",
+          "水母风筝",
+          "jellyfish",
+          "水母",
+          "jelly",
+          "海蜇"
+        ],
+        "tags": [
+          "airborne",
+          "silk",
+          "jellyfish"
+        ],
+        "distance": 6.4,
+        "player_distance": 2.7,
+        "horizontal": -0.72,
+        "alignment": 0.47
+      },
+      {
+        "id": "sun_flier",
+        "generation": 1,
+        "label": "Sun moth",
+        "verbs": [
+          "send_aloft",
+          "dress_tail"
+        ],
+        "names": [
+          "sun moth",
+          "日蛾",
+          "sunny moth",
+          "太阳蛾",
+          "sun moth kite",
+          "日蛾风筝",
+          "solar moth",
+          "金蛾"
+        ],
+        "tags": [
+          "grounded",
+          "paper",
+          "moth"
+        ],
+        "distance": 1.4,
+        "player_distance": 4.8,
+        "horizontal": 0.65,
+        "alignment": 0.82
+      },
+      {
+        "id": "owl_flier",
+        "generation": 1,
+        "label": "Snowy owl",
+        "verbs": [
+          "send_aloft",
+          "glow_silk"
+        ],
+        "names": [
+          "snowy owl",
+          "雪鸮",
+          "owl",
+          "猫头鹰",
+          "white owl",
+          "白猫头鹰",
+          "owl kite",
+          "雪鸮风筝"
+        ],
+        "tags": [
+          "grounded",
+          "silk",
+          "bird"
+        ],
+        "distance": 4.3,
+        "player_distance": 2.3,
+        "horizontal": -0.91,
+        "alignment": 0.91
+      },
+      {
+        "id": "dragonfly_flier",
+        "generation": 1,
+        "label": "Dragonfly kite",
+        "verbs": [
+          "wind_back",
+          "sky_loop"
+        ],
+        "names": [
+          "dragonfly kite",
+          "蜻蜓风筝",
+          "dragonfly",
+          "蜻蜓",
+          "red dragonfly",
+          "红蜻蜓",
+          "red darter",
+          "红蜻蜓风筝"
+        ],
+        "tags": [
+          "airborne",
+          "paper",
+          "insect"
+        ],
+        "distance": 3.7,
+        "player_distance": 5.4,
+        "horizontal": 0.93,
+        "alignment": 0.13
+      },
+      {
+        "id": "ray_flier",
+        "generation": 1,
+        "label": "Manta ray",
+        "verbs": [
+          "send_aloft",
+          "dress_tail",
+          "glow_silk"
+        ],
+        "names": [
+          "manta ray",
+          "蝠鲼",
+          "manta",
+          "魔鬼鱼",
+          "ray kite",
+          "鳐鱼风筝",
+          "stingray",
+          "飞鳐"
+        ],
+        "tags": [
+          "grounded",
+          "silk",
+          "fish"
+        ],
+        "distance": 5.2,
+        "player_distance": 6.1,
+        "horizontal": 0.08,
+        "alignment": 0.72
+      }
+    ]
+  },
+  {
+    "id": "sugar_shift",
+    "actor": "crumbs",
+    "addresses": [
+      "阿酥",
+      "Crumb"
+    ],
+    "verbs": {
+      "pipe_filling": [
+        "fill",
+        "夹馅",
+        "add filling",
+        "灌馅",
+        "stuff",
+        "挤馅",
+        "pipe in filling",
+        "加馅",
+        "put in the filling",
+        "塞馅",
+        "pipe filling",
+        "注馅",
+        "pipe the filling",
+        "填馅",
+        "add the filling",
+        "挤点馅"
+      ],
+      "sugar_dust": [
+        "dust",
+        "撒糖粉",
+        "add powdered sugar",
+        "筛糖粉",
+        "dust with sugar",
+        "撒上糖粉",
+        "sprinkle sugar",
+        "撒细糖",
+        "powder",
+        "撒粉",
+        "sprinkle icing sugar",
+        "筛一层糖粉",
+        "add icing sugar",
+        "撒一层糖粉",
+        "dust with icing sugar",
+        "撒点糖粉"
+      ],
+      "dish_up": [
+        "plate",
+        "装盘",
+        "dish up",
+        "摆盘",
+        "put on a plate",
+        "上盘",
+        "plate up",
+        "摆上盘",
+        "arrange on a plate",
+        "装到盘里",
+        "put on plates",
+        "装进盘子",
+        "plate this",
+        "放盘里",
+        "set on a plate",
+        "摆到盘子里"
+      ]
+    },
+    "items": [
+      {
+        "id": "choux_shell",
+        "generation": 1,
+        "label": "Cream puff",
+        "verbs": [
+          "pipe_filling",
+          "sugar_dust",
+          "dish_up"
+        ],
+        "names": [
+          "cream puff",
+          "奶油泡芙",
+          "puff",
+          "泡芙",
+          "choux puff",
+          "小泡芙",
+          "choux bun",
+          "酥皮泡芙",
+          "profiterole",
+          "法式泡芙"
+        ],
+        "tags": [
+          "pastry",
+          "choux"
+        ],
+        "distance": 3.1,
+        "player_distance": 4.5,
+        "horizontal": 0.43,
+        "alignment": 0.38
+      },
+      {
+        "id": "matcha_ring",
+        "generation": 1,
+        "label": "Matcha ring",
+        "verbs": [
+          "sugar_dust",
+          "dish_up"
+        ],
+        "names": [
+          "matcha ring",
+          "抹茶圈",
+          "green ring",
+          "绿圈",
+          "matcha donut",
+          "抹茶甜甜圈",
+          "matcha doughnut",
+          "抹茶甜圈",
+          "matcha",
+          "抹茶"
+        ],
+        "tags": [
+          "pastry",
+          "ring"
+        ],
+        "distance": 1.4,
+        "player_distance": 5.7,
+        "horizontal": -0.34,
+        "alignment": 0.84
+      },
+      {
+        "id": "lemon_tart",
+        "generation": 1,
+        "label": "Lemon tart",
+        "verbs": [
+          "pipe_filling",
+          "dish_up"
+        ],
+        "names": [
+          "lemon tart",
+          "柠檬挞",
+          "lemon tartlet",
+          "柠檬小挞",
+          "tart",
+          "柠檬蛋挞",
+          "tartlet",
+          "柠檬塔",
+          "lemon",
+          "柠檬"
+        ],
+        "tags": [
+          "pastry",
+          "tart"
+        ],
+        "distance": 6.2,
+        "player_distance": 1.7,
+        "horizontal": 0.85,
+        "alignment": 0.11
+      },
+      {
+        "id": "plum_horn",
+        "generation": 1,
+        "label": "Plum horn",
+        "verbs": [
+          "pipe_filling",
+          "sugar_dust"
+        ],
+        "names": [
+          "plum horn",
+          "梅子螺管",
+          "horn",
+          "螺管",
+          "cream horn",
+          "奶油螺",
+          "plum roll",
+          "梅子卷",
+          "pastry horn",
+          "螺旋卷"
+        ],
+        "tags": [
+          "pastry",
+          "horn"
+        ],
+        "distance": 2.6,
+        "player_distance": 3.3,
+        "horizontal": -0.95,
+        "alignment": -0.16
+      },
+      {
+        "id": "cocoa_ring",
+        "generation": 1,
+        "label": "Cocoa ring",
+        "verbs": [
+          "sugar_dust",
+          "dish_up"
+        ],
+        "names": [
+          "cocoa ring",
+          "可可圈",
+          "chocolate donut",
+          "巧克力甜甜圈",
+          "cocoa",
+          "可可",
+          "chocolate ring",
+          "巧克力圈",
+          "chocolate doughnut",
+          "巧克力甜圈",
+          "choc ring",
+          "巧克力"
+        ],
+        "tags": [
+          "pastry",
+          "ring"
+        ],
+        "distance": 5.8,
+        "player_distance": 2.2,
+        "horizontal": -0.06,
+        "alignment": 0.99
+      }
+    ]
+  }
+]

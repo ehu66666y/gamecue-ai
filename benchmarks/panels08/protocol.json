@@ -1,0 +1,38 @@
+{
+  "D": {
+    "comparison": "baseline first and candidate second on same masked turns",
+    "language": {
+      "en": 128,
+      "zh": 128
+    },
+    "n": 256,
+    "target": {
+      "maxFalse": 0,
+      "maxP95Us": 1000,
+      "maxWrong": 0,
+      "minimumActiveRecallPct": 95,
+      "minimumCancelPct": 100,
+      "minimumExactPct": 95
+    },
+    "worlds": 4
+  },
+  "R": {
+    "evaluation": "four paired routes as specified in benchmarks/advice08/PROTOCOL.md",
+    "language": {
+      "en": 96,
+      "zh": 96
+    },
+    "n": 192,
+    "worlds": 6
+  },
+  "advice": "c4d04a05deada81a24849734f33948c8b17cc1d25c9a61ba25888beb0b8b2b45",
+  "baseline": "b704d1994da96253ce9dc8ad7e116ba0bcb73b70",
+  "candidate": "907152c7d97463c303560a07bcb841059ed2056d",
+  "format": "gamecue.panels08.1",
+  "inventory": "6475537a93977ef19f8df61327d70e0b45f3f4cc6ce5330a8d7e84cd101be137",
+  "priorDigest": "6f4e63acc83b215dfe6c482c0c33c0aee5d8250813a24fd9bb5f08875645f458",
+  "priorKeys": 14568,
+  "rule": "All rows retained. One primary capture per host and configuration. No scoring before all recordings have hashes. Follow-ups remain separate.",
+  "sealed": "2026-12-14T16:12:51+00:00",
+  "transfer": "51e3cdb739e554e7fe6edab5af4a738f6246f7d8a56ac9d37beae18838cca465"
+}

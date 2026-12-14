@@ -1,0 +1,177 @@
+[
+  {
+    "id": "q8v",
+    "kind": "bring",
+    "noun": {
+      "zh": "杯子",
+      "en": "cup"
+    },
+    "items": [
+      {
+        "id": "s2m",
+        "zh": "右上方带茶滤的白色杯子",
+        "en": "White cup with a tea infuser at upper right"
+      },
+      {
+        "id": "a5g",
+        "zh": "左上方带吸管的橙色杯子",
+        "en": "Orange cup with a straw at upper left"
+      },
+      {
+        "id": "t9w",
+        "zh": "右下方有两个把手的橙色杯子",
+        "en": "Orange cup with two handles at lower right"
+      },
+      {
+        "id": "j6h",
+        "zh": "左下方带容量刻度的白色杯子",
+        "en": "White cup with volume markings at lower left"
+      }
+    ]
+  },
+  {
+    "id": "d9n",
+    "kind": "inspect",
+    "noun": {
+      "zh": "显示屏",
+      "en": "display"
+    },
+    "items": [
+      {
+        "id": "w7k",
+        "zh": "从上数第三块，显示空气湿度的圆形显示屏",
+        "en": "Round display showing air humidity, third from top"
+      },
+      {
+        "id": "k2e",
+        "zh": "最下层显示光照强度的方形显示屏",
+        "en": "Square display showing light intensity, bottom tier"
+      },
+      {
+        "id": "u4j",
+        "zh": "最上层显示叶片温度的圆形显示屏",
+        "en": "Round display showing leaf temperature, top tier"
+      },
+      {
+        "id": "f8p",
+        "zh": "从上数第二块，显示土壤含水量的方形显示屏",
+        "en": "Square display showing soil moisture, second from top"
+      }
+    ]
+  },
+  {
+    "id": "j3l",
+    "kind": "bring",
+    "noun": {
+      "zh": "徽章",
+      "en": "badge"
+    },
+    "items": [
+      {
+        "id": "x2h",
+        "zh": "正中带太阳图案的金色圆形徽章",
+        "en": "Gold circular badge with a sun motif in the center"
+      },
+      {
+        "id": "g6n",
+        "zh": "右端带雪花图案的银色菱形徽章",
+        "en": "Silver diamond-shaped badge with a snowflake at the right end"
+      },
+      {
+        "id": "n7r",
+        "zh": "左端带弯月图案的银色圆形徽章",
+        "en": "Silver circular badge with a crescent at the left end"
+      }
+    ]
+  },
+  {
+    "id": "y6b",
+    "kind": "inspect",
+    "noun": {
+      "zh": "自助机",
+      "en": "kiosk"
+    },
+    "items": [
+      {
+        "id": "b1z",
+        "zh": "从右数第二台，蓝顶纪念照拍摄自助机",
+        "en": "Blue-top kiosk for souvenir photos, second from right"
+      },
+      {
+        "id": "h3t",
+        "zh": "最左端的绿顶耳机租借自助机",
+        "en": "Green-top kiosk for headset rentals, far left"
+      },
+      {
+        "id": "m8f",
+        "zh": "最右端的绿顶座位图查询自助机",
+        "en": "Green-top kiosk for seating charts, far right"
+      },
+      {
+        "id": "v5k",
+        "zh": "正中的黄顶外套寄存自助机",
+        "en": "Yellow-top kiosk for coat storage, center"
+      },
+      {
+        "id": "p7d",
+        "zh": "从左数第二台，蓝顶节目单打印自助机",
+        "en": "Blue-top kiosk for printing programs, second from left"
+      }
+    ]
+  },
+  {
+    "id": "r4f",
+    "kind": "bring",
+    "noun": {
+      "zh": "篮子",
+      "en": "basket"
+    },
+    "items": [
+      {
+        "id": "c7x",
+        "zh": "前排右侧装着毛线团的布制篮子",
+        "en": "Cloth basket of yarn balls, front right"
+      },
+      {
+        "id": "e3p",
+        "zh": "后排右侧装着拉链的藤编篮子",
+        "en": "Wicker basket of zippers, back right"
+      },
+      {
+        "id": "z5s",
+        "zh": "后排左侧装着卷尺的布制篮子",
+        "en": "Cloth basket of measuring tapes, back left"
+      },
+      {
+        "id": "l1a",
+        "zh": "前排左侧装着纽扣的藤编篮子",
+        "en": "Wicker basket of buttons, front left"
+      }
+    ]
+  },
+  {
+    "id": "v1c",
+    "kind": "inspect",
+    "noun": {
+      "zh": "雕像",
+      "en": "statue"
+    },
+    "items": [
+      {
+        "id": "i3g",
+        "zh": "中间台阶上戴围巾的大理石大象雕像",
+        "en": "Marble elephant statue in a scarf on the middle step"
+      },
+      {
+        "id": "o9u",
+        "zh": "最低一级台阶上戴王冠的青铜兔子雕像",
+        "en": "Bronze rabbit statue in a crown on the lowest step"
+      },
+      {
+        "id": "a6r",
+        "zh": "最高一级台阶上戴围巾的青铜猫头鹰雕像",
+        "en": "Bronze owl statue in a scarf on the highest step"
+      }
+    ]
+  }
+]
