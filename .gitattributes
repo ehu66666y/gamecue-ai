@@ -6,3 +6,4 @@
 *.zip binary
 # Preserve the raw Windows Mono capture signed by the scale manifest.
 /benchmarks/results/2026-12-14-scale/mono.jsonl -text -diff
+/benchmarks/results/2026-12-14-scale-final/mono.jsonl -text -diff
