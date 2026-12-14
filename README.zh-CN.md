@@ -8,6 +8,8 @@
 
 GameCue AI 帮游戏开发者把小模型接到角色的对白、观察和动画上。先用预写台词和动作做一个能玩的场景，再按需要接入本地分类器、向量检索或语言模型。游戏决定角色看到了什么、能做什么、什么时候必须停下。
 
+我会利用业余时间持续维护 GameCue AI，有空就会常来更新。—— LSM
+
 **[浏览器离线试玩](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.6.1/GameCueAI-Playground-0.6.1.zip) · [Godot 4.8 插件](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.6.1/GameCueAI-Godot-Store-0.6.1.zip) · [110 句实测复盘](docs/experiments/110-turns.zh-CN.md) · [讨论区](https://github.com/ehu66666y/gamecue-ai/discussions)**
 
 **[给编程智能体的接入 Skill](skills/gamecue-integrate/SKILL.md) · [十分钟接入 Godot](docs/GODOT-QUICKSTART.md) · [Unity / C#](packages/com.lsm.gameai/README.md) · [下载试玩](#下载试玩) · [查看实测](#查看实测)**

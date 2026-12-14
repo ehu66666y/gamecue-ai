@@ -8,6 +8,8 @@
 
 GameCue AI connects local models to NPC dialogue, perception and animation. Start with authored lines and poses. Add a classifier, retrieval or a language model where it helps. Your game decides what each character can see, which actions are allowed and when to interrupt.
 
+I work on GameCue AI in my spare time and will keep updating it as often as I can. — LSM
+
 **[Offline browser playground](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.6.1/GameCueAI-Playground-0.6.1.zip) · [Godot 4.8 add-on](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.6.1/GameCueAI-Godot-Store-0.6.1.zip) · [Inside the 110-turn experiment](docs/experiments/110-turns.md) · [Discussions](https://github.com/ehu66666y/gamecue-ai/discussions)**
 
 **[Agent integration Skill](skills/gamecue-integrate/SKILL.md) · [10 minutes with Godot](docs/GODOT-QUICKSTART.md) · [Unity / C#](packages/com.lsm.gameai/README.md) · [Play on Windows](#downloads) · [Benchmarks](#benchmarks)**
