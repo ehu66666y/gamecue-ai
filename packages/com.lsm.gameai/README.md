@@ -1,6 +1,8 @@
 # GameCue AI
 
-## 0.7 · Unity companion quick start
+## 0.8 · Unity companion quick start
+
+To try partial observation, install the package below, open **Tools → GameCue AI → Studio → Open Rain Shelter** in an empty test project, then press **Play**. Use **W** to lift the blind and **P** to ask. Choose **1** or **2**, press **C**, then interrupt with **Esc**. [Shelter setup and limits](https://github.com/ehu66666y/gamecue-ai/blob/v0.8.0/docs/UNITY_RAIN_SHELTER.md) · [Optional model review](https://github.com/ehu66666y/gamecue-ai/blob/v0.8.0/docs/REVIEW-CLIENTS.md)
 
 The room is an intentionally small teaching example. Its four fixed slots illustrate a control flow. For another game, supply your own verbs, live objects and permissions through [LiveCommands](https://github.com/ehu66666y/gamecue-ai/blob/v0.8.0/docs/COMMANDS.md) and measure your own workload.
 
@@ -18,7 +20,9 @@ The room is an intentionally small teaching example. Its four fixed slots illust
 
 The room uses primitive markers. It tests handoff, blocked interactions and a position change at the door. For pathfinding use the Harbor motor on a baked NavMesh. The native bridge and its dependencies are for Windows x64. The model integration has been exercised in Unity's embedded Mono runtime. Editor Play, an exported Unity Player, IL2CPP and physical phones remain unverified.
 
-## 0.7 · 在 Unity 里试用同伴
+## 0.8 · 在 Unity 里试用同伴
+
+按下文安装包后，在空白测试工程选 **Tools → GameCue AI → Studio → Open Rain Shelter**，点 **Play**。按 **W** 掀帘、**P** 询问、**1** 或 **2** 选伞、**C** 确认、**Esc** 中断。[雨亭设置和限制](https://github.com/ehu66666y/gamecue-ai/blob/v0.8.0/docs/UNITY_RAIN_SHELTER.zh-CN.md) · [可选模型复核](https://github.com/ehu66666y/gamecue-ai/blob/v0.8.0/docs/REVIEW-CLIENTS.zh-CN.md)
 
 这间小屋是刻意简化的教学示例，四个固定槽位用来讲解接入流程。真实项目可通过 [LiveCommands](https://github.com/ehu66666y/gamecue-ai/blob/v0.8.0/docs/COMMANDS.zh-CN.md) 提供自己的动作、动态物体和权限，再按实际负载验收。
 

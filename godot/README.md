@@ -1,5 +1,9 @@
 # GameCue AI · Rain House / 雨夜小屋
 
+These small teaching scenes show how to integrate one feature at a time. Test your maps, vocabulary and device budgets separately. Press **F5 → Rain Shelter**, then **W** to raise the blind, **P** to preview, **C** to confirm and **Esc** to interrupt. The [shelter](https://github.com/ehu66666y/gamecue-ai/blob/v0.8.0/docs/LOOKOUT.md) demonstrates partial sight and sound with rules alone.
+
+这些场景是刻意简化的教学示例，便于逐项接入。实际应用要另测地图规模、语言和设备开销。按 **F5 → 去雨亭**，按 **W** 掀帘、**P** 预览、**C** 确认、**Esc** 中断。[雨亭](https://github.com/ehu66666y/gamecue-ai/blob/v0.8.0/docs/LOOKOUT.zh-CN.md)只用规则演示角色看得见、听得见哪些事物。
+
 **0.8.0** · Ask for an umbrella, tap Breakfast, then say “Closest to you”. Play Carry logs and use an arrow key to interrupt before the camp boundary. The plain project handles direct references and scripted facts. The optional Review build adds a local decoder for indirect requests.
 
 先说“递给我一把伞”，问“明天早上吃什么”，再说“递给我离它近的那一把”。试送柴时方向键可接管，到门前必须确认。基础工程可离线判断远近，Review 版可额外复核“拿把伸手就够得着的”。

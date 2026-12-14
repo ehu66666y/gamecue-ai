@@ -1,6 +1,6 @@
 # Optional review of uncertain turns
 
-[简体中文](REVIEW.zh-CN.md) · [Local GGUF setup](LOCAL-REVIEW.md) · [HTTP reviewer instructions](../src/LSM.GameAI.Review/reviewer.txt)
+[简体中文](REVIEW.zh-CN.md) · [Qualify a reviewer](REVIEW-QUALIFY.md) · [Local GGUF setup](LOCAL-REVIEW.md) · [HTTP reviewer instructions](../src/LSM.GameAI.Review/reviewer.txt)
 
 Keep the game on its normal local path unless a turn needs a second opinion. A trusted host can send **one player utterance and up to eight public choices** to this separate .NET 10 process. It returns a suggested preview, a request to clarify or an abstention. There is no execution, confirmation, tool, arbitrary text or game-state write endpoint.
 
@@ -119,3 +119,9 @@ The smaller of the request and server deadlines applies, including elapsed uploa
 Chat Completions must return one `choices` entry with `finish_reason="stop"`. Ollama must return `done=true` and `done_reason="stop"`. Both require a non-streaming `assistant` message with JSON in a string `content` field. Providers that add unsupported envelope fields, tools, refusal text or reasoning to that message fail closed. An HTTP disconnect or timeout cancels the upstream read and discards late results. It cannot guarantee that a remote service stops its own computation.
 
 The broker reserves one attempt before dispatch, with no queue, retries or refunds on cancellation or failure. A dispatched ID stays spent until process exit. With `actorHash`, identical scoped input is also rejected for two seconds. Restarting resets these in-memory limits. Prices vary by model and token use, so configure a hard spending limit at the provider. Offline checks cover protocol and failure behavior. A particular provider's accuracy, latency and price require a separate evaluation.
+
+### Private llama.cpp endpoints
+
+The LAN Chat Completions adapter recognizes the optional numeric `timings` object returned by llama.cpp b13171. It checks the three token counts and any reported durations and rates, then discards them. Unknown fields, non-finite values or timing data in the hosted response contract still cause a local fallback. No timing counter can affect the permitted choices.
+
+The [two-provider study](https://github.com/ehu66666y/gamecue-ai/tree/v0.8.0/benchmarks/providers08) used the same small Qwen model with a direct CPU call and an actual HTTP model server on loopback. Its prefix-cache comparison covers the two HTTP arms only. Run the same kinds of withdrawal, ambiguous reference and substitution tests on your own model. Keep credentials and player text outside public evidence.

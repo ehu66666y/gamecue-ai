@@ -6,6 +6,7 @@ A companion can pick the right umbrella, fail to notice a cancellation and still
 
 | Your question | Start here |
 | --- | --- |
+| How do observation loss, reviewer mistakes and dense scenes affect 0.8? | [0.8 studies](#edge) · [Test your own reviewer](REVIEW-QUALIFY.md) |
 | Can I reproduce a published number without installing an engine? | [Audit the recordings and charts](#audit) |
 | What changed in Rain House? | [Read the metrics](#metrics) · [Rounds A–H](#studies) · [Focus](#focus) |
 | Does the command reader handle a different game's vocabulary? | [Transfer A, B and C](#transfer) · [Shared command tests](#command-tests) |
@@ -14,6 +15,60 @@ A companion can pick the right umbrella, fail to notice a cancellation and still
 | Where are the ferry, cabin, cache, crowd and browser tests? | [0.3 through 0.6.1](#history) |
 | Does my build work on its own? | [SDK, fitting, engines and packages](#lab) · [Record a new run](#capture) |
 | How do I test my own application? | [Acceptance design](#acceptance) · [Advisory use in simulation](#advisory) |
+
+<a id="edge"></a>
+
+## 0.8 · From a teaching scene to an unfamiliar world
+
+**The games in this repository deliberately teach one interaction at a time.** In Rain Shelter you and Mei see different things. A real project may have hundreds of observers, temporary occlusion, old replies, unrelated conversations and repeated labels. A tutorial can explain the API. Evaluate these risks separately before changing what an actor can do.
+
+Download [Edge Study](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.8.0/GameCueAI-Edge-Study-0.8.0.zip), check the release digest, extract the whole ZIP and run `python -I -B -S verify.py` at its root with Python 3.11+. The [guide](EDGE-PACK.md) walks through the raw entries. All 18 checks work offline. The regular Benchmarks ZIP carries historical studies. To build Edge Study from a checkout run `python -B scripts/package_edge.py --out .artifacts/edge --check`.
+
+### Do new words survive a change of game?
+
+The [G protocol](../benchmarks/launch08/PROTOCOL.md) compares two versions on exactly the same first request. Four unseen fictional worlds, six items each, 128 English and 128 Chinese turns. A separate AI session checked the author's key with the expected answers hidden. A digest comparison against 15,912 normalized earlier texts screened exact repeats. This cannot eliminate stylistic similarity or establish human agreement. Save the observations before scoring, keep every miss and do not credit a second try.
+
+![Exact decisions, successful previews and missed actions on G](../benchmarks/digest08/commands-en.svg)
+
+Read each row across. D through F show what happened on the first run of **earlier candidates**, before those panels became development material. G tests the release reader. These are different worlds. Do not pool them or count Godot and Unity Mono as separate groups of speakers. The detailed columns refer to each row's candidate on Godot.
+
+| Panel | Reference → candidate / 256 | Correct actions / 144 | Cancellations / 32 | Unwanted / 112 | Wrong target / 144 |
+|---|---:|---:|---:|---:|---:|
+| [D](../benchmarks/results/2026-12-14-transfer08/summary.json) | 230 → 218 | 120 | 29 | 2 | 3 |
+| [E](../benchmarks/results/2026-12-14-follow08/summary.json) | 211 → 212 | 117 | 27 | 2 | 2 |
+| [F](../benchmarks/results/2026-12-14-confirmation08/summary.json) | 198 → 202 | 111 | 25 | 2 | 0 |
+| [G](../benchmarks/results/2026-12-14-launch08/summary.json) | 221 → 218 | 124 | 32 | 3 | 0 |
+
+On G, 8 responses improved and 11 regressed. **218/256** were exact (85.16%, descriptive 95% Wilson interval 80.28–88.99%). With 124 correct out of 127 previews, precision was 97.64%. Twenty requests received no preview, so recall was just **124/144**. Only 10/24 ambiguous requests got the expected response. Neither 95% goal nor zero false previews was met. A proposal has no effect in this study.
+
+- **Identity and density.** Change opaque IDs and reverse input order to test whether item order or an identifier became a shortcut. Add 122 unrelated distractors to test cost. The decisions held, but synchronous Godot/Mono P95 went from 0.695/1.475 ms to 3.850/1.535 ms. Filling 128 slots with indistinguishable copies changes what a correct answer means. That condition produced no previews and 225/256 expected decisions. These are the original 256 sentences repeated under intervention.
+- **A missing observation.** The [strict reference replay](../benchmarks/absence08/README.md) runs the complete view and each of six possible omissions. It scored 201/256 with the complete view. Exclude legitimate changes to “nearest” from the fixed-target count. In 1/112 fixed-target removals both hosts still proposed a substitute. [Case 125](../benchmarks/launch08/G/cases.json) corrects “tablecloth” to “blue sheet”. When the sheet vanished, the earlier noun won. A receipt cannot solve a misread first request. Ask again when the reference cannot be resolved.
+
+### Is more evidence worth the wait?
+
+![Comparing model and scene evidence under the T protocol](../benchmarks/digest08/context-en.svg)
+
+1. **R, a second opinion.** On [192 paired turns](../benchmarks/advice08/README.md), BGE alone scored 87. Selective Qwen review reached 91 but raised wrong proposals from two to three. Reviewing every eligible turn matched 73. The 128 loopback calls had P95 744.159 ms excluding quota waits. [Single-pass retrieval](../benchmarks/semantic08/REPORT.md) later used R for development. Its 104 matches are not an independent test.
+2. **S, public attributes.** The original spatial reader cast no votes. An [exploratory extension](../benchmarks/meaning08/ADDENDUM.md) added visible attributes after those aggregate diagnostics were known. The [hybrid](../benchmarks/results/2026-12-14-meaning08/attribute/report.json) scored 109/192, including three wrong previews. This motivated a fresh evaluation.
+3. **T, a new panel.** On [192 untouched requests](../benchmarks/context08/PROTOCOL.md) with 120 desired actions, scene evidence alone matched 105. The [predeclared hybrid](../benchmarks/results/2026-12-14-context08/attribute/report.json) matched 106, found 38 targets, missed 82 and made zero wrong suggestions. Only 1/24 repairs succeeded. The plan says four objects per world. The [frozen data](../benchmarks/context08/T/worlds.json) actually contain **4, 5, 3, 5, 4, 3**. We retained the plan, all 24 objects and every turn. Combining recordings offline cannot establish end-to-end latency.
+4. **The review path itself.** [64 separate turns](../benchmarks/providers08/README.md) exercise the same CPU weights with two prompt formats. For HTTP, a matched pair controls the bytes sent upstream while toggling prefix reuse. Server counters document reuse. P95 over all turns fell from 1,245.238 to 504.278 ms. No decisions changed. Both HTTP runs had 45 wrong previews. Direct GGUF had seven. We did not test a physical LAN or a paid API.
+5. **Order effects.** [Repeat and rotate](../benchmarks/order08/README.md) distinguishes stable answers from dependence on the temporary ID and position. In 48 cases HTTP kept the same slot but picked a different item. Requiring agreement left four mistakes and lost all 12 previously correct targets. Measure helpful and harmful changes with the [qualification tools](REVIEW-QUALIFY.md) before enabling any review.
+
+![Client timing including fallbacks and measured reuse](../benchmarks/providers08/latency-en.svg)
+
+### Does the host stay responsive and retain authority?
+
+![Frame batches with static and changing observations](../benchmarks/digest08/batches-en.svg)
+
+| Exercise | Why it exists | How to read the result |
+|---|---|---|
+| [Actor filtering](../benchmarks/senses08/README.md) and [catalog](../benchmarks/senses08/catalog/README.md) | Project 65,536 indexed objects to partial observations for 256 actors. A separate reference checks identity, ordering and expiration. | Each runtime matched 6,144 expected observations. Preparing public rows in Godot reduced eight-observer P95 from 31.720 to 11.376 ms at high density. Preparing the whole catalog took 782.379 ms. No ray casting, drawing or inference was timed. |
+| [End of the synchronous path](../benchmarks/frames08/README.md) | Include parsing with sensing. Compare static and rebuilt public rows to expose costs hidden by earlier microbenchmarks. | Eight actors and 128 candidates each took 40.201 → 30.432 ms P95 for static data but 137.559 → 149.581 ms for dynamic data. Both exceed a 60 Hz frame. Filter close to the actors and stagger nonurgent work. Never delay Stop. |
+| [Busy workers](TIMEOUTS.md) | A worker can outlive a deadline. Compare immediate resubmission and yielding a frame to see when the next request can get through. | 17,664 attempts include 8,832 pilot attempts and 8,832 interleaved attempts across only 64 repeated validation cases. The CPU was restricted to two logical processors. This measures backpressure, not mobile performance. |
+| [Chimes](../benchmarks/chimes08/README.md) | Test two views of a shared ledger. Interrupt after a proposal, before writing, or change the object. Count writes separately from language decisions. | 288 steady windows recorded one write each. 864 interrupted windows recorded none. Development language replay rose from 172 to 228/240 with four regressions. The [strict check](EDGE-PACK.md) deliberately reports them. |
+| [WorldCheck](WORLDCHECK.md) and [review clients](REVIEW-CLIENTS.md) | First inject a known error. If the measurement misses it, a green run proves little. Then cancel during review, replace a target, expire a response and replay confirmation. | The small gallery caught both injected withdrawal faults on .NET, Mono and Godot. Run it again on your own host with ground truth from actual state changes. Keep the hardware interface read-only. |
+
+Record observation time, queue delay, inference, frame cost and the observed effect separately. Start a fresh panel when changing a prompt, model, grammar or threshold after reading the errors. A passing recount checks the arithmetic and input hashes. A deployment decision still needs evidence from the intended device and host.
 
 <a id="audit"></a>
 

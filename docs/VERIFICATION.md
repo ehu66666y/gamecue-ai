@@ -2,6 +2,33 @@
 
 [Recount the files](TESTING.md#audit) · [离线复算命令](TESTING.zh-CN.md#audit) · [Test a build](TESTING.md#lab) · [从源码验收](TESTING.zh-CN.md#lab)
 
+<a id="evidence-08"></a>
+
+## 0.8 · Partial observation and optional review / 有限感知与按需复核 · 2026-12-15
+
+[Why each test exists](TESTING.md#edge) · [各项测试如何设计](TESTING.zh-CN.md#edge) · [Recount the measurements](EDGE-PACK.md) · [自己复算](EDGE-PACK.zh-CN.md) · [0.8 downloads](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.8.0)
+
+**Rain Shelter and the other games are deliberately simple teaching examples.** Their checks exercise particular contracts. They cannot establish the accuracy of another game's commands or the performance of physical hardware. Most captures are dated December 14 UTC. The release work continued on December 15 in Singapore.
+
+**雨亭等小游戏只用于教学，刻意简化了世界和规则。** 下表列的是接口与交付检查。项目换了词表、观测密度、设备或模型，都要用相应的场景重新验收。原始记录按 UTC 命名，本地验收跨到新加坡时间 12 月 15 日。
+
+| Check / 检查 | Observed / 实测 | Scope / 范围 |
+|---|---|---|
+| .NET 10 and C# 8 | 52/52 SDK groups, 181 coordinator and 82 perception checks. Unity 2022.3 managed compiler and bundled Mono also ran the shared tests. | [Commands](COMMANDS.md) · [协同](COORDINATION.zh-CN.md) · [感知](PERCEPTION.zh-CN.md) |
+| Godot 4.8 | 363 Rain Shelter checks, 192 coordination and 86 catalog checks. Fresh plugin activation, standalone scenes, bridge and both Cuepack actors passed. | [遮挡、权限、中断](LOOKOUT.zh-CN.md) · [Managed example](UNITY_RAIN_SHELTER.md) · Mono 模拟宿主另有 63 项雨亭检查。 |
+| Host references and command guards | Godot and .NET agreed on seven fields across 764 cases. A separate command check ran 275 base, 192 strict, 344 discourse cases and 5,180 controls. | [Reference tests](../tests/scene_reference/run.py) · [指令测试](../tests/command_language.py) · Controlled regressions, not independent player data. |
+| [WorldCheck](WORLDCHECK.md) | .NET, Godot and Unity Mono each reproduced ten cases and detected both injected withdrawal errors. | [用自己的状态变更复测](WORLDCHECK.zh-CN.md) · Simulated host, no hardware. |
+| [Review broker](REVIEW.md) | 347 loopback and synthetic checks. Client transport checks numbered 74 on .NET, 74 on Mono and 88 on Godot. A published local host passed disabled, authenticated, native and replay tests. | [复核接口](REVIEW.zh-CN.md) · No commercial provider credentials or external network used in these tests. |
+| [Cross-runtime review](../tests/review_bridge/run.py) | 346 checks across the three runtimes. A real local GGUF ran six requests per native client. Stale, failed and cancelled cases were retained. | [本机推理](LOCAL-REVIEW.zh-CN.md) · The effects were in a test host. They demonstrate authorization checks, not model quality. |
+| [Qualification](REVIEW-QUALIFY.md) | 15 scoring and eight recording tests. Ran the two-row example twice against a local GGUF broker. The scorer rejected the small sample as designed. | [换位实测流程](REVIEW-QUALIFY.zh-CN.md) · Only an explicitly enabled recorder can contact a loopback broker. |
+| [Unity Windows overlay](NATIVE-REUSE.md) | Rebuilt with current notices, rechecked the pinned 0.7.0 runtime hashes and ran the Mono native suite twice, 23 checks per pass. Seven kit tests passed. | [复用边界](NATIVE-REUSE.zh-CN.md) · Queued and active cancellation can emit backend abort diagnostics. Recovery and stale-client checks passed. No Editor Play or IL2CPP result. |
+| [Offline playground](PLAYGROUND.md) | All five scenes in both languages ran in local Edge with zero external requests or browser errors. Bell samples and state transitions were checked. | 本地浏览器交互和音频样本检查，未测物理扬声器。No native inference in this teaching ZIP. |
+| [Evidence archive](EDGE-PACK.md) | Six packaging tests, 527 files, 18 offline recounts. Identical builds used fixed ordering, permissions and timestamps. | [逐项追溯](EDGE-PACK.zh-CN.md) · Checksums and recomputation do not imply a passing model. |
+
+**Limits.** G had 218/256 exact decisions, 124/144 correct requested previews and 32/32 withdrawals. Both hosts made three unwanted proposals. The strict missing-target condition still substituted one object in 112 cases. In a separate set, T, 82 of 120 requested targets were missed. The [reviewer diagnostic](../benchmarks/providers08/README.md) and [order replay](../benchmarks/order08/README.md) did not justify turning review on by default.
+
+**边界。** G 组两个引擎都答对 218/256，正确响应 124/144 次动作请求，撤销识别 32/32，各有 3 次多余预览。严格模式在 112 次指定对象消失后仍有一次误替代。另一个 T 组漏掉 82/120 次动作请求。[复核对照](../benchmarks/providers08/README.zh-CN.md)和[候选换位](../benchmarks/order08/README.zh-CN.md)都不足以支持默认开启复核。未验证手机真机、跨机器局域网、付费云端模型、真实传感器或执行器。
+
 ## 0.7 · Release packages / 发布包
 
 - **Windows x64.** [Recorded package checks](../benchmarks/results/2026-12-14-windows-07/summary.json) cover three separately extracted builds, five policies each, both languages and a clean, warm and repaired model cache. The tests ran the headless exported executables and mounted the game packs for 1,407 assertions on known inputs. These are regression checks. Windows model review was exercised separately from the Scene and Grounded paths. No decoder was used for those two policies.

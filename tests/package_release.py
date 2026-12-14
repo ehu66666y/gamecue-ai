@@ -23,7 +23,7 @@ class ReleaseTests(unittest.TestCase):
     def test_hashes_and_names(self):
         expected = {asset(kind) for kind in ("tools", "Godot", "Godot-Store", "Godot-demo", "Fit", "benchmarks")}
         expected.add(OUT / f"com.lsm.gameai-{VERSION}.tgz")
-        expected.update(asset(kind) for kind in ("Press", "Playground", "source") if asset(kind).is_file())
+        expected.update(asset(kind) for kind in ("Press", "Playground", "source", "Edge-Study") if asset(kind).is_file())
         lines = (OUT / "SHA256SUMS.txt").read_text("ascii").splitlines()
         self.assertEqual(len(lines), len(expected))
         for path in expected:
@@ -64,8 +64,9 @@ class ReleaseTests(unittest.TestCase):
         instructions = (ROOT / "src/LSM.GameAI.Review/reviewer.txt").read_bytes()
         for kind in ("tools", "Fit", "benchmarks"):
             with self.subTest(kind=kind), zipfile.ZipFile(asset(kind)) as archive:
-                for path in (*package.REVIEW_GUIDES, *package.REVIEW_SKILL):
+                for path in (*package.REVIEW_GUIDES, *package.REVIEW_SKILL, *package.REVIEW_CHECKS):
                     self.assertEqual(archive.read(path), (ROOT / path).read_bytes())
+                self.assertFalse(any("providers08/" in name or "order08/" in name for name in archive.namelist()))
                 self.assertEqual(archive.read("skills/gamecue-review/references/reviewer.txt"), instructions)
                 servers = {path for path in archive.namelist() if path.startswith("review-host/")}
                 self.assertEqual(servers, set(package.REVIEW_HOST) if kind == "tools" else set())
@@ -114,7 +115,9 @@ class ReleaseTests(unittest.TestCase):
                     self.assertIn(b"habits/habits.tscn", archive.read("README.md"))
                     for name in ("habits.gd", "habits.tscn", "harbour.gd"):
                         self.assertEqual(archive.read("habits/" + name), (ROOT / "examples/habits" / name).read_bytes())
-                    for name in ("tests/adaptive.gd", "tests/adaptive_field.gd", "tests/studio.gd",
+                    for name in ("demo/lookout.tscn", "demo/lookout.gd", "demo/lookout_art.gd", "demo/lookout_room.gd",
+                                 "tests/lookout.gd", "tests/perception.gd", "tests/catalog.gd", "tests/coordination.gd",
+                                 "tests/adaptive.gd", "tests/adaptive_field.gd", "tests/studio.gd",
                                  "tests/refinement.gd", "tests/refined_session.gd", "demo/adaptive_session.gd",
                                  "demo/refined_session.gd", "data/turn_model.json", "demo/responsive_session.gd",
                                  "tests/cadence07.gd", "tests/review_repeats.gd", "demo/scoped_session.gd",
@@ -253,6 +256,10 @@ class ReleaseTests(unittest.TestCase):
             self.assertIn(f"GameCue AI {VERSION}", readme)
             self.assertIn("0.6.1", readme)
             self.assertIn("0.6.0", readme)
+            for language in ("en", "zh"):
+                for key in [f"docs/brand/shelter-{language}.png",
+                            *(f"benchmarks/digest08/{k}-{language}.svg" for k in ("commands", "context", "batches"))]:
+                    self.assertEqual(archive.read(key), (ROOT / key).read_bytes(), key)
             self.assertEqual(archive.read("docs/LAUNCH.md"), (ROOT / "docs/LAUNCH.md").read_bytes())
             self.assertFalse(any(name.lower().endswith(".zip") for name in archive.namelist()))
 

@@ -6,7 +6,7 @@ An operator sees two identical totes through the camera of an inspection station
 
 **GameCue fits between perception and a proposed task.** A game, digital twin or recorded sensor feed provides a local observation. GameCue suggests an action and a target or asks a question. The operator and host decide whether to proceed. A separate observation tells the host what actually happened. A read-only adapter can simply log proposals for comparison.
 
-The games and inspection program are deliberately small teaching examples. Version 0.7 accepts structured observations from a host and tracks cancellations, proposals and receipts. The warehouse example writes an in-memory mark. No physical equipment receives commands. Cameras, manipulators, real-time control and hardware safety have not been validated.
+The games and inspection program are deliberately small teaching examples. Version 0.8 adds [partial observations](PERCEPTION.md) and [optional review](COORDINATION.md) to the proposal and receipt workflow. The warehouse example writes an in-memory mark. No physical equipment receives commands. Cameras, manipulators, real-time control and hardware safety have not been validated.
 
 ## Reproduce a stale confirmation
 
@@ -37,10 +37,24 @@ Use the host's spatial index to query a room, region or field of view. Apply acc
 A view holds at most 128 items. Reuse spatial data but refresh observations and permissions. Update the index when an object or the point of view moves. Keep requests separate per actor and share a ledger per world. Advance the world epoch on reload and discard pending work. Under load, handle stops, takeovers and expiration first. Spread lower-priority work over frames. Keep language inference out of the frame loop.
 The [final 16,384-object capture](../benchmarks/results/2026-12-14-scale-final/summary.json) uses 64 tiles and 64 actors, processed eight at a time on one thread. With 8, 32 and 128 local candidates per actor, batch P95 reached 4.837, 7.747 and 19.525 ms in Godot and 1.325, 1.452 and 2.317 ms in Unity Mono. With 128 candidates, 29/120 Godot batches exceeded 16.667 ms before rendering, physics, sensors or model inference. Start with eight and measure thread time, queue delay, missed targets and unauthorized effects on your device. Ask for more observations when the view is insufficient.
 
+## A larger observer test
+
+In the [0.8 perception study](../benchmarks/senses08/README.md), a host first selected a local view from **65,536** objects for each of **256** actors. Godot, Unity Mono and .NET each matched the independent visibility and permission rules on all 6,144 scripted observations. This checks filtering under known inputs. It tells us nothing about whether a camera detected the right object or a human utterance was understood.
+
+For eight actors with 128 clear sightings each, the original Godot perception P95 was **31.686 ms**. In a separate [end-to-end logic experiment](../benchmarks/frames08/README.md), the dynamic eight-actor path with observation, confirmation, settlement and retries cost **149.581 ms** at P95 in the updated arm. Those costs overlap. Do not add them. None includes physical sensors or rendering.
+
+Start with three layers.
+
+1. **World index.** Track spatial cells, time, source and generation in the host. Edits invalidate the cell and its dependents. Keep the complete map out of model input.
+2. **Observer.** Build one bounded, authorized view per actor. Keep ties and exclusions visible to your selection policy. If truncation would decide between two candidates, ask for a clearer view. Reuse immutable public descriptors only. Refresh position, instance and permission every time.
+3. **Task.** Keep cancellation independent of the work queue. Send a reviewer only the current shortlist when explicitly enabled. Review can change a proposed task. It cannot reconstruct an unseen target or authorize a change. Log the result from a separate observer.
+
+[Run the gallery audit](WORLDCHECK.md) before increasing the workload. It deliberately injects an effect after a cancellation. A test that only checks the text of the reply would miss that fault.
+
 ## Research with real-world observations
 
 An offline evaluation can use authorized, de-identified sensor recordings. Preserve time, provenance and coordinate frames. Isolate personal data, raw images and full ground truth. Start with replay, then compare read-only recommendations against operator outcomes. Request a fresh observation when a reading cannot be verified. Keep equipment control, physical limits, manual stops and interlocks in independent, purpose-built systems.
 
-The roadmap separates observation adapters, evaluation and multi-actor coordination into reusable modules. Version 0.8 targets partial observations and optional model review. Version 0.9 targets provenance, expiry, per-actor memory and contention. Dedicated simulation and hardware adapter branches are possibilities once those interfaces stabilize. No robot driver ships here.
+The roadmap separates observation adapters, evaluation and multi-actor coordination into reusable modules. Version 0.9 targets provenance, expiry, per-actor memory and contention. Dedicated simulation and hardware adapter branches are possibilities once those interfaces stabilize. No robot driver ships here.
 
 For design comparisons see [Habitat-Lab's environments and task evaluation](https://github.com/facebookresearch/habitat-lab#readme) and [LeRobot's observations and episodic datasets](https://github.com/huggingface/lerobot#readme). These examples require neither package.

@@ -1,6 +1,6 @@
 # 为拿不准的指令增加可选复核
 
-[English](REVIEW.md) · [本机 GGUF 配置](LOCAL-REVIEW.zh-CN.md) · [HTTP 复核提示词](../src/LSM.GameAI.Review/reviewer.txt)
+[English](REVIEW.md) · [用自己的场景评测](REVIEW-QUALIFY.zh-CN.md) · [本机 GGUF 配置](LOCAL-REVIEW.zh-CN.md) · [HTTP 复核提示词](../src/LSM.GameAI.Review/reviewer.txt)
 
 普通游戏流程不需要启动复核服务。只有本地判断拿不准时，可信宿主才把**玩家本轮的一句话和最多八个公开候选项**交给这个独立的 .NET 10 进程。模型只能建议预览、要求澄清或放弃判断。服务没有执行、确认、调用工具、返回任意文本或改写游戏状态的接口。
 
@@ -119,3 +119,9 @@ GAMECUE_REVIEW_FORMAT=json_schema
 Chat Completions 的 `choices` 必须只有一项，且 `finish_reason="stop"`。Ollama 要求 `done=true` 且 `done_reason="stop"`。两者均须返回非流式 `assistant` 消息，并把 JSON 放在字符串 `content` 中。添加不受支持的封装字段、工具调用、拒绝说明或思考内容会触发保底。HTTP 断开或超时会中止上游读取并丢弃迟到的回复，远端服务是否停止计算由该服务决定。
 
 发送前就占用一次额度，不排队、不重试，取消和失败均不返还。已发送的编号在进程退出前不能再用。传入 `actorHash` 时，同一角色和版本的相同输入在两秒内也会被拒绝。重启会重置这些内存计数。调用次数无法直接折算成金额，请在供应商账户另设费用硬上限。离线测试覆盖协议和失败处理，未测商业模型的实际准确率、时延或费用。
+
+### 私有 llama.cpp 服务
+
+局域网 Chat Completions 接口能识别 llama.cpp b13171 返回的可选 `timings` 计时对象。它会核对三个词元计数与附带的耗时、速率数值，随后丢弃这些信息。出现未知字段、非有限数值，或云端接口带上该扩展时，会在本地回退。计时数据不能改动可用选项。
+
+[两种复核方式的对照](https://github.com/ehu66666y/gamecue-ai/tree/v0.8.0/benchmarks/providers08)使用同一份小型 Qwen 权重，分别实测直接 CPU 调用和本机回环 HTTP 模型服务。只有两个 HTTP 组用于对比前缀缓存。换模型后仍需复测撤销、指代不清和目标替换，公开记录不要包含凭据和玩家原话。

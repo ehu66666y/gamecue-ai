@@ -1,5 +1,11 @@
 # GameCue AI measurements / 端侧实测
 
+**[0.8 Edge Study](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.8.0/GameCueAI-Edge-Study-0.8.0.zip)** · [Questions, controls and limitations](https://github.com/ehu66666y/gamecue-ai/blob/v0.8.0/docs/TESTING.md#edge) · [每项实验的目的、对照与限制](https://github.com/ehu66666y/gamecue-ai/blob/v0.8.0/docs/TESTING.zh-CN.md#edge)
+
+The games are simple teaching examples. The separate Edge Study ZIP includes the new observations, bilingual charts and 18 offline checks. From its extraction root run `python -I -B -S verify.py` with Python 3.11+. The historical measurements below remain in the regular Benchmarks kit.
+
+小游戏用来说明如何接入。0.8 的记录、双语图表和 18 项离线核对程序单独放在专项包里。解压后用 Python 3.11 或更高版本在包根目录运行 `python -I -B -S verify.py`。下列往期结果继续保留在常规基准包。
+
 **[0.7 fourth study / 第四轮 320 句三策略对照](../docs/SCOPE.md)** · [Method / 方法](SCOPE07.md) · [Paired CSV / 配对统计](results/2026-12-14-scope/paired.csv) · [2,880 observations / 原始记录](results/2026-12-14-scope/)
 
 **[0.7 third study / 第三轮 320 句对照](../docs/RESPONSIVE.md)** · [Protocol / 方法](CADENCE07.md) · [Paired CSV / 配对统计](results/2026-12-14-responsive/paired.csv) · [1,920 observations / 原始记录](results/2026-12-14-responsive/) · [Threads and repeats / 线程与复用](results/2026-12-14-cadence/)

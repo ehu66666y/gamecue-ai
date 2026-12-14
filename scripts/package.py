@@ -30,13 +30,14 @@ DEVELOPER_PACKAGES = (
     *(f"GameCueAI-{kind}-{VERSION}.zip" for kind in
       ("tools", "Godot", "Godot-Store", "Godot-demo", "benchmarks", "Fit")),
 )
-EXTRA_PACKAGES = tuple(f"GameCueAI-{kind}-{VERSION}.zip" for kind in ("Press", "Playground", "source"))
+EXTRA_PACKAGES = tuple(f"GameCueAI-{kind}-{VERSION}.zip" for kind in ("Press", "Playground", "source", "Edge-Study"))
 HABITS_FILES = ("habits.tscn", "habits.gd", "harbour.gd")
 COMMAND_CASES = ("command_cases.txt", "command_strict_cases.txt", "command_discourse_cases.txt")
 SKILLS = ("integrate", "review", "train", "debug", "benchmark", "character", "optimize", "package")
 REVIEW_GUIDES = tuple(f"docs/{topic}{suffix}.md" for topic in (
-    "COORDINATION", "LOCAL-REVIEW", "REVIEW", "REVIEW-CLIENTS", "PERCEPTION", "SCENE-REFERENCE",
+    "COORDINATION", "LOCAL-REVIEW", "REVIEW", "REVIEW-QUALIFY", "REVIEW-CLIENTS", "PERCEPTION", "SCENE-REFERENCE",
     "WORLDCHECK", "LOOKOUT", "UNITY_RAIN_SHELTER", "TIMEOUTS", "NATIVE-REUSE") for suffix in ("", ".zh-CN"))
+REVIEW_CHECKS = ("tools/gamecue_review/qualify.py", "tools/gamecue_review/record.py")
 REVIEW_SKILL = ("skills/gamecue-review/SKILL.md", "skills/gamecue-review/agents/openai.yaml",
                 "skills/gamecue-review/references/reviewer.txt")
 REVIEW_HOST = tuple("review-host/LSM.GameAI.Review" + suffix for suffix in
@@ -183,6 +184,8 @@ Press **F5** for Rain House. To run one example, open its scene and press **F6**
 完整解压后，在 Godot 4.8 导入 `project.godot`，等编辑器扫描完毕。按 **F5** 进入雨夜小屋。
 单独体验下面的示例时，打开对应场景并按 **F6**。
 
+- [Rain Shelter · 雨亭](demo/lookout.tscn) — W lifts the blind, P previews, C confirms, Esc cancels.
+  按 W 掀帘、P 预览、C 确认、Esc 取消。这里用游戏视线和规则演示局部感知。
 - [First scene · 插件首例](addons/gamecue_ai/examples/first_scene/first_scene.tscn)
 - [Habits · 小梅的习惯](habits/habits.tscn) — Switch between Caring, Friendly and Reserved.
   Click **Hand free** to block the gesture. Click **Hands full** to free Mei's hand, then try **Interrupt**.
@@ -285,7 +288,7 @@ def package_tools(target, work):
         for name in ("LICENSE", "NOTICE", "AUTHORS.md", "docs/API.md", "docs/MODELS.md", "docs/INTEGRATION.md",
                      "docs/ON-DEVICE.md", "docs/CONTROL-MEDIA.md", "docs/COMMAND-CHECKS.md", "docs/VERIFICATION.md",
                      "CONTRIBUTING.md", "docs/BUNDLING.md", *package_fitted.COMMAND_GUIDES,
-                     *REVIEW_GUIDES, *REVIEW_SKILL,
+                     *REVIEW_GUIDES, *REVIEW_SKILL, *REVIEW_CHECKS,
                      "docs/openapi.json", "examples/godot/game_ai.gd", "examples/python/game_ai.py",
                      "examples/pocket/intent.json", "examples/pocket/lines.json",
                      "godot/data/ferry.json", "godot/data/ferry.en.json",
@@ -301,7 +304,7 @@ def package_tools(target, work):
             data = archive.read(path)
             if any(str(ROOT).encode(encoding) in data for encoding in ("utf-8", "utf-16le")):
                 raise RuntimeError("Local build path in " + path)
-        for name in ("cli/GameAI.Cli.dll", "bridge/LSM.GameAI.Bridge.dll", *REVIEW_HOST, *REVIEW_SKILL,
+        for name in ("cli/GameAI.Cli.dll", "bridge/LSM.GameAI.Bridge.dll", *REVIEW_HOST, *REVIEW_SKILL, *REVIEW_CHECKS,
                      *package_fitted.COMMAND_GUIDES):
             archive.getinfo(name)
         sdk = archive.read("sdk/netstandard2.1/LSM.GameAI.dll")
@@ -399,6 +402,7 @@ def training_files():
     names.update(f"skills/gamecue-{skill}/SKILL.md" for skill in SKILLS)
     names.update(REVIEW_GUIDES)
     names.update(REVIEW_SKILL)
+    names.update(REVIEW_CHECKS)
     names.update({"NuGet.Config", "Directory.Build.props", "global.json", "src/LSM.GameAI/LSM.GameAI.csproj",
                   "tests/worldcheck.py", "tools/gamecue_worldcheck/worldcheck.py"})
     for folder, entries in (
@@ -789,5 +793,5 @@ def main(checksums_only=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checksums-only", action="store_true",
-                        help="Refresh SHA256SUMS.txt for existing developer archives and optional Press, Playground and source ZIPs")
+                        help="Refresh SHA256SUMS.txt for existing developer archives and optional Press, Playground, Edge Study and source ZIPs")
     main(**vars(parser.parse_args()))

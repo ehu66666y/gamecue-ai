@@ -39,6 +39,13 @@ jobs:
       - run: dotnet tests/coordination/bin/Release/net10.0/Coordination.Tests.dll
       - run: dotnet tests/GameAI.Review.Tests/bin/Release/net10.0/GameAI.Review.Tests.dll
       - run: python tests/review_transport.py
+      - run: python -B tests/review_qualify.py
+      - run: python -B tests/review_record.py
+      - run: python tests/scene_reference/run.py --engine dotnet
+      - run: python examples/coordination/run.py
+      - run: python tests/worldcheck.py
+      - run: python examples/worldcheck/run.py
+      - run: python tests/unity_native_reuse.py
       - run: dotnet publish src/LSM.GameAI.Review -c Release --no-restore --no-self-contained -p:UseAppHost=false -o .artifacts/review-host
       - run: python tests/GameAI.Review.Tests/published_host.py .artifacts/review-host
       - run: python tests/integration.py
@@ -46,6 +53,11 @@ jobs:
       - run: python tests/unity_kit.py
       - run: python tests/fit.py
       - run: python tests/adaptive_fit.py
+      # Recount the sealed 0.8 studies in an extracted, dependency-free ZIP.
+      # Reproducible scores include misses. A successful recount does not certify accuracy.
+      - run: python -I -B benchmarks/absence08/test_run.py
+      - run: python -B tests/edge_study.py
+      - run: python -B scripts/package_edge.py --out .artifacts/ci-edge-study --check
       - run: python -B benchmarks/results/2026-12-14-busy08/verify.py --check
       - run: python -I -B benchmarks/senses08/replay/replay.py --tests
       - run: python -I -B benchmarks/senses08/catalog/run_catalog.py --check

@@ -12,6 +12,16 @@ GameCue AI is licensed under [Apache-2.0](LICENSE). Only submit work you have th
 dotnet restore GameCueAI.sln --configfile NuGet.Config
 dotnet build GameCueAI.sln -c Release --no-restore
 dotnet tests/GameAI.Tests/bin/Release/net10.0/GameAI.Tests.dll
+dotnet tests/perception/bin/Release/net10.0/Perception.Tests.dll
+dotnet tests/coordination/bin/Release/net10.0/Coordination.Tests.dll
+dotnet tests/GameAI.Review.Tests/bin/Release/net10.0/GameAI.Review.Tests.dll
+python tests/review_transport.py
+python -B tests/review_qualify.py
+python -B tests/review_record.py
+python tests/scene_reference/run.py --engine dotnet
+python examples/coordination/run.py
+python tests/worldcheck.py
+python examples/worldcheck/run.py
 python tests/integration.py
 python tests/bundles.py
 python tests/fit.py
@@ -20,11 +30,9 @@ python tests/drafts.py
 python tests/behavior.py
 python tools/gamecue_fit/behavior.py --check
 python tests/cuepack.py
-python benchmarks/cabin.py --check
+python benchmarks/replay_room.py --check
 python tests/package_assets.py
-python benchmarks/field.py --check
 python benchmarks/field_audit.py --check
-python benchmarks/field_chart.py --check
 python benchmarks/runtime_figures.py --check
 python benchmarks/crowd.py --check
 python benchmarks/overview.py --check
@@ -35,8 +43,14 @@ python tests/package_fitted.py
 python benchmarks/run_locked.py --check
 python benchmarks/render.py --check
 python benchmarks/compare.py --check
+python scripts/package_press.py
 python scripts/package.py
+python tests/package_release.py
+python -B tests/edge_study.py
+python -B scripts/package_edge.py --out .artifacts/ci-edge-study --check
 ```
+
+完整检查清单随仓库的 `.github/workflows/ci.yml` 更新。上面列出常用检查。0.8 新增的专项包单独复算，输入文件及 SHA-256 逐一列在 `scripts/edge-study.txt`。保留原始失败记录和旧版源码快照。改动模型、提示或阈值后，用新数据评测，不能重写旧测试结果。
 
 测试程序是零依赖可执行工程。不要用 `dotnet test` 的空结果作为通过依据。打包后在 `dist/<版本>/` 下生成 Unity tgz、Godot 插件与独立示例 ZIP、桌面工具 ZIP、独立实测附加包和 SHA256SUMS.txt。脚本会重建同版本的开发包，解压附加包并独立校验图表，不会上传或发布。
 
