@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src @SCRIPTS@ 'wasm-unsafe-eval' data:; script-src-attr 'none'; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Glasshouse · 玻璃温室 · GameCue AI</title>
+<link rel="icon" href="data:image/svg+xml;base64,@ICON@">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#112f29;color:#f7efce;font:15px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(1280px,97vw,calc((100svh - 118px)*1.6));margin:auto}
+header,section,footer{display:flex;align-items:center;gap:10px}
+header,footer{justify-content:space-between;padding:12px 0}
+img{width:32px;height:32px}
+b{font-size:18px}
+i{font:600 12px/1.5 system-ui;letter-spacing:.11em;color:#f6bc67}
+small{color:#bcdcc0}
+article{position:relative;box-shadow:0 2px 14px #071a165c}
+canvas{display:block;width:100%;height:auto;outline:none;aspect-ratio:8/5;background:#19483b}
+output{position:absolute;inset:40% 10% auto;text-align:center}
+output:empty{display:none}
+kbd{font:600 13px/1.2 system-ui;border:1px solid #8baf99;padding:3px 6px;color:#ffdfa0;border-radius:3px}
+a{color:#ffdfa0;font-weight:600;text-underline-offset:4px}
+footer{flex-wrap:wrap;font-size:14px}
+aside{width:min(770px,94vw);margin:32px auto 48px;color:#d5e6d6;font-size:16px}
+aside p{margin:6px 0 17px}
+h2{font-size:19px;color:#ffdfa0;margin:0}
+@media(max-width:800px),(max-height:590px){
+  main{width:100%}header,footer{padding:6px 12px}i{display:none}small{font-size:11px}b{font-size:16px}
+  aside{padding:0 6px}footer{font-size:12px}section{gap:6px}img{width:24px}
+}
+</style>
+<main>
+<header>
+<section><img src="data:image/svg+xml;base64,@ICON@" alt=""><b>GameCue AI</b><i>GLASSHOUSE</i></section>
+<small id="lesson"></small>
+</header>
+<article><canvas id="canvas" width="1280" height="800" tabindex="0" aria-label="Glasshouse · 玻璃温室"></canvas><output role="status"></output></article>
+<footer><section><kbd>H</kbd><kbd>B</kbd><kbd>V</kbd><kbd>C</kbd><kbd>Esc</kbd><span id="try"></span></section><a href="#guide" id="help">Guide</a></footer>
+</main>
+<aside id="guide">
+<div lang="zh-CN">
+<h2>玻璃温室 · 两名看护，一枚橘子</h2>
+<p>小梅看见了果实，阿钧只听到响声。按 H 传递方位，留意阿钧的视野。按 B 升帘，等两人都看清后按 V 预览、C 确认。两人一起申请，观察哪个吊篮先动。在碰到果实前按 Esc，看看收获数是否变化。</p>
+<p>按 P 收回采摘许可，T 切换目标，S 临时存档，L 恢复，R 重开，Z 切换语言，M 开关声音。退出或重开会清空临时存档。</p>
+<p>这是刻意简化的教学示例，只演示独立视野、线索、争用和中断。使用本地规则，不调用语言模型，也不连接实际设备。大规模负载与自然语言另有测试。</p>
+</div>
+<div lang="en">
+<h2>Two stewards, one orange</h2>
+<p>Mei can see the fruit. Jun only hears a rustle. Press H to share a direction and watch what Jun can see. Raise the blind with B. When both have a clear view, preview with V and confirm with C. Watch which basket moves. Press Esc just before it reaches the orange and check the harvest count.</p>
+<p>P revokes permission, T changes the fruit, S and L save and restore a temporary checkpoint, R resets, Z changes language, and M toggles sound. Restarting or closing clears the checkpoint.</p>
+<p>This deliberately small teaching example isolates perception, hints, claims and cancellation. Local rules run the scene. It calls no language model or physical device. Load and language have separate tests.</p>
+</div>
+<small>LSM · Ehu Dynamics · Apache-2.0 · Experimental build · See the enclosed notices.</small>
+</aside>
+<script>
+@ENGINE@
+</script>
+<script>
+"use strict";
+const zh=location.hash==="#zh"||(location.hash!=="#en"&&navigator.language.startsWith("zh"));
+const canvas=document.querySelector("canvas"), statusLine=document.querySelector("output");
+document.documentElement.lang=zh?"zh-CN":"en";
+document.querySelector("#lesson").textContent=zh?"双人协作教学示例 · 离线":"Offline teaching example";
+document.querySelector("#try").textContent=zh?"在吊篮碰到橘子前叫停":"Stop the basket before it touches the fruit";
+document.querySelector("#help").textContent=zh?"玩法与适用范围 ↓":"Controls and scope ↓";
+const guide=document.querySelector("aside");
+if(!zh)guide.prepend(guide.querySelector('[lang="en"]'));
+function bytes(data){
+ if(Uint8Array.fromBase64)return Uint8Array.fromBase64(data);
+ const raw=atob(data), res=new Uint8Array(raw.length);
+ for(let i=0;i<raw.length;i++)res[i]=raw.charCodeAt(i);
+ return res;
+}
+async function start(){
+ if(!document.createElement("canvas").getContext("webgl2"))throw new Error("WebGL 2 required");
+ const files={"gamecue.wasm":"@WASM@","gamecue.pck":"@PACK@"};
+ window.fetch=async file=>{
+  if(!Object.hasOwn(files,file))throw new Error("Unlisted local file");
+  const data=bytes(files[file]);
+  return new Response(data,{headers:{"Content-Type":file.endsWith(".wasm")?"application/wasm":"application/octet-stream","Content-Length":String(data.length)}});
+ };
+ const game=new Engine({canvas,executable:"gamecue",mainPack:"gamecue.pck",canvasResizePolicy:0,
+   persistentPaths:[],args:["--",zh?"--zh":"--en"]});
+ await game.startGame();
+ statusLine.textContent="";
+ canvas.focus({preventScroll:true});
+}
+statusLine.textContent=zh?"正在打开玻璃温室…":"Opening the glasshouse…";
+start().catch(error=>{
+ console.error(error);
+ statusLine.textContent=zh?"无法启动。请先解压，再用支持 WebGL 2 的桌面浏览器打开。":"Could not start. Extract the archive and open in a desktop browser with WebGL 2.";
+});
+</script>
+</html>
