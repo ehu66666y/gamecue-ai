@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="379" viewBox="0 0 960 379" role="img" aria-labelledby="title desc">
+<title id="title">先看选对了多少，再看漏掉了多少</title>
+<desc id="desc">同一批 256 条中英文新指令，Godot 与 Unity Mono 判定一致。只测首次建议。</desc>
+<style>text{font-family:Inter,Segoe UI,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="960" height="379" fill="#fafbf8"/>
+<rect x="0" y="0" width="7.00" height="379" fill="#006853"/>
+<text x="31" y="43" font-size="26" font-weight="700" fill="#153744" text-anchor="start">先看选对了多少，再看漏掉了多少</text>
+<text x="930" y="42" font-size="16" font-weight="700" fill="#006853" text-anchor="end">G   /   GameCue AI</text>
+<text x="31" y="74" font-size="17" font-weight="400" fill="#355768" text-anchor="start">同一批 256 条中英文新指令，Godot 与 Unity Mono 判定一致。只测首次建议。</text>
+<text x="31" y="111" font-size="16" font-weight="700" fill="#355768" text-anchor="start">判定</text>
+<text x="255" y="111" font-size="16" font-weight="700" fill="#355768" text-anchor="start">0 – 100%</text>
+<text x="678" y="111" font-size="16" font-weight="700" fill="#355768" text-anchor="end">0.7</text>
+<text x="804" y="111" font-size="16" font-weight="700" fill="#355768" text-anchor="end">0.8</text>
+<text x="930" y="111" font-size="16" font-weight="700" fill="#355768" text-anchor="end">0.8 比例</text>
+<text x="31" y="144" font-size="19" font-weight="400" fill="#153744" text-anchor="start">总体判定正确</text>
+<rect x="255" y="128" width="308.00" height="7" fill="#e3ebe8"/>
+<rect x="255" y="128" width="265.89" height="7" fill="#658594"/>
+<rect x="255" y="139" width="308.00" height="11" fill="#e3ebe8"/>
+<rect x="255" y="139" width="262.28" height="11" fill="#006853"/>
+<text x="678" y="144" font-size="19" font-weight="700" fill="#355768" text-anchor="end">221/256</text>
+<text x="804" y="144" font-size="19" font-weight="700" fill="#006853" text-anchor="end">218/256</text>
+<text x="930" y="144" font-size="20" font-weight="700" fill="#153744" text-anchor="end">85.2%</text>
+<text x="31" y="192" font-size="19" font-weight="400" fill="#153744" text-anchor="start">已给建议中选对</text>
+<rect x="255" y="176" width="308.00" height="7" fill="#e3ebe8"/>
+<rect x="255" y="176" width="294.41" height="7" fill="#658594"/>
+<rect x="255" y="187" width="308.00" height="11" fill="#e3ebe8"/>
+<rect x="255" y="187" width="300.72" height="11" fill="#006853"/>
+<text x="678" y="192" font-size="19" font-weight="700" fill="#355768" text-anchor="end">130/136</text>
+<text x="804" y="192" font-size="19" font-weight="700" fill="#006853" text-anchor="end">124/127</text>
+<text x="930" y="192" font-size="20" font-weight="700" fill="#153744" text-anchor="end">97.6%</text>
+<text x="31" y="240" font-size="19" font-weight="400" fill="#153744" text-anchor="start">应给建议中选对</text>
+<rect x="255" y="224" width="308.00" height="7" fill="#e3ebe8"/>
+<rect x="255" y="224" width="278.06" height="7" fill="#658594"/>
+<rect x="255" y="235" width="308.00" height="11" fill="#e3ebe8"/>
+<rect x="255" y="235" width="265.22" height="11" fill="#006853"/>
+<text x="678" y="240" font-size="19" font-weight="700" fill="#355768" text-anchor="end">130/144</text>
+<text x="804" y="240" font-size="19" font-weight="700" fill="#006853" text-anchor="end">124/144</text>
+<text x="930" y="240" font-size="20" font-weight="700" fill="#153744" text-anchor="end">86.1%</text>
+<text x="31" y="288" font-size="19" font-weight="400" fill="#153744" text-anchor="start">识别撤销</text>
+<rect x="255" y="272" width="308.00" height="7" fill="#e3ebe8"/>
+<rect x="255" y="272" width="288.75" height="7" fill="#658594"/>
+<rect x="255" y="283" width="308.00" height="11" fill="#e3ebe8"/>
+<rect x="255" y="283" width="308.00" height="11" fill="#006853"/>
+<text x="678" y="288" font-size="19" font-weight="700" fill="#355768" text-anchor="end">30/32</text>
+<text x="804" y="288" font-size="19" font-weight="700" fill="#006853" text-anchor="end">32/32</text>
+<text x="930" y="288" font-size="20" font-weight="700" fill="#153744" text-anchor="end">100.0%</text>
+<rect x="31" y="314" width="899.00" height="1" fill="#c4d6cf"/>
+<text x="31" y="352" font-size="18" font-weight="700" fill="#934421" text-anchor="start">112 条无需动作的请求，误预览从 6 次降至 3 次。0.8 另漏掉 20 个动作请求。</text>
+</svg>

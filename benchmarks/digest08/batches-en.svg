@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="452" viewBox="0 0 960 452" role="img" aria-labelledby="title desc">
+<title id="title">When eight actors ask together</title>
+<desc id="desc">Godot 4.8 development builds. 128 visible items per actor. P95 in milliseconds over 72 batches per arm.</desc>
+<style>text{font-family:Inter,Segoe UI,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="960" height="452" fill="#fafbf8"/>
+<rect x="0" y="0" width="7.00" height="452" fill="#006853"/>
+<text x="31" y="43" font-size="26" font-weight="700" fill="#153744" text-anchor="start">When eight actors ask together</text>
+<text x="930" y="42" font-size="16" font-weight="700" fill="#006853" text-anchor="end">128 × 8   /   GameCue AI</text>
+<text x="31" y="74" font-size="17" font-weight="400" fill="#355768" text-anchor="start">Godot 4.8 development builds. 128 visible items per actor. P95 in milliseconds over 72 batches per arm.</text>
+<text x="31" y="116" font-size="16" font-weight="700" fill="#355768" text-anchor="start">Work per batch</text>
+<text x="718" y="116" font-size="16" font-weight="700" fill="#355768" text-anchor="end">Before</text>
+<text x="822" y="116" font-size="16" font-weight="700" fill="#355768" text-anchor="end">Update</text>
+<text x="930" y="116" font-size="16" font-weight="700" fill="#355768" text-anchor="end">Prepared</text>
+<text x="273.8958333333333" y="116" font-size="16" font-weight="700" fill="#934421" text-anchor="middle">16.67 ms</text>
+<text x="617" y="116" font-size="16" font-weight="700" fill="#355768" text-anchor="end">160 ms</text>
+<text x="31" y="159" font-size="18" font-weight="400" fill="#153744" text-anchor="start">Static rows</text>
+<rect x="234" y="134" width="383.00" height="10" fill="#e3ebe8"/>
+<rect x="234" y="134" width="40.11" height="10" fill="#658594"/>
+<text x="718" y="159" font-size="18" font-weight="400" fill="#934421" text-anchor="end">16.75</text>
+<rect x="234" y="148" width="383.00" height="10" fill="#e3ebe8"/>
+<rect x="234" y="148" width="34.19" height="10" fill="#466781"/>
+<text x="822" y="159" font-size="18" font-weight="400" fill="#153744" text-anchor="end">14.28</text>
+<rect x="234" y="162" width="383.00" height="10" fill="#e3ebe8"/>
+<rect x="234" y="162" width="28.58" height="10" fill="#006853"/>
+<text x="930" y="159" font-size="18" font-weight="700" fill="#153744" text-anchor="end">11.94</text>
+<text x="31" y="219" font-size="18" font-weight="400" fill="#153744" text-anchor="start">Dynamic rows</text>
+<rect x="234" y="194" width="383.00" height="10" fill="#e3ebe8"/>
+<rect x="234" y="194" width="67.30" height="10" fill="#658594"/>
+<text x="718" y="219" font-size="18" font-weight="400" fill="#934421" text-anchor="end">28.11</text>
+<rect x="234" y="208" width="383.00" height="10" fill="#e3ebe8"/>
+<rect x="234" y="208" width="67.89" height="10" fill="#466781"/>
+<text x="822" y="219" font-size="18" font-weight="400" fill="#934421" text-anchor="end">28.36</text>
+<rect x="234" y="222" width="383.00" height="10" fill="#e3ebe8"/>
+<rect x="234" y="222" width="66.64" height="10" fill="#006853"/>
+<text x="930" y="219" font-size="18" font-weight="700" fill="#934421" text-anchor="end">27.84</text>
+<text x="31" y="279" font-size="18" font-weight="700" fill="#153744" text-anchor="start">Static + sensing</text>
+<rect x="234" y="254" width="383.00" height="10" fill="#e3ebe8"/>
+<rect x="234" y="254" width="96.23" height="10" fill="#658594"/>
+<text x="718" y="279" font-size="18" font-weight="400" fill="#934421" text-anchor="end">40.20</text>
+<rect x="234" y="268" width="383.00" height="10" fill="#e3ebe8"/>
+<rect x="234" y="268" width="72.85" height="10" fill="#466781"/>
+<text x="822" y="279" font-size="18" font-weight="400" fill="#934421" text-anchor="end">30.43</text>
+<rect x="234" y="282" width="383.00" height="10" fill="#e3ebe8"/>
+<rect x="234" y="282" width="72.50" height="10" fill="#006853"/>
+<text x="930" y="279" font-size="18" font-weight="700" fill="#934421" text-anchor="end">30.29</text>
+<text x="31" y="339" font-size="18" font-weight="700" fill="#153744" text-anchor="start">Dynamic + sensing</text>
+<rect x="234" y="314" width="383.00" height="10" fill="#e3ebe8"/>
+<rect x="234" y="314" width="329.28" height="10" fill="#658594"/>
+<text x="718" y="339" font-size="18" font-weight="400" fill="#934421" text-anchor="end">137.56</text>
+<rect x="234" y="328" width="383.00" height="10" fill="#e3ebe8"/>
+<rect x="234" y="328" width="358.06" height="10" fill="#466781"/>
+<text x="822" y="339" font-size="18" font-weight="400" fill="#934421" text-anchor="end">149.58</text>
+<rect x="234" y="342" width="383.00" height="10" fill="#e3ebe8"/>
+<rect x="234" y="342" width="331.10" height="10" fill="#006853"/>
+<text x="930" y="339" font-size="18" font-weight="700" fill="#934421" text-anchor="end">138.32</text>
+<rect x="273.8958333333333" y="126" width="2.00" height="235" fill="#934421"/>
+<rect x="31" y="375" width="899.00" height="1" fill="#c4d6cf"/>
+<text x="31" y="405" font-size="17" font-weight="400" fill="#355768" text-anchor="start">Line = one entire frame at 60 Hz. Includes selection, requests, confirmation, settlement and retry.</text>
+<text x="31" y="430" font-size="17" font-weight="400" fill="#355768" text-anchor="start">Rendering and physics excluded. Preparing static rows pays off less when every row changes.</text>
+</svg>

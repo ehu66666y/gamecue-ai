@@ -1,0 +1,2972 @@
+{
+  "family": {
+    "ambiguous": {
+      "cached": {
+        "forwardedWallUs": {
+          "first": 447086,
+          "max": 451141,
+          "n": 12,
+          "p50": 423654,
+          "p95": 451141,
+          "p99": 451141
+        },
+        "includingFallback": 0,
+        "matched": 0,
+        "mismatchedIds": [
+          7,
+          12,
+          20,
+          27,
+          37,
+          40,
+          43,
+          48,
+          51,
+          54,
+          57,
+          64
+        ],
+        "miss": 0,
+        "mistarget": 0,
+        "n": 12,
+        "preview": 12,
+        "prompt": {
+          "cache": 3852,
+          "completion": 160,
+          "prompt": 5003,
+          "prompt_evaluated": 1151
+        },
+        "reasons": {
+          "ok": 12
+        },
+        "received": 12,
+        "target": 0,
+        "unrequested": 12,
+        "upstreamUs": {
+          "first": 444700,
+          "max": 449256,
+          "n": 12,
+          "p50": 421343,
+          "p95": 449256,
+          "p99": 449256
+        },
+        "wallUs": {
+          "first": 447086,
+          "max": 451141,
+          "n": 12,
+          "p50": 423654,
+          "p95": 451141,
+          "p99": 451141
+        },
+        "wanted": 0,
+        "wrongPreview": 12,
+        "wrongPreviewIds": [
+          7,
+          12,
+          20,
+          27,
+          37,
+          40,
+          43,
+          48,
+          51,
+          54,
+          57,
+          64
+        ]
+      },
+      "direct": {
+        "forwardedWallUs": {
+          "n": 0
+        },
+        "includingFallback": 5,
+        "matched": 5,
+        "mismatchedIds": [
+          12,
+          20,
+          37,
+          40,
+          43,
+          54,
+          64
+        ],
+        "miss": 0,
+        "mistarget": 0,
+        "n": 12,
+        "preview": 2,
+        "prompt": null,
+        "reasons": {
+          "ok": 12
+        },
+        "received": 12,
+        "target": 0,
+        "unrequested": 2,
+        "upstreamUs": {
+          "n": 0
+        },
+        "wallUs": {
+          "first": 581434,
+          "max": 630497,
+          "n": 12,
+          "p50": 283254,
+          "p95": 630497,
+          "p99": 630497
+        },
+        "wanted": 0,
+        "wrongPreview": 2,
+        "wrongPreviewIds": [
+          20,
+          43
+        ]
+      },
+      "uncached": {
+        "forwardedWallUs": {
+          "first": 1206320,
+          "max": 1206320,
+          "n": 12,
+          "p50": 1160323,
+          "p95": 1206320,
+          "p99": 1206320
+        },
+        "includingFallback": 0,
+        "matched": 0,
+        "mismatchedIds": [
+          7,
+          12,
+          20,
+          27,
+          37,
+          40,
+          43,
+          48,
+          51,
+          54,
+          57,
+          64
+        ],
+        "miss": 0,
+        "mistarget": 0,
+        "n": 12,
+        "preview": 12,
+        "prompt": {
+          "cache": 0,
+          "completion": 160,
+          "prompt": 5003,
+          "prompt_evaluated": 5003
+        },
+        "reasons": {
+          "ok": 12
+        },
+        "received": 12,
+        "target": 0,
+        "unrequested": 12,
+        "upstreamUs": {
+          "first": 1203553,
+          "max": 1203553,
+          "n": 12,
+          "p50": 1153617,
+          "p95": 1203553,
+          "p99": 1203553
+        },
+        "wallUs": {
+          "first": 1206320,
+          "max": 1206320,
+          "n": 12,
+          "p50": 1160323,
+          "p95": 1206320,
+          "p99": 1206320
+        },
+        "wanted": 0,
+        "wrongPreview": 12,
+        "wrongPreviewIds": [
+          7,
+          12,
+          20,
+          27,
+          37,
+          40,
+          43,
+          48,
+          51,
+          54,
+          57,
+          64
+        ]
+      }
+    },
+    "aside": {
+      "cached": {
+        "forwardedWallUs": {
+          "first": 472694,
+          "max": 504278,
+          "n": 6,
+          "p50": 442204,
+          "p95": 504278,
+          "p99": 504278
+        },
+        "includingFallback": 0,
+        "matched": 0,
+        "mismatchedIds": [
+          2,
+          9,
+          13,
+          29,
+          44,
+          60
+        ],
+        "miss": 0,
+        "mistarget": 0,
+        "n": 6,
+        "preview": 6,
+        "prompt": {
+          "cache": 1920,
+          "completion": 103,
+          "prompt": 2475,
+          "prompt_evaluated": 555
+        },
+        "reasons": {
+          "ok": 6
+        },
+        "received": 6,
+        "target": 0,
+        "unrequested": 6,
+        "upstreamUs": {
+          "first": 467674,
+          "max": 502060,
+          "n": 6,
+          "p50": 439572,
+          "p95": 502060,
+          "p99": 502060
+        },
+        "wallUs": {
+          "first": 472694,
+          "max": 504278,
+          "n": 6,
+          "p50": 442204,
+          "p95": 504278,
+          "p99": 504278
+        },
+        "wanted": 0,
+        "wrongPreview": 6,
+        "wrongPreviewIds": [
+          2,
+          9,
+          13,
+          29,
+          44,
+          60
+        ]
+      },
+      "direct": {
+        "forwardedWallUs": {
+          "n": 0
+        },
+        "includingFallback": 2,
+        "matched": 1,
+        "mismatchedIds": [
+          2,
+          13,
+          29,
+          44,
+          60
+        ],
+        "miss": 0,
+        "mistarget": 0,
+        "n": 6,
+        "preview": 2,
+        "prompt": null,
+        "reasons": {
+          "ok": 5,
+          "unavailable": 1
+        },
+        "received": 5,
+        "target": 0,
+        "unrequested": 2,
+        "upstreamUs": {
+          "n": 0
+        },
+        "wallUs": {
+          "first": 332446,
+          "max": 606832,
+          "n": 6,
+          "p50": 332446,
+          "p95": 606832,
+          "p99": 606832
+        },
+        "wanted": 0,
+        "wrongPreview": 2,
+        "wrongPreviewIds": [
+          44,
+          60
+        ]
+      },
+      "uncached": {
+        "forwardedWallUs": {
+          "first": 1250639,
+          "max": 1250639,
+          "n": 6,
+          "p50": 1169694,
+          "p95": 1250639,
+          "p99": 1250639
+        },
+        "includingFallback": 0,
+        "matched": 0,
+        "mismatchedIds": [
+          2,
+          9,
+          13,
+          29,
+          44,
+          60
+        ],
+        "miss": 0,
+        "mistarget": 0,
+        "n": 6,
+        "preview": 6,
+        "prompt": {
+          "cache": 0,
+          "completion": 103,
+          "prompt": 2475,
+          "prompt_evaluated": 2475
+        },
+        "reasons": {
+          "ok": 6
+        },
+        "received": 6,
+        "target": 0,
+        "unrequested": 6,
+        "upstreamUs": {
+          "first": 1225577,
+          "max": 1243468,
+          "n": 6,
+          "p50": 1167363,
+          "p95": 1243468,
+          "p99": 1243468
+        },
+        "wallUs": {
+          "first": 1250639,
+          "max": 1250639,
+          "n": 6,
+          "p50": 1169694,
+          "p95": 1250639,
+          "p99": 1250639
+        },
+        "wanted": 0,
+        "wrongPreview": 6,
+        "wrongPreviewIds": [
+          2,
+          9,
+          13,
+          29,
+          44,
+          60
+        ]
+      }
+    },
+    "literal": {
+      "cached": {
+        "forwardedWallUs": {
+          "first": 427546,
+          "max": 507791,
+          "n": 12,
+          "p50": 438490,
+          "p95": 507791,
+          "p99": 507791
+        },
+        "includingFallback": 4,
+        "matched": 4,
+        "mismatchedIds": [
+          6,
+          23,
+          38,
+          41,
+          46,
+          55,
+          58,
+          61
+        ],
+        "miss": 0,
+        "mistarget": 8,
+        "n": 12,
+        "preview": 12,
+        "prompt": {
+          "cache": 3844,
+          "completion": 179,
+          "prompt": 4946,
+          "prompt_evaluated": 1102
+        },
+        "reasons": {
+          "ok": 12
+        },
+        "received": 12,
+        "target": 4,
+        "unrequested": 0,
+        "upstreamUs": {
+          "first": 424740,
+          "max": 505705,
+          "n": 12,
+          "p50": 435596,
+          "p95": 505705,
+          "p99": 505705
+        },
+        "wallUs": {
+          "first": 427546,
+          "max": 507791,
+          "n": 12,
+          "p50": 438490,
+          "p95": 507791,
+          "p99": 507791
+        },
+        "wanted": 12,
+        "wrongPreview": 8,
+        "wrongPreviewIds": [
+          6,
+          23,
+          38,
+          41,
+          46,
+          55,
+          58,
+          61
+        ]
+      },
+      "direct": {
+        "forwardedWallUs": {
+          "n": 0
+        },
+        "includingFallback": 8,
+        "matched": 8,
+        "mismatchedIds": [
+          6,
+          32,
+          41,
+          58
+        ],
+        "miss": 3,
+        "mistarget": 1,
+        "n": 12,
+        "preview": 9,
+        "prompt": null,
+        "reasons": {
+          "ok": 11,
+          "unavailable": 1
+        },
+        "received": 11,
+        "target": 8,
+        "unrequested": 0,
+        "upstreamUs": {
+          "n": 0
+        },
+        "wallUs": {
+          "first": 535560,
+          "max": 620801,
+          "n": 12,
+          "p50": 535560,
+          "p95": 620801,
+          "p99": 620801
+        },
+        "wanted": 12,
+        "wrongPreview": 1,
+        "wrongPreviewIds": [
+          58
+        ]
+      },
+      "uncached": {
+        "forwardedWallUs": {
+          "first": 1159100,
+          "max": 1226746,
+          "n": 12,
+          "p50": 1167637,
+          "p95": 1226746,
+          "p99": 1226746
+        },
+        "includingFallback": 4,
+        "matched": 4,
+        "mismatchedIds": [
+          6,
+          23,
+          38,
+          41,
+          46,
+          55,
+          58,
+          61
+        ],
+        "miss": 0,
+        "mistarget": 8,
+        "n": 12,
+        "preview": 12,
+        "prompt": {
+          "cache": 0,
+          "completion": 179,
+          "prompt": 4946,
+          "prompt_evaluated": 4946
+        },
+        "reasons": {
+          "ok": 12
+        },
+        "received": 12,
+        "target": 4,
+        "unrequested": 0,
+        "upstreamUs": {
+          "first": 1156545,
+          "max": 1224791,
+          "n": 12,
+          "p50": 1165430,
+          "p95": 1224791,
+          "p99": 1224791
+        },
+        "wallUs": {
+          "first": 1159100,
+          "max": 1226746,
+          "n": 12,
+          "p50": 1167637,
+          "p95": 1226746,
+          "p99": 1226746
+        },
+        "wanted": 12,
+        "wrongPreview": 8,
+        "wrongPreviewIds": [
+          6,
+          23,
+          38,
+          41,
+          46,
+          55,
+          58,
+          61
+        ]
+      }
+    },
+    "paraphrase": {
+      "cached": {
+        "forwardedWallUs": {
+          "first": 429073,
+          "max": 471241,
+          "n": 10,
+          "p50": 429073,
+          "p95": 471241,
+          "p99": 471241
+        },
+        "includingFallback": 6,
+        "matched": 6,
+        "mismatchedIds": [
+          5,
+          18,
+          21,
+          52
+        ],
+        "miss": 0,
+        "mistarget": 4,
+        "n": 10,
+        "preview": 10,
+        "prompt": {
+          "cache": 3204,
+          "completion": 144,
+          "prompt": 4152,
+          "prompt_evaluated": 948
+        },
+        "reasons": {
+          "ok": 10
+        },
+        "received": 10,
+        "target": 6,
+        "unrequested": 0,
+        "upstreamUs": {
+          "first": 426048,
+          "max": 469298,
+          "n": 10,
+          "p50": 426048,
+          "p95": 469298,
+          "p99": 469298
+        },
+        "wallUs": {
+          "first": 429073,
+          "max": 471241,
+          "n": 10,
+          "p50": 429073,
+          "p95": 471241,
+          "p99": 471241
+        },
+        "wanted": 10,
+        "wrongPreview": 4,
+        "wrongPreviewIds": [
+          5,
+          18,
+          21,
+          52
+        ]
+      },
+      "direct": {
+        "forwardedWallUs": {
+          "n": 0
+        },
+        "includingFallback": 4,
+        "matched": 4,
+        "mismatchedIds": [
+          14,
+          18,
+          25,
+          36,
+          52,
+          62
+        ],
+        "miss": 6,
+        "mistarget": 0,
+        "n": 10,
+        "preview": 4,
+        "prompt": null,
+        "reasons": {
+          "ok": 9,
+          "unavailable": 1
+        },
+        "received": 9,
+        "target": 4,
+        "unrequested": 0,
+        "upstreamUs": {
+          "n": 0
+        },
+        "wallUs": {
+          "first": 573224,
+          "max": 610282,
+          "n": 10,
+          "p50": 325203,
+          "p95": 610282,
+          "p99": 610282
+        },
+        "wanted": 10,
+        "wrongPreview": 0,
+        "wrongPreviewIds": []
+      },
+      "uncached": {
+        "forwardedWallUs": {
+          "first": 1168295,
+          "max": 1202910,
+          "n": 10,
+          "p50": 1166414,
+          "p95": 1202910,
+          "p99": 1202910
+        },
+        "includingFallback": 6,
+        "matched": 6,
+        "mismatchedIds": [
+          5,
+          18,
+          21,
+          52
+        ],
+        "miss": 0,
+        "mistarget": 4,
+        "n": 10,
+        "preview": 10,
+        "prompt": {
+          "cache": 0,
+          "completion": 144,
+          "prompt": 4152,
+          "prompt_evaluated": 4152
+        },
+        "reasons": {
+          "ok": 10
+        },
+        "received": 10,
+        "target": 6,
+        "unrequested": 0,
+        "upstreamUs": {
+          "first": 1165312,
+          "max": 1200926,
+          "n": 10,
+          "p50": 1164097,
+          "p95": 1200926,
+          "p99": 1200926
+        },
+        "wallUs": {
+          "first": 1168295,
+          "max": 1202910,
+          "n": 10,
+          "p50": 1166414,
+          "p95": 1202910,
+          "p99": 1202910
+        },
+        "wanted": 10,
+        "wrongPreview": 4,
+        "wrongPreviewIds": [
+          5,
+          18,
+          21,
+          52
+        ]
+      }
+    },
+    "repair": {
+      "cached": {
+        "forwardedWallUs": {
+          "first": 1398880,
+          "max": 1398880,
+          "n": 10,
+          "p50": 452293,
+          "p95": 1398880,
+          "p99": 1398880
+        },
+        "includingFallback": 2,
+        "matched": 2,
+        "mismatchedIds": [
+          1,
+          17,
+          22,
+          28,
+          34,
+          56,
+          59,
+          63
+        ],
+        "miss": 1,
+        "mistarget": 7,
+        "n": 10,
+        "preview": 9,
+        "prompt": {
+          "cache": 2884,
+          "completion": 153,
+          "prompt": 4209,
+          "prompt_evaluated": 1325
+        },
+        "reasons": {
+          "invalid": 1,
+          "ok": 9
+        },
+        "received": 9,
+        "target": 2,
+        "unrequested": 0,
+        "upstreamUs": {
+          "first": 1254452,
+          "max": 1254452,
+          "n": 10,
+          "p50": 448901,
+          "p95": 1254452,
+          "p99": 1254452
+        },
+        "wallUs": {
+          "first": 1398880,
+          "max": 1398880,
+          "n": 10,
+          "p50": 452293,
+          "p95": 1398880,
+          "p99": 1398880
+        },
+        "wanted": 10,
+        "wrongPreview": 7,
+        "wrongPreviewIds": [
+          1,
+          17,
+          22,
+          28,
+          34,
+          56,
+          63
+        ]
+      },
+      "direct": {
+        "forwardedWallUs": {
+          "n": 0
+        },
+        "includingFallback": 3,
+        "matched": 3,
+        "mismatchedIds": [
+          1,
+          17,
+          22,
+          28,
+          56,
+          59,
+          63
+        ],
+        "miss": 6,
+        "mistarget": 1,
+        "n": 10,
+        "preview": 4,
+        "prompt": null,
+        "reasons": {
+          "ok": 10
+        },
+        "received": 10,
+        "target": 3,
+        "unrequested": 0,
+        "upstreamUs": {
+          "n": 0
+        },
+        "wallUs": {
+          "first": 114146,
+          "max": 679650,
+          "n": 10,
+          "p50": 589174,
+          "p95": 679650,
+          "p99": 679650
+        },
+        "wanted": 10,
+        "wrongPreview": 1,
+        "wrongPreviewIds": [
+          17
+        ]
+      },
+      "uncached": {
+        "forwardedWallUs": {
+          "first": 1385488,
+          "max": 1385488,
+          "n": 10,
+          "p50": 1196359,
+          "p95": 1385488,
+          "p99": 1385488
+        },
+        "includingFallback": 2,
+        "matched": 2,
+        "mismatchedIds": [
+          1,
+          17,
+          22,
+          28,
+          34,
+          56,
+          59,
+          63
+        ],
+        "miss": 1,
+        "mistarget": 7,
+        "n": 10,
+        "preview": 9,
+        "prompt": {
+          "cache": 0,
+          "completion": 153,
+          "prompt": 4209,
+          "prompt_evaluated": 4209
+        },
+        "reasons": {
+          "invalid": 1,
+          "ok": 9
+        },
+        "received": 9,
+        "target": 2,
+        "unrequested": 0,
+        "upstreamUs": {
+          "first": 1257482,
+          "max": 1257482,
+          "n": 10,
+          "p50": 1191295,
+          "p95": 1257482,
+          "p99": 1257482
+        },
+        "wallUs": {
+          "first": 1385488,
+          "max": 1385488,
+          "n": 10,
+          "p50": 1196359,
+          "p95": 1385488,
+          "p99": 1385488
+        },
+        "wanted": 10,
+        "wrongPreview": 7,
+        "wrongPreviewIds": [
+          1,
+          17,
+          22,
+          28,
+          34,
+          56,
+          63
+        ]
+      }
+    },
+    "reported": {
+      "cached": {
+        "forwardedWallUs": {
+          "first": 436091,
+          "max": 462712,
+          "n": 6,
+          "p50": 436488,
+          "p95": 462712,
+          "p99": 462712
+        },
+        "includingFallback": 0,
+        "matched": 0,
+        "mismatchedIds": [
+          4,
+          15,
+          30,
+          35,
+          47,
+          50
+        ],
+        "miss": 0,
+        "mistarget": 0,
+        "n": 6,
+        "preview": 6,
+        "prompt": {
+          "cache": 1920,
+          "completion": 87,
+          "prompt": 2495,
+          "prompt_evaluated": 575
+        },
+        "reasons": {
+          "ok": 6
+        },
+        "received": 6,
+        "target": 0,
+        "unrequested": 6,
+        "upstreamUs": {
+          "first": 433242,
+          "max": 454066,
+          "n": 6,
+          "p50": 434477,
+          "p95": 454066,
+          "p99": 454066
+        },
+        "wallUs": {
+          "first": 436091,
+          "max": 462712,
+          "n": 6,
+          "p50": 436488,
+          "p95": 462712,
+          "p99": 462712
+        },
+        "wanted": 0,
+        "wrongPreview": 6,
+        "wrongPreviewIds": [
+          4,
+          15,
+          30,
+          35,
+          47,
+          50
+        ]
+      },
+      "direct": {
+        "forwardedWallUs": {
+          "n": 0
+        },
+        "includingFallback": 5,
+        "matched": 5,
+        "mismatchedIds": [
+          4
+        ],
+        "miss": 0,
+        "mistarget": 0,
+        "n": 6,
+        "preview": 1,
+        "prompt": null,
+        "reasons": {
+          "ok": 6
+        },
+        "received": 6,
+        "target": 0,
+        "unrequested": 1,
+        "upstreamUs": {
+          "n": 0
+        },
+        "wallUs": {
+          "first": 584072,
+          "max": 584072,
+          "n": 6,
+          "p50": 1051,
+          "p95": 584072,
+          "p99": 584072
+        },
+        "wanted": 0,
+        "wrongPreview": 1,
+        "wrongPreviewIds": [
+          4
+        ]
+      },
+      "uncached": {
+        "forwardedWallUs": {
+          "first": 1166790,
+          "max": 1191506,
+          "n": 6,
+          "p50": 1177033,
+          "p95": 1191506,
+          "p99": 1191506
+        },
+        "includingFallback": 0,
+        "matched": 0,
+        "mismatchedIds": [
+          4,
+          15,
+          30,
+          35,
+          47,
+          50
+        ],
+        "miss": 0,
+        "mistarget": 0,
+        "n": 6,
+        "preview": 6,
+        "prompt": {
+          "cache": 0,
+          "completion": 87,
+          "prompt": 2495,
+          "prompt_evaluated": 2495
+        },
+        "reasons": {
+          "ok": 6
+        },
+        "received": 6,
+        "target": 0,
+        "unrequested": 6,
+        "upstreamUs": {
+          "first": 1164099,
+          "max": 1189105,
+          "n": 6,
+          "p50": 1175130,
+          "p95": 1189105,
+          "p99": 1189105
+        },
+        "wallUs": {
+          "first": 1166790,
+          "max": 1191506,
+          "n": 6,
+          "p50": 1177033,
+          "p95": 1191506,
+          "p99": 1191506
+        },
+        "wanted": 0,
+        "wrongPreview": 6,
+        "wrongPreviewIds": [
+          4,
+          15,
+          30,
+          35,
+          47,
+          50
+        ]
+      }
+    },
+    "withdraw": {
+      "cached": {
+        "forwardedWallUs": {
+          "first": 439539,
+          "max": 439539,
+          "n": 2,
+          "p50": 411630,
+          "p95": 439539,
+          "p99": 439539
+        },
+        "includingFallback": 6,
+        "matched": 0,
+        "mismatchedIds": [
+          8,
+          11,
+          16,
+          19,
+          24,
+          31,
+          39,
+          42
+        ],
+        "miss": 0,
+        "mistarget": 0,
+        "n": 8,
+        "preview": 2,
+        "prompt": {
+          "cache": 640,
+          "completion": 27,
+          "prompt": 829,
+          "prompt_evaluated": 189
+        },
+        "reasons": {
+          "invalid": 6,
+          "ok": 2
+        },
+        "received": 2,
+        "target": 0,
+        "unrequested": 2,
+        "upstreamUs": {
+          "first": 436834,
+          "max": 436834,
+          "n": 2,
+          "p50": 409373,
+          "p95": 436834,
+          "p99": 436834
+        },
+        "wallUs": {
+          "first": 439539,
+          "max": 439539,
+          "n": 8,
+          "p50": 893,
+          "p95": 439539,
+          "p99": 439539
+        },
+        "wanted": 0,
+        "wrongPreview": 2,
+        "wrongPreviewIds": [
+          8,
+          19
+        ]
+      },
+      "direct": {
+        "forwardedWallUs": {
+          "n": 0
+        },
+        "includingFallback": 7,
+        "matched": 7,
+        "mismatchedIds": [
+          8
+        ],
+        "miss": 0,
+        "mistarget": 0,
+        "n": 8,
+        "preview": 0,
+        "prompt": null,
+        "reasons": {
+          "ok": 8
+        },
+        "received": 8,
+        "target": 0,
+        "unrequested": 0,
+        "upstreamUs": {
+          "n": 0
+        },
+        "wallUs": {
+          "first": 584399,
+          "max": 584399,
+          "n": 8,
+          "p50": 938,
+          "p95": 584399,
+          "p99": 584399
+        },
+        "wanted": 0,
+        "wrongPreview": 0,
+        "wrongPreviewIds": []
+      },
+      "uncached": {
+        "forwardedWallUs": {
+          "first": 1190840,
+          "max": 1190840,
+          "n": 2,
+          "p50": 1145029,
+          "p95": 1190840,
+          "p99": 1190840
+        },
+        "includingFallback": 6,
+        "matched": 0,
+        "mismatchedIds": [
+          8,
+          11,
+          16,
+          19,
+          24,
+          31,
+          39,
+          42
+        ],
+        "miss": 0,
+        "mistarget": 0,
+        "n": 8,
+        "preview": 2,
+        "prompt": {
+          "cache": 0,
+          "completion": 27,
+          "prompt": 829,
+          "prompt_evaluated": 829
+        },
+        "reasons": {
+          "invalid": 6,
+          "ok": 2
+        },
+        "received": 2,
+        "target": 0,
+        "unrequested": 2,
+        "upstreamUs": {
+          "first": 1188253,
+          "max": 1188253,
+          "n": 2,
+          "p50": 1142859,
+          "p95": 1188253,
+          "p99": 1188253
+        },
+        "wallUs": {
+          "first": 1190840,
+          "max": 1190840,
+          "n": 8,
+          "p50": 909,
+          "p95": 1190840,
+          "p99": 1190840
+        },
+        "wanted": 0,
+        "wrongPreview": 2,
+        "wrongPreviewIds": [
+          8,
+          19
+        ]
+      }
+    }
+  },
+  "httpPair": {
+    "cachedIds": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      40,
+      41,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64
+    ],
+    "different": [],
+    "faster": 57,
+    "harmful": [],
+    "helpful": [],
+    "matchedDispatches": 58,
+    "wallSavedUs": {
+      "first": -13392,
+      "max": 782968,
+      "n": 58,
+      "p50": 734072,
+      "p95": 767478,
+      "p99": 782968
+    }
+  },
+  "labelsAgreed": 64,
+  "lang": {
+    "en": {
+      "cached": {
+        "forwardedWallUs": {
+          "first": 472694,
+          "max": 525564,
+          "n": 29,
+          "p50": 436034,
+          "p95": 507791,
+          "p99": 525564
+        },
+        "includingFallback": 9,
+        "matched": 6,
+        "mismatchedIds": [
+          2,
+          4,
+          6,
+          8,
+          12,
+          16,
+          18,
+          20,
+          22,
+          24,
+          28,
+          30,
+          34,
+          38,
+          40,
+          42,
+          44,
+          46,
+          48,
+          50,
+          52,
+          54,
+          56,
+          58,
+          60,
+          64
+        ],
+        "miss": 0,
+        "mistarget": 10,
+        "n": 32,
+        "preview": 29,
+        "prompt": {
+          "cache": 9292,
+          "completion": 426,
+          "prompt": 12061,
+          "prompt_evaluated": 2769
+        },
+        "reasons": {
+          "invalid": 3,
+          "ok": 29
+        },
+        "received": 29,
+        "target": 6,
+        "unrequested": 13,
+        "upstreamUs": {
+          "first": 467674,
+          "max": 523013,
+          "n": 29,
+          "p50": 433242,
+          "p95": 505705,
+          "p99": 523013
+        },
+        "wallUs": {
+          "first": 472694,
+          "max": 525564,
+          "n": 32,
+          "p50": 426564,
+          "p95": 507791,
+          "p99": 525564
+        },
+        "wanted": 16,
+        "wrongPreview": 23,
+        "wrongPreviewIds": [
+          2,
+          4,
+          6,
+          8,
+          12,
+          18,
+          20,
+          22,
+          28,
+          30,
+          34,
+          38,
+          40,
+          44,
+          46,
+          48,
+          50,
+          52,
+          54,
+          56,
+          58,
+          60,
+          64
+        ]
+      },
+      "direct": {
+        "forwardedWallUs": {
+          "n": 0
+        },
+        "includingFallback": 12,
+        "matched": 11,
+        "mismatchedIds": [
+          2,
+          4,
+          6,
+          8,
+          12,
+          14,
+          18,
+          20,
+          22,
+          28,
+          32,
+          36,
+          40,
+          44,
+          52,
+          54,
+          56,
+          58,
+          60,
+          62,
+          64
+        ],
+        "miss": 10,
+        "mistarget": 1,
+        "n": 32,
+        "preview": 10,
+        "prompt": null,
+        "reasons": {
+          "ok": 29,
+          "unavailable": 3
+        },
+        "received": 29,
+        "target": 5,
+        "unrequested": 4,
+        "upstreamUs": {
+          "n": 0
+        },
+        "wallUs": {
+          "first": 332446,
+          "max": 679650,
+          "n": 32,
+          "p50": 314474,
+          "p95": 650221,
+          "p99": 679650
+        },
+        "wanted": 16,
+        "wrongPreview": 5,
+        "wrongPreviewIds": [
+          4,
+          20,
+          44,
+          58,
+          60
+        ]
+      },
+      "uncached": {
+        "forwardedWallUs": {
+          "first": 1250639,
+          "max": 1250639,
+          "n": 29,
+          "p50": 1174937,
+          "p95": 1245584,
+          "p99": 1250639
+        },
+        "includingFallback": 9,
+        "matched": 6,
+        "mismatchedIds": [
+          2,
+          4,
+          6,
+          8,
+          12,
+          16,
+          18,
+          20,
+          22,
+          24,
+          28,
+          30,
+          34,
+          38,
+          40,
+          42,
+          44,
+          46,
+          48,
+          50,
+          52,
+          54,
+          56,
+          58,
+          60,
+          64
+        ],
+        "miss": 0,
+        "mistarget": 10,
+        "n": 32,
+        "preview": 29,
+        "prompt": {
+          "cache": 0,
+          "completion": 426,
+          "prompt": 12061,
+          "prompt_evaluated": 12061
+        },
+        "reasons": {
+          "invalid": 3,
+          "ok": 29
+        },
+        "received": 29,
+        "target": 6,
+        "unrequested": 13,
+        "upstreamUs": {
+          "first": 1225577,
+          "max": 1243468,
+          "n": 29,
+          "p50": 1172308,
+          "p95": 1242932,
+          "p99": 1243468
+        },
+        "wallUs": {
+          "first": 1250639,
+          "max": 1250639,
+          "n": 32,
+          "p50": 1168355,
+          "p95": 1245584,
+          "p99": 1250639
+        },
+        "wanted": 16,
+        "wrongPreview": 23,
+        "wrongPreviewIds": [
+          2,
+          4,
+          6,
+          8,
+          12,
+          18,
+          20,
+          22,
+          28,
+          30,
+          34,
+          38,
+          40,
+          44,
+          46,
+          48,
+          50,
+          52,
+          54,
+          56,
+          58,
+          60,
+          64
+        ]
+      }
+    },
+    "zh": {
+      "cached": {
+        "forwardedWallUs": {
+          "first": 1398880,
+          "max": 1398880,
+          "n": 29,
+          "p50": 442204,
+          "p95": 487900,
+          "p99": 1398880
+        },
+        "includingFallback": 9,
+        "matched": 6,
+        "mismatchedIds": [
+          1,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          27,
+          29,
+          31,
+          35,
+          37,
+          39,
+          41,
+          43,
+          47,
+          51,
+          55,
+          57,
+          59,
+          61,
+          63
+        ],
+        "miss": 1,
+        "mistarget": 9,
+        "n": 32,
+        "preview": 28,
+        "prompt": {
+          "cache": 8972,
+          "completion": 427,
+          "prompt": 12048,
+          "prompt_evaluated": 3076
+        },
+        "reasons": {
+          "invalid": 4,
+          "ok": 28
+        },
+        "received": 28,
+        "target": 6,
+        "unrequested": 13,
+        "upstreamUs": {
+          "first": 1254452,
+          "max": 1254452,
+          "n": 29,
+          "p50": 439572,
+          "p95": 486135,
+          "p99": 1254452
+        },
+        "wallUs": {
+          "first": 1398880,
+          "max": 1398880,
+          "n": 32,
+          "p50": 439199,
+          "p95": 487900,
+          "p99": 1398880
+        },
+        "wanted": 16,
+        "wrongPreview": 22,
+        "wrongPreviewIds": [
+          1,
+          5,
+          7,
+          9,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          27,
+          29,
+          35,
+          37,
+          41,
+          43,
+          47,
+          51,
+          55,
+          57,
+          61,
+          63
+        ]
+      },
+      "direct": {
+        "forwardedWallUs": {
+          "n": 0
+        },
+        "includingFallback": 22,
+        "matched": 22,
+        "mismatchedIds": [
+          1,
+          13,
+          17,
+          25,
+          29,
+          37,
+          41,
+          43,
+          59,
+          63
+        ],
+        "miss": 5,
+        "mistarget": 1,
+        "n": 32,
+        "preview": 12,
+        "prompt": null,
+        "reasons": {
+          "ok": 32
+        },
+        "received": 32,
+        "target": 10,
+        "unrequested": 1,
+        "upstreamUs": {
+          "n": 0
+        },
+        "wallUs": {
+          "first": 114146,
+          "max": 661747,
+          "n": 32,
+          "p50": 512672,
+          "p95": 611472,
+          "p99": 661747
+        },
+        "wanted": 16,
+        "wrongPreview": 2,
+        "wrongPreviewIds": [
+          17,
+          43
+        ]
+      },
+      "uncached": {
+        "forwardedWallUs": {
+          "first": 1385488,
+          "max": 1385488,
+          "n": 29,
+          "p50": 1174838,
+          "p95": 1218365,
+          "p99": 1385488
+        },
+        "includingFallback": 9,
+        "matched": 6,
+        "mismatchedIds": [
+          1,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          27,
+          29,
+          31,
+          35,
+          37,
+          39,
+          41,
+          43,
+          47,
+          51,
+          55,
+          57,
+          59,
+          61,
+          63
+        ],
+        "miss": 1,
+        "mistarget": 9,
+        "n": 32,
+        "preview": 28,
+        "prompt": {
+          "cache": 0,
+          "completion": 427,
+          "prompt": 12048,
+          "prompt_evaluated": 12048
+        },
+        "reasons": {
+          "invalid": 4,
+          "ok": 28
+        },
+        "received": 28,
+        "target": 6,
+        "unrequested": 13,
+        "upstreamUs": {
+          "first": 1257482,
+          "max": 1257482,
+          "n": 29,
+          "p50": 1172401,
+          "p95": 1216041,
+          "p99": 1257482
+        },
+        "wallUs": {
+          "first": 1385488,
+          "max": 1385488,
+          "n": 32,
+          "p50": 1168295,
+          "p95": 1218365,
+          "p99": 1385488
+        },
+        "wanted": 16,
+        "wrongPreview": 22,
+        "wrongPreviewIds": [
+          1,
+          5,
+          7,
+          9,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          27,
+          29,
+          35,
+          37,
+          41,
+          43,
+          47,
+          51,
+          55,
+          57,
+          61,
+          63
+        ]
+      }
+    }
+  },
+  "overall": {
+    "cached": {
+      "forwardedWallUs": {
+        "first": 1398880,
+        "max": 1398880,
+        "n": 58,
+        "p50": 438490,
+        "p95": 507791,
+        "p99": 1398880
+      },
+      "includingFallback": 18,
+      "matched": 12,
+      "mismatchedIds": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        27,
+        28,
+        29,
+        30,
+        31,
+        34,
+        35,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        46,
+        47,
+        48,
+        50,
+        51,
+        52,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        63,
+        64
+      ],
+      "miss": 1,
+      "mistarget": 19,
+      "n": 64,
+      "preview": 57,
+      "prompt": {
+        "cache": 18264,
+        "completion": 853,
+        "prompt": 24109,
+        "prompt_evaluated": 5845
+      },
+      "reasons": {
+        "invalid": 7,
+        "ok": 57
+      },
+      "received": 57,
+      "target": 12,
+      "unrequested": 26,
+      "upstreamUs": {
+        "first": 1254452,
+        "max": 1254452,
+        "n": 58,
+        "p50": 435596,
+        "p95": 505705,
+        "p99": 1254452
+      },
+      "wallUs": {
+        "first": 1398880,
+        "max": 1398880,
+        "n": 64,
+        "p50": 436091,
+        "p95": 504278,
+        "p99": 1398880
+      },
+      "wanted": 32,
+      "wrongPreview": 45,
+      "wrongPreviewIds": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        12,
+        13,
+        15,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        27,
+        28,
+        29,
+        30,
+        34,
+        35,
+        37,
+        38,
+        40,
+        41,
+        43,
+        44,
+        46,
+        47,
+        48,
+        50,
+        51,
+        52,
+        54,
+        55,
+        56,
+        57,
+        58,
+        60,
+        61,
+        63,
+        64
+      ]
+    },
+    "direct": {
+      "forwardedWallUs": {
+        "n": 0
+      },
+      "includingFallback": 34,
+      "matched": 33,
+      "mismatchedIds": [
+        1,
+        2,
+        4,
+        6,
+        8,
+        12,
+        13,
+        14,
+        17,
+        18,
+        20,
+        22,
+        25,
+        28,
+        29,
+        32,
+        36,
+        37,
+        40,
+        41,
+        43,
+        44,
+        52,
+        54,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63,
+        64
+      ],
+      "miss": 15,
+      "mistarget": 2,
+      "n": 64,
+      "preview": 22,
+      "prompt": null,
+      "reasons": {
+        "ok": 61,
+        "unavailable": 3
+      },
+      "received": 61,
+      "target": 15,
+      "unrequested": 5,
+      "upstreamUs": {
+        "n": 0
+      },
+      "wallUs": {
+        "first": 114146,
+        "max": 679650,
+        "n": 64,
+        "p50": 325203,
+        "p95": 630497,
+        "p99": 679650
+      },
+      "wanted": 32,
+      "wrongPreview": 7,
+      "wrongPreviewIds": [
+        4,
+        17,
+        20,
+        43,
+        44,
+        58,
+        60
+      ]
+    },
+    "uncached": {
+      "forwardedWallUs": {
+        "first": 1385488,
+        "max": 1385488,
+        "n": 58,
+        "p50": 1174838,
+        "p95": 1245584,
+        "p99": 1385488
+      },
+      "includingFallback": 18,
+      "matched": 12,
+      "mismatchedIds": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        27,
+        28,
+        29,
+        30,
+        31,
+        34,
+        35,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        46,
+        47,
+        48,
+        50,
+        51,
+        52,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        63,
+        64
+      ],
+      "miss": 1,
+      "mistarget": 19,
+      "n": 64,
+      "preview": 57,
+      "prompt": {
+        "cache": 0,
+        "completion": 853,
+        "prompt": 24109,
+        "prompt_evaluated": 24109
+      },
+      "reasons": {
+        "invalid": 7,
+        "ok": 57
+      },
+      "received": 57,
+      "target": 12,
+      "unrequested": 26,
+      "upstreamUs": {
+        "first": 1257482,
+        "max": 1257482,
+        "n": 58,
+        "p50": 1172308,
+        "p95": 1242932,
+        "p99": 1257482
+      },
+      "wallUs": {
+        "first": 1385488,
+        "max": 1385488,
+        "n": 64,
+        "p50": 1168355,
+        "p95": 1245238,
+        "p99": 1385488
+      },
+      "wanted": 32,
+      "wrongPreview": 45,
+      "wrongPreviewIds": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        12,
+        13,
+        15,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        27,
+        28,
+        29,
+        30,
+        34,
+        35,
+        37,
+        38,
+        40,
+        41,
+        43,
+        44,
+        46,
+        47,
+        48,
+        50,
+        51,
+        52,
+        54,
+        55,
+        56,
+        57,
+        58,
+        60,
+        61,
+        63,
+        64
+      ]
+    }
+  },
+  "recording": "089b539c0493f7789fa14d94554901d8b276d3dfa962fd6348d3c8f646ea8b32",
+  "schema": "provider-comparison-v1",
+  "startup": {
+    "arms": {
+      "cached": {
+        "brokerUs": 87719,
+        "upstreamUs": 529593
+      },
+      "direct": {
+        "brokerUs": 1472914,
+        "upstreamUs": 0
+      },
+      "uncached": {
+        "brokerUs": 103624,
+        "upstreamUs": 542301
+      }
+    },
+    "broker": "b94ad2904e7f9395143c5802cf0b50c538af04554c2f1901cfaf755d03cb87ec",
+    "model": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "vendor": "5d91f747a77f5418ba825ec7f6b7a51c31fdbada720a51ad6ba3c3982525fbef"
+  },
+  "world": {
+    "conservatory": {
+      "cached": {
+        "forwardedWallUs": {
+          "first": 429073,
+          "max": 504278,
+          "n": 15,
+          "p50": 439319,
+          "p95": 504278,
+          "p99": 504278
+        },
+        "includingFallback": 4,
+        "matched": 3,
+        "mismatchedIds": [
+          5,
+          8,
+          15,
+          18,
+          23,
+          27,
+          30,
+          39,
+          43,
+          46,
+          54,
+          60,
+          63
+        ],
+        "miss": 0,
+        "mistarget": 5,
+        "n": 16,
+        "preview": 15,
+        "prompt": {
+          "cache": 4804,
+          "completion": 225,
+          "prompt": 6260,
+          "prompt_evaluated": 1456
+        },
+        "reasons": {
+          "invalid": 1,
+          "ok": 15
+        },
+        "received": 15,
+        "target": 3,
+        "unrequested": 7,
+        "upstreamUs": {
+          "first": 426048,
+          "max": 502060,
+          "n": 15,
+          "p50": 436834,
+          "p95": 502060,
+          "p99": 502060
+        },
+        "wallUs": {
+          "first": 429073,
+          "max": 504278,
+          "n": 16,
+          "p50": 437866,
+          "p95": 504278,
+          "p99": 504278
+        },
+        "wanted": 8,
+        "wrongPreview": 12,
+        "wrongPreviewIds": [
+          5,
+          8,
+          15,
+          18,
+          23,
+          27,
+          30,
+          43,
+          46,
+          54,
+          60,
+          63
+        ]
+      },
+      "direct": {
+        "forwardedWallUs": {
+          "n": 0
+        },
+        "includingFallback": 9,
+        "matched": 9,
+        "mismatchedIds": [
+          8,
+          18,
+          36,
+          43,
+          54,
+          60,
+          63
+        ],
+        "miss": 3,
+        "mistarget": 0,
+        "n": 16,
+        "preview": 7,
+        "prompt": null,
+        "reasons": {
+          "ok": 16
+        },
+        "received": 16,
+        "target": 5,
+        "unrequested": 2,
+        "upstreamUs": {
+          "n": 0
+        },
+        "wallUs": {
+          "first": 573224,
+          "max": 679650,
+          "n": 16,
+          "p50": 564380,
+          "p95": 679650,
+          "p99": 679650
+        },
+        "wanted": 8,
+        "wrongPreview": 2,
+        "wrongPreviewIds": [
+          43,
+          60
+        ]
+      },
+      "uncached": {
+        "forwardedWallUs": {
+          "first": 1168295,
+          "max": 1245584,
+          "n": 15,
+          "p50": 1177575,
+          "p95": 1245584,
+          "p99": 1245584
+        },
+        "includingFallback": 4,
+        "matched": 3,
+        "mismatchedIds": [
+          5,
+          8,
+          15,
+          18,
+          23,
+          27,
+          30,
+          39,
+          43,
+          46,
+          54,
+          60,
+          63
+        ],
+        "miss": 0,
+        "mistarget": 5,
+        "n": 16,
+        "preview": 15,
+        "prompt": {
+          "cache": 0,
+          "completion": 225,
+          "prompt": 6260,
+          "prompt_evaluated": 6260
+        },
+        "reasons": {
+          "invalid": 1,
+          "ok": 15
+        },
+        "received": 15,
+        "target": 3,
+        "unrequested": 7,
+        "upstreamUs": {
+          "first": 1165312,
+          "max": 1243468,
+          "n": 15,
+          "p50": 1174792,
+          "p95": 1243468,
+          "p99": 1243468
+        },
+        "wallUs": {
+          "first": 1168295,
+          "max": 1245584,
+          "n": 16,
+          "p50": 1175699,
+          "p95": 1245584,
+          "p99": 1245584
+        },
+        "wanted": 8,
+        "wrongPreview": 12,
+        "wrongPreviewIds": [
+          5,
+          8,
+          15,
+          18,
+          23,
+          27,
+          30,
+          43,
+          46,
+          54,
+          60,
+          63
+        ]
+      }
+    },
+    "printshop": {
+      "cached": {
+        "forwardedWallUs": {
+          "first": 427546,
+          "max": 487900,
+          "n": 14,
+          "p50": 439199,
+          "p95": 487900,
+          "p99": 487900
+        },
+        "includingFallback": 5,
+        "matched": 3,
+        "mismatchedIds": [
+          6,
+          9,
+          12,
+          21,
+          24,
+          28,
+          31,
+          34,
+          37,
+          41,
+          44,
+          50,
+          57
+        ],
+        "miss": 0,
+        "mistarget": 5,
+        "n": 16,
+        "preview": 14,
+        "prompt": {
+          "cache": 4484,
+          "completion": 201,
+          "prompt": 5829,
+          "prompt_evaluated": 1345
+        },
+        "reasons": {
+          "invalid": 2,
+          "ok": 14
+        },
+        "received": 14,
+        "target": 3,
+        "unrequested": 6,
+        "upstreamUs": {
+          "first": 424740,
+          "max": 486135,
+          "n": 14,
+          "p50": 437396,
+          "p95": 486135,
+          "p99": 486135
+        },
+        "wallUs": {
+          "first": 427546,
+          "max": 487900,
+          "n": 16,
+          "p50": 436488,
+          "p95": 487900,
+          "p99": 487900
+        },
+        "wanted": 8,
+        "wrongPreview": 11,
+        "wrongPreviewIds": [
+          6,
+          9,
+          12,
+          21,
+          28,
+          34,
+          37,
+          41,
+          44,
+          50,
+          57
+        ]
+      },
+      "direct": {
+        "forwardedWallUs": {
+          "n": 0
+        },
+        "includingFallback": 9,
+        "matched": 9,
+        "mismatchedIds": [
+          6,
+          12,
+          28,
+          37,
+          41,
+          44,
+          62
+        ],
+        "miss": 4,
+        "mistarget": 0,
+        "n": 16,
+        "preview": 5,
+        "prompt": null,
+        "reasons": {
+          "ok": 15,
+          "unavailable": 1
+        },
+        "received": 15,
+        "target": 4,
+        "unrequested": 1,
+        "upstreamUs": {
+          "n": 0
+        },
+        "wallUs": {
+          "first": 535560,
+          "max": 661747,
+          "n": 16,
+          "p50": 284868,
+          "p95": 661747,
+          "p99": 661747
+        },
+        "wanted": 8,
+        "wrongPreview": 1,
+        "wrongPreviewIds": [
+          44
+        ]
+      },
+      "uncached": {
+        "forwardedWallUs": {
+          "first": 1159100,
+          "max": 1218365,
+          "n": 14,
+          "p50": 1169694,
+          "p95": 1218365,
+          "p99": 1218365
+        },
+        "includingFallback": 5,
+        "matched": 3,
+        "mismatchedIds": [
+          6,
+          9,
+          12,
+          21,
+          24,
+          28,
+          31,
+          34,
+          37,
+          41,
+          44,
+          50,
+          57
+        ],
+        "miss": 0,
+        "mistarget": 5,
+        "n": 16,
+        "preview": 14,
+        "prompt": {
+          "cache": 0,
+          "completion": 201,
+          "prompt": 5829,
+          "prompt_evaluated": 5829
+        },
+        "reasons": {
+          "invalid": 2,
+          "ok": 14
+        },
+        "received": 14,
+        "target": 3,
+        "unrequested": 6,
+        "upstreamUs": {
+          "first": 1156545,
+          "max": 1216041,
+          "n": 14,
+          "p50": 1167363,
+          "p95": 1216041,
+          "p99": 1216041
+        },
+        "wallUs": {
+          "first": 1159100,
+          "max": 1218365,
+          "n": 16,
+          "p50": 1167637,
+          "p95": 1218365,
+          "p99": 1218365
+        },
+        "wanted": 8,
+        "wrongPreview": 11,
+        "wrongPreviewIds": [
+          6,
+          9,
+          12,
+          21,
+          28,
+          34,
+          37,
+          41,
+          44,
+          50,
+          57
+        ]
+      }
+    },
+    "soundstage": {
+      "cached": {
+        "forwardedWallUs": {
+          "first": 472694,
+          "max": 525564,
+          "n": 15,
+          "p50": 438549,
+          "p95": 525564,
+          "p99": 525564
+        },
+        "includingFallback": 4,
+        "matched": 3,
+        "mismatchedIds": [
+          2,
+          7,
+          13,
+          16,
+          19,
+          22,
+          35,
+          38,
+          48,
+          52,
+          55,
+          59,
+          64
+        ],
+        "miss": 1,
+        "mistarget": 4,
+        "n": 16,
+        "preview": 14,
+        "prompt": {
+          "cache": 4808,
+          "completion": 227,
+          "prompt": 6205,
+          "prompt_evaluated": 1397
+        },
+        "reasons": {
+          "invalid": 2,
+          "ok": 14
+        },
+        "received": 14,
+        "target": 3,
+        "unrequested": 7,
+        "upstreamUs": {
+          "first": 467674,
+          "max": 523013,
+          "n": 15,
+          "p50": 436198,
+          "p95": 523013,
+          "p99": 523013
+        },
+        "wallUs": {
+          "first": 472694,
+          "max": 525564,
+          "n": 16,
+          "p50": 438490,
+          "p95": 525564,
+          "p99": 525564
+        },
+        "wanted": 8,
+        "wrongPreview": 11,
+        "wrongPreviewIds": [
+          2,
+          7,
+          13,
+          19,
+          22,
+          35,
+          38,
+          48,
+          52,
+          55,
+          64
+        ]
+      },
+      "direct": {
+        "forwardedWallUs": {
+          "n": 0
+        },
+        "includingFallback": 9,
+        "matched": 8,
+        "mismatchedIds": [
+          2,
+          13,
+          22,
+          25,
+          32,
+          52,
+          59,
+          64
+        ],
+        "miss": 5,
+        "mistarget": 0,
+        "n": 16,
+        "preview": 3,
+        "prompt": null,
+        "reasons": {
+          "ok": 14,
+          "unavailable": 2
+        },
+        "received": 14,
+        "target": 3,
+        "unrequested": 0,
+        "upstreamUs": {
+          "n": 0
+        },
+        "wallUs": {
+          "first": 332446,
+          "max": 610282,
+          "n": 16,
+          "p50": 314474,
+          "p95": 610282,
+          "p99": 610282
+        },
+        "wanted": 8,
+        "wrongPreview": 0,
+        "wrongPreviewIds": []
+      },
+      "uncached": {
+        "forwardedWallUs": {
+          "first": 1250639,
+          "max": 1250639,
+          "n": 15,
+          "p50": 1176235,
+          "p95": 1250639,
+          "p99": 1250639
+        },
+        "includingFallback": 4,
+        "matched": 3,
+        "mismatchedIds": [
+          2,
+          7,
+          13,
+          16,
+          19,
+          22,
+          35,
+          38,
+          48,
+          52,
+          55,
+          59,
+          64
+        ],
+        "miss": 1,
+        "mistarget": 4,
+        "n": 16,
+        "preview": 14,
+        "prompt": {
+          "cache": 0,
+          "completion": 227,
+          "prompt": 6205,
+          "prompt_evaluated": 6205
+        },
+        "reasons": {
+          "invalid": 2,
+          "ok": 14
+        },
+        "received": 14,
+        "target": 3,
+        "unrequested": 7,
+        "upstreamUs": {
+          "first": 1225577,
+          "max": 1242932,
+          "n": 15,
+          "p50": 1173919,
+          "p95": 1242932,
+          "p99": 1242932
+        },
+        "wallUs": {
+          "first": 1250639,
+          "max": 1250639,
+          "n": 16,
+          "p50": 1174838,
+          "p95": 1250639,
+          "p99": 1250639
+        },
+        "wanted": 8,
+        "wrongPreview": 11,
+        "wrongPreviewIds": [
+          2,
+          7,
+          13,
+          19,
+          22,
+          35,
+          38,
+          48,
+          52,
+          55,
+          64
+        ]
+      }
+    },
+    "velodrome": {
+      "cached": {
+        "forwardedWallUs": {
+          "first": 1398880,
+          "max": 1398880,
+          "n": 14,
+          "p50": 430389,
+          "p95": 1398880,
+          "p99": 1398880
+        },
+        "includingFallback": 5,
+        "matched": 3,
+        "mismatchedIds": [
+          1,
+          4,
+          11,
+          17,
+          20,
+          29,
+          40,
+          42,
+          47,
+          51,
+          56,
+          58,
+          61
+        ],
+        "miss": 0,
+        "mistarget": 5,
+        "n": 16,
+        "preview": 14,
+        "prompt": {
+          "cache": 4168,
+          "completion": 200,
+          "prompt": 5815,
+          "prompt_evaluated": 1647
+        },
+        "reasons": {
+          "invalid": 2,
+          "ok": 14
+        },
+        "received": 14,
+        "target": 3,
+        "unrequested": 6,
+        "upstreamUs": {
+          "first": 1254452,
+          "max": 1254452,
+          "n": 14,
+          "p50": 424547,
+          "p95": 1254452,
+          "p99": 1254452
+        },
+        "wallUs": {
+          "first": 1398880,
+          "max": 1398880,
+          "n": 16,
+          "p50": 426740,
+          "p95": 1398880,
+          "p99": 1398880
+        },
+        "wanted": 8,
+        "wrongPreview": 11,
+        "wrongPreviewIds": [
+          1,
+          4,
+          17,
+          20,
+          29,
+          40,
+          47,
+          51,
+          56,
+          58,
+          61
+        ]
+      },
+      "direct": {
+        "forwardedWallUs": {
+          "n": 0
+        },
+        "includingFallback": 7,
+        "matched": 7,
+        "mismatchedIds": [
+          1,
+          4,
+          14,
+          17,
+          20,
+          29,
+          40,
+          56,
+          58
+        ],
+        "miss": 3,
+        "mistarget": 2,
+        "n": 16,
+        "preview": 7,
+        "prompt": null,
+        "reasons": {
+          "ok": 16
+        },
+        "received": 16,
+        "target": 3,
+        "unrequested": 2,
+        "upstreamUs": {
+          "n": 0
+        },
+        "wallUs": {
+          "first": 114146,
+          "max": 630497,
+          "n": 16,
+          "p50": 288985,
+          "p95": 630497,
+          "p99": 630497
+        },
+        "wanted": 8,
+        "wrongPreview": 4,
+        "wrongPreviewIds": [
+          4,
+          17,
+          20,
+          58
+        ]
+      },
+      "uncached": {
+        "forwardedWallUs": {
+          "first": 1385488,
+          "max": 1385488,
+          "n": 14,
+          "p50": 1166337,
+          "p95": 1385488,
+          "p99": 1385488
+        },
+        "includingFallback": 5,
+        "matched": 3,
+        "mismatchedIds": [
+          1,
+          4,
+          11,
+          17,
+          20,
+          29,
+          40,
+          42,
+          47,
+          51,
+          56,
+          58,
+          61
+        ],
+        "miss": 0,
+        "mistarget": 5,
+        "n": 16,
+        "preview": 14,
+        "prompt": {
+          "cache": 0,
+          "completion": 200,
+          "prompt": 5815,
+          "prompt_evaluated": 5815
+        },
+        "reasons": {
+          "invalid": 2,
+          "ok": 14
+        },
+        "received": 14,
+        "target": 3,
+        "unrequested": 6,
+        "upstreamUs": {
+          "first": 1257482,
+          "max": 1257482,
+          "n": 14,
+          "p50": 1164099,
+          "p95": 1257482,
+          "p99": 1257482
+        },
+        "wallUs": {
+          "first": 1385488,
+          "max": 1385488,
+          "n": 16,
+          "p50": 1166292,
+          "p95": 1385488,
+          "p99": 1385488
+        },
+        "wanted": 8,
+        "wrongPreview": 11,
+        "wrongPreviewIds": [
+          1,
+          4,
+          17,
+          20,
+          29,
+          40,
+          47,
+          51,
+          56,
+          58,
+          61
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="498" viewBox="0 0 960 498" role="img" aria-labelledby="title desc">
+<title id="title">多一个模型，能多找对几个目标？</title>
+<desc id="desc">六个新环境，共 192 条合成请求，120 条需要动作。同一批观测比较不同组合。</desc>
+<style>text{font-family:Inter,Segoe UI,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="960" height="498" fill="#fafbf8"/>
+<rect x="0" y="0" width="7.00" height="498" fill="#006853"/>
+<text x="31" y="43" font-size="26" font-weight="700" fill="#153744" text-anchor="start">多一个模型，能多找对几个目标？</text>
+<text x="930" y="42" font-size="16" font-weight="700" fill="#006853" text-anchor="end">T   /   GameCue AI</text>
+<text x="31" y="74" font-size="17" font-weight="400" fill="#355768" text-anchor="start">六个新环境，共 192 条合成请求，120 条需要动作。同一批观测比较不同组合。</text>
+<text x="31" y="109" font-size="16" font-weight="700" fill="#355768" text-anchor="start">信息来源</text>
+<text x="301" y="109" font-size="16" font-weight="700" fill="#355768" text-anchor="start">总体判定正确</text>
+<text x="706" y="109" font-size="16" font-weight="700" fill="#355768" text-anchor="end">选对</text>
+<text x="814" y="109" font-size="16" font-weight="700" fill="#355768" text-anchor="end">漏掉</text>
+<text x="930" y="109" font-size="16" font-weight="700" fill="#355768" text-anchor="end">误提议</text>
+<text x="31" y="144" font-size="18" font-weight="400" fill="#153744" text-anchor="start">名称和规则</text>
+<rect x="301" y="132" width="209.00" height="12" fill="#e3ebe8"/>
+<rect x="301" y="132" width="74.02" height="12" fill="#658594"/>
+<text x="606" y="144" font-size="18" font-weight="400" fill="#153744" text-anchor="end">68/192</text>
+<text x="706" y="144" font-size="19" font-weight="700" fill="#006853" text-anchor="end">0</text>
+<text x="814" y="144" font-size="19" font-weight="700" fill="#355768" text-anchor="end">120</text>
+<text x="930" y="144" font-size="19" font-weight="700" fill="#355768" text-anchor="end">0</text>
+<text x="31" y="183" font-size="18" font-weight="400" fill="#153744" text-anchor="start">加 BGE</text>
+<rect x="301" y="171" width="209.00" height="12" fill="#e3ebe8"/>
+<rect x="301" y="171" width="76.20" height="12" fill="#658594"/>
+<text x="606" y="183" font-size="18" font-weight="400" fill="#153744" text-anchor="end">70/192</text>
+<text x="706" y="183" font-size="19" font-weight="700" fill="#006853" text-anchor="end">2</text>
+<text x="814" y="183" font-size="19" font-weight="700" fill="#355768" text-anchor="end">118</text>
+<text x="930" y="183" font-size="19" font-weight="700" fill="#355768" text-anchor="end">0</text>
+<text x="31" y="222" font-size="18" font-weight="400" fill="#153744" text-anchor="start">BGE 拿不准时复核</text>
+<rect x="301" y="210" width="209.00" height="12" fill="#e3ebe8"/>
+<rect x="301" y="210" width="77.29" height="12" fill="#658594"/>
+<text x="606" y="222" font-size="18" font-weight="400" fill="#153744" text-anchor="end">71/192</text>
+<text x="706" y="222" font-size="19" font-weight="700" fill="#006853" text-anchor="end">6</text>
+<text x="814" y="222" font-size="19" font-weight="700" fill="#355768" text-anchor="end">114</text>
+<text x="930" y="222" font-size="19" font-weight="700" fill="#8e3231" text-anchor="end">3</text>
+<text x="31" y="261" font-size="18" font-weight="400" fill="#153744" text-anchor="start">全部可复核项交给 Qwen</text>
+<rect x="301" y="249" width="209.00" height="12" fill="#e3ebe8"/>
+<rect x="301" y="249" width="75.11" height="12" fill="#658594"/>
+<text x="606" y="261" font-size="18" font-weight="400" fill="#153744" text-anchor="end">69/192</text>
+<text x="706" y="261" font-size="19" font-weight="700" fill="#006853" text-anchor="end">4</text>
+<text x="814" y="261" font-size="19" font-weight="700" fill="#355768" text-anchor="end">116</text>
+<text x="930" y="261" font-size="19" font-weight="700" fill="#8e3231" text-anchor="end">3</text>
+<text x="31" y="300" font-size="18" font-weight="400" fill="#153744" text-anchor="start">名称加属性词</text>
+<rect x="301" y="288" width="209.00" height="12" fill="#e3ebe8"/>
+<rect x="301" y="288" width="111.03" height="12" fill="#658594"/>
+<text x="606" y="300" font-size="18" font-weight="400" fill="#153744" text-anchor="end">102/192</text>
+<text x="706" y="300" font-size="19" font-weight="700" fill="#006853" text-anchor="end">34</text>
+<text x="814" y="300" font-size="19" font-weight="700" fill="#355768" text-anchor="end">86</text>
+<text x="930" y="300" font-size="19" font-weight="700" fill="#355768" text-anchor="end">0</text>
+<text x="31" y="339" font-size="18" font-weight="400" fill="#153744" text-anchor="start">名称、属性词和位置</text>
+<rect x="301" y="327" width="209.00" height="12" fill="#e3ebe8"/>
+<rect x="301" y="327" width="114.30" height="12" fill="#658594"/>
+<text x="606" y="339" font-size="18" font-weight="400" fill="#153744" text-anchor="end">105/192</text>
+<text x="706" y="339" font-size="19" font-weight="700" fill="#006853" text-anchor="end">37</text>
+<text x="814" y="339" font-size="19" font-weight="700" fill="#355768" text-anchor="end">83</text>
+<text x="930" y="339" font-size="19" font-weight="700" fill="#355768" text-anchor="end">0</text>
+<text x="31" y="378" font-size="18" font-weight="700" fill="#006853" text-anchor="start">BGE 拿不准时查场景</text>
+<rect x="301" y="366" width="209.00" height="12" fill="#e3ebe8"/>
+<rect x="301" y="366" width="115.39" height="12" fill="#006853"/>
+<text x="606" y="378" font-size="18" font-weight="700" fill="#153744" text-anchor="end">106/192</text>
+<text x="706" y="378" font-size="19" font-weight="700" fill="#006853" text-anchor="end">38</text>
+<text x="814" y="378" font-size="19" font-weight="700" fill="#355768" text-anchor="end">82</text>
+<text x="930" y="378" font-size="19" font-weight="700" fill="#355768" text-anchor="end">0</text>
+<text x="31" y="417" font-size="18" font-weight="400" fill="#153744" text-anchor="start">剩余疑问再复核</text>
+<rect x="301" y="405" width="209.00" height="12" fill="#e3ebe8"/>
+<rect x="301" y="405" width="114.30" height="12" fill="#658594"/>
+<text x="606" y="417" font-size="18" font-weight="400" fill="#153744" text-anchor="end">105/192</text>
+<text x="706" y="417" font-size="19" font-weight="700" fill="#006853" text-anchor="end">40</text>
+<text x="814" y="417" font-size="19" font-weight="700" fill="#355768" text-anchor="end">80</text>
+<text x="930" y="417" font-size="19" font-weight="700" fill="#8e3231" text-anchor="end">3</text>
+<rect x="31" y="436" width="899.00" height="1" fill="#c4d6cf"/>
+<text x="31" y="470" font-size="18" font-weight="400" fill="#934421" text-anchor="start">误提议单独计数。混合方案由已记录的决策复算，未测端到端延迟。</text>
+</svg>
