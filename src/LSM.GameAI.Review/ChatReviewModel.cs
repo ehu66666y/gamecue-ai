@@ -104,10 +104,10 @@ internal sealed class ChatReviewModel : IReviewModel
             !ReviewWire.JsonContentType(headers.ContentType)) throw new JsonException();
         await using var stream = await response.Content.ReadAsStreamAsync(cancellationToken);
         var bytes = await ReviewWire.ReadBoundedAsync(stream, MaxProviderBody, cancellationToken);
-        return Content(bytes, _settings.Protocol);
+        return Content(bytes, _settings.Protocol, _settings.Provider == ReviewProvider.Lan);
     }
 
-    private static string Content(ReadOnlyMemory<byte> bytes, ChatProtocol protocol)
+    private static string Content(ReadOnlyMemory<byte> bytes, ChatProtocol protocol, bool privateServer)
     {
         using var document = JsonDocument.Parse(bytes, new JsonDocumentOptions
         {
@@ -126,7 +126,12 @@ internal sealed class ChatReviewModel : IReviewModel
         else
         {
             Only(root, "id", "object", "created", "model", "choices", "usage", "system_fingerprint",
-                "service_tier", "prompt_filter_results");
+                "service_tier", "prompt_filter_results", "timings");
+            if (root.TryGetProperty("timings", out var timings))
+            {
+                if (!privateServer) throw new JsonException();
+                ValidateLlamaTimings(timings);
+            }
             var choices = Required(root, "choices");
             if (choices.ValueKind != JsonValueKind.Array || choices.GetArrayLength() != 1)
                 throw new JsonException();
@@ -150,6 +155,26 @@ internal sealed class ChatReviewModel : IReviewModel
             throw new JsonException();
         }
         return Text(message, "content");
+    }
+
+    // llama.cpp b13171 adds numeric counters beside the standard choices.
+    // They are never sent back to the game or used to select an action.
+    private static void ValidateLlamaTimings(JsonElement timings)
+    {
+        Only(timings, "cache_n", "prompt_n", "predicted_n", "prompt_ms", "prompt_per_token_ms",
+            "prompt_per_second", "predicted_ms", "predicted_per_token_ms", "predicted_per_second");
+        foreach (var name in new[] { "cache_n", "prompt_n", "predicted_n" })
+        {
+            var count = Required(timings, name);
+            if (count.ValueKind != JsonValueKind.Number || !count.TryGetInt32(out var n) || n < 0)
+                throw new JsonException();
+        }
+        foreach (var field in timings.EnumerateObject())
+        {
+            if (field.Value.ValueKind != JsonValueKind.Number || !field.Value.TryGetDouble(out var value)
+                || !double.IsFinite(value) || value < 0)
+                throw new JsonException();
+        }
     }
 
     private static void Only(JsonElement owner, params string[] allowed)

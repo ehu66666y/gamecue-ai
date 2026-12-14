@@ -103,8 +103,40 @@ internal static partial class ReviewCases
             "compatible structured mode");
     }
 
+    private static async Task LlamaTimingsAsync()
+    {
+        var lan = Config(("PROVIDER", "lan"), ("ENDPOINT", "https://127.0.0.1/v1/chat/completions"));
+        const string stats = """
+            {"cache_n":326,"prompt_n":71,"prompt_ms":152.52,"prompt_per_token_ms":2.148,
+             "prompt_per_second":465.5,"predicted_n":12,"predicted_ms":141.55,
+             "predicted_per_token_ms":11.79,"predicted_per_second":84.78}
+            """;
+        async Task<ReviewReply> Call(string counters, string content = Preview, bool cloud = false)
+        {
+            string body = Envelope(content)[..^1] + ",\"timings\":" + counters + "}";
+            var fake = new FakeHandler((_, _) => Task.FromResult(JsonResponse(body)));
+            var settings = cloud ? Config() : lan;
+            using var model = new ChatReviewModel(settings, fake);
+            return await Review(new ReviewBroker(settings, model, TimeProvider.System));
+        }
+        var reply = await Call(stats);
+        Check(reply is { Decision: "preview", ChoiceId: "c2", Source: "lan", Reason: "ok" },
+            "llama.cpp LAN timing metadata must not discard a valid preview");
+        Check(!JsonSerializer.Serialize(reply, ReviewWire.Json).Contains("timings"), "no telemetry in game response");
+        Fallback(await Call(stats, cloud: true), "invalid", "keep hosted response contract");
+        Fallback(await Call(stats, """{"decision":"preview","choiceId":"c4"}"""), "invalid", "unlisted ID");
+        foreach (var malformed in new[] { "null", "[]", "{}", "\"123\"",
+            stats.Replace("326", "-1"), stats.Replace("326", "0.1"), stats.Replace("326", "true"),
+            stats.Replace("152.52", "1e9999"), stats.Replace("152.52", "\"152.52\""),
+            stats.Replace("152.52", "{}"), stats.Replace("152.52", "-1.0"),
+            stats.Replace("326", "0,\"cache_n\":326"), stats.Replace("prompt_n", "secret"),
+            stats[..^1] + ",\"decision\":\"preview\"}" })
+            Fallback(await Call(malformed), "invalid", "invalid or extra LAN timings");
+    }
+
     private static async Task InvalidRepliesAsync()
     {
+        await LlamaTimingsAsync();
         var settings = Config();
         async Task Expect(Func<HttpResponseMessage> response, string expected = "invalid")
         {
