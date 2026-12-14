@@ -17,7 +17,6 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = "com.lsm.gameai"
 PACK = ROOT / "packages" / PACKAGE
-NATIVE = ROOT / ".artifacts/unity-native07d"
 DOCS = {"AUTHORS.md", "LICENSE", "NOTICE"}
 COMMAND_GUIDES = ("COMMANDS.md", "COMMANDS.zh-CN.md")
 CHECKSUMS = "SHA256SUMS.txt"
@@ -245,6 +244,7 @@ def build(tgz, native, output, *, check=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Verify the existing kit against all local inputs")
+    parser.add_argument("--native", type=Path, help="Override the matching unity_native.py output directory")
     args = parser.parse_args()
     package = json.loads(plain(PACK / "package.json").read_text("utf-8"))
     version = package["version"]
@@ -252,7 +252,8 @@ def main():
             "Invalid Unity package identity")
     release = ROOT / "dist" / version
     output = release / "Unity" / f"GameCueAI-Unity-Windows-x64-{version}.zip"
-    seal = build(release / f"{PACKAGE}-{version}.tgz", NATIVE, output, check=args.check)
+    native = args.native or ROOT / ".artifacts" / f"unity-native-{version}"
+    seal = build(release / f"{PACKAGE}-{version}.tgz", native, output, check=args.check)
     print("Verified" if args.check else "Built and verified", output, output.stat().st_size, "bytes")
     print("SHA-256", seal)
 

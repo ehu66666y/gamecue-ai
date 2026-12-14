@@ -212,14 +212,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--editor", type=Path, required=True, help="Existing Unity 2022.3 Editor/Unity.exe")
     parser.add_argument("--vendor", type=Path, default=VENDOR)
-    parser.add_argument("--output", type=Path, default=ROOT / ".artifacts/unity-native07d")
+    parser.add_argument("--output", type=Path, help="New native directory, defaults to the current package version")
     parser.add_argument("--threads", type=int, choices=range(1, 9), default=4)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--compile-only", action="store_true", help="Build without loading models in Mono")
     mode.add_argument("--check", action="store_true", help="Recheck your own trusted build and rerun Mono")
     args = parser.parse_args()
     data = args.editor.resolve(strict=True).parent / "Data"
-    out = args.output.resolve()
+    version = json.loads((ROOT / "packages/com.lsm.gameai/package.json").read_text("utf8"))["version"]
+    if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version):
+        raise ValueError("Unexpected Unity version")
+    out = (args.output or ROOT / ".artifacts" / f"unity-native-{version}").resolve()
     vendor = args.vendor.resolve(strict=True)
     lock = out / "reports/SHA256SUMS.txt"
     if args.check:

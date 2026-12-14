@@ -65,9 +65,9 @@ H 轮和迁移 C 组的候选版都未达到 **95% 完全正确**。每个宿主
 
 **Scope / 范围**
 
-Rain House F–H, Transfer and Scale use Godot 4.8 headless and the Unity 2022.3 managed Mono environment. Transfer ends at the preview decision. Scale checks effects through a counted callback. The [shared development tests](TESTING.md#command-tests) exercise known cases. The teaching examples cannot establish player behavior, rendered performance or reliability in an external project. Use [project-specific acceptance](TESTING.md#acceptance) before deployment. [Advisory simulation](TESTING.md#advisory) is a proposed evaluation.
+Rain House F–H, Transfer and Scale use Godot 4.8 headless and the Unity 2022.3 managed Mono environment. Transfer ends at the preview decision. Scale checks effects through a counted callback. The [shared development tests](TESTING.md#command-tests) exercise known cases. The teaching examples cannot establish player behavior, rendered performance or reliability in an external project. Use [project-specific acceptance](TESTING.md#acceptance) before deployment. [Inspection](../examples/inspection/README.md) checks host receipts in memory. Comparing two advisory policies in a new simulator remains [a proposed evaluation](TESTING.md#advisory).
 
-雨夜小屋 F 至 H 轮、迁移与规模实验使用 Godot 4.8 无界面模式和 Unity 2022.3 自带的 Mono 托管环境。迁移实验只测到预览，规模实验用回调计数核查效果，[共用开发用例](TESTING.zh-CN.md#command-tests)用于回归。教学示例无法推算外部应用的真人体验、渲染帧率和可靠性。接入前请做[项目验收](TESTING.zh-CN.md#acceptance)。[具身仿真建议评估](TESTING.zh-CN.md#advisory)属于后续方案。
+雨夜小屋 F 至 H 轮、迁移与规模实验使用 Godot 4.8 无界面模式和 Unity 2022.3 自带的 Mono 托管环境。迁移实验只测到预览，规模实验用回调计数核查效果，[共用开发用例](TESTING.zh-CN.md#command-tests)用于回归。教学示例无法推算外部应用的真人体验、渲染帧率和可靠性。接入前请做[项目验收](TESTING.zh-CN.md#acceptance)。[巡检示例](../examples/inspection/README.zh-CN.md)已在内存仿真里核查回执。新仿真器中[两种建议策略对照](TESTING.zh-CN.md#advisory)属于后续方案。
 
 
 ## 0.7 development · Fourth build / 第四轮 · 2026-12-14

@@ -604,6 +604,14 @@ Choose different projects for different risks. In an inventory game, count dupli
 
 ### How to evaluate advice in an embodied simulation
 
+**Covered in 0.7.** From the complete source tree run [the inspection example](../examples/inspection/README.md). The host must clarify duplicate names, revoke authority on replacement, lost visibility, cancellation or reload, and record a single mark despite duplicate settlement. Scripted observations and an in-memory log test timing and authority. This exercise excludes perception models and devices.
+
+```sh
+dotnet run -c Release --project examples/inspection --artifacts-path .artifacts/inspection07 -- --zh
+```
+
+**Comparing two advice policies**
+
 This is a [future evaluation design](NEXT.md), outside the release results. Replay the same timestamped observations twice, once with the game's own policy and once with a reviewer offering advice. Give each actor only its own observations. Keep simulator ground truth for scoring. Introduce occlusion, delayed observations, object replacement and a stop request while a suggestion is in flight.
 
 Record helpful corrections, regressions, unsupported references, response age, blocked proposals and time to stop. Discard late answers and reevaluate permissions against the current world. Keep the game in charge of effects. Test reviewer outages and verify that cancellation remains immediate. An offline proposal log evaluates advice in simulation. Physical actuation, device reliability and real-world safety are outside this test.
