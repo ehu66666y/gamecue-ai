@@ -52,6 +52,11 @@ static MotionReaction Reaction(string eventId, string repeat, params (string id,
 
 var tests = new (string, Func<Task>)[]
 {
+    ("Unity companion routing, cancellation, live validation and receipts", () =>
+    {
+        ScopedSmoke.Run();
+        return Task.CompletedTask;
+    }),
     ("unrelated speech, stale replies and anchored distance", () =>
     {
         SideDialogueTests.Run();

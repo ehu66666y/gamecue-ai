@@ -2,6 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
+import re
 import sys
 import tarfile
 import unittest
@@ -30,6 +31,27 @@ class ReleaseTests(unittest.TestCase):
                 digest = hashlib.file_digest(stream, "sha256").hexdigest()
             self.assertIn(f"{digest}  {path.name}", lines)
 
+    def test_unity_host_is_separate_from_portable_sdk(self):
+        with tarfile.open(OUT / f"com.lsm.gameai-{VERSION}.tgz") as archive:
+            def read(name):
+                return archive.extractfile("package/" + name).read()
+            self.assertEqual(read("Components/Dialogue.json"), read("Samples~/Harbor/side_dialogue.json"))
+            self.assertTrue(json.loads(read("Runtime/LSM.GameAI.asmdef"))["noEngineReferences"])
+            self.assertEqual(json.loads(read("Components/LSM.GameAI.Unity.asmdef"))["references"], ["LSM.GameAI"])
+            self.assertEqual(json.loads(read("Editor/LSM.GameAI.Editor.asmdef"))["includePlatforms"], ["Editor"])
+            names = set(archive.getnames())
+            guids = set()
+            for name in names:
+                self.assertFalse(name.lower().endswith((".dll", ".exe", ".gguf", ".local.json")))
+                if name.endswith(".meta"):
+                    data = archive.extractfile(name).read()
+                    guid = re.search(rb"(?m)^guid: ([0-9a-f]{32})\r?$", data)
+                    self.assertIsNotNone(guid, name)
+                    self.assertNotIn(guid[1], guids)
+                    guids.add(guid[1])
+                elif name.startswith(("package/Components/", "package/Editor/", "package/Runtime/")):
+                    self.assertIn(name + ".meta", names)
+
     def test_metadata_and_first_scene(self):
         store_addon.verify(asset("Godot-Store"))
         with tarfile.open(OUT / f"com.lsm.gameai-{VERSION}.tgz") as archive:
@@ -43,7 +65,8 @@ class ReleaseTests(unittest.TestCase):
                 for name in package_fitted.FIRST_FILES:
                     key = package_fitted.FIRST_SCENE + name
                     self.assertEqual(archive.read(key), (ROOT / "godot" / key).read_bytes())
-                for script in ("refined", "turn_model", "turn_guard", "review_cache"):
+                self.assertFalse(any(n.startswith("benchmarks/") for n in archive.namelist()))
+                for script in ("refined", "turn_model", "turn_guard", "review_cache", "scope"):
                     key = f"addons/gamecue_ai/{script}.gd"
                     self.assertEqual(archive.read(key), (ROOT / "godot" / key).read_bytes())
                     uid = ROOT / "godot" / (key + ".uid")
@@ -57,13 +80,18 @@ class ReleaseTests(unittest.TestCase):
                     for name in ("tests/adaptive.gd", "tests/adaptive_field.gd", "tests/studio.gd",
                                  "tests/refinement.gd", "tests/refined_session.gd", "demo/adaptive_session.gd",
                                  "demo/refined_session.gd", "data/turn_model.json", "demo/responsive_session.gd",
-                                 "tests/cadence07.gd", "tests/review_repeats.gd"):
+                                 "tests/cadence07.gd", "tests/review_repeats.gd", "demo/scoped_session.gd",
+                                 "tests/scope07.gd", "tests/scope_guard.gd"):
                         self.assertEqual(archive.read(name), (ROOT / "godot" / name).read_bytes(), name)
+                        uid = ROOT / "godot" / (name + ".uid")
+                        if uid.is_file():
+                            self.assertEqual(archive.read(name + ".uid"), uid.read_bytes())
                 else:
                     self.assertNotIn("project.godot", archive.namelist())
                     self.assertFalse(any(n.startswith("habits/") for n in archive.namelist()))
                     self.assertFalse(any(n.startswith("tests/") for n in archive.namelist()))
-                    self.assertFalse(any(n.endswith(("turn_model.json", "refined_session.gd", "responsive_session.gd"))
+                    self.assertFalse(any(n.endswith(("turn_model.json", "refined_session.gd",
+                                                     "responsive_session.gd", "scoped_session.gd"))
                                          for n in archive.namelist()))
 
     def test_adaptive_kits(self):
@@ -85,6 +113,8 @@ class ReleaseTests(unittest.TestCase):
             "docs/RESPONSIVE.md", "docs/responsive.svg", "godot/demo/responsive_session.gd",
             "godot/addons/gamecue_ai/turn_guard.gd", "godot/addons/gamecue_ai/review_cache.gd",
             "godot/tests/cadence07.gd", "godot/tests/review_repeats.gd",
+            "docs/SCOPE.md", "docs/scope.svg", "godot/demo/scoped_session.gd",
+            "godot/addons/gamecue_ai/scope.gd", "godot/tests/scope07.gd", "godot/tests/scope_guard.gd",
         })
         independent = package.independent_files()
         for kind in ("Fit", "benchmarks"):
@@ -95,6 +125,21 @@ class ReleaseTests(unittest.TestCase):
                 self.assertEqual(evidence, expected)
                 for name in shared | expected:
                     self.assertEqual(archive.read(name), (ROOT / name).read_bytes(), name)
+
+    def test_offline_comparison_navigation(self):
+        links = {"docs/SCOPE.md", "docs/scope.svg", "benchmarks/SCOPE07.md",
+                 package.SCOPE_INPUTS + "README.md", package.RESPONSIVE_INPUTS + "README.md",
+                 package.SCOPE_RESULTS + "paired.csv", package.SCOPE_RESULTS + "summary.json",
+                 package.SCOPE_RESULTS + "metadata.json", package.RESPONSIVE_RESULTS + "paired.csv",
+                 package.RESPONSIVE_RESULTS + "summary.json"}
+        links.update(package.CADENCE_RESULTS + name for name in
+                     ("repeats-first.json", "repeats-menu.json", "repeats.json", "threads.json", "long-turns.json"))
+        with zipfile.ZipFile(asset("benchmarks")) as archive:
+            page = archive.read("index.html")
+            self.assertEqual(page, (ROOT / "scripts/benchmark-index.html").read_bytes())
+            refs = set(re.findall(r'(?:src|href)="([^"]+)"', page.decode("utf-8")))
+            self.assertFalse(links - refs, links - refs)
+            self.assertFalse(links - set(archive.namelist()), links - set(archive.namelist()))
 
     def test_optional_press_kit_preserves_submission_record(self):
         if not asset("Press").is_file():

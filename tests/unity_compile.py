@@ -1,6 +1,7 @@
-"""Windows Unity 2022.3 compile check. Does not launch an editor or run a player."""
+"""Compile with Unity 2022.3 Roslyn and run managed probes without opening Unity."""
 from pathlib import Path
 import argparse
+import json
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -14,29 +15,58 @@ def build(editor):
     out = ROOT / ".artifacts/unity-compile"
     out.mkdir(exist_ok=True, parents=True)
     common = [data / "NetCoreRuntime/dotnet.exe", data / "DotNetSdkRoslyn/csc.dll",
-              "-nologo", "-noconfig", "-nostdlib", "-target:library", "-langversion:8.0",
+              "-nologo", "-noconfig", "-nostdlib", "-langversion:8.0",
+              "-define:UNITY_2022_3_OR_NEWER;UNITY_2021_3_OR_NEWER;UNITY_STANDALONE_WIN",
               "-warnaserror+", "-r:" + str(net / "ref/2.1.0/netstandard.dll")]
-    common += ["-r:" + str(dll) for dll in (net / "compat/2.1.0/shims/netfx").glob("*.dll")]
+    common += ["-r:" + str(dll) for dll in sorted((net / "compat/2.1.0/shims/netfx").glob("*.dll"))]
 
-    def compile_library(name, sources, references=()):
+    def compile_library(name, sources, references=(), *, editor_only=False):
+        if not sources:
+            raise ValueError("Missing Unity sources for " + name)
         destination = out / (name + ".dll")
-        args = [*common, "-out:" + str(destination), *["-r:" + str(r) for r in references], *sources]
-        subprocess.run(args, check=True, cwd=ROOT)
-        print("Compiled", name)
+        flags = ["-define:UNITY_EDITOR;UNITY_EDITOR_WIN"] if editor_only else []
+        args = [*common, "-target:library", *flags, "-out:" + str(destination),
+                *["-r:" + str(r) for r in references], *sources]
+        subprocess.run(args, check=True, cwd=ROOT, timeout=60)
+        print("Compiled", name, flush=True)
         return destination
 
-    runtime = compile_library("LSM.GameAI", sorted((PACK / "Runtime").glob("*.cs")))
-    references = [runtime, engine / "UnityEngine.CoreModule.dll", engine / "UnityEngine.JSONSerializeModule.dll"]
-    references.extend([engine / "UnityEngine.AIModule.dll", engine / "UnityEngine.PhysicsModule.dll"])
-    harbor = compile_library("Harbor", sorted((PACK / "Samples~/Harbor").glob("*.cs")), references)
+    # Keep the managed library free of Unity references. A missing asmdef dependency
+    # must also fail here, even if all the referenced DLLs happen to be installed.
+    built = {}
+
+    def compile_package(folder, name, modules=(), *, editor_only=False):
+        directory = PACK / folder
+        definition = directory / (name + ".asmdef")
+        config = json.loads(definition.read_text("utf-8-sig"))
+        if config["name"] != name or not config.get("autoReferenced", True):
+            raise ValueError("Assembly must be auto-referenced as " + name)
+        references = [built[dependency] for dependency in config.get("references", [])]
+        if editor_only and config.get("includePlatforms") != ["Editor"]:
+            raise ValueError("Editor assembly must be restricted to Editor: " + str(definition))
+        if not config.get("noEngineReferences"):
+            references.extend(modules)
+        built[name] = compile_library(name, sorted(directory.rglob("*.cs")), references,
+                                      editor_only=editor_only)
+        return built[name]
+
+    modules = [engine / ("UnityEngine." + name + "Module.dll") for name in (
+        "Core", "JSONSerialize", "AI", "Physics", "IMGUI", "InputLegacy", "TextRendering")]
+    editor_modules = [*modules, engine / "UnityEngine.UIElementsModule.dll",
+                      *sorted(engine.glob("UnityEditor.*Module.dll"))]
+    runtime = compile_package("Runtime", "LSM.GameAI")
+    components = compile_package("Components", "LSM.GameAI.Unity", modules)
+    studio = compile_package("Editor", "LSM.GameAI.Editor", editor_modules, editor_only=True)
+    harbor = compile_library("Harbor", sorted((PACK / "Samples~/Harbor").rglob("*.cs")),
+                             [runtime, components, *modules])
     compile_library("Editor.Smoke", [ROOT / "tests/unity/Smoke.cs"],
-                    [*references, harbor, *engine.glob("UnityEditor.*Module.dll")])
+                    [runtime, components, studio, harbor, *editor_modules], editor_only=True)
     mono = data / "MonoBleedingEdge/bin/mono.exe"
-    probe = out / "MonoSmoke.exe"
-    args = [s for s in common if s != "-target:library"]
-    subprocess.run([*args, "-target:exe", "-out:" + str(probe), "-r:" + str(runtime),
-                    ROOT / "tests/unity/MonoSmoke.cs"], check=True, cwd=ROOT)
-    subprocess.run([mono, probe], cwd=out, check=True, timeout=10)
+    for name in ("MonoSmoke", "ScopedSmoke"):
+        probe = out / (name + ".exe")
+        subprocess.run([*common, "-target:exe", "-out:" + str(probe), "-r:" + str(runtime),
+                        ROOT / "tests/unity" / (name + ".cs")], check=True, cwd=ROOT, timeout=60)
+        subprocess.run([mono, probe], cwd=out, check=True, timeout=15)
 
 
 if __name__ == "__main__":

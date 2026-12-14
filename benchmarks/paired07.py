@@ -21,17 +21,23 @@ def exact(gains, losses):
 
 
 def audit_first_pass():
-    # The first repeat test preceded the addition of a menu switch and Studio comparison.
-    # Check both UI snapshots while requiring exactly the same benchmark and runtime.
-    require(digest(REPEAT) == FIRST_SHA, "Initial repeat evidence changed")
-    initial = read(REPEAT)
-    config = review_repeats.protocol()
-    for path in ("demo/cabin.gd", "addons/gamecue_ai/studio.gd"):
-        config["sources"][path] = initial["config"]["sources"][path]
-    require(config == initial["config"], "Initial repeat configuration drift")
-    for name in review_repeats.ORDER:
-        require(review_repeats.summarize(name, config, initial["runs"][name])
-                == initial["summary"][name], "Initial repeat statistics drift")
+    # Both recordings predate the optional scoped planner. Pin their bytes and
+    # original driver, then verify every shared runtime file against the checkout.
+    menu = REPEAT.with_name("repeats-menu.json")
+    menu_sha = "f321cf679b3b74ca94fdfed49d1c5de0645d3981caad7a24618a9f418316efd1"
+    for archive, sha in ((REPEAT, FIRST_SHA), (menu, menu_sha)):
+        require(digest(archive) == sha, f"Changed evidence in {archive.name}")
+        initial = read(archive)
+        config = review_repeats.protocol()
+        config["scriptSha256"] = "8963a7908136cd7a0446008ec60c57aad12cd02c058a1c1cefb78541e2ab2aa9"
+        for path in ("addons/gamecue_ai/scope.gd", "demo/scoped_session.gd"):
+            del config["sources"][path]
+        for path in ("demo/cabin.gd", "addons/gamecue_ai/studio.gd"):
+            config["sources"][path] = initial["config"]["sources"][path]
+        require(config == initial["config"], f"Configuration drift in {archive.name}")
+        for name in review_repeats.ORDER:
+            require(review_repeats.summarize(name, config, initial["runs"][name])
+                    == initial["summary"][name], f"Statistics drift in {archive.name}")
 
 
 def table():

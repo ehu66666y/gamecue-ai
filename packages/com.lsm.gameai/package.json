@@ -7,6 +7,11 @@
   "author": { "name": "LSM" },
   "license": "Apache-2.0",
   "keywords": ["npc", "local", "inference", "dialogue", "movement", "search", "media"],
+  "dependencies": {
+    "com.unity.modules.imgui": "1.0.0",
+    "com.unity.modules.jsonserialize": "1.0.0",
+    "com.unity.modules.physics": "1.0.0"
+  },
   "samples": [
     {
       "displayName": "Harbor cues",

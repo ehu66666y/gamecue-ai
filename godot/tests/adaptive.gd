@@ -157,6 +157,24 @@ func trace_roundtrip() -> void:
 	check(opts == 1, "one experimental export")
 	cabin._menu(6)
 	check(not cabin.experimental_turns and not cabin.turns.can_confirm(), "return to standard drops the preview")
+	cabin._menu(7)
+	await cabin._ask("Bring an umbrella")
+	await cabin._ask("Give me the one by your feet")
+	check(cabin.scoped_turns and not cabin.experimental_turns and cabin.turns.can_confirm(), "scoped preview")
+	cabin._input(event)
+	var scoped_traces := 0
+	for name in DirAccess.get_files_at("user://"):
+		if name not in before and name.ends_with(".local.json"):
+			panel._read_file("user://"+name)
+			if panel.original.get("policy") == "scoped":
+				scoped_traces += 1
+				panel.replay()
+				check(panel.scoped.button_pressed and panel.comparison.policy == "scoped", "scoped round trip")
+				panel.experimental.button_pressed = true
+				check(not panel.scoped.button_pressed and panel.comparison.policy == "responsive", "policies mutually exclusive")
+	check(scoped_traces == 1, "one scoped trace")
+	cabin._menu(6)
+	check(cabin.experimental_turns and not cabin.scoped_turns and not cabin.turns.can_confirm(), "switch revokes scoped offer")
 	panel.queue_free()
 	cabin.queue_free()
 	await process_frame

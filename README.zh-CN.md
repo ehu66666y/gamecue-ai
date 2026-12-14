@@ -20,13 +20,15 @@ GameCue AI 帮游戏开发者把小模型接到角色的对白、观察和动画
 
 [接入判断流程](docs/ADAPTIVE.md#中文) · [训练](skills/gamecue-train/SKILL.md) · [选型](skills/gamecue-optimize/SKILL.md) · [排错](skills/gamecue-debug/SKILL.md) · [测评](skills/gamecue-benchmark/SKILL.md) · [角色](skills/gamecue-character/SKILL.md) · [打包](skills/gamecue-package/SKILL.md)
 
-**同一句话，小梅会怎么理解？** 在小屋菜单里勾选「实验性语句理解」，让她拿把伞，再说「拿把伸手就够得着的」。将 F8 记录导入 Studio，切换同名选项，就能看两种判断哪里不同。切换小屋模式时，旧预览会作废。
+**Unity 也能试这个场景了。** 在空白工程中打开 **Tools → GameCue AI → Studio**，点「在当前场景创建示例房间」。还没按 Play 就能对比小梅听到一句话时会怎么选。[Unity 接入指南](packages/com.lsm.gameai/README.md)里有轻量开发包和自带模型的 Windows x64 方案。已通过编译和嵌入式 Mono 实测，编辑器 Play 和导出游戏仍待验证。
 
-第三轮用了 **320 句全新的中英文模拟口语**。完整 CPU 包在标准模式下答对 210 句，实验模式答对 219 句。但 64 句撤销里，实验模式只识别了 54 句，少于标准模式的 56 句。因此仍默认使用标准模式，保留确认和「停下」。实验组送入后台复核的 19 句新请求，中位等待 **46.31 毫秒**。另测两句原话重复询问，命中缓存后为 **0.53 毫秒**。
+**加一个模型，选得会更准吗？** 在 Godot 小屋菜单打开「分句判断 · 测试」，试着把「离我近的」改成「离你近的」。游戏提供双方到伞的距离。切换模式会取消旧预览。标准模式仍为默认选项。
 
-[第三轮数据与耗时](docs/RESPONSIVE.md#中文) · [上轮 320 句](docs/REFINEMENT.md#中文) · [自行训练](docs/TURN-MODEL.md) · [首轮 1,024 句对照](docs/ADAPTIVE.md#中文)
+第四轮用 **320 句全新的中英文模拟口语**做对照。开启分句判断后，单 BGE 和 BGE 加 Qwen 都答对了 220 句。单 BGE 的错误预览更少，分别为 **12 次和 17 次**。两个模型档各有 14 句需要后台复核，P95 等待分别为 **17.53 和 56.33 毫秒**。两档都漏掉了 64 句撤销中的 10 句。请保留确认和随时停下的入口。
 
-![三档离线配置在第三轮新题上的表现](docs/responsive.svg)
+[第四轮数据与用时](docs/SCOPE.md#中文) · [第三轮与缓存](docs/RESPONSIVE.md#中文) · [第二轮口语](docs/REFINEMENT.md#中文) · [自行训练](docs/TURN-MODEL.md) · [首轮 1,024 句对照](docs/ADAPTIVE.md#中文)
+
+![第四轮同题对照，三种判断方式与三档部署](docs/scope.svg)
 
 | 开发目标 | 从这里开始 | 接入后如何判断做对了 |
 | --- | --- | --- |
@@ -211,7 +213,7 @@ func _exit_tree() -> void:
 
 三档都可断网运行。默认 `auto` 根据已经接入的能力选档，单次调用只能降低上限。关键剧情适合指定台词 ID。图像和视频生成**默认关闭**。只有开发者显式配置适配器后才会提交任务，未配置时使用预置资源，发行包不附图像或视频生成模型。
 
-Unity 与 C# 共用[托管 SDK](packages/com.lsm.gameai/README.md)。Windows 原生扩展和雨夜小屋实机演示面向 Godot。其他引擎可按 [JSON 契约](docs/openapi.json)实现本地适配器，也可以接入可选的[开发机回环桥](src/LSM.GameAI.Bridge/)。同一个事件可跨语言保留 ID，分别翻译事实、标签、台词和保底句。
+Unity 与 C# 共用[托管 SDK](packages/com.lsm.gameai/README.md)。公开版 0.6.1 的 Windows 试玩面向 Godot。开发版 0.7 为 Unity 单独提供原生插件。其他引擎可按 [JSON 契约](docs/openapi.json)实现本地适配器，也可以接入可选的[开发机回环桥](src/LSM.GameAI.Bridge/)。同一个事件可跨语言保留 ID，分别翻译事实、标签、台词和保底句。
 
 ## 查看实测
 

@@ -4,6 +4,7 @@
     <TargetFramework>net10.0</TargetFramework>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../unity/ScopedSmoke.cs" Link="ScopedSmoke.cs" />
     <ProjectReference Include="../../src/LSM.GameAI.Local/LSM.GameAI.Local.csproj" />
   </ItemGroup>
 </Project>

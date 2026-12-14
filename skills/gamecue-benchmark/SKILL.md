@@ -11,7 +11,9 @@ Start from the requested claim, release and measurement scope. Work read-only fr
 
 Confirm the corresponding scripts and saved artifacts exist at the requested revision and support `--check`. If unavailable, report the missing prerequisite. Never fall back to running the script without the flag.
 
-Keep all three 0.7 studies separate. The two 320-case sets have different questions. Report the speech-profile ablation only for the second study. For the third, compare the same tier on both policies and include newly correct and newly wrong answers. Break out actor-effort requests, controls, missed withdrawals and wrong previews.
+Keep all four 0.7 studies separate. The three 320-case sets have different questions. Report the speech-profile ablation only for the second study. For the third, compare the same tier on both policies and include newly correct and newly wrong answers. Break out actor-effort requests, controls, missed withdrawals and wrong previews.
+
+For the fourth study, read `docs/SCOPE.md`. Compare standard, responsive and scoped within each tier. Count unique inputs separately from repeated observations. Report the worker denominator with P95, wrong targets separately from unsolicited previews and missed withdrawals that leave a pending choice. Integrity and target attainment are separate checks. These figures only cover Godot.
 
 ```sh
 python benchmarks/adaptive.py --check
@@ -19,6 +21,7 @@ python benchmarks/refinement.py --check
 python benchmarks/refinement_report.py --check
 python benchmarks/cadence07.py --check
 python benchmarks/paired07.py --check
+python benchmarks/scope07.py --check
 ```
 
 For performance claims, distinguish the previous short-input thread sweep, the repeated two-phrase test, and the later same-input thread comparison. A KV prefix hit still spends decoder time. An exact evidence hit bypasses the worker. Report initial call return, visible result and dispatched-worker timings separately. Never use repeated hits as a first-response estimate.

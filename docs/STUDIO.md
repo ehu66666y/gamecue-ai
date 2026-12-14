@@ -4,6 +4,8 @@
 
 ## Inspect a decision
 
+**Clause scope · beta** adds a third policy. Choose it in the room, press F8 and compare **Clause scope** in Studio. The two experimental switches are mutually exclusive. Clear both to return to Standard. See the [fourth study](SCOPE.md). For Unity use the [separate Unity Studio panel](../packages/com.lsm.gameai/README.md) and its own snapshot format.
+
 **Compare policies.** In Rain House choose **Experimental phrasing** in the room menu. The switch invalidates the previous preview. F8 saves the current policy with the input. Open the JSON in Studio and change **Experimental phrasing**. Studio keeps the original column and replays the same input and scene on the other policy. Votes from the original policy are disabled for that comparison. Older files without a policy open in Standard. Replaying never calls the model. See the [paired evaluation](RESPONSIVE.md).
 
 Enable **GameCue AI** under **Project Settings → Plugins**. Open **GameCue Studio** in the bottom panel. The panel has its own [planner](../godot/addons/gamecue_ai/refined.gd). You can use it without a running scene, model, key or network connection. It never calls a game's movement, inventory or confirmation handlers.
@@ -54,7 +56,9 @@ Files stay in `user://gamecue_studio/`. The status line shows the full path. Rec
 
 ## 在编辑器里追踪一次判断
 
-**对照两种判断。** 在小屋菜单中勾选「实验性语句理解」，切换时旧预览会作废。F8 保存本句和当前模式。在 Studio 中打开 JSON，切换同名选项，原始列会保留，另一列用相同输入和场景重新判断。跨模式时不能复用旧投票，重放也不会启动模型。旧文件没有模式字段时按标准模式打开。[第三轮实测](RESPONSIVE.md#中文)
+**分句判断**是第三种可选策略。小屋里选「分句判断 · 测试」，按 F8，在面板里切换「分句判断」查看差异。两个实验开关互斥，都关闭就回到标准模式。[第四轮结果](SCOPE.md#中文) · [Unity 的独立面板和记录格式](../packages/com.lsm.gameai/README.md)
+
+**对照前两种判断。** 在小屋菜单中勾选「实验性语句理解」，切换时旧预览会作废。F8 保存本句和当前模式。在 Studio 中打开 JSON，切换同名选项，原始列会保留，另一列用相同输入和场景重新判断。跨模式时不能复用旧投票，重放也不会启动模型。旧文件没有模式字段时按标准模式打开。[第三轮实测](RESPONSIVE.md#中文)
 
 在 Godot 4.8「项目设置 → 插件」里启用 **GameCue AI**，打开底部的 **GameCue Studio**，需要时点击 **中文**。面板独立运行，无需启动游戏、加载模型或联网。它只展示判断过程，不会调用游戏里的移动、背包或确认逻辑。
 

@@ -20,13 +20,15 @@ In this checkout, open `godot/project.godot` in Godot 4.8, press **F5**, ask for
 
 [Use the planner](docs/ADAPTIVE.md) · [Train](skills/gamecue-train/SKILL.md) · [Optimize](skills/gamecue-optimize/SKILL.md) · [Debug](skills/gamecue-debug/SKILL.md) · [Test](skills/gamecue-benchmark/SKILL.md) · [Character](skills/gamecue-character/SKILL.md) · [Package](skills/gamecue-package/SKILL.md)
 
-**Compare two interpretations.** Open the Rain House menu and turn on **Experimental phrasing**. Ask for an umbrella, then try “Whichever takes you the fewest steps.” In Studio, toggle the same option to compare the recorded scene. A change of mode cancels the pending preview.
+**Unity developers** can now open **Tools → GameCue AI → Studio** and create the same two-umbrella test in a new scene. Compare two interpretations before pressing Play. The [Unity quick start](packages/com.lsm.gameai/README.md) covers the managed package and a Windows x64 kit with a separate native plugin. The compiler and embedded Mono tests passed. Editor Play and exported Unity games remain unverified.
 
-On a third set of **320 fresh, synthetic follow-ups**, the full CPU bundle matched 210 with standard phrasing and 219 with the experimental option. The latter recognized fewer withdrawals (54 vs 56 out of 64). Standard remains the default. Keep **Stop** and confirmation available. The 19 new requests sent for review took a median **46.31 ms** to resolve. Exact repeats in a separate two-phrase test took **0.53 ms** with caching.
+**When is a second model worth it?** In Rain House, enable **Clause scope · beta**. Try changing “the one near me” to “the one near you”. The host supplies the distances. A switch cancels the old preview. Standard stays the default.
 
-[Third study and timing](docs/RESPONSIVE.md) · [Earlier 320 cases](docs/REFINEMENT.md) · [Train the profile](docs/TURN-MODEL.md) · [First 1,024 cases](docs/ADAPTIVE.md#evidence)
+On **320 new synthetic follow-ups in Godot**, BGE alone and BGE plus Qwen each matched 220. The lighter kit produced **12 wrong previews versus 17**. Only 14 turns per model tier needed a worker. Their P95 waits were **17.53 and 56.33 ms**. Both missed 10 of 64 withdrawals. Require confirmation and keep Stop available.
 
-![Third paired comparison of three offline configurations](docs/responsive.svg)
+[Fourth study and raw data](docs/SCOPE.md) · [Third study and caching](docs/RESPONSIVE.md) · [Second study](docs/REFINEMENT.md) · [Train the profile](docs/TURN-MODEL.md) · [First 1,024 cases](docs/ADAPTIVE.md#evidence)
+
+![Three policies and three model configurations on the same fourth set](docs/scope.svg)
 
 | What are you building? | Start here | Check before shipping |
 | --- | --- | --- |

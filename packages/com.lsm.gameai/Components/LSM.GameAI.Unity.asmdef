@@ -1,0 +1,6 @@
+{
+  "name": "LSM.GameAI.Unity",
+  "rootNamespace": "LSM.GameAI.Unity",
+  "references": ["LSM.GameAI"],
+  "autoReferenced": true
+}

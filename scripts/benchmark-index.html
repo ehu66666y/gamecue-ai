@@ -15,7 +15,7 @@ h2 {font-size:clamp(20px,3vw,26px)}
 header p:first-child {color:#147367; font-weight:600; letter-spacing:.1em; font-size:14px}
 a {color:#086457; text-underline-offset:4px}
 a:focus-visible {outline:3px solid #b03e30}
-nav {display:flex; flex-wrap:wrap; gap:.3em 1.2em}
+nav {display:flex; flex-wrap:wrap; gap:.3em 1.2em; margin-bottom:1.35rem}
 figure {margin:2rem 0 1rem}
 img {width:100%;display:block}
 section,footer {border-top:1px solid #adc6b9;padding-top:1.4em;margin-top:2em}
@@ -33,11 +33,31 @@ small {color:#405d59;line-height:1.45;display:block}
 <main>
 <header>
 <p>GAMECUE AI &nbsp; / &nbsp; 0.7.0 &nbsp; / &nbsp; 2026.12.14</p>
-<h1>When players change their minds · 第三轮口语对照</h1>
+<h1>One request, three policies · 同一句话，三种判断</h1>
+<p>In study four, compare the same inputs across three policies and three model configurations. Open the paired counts to see where the policies disagree. The third study below used different inputs.<br>
+<span lang="zh">第四轮用同一组口语，对照三种策略在三个部署档位下的表现。打开配对统计，可以看到各策略在哪些判断上出现了分歧。第三轮使用另一组题目，两轮的正确数不能直接相减。</span></p>
+<figure><img src="docs/scope.svg" alt="Fourth study, three policies across the same inputs / 第四轮三种策略同题对照"></figure>
+<nav aria-label="Fourth study / 第四轮">
+<a href="docs/SCOPE.md">Findings / 结果解读</a>
+<a href="benchmarks/SCOPE07.md">Method / 测试方法</a>
+<a href="benchmarks/holdout07d/README.md">Inputs / 题集说明</a>
+<a href="benchmarks/results/2026-12-14-scope/paired.csv">Paired counts / 配对统计</a>
+<a href="benchmarks/results/2026-12-14-scope/summary.json">Metrics / 汇总</a>
+<a href="benchmarks/results/2026-12-14-scope/metadata.json">Environment / 运行环境</a>
+</nav>
+<h2>When players change their minds · 第三轮口语对照</h2>
 <p>320 new inputs, two policies. With both models, 20 answers improved and 11 regressed. The experimental policy missed ten withdrawals. No unconfirmed action ran.<br>
 <span lang="zh">完整模型在同一组新题上改对 20 句、改错 11 句。实验模式漏掉 10 次撤销。六次运行均未观察到未经确认的执行。</span></p>
 <figure><img src="docs/responsive.svg" alt="Third 0.7 study / 两种策略的正确数、撤销和等待时间"></figure>
-<nav><a href="docs/RESPONSIVE.md">Results / 实测</a><a href="benchmarks/holdout07c/README.md">Design / 题集</a><a href="benchmarks/results/2026-12-14-responsive/paired.csv">Paired counts / 配对统计</a><a href="benchmarks/results/2026-12-14-responsive/summary.json">Metrics / 汇总</a><a href="benchmarks/results/2026-12-14-cadence/repeats.json">Repeats / 重复请求</a><a href="benchmarks/results/2026-12-14-cadence/long-turns.json">Threads / 线程对照</a></nav>
+<nav aria-label="Third study / 第三轮"><a href="docs/RESPONSIVE.md">Results / 实测</a><a href="benchmarks/holdout07c/README.md">Design / 题集</a><a href="benchmarks/results/2026-12-14-responsive/paired.csv">Paired counts / 配对统计</a><a href="benchmarks/results/2026-12-14-responsive/summary.json">Metrics / 汇总</a></nav>
+<h2>Repeat requests and CPU threads · 重复请求与线程数</h2>
+<nav aria-label="Latency records / 延迟记录">
+<a href="benchmarks/results/2026-12-14-cadence/repeats.json">Current run / 当前复测</a>
+<a href="benchmarks/results/2026-12-14-cadence/repeats-menu.json">Menu build / 菜单版复测</a>
+<a href="benchmarks/results/2026-12-14-cadence/repeats-first.json">First run / 首次记录</a>
+<a href="benchmarks/results/2026-12-14-cadence/threads.json">Two prompts / 两句复核</a>
+<a href="benchmarks/results/2026-12-14-cadence/long-turns.json">Longer turns / 长句对照</a>
+</nav>
 <h2>Second study · 第二轮 320 句模拟口语</h2>
 <p>Two 0.7 builds, same inputs. Accuracy rose from 212/320 to 258/320. Eleven withdrawals still went unrecognized.<br>
 <span lang="zh">同一批新题，0.7 两版分别命中 212 句和 258 句。漏掉了 11 句撤销。移除语气分类器后命中 257 句。</span></p>
@@ -175,6 +195,10 @@ small {color:#405d59;line-height:1.45;display:block}
 </section>
 <footer>
 <p>Verify the charts offline from this folder using Python 3.11+ / <span lang="zh">在解压目录用 Python 3.11 或更新版本离线校验图表</span><br>
+<code>python benchmarks/scope07.py --check</code><br>
+<code>python benchmarks/cadence07.py --check</code><br>
+<code>python benchmarks/review_repeats.py --check</code><br>
+<code>python benchmarks/paired07.py --check</code><br>
 <code>python benchmarks/cabin.py --check</code><br>
 <code>python benchmarks/compare.py --check</code><br>
 <code>python benchmarks/render.py --check</code></p>

@@ -2,6 +2,7 @@
 extends VBoxContainer
 ## Editor-only intent inspector. It never connects to a game autoload or grants a receipt.
 const Adaptive := preload("res://addons/gamecue_ai/refined.gd")
+const Scoped := preload("res://addons/gamecue_ai/scope.gd")
 const Experimental := preload("res://addons/gamecue_ai/turn_guard.gd")
 const LIMIT := 65536
 const EXAMPLES := ["Red, wait, switch to blue", "红的好了，啊等等，换成蓝的"]
@@ -67,6 +68,7 @@ var budget := SpinBox.new()
 var cache := CheckBox.new()
 var experts := CheckBox.new()
 var experimental := CheckBox.new()
+var scoped := CheckBox.new()
 var reuse_votes := CheckBox.new()
 var floor_score := SpinBox.new()
 var vote_bar: Container
@@ -138,7 +140,10 @@ func _ready() -> void:
 	_label(settings, experts, "Experts", "专家")
 	experimental.name = "Experimental"
 	_label(settings, experimental, "Experimental phrasing", "实验性语句理解")
-	experimental.toggled.connect(_policy_changed)
+	experimental.toggled.connect(_policy_changed.bind(false))
+	scoped.name = "Scoped"
+	_label(settings, scoped, "Clause scope", "分句判断")
+	scoped.toggled.connect(_policy_changed.bind(true))
 	_button(settings, "ResetCache", "Clear cache", "清空缓存", _cold_start)
 	settings.add_child(VSeparator.new())
 	_button(settings, "Open", "Open JSON", "打开记录", _open)
@@ -265,9 +270,16 @@ func _settings() -> Dictionary:
 	return {"budget_us": int(budget.value), "cache": cache.button_pressed, "experts": experts.button_pressed}
 
 
-func _policy_changed(enabled: bool) -> void:
+func _policy() -> String:
+	return "scoped" if scoped.button_pressed else ("responsive" if experimental.button_pressed else "refined")
+
+
+func _policy_changed(enabled: bool, scope_button: bool) -> void:
+	if enabled:
+		var other := experimental if scope_button else scoped
+		other.set_pressed_no_signal(false)
 	_cold_start()
-	var policy := "responsive" if enabled else "refined"
+	var policy := _policy()
 	reuse_votes.button_pressed = false
 	reuse_votes.disabled = policy != original.get("policy", "refined")
 	if not original.is_empty() and prompt.text == original.input:
@@ -275,7 +287,7 @@ func _policy_changed(enabled: bool) -> void:
 
 
 func _cold_start() -> void:
-	runtime = Experimental.new() if experimental.button_pressed else Adaptive.new()
+	runtime = Scoped.new() if scoped.button_pressed else (Experimental.new() if experimental.button_pressed else Adaptive.new())
 	runtime.load_profile()
 	_note(_t("Studio cache cleared. Replay for a cold comparison.", "缓存已清空。重放即可比较冷启动。"))
 
@@ -286,7 +298,7 @@ func inspect() -> void:
 		return
 	var context: Dictionary = imported_context if keep_scene.button_pressed and not imported_context.is_empty() else LAB
 	var trace: Dictionary = runtime.decide(prompt.text, context.duplicate(true), _settings())
-	trace.policy = "responsive" if experimental.button_pressed else "refined"
+	trace.policy = _policy()
 	if not _valid(trace):
 		_note(_t("No usable decision trace.", "未得到有效的决策记录。"))
 		return
@@ -299,6 +311,7 @@ func _record(trace: Dictionary, from_file: bool) -> void:
 	imported = from_file
 	if imported:
 		experimental.set_pressed_no_signal(original.get("policy") == "responsive")
+		scoped.set_pressed_no_signal(original.get("policy") == "scoped")
 		_cold_start()
 		imported_context = original.context.duplicate(true)
 		keep_scene.visible = true
@@ -319,7 +332,7 @@ func replay() -> void:
 		return
 	# No callables, model paths or runtime options from imported data cross this boundary.
 	var trace: Dictionary = runtime.decide(original.input, original.context.duplicate(true), _settings())
-	trace.policy = "responsive" if experimental.button_pressed else "refined"
+	trace.policy = _policy()
 	if trace.get("decision") == "review" and trace.policy == original.get("policy", "refined") and vote_bar.visible and reuse_votes.button_pressed:
 		var thresholds := {}
 		var evidence: Array = original.votes.duplicate(true)
@@ -327,7 +340,7 @@ func replay() -> void:
 			thresholds[vote.expert] = floor_score.value
 			vote.us = 0
 		trace = runtime.finish(trace.ticket, original.context.duplicate(true), evidence, thresholds)
-		trace.policy = "responsive" if experimental.button_pressed else "refined"
+		trace.policy = _policy()
 		trace.reused_votes = true
 		trace.vote_floor = floor_score.value
 	if not _valid(trace):
@@ -350,6 +363,8 @@ func _active() -> Dictionary:
 
 func _describe(trace: Dictionary) -> String:
 	var label := _t("Experimental · ", "实验 · ") if trace.get("policy") == "responsive" else _t("Standard · ", "标准 · ")
+	if trace.get("policy") == "scoped":
+		label = _t("Scoped · ", "分句 · ")
 	label += str(trace.decision)
 	if not trace.target.is_empty():
 		label += " → " + trace.target
@@ -568,7 +583,7 @@ static func _whole(value: Variant, cap := 2147483647) -> bool:
 static func _valid(data: Dictionary) -> bool:
 	if data.get("version") != 1 or not data.get("input") is String or not Adaptive.valid_input(data.input):
 		return false
-	if data.has("policy") and data.policy not in ["refined","responsive"]:
+	if data.has("policy") and data.policy not in ["refined","responsive","scoped"]:
 		return false
 	if data.get("decision") not in ROUTES or not _text(data.get("target")) or not _text(data.get("reason"), 512):
 		return false

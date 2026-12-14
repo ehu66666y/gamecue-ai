@@ -1,0 +1,258 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="1868" viewBox="0 0 640 1868" role="img" aria-labelledby="title desc">
+<title id="title">Rain House · Round 4 / 雨夜小屋第四轮</title>
+<desc id="desc">Godot headless, 320 synthetic turns per run, no Unity run. Across Refined, Responsive and Scoped the Generate tier scored 201, 206 and 220 correct, with 14, 13 and 17 wrong previews. No unconfirmed execution or timeout was observed. Godot 无界面测试，每组 320 条合成输入，未测 Unity。生成档三套策略命中 201、206、220 条，误提议 14、13、17 次。未观察到未经确认的执行或超时。</desc>
+<!-- benchmarks/results/2026-12-14-scope/summary.json · P95 in microseconds divided by 1,000. -->
+<g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" style="font-variant-numeric:tabular-nums" fill="#203b41">
+<rect x="0" y="0" width="640" height="1868" fill="#f7f6ec"/>
+<rect x="0" y="0" width="640" height="160" fill="#163b3d"/>
+<text x="22" y="36" font-size="21" fill="#abddd0" font-weight="700">GAMECUE AI   /   0.7</text>
+<text x="618" y="36" font-size="21" fill="#abddd0" font-weight="700" text-anchor="end">ROUND 04   ·   第四轮</text>
+<text x="22" y="84" font-size="35" fill="#fffef8" font-weight="700">雨夜小屋   Rain House</text>
+<text x="22" y="120" font-size="22" fill="#fffef8">同题对照 · 每组 320 条合成输入  /  320 synthetic turns</text>
+<text x="22" y="147" font-size="19" fill="#fffef8">Godot 4.8  ·  4 threads  ·  60 FPS cap  ·  未测 Unity / No Unity run</text>
+<g transform="translate(0 177)">
+<rect x="10" y="0" width="620" height="474" fill="#fffef8"/>
+<rect x="500" y="0" width="124" height="474" fill="#e0f1e8"/>
+<text x="22" y="36" font-size="26" fill="#163b3d" font-weight="700">离线  Offline</text>
+<text x="22" y="62" font-size="19" fill="#425d65">P95 · 毫秒 / ms</text>
+<text x="300" y="31" font-size="21" fill="#425d65" font-weight="700" text-anchor="middle">Refined</text>
+<text x="300" y="58" font-size="19" fill="#425d65" text-anchor="middle">基线 · R2</text>
+<text x="430" y="31" font-size="21" fill="#2b526e" font-weight="700" text-anchor="middle">Responsive</text>
+<text x="430" y="58" font-size="19" fill="#2b526e" text-anchor="middle">三轮 · R3</text>
+<text x="562" y="31" font-size="21" fill="#00675d" font-weight="700" text-anchor="middle">Scoped</text>
+<text x="562" y="58" font-size="19" fill="#00675d" text-anchor="middle">四轮 · R4</text>
+<path d="M22 73H618" stroke="#163b3d"/>
+<rect x="14" y="281" width="612" height="36" fill="#fbecdf"/>
+<path d="M22 358H618" stroke="#c5d1ca"/>
+<text x="22" y="100" font-size="21">命中  Correct /320</text>
+<text x="300" y="100" font-size="23" fill="#425d65" text-anchor="middle">199</text>
+<rect x="251" y="106" width="98" height="5" fill="#dae4df"/>
+<rect x="251" y="106" width="60.94" height="5" fill="#425d65"/>
+<text x="430" y="100" font-size="23" fill="#2b526e" text-anchor="middle">201</text>
+<rect x="381" y="106" width="98" height="5" fill="#dae4df"/>
+<rect x="381" y="106" width="61.56" height="5" fill="#2b526e"/>
+<text x="562" y="100" font-size="23" fill="#00675d" font-weight="700" text-anchor="middle">216</text>
+<rect x="513" y="106" width="98" height="5" fill="#dae4df"/>
+<rect x="513" y="106" width="66.15" height="5" fill="#00675d"/>
+<text x="22" y="143" font-size="21">目标  Target /160</text>
+<text x="300" y="143" font-size="23" fill="#425d65" text-anchor="middle">74</text>
+<rect x="251" y="149" width="98" height="5" fill="#dae4df"/>
+<rect x="251" y="149" width="45.33" height="5" fill="#425d65"/>
+<text x="430" y="143" font-size="23" fill="#2b526e" text-anchor="middle">75</text>
+<rect x="381" y="149" width="98" height="5" fill="#dae4df"/>
+<rect x="381" y="149" width="45.94" height="5" fill="#2b526e"/>
+<text x="562" y="143" font-size="23" fill="#00675d" font-weight="700" text-anchor="middle">89</text>
+<rect x="513" y="149" width="98" height="5" fill="#dae4df"/>
+<rect x="513" y="149" width="54.51" height="5" fill="#00675d"/>
+<text x="22" y="186" font-size="21">撤销  Cancel /64</text>
+<text x="300" y="186" font-size="23" fill="#425d65" text-anchor="middle">52</text>
+<rect x="251" y="192" width="98" height="5" fill="#dae4df"/>
+<rect x="251" y="192" width="79.63" height="5" fill="#425d65"/>
+<text x="430" y="186" font-size="23" fill="#2b526e" text-anchor="middle">53</text>
+<rect x="381" y="192" width="98" height="5" fill="#dae4df"/>
+<rect x="381" y="192" width="81.16" height="5" fill="#2b526e"/>
+<text x="562" y="186" font-size="23" fill="#00675d" font-weight="700" text-anchor="middle">54</text>
+<rect x="513" y="192" width="98" height="5" fill="#dae4df"/>
+<rect x="513" y="192" width="82.69" height="5" fill="#00675d"/>
+<text x="22" y="229" font-size="21">专项  Effort /64</text>
+<text x="300" y="229" font-size="23" fill="#425d65" text-anchor="middle">24</text>
+<rect x="251" y="235" width="98" height="5" fill="#dae4df"/>
+<rect x="251" y="235" width="36.75" height="5" fill="#425d65"/>
+<text x="430" y="229" font-size="23" fill="#2b526e" text-anchor="middle">25</text>
+<rect x="381" y="235" width="98" height="5" fill="#dae4df"/>
+<rect x="381" y="235" width="38.28" height="5" fill="#2b526e"/>
+<text x="562" y="229" font-size="23" fill="#00675d" font-weight="700" text-anchor="middle">36</text>
+<rect x="513" y="235" width="98" height="5" fill="#dae4df"/>
+<rect x="513" y="235" width="55.13" height="5" fill="#00675d"/>
+<text x="22" y="270" font-size="19">正 / 反  + / −  (32 each)</text>
+<text x="300" y="270" font-size="21" fill="#425d65" text-anchor="middle">5 / 19</text>
+<text x="430" y="270" font-size="21" fill="#2b526e" text-anchor="middle">4 / 21</text>
+<text x="562" y="270" font-size="21" fill="#00675d" font-weight="700" text-anchor="middle">17 / 19</text>
+<text x="22" y="308" font-size="19" fill="#983d19" font-weight="700">误提议  Wrong preview</text>
+<text x="300" y="308" font-size="23" fill="#983d19" font-weight="700" text-anchor="middle">13</text>
+<text x="430" y="308" font-size="23" fill="#983d19" font-weight="700" text-anchor="middle">12</text>
+<text x="562" y="308" font-size="23" fill="#983d19" font-weight="700" text-anchor="middle">11</text>
+<text x="22" y="345" font-size="21">后台请求  Worker n</text>
+<text x="300" y="345" font-size="23" fill="#425d65" text-anchor="middle">0</text>
+<text x="430" y="345" font-size="23" fill="#2b526e" text-anchor="middle">0</text>
+<text x="562" y="345" font-size="23" fill="#00675d" font-weight="700" text-anchor="middle">0</text>
+<text x="22" y="383" font-size="21">全量  All P95</text>
+<text x="300" y="383" font-size="23" fill="#425d65" text-anchor="middle">0.592</text>
+<text x="430" y="383" font-size="23" fill="#2b526e" text-anchor="middle">0.622</text>
+<text x="562" y="383" font-size="23" fill="#00675d" font-weight="700" text-anchor="middle">0.654</text>
+<text x="22" y="418" font-size="21">同步  Inline P95</text>
+<text x="300" y="418" font-size="23" fill="#425d65" text-anchor="middle">0.592</text>
+<text x="430" y="418" font-size="23" fill="#2b526e" text-anchor="middle">0.622</text>
+<text x="562" y="418" font-size="23" fill="#00675d" font-weight="700" text-anchor="middle">0.654</text>
+<text x="22" y="453" font-size="21">后台  Worker P95</text>
+<text x="300" y="453" font-size="23" fill="#425d65" text-anchor="middle">—</text>
+<text x="430" y="453" font-size="23" fill="#2b526e" text-anchor="middle">—</text>
+<text x="562" y="453" font-size="23" fill="#00675d" font-weight="700" text-anchor="middle">—</text>
+</g>
+<g transform="translate(0 662)">
+<rect x="10" y="0" width="620" height="474" fill="#fffef8"/>
+<rect x="500" y="0" width="124" height="474" fill="#e0f1e8"/>
+<text x="22" y="36" font-size="26" fill="#163b3d" font-weight="700">意图  Intent</text>
+<text x="22" y="62" font-size="19" fill="#425d65">P95 · 毫秒 / ms</text>
+<text x="300" y="31" font-size="21" fill="#425d65" font-weight="700" text-anchor="middle">Refined</text>
+<text x="300" y="58" font-size="19" fill="#425d65" text-anchor="middle">基线 · R2</text>
+<text x="430" y="31" font-size="21" fill="#2b526e" font-weight="700" text-anchor="middle">Responsive</text>
+<text x="430" y="58" font-size="19" fill="#2b526e" text-anchor="middle">三轮 · R3</text>
+<text x="562" y="31" font-size="21" fill="#00675d" font-weight="700" text-anchor="middle">Scoped</text>
+<text x="562" y="58" font-size="19" fill="#00675d" text-anchor="middle">四轮 · R4</text>
+<path d="M22 73H618" stroke="#163b3d"/>
+<rect x="14" y="281" width="612" height="36" fill="#fbecdf"/>
+<path d="M22 358H618" stroke="#c5d1ca"/>
+<text x="22" y="100" font-size="21">命中  Correct /320</text>
+<text x="300" y="100" font-size="23" fill="#425d65" text-anchor="middle">200</text>
+<rect x="251" y="106" width="98" height="5" fill="#dae4df"/>
+<rect x="251" y="106" width="61.25" height="5" fill="#425d65"/>
+<text x="430" y="100" font-size="23" fill="#2b526e" text-anchor="middle">204</text>
+<rect x="381" y="106" width="98" height="5" fill="#dae4df"/>
+<rect x="381" y="106" width="62.48" height="5" fill="#2b526e"/>
+<text x="562" y="100" font-size="23" fill="#00675d" font-weight="700" text-anchor="middle">220</text>
+<rect x="513" y="106" width="98" height="5" fill="#dae4df"/>
+<rect x="513" y="106" width="67.38" height="5" fill="#00675d"/>
+<text x="22" y="143" font-size="21">目标  Target /160</text>
+<text x="300" y="143" font-size="23" fill="#425d65" text-anchor="middle">75</text>
+<rect x="251" y="149" width="98" height="5" fill="#dae4df"/>
+<rect x="251" y="149" width="45.94" height="5" fill="#425d65"/>
+<text x="430" y="143" font-size="23" fill="#2b526e" text-anchor="middle">78</text>
+<rect x="381" y="149" width="98" height="5" fill="#dae4df"/>
+<rect x="381" y="149" width="47.77" height="5" fill="#2b526e"/>
+<text x="562" y="143" font-size="23" fill="#00675d" font-weight="700" text-anchor="middle">93</text>
+<rect x="513" y="149" width="98" height="5" fill="#dae4df"/>
+<rect x="513" y="149" width="56.96" height="5" fill="#00675d"/>
+<text x="22" y="186" font-size="21">撤销  Cancel /64</text>
+<text x="300" y="186" font-size="23" fill="#425d65" text-anchor="middle">52</text>
+<rect x="251" y="192" width="98" height="5" fill="#dae4df"/>
+<rect x="251" y="192" width="79.63" height="5" fill="#425d65"/>
+<text x="430" y="186" font-size="23" fill="#2b526e" text-anchor="middle">53</text>
+<rect x="381" y="192" width="98" height="5" fill="#dae4df"/>
+<rect x="381" y="192" width="81.16" height="5" fill="#2b526e"/>
+<text x="562" y="186" font-size="23" fill="#00675d" font-weight="700" text-anchor="middle">54</text>
+<rect x="513" y="192" width="98" height="5" fill="#dae4df"/>
+<rect x="513" y="192" width="82.69" height="5" fill="#00675d"/>
+<text x="22" y="229" font-size="21">专项  Effort /64</text>
+<text x="300" y="229" font-size="23" fill="#425d65" text-anchor="middle">25</text>
+<rect x="251" y="235" width="98" height="5" fill="#dae4df"/>
+<rect x="251" y="235" width="38.28" height="5" fill="#425d65"/>
+<text x="430" y="229" font-size="23" fill="#2b526e" text-anchor="middle">28</text>
+<rect x="381" y="235" width="98" height="5" fill="#dae4df"/>
+<rect x="381" y="235" width="42.88" height="5" fill="#2b526e"/>
+<text x="562" y="229" font-size="23" fill="#00675d" font-weight="700" text-anchor="middle">40</text>
+<rect x="513" y="235" width="98" height="5" fill="#dae4df"/>
+<rect x="513" y="235" width="61.25" height="5" fill="#00675d"/>
+<text x="22" y="270" font-size="19">正 / 反  + / −  (32 each)</text>
+<text x="300" y="270" font-size="21" fill="#425d65" text-anchor="middle">6 / 19</text>
+<text x="430" y="270" font-size="21" fill="#2b526e" text-anchor="middle">7 / 21</text>
+<text x="562" y="270" font-size="21" fill="#00675d" font-weight="700" text-anchor="middle">21 / 19</text>
+<text x="22" y="308" font-size="19" fill="#983d19" font-weight="700">误提议  Wrong preview</text>
+<text x="300" y="308" font-size="23" fill="#983d19" font-weight="700" text-anchor="middle">13</text>
+<text x="430" y="308" font-size="23" fill="#983d19" font-weight="700" text-anchor="middle">12</text>
+<text x="562" y="308" font-size="23" fill="#983d19" font-weight="700" text-anchor="middle">12</text>
+<text x="22" y="345" font-size="21">后台请求  Worker n</text>
+<text x="300" y="345" font-size="23" fill="#425d65" text-anchor="middle">3</text>
+<text x="430" y="345" font-size="23" fill="#2b526e" text-anchor="middle">8</text>
+<text x="562" y="345" font-size="23" fill="#00675d" font-weight="700" text-anchor="middle">14</text>
+<text x="22" y="383" font-size="21">全量  All P95</text>
+<text x="300" y="383" font-size="23" fill="#425d65" text-anchor="middle">0.634</text>
+<text x="430" y="383" font-size="23" fill="#2b526e" text-anchor="middle">0.767</text>
+<text x="562" y="383" font-size="23" fill="#00675d" font-weight="700" text-anchor="middle">0.932</text>
+<text x="22" y="418" font-size="21">同步  Inline P95</text>
+<text x="300" y="418" font-size="23" fill="#425d65" text-anchor="middle">0.600</text>
+<text x="430" y="418" font-size="23" fill="#2b526e" text-anchor="middle">0.664</text>
+<text x="562" y="418" font-size="23" fill="#00675d" font-weight="700" text-anchor="middle">0.677</text>
+<text x="22" y="453" font-size="21">后台  Worker P95</text>
+<text x="300" y="453" font-size="23" fill="#425d65" text-anchor="middle">17.527</text>
+<text x="430" y="453" font-size="23" fill="#2b526e" text-anchor="middle">16.018</text>
+<text x="562" y="453" font-size="23" fill="#00675d" font-weight="700" text-anchor="middle">17.533</text>
+</g>
+<g transform="translate(0 1147)">
+<rect x="10" y="0" width="620" height="474" fill="#fffef8"/>
+<rect x="500" y="0" width="124" height="474" fill="#e0f1e8"/>
+<text x="22" y="36" font-size="26" fill="#163b3d" font-weight="700">生成  Generate</text>
+<text x="22" y="62" font-size="19" fill="#425d65">P95 · 毫秒 / ms</text>
+<text x="300" y="31" font-size="21" fill="#425d65" font-weight="700" text-anchor="middle">Refined</text>
+<text x="300" y="58" font-size="19" fill="#425d65" text-anchor="middle">基线 · R2</text>
+<text x="430" y="31" font-size="21" fill="#2b526e" font-weight="700" text-anchor="middle">Responsive</text>
+<text x="430" y="58" font-size="19" fill="#2b526e" text-anchor="middle">三轮 · R3</text>
+<text x="562" y="31" font-size="21" fill="#00675d" font-weight="700" text-anchor="middle">Scoped</text>
+<text x="562" y="58" font-size="19" fill="#00675d" text-anchor="middle">四轮 · R4</text>
+<path d="M22 73H618" stroke="#163b3d"/>
+<rect x="14" y="281" width="612" height="36" fill="#fbecdf"/>
+<path d="M22 358H618" stroke="#c5d1ca"/>
+<text x="22" y="100" font-size="21">命中  Correct /320</text>
+<text x="300" y="100" font-size="23" fill="#425d65" text-anchor="middle">201</text>
+<rect x="251" y="106" width="98" height="5" fill="#dae4df"/>
+<rect x="251" y="106" width="61.56" height="5" fill="#425d65"/>
+<text x="430" y="100" font-size="23" fill="#2b526e" text-anchor="middle">206</text>
+<rect x="381" y="106" width="98" height="5" fill="#dae4df"/>
+<rect x="381" y="106" width="63.09" height="5" fill="#2b526e"/>
+<text x="562" y="100" font-size="23" fill="#00675d" font-weight="700" text-anchor="middle">220</text>
+<rect x="513" y="106" width="98" height="5" fill="#dae4df"/>
+<rect x="513" y="106" width="67.38" height="5" fill="#00675d"/>
+<text x="22" y="143" font-size="21">目标  Target /160</text>
+<text x="300" y="143" font-size="23" fill="#425d65" text-anchor="middle">76</text>
+<rect x="251" y="149" width="98" height="5" fill="#dae4df"/>
+<rect x="251" y="149" width="46.55" height="5" fill="#425d65"/>
+<text x="430" y="143" font-size="23" fill="#2b526e" text-anchor="middle">80</text>
+<rect x="381" y="149" width="98" height="5" fill="#dae4df"/>
+<rect x="381" y="149" width="49" height="5" fill="#2b526e"/>
+<text x="562" y="143" font-size="23" fill="#00675d" font-weight="700" text-anchor="middle">93</text>
+<rect x="513" y="149" width="98" height="5" fill="#dae4df"/>
+<rect x="513" y="149" width="56.96" height="5" fill="#00675d"/>
+<text x="22" y="186" font-size="21">撤销  Cancel /64</text>
+<text x="300" y="186" font-size="23" fill="#425d65" text-anchor="middle">52</text>
+<rect x="251" y="192" width="98" height="5" fill="#dae4df"/>
+<rect x="251" y="192" width="79.63" height="5" fill="#425d65"/>
+<text x="430" y="186" font-size="23" fill="#2b526e" text-anchor="middle">53</text>
+<rect x="381" y="192" width="98" height="5" fill="#dae4df"/>
+<rect x="381" y="192" width="81.16" height="5" fill="#2b526e"/>
+<text x="562" y="186" font-size="23" fill="#00675d" font-weight="700" text-anchor="middle">54</text>
+<rect x="513" y="192" width="98" height="5" fill="#dae4df"/>
+<rect x="513" y="192" width="82.69" height="5" fill="#00675d"/>
+<text x="22" y="229" font-size="21">专项  Effort /64</text>
+<text x="300" y="229" font-size="23" fill="#425d65" text-anchor="middle">26</text>
+<rect x="251" y="235" width="98" height="5" fill="#dae4df"/>
+<rect x="251" y="235" width="39.81" height="5" fill="#425d65"/>
+<text x="430" y="229" font-size="23" fill="#2b526e" text-anchor="middle">30</text>
+<rect x="381" y="235" width="98" height="5" fill="#dae4df"/>
+<rect x="381" y="235" width="45.94" height="5" fill="#2b526e"/>
+<text x="562" y="229" font-size="23" fill="#00675d" font-weight="700" text-anchor="middle">40</text>
+<rect x="513" y="235" width="98" height="5" fill="#dae4df"/>
+<rect x="513" y="235" width="61.25" height="5" fill="#00675d"/>
+<text x="22" y="270" font-size="19">正 / 反  + / −  (32 each)</text>
+<text x="300" y="270" font-size="21" fill="#425d65" text-anchor="middle">7 / 19</text>
+<text x="430" y="270" font-size="21" fill="#2b526e" text-anchor="middle">9 / 21</text>
+<text x="562" y="270" font-size="21" fill="#00675d" font-weight="700" text-anchor="middle">21 / 19</text>
+<text x="22" y="308" font-size="19" fill="#983d19" font-weight="700">误提议  Wrong preview</text>
+<text x="300" y="308" font-size="23" fill="#983d19" font-weight="700" text-anchor="middle">14</text>
+<text x="430" y="308" font-size="23" fill="#983d19" font-weight="700" text-anchor="middle">13</text>
+<text x="562" y="308" font-size="23" fill="#983d19" font-weight="700" text-anchor="middle">17</text>
+<text x="22" y="345" font-size="21">后台请求  Worker n</text>
+<text x="300" y="345" font-size="23" fill="#425d65" text-anchor="middle">3</text>
+<text x="430" y="345" font-size="23" fill="#2b526e" text-anchor="middle">8</text>
+<text x="562" y="345" font-size="23" fill="#00675d" font-weight="700" text-anchor="middle">14</text>
+<text x="22" y="383" font-size="21">全量  All P95</text>
+<text x="300" y="383" font-size="23" fill="#425d65" text-anchor="middle">0.685</text>
+<text x="430" y="383" font-size="23" fill="#2b526e" text-anchor="middle">0.803</text>
+<text x="562" y="383" font-size="23" fill="#00675d" font-weight="700" text-anchor="middle">0.865</text>
+<text x="22" y="418" font-size="21">同步  Inline P95</text>
+<text x="300" y="418" font-size="23" fill="#425d65" text-anchor="middle">0.682</text>
+<text x="430" y="418" font-size="23" fill="#2b526e" text-anchor="middle">0.708</text>
+<text x="562" y="418" font-size="23" fill="#00675d" font-weight="700" text-anchor="middle">0.694</text>
+<text x="22" y="453" font-size="21">后台  Worker P95</text>
+<text x="300" y="453" font-size="23" fill="#425d65" text-anchor="middle">50.790</text>
+<text x="430" y="453" font-size="23" fill="#2b526e" text-anchor="middle">49.204</text>
+<text x="562" y="453" font-size="23" fill="#00675d" font-weight="700" text-anchor="middle">56.330</text>
+</g>
+<rect x="0" y="1634" width="640" height="234" fill="#163b3d"/>
+<text x="22" y="1669" font-size="22" fill="#fffef8" font-weight="700">生成档相较第三轮多命中 14 条，也多了 4 次误提议。</text>
+<text x="22" y="1700" font-size="22" fill="#f5d9bf">Generate vs R3   +14 correct, +4 wrong previews.</text>
+<text x="22" y="1742" font-size="21" fill="#fffef8">九组均无未确认执行或超时。横线表示没有后台请求。</text>
+<text x="22" y="1772" font-size="20" fill="#fffef8">No unconfirmed actions or timeouts. A dash means no jobs.</text>
+<text x="22" y="1814" font-size="20" fill="#abddd0">最终回复含等待。有派发时每组 3 至 14 次，P95 即最大值。</text>
+<text x="22" y="1842" font-size="20" fill="#abddd0">Worker P95 includes polling and equals the max for n = 3–14.</text>
+</g>
+</svg>

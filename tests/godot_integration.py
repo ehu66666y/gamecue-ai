@@ -48,14 +48,18 @@ def verify(engine, project):
     run("--script", "res://tests/session.gd", marker="GAMECUE_SESSION ")
     run("--script", "res://tests/adaptive.gd", "--", "--trace-export", marker="GAMECUE_ADAPTIVE_TEST ")
     session_counts = []
-    for flags in ((), ("--", "--responsive")):
+    for flags in ((), ("--", "--responsive"), ("--", "--scoped")):
         result = run("--script", "res://tests/refined_session.gd", *flags, marker="GAMECUE_REFINED_SESSION ")
         match = re.search(r"GAMECUE_REFINED_SESSION checks=([1-9]\d*) failures=0\s*$", result)
         if not match:
             raise RuntimeError("Missing or failed session checks: " + result)
         session_counts.append(int(match.group(1)))
-    if session_counts[1] < session_counts[0]:
-        raise RuntimeError("Responsive session ran fewer checks than the baseline.")
+    for policy, count in zip(("Responsive", "Scoped"), session_counts[1:], strict=True):
+        if count < session_counts[0]:
+            raise RuntimeError(policy + " session ran fewer checks than the baseline.")
+    guard = run("--script", "res://tests/scope_guard.gd", marker="GAMECUE_SCOPE_GUARD ")
+    if not re.search(r"GAMECUE_SCOPE_GUARD checks=[1-9]\d* failures=0\s*$", guard):
+        raise RuntimeError("Missing or failed scope guard checks: " + guard)
     run("--script", "res://tests/studio.gd", marker="GAMECUE_STUDIO ")
     run("--script", "res://tests/nav_approach_3d.gd", marker="GAMECUE_NAV ")
     run("--script", "res://tests/behavior.gd", "--", "--validation", marker="GAMECUE_BEHAVIOR ")

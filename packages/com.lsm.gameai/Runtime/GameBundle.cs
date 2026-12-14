@@ -21,7 +21,8 @@ namespace LSM.GameAI
         public long bytes;
         public string sha256;
 
-        internal Task<string> VerifyAsync(string directory, CancellationToken token)
+        /// <summary>Check size and SHA-256 against a trusted manifest without loading a model.</summary>
+        public Task<string> VerifyAsync(string directory, CancellationToken token = default)
         {
             string name = file;
             long length = bytes;

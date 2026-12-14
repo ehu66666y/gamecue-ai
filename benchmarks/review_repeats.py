@@ -12,6 +12,7 @@ from review_threads import ROOT, digest, fingerprint, read, require, timing
 
 RECORDED = matrix.RECORDED.with_name("repeats.json")
 SOURCES = ("addons/gamecue_ai/turn_guard.gd", "addons/gamecue_ai/review_cache.gd",
+           "addons/gamecue_ai/scope.gd", "demo/scoped_session.gd",
            "demo/responsive_session.gd", "tests/review_repeats.gd", "addons/gamecue_ai/studio.gd", "demo/cabin.gd")
 ORDER = ("generate-off", "generate-on", "intent-off", "intent-on")
 COLUMNS = ["probe", "attempt", "freshToken", "liveToken", "ticket", "state", "target", "traceTarget",

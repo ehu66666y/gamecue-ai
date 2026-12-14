@@ -37,6 +37,7 @@ jobs:
       - run: dotnet tests/GameAI.Tests/bin/Release/net10.0/GameAI.Tests.dll
       - run: python tests/integration.py
       - run: python tests/bundles.py
+      - run: python tests/unity_kit.py
       - run: python tests/fit.py
       - run: python tests/adaptive_fit.py
       - run: python tests/turn_model.py
@@ -51,6 +52,7 @@ jobs:
       - run: python benchmarks/review_repeats.py --check
       - run: python benchmarks/paired07.py --check
       - run: python benchmarks/cadence_threads.py --check
+      - run: python benchmarks/scope07.py --check
       - run: python tests/motion.py
       - run: python tests/drafts.py
       - run: python tests/behavior.py

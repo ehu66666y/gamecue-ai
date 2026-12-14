@@ -1,6 +1,13 @@
 # Verification record / 验收记录
 
-## 0.7 development · 2026-12-14
+## 0.7 development · Fourth build / 第四轮 · 2026-12-14
+
+- **Unity 2022.3.62f2c1 on Windows x64.** The Unity compiler built the SDK, scene components, editor panel, Harbor and editor test. Mono ran the managed checks and 71 scoped checks. In a separate host using Unity's 64-bit embedded Mono, 23 checks exercised the [native bridge](../native/unity_binding.cpp) with local BGE and Qwen, including cancellation, recovery and disposal. One final run took 3,208 ms to open, 9 ms to select the price intent and 180 ms for the generated ferry reply. These are single observations. The editor stopped before importing the test project because no valid license was available. Play, Player, IL2CPP and mobile remain unverified.
+- **Godot 4.8.** 140 scope checks, 94 adaptive checks, 65 Studio checks and 278 scoped session checks passed. After fresh extraction, Intent 4T and Review 4T/8T passed 69 standard, 69 responsive and 71 scoped checks per ZIP. The three exports have matching digests for 51 compiled scripts and 21 data files. The [320-input study](SCOPE.md) used four threads. See [raw rows](../benchmarks/results/2026-12-14-scope/). No quality gate has been relaxed.
+- **Unity 实测边界**。五个程序集编译通过。Mono 跑过 71 项指令检查和一套托管回归。另用 Unity 自带的 64 位嵌入式 Mono 跑过 23 项真实模型与原生桥检查。末次加载 3,208 毫秒，船费意图选择 9 毫秒，生成「船票两文钱。」180 毫秒。单次记录无法代表稳定延迟。编辑器因许可在导入前退出。尚未验证 Play、导出游戏、IL2CPP 或手机。
+- **Godot 实测边界**。单 BGE 四线程和完整双模型四、八线程三个 Windows 压缩包逐个解压，每档通过 209 项检查。三档中的 51 个编译脚本和 21 份数据摘要一致。[第四轮新题](SCOPE.md#中文)单独以四线程测量，准确率目标仍未达到。
+
+## 0.7 development · Third build / 第三轮 · 2026-12-14
 
 - Windows x64, Godot 4.8 headless. The clean store project passed 75 checks. The session tests passed 179 standard and 278 experimental checks. The latter include the former. Studio passed 65 checks. The in-game trace test includes a mode change and stale-click rejection.
 - Local Windows Review exports with four and eight CPU threads passed the model-backed room checks in both modes. The packaged model manifests differ only in thread count. The same 49 compiled scripts and 21 runtime data files were compared in both exports.

@@ -72,7 +72,7 @@ func capture(suffix: String) -> void:
 func run() -> void:
     check(root.has_node("GameCueAI"), "autoload from editor activation")
     check(not FileAccess.file_exists("res://data/turn_model.json"), "no demo model in the install")
-    for name in ["review_cache", "turn_guard"]:
+    for name in ["review_cache", "turn_guard", "scope"]:
         var helper := load("res://addons/gamecue_ai/" + name + ".gd") as GDScript
         check(helper != null and helper.can_instantiate(), name + " available in an empty project")
     var model := TurnModel.new()
@@ -150,7 +150,7 @@ class StoreTests(unittest.TestCase):
                                        r"(?:README|LICENSE|NOTICE)\.md|plugin\.cfg|icon\.svg|"
                                        r"examples/first_scene/(?:first_scene\.tscn|(?:first_scene|ferry_art)\.gd(?:\.uid)?))$")
             for name in ["studio_plugin.gd", "studio.gd", "adaptive.gd", "adaptive_review.gd", "refined.gd",
-                         "turn_model.gd", "turn_guard.gd", "review_cache.gd",
+                         "turn_model.gd", "turn_guard.gd", "review_cache.gd", "scope.gd",
                          "plugin.gd", "client.gd", "plugin.cfg", "README.md", "LICENSE.md", "NOTICE.md"]:
                 self.assertEqual(archive.read(store.PREFIX + name), (ROOT / "godot" / store.PREFIX / name).read_bytes())
             svg = archive.read(store.PREFIX + "icon.svg")

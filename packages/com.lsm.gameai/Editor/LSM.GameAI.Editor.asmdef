@@ -1,0 +1,7 @@
+{
+  "name": "LSM.GameAI.Editor",
+  "rootNamespace": "LSM.GameAI.Editor",
+  "references": ["LSM.GameAI", "LSM.GameAI.Unity"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true
+}

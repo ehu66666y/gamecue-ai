@@ -37,6 +37,10 @@ Choose the relevant engine. Create a game-owned copy of the cue using stable IDs
 
 ### Unity or C#
 
+For a 0.7 companion read `packages/com.lsm.gameai/README.md`. Choose either the managed UPM package or a verified Windows x64 kit in a fresh project. Never overwrite a game's existing Packages or Assets. In a scratch scene open **Tools → GameCue AI → Studio**, create the demo room and compare “Red, wait, switch to blue”. In Play, stop the preview, reject the old ticket, then verify a fresh confirmation. A locked red object or wet wood must block the effect. Bind `CanPerceive`, `Check` and a verified `Complete` callback before adapting to a real game.
+
+For local inference check the model files in Studio. Keep the Unity DLL and its dependencies separate from Godot. Verify cancellation on disable, reload and stale results. Record compilation, Mono, Editor Play and a clean Player build as separate results. Do not infer Unity timings from Godot. For the older Harbor sample or a standalone .NET host follow these steps.
+
 1. Use `packages/com.lsm.gameai` or the matching UPM tarball. Unity's **Harbor cues** sample wires `HarborExample` to `harbor.json`. Leave Local Model empty, bind a button to `AskFerryman(string)` and connect On Line to the text view.
 2. For custom C# use `LSM.GameAI`. Deserialize and validate a `CuePack`, then use a copy from `pack.Get("harbor.last_ferry")` in that sample. Handle missing IDs. Set `cue.input` and call `await client.RunAsync(cue, sceneToken)` on `new GameAIClient(tier: DeploymentTier.Offline)`. Show `reply.Text` only for text cues. Route `reply.ChoiceId` through the game menu.
 3. Increment a turn counter for each request, cancel the scene token on disable or unload, and check both after awaiting. Update UI on the game thread. The SDK takes host-provided adapters. The Windows Godot native extension does not load in Unity.

@@ -44,7 +44,7 @@ The full standard run sent five requests to the worker. The experimental run sen
 
 **Separate performance retest.** After scoring, we replayed the disclosed 320 inputs once at four threads and then once at eight. The same 19 requests went to the worker. Median wait fell from **47.772 to 31.286 ms** and P95 from **62.925 to 47.607 ms**. All 320 outputs matched across thread counts. On two shorter prompts in the earlier build, four, six and eight threads gave median waits of 32.540, 32.555 and 32.437 ms. More threads do not guarantee a faster visible result. Tune [export thread count](BUNDLING.md) on the target device under rendering load. This test did not measure mobile hardware or rendered frames.
 
-**Exact repeats.** The independent two-phrase test reopened the offer on every turn in an unchanged room. With both models the first responses took 33.309 and 33.370 ms. For 24 subsequent requests the median went from 33.261 ms with caching disabled to **0.526 ms** with caching enabled. BGE alone went from 16.560 to 0.531 ms. All 48 cache-enabled repeats reused evidence, all needed confirmation and none ran automatically. The [first run](../benchmarks/results/2026-12-14-cadence/repeats-first.json) and [post-menu verification](../benchmarks/results/2026-12-14-cadence/repeats.json) are both retained. The latter supplies the numbers here.
+**Exact repeats.** The independent two-phrase test reopened the offer on every turn in an unchanged room. With both models the first responses took 33.309 and 33.370 ms. For 24 subsequent requests the median went from 33.261 ms with caching disabled to **0.526 ms** with caching enabled. BGE alone went from 16.560 to 0.531 ms. All 48 cache-enabled repeats reused evidence, all needed confirmation and none ran automatically. The [first run](../benchmarks/results/2026-12-14-cadence/repeats-first.json) and [post-menu verification](../benchmarks/results/2026-12-14-cadence/repeats-menu.json) are both retained. The latter supplies the numbers here.
 
 ## Integrating the review cache
 
@@ -99,7 +99,7 @@ Windows 上使用 Godot 4.8 无头模式、Ryzen 9 9950X3D2、4 个 CPU 线程�
 
 **增加 CPU 线程。** 答案公开后，用同一组 320 句先跑 4 线程再跑 8 线程，各一次。进后台的仍是相同的 19 句，中位等待从 **47.772 降到 31.286 毫秒**，P95 从 62.925 降到 47.607 毫秒。320 句的逐句判断全部相同。此前另测两句短输入，4、6、8 线程的中位等待分别是 32.540、32.555、32.437 毫秒。增加线程并不保证玩家能更早看到答案。建议用目标设备实际渲染时的表现选择[导出线程数](BUNDLING.md)。本轮没有手机真机数据。
 
-**重复同一句。** 独立专项只测两句短输入，场景保持不变，每次重新取得选择票据。完整档开启缓存时，两句首次等待为 33.309 和 33.370 毫秒。随后 24 次重复，中位等待从关闭缓存时的 33.261 降至 **0.526 毫秒**。只用 BGE 时则从 16.560 降至 0.531 毫秒。两个模型档开启缓存的 48 次重复全部命中，仍要确认，没有自动执行。保留[首次记录](../benchmarks/results/2026-12-14-cadence/repeats-first.json)和[加入菜单后的复测](../benchmarks/results/2026-12-14-cadence/repeats.json)，此处引用复测。
+**重复同一句。** 独立专项只测两句短输入，场景保持不变，每次重新取得选择票据。完整档开启缓存时，两句首次等待为 33.309 和 33.370 毫秒。随后 24 次重复，中位等待从关闭缓存时的 33.261 降至 **0.526 毫秒**。只用 BGE 时则从 16.560 降至 0.531 毫秒。两个模型档开启缓存的 48 次重复全部命中，仍要确认，没有自动执行。保留[首次记录](../benchmarks/results/2026-12-14-cadence/repeats-first.json)和[加入菜单后的复测](../benchmarks/results/2026-12-14-cadence/repeats-menu.json)，此处引用复测。
 
 ### 接入缓存
 

@@ -1,5 +1,71 @@
 # GameCue AI
 
+## 0.7 · Unity companion quick start
+
+**Start with a new 3D project and an empty scene.** The reference setup uses Unity 2022.3, Windows x64. Pick one install path.
+
+| Package | Installation |
+| --- | --- |
+| Managed `com.lsm.gameai-0.7.0.tgz` | In Package Manager use **+ → Add package from tarball**. For a source checkout, **Add package from disk** and select this directory's `package.json`. The room runs on authored content with no model. |
+| `GameCueAI-Unity-Windows-x64-0.7.0.zip` | Extract outside the project. With Unity closed, copy `Packages/com.lsm.gameai` and the contents of `Assets` into the corresponding folders of a **fresh** project. Keep the project's manifest, settings and the included third-party notices. Stop on any collision. The embedded package replaces the need to install a tarball. |
+
+1. Open **Tools → GameCue AI → Studio**. Click **Create demo room in this scene** once. Select **Mei** to reconnect the panel. Save the scene. The red marker is closer to the player, the blue one closer to Mei.
+2. Click **Compare both policies** for “Red, wait, switch to blue”. The comparison runs on object IDs and distances. **Save input + distances** explicitly writes a local JSON file including player text. **Open JSON** recomputes this comparison without running a model or granting a confirmation. These files use the Unity room format.
+3. In the Windows kit, **Verify local model files** checks the size and SHA-256 of the declared weights and looks for the plugin. Start **Play** and check the actual status. The first enabled companion loads the shared models in the background. `Offline` keeps authored replies available. The packaged Windows path uses CPU and local files without a server.
+4. In Game view try **Near you**. Check the blue preview and press **Esc**. Nothing should move. Try again and confirm. Reset, lock red, then ask for red. Try the stove with wet wood. Both checks must block the effect. Switch the language and phrasing independently. Only the generated test scene opts into scoped phrasing automatically.
+
+The room uses primitive markers. It tests handoff, blocked interactions and a position change at the door. For pathfinding use the Harbor motor on a baked NavMesh. The native bridge and its dependencies are for Windows x64. The model integration has been exercised in Unity's embedded Mono runtime. Editor Play, an exported Unity Player, IL2CPP and physical phones remain unverified.
+
+## 0.7 · 在 Unity 里试用同伴
+
+建议用 **Unity 2022.3 的空白 3D 工程**。两种安装方式选一种即可。
+
+- **轻量包**。在 Package Manager 点 **+ → Add package from tarball**，选 `com.lsm.gameai-0.7.0.tgz`。从源码接入可以用 **Add package from disk** 选本目录的 `package.json`。不装模型也能试改口、撤销和确认。
+- **Windows x64 完整包**。先把 ZIP 解压到工程外。关闭 Unity，把 `Packages/com.lsm.gameai` 和 `Assets` 下的内容按原目录放入新工程。保留工程自己的 manifest、ProjectSettings 和包内许可文件，遇到同名内容先停下。已经内嵌开发包，无需再装 tgz。
+
+1. 打开 **Tools → GameCue AI → Studio**，点右上角「中文」，点一次「在当前场景创建示例房间」，保存场景。重新选中 Mei 就能让面板跟回这个角色。红色标记离玩家近，蓝色标记离小梅近。
+2. 输入「红色，不对，拿蓝色」，点「对比两种判断」。这里用同一组距离和物体 ID 重算两遍。点「保存原句和距离」才会把包含玩家原话的 JSON 写到本地。「导入 JSON」仅供 Unity 房间回看，不能恢复旧确认，重放也不调用模型。
+3. 完整包可以先点「校验本地模型文件」核对权重大小、摘要和入口 DLL。按 **Play** 后看实际加载状态。首个启用的同伴在后台加载模型，其他同伴共用。离线模式保留预写回复。Windows 包只用本机 CPU，无需另开服务。
+4. 在游戏视图试「离你近」，先看蓝色预览，按 **Esc** 撤销。再次提问并确认，蓝色标记才应移动。重置后锁住红伞再要求拿红伞，或在柴湿时要求生火，均应被拦下。面板和游戏可分别切换语言。示例房间预先打开分句判断，手动挂组件时默认标准模式。
+
+示例用简单几何体演示交付、受阻和在门口定位。寻路请参考 Harbor 的 NavMesh 示例。当前已用 Unity 自带的 Mono 运行时验证真实推理。尚未验证编辑器 Play、导出后的 Unity 游戏、IL2CPP 和手机真机。
+
+### Host integration / 接到自己的场景
+
+`LSM.GameAI` contains portable C#. `LSM.GameAI.Unity` adds the room host and optional controls. The Studio assembly is Editor-only. To drive a different UI, attach **GameCue AI → Companion** without Playground, assign the player, two markers, door, stove and `Components/Dialogue.json`, then call `Prepare()` after assigning permissions or a reviewer. Use the same ticket instance that was on screen when the player clicked.
+
+```csharp
+using LSM.GameAI;
+using LSM.GameAI.Unity;
+
+// Call on the game thread from a deliberate player confirmation.
+static bool HandOver(GameCueCompanion mei, ScopedTurn shown,
+    System.Func<Interaction, bool> transferAndCheck)
+{
+    if (shown == null || shown.Verb != "bring" || transferAndCheck == null) return false;
+    if (!mei.Confirm(shown)) return false;
+    return mei.Complete(shown, transferAndCheck);
+}
+```
+
+- Submit text with `Submit`. Subscribe to `Changed` to draw `Current` and clear the UI on null. Call `Stop()` on manual takeover. Wire `CanPerceive` to your visibility rules. Return an empty string from `Check` for an allowed effect and a reason for refusal. Recheck permissions before applying an effect and return true only after verifying it. A changed room invalidates old tickets.
+- `Reviewer` runs off the game thread. It can agree with a proposed ID or abstain. Never access Unity objects there. Use `Client` for separate model-backed dialogue requests once loaded. The room retains authored asides. Disable **Auto Load Models** before enabling the host to opt out. The last user releases the shared backend.
+- 组件提供一间小屋的四个固定槽位。游戏负责可见性、权限和实际效果。调用 `Submit` 后通过 `Changed` 更新界面，收到空值就清掉旧预览。确认必须传玩家看到的原票据。移动、替换或隐藏目标会令旧票据失效。角色主动接管时调用 `Stop()`。
+- 多人争用物体时，请给各角色的 `ScopedTurns` 传入同一个 `InteractionSession`，由宿主维护稳定的 ID、观察版本和代次。示例组件各自持有独立会话。长路径移动应交给游戏控制器。复核函数在工作线程执行，只读候选数据，避免访问场景。对话生成单独通过已加载的 `Client` 调用。
+
+### Rebuild from trusted local inputs / 从已核验的本地资源重建
+
+From a source checkout after building the managed developer archives, use an installed Unity 2022.3 editor, the prepared Windows vendor directory used by the Godot build and a Windows C++ toolchain. See `scripts/unity_native.py` for the input list. These commands run no model downloads. For a previously built overlay, add `--check` to the first command.
+
+```powershell
+$editor = 'C:\Program Files\Unity 2022.3.62f2c1\Editor\Unity.exe'
+python scripts/unity_native.py --editor $editor
+python scripts/package_unity_kit.py
+python scripts/package_unity_kit.py --check
+```
+
+在源码目录中先构建托管开发包，再使用已核验的 Windows 库和模型。第一条命令会编译原生桥并在 Mono 里实跑模型，已有目录时请加 `--check` 复验。打包脚本会校验原生清单和 tgz。Unity 包不会自行下载模型。
+
 ## 0.6 · Conversations / 话题切换
 
 Load the sample `side_dialogue.json` with `JsonUtility.FromJson<DialogueCatalog>`. Keep a `SideDialogue` instance per character. Only complete options can return `choice`. Never pass the reply text back into a controller. Call `Invalidate()` on scene changes.
@@ -10,7 +76,7 @@ Load the sample `side_dialogue.json` with `JsonUtility.FromJson<DialogueCatalog>
 
 In the Harbor sample add `SceneAffordance` to each interaction point. Provide its ID, verbs, tags, names and wall layers. Filter visibility before calling `InteractionSession.Observe`. Resolve on the game thread with `Affordances.Resolve`. Use `Advance(tick)` every simulation tick. Confirm only after player input. Check `SceneAffordance.Matches` and current permissions in both guards. On arrival call `Settle` with a synchronous callback that checks the actual game effect. Use `Fail` for a blocked path and `Cancel` for manual takeover.
 
-场景内共用一个会话，读档递增代次。角色只能观察宿主授权的对象。根据地形设置遮挡层。角色动作被取消或失败时不要发放物品。模型只协助筛选候选，不能代替游戏回执。完整示例见源码仓库的 `docs/INTERACTIONS.md`。Unity 包不含 Windows 原生推理插件。
+场景内共用一个会话，读档递增代次。角色只能观察宿主授权的对象。根据地形设置遮挡层。角色动作被取消或失败时不要发放物品。模型只协助筛选候选，不能代替游戏回执。完整示例见源码仓库的 `docs/INTERACTIONS.md`。轻量 tgz 不含 Windows 原生推理插件。
 
 ## 0.4 · Review a control suggestion / 多模型动作建议
 
@@ -43,7 +109,7 @@ By **LSM**, with partial AI assistance. Licensed under [Apache-2.0](LICENSE.md).
 2. Import **Harbor cues**. Add `HarborExample` to a scene object, assign `harbor.json` and connect a button to `AskFerryman(string)` or `AskPorter()`. Turn off rich text and check each decision ID against game state.
 3. Leave Local Model empty for authored lines. Use `IGameModel` for generation and `ITextEmbedder` for semantic matching. An optional LLMUnity 3.0.3 sample uses a dedicated local agent with remote mode, prompt logging and history disabled.
 4. For packaged files parse `bundle.json` with `JsonUtility.FromJson<GameBundle>` and await `bundle.OpenAsync(directory, adapter)`. Supply your own `IBundleRuntime` and a directory of extracted local files. The loader checks size and SHA-256 before opening each model. The host owns native resources, cancellation and teardown.
-5. Localize packs with stable IDs, a `language` tag, and translated routes and fallbacks. The SDK defaults to Chinese when the tag is absent. No model or native runtime is included.
+5. Localize packs with stable IDs, a `language` tag, and translated routes and fallbacks. The SDK defaults to Chinese when the tag is absent. The managed tgz omits the models and native runtime.
 
 ## 简体中文
 
@@ -60,4 +126,4 @@ By **LSM**, with partial AI assistance. Licensed under [Apache-2.0](LICENSE.md).
 6. 随包模型用 `JsonUtility.FromJson<GameBundle>` 读取 `bundle.json`，调用 `await bundle.OpenAsync(directory, adapter)`。由游戏提供 `IBundleRuntime` 和已落盘的模型目录，加载前逐项校验大小和 SHA-256。游戏负责取消任务和释放原生资源。
 7. 多语言包使用相同 ID，按语言设置 `language`、匹配标签、正文和保底句。省略语言时沿用中文。
 
-本包不附带模型、推理引擎、下载器或网络服务。手机上的预写模式无需联网或端口。
+轻量 tgz 不附带模型、推理引擎、下载器或网络服务。预写模式无需联网或端口。

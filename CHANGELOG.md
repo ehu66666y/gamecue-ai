@@ -2,6 +2,10 @@
 
 ## 0.7.0 · In development
 
+- [Unity Studio](packages/com.lsm.gameai/README.md) creates a test room with a companion, preview, stop and host-verified confirmation. Compare two policies, replay local snapshots or check local model files. A separate Windows x64 kit bundles a C ABI bridge and offline models.
+- Add an optional third Godot policy for corrections, withdrawals and relative distance. [Fourth comparison](docs/SCOPE.md) records 320 fresh synthetic replies across nine runs. Include a smaller BGE-only Windows option. Retain the two earlier repeat captures and add a third.
+- Unity 可一键创建同伴测试场景，检查距离、预览、停止、确认和物理条件。新增 Windows x64 离线开发套件。Godot 增加分句判断、第四轮对照和单 BGE 轻量试玩包。
+
 - Compare two input policies on the same scene in GameCue Studio. Rain House defaults to standard phrasing. Switching to the experimental policy revokes pending previews. F8 records the selected policy.
 - Reuse accepted review evidence for identical requests under the same live context, model and prompt for up to 30 seconds. Every request gets a fresh ticket, deadline and confirmation check. Changed, disputed or stale results cannot authorize a transfer.
 - [Third paired study](docs/RESPONSIVE.md) with 320 previously unseen synthetic follow-ups, including 64 effort and control cases. The full configuration gained 20 correct responses and lost 11. It missed 10 of 64 withdrawals. The study separates model review, immediate return, prompt KV reuse and exact repetition.

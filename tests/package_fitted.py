@@ -116,10 +116,10 @@ class PackageTests(unittest.TestCase):
                     self.assertEqual(files[release.FIRST_SCENE + name],
                                      (ROOT / "godot" / release.FIRST_SCENE / name).read_bytes())
                 for name in ("client.gd", "frame_policy.gd", "actor_journal.gd", "behavior_heads.gd", "crowd.gd",
-                             "nav_approach_3d.gd", "cuepack.gd", "cuepack_schema.gd"):
+                             "nav_approach_3d.gd", "cuepack.gd", "cuepack_schema.gd", "scope.gd"):
                     self.assertEqual(files[release.ADDON + name], (ROOT / "godot" / release.ADDON / name).read_bytes())
                 for name in ("demo/crowd.tscn", "demo/crowd.gd", "demo/crowd_scenario.gd", "demo/companion_session.gd",
-                             "demo/room_history.gd", "data/behavior.json", "data/phrasing.json"):
+                             "demo/room_history.gd", "demo/scoped_session.gd", "data/behavior.json", "data/phrasing.json"):
                     self.assertEqual(files[name], (ROOT / "godot" / name).read_bytes())
                 for name in ("docs/CUEPACK.md", "examples/cuepack/rain.cuepack", "examples/cuepack/cabin.json",
                              "examples/cuepack/ferry.json"):
