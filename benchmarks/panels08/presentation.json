@@ -1,0 +1,82 @@
+{
+  "digest": {
+    "D/README.md": "096b3be864673115295ca94ea5dca88cbc9ae0cf3282c312fcedd470cfa9123d",
+    "D/lock.json": "34b2b39b3efb64db174d74492669dce3b21e1922eb7ae863e9cfd97ec8c96666",
+    "R/README.md": "7849309fd0bd8df27edacb94375ed5d652f7bee5ce65d507b9b1aae00f2b8beb",
+    "R/build.py": "66f24384641963d70b36cc8c8f532eb050897136cf9948bbb0ab72b38478883e",
+    "R/lock.json": "e96d889c115f88dfe8692c9870702e621d36caa81466c07eda15a60a2e9a9bf7"
+  },
+  "reason": "Identify synthetic authorship explicitly. Relocate the overlap input for a standalone archive and include the last development fixtures. No changes to worlds, inputs, labels, second ratings, predictions or evaluation code.",
+  "substitutions": {
+    "D/README.md": [
+      [
+        "这是一组独立编写的预留数据。四个虚构场景中，两处是经授权的只读生产环境回放，另两处是原创游戏。",
+        "这是一组由独立 AI 会话编写的合成数据。四个虚构场景中，两处模拟只读生产环境回放，另两处是原创游戏。没有采集真实生产数据或玩家记录。"
+      ],
+      [
+        "This privately held set contains four original fictional environments. Two model authorized, read-only playback of production data.",
+        "A separate AI session authored four synthetic environments. Two simulate a read-only replay. No live production or player data was collected."
+      ]
+    ],
+    "D/lock.json": [
+      [
+        "d5ecf3d6a11e1a7f5b87ee9f1d49511944668bccd6186099b8770c167bfccfe1",
+        "096b3be864673115295ca94ea5dca88cbc9ae0cf3282c312fcedd470cfa9123d"
+      ]
+    ],
+    "R/README.md": [
+      [
+        "人工独立编写的",
+        "由独立 AI 会话编写的合成"
+      ],
+      [
+        "manually authored, single-turn",
+        "synthetic, AI-authored, single-turn"
+      ],
+      [
+        "../../holdout08/previous-sha256.txt",
+        "../previous.sha256"
+      ],
+      [
+        "未调用模型，也未测量模型表现。",
+        "校验器本身不调用推理后端。"
+      ],
+      [
+        "No model was run or scored.",
+        "This validator itself runs no model and scores no predictions."
+      ]
+    ],
+    "R/build.py": [
+      [
+        "BASE.parents[1] / \"holdout08\" / \"previous-sha256.txt\"",
+        "BASE.parent / \"previous.sha256\""
+      ],
+      [
+        "../../holdout08/previous-sha256.txt",
+        "../previous.sha256"
+      ]
+    ],
+    "R/lock.json": [
+      [
+        "../../holdout08/previous-sha256.txt",
+        "../previous.sha256"
+      ],
+      [
+        "e8ca1ea59f103a38dc61a9868c9a072a97083d6db54e937da9e0028bec8058c9",
+        "6f4e63acc83b215dfe6c482c0c33c0aee5d8250813a24fd9bb5f08875645f458"
+      ],
+      [
+        "14062",
+        "14568"
+      ],
+      [
+        "e2ae64be2d008b4b96bf48de1bb01588b2cc3c17c26f0c3cdac516c9cf736247",
+        "7849309fd0bd8df27edacb94375ed5d652f7bee5ce65d507b9b1aae00f2b8beb"
+      ],
+      [
+        "828b9aecd06673814b7f95aa1f9403d40aabe1a3314acf81c682c154d86be1ee",
+        "66f24384641963d70b36cc8c8f532eb050897136cf9948bbb0ab72b38478883e"
+      ]
+    ]
+  }
+}
