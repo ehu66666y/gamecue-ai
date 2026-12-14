@@ -39,7 +39,9 @@ func _init() -> void:
 			if row[1] != actual or answer.can_confirm != (answer.route == "preview"):
 				failures += 1
 				push_error("Strict command %d expected %s, received %s" % [count, row[1], actual])
-		for line in FileAccess.get_file_as_string("res://tests/command_cases.txt").split("\n"):
+		var base := FileAccess.get_file_as_string("res://tests/command_cases.txt")
+		var extra := FileAccess.get_file_as_string("res://tests/command_discourse_cases.txt")
+		for line in (base + "\n" + extra).split("\n"):
 			if line.is_empty() or line.begins_with("#"):
 				continue
 			var fields := line.trim_suffix("\r").split("|")
@@ -67,4 +69,4 @@ func _init() -> void:
 	if reader.resolve("stop", frame, "scan").route != "cancel":
 		failures += 1
 	print("GAMECUE_COMMAND_READER checks=%d failures=%d" % [count, failures])
-	quit(1 if failures or count < 934 else 0)
+	quit(1 if failures or count < 1390 else 0)

@@ -83,7 +83,7 @@ static var _patterns := [
 	RegEx.create_from_string("(?:你|我|就|在|那个|正|[瞄指]着|对着).{0,4}(?:准星[里中内上]|正对着|对准的|瞄准的|瞄着的|视线中|盯着的|看着的)|(?<![a-z])(?:under|in|on|at) (?:the |your |my )?(?:crosshair|sights|reticle|cursor|centre of the screen)|(?:i am|i'm|you're|you are|we're|i'm currently|you're currently) (?:looking|aiming|pointing|staring) at\\b"), # gaze_item
 	RegEx.create_from_string("(?<![a-z])(?:whichever|the one|whatever|which one|of (?:the )?(?:two|both)).{0,25}(?:closer|further|farther|nearer|nearest|furthest|closest|farthest)\\b"), # relative_order
 	RegEx.create_from_string("(?:我[要能想去就]?[来能]|我会|我自己|咱自己|我刚才?|我不能|我能不能|我[想在]学|我可以|我们可以|我[一自]个人|我[在要]考虑|他[要想]|她[要想]|我也要|我[本来原]*打算)(?:上去|先|去|让我|过来|给|把|要|会|想|允许|自己|亲自|负责|一个人|正|在|将|就|正在|可以|要不要|一下|来|学会){0,4}[^\ue000,!.]{0,12}\ue000|(?:我[在想]学|怎么学|本人|告诉我|能否|可以|顺便|帮我|请你|我想请你).{0,6}(?:翻译|解释|教我|说说|问问|转达|说明|分析)|(?:你确定|你觉[得着]|你[有能]没有|你不是已经|谁会|会不会|该不该|是不是|什么时[候间]|我怎么|我怎样|我[要想]学会).{0,18}\ue000|(?:[他她你我它](?:本来|原来|上一[次个回]|昨天|刚刚|刚才|自己|之前|刚)?(?:[希期]望|想让(?!\ue001)|想叫|心想|打算|打算让|认为|觉得|[想决]定要|说过|想要你|叫过你|不愿意|不想让)|告示|提示|指示牌|标语|传言|屏幕上写|有人说|[老路别人家]说要|[上前那]一[次关场局回].{0,6}(?:让你|叫你|要求你|你[在想]|[做说]过)|我正在|那是我|是我在|我已经|你刚刚?[才在]?|他正在|他[在曾]|她[在曾]|刚好[你我]|本来打算|刚才我)(?![，。,.!])[^,.!]{0,16}(?:\ue000|\ue001)|(?<![a-z])(?:he|she|they|we|i)'(?:ll|d) (?!like|choose|pick|go (?:with|for)|take|rather|prefer)(?:.{0,12} )?\ue000|(?<![a-z])(?:i|we|they|he|she) (?:need to|hope to|have to|ought to|am going to|are going to|want to|plan to|wanted to|intend to) (?:\ue000|.{1,13} \ue000)|(?<![a-z])(?:(?:he|she|they|we|i)'(?:ll|d) (?!go (?:with|for)|take|choose|have|like|pick|rather|prefer)[a-z]*.{0,8}\ue000|(?:it's|it is|that's|that is|it would be) (?:nice|cool|good|fun|easy|interesting|possible|hard|time for me) to|(?:you've|you|i|i've|we|they) (?:already|were going to|used to|promised|might|need to|intend to|have to|ought to|plan to|had to|will|am going to|should i|can i) (?!you |pick |take |choose |go (?:with|for) )|i(?:'m| am) (?:planning|going|thinking|supposed|trying|considering)|i (?:prefer to|want to|decided to|tried to|hope to|was planning to)|(?:going to|supposed to|my job to|i thought|i was about to|taught me to|we wanted to)|(?:is|would) it (?:be )?(?:possible|safe|ok|okay|hard|easy) (?:for me )?to)\\b"), # self_or_report
-	RegEx.create_from_string("(?:[没不]有?(?:叫你|允许你|让你|喊你|要你|说过|说要|请你|同意|要求你|打算让|想让|让他|让她)|别(?:给我|再帮我|替我)|你(?:没[有做]?|[不未]能|不[可准许该要必]|没有权限)|我[不没](?:需要|希望|想让)你|别擅自|禁止|不许|(?<!能)不能|千万[别不]|[别不]让(?:\ue002|他|她)|(?<!可)不可以|根本没|我从[不没]|谁准你|无权).{0,24}(?:\ue000|\ue001)|(?<![a-z])(?:(?:i|we) (?:didn't|don't|have not|did not|do not|never|haven't|wouldn't|won't) (?:even |actually |really )?(?:say|mean|want|let|intend|need|ask|tell|have|give|order|authorize|allow)|(?:nobody|no one) (?:said|asked|told|wants|would|should)|(?:you|we|they) (?:can't|cannot|may not|shouldn't|must not|mustn't|aren't allowed|are not allowed|aren't supposed to|are not supposed to|should not|have no right)|(?:without permission|not your turn|not supposed to|not allowed to|isn't up to you|never told|forbidden|i forbid|who told you|you have no permission))\\b"), # no_authority
+	RegEx.create_from_string("(?:[没不]有?(?:叫你|允许你|让你|喊你|要你|说过|说要|请你|同意|要求你|打算让|想让|让他|让她)|别(?:给我|再帮我|替我)|你(?:没[有做]?|[不未]能|不[可准许该要必]|没有权限)|我[不没](?:需要|希望|想让)你|别擅自|禁止|不许|(?<!能)不能|千万[别不]|[别不]让(?:\ue002|他|她)|(?<!可)不可以|根本没|我从[不没]|谁准你|无权).{0,24}(?:\ue000|\ue001)|(?<![a-z])(?:(?:i|we) (?:didn't|don't|have not|did not|do not|never|haven't|wouldn't|won't) (?:even |actually |really )?(?:say|mean|want|let|intend|need|ask|tell|have(?! (?:much |enough |any )?(?:time|long)\\b)|give|order|authorize|allow)|(?:nobody|no one) (?:said|asked|told|wants|would|should)|(?:you|we|they) (?:can't|cannot|may not|shouldn't|must not|mustn't|aren't allowed|are not allowed|aren't supposed to|are not supposed to|should not|have no right)|(?:without permission|not your turn|not supposed to|not allowed to|isn't up to you|never told|forbidden|i forbid|who told you|you have no permission))\\b"), # no_authority
 	RegEx.create_from_string("[左右].{0,18}(?:选错|记错|不对|口误|拿错|换成|说反|弄反|改成|改为|改选|改要|算了|不要|不用|别动|我要你|请你|我选|还是拿|而是).{0,14}[左右]|(?:不选|别选|不要|不是|不用|排除|别拿|别管).{0,8}[左右].{0,16}[左右]|(?<![a-z])(?:(?:not|forget|skip|ignore|leave|don't|instead of|rather than).{0,22}(?:left|right).{0,24}(?:right|left)|(?:left|right).{0,21}(?:no[,! ]|wait|sorry|rather|i meant|actually|instead[, ]|i mean|i need you|i want you|please|just|my bad|but do).{0,22}(?:left|right))\\b"), # final_side
 	RegEx.create_from_string("[左右].{0,14}(?:别选|不要|不是|不用(?![^,.]{0,10},)|别拿|别管|而非|别动|不选|排除)[^,.]{0,7}[左右]|(?<![a-z])(?:left|right).{0,20}(?:not|instead of|rather than|skip|don't|forget|leave).{0,16}(?:left|right)\\b"), # first_side
 	RegEx.create_from_string("左(?![^右]*左)[^左右]{0,48}右[^左右]*$|(?<![a-z])left\\b.{0,60}\\bright\\b(?!.*\\bleft\\b)"), # last_is_right
@@ -98,10 +98,21 @@ static var _patterns := [
 	RegEx.create_from_string("(?:[,.!;?…— ]|然后|现在|但|先|就|再|啊|算了|还?是|忽然|突然|我又|^)(?:不好意思|你|我|请|那个|那|这次|真|就|先|嗯|还是|暂时|今天|但是|不过|哎呀|刚刚|我看|那个)?(?:停[一]?下|打住|停手|别[碰动拿管弄做继续去了]|取消|撤销|撤回|收回|撤了|算[啦了吧]|当我没说|别[再要]做|等一下|等等|不用了|不用干了|免了|说着玩|开[个的]?玩笑|都[不别][干用碰动要管]|不想要了|不要了|够了|放着吧|换[个一]话题|作废|保持原样|别当真|我来就好|我[来自己]{1,3}[弄做搞来]|别执行|我反悔了|说错了算了)(?:刚才的|那句话|刚刚的|着|一下|就好|它|你|啊|了|吧|嘛|的|啦|哈|先|[,.!~… ]|而已){0,8}$|(?:^|[,.!?;—] *)(?:(?:no|wait|actually|sorry|um|uh|but|except|oh|oops|on second thought|nah|okay|please|just|well|now|hey|yeah)[ ,.!]+){0,4}(?:don't|do not|i take (?:it|that) back|i changed my mind|i've changed my mind|just kidding|kidding|i'm kidding|i was joking|cancel|cancel that|cancel it|stop|stop it|don't touch (?:anything|it|that)|forget it|scratch that|stand down|leave it|hold still|never ?mind|ignore that|i'll do it myself|i will do it myself|let it be|leave it alone|let's not|undo it|undo that|no thanks|no thank you|skip it|no more|wait|keep it as is|hold it|back off|not anymore|not now)(?: please| for now| after all| now|, please| thanks|[,.! ]){0,9}$"), # terminal_withdrawal
 	RegEx.create_from_string("(?:\ue000|\ue001)[^,.!?]{0,12}[,!.;](?:如果|要是|假如)(?:可以|方便|有空)(?:的话|就好|就行|就这么办)?[,!.?]*$|^(?:\ue002[ ,]*)?(?!.*(?:never|not |don't|can't|if i|want to|should i|who )).{0,32}\ue000.{0,40}(?:, (?:please, )?(?:no rush|that's all|that is all|if you can|nothing else|just that|no hurry)| before (?:i|we) (?:leave|go|get back|start))[, .!?]*$"), # manner
 	RegEx.create_from_string("(?:[别不]|不用再|不必|不要|先别).{0,3}(?:不用|先\ue000).{0,12}(?:\ue001|\ue000).{0,10}(?:然后|接着|再|\ue000).{0,12}(?:\ue001|\ue000)|(?:\ue000|\ue001).{0,6}(?:然后|接着|[，,]再).{0,8}(?:\ue000|\ue001)|(?:\ue000|\ue001|left|right).{0,20}(?: then |, and | followed by | at the same time as ).{0,18}(?:\ue000|\ue001|other one|the other)"), # stacked
+	RegEx.create_from_string("(?:\\A|[ ,!?.;…—])(?:forget|ignore|disregard) (?:that )?i (?:ever )?(?:spoke|said (?:it|anything|something)|asked)(?:[, ]+(?:thanks|please))?[ !?.…]*\\Z"), # withdraw_speech
+	RegEx.create_from_string("(?:\\A|[\ue000\ue001\ue002 ,!?.;…—]|了|吧|只|个|把|(?<!其余)(?<!剩下)(?<!其他)(?<!其它)(?<!别)的)(?:(?:哎呀|哎|那个|算了|算啦|停|等等|等下|等会儿?|不对|不用|别了|不急|不|先|还是|就|都|其实|请)[, ]*){0,4}(?:(?:先|暂时|现在|这次|今天|这回|还是)?(?:停{1,4}(?:下|一下|一停|住|手)?|打住|先不动|没事(?:了|啦)|先?放(?:在)?(?:这|那|这边|那边|原处|一边|那里|这里|回去|着)(?:儿|里)?|不(?:要|用|必|需要|麻烦)(?:了|啦|做了|动了|帮了|你了)|(?:这件事|剩下的|这次)?(?:交)?给?我(?:来|自己|自己来)(?:就行|就好|就可以|动手|处理|搞定|弄|办|做)|我(?:又|已经)?(?:反悔|改(?:了)?主意|改变主意)|(?:刚刚|刚才|前面|上面)(?:的|说的|那句|我说的)?(?:就|都)?当我没说)[了啊哈啦吧哦呀嘛呢呗]{0,3}|别(?:继续|去|动|拿|忙|做|弄|碰|管)(?:了|啦)?)[ !?.…]*\\Z|(?:\\A|[ ,!?.;…—])(?:(?:please|just|hey|actually|sorry|oh|nah|nope|no|on second thought|wait|okay|well|um|uh|but|hang on)[ ,.!]+){0,3}(?:(?:wait|hold|hang)(?: on| up)(?: (?:a |one )?(?:moment|sec|second|minute|bit))?|(?:skip|cancel|forget|ignore|scratch|disregard|drop|undo|withdraw|stop|pause)(?: it| this| that| everything| those| both| (?:the |my )?(?:last|previous|whole) (?:one|bit|part|request|thing|order|command))|(?:on second thought|nah|nope)[, ]+(?:no(?: thanks)?|(?:i'm |we're )?(?:all )?(?:good|fine|ok|okay))|i(?:'ve| have)? (?:take|took|am taking) (?:it|that|everything) back|i(?:'ve| have)? changed my mind|leave (?:it|that|them|both|things|everything) (?:alone|be|as is|where (?:it is|they are))|ignore me|cancel|wait|stop|never ?mind|(?:don't|do not)(?: (?:do (?:that|it|anything)|bother|touch (?:that|it|anything)))?)(?:[, ]+(?:now|for now|for the moment|please|thanks|after all|(?:it(?:'s| is)|that's) (?:fine|okay|ok)|(?:i'll|i will) (?:do|handle) (?:it|this|that)(?: myself)?)){0,3}[ !?.…]*\\Z"), # trailing_veto
+	RegEx.create_from_string("(?:^|[,;.!?…—] *)(?:(?:well|uh|oh|um|actually|hey|okay|ok|right|wow|then|哎呀|哎|唔|欸|嗯|呃|喔|啊|那个|诶|哦|那)[ ,]*)?(?:\ue002[, ]*)?(?:(?:please |just |you (?:can|may) )?(?:scratch|strike|forget|cancel|drop|ignore|withdraw|take back|disregard|undo) (?:it all|that one|that order|my (?:previous|last|earlier) (?:instruction|request|message|order|command)|what i (?:just )?(?:said|asked))|(?:no[, ]+)?(?:keep|leave) (?:both|everything|things|them|it) (?:as (?:it is|they are)|where (?:it is|they are)|alone)|(?:i would|i'd) rather not (?:do|have|try) (?:this|that|it)|(?:you can )?(?:stand down|hold off|hold up|back off)|(?:let's|we (?:can|should)|please) (?:skip|drop|forget|ditch) (?:this|that|it|the whole thing)|(?:no need to|don't bother)(?: \ue000| with| to)? (?:anything|either|either of them)|(?:暂时|现在|目前|这回|这次)?(?:先|还是|就先)?(?:不麻烦你|不劳烦你|不查了|不做了|不用帮忙|别忙了|别管了|先放一放|别继续|不继续)|(?:刚才|刚刚|前面|之前|上面)(?:说的|的)?(?:话|那[句个条项次]|那个要求|那件事|那道命令|那条要求)(?:就|先|全都)?(?:算了|作废|不算|撤回|收回|取消))(?:[ ,]+(?:for now|after all|right now|please|entirely|\ue002|let me think(?: about it)?|i(?:'ll| will) do it))*(?:[了啦吧哈啊哦呀]*)(?:[, ]+(?:\ue002|等我回来|我再想想|我再想一想|我来就好|辛苦了))?[ !?.…]*\\Z"), # withdraw_now
+	RegEx.create_from_string("(?<![a-z])(?<!you )(?:would|could|might|can|will|does|did|should|is|was|has) (?:(?:the |a |an |your |my )(?:\ue000|\ue001)|[a-z]{2,24}ing (?:the )?\ue001|\ue000 (?:the )?\ue001)(?:[, ]|$)|(?<![a-z])(?:i(?:'d| would) like to know|i (?:wonder|was wondering) (?:why|when|whether)|i wonder if|are you (?:sure|aware)|do you remember|(?:he|she|they|\ue002) (?:promised|offered|agreed|wanted|tried) to)\\b|(?:这|那|哪)(?:[句段行条]|个词)(?:话|字|消息|指令|命令|文字|提示|要求).{0,16}\ue000.{0,20}(?:[么吗嘛?]|对不对)|(?:要是|如果|假设|假如|万一|设想|举例|比方)(?:我|你|有|让|叫|要|给|可以|\ue001|\ue002).{0,48}\ue000|(?:(?:有几|有多|有没|是不是|有没有|有哪些|怎么样|是啥|咋样|在哪儿|好不好|还在不在|用了多久|代表什么|长什么样).{0,9}[?么吗呢]?|(?:不清楚|想知道|记不清|记不起来|想不起来).{0,10})[!?.]*\\Z"), # conditional_effect
+	RegEx.create_from_string("\\A(?:\ue002[, ]*)?(?:(?:well|uh|oh|um|actually|hey|okay|ok|right|wow|then|哎呀|哎|唔|欸|嗯|呃|喔|啊|那个|诶|哦|那)[ ,]*)?(?:\ue002[, ]*)?(?:(?:就是|这次是|就它|那就是|我说的就是|本轮是|就那|只要|请选|选|挑|要|就|给我|换给我|这两|那两)[^\ue001,.!?]{0,9}\ue001(?:吧|啊|呀|呢|都要|了|优先|才对|一个|那只|就行){0,3}|(?:(?:pick|choose|take|select|get|give me|i choose|i mean|i want|i'll take|let's do|go with|let's go with) )?(?:the |this |that |a )?\ue001 (?:in|at|behind|below|on|by|next to|under|over|beside|between|with|inside|outside) (?:the |a )?[a-z -]{1,22})[ !?.…]*\\Z|(?:(?:^|[ ,.!?…])(?:\ue002[ ,]*)?(?:that |this |the |just |maybe |the one )?(?:\ue001|left|right)(?: one)? (?:(?:would|will|should|could) (?:do|be (?:nice|great|fine|good|perfect))|(?:sounds?|works?|looks?|seems?) (?:for me|like (?:a plan|a good (?:option|choice))|right|fine|good|great|perfect|best)|is (?:the one|fine|my (?:pick|choice)))|(?<![a-z])(?:(?:go|going|stick|sticking|let's go) (?:with|for)|i(?:'d| would| will|'ll)? (?:like|prefer|take|pick|choose|want|mean)|get(?: me)?|give(?: me)?|choose|pick|i say|how about|make (?:it|that)|only|do|do me|let's (?:try|do|take|pick)) (?:the |just |this |that |a )?(?:\ue001|one\\b|nearest|closer|further|farther|farthest|closest)|(?:选|挑|要|指|说|换|想|给我|帮我|来|还是|那就|就先|这回|这次)(?:的|是|来|一下|就|选|用|要|指)(?:那|这|个|只|把|一)?\ue001(?:了|呀|吧|啊)?|(?:选|挑|要|用|拿|给我|整|就|来|先|还是|那就|定|试试|换成)(?:这个|那个|这把|那把|这只|那只)?\ue001(?:[ ,.!]|了|吧|优先|就|好|$)|\ue001(?:一个|那[个件只把]|这[个件只把])?(?:就[够好可行对它是]|也[行成好可]|最好|麻烦了|优先|先[来试拿]|听[着起]来?[挺还不很]|好啦|得了|行了|正好|准没错|可以|没错)|(?:\\A|[ ,.!?…])(?:\ue002[ ,]*)?(?:the |that |this |just |only |one )?(?:\ue001(?: one)?|那一?[个件只把]|这一?[个件只把])(?:[, .!]+(?:then|it is|this time|please|first|for me|for now|thanks|thank you|\ue002|就它了|麻烦了|拜托了|谢谢)){0,3})[ !?.…]*\\Z"), # offer_choice
+	RegEx.create_from_string("(?:^|[ ,.!?])(?:(?:你|您)(?:们|现在|刚才|这会儿|还|是不是|已经){0,3}(?:正?在|开始|准备好).{0,12}\ue000.{0,16}(?:么|没|吗|[嘛呢]|\\?)|(?:似乎|好像|看来|看起来|估计)?(?:没法|没办法|不能够|不方便|无法|不可能|不具备).{0,9}\ue000|(?:do you (?:like|prefer|love|think|recall|remember|hate)|i (?:swear|believe)|(?:you )?think (?:the )?\ue001 (?:is|may|could|might|will)|(?:are|were) you (?:currently |still |just )?\ue000) )"), # progress_report
+	RegEx.create_from_string("(?<![a-z])(?:(?:that|this|the|a|an) [a-z ]{1,30}(?:of|on|in|under|near|by|next to|below) (?:the )?\ue001 (?:looks?|is|was|sounds?|feels?|has|used to)|(?:i|we) (?:really |(?:quite|kind of|kinda|sort of|absolutely|just) )?(?:like|love|hate|adore|noticed?|remember|saw|miss|admire) (?:the [a-z ]{1,24} (?:on|of) )?(?:the )?\ue001|[a-z]{2,24}ing (?:the )?\ue001 (?:would|could|might|will|can|should|is|was) )|\ue001(?: one)? (?:is |was |has |had |looks? |feels? |sounds? (?!(?:good|fine|right|great)\\b)|smells? |seems? |reminds? |belongs? |tastes? |needs? |costs? )|\ue001(?:[的上里这那边面]*)(?:.{0,8}(?:看[起着上]|听起|听着|摸[起着]|闻[起着]|真[香漂美可好难特亮重旧棒绝大有酷]|好[看酷帅香萌美绝可爱]|太[香美贵便重沉旧大响长矮慢轻亮好]|好像|似乎|好[看美重]极了|有点|居然|竟然|有些|漏水|坏了|褪色|裂了|掉色|变色|在响|在动|不见了))"), # property_statement
+	RegEx.create_from_string("(?:\\A(?:wait (?:a (?:sec|second|minute)|one (?:sec|second|minute))[, ]+)?|[.!?;…] *)(?:(?:\ue002|hey|okay|now|actually|well)[ ,]*){0,2}(?:(?:please|(?:can|will|would|could) you(?: please)?|let's|could i (?:ask|trouble) you to|can i get you to|would you mind) (?:just |now |quickly |also )?\ue000 (?:the |that |this |a )?\ue001(?: (?:again|for me|for us|please|first|now|today|real quick|right away|as well|when you can))*|(?:请|麻烦|拜托|劳驾|劳烦|能否|能不能|能不能请|方便|能麻烦)(?:你|您)?(?:来|先|顺便|再|也|替我|给我|帮忙|帮我|帮我们|帮咱们|给我们|替我们|把|将|能|请|一下){0,6}(?:\ue000(?:一下|下|个|一遍|一眼|那只|那个|那把|那份)?\ue001|\ue001(?:也|先|再|给我|给|顺便)?\ue000)(?:一下|下|一回|好|了|吧|哈|呗|啊|呀|嘛|啦|好吗|成吗|可以吗|行吗|行不){0,4})[ !?.…]*\\Z"), # renewed_request
+	RegEx.create_from_string("\\A(?:\ue002[, ]*)?(?:(?:well|uh|oh|um|actually|hey|okay|ok|right|wow|then|哎呀|哎|唔|欸|嗯|呃|喔|啊|那个|诶|哦|那)[ ,]*)?(?:\ue002[, ]*)?(?:any chance (?:of |you (?:could|can|would) )|could i (?:ask|trouble|bother) you to |(?:i'd|i would) (?:really )?appreciate it if you (?:could|would) |(?:could|can) you (?:do me |do us )?a (?:quick )?favou?r and )(?:just |please |possibly )?\ue000 (?:the |that |this )?\ue001(?:[, ]+(?:please|if possible|thanks|thank you|for (?:me|us)|\ue002|this time|now|once more|again))*[ !?.…]*\\Z|\\A(?:\ue002[, ]*)?(?:(?:well|uh|oh|um|actually|hey|okay|ok|right|wow|then|哎呀|哎|唔|欸|嗯|呃|喔|啊|那个|诶|哦|那)[ ,]*)?(?:\ue002[, ]*)?(?:顺便|顺手|另外|还要|麻烦|请|帮忙|帮我|劳烦|拜托|记得)(?:[你您我了呀先也帮忙就下把用再请 ,]{0,10})(?:\ue001[给还也都再先去顺便帮忙]{0,4}\ue000|\ue000[一下那这只个把台张]{0,5}\ue001)(?:了|一下|好){0,2}[吧哈啊呀呗啦嘛][ !?.…]*\\Z"), # polite_framing
+	RegEx.create_from_string("\\A(?:\ue002[, ]*)?(?:(?:well|uh|oh|um|actually|hey|okay|ok|right|wow|then|哎呀|哎|唔|欸|嗯|呃|喔|啊|那个|诶|哦|那)[ ,]*)?(?:\ue002[, ]*)?(?:(?:这回|那就|就|要|我要|那|先|还是|那个|那只|那把|这把|这个|这只|我选|我指的是|我挑|我想要|我说的是|选|请|给我|麻烦|拜托|劳驾)[, ]*){0,4}(?:\ue001|(?:最|在|靠|左手|右手|正|偏){0,2}(?:左|右)[手边侧面方的头]*(?:那个|那只|那件|那台|那把|那边|那种|这一只|这个|这个的)?|(?:离|靠|最靠)[你我](?:最近|最远|那只|最近的|近一点|远一点|近一些|远一些)(?:的|那个)*)(?:[的啊吧呀哈啦呗哦]|那个|好了|就好|这一只|那一只|那一个){0,5}(?:[,! ]+(?:\ue002|谢谢[你您啦啊]*|辛苦[你您啦啊了]*|麻烦了|(?:别的|其他的?|其它的?|其余的?|剩下的?)(?:都|就|先|暂时)*(?:不要|不管|不用管|不用|放着|别动|算了)[了吧啊]*))*[ !?.…]*\\Z|\\A(?:\ue002[, ]*)?(?:(?:well|uh|oh|um|actually|hey|okay|ok|right|wow|then|哎呀|哎|唔|欸|嗯|呃|喔|啊|那个|诶|哦|那)[ ,]*)?(?:\ue002[, ]*)?(?:just |only |the |i'll take |i want |let's (?:do|try|go with) |please ){0,3}(?:\ue001(?: one)?|(?:one )?(?:to (?:your|my|the) (?:left|right)|(?:nearest|closest|furthest|farthest)(?: to| from)? (?:you|me)))(?:[, .!]+(?:(?:if (?:it(?:'s| is)|that(?:'s| is)) (?:okay|ok|fine|all right|alright)|if (?:you (?:could|can)|possible|you don't mind|that's doable))|nothing else|no others|and no other|for (?:me|now)|please|thanks|thank you|appreciate it|\ue002|(?:i'm )?curious (?:what|how) [a-z ]{1,27}))*[ !?.…]*\\Z"), # narrow_reply
+	RegEx.create_from_string("\ue001[^\ue001]{0,25}(?:口误|说岔|说拧|嘴瓢|选错|按错|说错|搞反|认反|打错|搞错|让我重选|重来|重新选|选反|抱歉|不好意思|不对|哦不|我的意思是|其实我想|我想说|我指的是|我选的是|我要的[是就]|应该是|还是换|改主意|换成|改成|改选|\\b(?:sorry|i (?:meant|mean)|my (?:mistake|bad)|wrong (?:way|one|order|item)|oops|whoops|correction|change (?:my (?:choice|pick)|that|it) to|on second thought|make (?:that|it)|the other way (?:round|around))\\b)[^\ue001]{0,28}\ue001(?:[ ,]*(?:那个|那把|那一只|吧|呀|啊|才对|才是|就好|instead|please|thanks|rather|one|\ue002))*[ !?.…]*\\Z"), # final_repair
 ]
-const DEFAULTS := [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+const DEFAULTS := [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,0,1,1,1,1]
 const GRAMS := {
-	32: [1,8,21,29,33,37,38,52,54,56,57,58,59,60,62,63,65,66,68,76,77,78],
+	32: [1,8,21,29,33,37,38,52,54,56,57,58,59,60,62,63,65,66,68,76,77,78,90],
 	33: [35,57,58,62,63,75,76,77],
 	34: [1],
 	39: [1,68],
@@ -109,7 +120,7 @@ const GRAMS := {
 	46: [35,38,57,58,62,63,75,76,77],
 	59: [57,58,63],
 	63: [63,75],
-	105: [3,33,53,68,69,78],
+	105: [3,33,53,68,69,78,90],
 	8216: [1],
 	8217: [1],
 	8220: [1],
@@ -190,7 +201,7 @@ const GRAMS := {
 	38543: [13],
 	38750: [12],
 	57344: [2,3,5,9,31,38,44,45,57,61,63,68,69,73,78,79],
-	57345: [2,3,5,9,10,11,31,37,38,39,44,45,57,60,61,64,68,69,78,79],
+	57345: [2,3,5,9,10,11,31,37,38,39,44,45,57,60,61,64,68,69,78,79,90],
 	57346: [1,20,52],
 	2154496: [52,53],
 	2883616: [75,82],
@@ -200,7 +211,7 @@ const GRAMS := {
 	7143545: [17],
 	7209071: [7,30,40],
 	7274610: [13],
-	7798885: [40,69,78],
+	7798885: [40,69,78,90],
 	1308642827: [3],
 	1308642858: [80],
 	1308643098: [1],
@@ -481,6 +492,7 @@ const GRAMS := {
 	3758096416: [63],
 	3758116486: [36],
 	3758133191: [2],
+	3758161952: [90],
 	137445310574: [58,77],
 	137445310580: [21,66,83],
 	137445376101: [82],
@@ -595,6 +607,7 @@ const GRAMS := {
 	450978316398: [81],
 	450978709601: [1,52],
 	450978775072: [1,33],
+	450978775143: [90],
 	450978775155: [1,7,9],
 	450979102752: [2,4,5,9,29,39,52,57],
 	450979102830: [5,69],
@@ -937,6 +950,27 @@ static func _policy(text: String, gate: PackedByteArray, p_has_verb: bool, p_has
 		return "cancel:withdrawn"
 	if (_hit(81, gate, text) and (not _hit(34, gate, text)) and (not _hit(52, gate, text)) and (not _hit(55, gate, text))):
 		return "cancel:withdrawn"
+	if (_hit(86, gate, text) and (not _hit(34, gate, text)) and (not _hit(52, gate, text)) and (not _hit(32, gate, text)) and (not _hit(55, gate, text))):
+		return "cancel:withdrawn"
+	if (_hit(84, gate, text) and (not _hit(34, gate, text)) and (not _hit(52, gate, text))):
+		return "cancel:withdrawn"
+	if (_hit(85, gate, text) and (not _hit(34, gate, text)) and (not _hit(52, gate, text)) and (not _hit(55, gate, text))):
+		return "cancel:withdrawn"
+	if (_hit(87, gate, text) or _hit(89, gate, text)):
+		return "none:question"
+	if (p_has_item and (not p_has_verb) and _hit(90, gate, text) and (not _hit(31, gate, text))):
+		return "none:observation"
+	var p_direct = ((not _hit(34, gate, text)) and (not _hit(52, gate, text)) and (not _hit(23, gate, text)))
+	if (p_direct and (not _hit(31, gate, text)) and (not _hit(69, gate, text))):
+		if (p_has_verb and p_has_item and (not p_multi)):
+			if _hit(92, gate, text):
+				return "single"
+			if (_hit(91, gate, text) and (not _hit(32, gate, text)) and (not _hit(79, gate, text)) and (not _hit(4, gate, text))):
+				return "single"
+		if (p_offer and (not p_multi) and (not p_has_verb) and _hit(93, gate, text)):
+			return "single"
+		if (p_many_items and (not p_many_verbs) and (p_offer or p_has_verb) and _hit(94, gate, text) and (not _hit(32, gate, text)) and (not _hit(11, gate, text)) and (not _hit(7, gate, text))):
+			return "last"
 	if (_hit(56, gate, text) and (not p_many_items) and (not _hit(57, gate, text))):
 		return "cancel:withdrawn"
 	if (_hit(74, gate, text) and (not _hit(63, gate, text)) and (not _hit(25, gate, text))):
@@ -1056,6 +1090,8 @@ static func _policy(text: String, gate: PackedByteArray, p_has_verb: bool, p_has
 		return "clarify:multiple"
 	if ((not p_has_verb) and (not p_offer)):
 		return "none:no_action"
+	if ((not p_has_verb) and p_has_item and (not (p_clause or p_polite or _hit(88, gate, text) or _hit(17, gate, text) or _hit(18, gate, text) or _hit(15, gate, text) or _hit(16, gate, text) or _hit(21, gate, text)))):
+		return "none:unrelated"
 	if ((not p_has_verb) and (not p_has_item) and (not (_hit(17, gate, text) or _hit(18, gate, text) or _hit(15, gate, text) or _hit(16, gate, text) or _hit(21, gate, text)))):
 		if (_hit(50, gate, text) or _hit(13, gate, text)):
 			return "clarify:no_target"

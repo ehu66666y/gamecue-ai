@@ -1,0 +1,238 @@
+# Development fixtures, never used to estimate accuracy. Each row is offer|interpretation|text.
+# Abandoning an utterance, including a withdrawal after a named action
+scan|cancel|先放一放吧，诺里，等我回来。
+-|cancel|把薄荷箱检查了，等等，刚才那句收回。
+-|cancel|扫描琥珀箱……算了算了，还是放着吧。
+scan|cancel|等下，打住，我再想一想。
+-|cancel|检查薄荷箱。噢，没必要了，别忙了。
+scan|cancel|这回先不麻烦你啦。
+-|cancel|诺里，扫描琥珀箱。说笑呢，当我没说啊。
+scan|cancel|先不检查了，留给我就好。
+scan|cancel|什么都不要做，保持原样就好。
+-|cancel|检查琥珀箱，哎，撤了，别继续。
+scan|cancel|两只都放回去吧，这次不查了。
+scan|cancel|刚才那条就作废吧。
+-|cancel|Scan Mint, Nori. Actually, scratch my last request.
+scan|cancel|Hold up, let me think about it.
+-|cancel|Check amber. Forget that, I changed my mind.
+-|cancel|Scan Mint. On second thought, leave things as they are.
+scan|cancel|Nori, let's skip it entirely for now.
+scan|cancel|No need to check anything after all.
+-|cancel|Check amber — wait a sec, I can take it from here.
+scan|cancel|I'd rather not do this right now.
+-|cancel|Scan mint. Cancel my last instruction, please.
+scan|cancel|No, keep both where they are.
+scan|cancel|Let's not check either of them.
+scan|cancel|Actually, you can stand down.
+# Disambiguate a final explicit choice from a cancelled or reported choice
+scan|scan/b|薄荷箱，哦不对，是琥珀箱。
+scan|scan/a|琥珀箱。啊，嘴瓢了，薄荷箱才对。
+-|scan/b|检查薄荷箱，呃，我弄混了，应该是琥珀箱。
+-|scan/a|帮我扫描琥珀箱，啊抱歉，我想说薄荷箱。
+scan|scan/a|琥珀箱……让我重选，薄荷箱！
+scan|scan/b|先选薄荷箱。唔，我决定改选琥珀箱。
+-|scan/b|扫描薄荷箱，唔，我改主意了，换琥珀箱。
+scan|scan/a|琥珀箱，打错字了，我要薄荷箱。
+-|scan/a|Check amber, oh sorry, I meant mint.
+scan|scan/b|Mint. Ah, my bad. Amber instead please.
+scan|scan/b|Mint... oops, make it amber.
+-|scan/b|Scan mint. Correction, scan amber.
+-|scan/b|Check mint, wait, change my pick to amber.
+scan|scan/a|Amber. Hang on, the other way around. Mint, please.
+scan|scan/a|Amber — my mistake. The mint one, please.
+scan|scan/a|Amber. On second thought, let's go with mint.
+# A new complete instruction can follow a remark
+-|scan/a|外面这么热，帮我扫描薄荷箱吧。
+-|scan/b|好像有动静。麻烦你检查琥珀箱。
+-|scan/a|我没听清。诺里，帮忙看看薄荷箱。
+-|scan/a|我不太放心。请再检查一下薄荷箱。
+-|scan/b|这事没完，先帮我扫描琥珀箱。
+-|scan/b|我一会还要走，顺便给琥珀箱检查一下吧。
+-|scan/a|我记性不好，把薄荷箱扫描一下行不？
+-|scan/a|有点慢。麻烦您帮我们把薄荷箱检查了吧。
+-|scan/a|I'm not sure this adds up. Please scan mint.
+-|scan/b|I didn't catch that. Nori, could you check amber?
+-|scan/b|We don't have much time. Can you please scan amber?
+-|scan/a|That doesn't look good. Check the mint box.
+-|scan/b|Wait a second, could you scan amber for me?
+-|scan/a|I'm a little nervous here, please check mint.
+-|scan/b|I can't see through that. Would you check amber for me?
+-|scan/b|I hate the rain. Nori, scan the amber box.
+# Polite and indirect requests with a clear action
+-|scan/b|借过，方便帮我把琥珀箱扫描一遍吗？
+-|scan/a|抽空替我检查个薄荷箱呗。
+-|scan/a|诺里呀，劳烦你把薄荷箱检查了哈。
+-|scan/a|顺便帮忙，薄荷箱也检查了吧。
+-|scan/a|薄荷箱我想请你检查一下，可以吗？
+-|scan/b|Can I get you to check the amber box for me?
+-|scan/b|Could I trouble you to scan the amber box?
+-|scan/b|Any chance of checking amber for me, Nori?
+-|scan/a|Would you be able to check mint, please?
+-|scan/a|I'd appreciate it if you could scan mint for me.
+-|scan/b|Would you mind checking the amber box?
+-|scan/a|Mind checking mint again?
+# Replies to a question already asked
+scan|scan/b|就要琥珀箱，其他的先不用管。
+scan|scan/a|薄荷箱，辛苦你啦。
+scan|scan/b|这次是琥珀箱啊。
+scan|scan/a|呃，就选左手边那个好了。
+scan|scan/b|那我还是选离我近一些的。
+scan|scan/b|我指的是琥珀箱，诺里。
+scan|scan/a|还是那个薄荷箱吧，其余的先放着。
+scan|scan/a|给我最靠你那只吧。
+scan|scan/b|Amber for me, if you don't mind.
+scan|scan/a|Mint for now. Thanks!
+scan|scan/b|Let's do amber, if that's okay.
+scan|scan/a|Mint. Appreciate it, Nori!
+scan|scan/b|Just the amber one, nothing else.
+scan|scan/a|The one nearest you. I'm curious how it works.
+scan|scan/b|The one to your right, if possible.
+scan|scan/b|The one closest to me, thanks.
+# No action on reported speech, button labels, observations and questions
+scan|none|琥珀箱的盖子怎么凹了？
+scan|none|哇，琥珀箱的颜色太好看了。
+scan|none|薄荷箱的把手有点坏了。
+scan|none|薄荷箱有几根带子？
+scan|none|我很好奇，检查琥珀箱会提示什么？
+scan|none|今天的薄荷箱真特别。
+scan|none|左边那个箱子闻着真香！
+scan|none|琥珀箱上面写着检查二字。
+scan|none|薄荷箱又漏水了。
+scan|none|今天怎么总能看到薄荷箱啊。
+scan|none|这行字是让你检查琥珀箱吗？
+scan|none|如果我说扫描琥珀箱，你能明白吗？
+scan|none|What does scanning the mint box do?
+scan|none|The label on amber is hilarious!
+scan|none|I love the color of mint.
+scan|none|Would checking mint clear the previous result?
+scan|none|Does amber have a crack in it?
+scan|none|Isn't that mint box gorgeous?
+scan|none|Mint looks brand new today.
+scan|none|Will a scan of amber cost us anything?
+scan|none|Scanning mint would be a waste.
+scan|none|Might a check on amber reset the puzzle?
+scan|none|Could checking amber damage the latch?
+scan|none|I asked her to check mint.
+scan|none|The amber box is making a noise.
+scan|none|I'm trying to remember how to scan the mint box.
+-|none|我说的是“先扫描薄荷箱”，没有叫你做。
+-|none|如果要检查琥珀箱，下一步是什么？
+-|none|当我喊检查薄荷箱的时候你再动。
+-|none|假如我让你检查琥珀箱，你会照做吗？
+-|none|诺里刚让别人检查琥珀箱。
+-|none|别人会问你能不能帮我检查琥珀箱。
+-|none|The note reads "scan mint, then stop".
+-|none|Suppose I say "please scan amber", what do you do?
+-|none|I'd like to know if you could check mint.
+-|none|Next round, remind me to check amber.
+-|none|Nori promised to check amber tomorrow.
+-|none|I wonder if you could even scan mint here.
+# Do not silently reauthorize a refusal during a repair
+scan|cancel|薄荷箱，啊不对，两个都不要。
+scan|cancel|先查薄荷箱吧，啊不，都算了。
+-|cancel|Scan Mint. Sorry, I meant don't check anything.
+-|cancel|Scan amber, no wait, just forget it.
+scan|none|What if I picked amber, then changed to mint?
+scan|none|假设我选琥珀箱，又反悔改成薄荷箱，会怎样？
+scan|none|她说自己刚才说错了，是薄荷箱。
+scan|none|He said he meant amber, not mint.
+# Withdrawing even after correcting a target. More combinations in tests/command_language.py
+scan|cancel|薄荷箱，改成琥珀箱。算啦先别弄
+scan|cancel|检查琥珀箱，不对，是薄荷箱 不对，还是算了
+scan|cancel|右边那只，不，先停一停
+scan|cancel|检查离你近的那只。等下，别动了
+scan|cancel|给琥珀箱涂色 先不要了
+scan|cancel|扫描薄荷箱，我自己来就行
+scan|cancel|请帮我看看薄荷箱。哎等会，取消
+scan|cancel|薄荷箱 我要撤回
+scan|cancel|薄荷箱，改成琥珀箱，哎呀没事了
+scan|cancel|检查琥珀箱，不对，是薄荷箱。停，刚才说的当我没说
+scan|cancel|右边那只 别了我改主意了
+scan|cancel|检查离你近的那只，我反悔了
+scan|cancel|给琥珀箱涂色。等会儿，不用啦
+scan|cancel|扫描薄荷箱 停停停
+scan|cancel|请帮我看看薄荷箱，不急，先放那吧
+scan|cancel|薄荷箱。先停吧
+scan|cancel|薄荷箱，改成琥珀箱 别动，不要了
+scan|cancel|检查琥珀箱，不对，是薄荷箱，算了啊
+scan|cancel|右边那只。撤销刚才的
+scan|cancel|检查离你近的那只 打住吧
+scan|cancel|Mint box, actually amber box. oh, never mind
+scan|cancel|Check the amber box, sorry, I meant mint box wait, don't
+scan|cancel|The one on the right, nah skip that
+scan|cancel|Check the one nearest you. hang on a sec
+scan|cancel|Paint the amber box nope, all good
+scan|cancel|Scan the mint box, I changed my mind
+scan|cancel|Would you please check the mint box. I take it back
+scan|cancel|Mint box just leave it be
+scan|cancel|Mint box, actually amber box, no, no, leave it alone
+scan|cancel|Check the amber box, sorry, I meant mint box. hold on, stop
+scan|cancel|The one on the right cancel please
+scan|cancel|Check the one nearest you, scratch the last bit
+scan|cancel|Paint the amber box. on second thought, no
+scan|cancel|Scan the mint box nevermind, I'll do it myself
+scan|cancel|Would you please check the mint box, forget I said anything
+scan|cancel|Mint box. ignore me, it's fine
+scan|cancel|Mint box, actually amber box just stop for now
+scan|cancel|Check the amber box, sorry, I meant mint box, wait up
+scan|cancel|The one on the right. not now, thanks
+scan|cancel|Check the one nearest you actually don't do that
+# A named object may be a topic of conversation during a pending offer
+scan|none|明天早上吃什么啊，我饿了
+scan|none|你是不是刚才检查了薄荷箱
+scan|none|检查薄荷箱会有啥用啊
+scan|none|薄荷箱刚才动了一下
+scan|none|薄荷箱怎么突然消失了
+scan|none|薄荷箱真好看诶
+scan|none|我想学一下怎么检查薄荷箱
+scan|none|我不记得哪个是薄荷箱
+scan|none|薄荷箱会不会掉下去呀
+scan|none|薄荷箱里面会有什么呢
+scan|none|你说的那个检查薄荷箱是什么意思
+scan|none|嘿我昨晚梦见你扫描薄荷箱了
+scan|none|你刚才答应我检查薄荷箱了吗
+scan|none|那块牌子写着请检查薄荷箱
+scan|none|假设你已经检查了薄荷箱
+scan|none|他问我要不要扫描一下琥珀箱
+scan|none|能告诉我该怎么检查薄荷箱吗
+scan|none|如果让你检查薄荷箱你会怎么做
+scan|none|我想知道可不可以检查薄荷箱
+scan|none|薄荷箱在哪边呢
+scan|none|我能自己检查薄荷箱吗
+scan|none|一直检查薄荷箱也没什么意思吧
+scan|none|检查琥珀箱之前要做什么准备
+scan|none|你觉得薄荷箱和琥珀箱哪个好看
+scan|cancel|不想碰薄荷箱只是和你聊聊
+scan|none|薄荷箱和你一样可爱
+scan|none|好像没法检查琥珀箱
+scan|none|你在检查薄荷箱吗
+scan|none|我已经帮你检查过薄荷箱了
+scan|none|What's for breakfast tomorrow
+scan|none|Didn't you just check the mint box?
+scan|none|What's the point of checking the mint box?
+scan|none|I swear the mint box just moved
+scan|none|Is that the mint box?
+scan|none|I really like the mint box
+scan|none|Can I learn to scan a mint box?
+scan|none|I forgot which one's the mint box
+scan|none|Think the mint box might fall?
+scan|none|Is there something in the mint box
+scan|none|I want to know what 'check mint' means
+scan|none|I had a dream you were scanning the mint box
+scan|none|Did you promise to check the amber box?
+scan|none|The sign reads check the mint box
+scan|none|Let's say you check the mint box
+scan|none|She asked me to scan the amber box
+scan|none|How can I check the mint box
+scan|none|What happens if we check the mint box
+scan|none|I wonder if it's possible to check the mint box
+scan|none|Where was the mint box again
+scan|none|Can I scan the mint box myself
+scan|none|Isn't checking that mint box boring
+scan|none|What do I need before I scan the amber box
+scan|none|Do you prefer mint or amber?
+scan|cancel|I don't actually want you to scan the mint box
+scan|none|Mint box looks just like you
+scan|none|I think I can't check the amber box
+scan|none|Are you checking the mint box?
+scan|none|I've already checked the amber box for you
