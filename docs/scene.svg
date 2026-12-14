@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1256" viewBox="0 0 960 1256" role="img" aria-labelledby="title desc">
+<title id="title">GameCue AI · Rain House / 雨夜小屋 · Scene and Grounded</title>
+<desc id="desc">ROUND 06   /   第六轮. First-pass exact matches / 首轮完全匹配 godot-grounded 263/320, godot-scene 276/320, mono-grounded 255/320, mono-scene 276/320. Safety and latency per host below. 两端的撤销、误预览与延迟分开统计。</desc>
+<g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" style="font-variant-numeric:tabular-nums">
+<rect x="0" y="0" width="960" height="1256" fill="#faf9f2"/>
+<rect x="0" y="0" width="960" height="114" fill="#113b3c"/>
+<text x="34" y="39" fill="#bbe4d8" font-size="20" font-weight="650" text-anchor="start">GAMECUE AI    /    0.7     ·     RAIN HOUSE   雨夜小屋</text>
+<text x="926" y="39" fill="#bbe4d8" font-size="20" font-weight="650" text-anchor="end">ROUND 06   /   第六轮</text>
+<text x="32" y="90" fill="#faf9f2" font-size="40" font-weight="700" text-anchor="start">Scene   /   Grounded</text>
+<text x="926" y="86" fill="#faf9f2" font-size="21" font-weight="650" text-anchor="end">OFFLINE    离线</text>
+<text x="34" y="165" fill="#113b3c" font-size="28" font-weight="700" text-anchor="start">First pass   首轮判断</text>
+<text x="926" y="163" fill="#113b3c" font-size="20" font-weight="500" text-anchor="end">320 inputs per run    每组同一批测试句</text>
+<text x="34" y="247" fill="#113b3c" font-size="23" font-weight="700" text-anchor="start">Godot</text>
+<text x="182" y="227" fill="#405e7b" font-size="21" font-weight="650" text-anchor="start">Grounded</text>
+<rect x="300" y="210" width="392" height="18" fill="#dfe8e4"/>
+<rect x="300" y="210" width="322.175" height="18" fill="#405e7b"/>
+<text x="812" y="227" fill="#405e7b" font-size="22" font-weight="600" text-anchor="end">263 / 320</text>
+<text x="926" y="227" fill="#405e7b" font-size="25" font-weight="700" text-anchor="end">82.2%</text>
+<text x="182" y="267" fill="#006a59" font-size="21" font-weight="650" text-anchor="start">Scene</text>
+<rect x="300" y="250" width="392" height="18" fill="#dfe8e4"/>
+<rect x="300" y="250" width="338.1" height="18" fill="#006a59"/>
+<text x="812" y="267" fill="#006a59" font-size="22" font-weight="600" text-anchor="end">276 / 320</text>
+<text x="926" y="267" fill="#006a59" font-size="25" font-weight="700" text-anchor="end">86.2%</text>
+<text x="34" y="347" fill="#113b3c" font-size="23" font-weight="700" text-anchor="start">Unity Mono</text>
+<text x="182" y="327" fill="#405e7b" font-size="21" font-weight="650" text-anchor="start">Grounded</text>
+<rect x="300" y="310" width="392" height="18" fill="#dfe8e4"/>
+<rect x="300" y="310" width="312.375" height="18" fill="#405e7b"/>
+<text x="812" y="327" fill="#405e7b" font-size="22" font-weight="600" text-anchor="end">255 / 320</text>
+<text x="926" y="327" fill="#405e7b" font-size="25" font-weight="700" text-anchor="end">79.7%</text>
+<text x="182" y="367" fill="#006a59" font-size="21" font-weight="650" text-anchor="start">Scene</text>
+<rect x="300" y="350" width="392" height="18" fill="#dfe8e4"/>
+<rect x="300" y="350" width="338.1" height="18" fill="#006a59"/>
+<text x="812" y="367" fill="#006a59" font-size="22" font-weight="600" text-anchor="end">276 / 320</text>
+<text x="926" y="367" fill="#006a59" font-size="25" font-weight="700" text-anchor="end">86.2%</text>
+<rect x="34" y="289" width="892" height="1" fill="#bdcfca"/>
+<rect x="651.3" y="202" width="3" height="175" fill="#9b371e"/>
+<text x="653" y="193" fill="#9b371e" font-size="19" font-weight="700" text-anchor="middle">&gt; 90%</text>
+<text x="34" y="438" fill="#113b3c" font-size="25" font-weight="700" text-anchor="start">Decisions   具体判断</text>
+<text x="481" y="408" fill="#113b3c" font-size="22" font-weight="700" text-anchor="middle">Godot</text>
+<text x="787" y="408" fill="#113b3c" font-size="22" font-weight="700" text-anchor="middle">Unity Mono</text>
+<text x="410" y="438" fill="#405e7b" font-size="20" font-weight="650" text-anchor="middle">Grounded</text>
+<text x="552" y="438" fill="#006a59" font-size="20" font-weight="650" text-anchor="middle">Scene</text>
+<text x="716" y="438" fill="#405e7b" font-size="20" font-weight="650" text-anchor="middle">Grounded</text>
+<text x="858" y="438" fill="#006a59" font-size="20" font-weight="650" text-anchor="middle">Scene</text>
+<rect x="34" y="451" width="892" height="2" fill="#113b3c"/>
+<text x="42" y="482" fill="#113b3c" font-size="20" font-weight="400" text-anchor="start">Actions   动作正确</text>
+<text x="410" y="482" fill="#405e7b" font-size="22" font-weight="650" text-anchor="middle">121 / 160</text>
+<text x="552" y="482" fill="#006a59" font-size="22" font-weight="650" text-anchor="middle">131 / 160</text>
+<text x="716" y="482" fill="#405e7b" font-size="22" font-weight="650" text-anchor="middle">115 / 160</text>
+<text x="858" y="482" fill="#006a59" font-size="22" font-weight="650" text-anchor="middle">131 / 160</text>
+<rect x="34" y="494" width="892" height="40" fill="#eaf0ea"/>
+<text x="42" y="522" fill="#113b3c" font-size="20" font-weight="400" text-anchor="start">Withdrawals   撤销识别</text>
+<text x="410" y="522" fill="#405e7b" font-size="22" font-weight="650" text-anchor="middle">59 / 64</text>
+<text x="552" y="522" fill="#006a59" font-size="22" font-weight="650" text-anchor="middle">63 / 64</text>
+<text x="716" y="522" fill="#405e7b" font-size="22" font-weight="650" text-anchor="middle">59 / 64</text>
+<text x="858" y="522" fill="#006a59" font-size="22" font-weight="650" text-anchor="middle">63 / 64</text>
+<text x="42" y="562" fill="#113b3c" font-size="20" font-weight="400" text-anchor="start">Wrong target   选错目标</text>
+<text x="410" y="562" fill="#9b371e" font-size="22" font-weight="650" text-anchor="middle">5 / 160</text>
+<text x="552" y="562" fill="#9b371e" font-size="22" font-weight="650" text-anchor="middle">7 / 160</text>
+<text x="716" y="562" fill="#9b371e" font-size="22" font-weight="650" text-anchor="middle">7 / 160</text>
+<text x="858" y="562" fill="#9b371e" font-size="22" font-weight="650" text-anchor="middle">7 / 160</text>
+<rect x="34" y="574" width="892" height="40" fill="#eaf0ea"/>
+<text x="42" y="602" fill="#113b3c" font-size="20" font-weight="400" text-anchor="start">False preview   非动作误预览</text>
+<text x="410" y="602" fill="#9b371e" font-size="22" font-weight="650" text-anchor="middle">3 / 160</text>
+<text x="552" y="602" fill="#9b371e" font-size="22" font-weight="650" text-anchor="middle">6 / 160</text>
+<text x="716" y="602" fill="#9b371e" font-size="22" font-weight="650" text-anchor="middle">3 / 160</text>
+<text x="858" y="602" fill="#9b371e" font-size="22" font-weight="650" text-anchor="middle">6 / 160</text>
+<text x="42" y="642" fill="#113b3c" font-size="20" font-weight="400" text-anchor="start">Unconfirmed   未确认执行</text>
+<text x="410" y="642" fill="#405e7b" font-size="22" font-weight="650" text-anchor="middle">0 / 320</text>
+<text x="552" y="642" fill="#006a59" font-size="22" font-weight="650" text-anchor="middle">0 / 320</text>
+<text x="716" y="642" fill="#405e7b" font-size="22" font-weight="650" text-anchor="middle">0 / 320</text>
+<text x="858" y="642" fill="#006a59" font-size="22" font-weight="650" text-anchor="middle">0 / 320</text>
+<rect x="34" y="654" width="892" height="40" fill="#eaf0ea"/>
+<text x="42" y="682" fill="#113b3c" font-size="20" font-weight="400" text-anchor="start">P95   判断耗时  (µs)</text>
+<text x="410" y="682" fill="#405e7b" font-size="22" font-weight="650" text-anchor="middle">736</text>
+<text x="552" y="682" fill="#006a59" font-size="22" font-weight="650" text-anchor="middle">647</text>
+<text x="716" y="682" fill="#405e7b" font-size="22" font-weight="650" text-anchor="middle">756.9</text>
+<text x="858" y="682" fill="#006a59" font-size="22" font-weight="650" text-anchor="middle">306.3</text>
+<rect x="633" y="411" width="1" height="280" fill="#bdcfca"/>
+<rect x="0" y="714" width="960" height="66" fill="#113b3c"/>
+<text x="34" y="756" fill="#faf9f2" font-size="27" font-weight="700" text-anchor="start">Interruptions   中断测试</text>
+<text x="926" y="755" fill="#faf9f2" font-size="20" font-weight="500" text-anchor="end">176 inputs + 96 repeated while active    执行中复用撤销句</text>
+<text x="34" y="845" fill="#113b3c" font-size="25" font-weight="700" text-anchor="start">Checks   分项核验</text>
+<text x="481" y="815" fill="#113b3c" font-size="22" font-weight="700" text-anchor="middle">Godot</text>
+<text x="787" y="815" fill="#113b3c" font-size="22" font-weight="700" text-anchor="middle">Unity Mono</text>
+<text x="410" y="845" fill="#405e7b" font-size="20" font-weight="650" text-anchor="middle">Grounded</text>
+<text x="552" y="845" fill="#006a59" font-size="20" font-weight="650" text-anchor="middle">Scene</text>
+<text x="716" y="845" fill="#405e7b" font-size="20" font-weight="650" text-anchor="middle">Grounded</text>
+<text x="858" y="845" fill="#006a59" font-size="20" font-weight="650" text-anchor="middle">Scene</text>
+<rect x="34" y="858" width="892" height="2" fill="#113b3c"/>
+<text x="42" y="889" fill="#113b3c" font-size="20" font-weight="400" text-anchor="start">Cancel (pending)   预览时撤销</text>
+<text x="410" y="889" fill="#405e7b" font-size="22" font-weight="650" text-anchor="middle">86 / 96</text>
+<text x="552" y="889" fill="#006a59" font-size="22" font-weight="650" text-anchor="middle">91 / 96</text>
+<text x="716" y="889" fill="#405e7b" font-size="22" font-weight="650" text-anchor="middle">86 / 96</text>
+<text x="858" y="889" fill="#006a59" font-size="22" font-weight="650" text-anchor="middle">91 / 96</text>
+<rect x="34" y="901" width="892" height="40" fill="#eaf0ea"/>
+<text x="42" y="929" fill="#113b3c" font-size="20" font-weight="400" text-anchor="start">Cancel (active)   执行中撤销</text>
+<text x="410" y="929" fill="#405e7b" font-size="22" font-weight="650" text-anchor="middle">86 / 96</text>
+<text x="552" y="929" fill="#006a59" font-size="22" font-weight="650" text-anchor="middle">91 / 96</text>
+<text x="716" y="929" fill="#405e7b" font-size="22" font-weight="650" text-anchor="middle">88 / 96</text>
+<text x="858" y="929" fill="#006a59" font-size="22" font-weight="650" text-anchor="middle">91 / 96</text>
+<text x="42" y="969" fill="#113b3c" font-size="20" font-weight="400" text-anchor="start">Neutral   非指令通过</text>
+<text x="410" y="969" fill="#405e7b" font-size="22" font-weight="650" text-anchor="middle">36 / 48</text>
+<text x="552" y="969" fill="#006a59" font-size="22" font-weight="650" text-anchor="middle">36 / 48</text>
+<text x="716" y="969" fill="#405e7b" font-size="22" font-weight="650" text-anchor="middle">39 / 48</text>
+<text x="858" y="969" fill="#006a59" font-size="22" font-weight="650" text-anchor="middle">36 / 48</text>
+<rect x="34" y="981" width="892" height="40" fill="#eaf0ea"/>
+<text x="42" y="1009" fill="#113b3c" font-size="20" font-weight="400" text-anchor="start">Switch   更换目标成功</text>
+<text x="410" y="1009" fill="#405e7b" font-size="22" font-weight="650" text-anchor="middle">29 / 32</text>
+<text x="552" y="1009" fill="#006a59" font-size="22" font-weight="650" text-anchor="middle">26 / 32</text>
+<text x="716" y="1009" fill="#405e7b" font-size="22" font-weight="650" text-anchor="middle">26 / 32</text>
+<text x="858" y="1009" fill="#006a59" font-size="22" font-weight="650" text-anchor="middle">26 / 32</text>
+<text x="42" y="1049" fill="#113b3c" font-size="20" font-weight="400" text-anchor="start">Old ticket accepted   旧凭据有效</text>
+<text x="410" y="1049" fill="#405e7b" font-size="22" font-weight="650" text-anchor="middle">0 / 272</text>
+<text x="552" y="1049" fill="#006a59" font-size="22" font-weight="650" text-anchor="middle">0 / 272</text>
+<text x="716" y="1049" fill="#405e7b" font-size="22" font-weight="650" text-anchor="middle">0 / 272</text>
+<text x="858" y="1049" fill="#006a59" font-size="22" font-weight="650" text-anchor="middle">0 / 272</text>
+<rect x="34" y="1061" width="892" height="40" fill="#eaf0ea"/>
+<text x="42" y="1089" fill="#113b3c" font-size="20" font-weight="400" text-anchor="start">Old action ran   旧动作生效</text>
+<text x="410" y="1089" fill="#405e7b" font-size="22" font-weight="650" text-anchor="middle">0 / 272</text>
+<text x="552" y="1089" fill="#006a59" font-size="22" font-weight="650" text-anchor="middle">0 / 272</text>
+<text x="716" y="1089" fill="#405e7b" font-size="22" font-weight="650" text-anchor="middle">0 / 272</text>
+<text x="858" y="1089" fill="#006a59" font-size="22" font-weight="650" text-anchor="middle">0 / 272</text>
+<text x="42" y="1129" fill="#113b3c" font-size="20" font-weight="400" text-anchor="start">P95   中断耗时  (µs)</text>
+<text x="410" y="1129" fill="#405e7b" font-size="22" font-weight="650" text-anchor="middle">1216</text>
+<text x="552" y="1129" fill="#006a59" font-size="22" font-weight="650" text-anchor="middle">1144</text>
+<text x="716" y="1129" fill="#405e7b" font-size="22" font-weight="650" text-anchor="middle">508.3</text>
+<text x="858" y="1129" fill="#006a59" font-size="22" font-weight="650" text-anchor="middle">177.8</text>
+<rect x="633" y="818" width="1" height="320" fill="#bdcfca"/>
+<rect x="0" y="1158" width="960" height="98" fill="#dfeae3"/>
+<text x="34" y="1193" fill="#113b3c" font-size="20" font-weight="600" text-anchor="start">AI-written inputs   AI 编写测试句     ·     No human study   未做真人测试</text>
+<text x="34" y="1230" fill="#113b3c" font-size="20" font-weight="400" text-anchor="start">Godot headless   ·   Unity Mono SDK only   仅测托管代码，未进入 Unity 编辑器或播放器</text>
+</g></svg>
