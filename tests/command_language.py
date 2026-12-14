@@ -14,6 +14,101 @@ def require(ok, detail):
         raise ValueError(detail)
 
 
+# Independent speech acts. Each group permutes the same masked slots with
+# different speakers and discourse markers. No maps, item names or answer key.
+DECLARATIONS = (
+    (
+        (
+            "#N#", "the #N#", "hey, #N#", "that #N#", "just the #N#",
+        ),
+        (
+            "who owns that", "is it expensive", "I saw it fall", "that was fantastic",
+            "my sister owns one too", "what's that noise", "I don't think it's okay",
+            "it was over there yesterday", "tell me its history", "how old is it", "have you used it",
+            "is it safe to touch", "do you remember that", "it looks so good",
+            "never seen anything like it", "is it edible", "would that work",
+            "I meant the word, not the item", "first time seeing one", "oh it's still here",
+        ),
+    ),
+    (
+        (
+            "#N#", "那个#N#", "这只#N#", "嗯,#N#", "哎呀,#N#",
+        ),
+        (
+            "你知道放哪了吗", "几块钱啊", "是不是上次那个", "怎么还在", "有什么用啊", "听说很贵", "什么时候来的", "是不是坏了", "谁的", "我就是随口说说",
+            "挺漂亮的", "我爸也有一个", "还挺有趣的哈", "看起来还不错", "那是什么材质", "能用几次", "一共有几个", "先不说这个了", "没见过这东西",
+            "现在还能用吗",
+        ),
+    ),
+)
+
+REPORTS = (
+    (
+        (
+            "she", "he", "my friend", "your colleague", "the guide", "the other person", "#A#",
+        ),
+        (
+            " said i might ", " was going to ", " asked me to ", " didn't want to ", " likes to ",
+            " offered to ", " taught me to ", " forgot to ", " didn't mean to ", " is about to ",
+            " saw someone ", " showed me how to ", " remembered to ", " needs to ", " already tried to ",
+            " always has to ", " is learning to ", " never wanted to ", " has to ", " tried to ",
+        ),
+        "#V# the #N#",
+    ),
+    (
+        (
+            "我", "同伴", "他", "路人", "队长", "#A#", "朋友",
+        ),
+        (
+            "让别人", "问我能不能", "刚刚好像在", "之前说过要", "经常会", "总喜欢", "刚才还想", "原来打算", "下次准备", "最喜欢", "叫我去", "以前可会",
+            "刚才在", "已经学会了", "开始学", "昨天学会了", "早就习惯", "告诉我要", "说过一定要", "从来没",
+        ),
+        "#V##N#",
+    ),
+)
+
+
+def check_boundaries(patterns):
+    from scene_prefilter import code, literals
+    for expr, sample in [(r"\A(?:stop|hold)\Z", "stop"), (r"问\?", "问?"),
+                         (r"有.+?吗", "有用吗"), (r"\Aab??cd\Z", "acd")]:
+        require(re.search(expr, sample) and any(s in sample for s in literals(expr, command=True)),
+                "Missing required command literal")
+    for expr in (r"\A\Z", r"(?:a??|b?)", r"\x20", r"\w+?", r"(?=z)", r"[\?a]*", r"(?:a|)??"):
+        require(not literals(expr, command=True), "Forced an optional or unsupported atom")
+    raw = {name: grammar.expand(value) for name, value in grammar.PATTERNS.items()}
+    default, buckets = grammar.command_index(raw)
+    index = dict(buckets)
+    seen = 0
+
+    def non_command(phrase):
+        nonlocal seen
+        line = grammar.expand(phrase).lower()
+        gate = default[:]
+        for off in range(len(line)):
+            for width in (1, 2, 3):
+                for number in index.get(code(line[off:off + width]), ()):
+                    gate[number] = 1
+        matched = set()
+        for number, (key, regex) in enumerate(patterns.items()):
+            if regex.search(line):
+                require(gate[number], "Prefilter lost " + key)
+                matched.add(key)
+        v, n = line.count("\ue000"), line.count("\ue001")
+        for offer in (True, False):
+            route = grammar.policy(v > 0, n > 0, v > 1, n > 1, offer, matched.__contains__)
+            require(route.partition(":")[0] in ("none", "cancel", "clarify"), "Topic became choice " + phrase)
+            seen += 1
+
+    for names, questions in DECLARATIONS:
+        for name, question in product(names, questions):
+            non_command(name + (", " if question.isascii() else ",") + question)
+    for subjects, reports, slots in REPORTS:
+        for subject, report in product(subjects, reports):
+            non_command(subject + report + slots)
+    return seen
+
+
 def main():
     # The test always verifies. Invoking this file cannot rewrite engine code.
     for path in (grammar.CS, grammar.GD):
@@ -38,7 +133,7 @@ def main():
     require(len({(o, t) for o, _, t in variants}) == len(variants), "Duplicate discourse case")
     patterns = {k: re.compile(grammar.expand(v)) for k, v in grammar.PATTERNS.items()}
     require(next(iter(patterns)) == "halt", "Standalone stop must be the first pattern")
-    count = 0
+    count = check_boundaries(patterns)
     for stem, prefix, tail in product(
         ("#V# #N#", "#N#", "#V# #N#, #V# #N#", "#V# the nearest #N#"),
         ("he said ", "假设你", "someone asked ", "next time ", "有人说", "why would you ", "怎么", "要是", "if "),

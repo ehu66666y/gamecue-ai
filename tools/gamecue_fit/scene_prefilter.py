@@ -53,7 +53,8 @@ def _choices(branches):
 class _Pattern:
     """Extract evidence from a restricted, case-sensitive regex grammar."""
 
-    def __init__(self, raw, rank):
+    def __init__(self, raw, rank, command=False):
+        self.command = command
         self.rank = rank
         self.raw = raw
         self.index = 0
@@ -70,6 +71,15 @@ class _Pattern:
         return c
 
     def _optional(self):
+        start = self.index
+        optional = self._quantifier()
+        # Lazy vs greedy changes which match is returned, never whether
+        # the preceding atom was mandatory. Preserve older indexes by opt-in.
+        if self.command and self.index != start:
+            self._take("?")
+        return optional
+
+    def _quantifier(self):
         if self._take("?") or self._take("*"):
             return True
         if self._take("+"):
@@ -137,9 +147,15 @@ class _Pattern:
             elif c == "[":
                 found = self._class()
             elif c == "\\":
-                if self._next() not in 'bwsdDWSB"':
+                escape = self._next()
+                if self.command and escape in "AZ":
+                    found = set()
+                elif self.command and escape in "?.!":
+                    found = {escape}
+                elif escape in 'bwsdDWSB"':
+                    found = set()
+                else:
                     raise ValueError("Unrecognized escape")
-                found = set()
             elif c in "^$.":
                 found = set()
             elif c in "{}?*+":
@@ -158,10 +174,10 @@ class _Pattern:
         return _choices(branches)
 
 
-def literals(raw, rank=None):
+def literals(raw, rank=None, *, command=False):
     if any(not (0 < ord(c) < 0x10000) for c in raw):
         return set()
-    parser = _Pattern(raw, rank or _Frequency(()))
+    parser = _Pattern(raw, rank or _Frequency(()), command)
     try:
         group = parser.parse()
     except (IndexError, ValueError, RecursionError):
@@ -177,12 +193,12 @@ def code(text):
     return result
 
 
-def build(guards, lines=()):
+def build(guards, lines=(), *, command=False):
     rank = _Frequency(lines)
     buckets = defaultdict(list)
     defaults = []
     for i, raw in enumerate(guards.values()):
-        group = literals(raw, rank)
+        group = literals(raw, rank, command=command)
         defaults.append(0 if group else 1)
         for literal in sorted(group):
             buckets[code(literal)].append(i)
