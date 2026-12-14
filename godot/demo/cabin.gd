@@ -79,7 +79,7 @@ func _ready() -> void:
 	timeline.configure("mei", 1, [{"eventId":"proposal","beats":[{"intentId":"lean","delayMs":0}]}])
 	timeline.due.connect(_react)
 	menu.position = Vector2(20,6)
-	menu.size = Vector2(177,42)
+	menu.size = Vector2(154,42)
 	menu.add_theme_font_override("font",font)
 	menu.add_theme_font_size_override("font_size",20)
 	menu.add_theme_color_override("font_color",PAPER)
@@ -87,12 +87,13 @@ func _ready() -> void:
 	menu.get_popup().id_pressed.connect(_menu)
 	menu.about_to_popup.connect(_open_menu)
 	add_child(menu)
-	_button("camp",205,10,115,35,_camp,false,15)
-	_label("mode",330,9,181,35,14,HONEY)
-	_button("aside",516,10,128,35,_aside,false,15)
-	_button("ferry",653,10,112,35,_ferry)
-	_button("reset",774,10,99,35,_reset)
-	_button("language",882,10,90,35,_language)
+	_button("camp",182,10,105,35,_camp,false,15)
+	_label("mode",297,9,163,35,14,HONEY)
+	_button("aside",464,10,112,35,_aside,false,15)
+	_button("lookout",584,10,133,35,_lookout)
+	_button("ferry",725,10,72,35,_ferry)
+	_button("reset",805,10,76,35,_reset)
+	_button("language",889,10,83,35,_language)
 	for i in 4:
 		_button("object"+str(i), [94,239,558,833][i],311,128,30,_point.bind(i),false,14)
 	_label("name",32,349,190,31,16,HONEY)
@@ -202,6 +203,9 @@ func _refresh() -> void:
 	labels.mode.text = say("本地   ·   ","Local   ·   ") + (say("模型检索","Model search") if w.model_used else say("物体与感知","Room"))
 	controls.language.text = say("English","中文")
 	controls.reset.text = say("重置","Reset")
+	controls.lookout.text = say("去雨亭","Rain Shelter")
+	controls.lookout.tooltip_text = say("试试小梅能看清什么。进入时会取消待办动作，保留小屋进度。",
+		"Try Mei’s limited vision. Stops pending actions and keeps the room in memory.")
 	controls.ferry.text = say("去渡口","Ferry")
 	controls.ask.text = say("发送","Send")
 	controls.aside.text = say("明早吃什么？","Breakfast?")
@@ -623,6 +627,34 @@ func _exit_tree() -> void:
 	if is_instance_valid(client):
 		client.cancel_current()
 		client.min_similarity = previous_threshold
+
+
+func _lookout() -> void:
+	if not is_visible_in_tree():
+		return
+	var shelter := preload("res://demo/lookout.tscn").instantiate()
+	# Keep the room, its draft and its history in memory. No save-file round trip
+	# and no pending command or held confirmation across the scene boundary.
+	_pressed_ticket = ""
+	_press_revoked = true
+	_stop()
+	client.cancel_current()
+	input.release_focus()
+	var prior := process_mode
+	hide()
+	process_mode = Node.PROCESS_MODE_DISABLED
+	var layer := CanvasLayer.new()
+	layer.process_mode = Node.PROCESS_MODE_PAUSABLE
+	add_child(layer)
+	shelter.en = en
+	shelter.return_requested.connect(layer.queue_free, CONNECT_ONE_SHOT)
+	layer.tree_exited.connect(func():
+		if is_inside_tree() and not is_queued_for_deletion():
+			process_mode = prior
+			show()
+			controls.lookout.grab_focus()
+	, CONNECT_ONE_SHOT)
+	layer.add_child(shelter)
 
 
 func _ferry() -> void:

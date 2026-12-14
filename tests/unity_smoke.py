@@ -8,7 +8,7 @@ import sys
 import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
-MODULES = ("ai", "imgui", "jsonserialize", "physics")
+MODULES = ("ai", "audio", "imgui", "jsonserialize", "physics")
 
 
 def prepare_project(project):
@@ -20,7 +20,8 @@ def prepare_project(project):
     package = ROOT / "packages/com.lsm.gameai"
     shutil.copytree(package, packages / package.name)
     shutil.copytree(package / "Samples~/Harbor", assets / "Harbor")
-    shutil.copyfile(ROOT / "tests/unity/Smoke.cs", assets / "Editor/Smoke.cs")
+    for name in ("Smoke.cs", "RainShelterEditorSmoke.cs"):
+        shutil.copyfile(ROOT / "tests/unity" / name, assets / "Editor" / name)
     manifest = {"dependencies": {"com.unity.modules." + name: "1.0.0" for name in MODULES}}
     (packages / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
 

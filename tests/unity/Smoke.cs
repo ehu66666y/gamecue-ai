@@ -121,6 +121,7 @@ public static class GameAISmoke
     {
         var cues = CheckHarbor();
         CheckCompanion();
+        RainShelterEditorSmoke.Run();
         Debug.Log("LSM_GAMEAI_UNITY_PASS " + Application.unityVersion + " cues=" + cues + " companion=pass");
     }
 }

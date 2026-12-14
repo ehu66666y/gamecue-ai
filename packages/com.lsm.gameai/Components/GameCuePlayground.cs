@@ -8,6 +8,7 @@ namespace LSM.GameAI.Unity
     {
         public GameCueCompanion companion;
         public GameObject warmth;
+        internal GameCuePerceptionPlayground Shelter { get; set; }
         [HideInInspector] public Renderer[] surfaces;
         [HideInInspector] public Color[] colors;
         string line = "Red, wait, switch to blue";
@@ -122,7 +123,7 @@ namespace LSM.GameAI.Unity
 
         void OnGUI()
         {
-            if (companion == null) return;
+            if (companion == null || (Shelter != null && Shelter.Showing)) return;
             bool zh = companion.chinese;
             if (Event.current.type == EventType.KeyDown && Event.current.keyCode == KeyCode.Escape)
             {
@@ -136,6 +137,13 @@ namespace LSM.GameAI.Unity
             scroll = GUILayout.BeginScrollView(scroll);
             GUILayout.BeginHorizontal();
             GUILayout.Label("GAMECUE    /    " + companion.Status);
+            if (Shelter != null && GUILayout.Button(zh ? "去雨亭" : "Rain Shelter"))
+            {
+                GUI.FocusControl(null);
+                confirmPress.Cancel();
+                companion.Stop();
+                Shelter.ReturnFromHouse();
+            }
             if (GUILayout.Button(zh ? "重置" : "Reset")) ResetRoom();
             if (GUILayout.Button(zh ? "EN" : "中文"))
             {

@@ -156,6 +156,22 @@ namespace LSM.GameAI.Editor
             GUILayout.Label("GAMECUE   /   STUDIO", EditorStyles.boldLabel);
             if (GUILayout.Button(zh ? "EN" : "中文", GUILayout.Width(58))) zh = !zh;
             EditorGUILayout.EndHorizontal();
+            using (new EditorGUI.DisabledScope(!GameCuePerceptionMenu.Available()))
+                if (GUILayout.Button(T("Open Rain Shelter  ·  Limited perception", "打开雨亭  ·  有限感知")))
+                    Try(() => GameCuePerceptionMenu.OpenShelter(zh));
+            var selected = Selection.activeGameObject;
+            if (selected != null && selected.TryGetComponent<GameCuePerceptionPlayground>(out _))
+            {
+                EditorGUILayout.HelpBox(T("Play and focus the Game view. W raises the screen. Choose 1 or 2, " +
+                    "confirm with C and press Esc to stop. No model needed.",
+                    "按 Play，点一下 Game 视图。W 升帘，1 或 2 选伞，C 确认，Esc 中止。无需模型。"), MessageType.Info);
+                if (actor != null && GUILayout.Button(T("Select previous companion", "选回之前的同伴")))
+                    Selection.activeGameObject = actor.gameObject;
+            }
+            else if (!Application.isPlaying)
+                GUILayout.Label(T("Opens a separate unsaved scene. All loaded scenes run together in Play mode.",
+                    "雨亭会另开一个未保存的场景。按 Play 时，所有已加载的场景会一起运行。"), EditorStyles.wordWrappedLabel);
+            EditorGUILayout.Space();
             using (new EditorGUI.DisabledScope(Application.isPlaying || verifying != null))
                 if (GUILayout.Button(T("Verify local model files", "校验本地模型文件"))) VerifyBundle();
             if (verifying != null)

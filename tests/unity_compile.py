@@ -67,7 +67,7 @@ def build(editor):
         return built[name]
 
     modules = [engine / ("UnityEngine." + name + "Module.dll") for name in (
-        "Core", "JSONSerialize", "AI", "Physics", "IMGUI", "InputLegacy", "TextRendering")]
+        "Core", "JSONSerialize", "AI", "Audio", "Physics", "IMGUI", "InputLegacy", "TextRendering")]
     editor_modules = [*modules, engine / "UnityEngine.UIElementsModule.dll",
                       *sorted(engine.glob("UnityEditor.*Module.dll"))]
     runtime = compile_package("Runtime", "LSM.GameAI")
@@ -75,7 +75,8 @@ def build(editor):
     studio = compile_package("Editor", "LSM.GameAI.Editor", editor_modules, editor_only=True)
     harbor = compile_library("Harbor", sorted((PACK / "Samples~/Harbor").rglob("*.cs")),
                              [runtime, components, *modules])
-    compile_library("Editor.Smoke", [ROOT / "tests/unity/Smoke.cs", ROOT / "tests/unity/SceneUiSmoke.cs"],
+    compile_library("Editor.Smoke", [ROOT / "tests/unity/Smoke.cs", ROOT / "tests/unity/SceneUiSmoke.cs",
+                                     ROOT / "tests/unity/RainShelterEditorSmoke.cs"],
                     [runtime, components, studio, harbor, *editor_modules], editor_only=True)
     mono = data / "MonoBleedingEdge/bin/mono.exe"
     for name in ("MonoSmoke", "ScopedSmoke"):
@@ -84,6 +85,15 @@ def build(editor):
                         ROOT / "tests/unity" / (name + ".cs")], check=True, cwd=ROOT, timeout=60)
         subprocess.run([mono, probe], cwd=out, check=True, timeout=15)
     check_commands(common, mono, runtime, out)
+    for label, sources in (
+        ("Perception", [ROOT / "tests/perception/Program.cs"]),
+        ("Coordination", [ROOT / "tests/coordination/Program.cs"]),
+        ("RainShelter", [PACK / "Components/RainShelterSession.cs", ROOT / "tests/unity/RainShelterSmoke.cs"]),
+    ):
+        probe = out / (label + ".exe")
+        subprocess.run([*common, "-target:exe", "-out:" + str(probe), "-r:" + str(runtime),
+                        *sources], check=True, cwd=ROOT, timeout=60)
+        subprocess.run([mono, probe], cwd=out, check=True, timeout=30)
     from scene_intent import write_vectors
     probe = out / "SceneSafety.exe"
     vectors = out / "safety.tsv"
