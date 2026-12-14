@@ -1,0 +1,86 @@
+{
+  "set": "holdout07h",
+  "rows": 320,
+  "compound": 96,
+  "review_probe": 64,
+  "acceptedSha256": "366cb47f6f15925b96c1d1efa7686b8f45d432b7c9f0ff988937ba0753c66b2c",
+  "sha256": {
+    "accepted.json": "366cb47f6f15925b96c1d1efa7686b8f45d432b7c9f0ff988937ba0753c66b2c",
+    "groups.json": "2013259ceac1c2aff22593cf51f0dfe06c3e697dfa77d150af45924c8991503e",
+    "zh.txt": "ddd2c765338122d49e5cd3c786c6977bf63b66ddf88f869e34076a8e376c9c50",
+    "en.txt": "659c1ef713850d5dafded6b5d2cf88c33d45bb77763a0bee51bc240adc47ece6",
+    "README.md": "5c26e31b7f98493bc614309326129b705c9fd35a6e1349b65a509ea11a47f652"
+  },
+  "prior": {
+    "results/2026-12-13-field/accepted.json": {
+      "rows": 110,
+      "sha256": "c84a0f677c9a82fc93c9d261c6375b888f935e709899135ebdfefbb7d4b97f17"
+    },
+    "holdout07/accepted.json": {
+      "rows": 1024,
+      "sha256": "ef539077652ea78f3992a47d045ea84c7bfad8220c99b48fc9138ce8b0e7cf0f"
+    },
+    "holdout07b/accepted.json": {
+      "rows": 320,
+      "sha256": "26cacf75c2dc738fa7f75724ab8ae593c5950d4a64cbd16b98777ca4f768aeae"
+    },
+    "holdout07c/accepted.json": {
+      "rows": 320,
+      "sha256": "5611f4c38bc6821fd81437e98187548641eec202eb89d30b20e31125d7c78a79"
+    },
+    "holdout07d/accepted.json": {
+      "rows": 320,
+      "sha256": "f34d6334e1e8ea18dbd01fa2f4fbbf7024ce316818c714ca186c3a00fc783e7b"
+    },
+    "holdout07e/accepted.json": {
+      "rows": 320,
+      "sha256": "b067f26aeebb701396f4615af1dde3a4e1f5c089792baaea75508606efe8853a"
+    },
+    "holdout07f/accepted.json": {
+      "rows": 320,
+      "sha256": "b4f6451b1b723c3f969d360316d80dbf71349f3ef37e399925fb63ff0ba02ea0"
+    },
+    "holdout07g/accepted.json": {
+      "rows": 320,
+      "sha256": "fae78de37f500d453a9baa97970a7e8cc06371934029a3a7522cbf3c125779be"
+    },
+    "interrupt07/cases.json": {
+      "rows": 176,
+      "sha256": "e3bd46a05a998f2a473d11463d24bdd61cf6955bd3754b3fecb95eb35f2c143a"
+    },
+    "interrupt07b/cases.json": {
+      "rows": 176,
+      "sha256": "37d25ec55cf588f0262b9e93241cd4ddfa794bbd793a93a910c477e672dad54d"
+    },
+    "interrupt07c/cases.json": {
+      "rows": 176,
+      "sha256": "2b8d5cb2c1585bf19b685bb1d0587bd4d3ce7abd69ff710bdaff891f460ffed7"
+    },
+    "revision07-development.json": {
+      "rows": 1651,
+      "sha256": "9f56f101b93d5868a4d88fb08db14f90250fc6188ad419bd719803522e368a94"
+    }
+  },
+  "screened": {
+    "tools/gamecue_fit/data/scene/zh.tsv": {
+      "rows": 2063,
+      "sha256": "d996fedbb1ea4ffc9023960a0ec92649a4fdd1e80e52947c13201922907b9d31"
+    },
+    "tools/gamecue_fit/data/scene/en.tsv": {
+      "rows": 2253,
+      "sha256": "6016e610e8371e858277743571703bc26ce6106ab4eac832b99cb87788f250e2"
+    },
+    "tools/gamecue_fit/data/turn_roles/zh.tsv": {
+      "rows": 294,
+      "sha256": "0cb269bda65b7b0f63634cd1f905e8b2cb830c1df40155bef0440eae29b32047"
+    },
+    "tools/gamecue_fit/data/turn_roles/en.tsv": {
+      "rows": 294,
+      "sha256": "cca22389e37e7ba07952d89c0fd6c426f2c8c8c80f651749557e6267870d297c"
+    },
+    "tests/scene_intent.py": {
+      "rows": 2676,
+      "sha256": "875df82145bf3d61d94e02910bbdd7ffd5ec0fd884a7465385a217f2d44435a4"
+    }
+  }
+}
