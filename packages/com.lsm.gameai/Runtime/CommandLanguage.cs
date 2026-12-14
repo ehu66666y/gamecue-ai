@@ -717,7 +717,12 @@ namespace LSM.GameAI
         /// distance is the default for unqualified near and far. Ties abstain.
         /// </summary>
         public (string Route, string Verb, string TargetId, string Reason) Resolve(
-            string input, TurnContext context, string offeredVerb = "")
+            string input, TurnContext context, string offeredVerb = "") =>
+            Resolve(input, context, offeredVerb, null);
+
+        // The optional map never includes a noun excluded by the player or an unsupported verb.
+        internal (string Route, string Verb, string TargetId, string Reason) Resolve(
+            string input, TurnContext context, string offeredVerb, Dictionary<string, string> scope)
         {
             if (context == null || !Rules.PlainLine(input, 256) || Reserved(input) ||
                 (offeredVerb != "" && !actions.Contains(offeredVerb)))
@@ -785,7 +790,13 @@ namespace LSM.GameAI
             }
             if (verb == "") return End("none", "no_action");
             Span name = names.Count == 0 ? null : names[last ? names.Count - 1 : 0];
-            if (name == null && axis == "name") return End("clarify", "no_target");
+            if (name == null && axis == "name")
+            {
+                if (scope != null)
+                    foreach (var item in context.Items)
+                        if (item.Verbs.Contains(verb)) scope[item.Id] = verb;
+                return End("clarify", "no_target");
+            }
 
             // Compute the first two scores in one pass. Missing reference data
             // must not silently change the origin or remove a competitor.
@@ -796,6 +807,7 @@ namespace LSM.GameAI
             {
                 if (name != null && name.Keys.Contains(item.Id) == exclude) continue;
                 bool supports = item.Verbs.Contains(verb);
+                if (scope != null && supports) scope[item.Id] = verb;
                 if (!strictReference && !supports) continue;
                 double cost = 0;
                 switch (axis)

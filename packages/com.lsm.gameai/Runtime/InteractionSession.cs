@@ -76,6 +76,8 @@ namespace LSM.GameAI
         private bool inside;
 
         public InteractionSession(long epoch) => Reset(epoch);
+        public long Epoch => epoch;
+        internal long Now => now;
 
         public void Reset(long newEpoch)
         {

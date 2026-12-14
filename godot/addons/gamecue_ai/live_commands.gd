@@ -154,6 +154,10 @@ func _reply(route: String, reason: String, receipt := {}) -> Dictionary:
 ## actor, revision and items. Each ledger item may add player_distance and horizontal.
 ## offered_verb supplies context when the player answers a host question.
 func ask(text: String, frame: Dictionary, tick: int, offered_verb: String = "") -> Dictionary:
+	return _read(text, frame, tick, offered_verb, null)
+
+
+func _read(text: String, frame: Dictionary, tick: int, offered_verb: String, scope: Variant) -> Dictionary:
 	if _in_callback:
 		_revoked = true
 		return {"route": "stale", "reason": "reentrant", "can_confirm": false, "token": "", "verb": "", "target": ""}
@@ -168,20 +172,28 @@ func ask(text: String, frame: Dictionary, tick: int, offered_verb: String = "") 
 	var view := _view(frame)
 	if view.is_empty():
 		return _reply("stale", "invalid_context")
-	var choice := _language._read(text, frame.items, offered_verb)
+	var choice := _language._read(text, frame.items, offered_verb, scope)
 	if choice.route != "preview":
 		return _reply(choice.route, choice.reason)
+	if offered_verb != "" and not _verbs.has(offered_verb):
+		return _reply("clarify", "unavailable")
+	return _issue(choice, view, tick)
+
+
+func _issue(choice: Dictionary, view: Dictionary, tick: int) -> Dictionary:
+	if view.is_empty() or _in_callback or not _snapshot.is_empty() or tick < _ledger._now or tick > 0x7fffffffffffffff - _ttl:
+		return _reply("stale", "invalid_context")
 	if not _verbs.has(choice.verb) or not view.items.has(choice.target) or \
-			choice.verb not in view.items[choice.target].verbs or (offered_verb != "" and not _verbs.has(offered_verb)):
+			choice.verb not in view.items[choice.target].verbs:
 		return _reply("clarify", "unavailable")
 	# The receipt only needs the proposed target. Retain the entire perceived
 	# frame privately below to detect any changes, including other candidates.
-	var observed := _ledger.observe(frame.actor, tick, [view.items[choice.target]], [], _ttl)
+	var observed := _ledger.observe(view.actor, tick, [view.items[choice.target]], [], _ttl)
 	if observed.is_empty():
 		return _reply("blocked", "busy")
-	var receipt := _ledger.propose(frame.actor, observed.token, tick, choice.verb, [choice.target])
+	var receipt := _ledger.propose(view.actor, observed.token, tick, choice.verb, [choice.target])
 	if receipt.get("state") != "preview":
-		_ledger.cancel(frame.actor, observed.token, tick)
+		_ledger.cancel(view.actor, observed.token, tick)
 		return _reply("clarify", "unavailable")
 	_epoch = observed.epoch
 	# Read-only records may be reused by a spatial index. Share only after

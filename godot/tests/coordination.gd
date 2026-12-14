@@ -1,0 +1,204 @@
+extends SceneTree
+## Guards at the boundary between perception, local intent, asynchronous advice and consent.
+
+const Coordinator := preload("res://addons/gamecue_ai/review_coordinator.gd")
+const Perception := preload("res://addons/gamecue_ai/perception.gd")
+const Ledger := preload("res://addons/gamecue_ai/interaction.gd")
+const Client := preload("res://addons/gamecue_ai/review_client.gd")
+const VERBS := {"scan": ["scan", "扫描"], "inspect": ["检查", "examine"]}
+const OPTIONS := [{"target": "vault.a", "label": "Window terminal"}, {"target": "vault.b", "label": "Door terminal"}]
+
+var world := Ledger.new()
+var eyes := Perception.new("mei", 1)
+var stream := Coordinator.new()
+var sequence := 0
+var checks := 0
+var failures := 0
+var effects := 0
+
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+
+func check(ok: bool, reason: String) -> void:
+	checks += 1
+	if not ok:
+		printerr("FAIL: ", reason)
+		failures += 1
+
+
+func sample(change := "", tick := 2, revision := 1) -> Dictionary:
+	var allowed := []
+	var evidence := []
+	sequence += 1
+	for i in (9 if change == "wide" else 2):
+		var id := "vault." + String.chr(97 + i)
+		var mint := i == 0
+		var row := {"id": id, "generation": 2 if not mint and change == "generation" else 1,
+				"label": "Mint terminal" if mint else "Amber terminal", "tags": ["physical"],
+				"verbs": ["inspect" if not mint and change == "permission" else "scan"],
+				"names": ["terminal", "终端", "mint" if mint else "amber"],
+				"distance": 2 if change == "distance" else 1, "alignment": 0,
+				"horizontal": 7 if change == "x" else i, "player_distance": 8 if change == "player" else i}
+		allowed.append(row)
+		if change != "covered":
+			evidence.append(Perception.sight(row))
+	if change == "swap":
+		evidence.reverse()
+		allowed.reverse()
+	if change == "covered":
+		evidence.append(Perception.sound("left", 43))
+	return eyes.sample("mei", world._epoch, revision, tick, sequence, evidence, allowed)
+
+
+func allow(_command: Dictionary) -> String:
+	return ""
+
+
+func apply(command: Dictionary) -> bool:
+	effects += 1
+	return command.target == "vault.b"
+
+
+func pick(job: Dictionary, id := "c2") -> Dictionary:
+	return {"id": job.id, "revision": job.revision, "source": "gguf",
+			"decision": "preview", "choiceId": id, "reason": "ok"}
+
+
+func start(deadline := 2000) -> Dictionary:
+	var frame := sample()
+	var t := stream.ask("scan terminal", frame)
+	check(t.route == "clarify" and t.reason == "ambiguous", "local ambiguity " + str(t))
+	var job := stream.begin_review(t, frame, "Scan the terminal by the door", "en", OPTIONS, deadline)
+	check(not job.is_empty() and stream.awaiting_review() and not stream.current().can_confirm, "begin")
+	return job
+
+
+func _local() -> void:
+	check(world.reset(1) and stream.configure(world, eyes, VERBS), "default configuration")
+	var frame := sample()
+	var ticket := stream.ask("scan mint", frame)
+	check(ticket.can_confirm and stream.candidate_ids().is_empty(), "local default")
+	check(stream.begin_review(ticket, frame, "text", "en", OPTIONS, 1000, true).is_empty() and \
+			stream.current().can_confirm, "disabled")
+	check(not stream.confirm(ticket.token, frame, allow) and not stream.current().can_confirm, "must resample")
+	ticket = stream.ask("scan mint", sample())
+	check(stream.confirm(ticket.token, sample(), allow), "local confirmation")
+	check(not stream.settle(ticket.token, sample("covered"), allow, apply), "occlusion")
+	ticket = stream.ask("scan mint", sample())
+	check(not stream.confirm(ticket.token, sample(), func(_c): sample(); return ""), "resample in guard")
+	ticket = stream.ask("scan mint", sample())
+	check(not stream.confirm(ticket.token, sample(), func(_c): stream.invalidate(); return ""), "manual in guard")
+	ticket = stream.ask("scan mint", sample())
+	check(stream.ask("stop", {}).route == "stale" and not stream.confirm(ticket.token, sample(), allow), "invalid frame")
+	check(stream.configure(world, eyes, VERBS, true, [], 15), "enabled")
+	for text in ["stop", "don't scan mint", "what is that?", "取消", "别扫描终端"]:
+		frame = sample()
+		ticket = stream.ask(text, frame)
+		check(not ticket.can_confirm and stream.begin_review(ticket, frame, text, "en", OPTIONS, 1000, true).is_empty(),
+				"no escalation " + text)
+
+
+func _bindings() -> void:
+	var job := start()
+	check(job.is_read_only() and job.choices.is_read_only() and job.choices[1].is_read_only(), "immutable offer")
+	check(job.choices[1].kind == "custom" and job.choices[1].id == "c2" and job.choices[1].rank == 2 and \
+			not JSON.stringify(job).contains("vault") and job.id.length() == 32, "projection")
+	check(stream.current().token == "" and stream.current().route == "review", "no pending action")
+	check(stream.finish(job.duplicate(true), pick(job), sample()).is_empty() and stream.awaiting_review(), "copied job")
+	var t := stream.finish(job, pick(job), sample("swap"))
+	check(t.can_confirm and t.target == "vault.b" and t.verb == "scan", "binding after reorder")
+	check(stream.finish(job, pick(job, "c1"), sample()).is_empty() and stream.current() == t, "replay")
+	check(not stream.settle(t.token, sample(), allow, apply), "no automatic consent")
+	check(stream.confirm(t.token, sample(), allow), "reviewed confirmation")
+	check(stream.settle(t.token, sample(), allow, apply) and not stream.settle(t.token, sample(), allow, apply) and \
+			effects == 1 and stream.current().route == "succeeded", "one effect")
+	var f := sample()
+	var old := stream.ask("scan mint", f)
+	check(stream.candidate_ids() == ["vault.a"] and old.can_confirm, "name restriction")
+	check(stream.begin_review(old, f, "scan", "en", OPTIONS, 2000, true).is_empty() and not stream.current().can_confirm,
+			"wrong rank veto")
+	f = sample()
+	old = stream.ask("scan mint", f)
+	job = stream.begin_review(old, f, "scan", "en", OPTIONS.slice(0, 1), 2000, true)
+	check(not job.is_empty() and not stream.confirm(old.token, sample(), allow), "old confirm disabled")
+	t = stream.finish(job, pick(job, "c1"), sample())
+	check(t.can_confirm and t.token != old.token and not stream.confirm(old.token, sample(), allow), "fresh token")
+	check(stream.ask("stop", sample()).route == "cancel" and not stream.confirm(t.token, sample(), allow), "manual veto")
+	f = sample("wide")
+	t = stream.ask("scan terminal", f)
+	check(stream.candidate_ids().is_empty() and stream.begin_review(t, f, "text", "en", OPTIONS).is_empty(), "no truncation")
+	for wrong in [[], [OPTIONS[0], OPTIONS[0]], [OPTIONS[0], {"target": "vault.b", "label": " window terminal "}],
+			[OPTIONS[0], {"target": "outside", "label": "Other"}], [OPTIONS[0], {"target": "vault.b", "label": "x\ny"}]]:
+		f = sample()
+		t = stream.ask("scan terminal", f)
+		check(stream.begin_review(t, f, "check", "en", wrong).is_empty() and not stream.awaiting_review(), "bad binding")
+
+
+func _stale() -> void:
+	for change in ["distance", "x", "player", "permission", "generation", "covered", "wide", "expired", "superseded",
+			"fake", "actor", "tick", "reload", "revision", "same"]:
+		var job := start()
+		var fresh := eyes._current if change == "same" else sample(change, 17 if change == "expired" else 2,
+				2 if change == "revision" else 1)
+		match change:
+			"superseded": sample()
+			"fake": fresh = fresh.duplicate(true)
+			"actor": fresh = Perception.new("ren", world._epoch).sample("ren", world._epoch, 1, 2, 1, [], [])
+			"tick": world.advance(3)
+			"reload":
+				world.reset(world._epoch + 1)
+				eyes.reset(world._epoch)
+				fresh = sample()
+		var t := stream.finish(job, pick(job), fresh)
+		check(t.route == "stale" and not t.can_confirm and not stream.awaiting_review(), "stale " + change)
+		stream.invalidate()
+		world.reset(world._epoch + 1)
+		eyes.reset(world._epoch)
+
+
+func _failures() -> void:
+	for bad in [{"choiceId": "c0"}, {"choiceId": "c3"}, {"choiceId": "vault.b"}, {"choiceId": "c01"},
+			{"choiceId": "c２"}, {"source": "local"}, {"source": "other"}, {"decision": "execute"},
+			{"decision": "abstain"}, {"reason": "timeout"}, {"revision": 0}, {"id": ""}, {"extra": 1}]:
+		var job := start()
+		var wrong := pick(job)
+		wrong.merge(bad, true)
+		var t := stream.finish(job, wrong, sample())
+		check(t.reason == "invalid_review" and not t.can_confirm and not stream.awaiting_review(), "bad response")
+	var revise := start()
+	var response := pick(revise)
+	response.erase("choiceId")
+	response.decision = "abstain"
+	check(stream.finish(revise, response, sample()).route == "clarify", "abstain")
+	var pending := start()
+	check(stream.ask("stop", sample()).route == "cancel" and not stream.awaiting_review(), "stop during review")
+	var latest := stream.ask("scan amber", sample())
+	check(stream.finish(pending, pick(pending), sample()).is_empty() and latest == stream.current(), "late")
+	var hung := start(1)
+	# A simulated frame can advance faster than the monotonic clock.
+	var until := Time.get_ticks_usec() + 2200
+	while Time.get_ticks_usec() < until:
+		await process_frame
+	check(stream.finish(hung, pick(hung), sample()).reason == "timeout", "wall deadline")
+	var never := start()
+	check(stream.expire(17) and not stream.awaiting_review() and stream.finish(never, pick(never), sample()).is_empty(),
+			"expire")
+	var client := Client.new()
+	root.add_child(client)
+	var disabled := start()
+	var reply := await stream.query(disabled, client)
+	check(reply.reason == "unavailable" and (await stream.query(disabled, client)).is_empty(), "one dispatch")
+	check(stream.finish(disabled, reply, sample()).reason == "unavailable", "unavailable")
+	client.queue_free()
+
+
+func _run() -> void:
+	_local()
+	_bindings()
+	_stale()
+	await _failures()
+	check(effects == 1, "unexpected effect")
+	print("GAMECUE_COORDINATION checks=", checks, " failures=", failures)
+	quit(1 if failures else 0)

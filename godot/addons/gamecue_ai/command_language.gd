@@ -1222,7 +1222,7 @@ func resolve(input: String, frame: Dictionary, offered_verb: String = "") -> Dic
 
 
 # LiveCommands has already validated the same items before entering here.
-func _read(input: String, items: Array, offered_verb: String) -> Dictionary:
+func _read(input: String, items: Array, offered_verb: String, scope: Variant = null) -> Dictionary:
 	if _actions.is_empty() or not Rules.plain(input, 256) or _reserved(input) or \
 			(offered_verb != "" and not _actions.has(offered_verb)):
 		return _end("none", "invalid")
@@ -1291,6 +1291,10 @@ func _read(input: String, items: Array, offered_verb: String) -> Dictionary:
 		return _end("none", "no_action")
 	var noun: Dictionary = {} if names.is_empty() else names[-1 if last else 0]
 	if noun.is_empty() and axis == "name":
+		if scope != null:
+			for item: Dictionary in items:
+				if verb in item.verbs:
+					scope[item.id] = verb
 		return _end("clarify", "no_target")
 	var target := ""
 	var available := false
@@ -1300,6 +1304,8 @@ func _read(input: String, items: Array, offered_verb: String) -> Dictionary:
 		if not noun.is_empty() and noun.ids.has(item.id) == exclude:
 			continue
 		var supports: bool = verb in item.verbs
+		if scope != null and supports:
+			scope[item.id] = verb
 		if not _strict_reference and not supports:
 			continue
 		var cost := 0.0

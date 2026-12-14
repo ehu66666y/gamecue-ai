@@ -69,7 +69,11 @@ namespace LSM.GameAI
         /// Resolve one line against the live room. Only a preview can be confirmed.
         /// An offered verb supplies context for a reply to a host question.
         /// </summary>
-        public ScopedTurn Ask(string input, TurnContext context, long tick, string offeredVerb = "")
+        public ScopedTurn Ask(string input, TurnContext context, long tick, string offeredVerb = "") =>
+            Read(input, context, tick, offeredVerb, null);
+
+        internal ScopedTurn Read(string input, TurnContext context, long tick, string offeredVerb,
+            Dictionary<string, string> scope)
         {
             if (inCallback)
             {
@@ -80,26 +84,45 @@ namespace LSM.GameAI
             if (context == null) return Reply("stale", "invalid_context");
             if (tick < 0 || tick > long.MaxValue - ttl || !Advance(tick))
                 return Reply("stale", "invalid_tick");
-            var choice = language.Resolve(input, context, offeredVerb);
+            var choice = language.Resolve(input, context, offeredVerb, scope);
             if (choice.Route != "preview")
                 return Reply(choice.Route, choice.Reason);
 
+            if (offeredVerb != "" && !declared.Contains(offeredVerb))
+                return Reply("clarify", "unavailable");
+            return IssueCore(context, tick, choice.Verb, choice.TargetId, choice.Reason);
+        }
+
+        internal ScopedTurn Pause(string route, string reason)
+        {
+            Invalidate();
+            return Reply(route, reason);
+        }
+
+        internal ScopedTurn Issue(TurnContext context, long tick, string verb, string id, string reason)
+        {
+            if (receipt != null || inCallback || tick < 0 || tick > long.MaxValue - ttl || !Advance(tick))
+                return Pause("stale", "invalid_tick");
+            return IssueCore(context, tick, verb, id, reason);
+        }
+
+        ScopedTurn IssueCore(TurnContext context, long tick, string verb, string id, string reason)
+        {
             // TurnContext guarantees unique IDs. The language can suggest one,
             // but only the room and this stream's schema can authorize the pair.
-            var target = context.Items.FirstOrDefault(item => item.Id == choice.TargetId);
-            if (!declared.Contains(choice.Verb) || target == null || !target.Verbs.Contains(choice.Verb) ||
-                (offeredVerb != "" && !declared.Contains(offeredVerb)))
+            var target = context.Items.FirstOrDefault(item => item.Id == id);
+            if (!declared.Contains(verb) || target == null || !target.Verbs.Contains(verb))
                 return Reply("clarify", "unavailable");
 
             try { receipt = ledger.Observe(context.Actor, tick, context.Items.ToArray(), ttl); }
             catch (ArgumentException) { return Reply("blocked", "busy"); }
-            if (!ledger.Propose(receipt, choice.Verb, new[] { target.Id }))
+            if (!ledger.Propose(receipt, verb, new[] { target.Id }))
             {
                 Invalidate();
                 return Reply("clarify", "unavailable");
             }
             snapshot = context;
-            return Reply("preview", choice.Reason);
+            return Reply("preview", reason);
         }
 
         /// <summary>
