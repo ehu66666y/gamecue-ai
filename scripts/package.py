@@ -1,8 +1,10 @@
 """Build local, framework-dependent distribution packages. No publishing or downloads."""
+import argparse
 import gzip
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -22,6 +24,13 @@ UNITY = json.loads((PACK / "package.json").read_text(encoding="utf-8"))
 VERSION = UNITY["version"]
 OUT = ROOT / "dist" / VERSION
 GODOT = ROOT / "godot"
+DEVELOPER_PACKAGES = (
+    f"com.lsm.gameai-{VERSION}.tgz",
+    *(f"GameCueAI-{kind}-{VERSION}.zip" for kind in
+      ("tools", "Godot", "Godot-Store", "Godot-demo", "benchmarks", "Fit")),
+)
+EXTRA_PACKAGES = tuple(f"GameCueAI-{kind}-{VERSION}.zip" for kind in ("Press", "Playground", "source"))
+HABITS_FILES = ("habits.tscn", "habits.gd", "harbour.gd")
 
 
 def checked_files(root):
@@ -77,11 +86,33 @@ def godot_files(demo):
             continue
         files[name] = path
     if demo:
+        habits = package_fitted.checked(ROOT / "examples/habits")
+        files.update({"habits/" + name: package_fitted.checked(habits / name) for name in HABITS_FILES})
         files.update(godot_tests())
         files["README.md"] = GODOT / "README.md"
         files["LICENSE"] = ROOT / "LICENSE"
         files["NOTICE"] = ROOT / "NOTICE"
     return files
+
+
+def demo_readme(path):
+    intro = f"""# GameCue AI {VERSION} · Godot 4.8
+
+Extract the whole ZIP, import `project.godot` in Godot 4.8 and wait for the first scan.
+Press **F5** for Rain House. To run one example, open its scene and press **F6**.
+
+完整解压后，在 Godot 4.8 导入 `project.godot`，等编辑器扫描完毕。按 **F5** 进入雨夜小屋。
+单独体验下面的示例时，打开对应场景并按 **F6**。
+
+- [First scene · 插件首例](addons/gamecue_ai/examples/first_scene/first_scene.tscn)
+- [Habits · 小梅的习惯](habits/habits.tscn) — Switch between Caring, Friendly and Reserved.
+  Click **Hand free** to block the gesture. Click **Hands full** to free Mei's hand, then try **Interrupt**.
+  切换「体贴」「热情」「内敛」，再点「有手空闲」让小梅忙起来，看看相同线索下的反应有何不同。
+  切回空闲后点「打断」即可撤销提示。
+
+"""
+    guide = path.read_text("utf8")
+    return (intro + ("#" if guide.startswith("# ") else "") + guide).encode("utf8")
 
 
 def package_godot(target, demo):
@@ -92,7 +123,13 @@ def package_godot(target, demo):
                 raise ValueError(f"Unexpected Godot asset: {path}")
             entry = zipfile.ZipInfo(name)
             entry.external_attr = 0o100644 << 16
-            archive.writestr(entry, path.read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
+            if name == "project.godot":
+                data = package_fitted.demo_config(path)
+            elif name == "README.md":
+                data = demo_readme(path)
+            else:
+                data = path.read_bytes()
+            archive.writestr(entry, data, compress_type=zipfile.ZIP_DEFLATED)
     with zipfile.ZipFile(target) as archive:
         if archive.testzip() is not None:
             raise RuntimeError("Godot archive failed its CRC check.")
@@ -104,9 +141,15 @@ def package_godot(target, demo):
             archive.getinfo(("data/" if demo else "gamecue_examples/") + name)
         archive.getinfo("examples/cuepack/rain.cuepack")
         archive.getinfo("docs/CUEPACK.md")
+        for name in package_fitted.FIRST_FILES:
+            archive.getinfo(package_fitted.FIRST_SCENE + name)
         for sample in ("control", "checks", "image", "video", "search", "gameplay"):
             archive.getinfo(("data/" if demo else "gamecue_examples/") + "edge/" + sample + ".json")
         if demo:
+            if archive.read("project.godot") != package_fitted.demo_config(GODOT / "project.godot"):
+                raise RuntimeError("Wrong project in the demo archive.")
+            for name in HABITS_FILES:
+                archive.getinfo("habits/" + name)
             for cabin in ("cabin.tscn", "cabin.gd", "cabin_world.gd", "cabin_art.gd", "delivery.gd", "room_turns.gd",
                           "companion_session.gd", "room_history.gd", "crowd.tscn", "crowd.gd", "crowd_scenario.gd"):
                 archive.getinfo("demo/" + cabin)
@@ -162,10 +205,29 @@ def package_tools(target, work):
                         f"godot/data/edge/checks{suffix}.json", "--tier", "offline"], cwd=work / "smoke", check=True)
 
 
+def experiment_files():
+    # Keep the offline articles and their diagrams together. No general-purpose script glob.
+    root = package_fitted.checked(ROOT / "docs/experiments")
+    names = {"docs/experiments/render.py"}
+    folders = [root]
+    while folders:
+        for item in folders.pop().iterdir():
+            if item.name.startswith(".") or item.name == "__pycache__":
+                continue
+            if package_fitted.checked(item).is_dir():
+                folders.append(item)
+            elif item.suffix in (".svg", ".md"):
+                names.add(item.relative_to(ROOT).as_posix())
+    return names
+
+
 def training_files():
     locked = json.loads((ROOT / "benchmarks/transfer.lock.json").read_text("utf-8"))["files"]
-    names = set(locked) | {
+    names = set(locked) | experiment_files() | {
         "README.md", "README.zh-CN.md", "CHANGELOG.md", "SECURITY.md", "SUPPORT.md", "TOOLS.md",
+        "docs/brand/habit-en.png", "docs/brand/habit-zh.png",
+        "docs/brand/gamecue.svg", "docs/brand/cover-en.jpg", "docs/brand/cover-zh.jpg",
+        "scripts/store_addon.py", "tests/store_addon.py",
         "docs/CROWD.md", "docs/NAVIGATION.md", "docs/BEHAVIOR.md", "docs/SESSION.md", "docs/ALTERNATIVES.md",
         "docs/API.md", "docs/CONTROL-MEDIA.md", "docs/FEATURE-AUDIT.md", "docs/INTEGRATION.md",
         "docs/MODELS.md", "docs/ON-DEVICE.md", "docs/RESEARCH.md", "docs/openapi.json",
@@ -255,7 +317,7 @@ def check_replays(work):
     subprocess.run([sys.executable, "tests/cuepack.py"], cwd=work, check=True)
     for script in ("tools/gamecue_fit/behavior.py", "benchmarks/crowd.py", "benchmarks/field.py",
                    "benchmarks/field_audit.py", "benchmarks/field_chart.py", "benchmarks/overview.py",
-                   "benchmarks/runtime_figures.py"):
+                   "benchmarks/runtime_figures.py", "docs/experiments/render.py"):
         subprocess.run([sys.executable, script, "--check"], cwd=work, check=True)
 
 
@@ -314,11 +376,11 @@ def package_benchmarks(target, work):
     subprocess.run([sys.executable, "benchmarks/motion.py", "--check"], cwd=work, check=True)
 
 
-def main():
+def verify_versions():
     props = ET.parse(ROOT / "Directory.Build.props")
     info = json.loads((ROOT / "docs/openapi.json").read_text(encoding="utf-8"))["info"]
-    if VERSION != props.findtext(".//Version") or VERSION != info["version"]:
-        raise RuntimeError("Version mismatch between SDK, Unity and OpenAPI.")
+    if len({VERSION, props.findtext(".//Version"), info["version"], package_fitted.VERSION}) != 1:
+        raise RuntimeError("Version mismatch between SDK, Unity, OpenAPI and the distribution scripts.")
     if {UNITY["license"], props.findtext(".//PackageLicenseExpression"), info["license"]["identifier"]} != {"Apache-2.0"}:
         raise RuntimeError("License mismatch between SDK, Unity and OpenAPI.")
     plugin = GODOT / "addons/gamecue_ai"
@@ -327,35 +389,65 @@ def main():
         for location in (PACK, plugin):
             if (location / (name + ".md")).read_bytes() != expected:
                 raise RuntimeError(f"{name} mismatch in {location.name}.")
-    for config in (plugin / "plugin.cfg", GODOT / "project.godot"):
-        if f'version="{VERSION}"' not in config.read_text("utf-8"):
-            raise RuntimeError(f"Godot version mismatch in {config.name}.")
+    if f'version="{VERSION}"' not in (plugin / "plugin.cfg").read_text("utf-8").splitlines():
+        raise RuntimeError("Godot plugin version mismatch.")
+    package_fitted.demo_config(GODOT / "project.godot")
+
+
+def checksum_table(developer, extras):
+    """Hash exactly this release. A stray version, backup ZIP or Windows build is never selected."""
+    lines = []
+    for name in (*DEVELOPER_PACKAGES, *EXTRA_PACKAGES):
+        optional = name in EXTRA_PACKAGES
+        path = (extras if optional else developer) / name
+        if optional and not os.path.lexists(path):
+            continue
+        if not package_fitted.checked(path).is_file() or path.resolve().name != name:
+            raise ValueError(f"Expected a regular release archive: {name}")
+        if name.endswith(".zip"):
+            with zipfile.ZipFile(path) as archive:
+                if not archive.namelist() or archive.testzip() is not None:
+                    raise ValueError(f"Invalid release archive: {name}")
+        else:
+            with tarfile.open(path, "r:gz") as archive:
+                archive.getmember("package/package.json")
+        with path.open("rb") as stream:
+            lines.append(f"{hashlib.file_digest(stream, 'sha256').hexdigest()}  {name}\n")
+    return "".join(lines).encode("ascii")
+
+
+def build_developer_packages(stage):
+    unity, tools, addon, store, demo, benchmarks, fit = (stage / name for name in DEVELOPER_PACKAGES)
+    package_unity(unity)
+    package_godot(addon, False)
+    subprocess.run([sys.executable, ROOT / "scripts/store_addon.py", "--output", store], cwd=ROOT, check=True)
+    package_godot(demo, True)
+    package_tools(tools, stage / "tools")
+    package_benchmarks(benchmarks, stage / "benchmarks-check")
+    package_fit(fit, stage / "fit-check")
+
+
+def main(checksums_only=False):
+    verify_versions()
+    for folder in (OUT.parent, OUT):
+        if os.path.lexists(folder):
+            package_fitted.checked(folder)
     OUT.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=OUT) as folder:
         stage = Path(folder)
-        unity = stage / f"com.lsm.gameai-{VERSION}.tgz"
-        tools = stage / f"GameCueAI-tools-{VERSION}.zip"
-        addon = stage / f"GameCueAI-Godot-{VERSION}.zip"
-        demo = stage / f"GameCueAI-Godot-demo-{VERSION}.zip"
-        benchmarks = stage / f"GameCueAI-benchmarks-{VERSION}.zip"
-        package_unity(unity)
-        package_godot(addon, False)
-        package_godot(demo, True)
-        package_tools(tools, stage / "tools")
-        package_benchmarks(benchmarks, stage / "benchmarks-check")
-        fit = stage / f"GameCueAI-Fit-{VERSION}.zip"
-        package_fit(fit, stage / "fit-check")
-        packages = (unity, tools, addon, demo, benchmarks, fit)
+        packages = []
+        if not checksums_only:
+            build_developer_packages(stage)
+            packages = [stage / name for name in DEVELOPER_PACKAGES]
         sums = stage / "SHA256SUMS.txt"
-        other = sorted(OUT.glob(f"GameCueAI-Windows*-{VERSION}.zip")) + sorted(OUT.glob(f"GameCueAI-source-{VERSION}.zip"))
-        with sums.open("w", encoding="ascii", newline="\n") as stream:
-            for path in [*packages, *other]:
-                with path.open("rb") as src:
-                    stream.write(f"{hashlib.file_digest(src, 'sha256').hexdigest()}  {path.name}\n")
+        sums.write_bytes(checksum_table(OUT if checksums_only else stage, OUT))
         for item in (*packages, sums):
             print(item.name, item.stat().st_size, "bytes")
             item.replace(OUT / item.name)
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--checksums-only", action="store_true",
+                        help="Refresh SHA256SUMS.txt for existing developer archives and optional Press, Playground and source ZIPs")
+    main(**vars(parser.parse_args()))

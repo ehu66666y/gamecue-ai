@@ -1,10 +1,17 @@
 """Inspect release manifests and export filters without building a package or loading a model."""
 import ast
 from fnmatch import fnmatchcase
+import hashlib
+import io
+import json
 from pathlib import Path
 import re
 import sys
+import tarfile
+import tempfile
 import unittest
+from unittest.mock import patch
+import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -12,11 +19,59 @@ from scripts import package, package_fitted
 
 
 class AssetTests(unittest.TestCase):
+    def test_frozen_measurement_and_release_version(self):
+        package.verify_versions()
+        measured = json.loads((ROOT / "benchmarks/results/2026-12-13-field/environment.json").read_text("utf8"))
+        path = package.GODOT / "project.godot"
+        original = path.read_bytes()
+        self.assertEqual(measured["files"]["godot/project.godot"], hashlib.sha256(original).hexdigest())
+        expected = original.replace(b'config/version="0.6.0"', f'config/version="{package.VERSION}"'.encode())
+        self.assertNotEqual(original, expected)
+        self.assertEqual(package_fitted.demo_config(path), expected)
+        self.assertEqual(path.read_bytes(), original)
+        with tempfile.TemporaryDirectory() as folder:
+            altered = Path(folder) / "project.godot"
+            altered.write_bytes(original.replace(b"cabin.tscn", b"ferry.tscn"))
+            with self.assertRaises(ValueError):
+                package_fitted.demo_config(altered)
+
+    def test_release_checksum_allowlist(self):
+        def write_zip(path):
+            with zipfile.ZipFile(path, "x") as archive:
+                archive.writestr("fixture.txt", path.name)
+
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder)
+            for name in package.DEVELOPER_PACKAGES:
+                if name.endswith(".tgz"):
+                    with tarfile.open(out / name, "w:gz") as tar:
+                        item = tarfile.TarInfo("package/package.json")
+                        item.size = 2
+                        tar.addfile(item, io.BytesIO(b"{}"))
+                else:
+                    write_zip(out / name)
+            for name in (f"GameCueAI-Windows-Full-{package.VERSION}.zip",
+                         f"GameCueAI-Press-draft-{package.VERSION}.zip", "GameCueAI-source-0.6.0.zip"):
+                write_zip(out / name)
+            self.assertEqual(len(package.checksum_table(out, out).splitlines()), 7)
+            for name in package.EXTRA_PACKAGES:
+                write_zip(out / name)
+            expected = "".join(f"{hashlib.sha256((out / name).read_bytes()).hexdigest()}  {name}\n"
+                               for name in (*package.DEVELOPER_PACKAGES, *package.EXTRA_PACKAGES))
+            with patch.object(package, "OUT", out), patch.object(package, "build_developer_packages") as build:
+                package.main(checksums_only=True)
+                build.assert_not_called()
+                self.assertEqual((out / "SHA256SUMS.txt").read_bytes(), expected.encode("ascii"))
+                (out / package.EXTRA_PACKAGES[0]).write_bytes(b"truncated")
+                with self.assertRaises(zipfile.BadZipFile):
+                    package.main(checksums_only=True)
+                self.assertEqual((out / "SHA256SUMS.txt").read_bytes(), expected.encode("ascii"))
+
     def test_runtime_dependencies(self):
         sources = package_fitted.project_sources()
         demo, addon = package.godot_files(True), package.godot_files(False)
         self.assertEqual(package.VERSION, package_fitted.VERSION)
-        for folder in ("demo", "addons/gamecue_ai", "data", "data/edge"):
+        for folder in ("demo", "addons/gamecue_ai", package_fitted.FIRST_SCENE, "data", "data/edge"):
             for path in (package.GODOT / folder).iterdir():
                 if path.is_file() and path.suffix in (".gd", ".tscn", ".cfg", ".json"):
                     self.assertIn(path.relative_to(package.GODOT).as_posix(), sources)
@@ -35,7 +90,15 @@ class AssetTests(unittest.TestCase):
                     self.assertIn(link, sources, name)
         for script in ("session", "crowd", "behavior", "cuepack", "nav_approach_3d"):
             self.assertIn(f"tests/{script}.gd", demo)
+        habits = {"habits/habits.tscn", "habits/habits.gd", "habits/harbour.gd"}
+        self.assertEqual({name for name in demo if name.startswith("habits/")}, habits)
+        self.assertTrue(habits.isdisjoint(addon))
+        for name in habits:
+            for ref in re.findall(r'"res://([w./-]+)"', demo[name].read_text("utf8")):
+                self.assertIn(ref, demo, name)
         for manifest in (demo, addon, package_fitted.project_files()):
+            for filename in ("first_scene.tscn", "first_scene.gd", "ferry_art.gd"):
+                self.assertIn("addons/gamecue_ai/examples/first_scene/" + filename, manifest)
             self.assertIn("examples/cuepack/rain.cuepack", manifest)
             self.assertIn("docs/CUEPACK.md", manifest)
             self.assertFalse(any(name.startswith("benchmarks/") for name in manifest))
@@ -71,6 +134,12 @@ class AssetTests(unittest.TestCase):
                 self.assertIn(f"{folder}/{name}", files)
         self.assertIn("README.zh-CN.md", files)
         self.assertIn("tests/cuepack.py", files)
+        for name in ("scripts/store_addon.py", "tests/store_addon.py", "docs/experiments/render.py",
+                     "docs/brand/gamecue.svg", "docs/brand/cover-en.jpg", "docs/brand/cover-zh.jpg"):
+            self.assertIn(name, files)
+        for path in (ROOT / "docs/experiments").rglob("*"):
+            if path.is_file() and path.suffix in (".md", ".svg"):
+                self.assertIn(path.relative_to(ROOT).as_posix(), files)
         for chart in ("field", "room", "transfer", "latency"):
             for lang in ("zh", "en"):
                 self.assertIn(f"docs/figures/{chart}-{lang}.svg", files)

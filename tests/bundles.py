@@ -64,7 +64,9 @@ class BundleTests(unittest.TestCase):
     def test_apache_license_and_attribution(self):
         # SHA-256 of the canonical https://www.apache.org/licenses/LICENSE-2.0.txt (LF).
         license_text = (ROOT / "LICENSE").read_bytes()
-        self.assertEqual(hashlib.sha256(license_text).hexdigest(),
+        attribution = b"Copyright 2026 LSM\n\n"
+        self.assertTrue(license_text.startswith(attribution))
+        self.assertEqual(hashlib.sha256(license_text[len(attribution):]).hexdigest(),
                          "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30")
         notice = (ROOT / "NOTICE").read_bytes()
         self.assertIn(b"Copyright 2026 LSM", notice)

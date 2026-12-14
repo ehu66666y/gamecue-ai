@@ -1,5 +1,20 @@
 # GameCue AI for Godot
 
+## Play Morning Rain / 试玩《渡口晨雨》
+
+1. Open a blank Godot 4.8 project. Install the store ZIP so that `res://addons/gamecue_ai/plugin.cfg` exists. Enable **GameCue AI** under **Project Settings → Plugins**. Check for one `GameCueAI` autoload.
+2. Open [first_scene.tscn](examples/first_scene/first_scene.tscn) and press **F6**. No main scene, model, account or server is needed. Use **中文** or **EN** in the top right to switch language.
+3. Ask for an umbrella, interrupt with **What’s for breakfast?**, then pick **The one closer to you.** The highlighted umbrella stays on the rack until you confirm. You can also click a canopy directly.
+4. Try **Swap umbrella positions** before **Confirm**. The old selection is blocked. Pick the closer one again and confirm to see it leave the rack and enter your bag. **Stop** or **Esc** cancels a pending request. **Reset** restarts the scene.
+
+在空白 Godot 4.8 工程安装商店包，确认插件配置位于 `res://addons/gamecue_ai/plugin.cfg`，在「项目设置 → 插件」中启用 GameCue AI。打开 `res://addons/gamecue_ai/examples/first_scene/first_scene.tscn`，按 **F6**，右上角切换到中文。无需设置主场景、下载模型或启动服务。
+
+点「借我一把伞吧」，插话「早餐吃什么？」，再选「离你近的」。也可以直接点伞面。此时伞还在架上。先交换位置，再点「确认借伞」，旧选择会被拦截。重新选近的那把并确认，伞架计数减少，背包里出现对应的伞。「停下」或 **Esc** 取消当前请求，「重来」重置场景。
+
+**How it works / 接入点** · [first_scene.gd](examples/first_scene/first_scene.gd) uses authored bilingual phrases in `side_dialogue.gd`, live distances in `spatial_choice.gd` and a second permission check in `interaction.gd`. The scene owns both the rack and bag. 手写台词只匹配预设选项。插件保留对话和回执，场景负责计算距离、核对物体代次并实际交付。
+
+**Package layout / 包内容** · The store ZIP contains only `addons/gamecue_ai/`, including this self-contained scene. The additional `gamecue_examples/`, `data/`, `demo/` and `docs/` paths below refer to the full developer addon or source demo. 商店包仅含插件和这个独立场景。下文其余素材路径对应完整开发包或源码示例。
+
 ## 0.6 · Conversations / 话题切换
 
 Keep one `side_dialogue.gd` instance per actor. Load `side_dialogue.json` from `gamecue_examples/` (addon ZIP) or `data/` (demo). Feed complete utterances to `turn`. Only the host can confirm. Resolve live distances with `spatial_choice.gd`. See `demo/room_turns.gd` in the demo.
@@ -42,7 +57,7 @@ Commercial and closed-source games can use the addon under Apache-2.0. Include t
 
 Copy `addons/gamecue_ai/` into your project, then enable **GameCue AI** in **Project Settings → Plugins**. The plugin registers the `GameCueAI` autoload. To run without the editor plugin, register `client.gd` as that autoload yourself. Keep a single owner for the bundled native runtime.
 
-The plugin ZIP includes two sample packs in `gamecue_examples/`. Copy them to a new folder if that name is already used. The full demo project uses `res://data/` instead. Include `*.json` in export filters.
+The full developer addon ZIP includes sample packs in `gamecue_examples/`. Copy them to a new folder if that name is already used. The full demo project uses `res://data/` instead. Include `*.json` in export filters.
 
 ```gdscript
 func _ready() -> void:
@@ -72,7 +87,7 @@ func speak(question: String) -> void:
 
 将 `addons/gamecue_ai/` 复制到工程，在项目设置的插件页启用 **GameCue AI**，由插件注册 `GameCueAI` 自动加载节点。也可以手动把 `client.gd` 注册为同名节点。内置原生运行时应当只由一个节点管理。
 
-插件 ZIP 另附 `gamecue_examples/` 中英文内容包。若原项目已有同名目录，请单独放置并改路径。完整示例工程使用 `res://data/`。导出时包含 `*.json`。
+完整开发插件 ZIP 另附 `gamecue_examples/` 中英文内容包。若原项目已有同名目录，请单独放置并改路径。完整示例工程使用 `res://data/`。导出时包含 `*.json`。
 
 ```gdscript
 func _ready() -> void:

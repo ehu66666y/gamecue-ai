@@ -1,0 +1,52 @@
+name: "Unexpected character action / 角色误动作"
+description: "A character chose the wrong target, acted early or ignored a stop. 角色选错目标、提前行动或没有停下。"
+title: "[Behavior] "
+labels:
+  - "bug"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Give one replayable example in English or Chinese. This report is public. Replace real names and omit private saves, player logs and credentials.
+        中英文均可。请用虚构内容还原一次误动作，不要上传真实存档、玩家日志或凭据。[Report security issues privately / 私下报告安全问题](https://github.com/ehu66666y/gamecue-ai/security/advisories/new)
+  - type: input
+    id: build
+    attributes:
+      label: "Build, platform and language / 版本、平台和界面语言"
+      description: "Include the ZIP name or commit. Add the engine or browser version if relevant. 请注明下载包名或提交号，按需补充引擎或浏览器版本。"
+      placeholder: "Windows Full v0.6.0 · Windows 11 x64 · 中文"
+    validations:
+      required: true
+  - type: textarea
+    id: scene
+    attributes:
+      label: "Starting state / 初始状态"
+      description: "Which scene, character and objects? Mention locked or hidden targets, pending requests and any restored state. 写明场景、角色、物品、锁定或遮挡、待确认请求，以及是否读档。"
+      placeholder: "Rain House, fresh start, both cases unlocked. / 雨夜小屋，新开局，两个伞柜都未上锁。"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Inputs in order / 按顺序列出操作"
+      description: "Give exact fictional wording and clicks, including the moment you confirmed, cancelled or changed the room. 写明虚构指令原文、点击顺序、确认或取消时机，以及场景何时变化。"
+      placeholder: |
+        1. Ask for an umbrella. / 说“递给我一把伞”。
+        2. Select red. Lock the red case. / 选红伞，再给红伞柜上锁。
+        3. Press Confirm. / 点“确认行动”。
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: "What happened and how often? / 实际发生了什么，出现几次？"
+      description: "Separate the preview from movement and item changes. Include a short reason code if shown and a count such as 2/3. 区分预览、实际移动和物品变化。可附简短原因码和复现次数，例如三次中出现两次。"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Expected behavior / 预期行为"
+      description: "Which target or action was allowed? Should the character have asked, waited or stopped? 请说明当时允许的目标与动作，角色是否应当追问、等待或停下。"
+    validations:
+      required: true

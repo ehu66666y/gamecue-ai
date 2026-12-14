@@ -1,8 +1,14 @@
 # GameCue AI
 
-[English](README.md) · [v0.6.0](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.6.0) · [构建与测试](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml) · [Apache-2.0](LICENSE) · [作者 LSM](https://github.com/ehu66666y)
+[English](README.md) · [v0.6.1](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.6.1) · [构建与测试](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml) · [Apache-2.0](LICENSE) · [作者 LSM](https://github.com/ehu66666y)
 
-**为 Godot 和 Unity / C# 游戏接入端侧小模型。** GameCue AI 把玩家的话转成游戏能检查的台词、物品和动作 ID。开发者可以从预写对白开始，加上本地向量检索、场景分类器或按需调用的语言模型。Windows 示例把推理库和权重装进游戏，解压后可断网运行。
+[![GameCue AI · 离线对白与角色微动作](docs/brand/cover-zh.jpg)](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.6.1/GameCueAI-Playground-0.6.1.zip)
+
+**同伴看见你搬着木箱回头，顺手把伞往你那边偏了偏。** 如果她也腾不出手呢？如果她压根没看见你呢？
+
+GameCue AI 帮游戏开发者把小模型接到角色的对白、观察和动画上。先用预写台词和动作做一个能玩的场景，再按需要接入本地分类器、向量检索或语言模型。游戏决定角色看到了什么、能做什么、什么时候必须停下。
+
+**[浏览器离线试玩](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.6.1/GameCueAI-Playground-0.6.1.zip) · [Godot 4.8 插件](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.6.1/GameCueAI-Godot-Store-0.6.1.zip) · [110 句实测复盘](docs/experiments/110-turns.zh-CN.md) · [讨论区](https://github.com/ehu66666y/gamecue-ai/discussions)**
 
 **[给编程智能体的接入 Skill](skills/gamecue-integrate/SKILL.md) · [十分钟接入 Godot](docs/GODOT-QUICKSTART.md) · [Unity / C#](packages/com.lsm.gameai/README.md) · [下载试玩](#下载试玩) · [查看实测](#查看实测)**
 
@@ -17,11 +23,32 @@
 
 ### 交给开发 Agent 接入
 
-**[打开 gamecue-integrate 技能文件](skills/gamecue-integrate/SKILL.md) · [下载含 Skill 的 Fit 工具包](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.6.0/GameCueAI-Fit-0.6.0.zip)**
+**[打开 gamecue-integrate 技能文件](skills/gamecue-integrate/SKILL.md) · [下载含 Skill 的 Fit 工具包](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.6.1/GameCueAI-Fit-0.6.1.zip)**
 
 把下面这段话发给能读取项目文件的编程助手。支持并已安装该技能的客户端可以用 `$gamecue-integrate` 调用。其他 Agent 或 Harness 可直接读取文件。
 
 > 按 `skills/gamecue-integrate/SKILL.md` 检查我当前的工程，选一个 NPC 接入离线问答。沿用已有的输入、停止键和场景切换逻辑。用玩家中途改口、切走场景、模型不可用三个例子验收。列出改动和复现命令。关闭媒体生成，不下载权重，不写入密钥。
+
+## 一个习惯，三种反应
+
+打开[离线试玩包](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.6.1/GameCueAI-Playground-0.6.1.zip)里的 `index.html`，选 **角色习惯**。想改代码就打开 [Godot 示例工程](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.6.1/GameCueAI-Godot-demo-0.6.1.zip)，选 `habits/habits.tscn` 按 F6。
+
+| 试一试 | 观察小梅 |
+| --- | --- |
+| 保持“回头求助”，把性格从体贴换成热情或内敛 | 同一个求助信号，可以偏伞、点头，也可以只看一眼 |
+| 换成“停步回看”，再换成“快速连发” | 回头本身不代表需要帮忙。看模型分数有没有跨过阈值 |
+| 把双手改为正忙，再遮住视线 | 双手正忙时游戏拦下动作。看不见来人时，连分类器也不调用 |
+| 刚开始偏伞就打断，再试立即重放 | 姿势复位，重复的提示受五秒冷却限制。修改选项会开启一次新试验 |
+
+![七号码头上，小梅根据旅客的动作决定是否偏伞。右侧可切换事件、个性和现场条件。](docs/brand/habit-zh.png)
+
+**给开放世界角色添习惯时，只需把判断接在关键事件上。** 宿主挑出最近三秒可见的事件，[26 维 int8 分类器](docs/BEHAVIOR.md)判断是否适合提示。开发者编排[姿态曲线](docs/MOTION.md)，逐帧混合由游戏完成。这里显示的分数是决策值，不能当成概率。可以把同一组输入接到自家角色的目光、点头或握伞动画上。
+
+**“什么时候帮忙”和“拿哪一把伞”可以分开验证。** 切到 **渡口晨雨**，先借伞，插话问早餐，再选“离你近的”。确认前交换两把伞的位置，旧选择会失效。这个例子用台词和坐标计算。要试“伸手就能拿到的那把”一类含蓄表达，请用下方 Windows 复核版，语言模型只在限定候选里辅助理解。
+
+[场景源码](https://github.com/ehu66666y/gamecue-ai/tree/v0.6.1/examples/habits) · [动作提议与回执](docs/INTERACTIONS.md) · [浏览器重建步骤](https://github.com/ehu66666y/gamecue-ai/blob/v0.6.1/docs/PLAYGROUND.md)
+
+在具身仿真里，可以把观察、提议、执行和结果回传接到模拟器。这里验证的是 Godot 场景。大型商业游戏的整机帧预算、真实机器人控制和硬件安全都没有经过验证。
 
 ## 从一句话到一次游戏动作
 
@@ -60,6 +87,10 @@ python benchmarks/field_audit.py --check
 
 ## 下载试玩
 
+**0.6.1** · [离线浏览器包](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.6.1/GameCueAI-Playground-0.6.1.zip) · [Godot 商店格式 ZIP](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.6.1/GameCueAI-Godot-Store-0.6.1.zip) · [中英文宣传素材](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.6.1/GameCueAI-Press-0.6.1.zip) · [安装说明](https://github.com/ehu66666y/gamecue-ai/blob/v0.6.1/godot/addons/gamecue_ai/README.md)
+
+**带模型的 Windows 包沿用 0.6.0**，请使用[该版本的校验表](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.6.0/SHA256SUMS.txt)。最新的角色习惯和借伞示例在上方浏览器包和下方新版 Godot 示例工程里。
+
 三个 Windows 压缩包分别约 **100.2 MB、551.3 MB 和 62.6 MB**，按表格顺序排列，使用十进制单位。首次解压和加载模型还需要额外磁盘空间。
 
 第一次玩，选 **[Windows 玩家版](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.6.0/GameCueAI-Windows-Full-0.6.0.zip)**。完整解压后打开 `GameCueAI.exe`，保留旁边的 DLL、模型文件和 `Licenses` 目录。想改场景，选 **[Windows 可编辑工程](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.6.0/GameCueAI-Windows-Fitted-Kit-0.6.0.zip)**，用 Godot 4.8 导入其中的 `project.godot`。
@@ -90,13 +121,13 @@ Full 和 Fitted Kit 首次运行会在用户的游戏数据目录缓存约 54 MB
 
 | 下载 | 包内内容 | 从这里开始 |
 | --- | --- | --- |
-| [Godot 插件](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.6.0/GameCueAI-Godot-0.6.0.zip) · [Godot 示例工程](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.6.0/GameCueAI-Godot-demo-0.6.0.zip) | 不带权重，可直接运行预写内容 | [第一次接入](docs/GODOT-QUICKSTART.md) · [模型打包](docs/BUNDLING.md) |
-| [Unity 包](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.6.0/com.lsm.gameai-0.6.0.tgz) | C# 托管接口、Unity 示例 | [Unity 接入说明](packages/com.lsm.gameai/README.md) |
-| [CLI 与 SDK](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.6.0/GameCueAI-tools-0.6.0.zip) · [源码](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.6.0/GameCueAI-source-0.6.0.zip) | 命令行工具与其他引擎的接入代码 | [工具说明](TOOLS.md) · [OpenAPI](docs/openapi.json) |
-| [Fit 训练工具](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.6.0/GameCueAI-Fit-0.6.0.zip) | 用场景例句拟合分类器 | [训练、验证与导出](docs/SPECIALIZATION.md) |
-| [实测资料包](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.6.0/GameCueAI-benchmarks-0.6.0.zip) | 原始记录和离线报告 | 解压后打开 `index.html` |
+| [Godot 插件](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.6.1/GameCueAI-Godot-0.6.1.zip) · [Godot 示例工程](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.6.1/GameCueAI-Godot-demo-0.6.1.zip) | 不带权重，可直接运行预写内容 | [第一次接入](docs/GODOT-QUICKSTART.md) · [模型打包](docs/BUNDLING.md) |
+| [Unity 包](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.6.1/com.lsm.gameai-0.6.1.tgz) | C# 托管接口、Unity 示例 | [Unity 接入说明](packages/com.lsm.gameai/README.md) |
+| [CLI 与 SDK](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.6.1/GameCueAI-tools-0.6.1.zip) · [源码](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.6.1/GameCueAI-source-0.6.1.zip) | 命令行工具与其他引擎的接入代码 | [工具说明](TOOLS.md) · [OpenAPI](docs/openapi.json) |
+| [Fit 训练工具](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.6.1/GameCueAI-Fit-0.6.1.zip) | 用场景例句拟合分类器 | [训练、验证与导出](docs/SPECIALIZATION.md) |
+| [实测资料包](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.6.1/GameCueAI-benchmarks-0.6.1.zip) | 原始记录和离线报告 | 解压后打开 `index.html` |
 
-[下载 SHA-256 校验表](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.6.0/SHA256SUMS.txt) · [发版验收记录](docs/VERIFICATION.md) · [使用帮助](SUPPORT.md)
+[下载 SHA-256 校验表](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.6.1/SHA256SUMS.txt) · [发版验收记录](docs/VERIFICATION.md) · [使用帮助](SUPPORT.md)
 
 保留的历史版本包括 [0.5.0 雨夜小屋](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.5.0)、[0.4.0 北湾渡口](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.4.0) 和 [0.3.0 生成、匹配及纯台词包](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.3.0)。
 

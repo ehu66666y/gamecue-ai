@@ -12,10 +12,12 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.6.0"
+VERSION = "0.6.1"
 OUT = ROOT / "dist" / VERSION
 TRAINING = ROOT / "benchmarks/results/2026-12-13-specialists/training.json"
 ADDON = "addons/gamecue_ai/"
+FIRST_SCENE = ADDON + "examples/first_scene/"
+FIRST_FILES = ("first_scene.tscn", "first_scene.gd", "ferry_art.gd")
 NATIVE = ADDON + "native/"
 DLLS = {"gamecue.dll", "llama.dll", "ggml.dll", "ggml-base.dll", "libomp.dll", "msvcp140.dll",
         "vcruntime140.dll", "vcruntime140_1.dll", "ggml-cpu-x64.dll"}
@@ -198,6 +200,18 @@ GameCue AI © 2026 LSM · [Apache-2.0](Licenses/LICENSE) · [NOTICE](Licenses/NO
 """.encode("utf-8")
 
 
+def demo_config(source):
+    # field.py verifies the original 0.6.0 project byte for byte. The shipped demo alone
+    # carries the distribution version. Never rewrite a source or benchmark fixture.
+    config = source.read_bytes()
+    original = b'config/version="0.6.0"'
+    if hashlib.sha256(config).hexdigest() != "9a64cf65e31de18c934957cd733bff45037ad42f818d189f417f58f72b78206d":
+        raise ValueError("Unexpected change in the recorded Rain House project")
+    if config.splitlines().count(original) != 1:
+        raise ValueError("Expected the recorded Rain House project version")
+    return config.replace(original, f'config/version="{VERSION}"'.encode("ascii"), 1)
+
+
 def project_sources():
     # Only reviewed scene files. Never take plugin scripts, editor state or export secrets from a fit run.
     godot = ROOT / "godot"
@@ -218,13 +232,16 @@ def project_sources():
                                           "README.md", "LICENSE.md", "NOTICE.md"))
     for sample in ("ferry", "edge/checks", "edge/control", "edge/gameplay", "edge/search"):
         names.update((f"data/{sample}.json", f"data/{sample}.en.json"))
+    names.update(FIRST_SCENE + name for name in FIRST_FILES)
+    for folder in (godot / ADDON / "examples", godot / FIRST_SCENE):
+        checked(folder)
     names.update([n + ".uid" for n in names if n.endswith(".gd") and (godot / (n + ".uid")).exists()])
     for folder in (godot, godot / "demo", godot / "addons", godot / ADDON, godot / "data", godot / "data/edge"):
         checked(folder)
     result = {name: checked(godot / name) for name in names}
-    for name in ("project.godot", ADDON + "plugin.cfg"):
-        if f'version="{VERSION}"' not in result[name].read_text("utf-8"):
-            raise ValueError("Unexpected Godot version in " + name)
+    demo_config(result["project.godot"])
+    if f'version="{VERSION}"' not in result[ADDON + "plugin.cfg"].read_text("utf-8").splitlines():
+        raise ValueError("Unexpected Godot plugin version")
     return result
 
 
@@ -236,7 +253,9 @@ def cuepack_files():
 
 
 def project_files():
-    return {**project_sources(), **cuepack_files(), "README.md": guide()}
+    files = {**project_sources(), **cuepack_files(), "README.md": guide()}
+    files["project.godot"] = demo_config(files["project.godot"])
+    return files
 
 
 def collect(player, kit):

@@ -1,5 +1,13 @@
 # 更新记录
 
+## [0.6.1](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.6.1) · 2026-12-14
+
+- Try Morning Rain from an empty Godot 4.8 project. The store-format add-on includes the F6 scene and both languages.
+- Inspect an int8 help score in Rain at Pier 7. Switch between a tilt of the umbrella, a nod and a glance. Interrupt a pose, obstruct the view or occupy the companion's hands.
+- Open the offline WebGL playground, reproduce the 110-turn comparison, or use the bilingual press kit and [Discussions](https://github.com/ehu66666y/gamecue-ai/discussions). The Windows builds with models and the measurement records remain on v0.6.0.
+
+新增空工程可用的《渡口晨雨》与角色习惯示例。用同一组事件观察偏伞、点头和眼神的差别，检查视线遮挡、双手正忙和打断。发布离线浏览器试玩、中英文素材及 110 句实验复盘。带模型的 Windows 版本和原始实验沿用 0.6.0。
+
 ## [0.6.0](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.6.0) · 2026-12-13
 
 - Keep a live choice while answering unrelated questions. Add host-local dialogue APIs and distance selection in C# and Godot.

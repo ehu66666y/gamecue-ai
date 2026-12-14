@@ -1,0 +1,59 @@
+"""Assemble a bilingual press kit from an explicit list of public files."""
+import struct
+import xml.etree.ElementTree as ET
+import zipfile
+
+from package_fitted import ROOT, VERSION, checked
+
+BRAND = "docs/brand/"
+ART = "docs/experiments/"
+
+
+def dimensions(data):
+    if data.startswith(b"\x89PNG\r\n\x1a\n") and data[12:16] == b"IHDR":
+        return struct.unpack_from(">II", data, 16)
+    if data.startswith(b"\xff\xd8"):
+        i = 2
+        while i + 9 < len(data) and data[i] == 255:
+            if data[i + 1] in (192, 193, 194):
+                h, w = struct.unpack_from(">HH", data, i + 5)
+                return w, h
+            i += 2 + int.from_bytes(data[i + 2:i + 4], "big")
+    raise ValueError("Unknown image header")
+
+
+def package():
+    sizes = {BRAND + "gamecue.png": (512, 512)}
+    files = {"LICENSE", "NOTICE", "AUTHORS.md", "docs/LAUNCH.md", BRAND + "README.md",
+             BRAND + "gamecue.svg", ART + "render.py", ART + "110-turns.md",
+             ART + "110-turns.zh-CN.md", "godot/addons/gamecue_ai/README.md",
+             "godot/addons/gamecue_ai/LICENSE.md", "godot/addons/gamecue_ai/NOTICE.md"}
+    for lang in ("en", "zh"):
+        sizes.update({BRAND + f"cover-{lang}.jpg": (1280, 640), BRAND + f"store-{lang}.jpg": (1280, 720),
+                      BRAND + f"first-{lang}.png": (1280, 720), BRAND + f"habit-{lang}.png": (1000, 600)})
+        files.update({ART + f"110-{kind}-{lang}.svg" for kind in ("misses", "paired")})
+    output = ROOT / "dist" / VERSION / f"GameCueAI-Press-{VERSION}.zip"
+    output.parent.mkdir(exist_ok=True, parents=True)
+    contents = {"README.md": b"[GameCue AI - Media and captions / " + "素材与图注".encode() +
+                b"](docs/brand/README.md)\n\n[Godot listing](docs/LAUNCH.md)\n"}
+    for name in sorted(files | sizes.keys()):
+        raw = checked(ROOT / name).read_bytes()
+        if name in sizes and (dimensions(raw) != sizes[name] or len(raw) > 1_000_000):
+            raise ValueError("Unexpected media dimensions or size for " + name)
+        if name.endswith(".svg"):
+            ET.fromstring(raw)
+        if name == "godot/addons/gamecue_ai/README.md":
+            raw = raw.replace(b"](examples/", b"](https://github.com/ehu66666y/gamecue-ai/blob/v" +
+                              VERSION.encode() + b"/godot/addons/gamecue_ai/examples/")
+        contents[name] = raw
+    with zipfile.ZipFile(output, "w") as archive:
+        for name, data in contents.items():
+            archive.writestr(zipfile.ZipInfo(name), data, compress_type=zipfile.ZIP_DEFLATED)
+    with zipfile.ZipFile(output) as archive:
+        if any(archive.read(name) != data for name, data in contents.items()):
+            raise RuntimeError("Press kit verification failed")
+    print(output.name, len(contents), "files")
+
+
+if __name__ == "__main__":
+    package()

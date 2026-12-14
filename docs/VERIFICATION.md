@@ -1,5 +1,14 @@
 # Verification record / 验收记录
 
+## [0.6.1](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.6.1) · 2026-12-14
+
+- Windows x64, Godot 4.8 stable. The store archive passed **74** checks in a fresh project with graphical replay. The 68 headless checks are a subset. The existing scene and bridge suite passed. The two isolated cue pack runs checked 543 and 544 assertions.
+- In the [habit scene](https://github.com/ehu66666y/gamecue-ai/tree/v0.6.1/examples/habits), three fixed pairs yielded scores of **2.692, −1.527 and −1.387** against a 0.50 cutoff. Only the first offered help. Both language runs compare the exposed decision to the uninstrumented classifier. Tests cover veto, occlusion, prompt expiry, cooldown, interruption and reset. Scores are decision values. Three deterministic inputs cannot estimate accuracy.
+- [Offline browser test](https://github.com/ehu66666y/gamecue-ai/blob/v0.6.1/tests/playground.py) ran the packaged HTML from disk in headless Microsoft Edge with software WebGL support, offline mode and request logging. Four scenes × two languages loaded with no external request or console error. The test clicks the umbrella and help controls and compares fixed UI regions. The native Godot tests separately assert state. No browser speed claim follows from this test.
+- .NET Release passed 50/50 groups. Python integration passed 15/15. The charts use the original v0.6.0 observations. No new Windows inference build, mobile hardware, commercial game integration or physical robot was tested in this release.
+
+在 Windows x64 的 Godot 4.8 空工程里，商店包通过 74 项图形检查，包含 68 项无头检查。浏览器包实测四个场景各两种语言，离线运行期间未向外发出请求。三组模拟行为的得分用于确认模型和宿主的判断过程，不能用来估算真实玩家准确率。本版没有重测 Windows 大模型、手机、商业游戏或实体机器人。
+
 ## [0.6.0](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.6.0) · Release / 正式版 · 2026-12-13
 
 - .NET Release built without warnings or errors. All 50 groups passed. Unity 2022.3 managed compilation and Mono checks passed. Unity Editor play mode could not run because the local editor reported no valid license. No physical phone tests.

@@ -111,6 +111,10 @@ class PackageTests(unittest.TestCase):
             for name in release.NOTICES:
                 self.assertEqual(files["Licenses/" + name], (self.notices / name).read_bytes())
             if "Fitted-Kit" in path.stem:
+                self.assertIn(f'config/version="{release.VERSION}"'.encode(), files["project.godot"])
+                for name in release.FIRST_FILES:
+                    self.assertEqual(files[release.FIRST_SCENE + name],
+                                     (ROOT / "godot" / release.FIRST_SCENE / name).read_bytes())
                 for name in ("client.gd", "frame_policy.gd", "actor_journal.gd", "behavior_heads.gd", "crowd.gd",
                              "nav_approach_3d.gd", "cuepack.gd", "cuepack_schema.gd"):
                     self.assertEqual(files[release.ADDON + name], (ROOT / "godot" / release.ADDON / name).read_bytes())
