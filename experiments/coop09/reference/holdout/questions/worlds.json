@@ -1,0 +1,890 @@
+[
+  {
+    "id": "weave",
+    "actor": "mica",
+    "addresses": [
+      "Mica",
+      "米卡"
+    ],
+    "verbs": {
+      "rotate": [
+        "rotate",
+        "give a quarter turn to",
+        "turn clockwise",
+        "turn",
+        "旋转",
+        "顺时针转",
+        "转九十度",
+        "转个方向",
+        "转四分之一圈",
+        "转个九十度"
+      ],
+      "mirror": [
+        "mirror",
+        "flip",
+        "reverse left and right",
+        "reflect",
+        "左右翻转",
+        "镜像",
+        "水平翻转",
+        "左右对调",
+        "翻个面"
+      ],
+      "tile": [
+        "tile",
+        "repeat",
+        "fill the cloth with",
+        "make a repeating pattern from",
+        "平铺",
+        "铺满",
+        "重复排列",
+        "循环铺",
+        "铺成底纹"
+      ],
+      "archive": [
+        "archive",
+        "file away",
+        "put away",
+        "shelve",
+        "save to the library",
+        "归档",
+        "收进图库",
+        "放回图库",
+        "存进样本册",
+        "收起来"
+      ]
+    },
+    "items": [
+      {
+        "id": "we_703",
+        "generation": 1,
+        "label": "Rust Finch",
+        "names": [
+          "Rust Finch",
+          "锈红雀纹",
+          "red finch",
+          "锈红小雀",
+          "红雀纹",
+          "Rust",
+          "锈红",
+          "Finch",
+          "雀纹"
+        ],
+        "verbs": [
+          "rotate",
+          "mirror",
+          "tile",
+          "archive"
+        ],
+        "horizontal": -8,
+        "distance": 10.63,
+        "player_distance": 1.581,
+        "alignment": 0.6585
+      },
+      {
+        "id": "we_168",
+        "generation": 1,
+        "label": "Rust Fern",
+        "names": [
+          "Rust Fern",
+          "锈红蕨纹",
+          "red fern",
+          "红蕨纹",
+          "锈红蕨叶",
+          "Rust",
+          "锈红",
+          "Fern",
+          "蕨纹"
+        ],
+        "verbs": [
+          "rotate",
+          "tile",
+          "archive"
+        ],
+        "horizontal": 1,
+        "distance": 13.038,
+        "player_distance": 11.336,
+        "alignment": 0.9971
+      },
+      {
+        "id": "we_422",
+        "generation": 1,
+        "label": "Rust Moth",
+        "names": [
+          "Rust Moth",
+          "锈红蛾纹",
+          "red moth",
+          "红蛾纹",
+          "锈红飞蛾",
+          "Rust",
+          "锈红",
+          "Moth",
+          "蛾纹"
+        ],
+        "verbs": [
+          "mirror",
+          "tile",
+          "archive"
+        ],
+        "horizontal": -5,
+        "distance": 5.385,
+        "player_distance": 4.301,
+        "alignment": 0.3714
+      },
+      {
+        "id": "we_391",
+        "generation": 1,
+        "label": "Indigo Finch",
+        "names": [
+          "Indigo Finch",
+          "靛蓝雀纹",
+          "blue finch",
+          "蓝雀纹",
+          "靛蓝小雀",
+          "Indigo",
+          "靛蓝",
+          "Finch",
+          "雀纹"
+        ],
+        "verbs": [
+          "rotate",
+          "mirror"
+        ],
+        "horizontal": 4,
+        "distance": 5.657,
+        "player_distance": 11.597,
+        "alignment": 0.7071
+      },
+      {
+        "id": "we_845",
+        "generation": 1,
+        "label": "Indigo Fern",
+        "names": [
+          "Indigo Fern",
+          "靛蓝蕨纹",
+          "blue fern",
+          "蓝蕨纹",
+          "靛蓝蕨叶",
+          "Indigo",
+          "靛蓝",
+          "Fern",
+          "蕨纹"
+        ],
+        "verbs": [
+          "rotate",
+          "mirror",
+          "tile"
+        ],
+        "horizontal": 9,
+        "distance": 11.402,
+        "player_distance": 16.568,
+        "alignment": 0.6139
+      },
+      {
+        "id": "we_237",
+        "generation": 1,
+        "label": "Indigo Moth",
+        "names": [
+          "Indigo Moth",
+          "靛蓝蛾纹",
+          "blue moth",
+          "蓝蛾纹",
+          "靛蓝飞蛾",
+          "Indigo",
+          "靛蓝",
+          "Moth",
+          "蛾纹"
+        ],
+        "verbs": [
+          "rotate",
+          "mirror",
+          "archive"
+        ],
+        "horizontal": -1,
+        "distance": 5.099,
+        "player_distance": 6.519,
+        "alignment": 0.9806
+      }
+    ]
+  },
+  {
+    "id": "trestle",
+    "actor": "nell",
+    "addresses": [
+      "Nell",
+      "内尔"
+    ],
+    "verbs": {
+      "dispatch": [
+        "dispatch",
+        "send out",
+        "send off",
+        "let go",
+        "send",
+        "发车",
+        "发出去",
+        "放行",
+        "开出去",
+        "出发"
+      ],
+      "reroute": [
+        "reroute",
+        "divert",
+        "switch routes",
+        "change the route",
+        "take the detour",
+        "改道",
+        "换线",
+        "绕行",
+        "换条线",
+        "走备用线"
+      ],
+      "refuel": [
+        "refuel",
+        "fuel up",
+        "top up",
+        "fill up",
+        "tank up",
+        "加油",
+        "补油",
+        "加满油",
+        "补满油",
+        "加点油"
+      ],
+      "inspect": [
+        "inspect",
+        "run a check on",
+        "check over",
+        "look over",
+        "give a once-over to",
+        "检查",
+        "检修",
+        "例检",
+        "查一下",
+        "做个检查",
+        "查一遍"
+      ]
+    },
+    "items": [
+      {
+        "id": "tr_115",
+        "generation": 1,
+        "label": "North Loop Express",
+        "names": [
+          "North Loop Express",
+          "北环快车",
+          "North Express",
+          "北环快线",
+          "北快",
+          "North Loop",
+          "北环",
+          "Express",
+          "快车"
+        ],
+        "verbs": [
+          "reroute",
+          "refuel",
+          "inspect"
+        ],
+        "horizontal": -12,
+        "distance": 12.649,
+        "player_distance": 20.396,
+        "alignment": 0.3162
+      },
+      {
+        "id": "tr_264",
+        "generation": 1,
+        "label": "North Loop Local",
+        "names": [
+          "North Loop Local",
+          "北环慢车",
+          "North Local",
+          "北环站站停",
+          "北慢",
+          "North Loop",
+          "北环",
+          "Local",
+          "慢车",
+          "站站停"
+        ],
+        "verbs": [
+          "dispatch",
+          "reroute",
+          "inspect"
+        ],
+        "horizontal": 10,
+        "distance": 14.866,
+        "player_distance": 3.606,
+        "alignment": 0.7399
+      },
+      {
+        "id": "tr_803",
+        "generation": 1,
+        "label": "Harbor Local",
+        "names": [
+          "Harbor Local",
+          "海港慢车",
+          "Dock Local",
+          "港区慢车",
+          "港区站站停",
+          "Harbor",
+          "海港",
+          "港区",
+          "Local",
+          "慢车",
+          "站站停"
+        ],
+        "verbs": [
+          "dispatch",
+          "refuel",
+          "inspect"
+        ],
+        "horizontal": -3,
+        "distance": 5.0,
+        "player_distance": 11.705,
+        "alignment": 0.8
+      },
+      {
+        "id": "tr_587",
+        "generation": 1,
+        "label": "Harbor Shuttle",
+        "names": [
+          "Harbor Shuttle",
+          "海港短驳车",
+          "Dock Shuttle",
+          "港区短驳",
+          "海港接驳车",
+          "Harbor",
+          "海港",
+          "港区",
+          "Shuttle",
+          "短驳车",
+          "接驳车"
+        ],
+        "verbs": [
+          "dispatch",
+          "reroute",
+          "refuel",
+          "inspect"
+        ],
+        "horizontal": 5,
+        "distance": 5.385,
+        "player_distance": 6.708,
+        "alignment": 0.3714
+      },
+      {
+        "id": "tr_446",
+        "generation": 1,
+        "label": "Canyon Shuttle",
+        "names": [
+          "Canyon Shuttle",
+          "峡谷短驳车",
+          "Gorge Shuttle",
+          "峡谷短驳",
+          "峡谷接驳车",
+          "Canyon",
+          "峡谷",
+          "Shuttle",
+          "短驳车",
+          "接驳车"
+        ],
+        "verbs": [
+          "reroute",
+          "refuel"
+        ],
+        "horizontal": -6,
+        "distance": 9.22,
+        "player_distance": 14.036,
+        "alignment": 0.7593
+      },
+      {
+        "id": "tr_929",
+        "generation": 1,
+        "label": "Canyon Express",
+        "names": [
+          "Canyon Express",
+          "峡谷快车",
+          "Gorge Express",
+          "峡谷快线",
+          "谷快",
+          "Canyon",
+          "峡谷",
+          "Express",
+          "快车"
+        ],
+        "verbs": [
+          "dispatch",
+          "reroute",
+          "refuel"
+        ],
+        "horizontal": 0.75,
+        "distance": 10.028,
+        "player_distance": 7.521,
+        "alignment": 0.9972
+      }
+    ]
+  },
+  {
+    "id": "skydome",
+    "actor": "aster",
+    "addresses": [
+      "Aster",
+      "阿斯特"
+    ],
+    "verbs": {
+      "magnify": [
+        "magnify",
+        "zoom in on",
+        "enlarge",
+        "zoom closer to",
+        "get a close-up of",
+        "放大",
+        "拉近",
+        "推近",
+        "放大看"
+      ],
+      "trace": [
+        "trace",
+        "outline",
+        "connect the stars in",
+        "draw the outline of",
+        "连线",
+        "描边",
+        "勾勒",
+        "描出",
+        "勾一下",
+        "连起来"
+      ],
+      "track": [
+        "track",
+        "follow",
+        "lock onto",
+        "keep centered on",
+        "跟踪",
+        "追踪",
+        "锁定",
+        "跟住",
+        "跟随"
+      ],
+      "photograph": [
+        "photograph",
+        "take a photo of",
+        "snap",
+        "take a picture of",
+        "capture",
+        "save a shot of",
+        "拍照",
+        "拍下",
+        "拍张照",
+        "留影",
+        "拍一张",
+        "拍个照"
+      ]
+    },
+    "items": [
+      {
+        "id": "sk_932",
+        "generation": 1,
+        "label": "Crown of Ash",
+        "names": [
+          "Crown of Ash",
+          "灰烬王冠",
+          "Ash Crown",
+          "烬冠",
+          "灰烬之冠",
+          "Crown",
+          "王冠",
+          "Ash",
+          "灰烬"
+        ],
+        "verbs": [
+          "magnify",
+          "track",
+          "photograph"
+        ],
+        "horizontal": -2,
+        "distance": 5.385,
+        "player_distance": 5.0,
+        "alignment": 0.9285
+      },
+      {
+        "id": "sk_305",
+        "generation": 1,
+        "label": "Fox in the Ash",
+        "names": [
+          "Fox in the Ash",
+          "灰烬狐",
+          "Ash Fox",
+          "烬狐",
+          "灰烬里的狐狸",
+          "Fox",
+          "狐狸",
+          "狐",
+          "Ash",
+          "灰烬"
+        ],
+        "verbs": [
+          "magnify",
+          "trace",
+          "photograph"
+        ],
+        "horizontal": 11,
+        "distance": 14.213,
+        "player_distance": 16.0,
+        "alignment": 0.6332
+      },
+      {
+        "id": "sk_664",
+        "generation": 1,
+        "label": "Crown of Frost",
+        "names": [
+          "Crown of Frost",
+          "冰霜王冠",
+          "Frost Crown",
+          "霜冠",
+          "冰霜之冠",
+          "Crown",
+          "王冠",
+          "Frost",
+          "冰霜"
+        ],
+        "verbs": [
+          "magnify",
+          "trace",
+          "track",
+          "photograph"
+        ],
+        "horizontal": -6,
+        "distance": 6.708,
+        "player_distance": 6.083,
+        "alignment": 0.4472
+      },
+      {
+        "id": "sk_172",
+        "generation": 1,
+        "label": "Gate of Frost",
+        "names": [
+          "Gate of Frost",
+          "冰霜门",
+          "Frost Gate",
+          "霜门",
+          "冰霜之门",
+          "Gate",
+          "门",
+          "Frost",
+          "冰霜"
+        ],
+        "verbs": [
+          "trace",
+          "track"
+        ],
+        "horizontal": 3,
+        "distance": 4.243,
+        "player_distance": 10.0,
+        "alignment": 0.7071
+      },
+      {
+        "id": "sk_841",
+        "generation": 1,
+        "label": "Fox at the Gate",
+        "names": [
+          "Fox at the Gate",
+          "守门狐",
+          "Gate Fox",
+          "守门的狐狸",
+          "门边狐",
+          "Gate",
+          "门",
+          "Fox",
+          "狐狸",
+          "狐"
+        ],
+        "verbs": [
+          "trace",
+          "track",
+          "photograph"
+        ],
+        "horizontal": 0.25,
+        "distance": 9.003,
+        "player_distance": 5.25,
+        "alignment": 0.9996
+      },
+      {
+        "id": "sk_513",
+        "generation": 1,
+        "label": "Frost Fox",
+        "names": [
+          "Frost Fox",
+          "冰霜狐",
+          "Ice Fox",
+          "霜狐",
+          "冰霜狐狸",
+          "Fox",
+          "狐狸",
+          "狐",
+          "Frost",
+          "冰霜"
+        ],
+        "verbs": [
+          "magnify",
+          "trace",
+          "track"
+        ],
+        "horizontal": -10,
+        "distance": 14.866,
+        "player_distance": 5.385,
+        "alignment": 0.7399
+      }
+    ]
+  },
+  {
+    "id": "clockwork",
+    "actor": "benny",
+    "addresses": [
+      "Benny",
+      "班尼"
+    ],
+    "verbs": {
+      "wind": [
+        "wind up",
+        "rewind",
+        "give a wind to",
+        "上发条",
+        "上弦",
+        "拧紧发条",
+        "把发条拧上",
+        "拧发条",
+        "补点弦"
+      ],
+      "polish": [
+        "polish",
+        "buff",
+        "shine",
+        "擦亮",
+        "抛光",
+        "擦一擦",
+        "打亮",
+        "擦得亮一点"
+      ],
+      "tune": [
+        "tune",
+        "retune",
+        "fix the pitch",
+        "adjust the pitch",
+        "调音",
+        "调准音高",
+        "校音",
+        "调一下音",
+        "调个音"
+      ],
+      "exhibit": [
+        "exhibit",
+        "display",
+        "showcase",
+        "put on display",
+        "set out",
+        "展出",
+        "上架",
+        "摆出来",
+        "放进展柜",
+        "摆进橱窗",
+        "送去展出"
+      ]
+    },
+    "items": [
+      {
+        "id": "cl_248",
+        "generation": 1,
+        "label": "Red Tin Rabbit",
+        "names": [
+          "Red Tin Rabbit",
+          "红漆铁皮兔",
+          "red tin bunny",
+          "红铁兔",
+          "红色铁皮兔",
+          "Red Tin",
+          "红漆铁皮",
+          "Red",
+          "红漆",
+          "Tin",
+          "铁皮",
+          "Rabbit",
+          "兔子",
+          "兔",
+          "Tin Rabbit",
+          "铁皮兔",
+          "Red Rabbit",
+          "红兔"
+        ],
+        "verbs": [
+          "wind",
+          "polish",
+          "exhibit"
+        ],
+        "horizontal": 1,
+        "distance": 12.042,
+        "player_distance": 7.211,
+        "alignment": 0.9965
+      },
+      {
+        "id": "cl_753",
+        "generation": 1,
+        "label": "Red Tin Owl",
+        "names": [
+          "Red Tin Owl",
+          "红漆铁皮猫头鹰",
+          "tin owl",
+          "红铁猫头鹰",
+          "铁皮猫头鹰",
+          "Red Tin",
+          "红漆铁皮",
+          "Red",
+          "红漆",
+          "Tin",
+          "铁皮",
+          "Owl",
+          "猫头鹰",
+          "Red Owl",
+          "红猫头鹰"
+        ],
+        "verbs": [
+          "wind",
+          "tune"
+        ],
+        "horizontal": -2,
+        "distance": 2.828,
+        "player_distance": 8.062,
+        "alignment": 0.7071
+      },
+      {
+        "id": "cl_671",
+        "generation": 1,
+        "label": "Green Tin Rabbit",
+        "names": [
+          "Green Tin Rabbit",
+          "绿漆铁皮兔",
+          "green tin bunny",
+          "绿铁兔",
+          "绿色铁皮兔",
+          "Green",
+          "绿漆",
+          "Tin",
+          "铁皮",
+          "Rabbit",
+          "兔子",
+          "兔",
+          "Tin Rabbit",
+          "铁皮兔",
+          "Green Rabbit",
+          "绿兔"
+        ],
+        "verbs": [
+          "polish",
+          "tune",
+          "exhibit"
+        ],
+        "horizontal": -9,
+        "distance": 10.817,
+        "player_distance": 14.0,
+        "alignment": 0.5547
+      },
+      {
+        "id": "cl_392",
+        "generation": 1,
+        "label": "Red Brass Owl",
+        "names": [
+          "Red Brass Owl",
+          "红漆黄铜猫头鹰",
+          "red brass bird",
+          "红铜猫头鹰",
+          "红色黄铜猫头鹰",
+          "Red",
+          "红漆",
+          "Brass",
+          "黄铜",
+          "Owl",
+          "猫头鹰",
+          "Brass Owl",
+          "黄铜猫头鹰",
+          "Red Owl",
+          "红猫头鹰"
+        ],
+        "verbs": [
+          "wind",
+          "polish",
+          "tune"
+        ],
+        "horizontal": 9,
+        "distance": 9.487,
+        "player_distance": 5.0,
+        "alignment": 0.3162
+      },
+      {
+        "id": "cl_435",
+        "generation": 1,
+        "label": "Green Brass Owl",
+        "names": [
+          "Green Brass Owl",
+          "绿漆黄铜猫头鹰",
+          "green brass bird",
+          "绿铜猫头鹰",
+          "绿色黄铜猫头鹰",
+          "Green Brass",
+          "绿漆黄铜",
+          "Green",
+          "绿漆",
+          "Brass",
+          "黄铜",
+          "Owl",
+          "猫头鹰",
+          "Brass Owl",
+          "黄铜猫头鹰",
+          "Green Owl",
+          "绿猫头鹰"
+        ],
+        "verbs": [
+          "wind",
+          "polish",
+          "tune",
+          "exhibit"
+        ],
+        "horizontal": -4,
+        "distance": 7.211,
+        "player_distance": 9.0,
+        "alignment": 0.8321
+      },
+      {
+        "id": "cl_869",
+        "generation": 1,
+        "label": "Green Brass Rabbit",
+        "names": [
+          "Green Brass Rabbit",
+          "绿漆黄铜兔",
+          "brass rabbit",
+          "绿铜兔",
+          "黄铜兔",
+          "Green Brass",
+          "绿漆黄铜",
+          "Green",
+          "绿漆",
+          "Brass",
+          "黄铜",
+          "Rabbit",
+          "兔子",
+          "兔",
+          "Green Rabbit",
+          "绿兔"
+        ],
+        "verbs": [
+          "wind",
+          "tune",
+          "exhibit"
+        ],
+        "horizontal": 6,
+        "distance": 7.81,
+        "player_distance": 1.414,
+        "alignment": 0.6402
+      }
+    ]
+  }
+]
