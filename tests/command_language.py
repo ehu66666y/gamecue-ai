@@ -170,7 +170,7 @@ def main():
     require({label for _, label, _ in extra} == {label for _, label, _ in rows}, "Missing strict route")
     discourse = (ROOT / "godot/tests/command_discourse_cases.txt").read_text("utf-8").splitlines()
     variants = [s.split("|") for s in discourse if s and not s.startswith("#")]
-    require(len(variants) == 280 and all(len(row) == 3 for row in variants), "Missing discourse cases")
+    require(len(variants) == 344 and all(len(row) == 3 for row in variants), "Missing discourse cases")
     require(len({(o, t) for o, _, t in variants}) == len(variants), "Duplicate discourse case")
     patterns = {k: re.compile(grammar.expand(v)) for k, v in grammar.PATTERNS.items()}
     require(next(iter(patterns)) == "halt", "Standalone stop must be the first pattern")

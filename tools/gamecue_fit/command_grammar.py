@@ -840,6 +840,316 @@ PATTERNS.update({
 })
 
 
+# Keep refusals separate from descriptive uses of a negative ("not blue").
+# Match operation-shaped slots only, or a repeated short refusal under a live
+# offer. No verb list or scene ID enters these constructions.
+PATTERNS.update({
+    "retract_request": (
+        r"(?:刚[刚才]|前面|上[一个条次]|这[次条个]).{0,14}(?:指令|请求|命令|操作|要求|那句话|那句|那个)"
+        r"(?:你|给我|帮我|替我|麻烦|请|先){0,3}(?:撤回?|收回|作废|取消|忽略|不要执行|别执行)"
+        r"|\b(?:withdraw|retract|discard|ignore|undo|cancel) (?:that|this|the|my) (?:last |previous )?"
+        r"(?:[a-z]+ |#V# )?(?:request|command|instruction|selection|operation)\b"
+    ),
+    "repeat_refusal": (
+        r"\A(?:#A#[, ]*)?(?:先|还是|算了[, ]*)?不#V#了?[, ]*不#V#了?[吧啊啦嘛哈]?(?:$|[,!.…;])"
+        r"|\A(?:#A#[, ]*)?(?:(?:no|nope|nah)[ ,]+){2,}(?:don't\b|leave\b|no\b|stop\b|cancel\b)"
+    ),
+    "single_refusal": (
+        r"\A(?:#A#[, ]*)?(?:还是|先|就|咱们?|我|你){0,3}(?:不|别|不用|不必)#V#(?:这个|那个|它)?了[啊吧哈]?(?:[,!.…;]|$)"
+        r"|[,!.…;](?:这次|现在|先|那就|还是|就|已经){0,3}(?:不用|不必|无需)(?:再|你|麻烦|帮[我忙]?|给我){0,3}"
+        r"(?:#V#|[一-龥]{1,3})了[啊吧啦哈]?[.!…]*$"
+    ),
+    "choice_question": (
+        r"#N#(?:好呢?|[呀啊嘛吗])?还是(?:要|选|用|那个|这个|#V#){0,2}#N#(?:好呢?|来着|[呢吗呀啊嘛]|更[好合]|合适|\?)"
+        r"|\b(?:which (?:one )?(?:was|is) it|(?:was|is) it|do (?:we|i) want|should (?:we|i) (?:use|choose|pick))\b.{0,36}#N#.{0,16}\bor\b.{0,16}#N#"
+    ),
+    "slot_question": (
+        r"(?:#V#.{0,38}#N#|#N#.{0,38}#V#).{0,14}(?:的是|的是不是|的是哪|的叫|的是谁|在哪|要等|得等)"
+        r"(?:多少|几[号点时次个分钟]|哪|谁|什么|叫啥)"
+        r"|(?:怎么算|算不算|是否算|能不能算).{0,22}(?:#N#|#V#)|(?:#V#|#N#).{0,22}(?:算不算|算什么)"
+        r"|\b(?:who|which|whose|how (?:many|much|long))\b.{0,18}\b(?:said|says|mentioned|wanted|ordered|chose|told|asked)\b.{0,62}(?:#N#|#V#)"
+    ),
+})
+
+# A short emphatic refusal may repeat a verb fragment which is not a
+# registered alias. Check equality separately. PCRE and System.Text.RegularExpressions
+# have different backreference semantics and the literal prefilter forbids captures.
+PATTERNS["echo"] = r"\A不[一-龥]{1,3}不[一-龥]{1,3}(?:$|[,.!;])"
+
+# Scope only after slot matching. Clear direct orders, open choices and
+# withdrawals can each form their own clause. Unrecognized context abstains.
+PATTERNS.update({
+    "choice_cue": (r"\b(?:either|both|between|or(?! rather)|which|undecided|torn|can't decide|cannot decide|not sure|still deciding|"
+                   r"should(?:n't)? (?:we|i)|could (?:also )?be)\b|或[者是]|要不要|要不|哪[个一只项种张件位台]|"
+                   r"没想好|没决定|拿不准|还在想|犹豫|两个都|可能|也许"),
+    "narration": (r"\b(?:if|unless|when(?:ever)?|once|until|before|after|otherwise|every time|in case|said|says?|saying|"
+                  r"read(?:s)?|told|asks?|asked|asking|heard|quote|repeat|remind|tells?|wrote|type|example|command|request|order)\b|"
+                  r"假[使设如]|要是|如果|一旦|等[我你他她到#N#]|说|写|喊|转述|提示|告诉|提醒|问[你我]|有人|想知道|听清了"),
+    "refusal": r"\A(?:#A# *)?(?:(?:please )?(?:don't|do not|never|stop|cancel|no|not|ignore)\b|(?:请|先)?(?:别|不要|不许|不用|不必|忽略))",
+    "speaker": r"\A(?:#A# *)?(?:\b(?:i|we|it|this|that|something|how|what|where|why|getting|was)\b|我|没|怎么|刚[刚才]|好像|有点|看不|看起来|感觉|时间|不太)",
+    "focus": r"\A(?:#A# *)?(?:请|你|麻烦|劳烦|拜托|帮|替|给|把|将|先|顺便|快|赶紧|能|就|再|#V#|\b(?:now|please|can you|could you|would you|will you|let's|then|just|go ahead)\b)",
+    "resume_scope": r"\A(?:#A# *)?(?:请|先|麻烦|你|帮|替|给|那就|再|就|快|赶紧|#V#(?:一下|一遍|一次|下|吧))|#V# (?:it|that|this)\b",
+    "final_stop": (r"\A(?:#A# *)?(?:(?:please |just |let's )?(?:cancel|abort|stop|never ?mind|forget about|leave (?:it|both|everything) (?:alone|for)|"
+                   r"(?:do not|don't) (?:do|go|start|touch|move|continue|proceed)|(?:we|i) can do (?:it|that) later)\b|"
+                   r"(?:两个|啊|先|你|都|还是|就){0,3}(?:别[弄动碰做]|别管了|打住|停手|停止|算了|算啦|撤[销回]|取消|我收回|我自己来))"),
+})
+
+
+def boundary(has_verb, has_item, many_items, cancel, preview, hit):
+    if not has_item:
+        if hit("final_stop") or hit("halt") or hit("spoken_veto") or hit("terminal_withdrawal") or hit("withdraw_now"):
+            return "veto"
+        if cancel and hit("stop"):
+            return "soft_stop"
+    if (hit("choice_cue") or hit("uncertain") or (many_items and not preview and hit("many"))):
+        if has_verb or has_item:
+            return "choice"
+        return "doubt"
+    if not has_verb and not has_item and hit("refusal"):
+        return "source"
+    if (hit("quoted_event") or hit("framed") or hit("narration") or hit("no_authority") or
+            hit("forbidden") or hit("refusal") or hit("speech_source")):
+        return "blocked"
+    if has_verb:
+        if preview and not many_items and (hit("focus") or hit("direct_form") or hit("polite_clause")):
+            if has_item:
+                return "command"
+            if hit("resume_scope"):
+                return "predicate"
+        return "blocked"
+    if has_item:
+        if not preview and not cancel and not hit("negative"):
+            if hit("inquiry") or hit("property_statement"):
+                return "comment"
+            return "remark"
+        return "blocked"
+    if hit("speaker") and not cancel and not hit("stop"):
+        return "remark"
+    return "empty"
+
+
+def scoped(has_verb, has_item, many_items, offer, veto, choice, doubt, command, predicate,
+           blocked, remark, comment, deny, base_preview, hit):
+    if hit("quoted_event") or hit("framed") or hit("speech_source") or hit("recorded"):
+        return ""
+    if veto and not hit("narrow_reply") and not hit("other_objects") and not hit("qualifier") and not hit("remote_clause") and not hit("non_directive"):
+        return "cancel:withdrawn"
+    if ((has_verb or offer) and not hit("remote_clause") and not hit("non_directive")
+            and not hit("forbidden") and not hit("no_authority") and not hit("real_stop")):
+        if many_items and (choice or doubt):
+            return "clarify:undecided"
+        if has_verb and not has_item and doubt and not base_preview:
+            return "clarify:undecided"
+    if (base_preview and not hit("reported_request") and not hit("independent_switch")):
+        if deny and command and not hit("polite_when"):
+            return "none:reported"
+        if (comment and many_items and (hit("repair") or hit("new_choice"))
+                and not hit("prefer_first") and not hit("old_target") and not hit("exclude")):
+            return "none:observation"
+    if (not base_preview and not blocked and has_verb and has_item and remark and not hit("remote_clause")
+            and not hit("forbidden") and not hit("no_authority") and not hit("real_stop")
+            and not hit("strong_no") and not hit("stop") and not hit("spoken_veto")
+            and not hit("left") and not hit("right") and not hit("close") and not hit("far") and not hit("looking")):
+        if command:
+            return "last"
+        if predicate and not many_items:
+            return "single"
+    return ""
+
+
+
+# A final audit may withhold a proposed slot. It cannot turn a cancellation,
+# clarification or chat reply into a preview, nor choose another object.
+# Restrict governors to the first clause. They must introduce another
+# clause containing the action. Never infer a report merely from free text.
+_BOUNDARY = r"[,:;.!?…—]+ *"
+_GOVERNOR = r"\A[^#N##V#,:;.!?…—]{0,52}"
+_LAST = r"[^#N##V#]*\Z"
+PATTERNS.update({
+    # A speech predicate opens a complement only at its right edge.
+    # "I remember what happened." already has its complement.
+    "speech_frame": (
+        _GOVERNOR + r"\b(?:say(?:s|ing)?|said|tell(?:s|ing)?|told|ask(?:s|ed|ing)?|report(?:s|ed)?|"
+        r"shout(?:ed)?|yell(?:ed)?|wrote|reads?|texted|typed|posted|advised|warned|announced|insisted|"
+        r"instructs?|prompts|displays|suggested|requested|reminded|dictated|repeated|called|wrote down|"
+        r"(?:i|we) (?:just |suddenly )?(?:remember(?:ed)?|recall(?:ed)?))"
+        r"(?: (?:to|at|for|me|you|us|them|him|her|this|that|the following|aloud|again)){0,2}" + _BOUNDARY +
+        r"|\A(?:the|an?|my|his|her|their|this|that) (?:[a-z]+ ){0,2}(?:prompts?|messages?|memo|lines?|recording|voice|"
+        r"note|manual|warning|button|label|quote|poster|example|words?|instructions?|question|passage)"
+        r"(?: (?:is|was|are|were|will be|plays|goes(?: like this)?|just popped up)){0,2}" + _BOUNDARY +
+        r"|" + _GOVERNOR + r"(?:[讲说写喊]|转[述告达]|叮嘱|交代|提醒|提过|告诉|建议|通知|听[到见]|记得|复述|"
+        r"想知道|想学|想问|问[我你]|打字|[印标]着|有人发|发消息|[字句]是|一句话|提示是|消息是|例子|字幕弹出|"
+        r"(?:系统|游戏|菜单|上面)提示|显示)(?:[道过着了我你他她的]|一遍){0,2}(?:如下|是这样|是)?" + _BOUNDARY),
+    "future_frame": (r"\A(?:#A#[, ]*)?(?:\b(?:if(?! (?:possible|you|it|that))|unless|once|until|when(?:ever)?|after(?! all)|"
+        r"before|otherwise|later|tomorrow|as (?:soon|long) as|in (?:case|the event|a few)|(?:at|by|on) (?:dawn|sunrise|sunset|"
+        r"nightfall|next|the next)|the moment|every time)\b|(?:要?等(?!等|会|一下|下|得|不及|了)|如果(?!方便|可以|你|没问题)|"
+        r"假[使如设]|一旦|万一|除非|只有|到时|到那|哪天|有朝一日|到?下[个一回次]))[^#V#,:;.!?…—]{0,64}" + _BOUNDARY),
+    "countermand": (r"\A(?:#A#[, ]*)?(?:(?:please )?(?:don't(?: do (?:it|that))?|do not|never|ignore (?:it|that|this)|"
+                    r"forget (?:about )?(?:it|that)|not (?:now|right now)|i (?:don't|didn't|did not) (?:agree|consent)(?: to this)?)\b|"
+                    r"(?:先|请)?(?:别|不许|不要|忽略|没准|不必)(?:碰|做|动|操作|执行)?)" + _BOUNDARY),
+    "tentative_target": (
+        r"#N#[^#N#]{0,52}(?:\b(?:or(?! rather)|maybe|perhaps|possibly|not sure|undecided|torn between|should(?:n't)? we)\b|"
+        r"或者|或是|要不(?!是)|要不要|还在想|没决定|不确定|说不定|也许|可能)[^#N#,:;.!?…—]{0,26}#N#" + _LAST +
+        r"|#N#[^#N##V#]{0,32}(?:没[有想选]?好|没决定|还没想好|不确定|拿不准|犹豫|\b(?:can't decide|still undecided|not sure)\b)" + _LAST),
+    # These are positive signs of a competing proposition, not an exclusion
+    # merely inferred from an unfamiliar form of a legitimate replacement.
+    "postscript": (
+        _BOUNDARY + r"(?:(?:what|where|why|whose|how|is|was|has|have|does|did|are|could it be) [^#N#,:;.!?…—]{0,32}#N#|"
+        r"(?:i|we|you) (?:wasn't |was |were |am |are |don't |can't |cannot |didn't )"
+        r"(?:talking|asking|looking|thinking|like|see|find) [^#N#,:;.!?…—]{0,16}#N#|"
+        r"(?:the |my |that |this )?#N# (?:is|was|looks?|seems?|would be|has) (?!(?:what i|the one i|fine|great|good|perfect|nice)\b)|"
+        r"(?:怎么|为啥|为什么|你有没|我在说|我不喜欢|找不到|那是|你是不是)[^#N#,:;.!?…—]{0,14}#N#|"
+        r"#N#(?:[的上里]*)(?:[看听]起|看着|好像|有点|到底|还在|怎么|为什么|是[干谁啥什]|修好|都|昨天))" + _LAST),
+})
+
+
+def veto(has_verb, many_items, offer, hit):
+    if hit("reported_request") or hit("independent_switch"):
+        return ""
+    if has_verb and not hit("polite_when"):
+        if hit("speech_frame") or hit("future_frame"):
+            return "none:reported"
+        if hit("countermand") and not hit("quoted_event") and not hit("framed"):
+            return "cancel:withdrawn"
+    if many_items and (has_verb or offer):
+        if hit("tentative_target"):
+            return "clarify:undecided"
+        if hit("postscript"):
+            return "none:observation"
+    return ""
+
+
+def emit_turn(cs):
+    """Classify bounded clauses with the unchanged whole-utterance grammar.
+    A slot remembers no object ID. Only a speaker-authorized complete action
+    can replace the old object. A local veto expires on a later slot.
+    """
+    if cs:
+        yield """
+        static readonly Regex Parts = new Regex("[^,;.!?…—]+", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40));
+
+        static string Policy(string text, byte[] gate, bool hasVerb, bool hasItem, bool manyVerbs, bool manyItems, bool offer)
+        {
+            var pick = Joined(text, gate, hasVerb, hasItem, manyVerbs, manyItems, offer);
+            if (pick.Contains(":")) return pick;
+            var refusal = Veto(text, gate, hasVerb, manyItems, offer);
+            return refusal.Length == 0 ? pick : refusal;
+        }
+
+        static string Joined(string text, byte[] gate, bool hasVerb, bool hasItem, bool manyVerbs, bool manyItems, bool offer)
+        {
+            var pick = Whole(text, gate, hasVerb, hasItem, manyVerbs, manyItems, offer);
+            if (pick.StartsWith("cancel:", StringComparison.Ordinal)) return pick;
+            if (offer && !hasVerb && !hasItem && Echo(text, gate) && pick.Contains(":"))
+            {
+                for (int k = 2; k <= 4 && k * 2 <= text.Length; k++)
+                    if ((k * 2 == text.Length || ",.!;".IndexOf(text[k * 2]) >= 0) &&
+                        string.CompareOrdinal(text, 0, text, k, k) == 0)
+                        return "cancel:withdrawn";
+            }
+            var parts = Parts.Matches(text);
+            if (parts.Count < 2 || parts.Count > 7) return pick;
+            bool veto = false, choice = false, doubt = false, command = false, predicate = false;
+            bool blocked = false, remark = false, comment = false, deny = false, seen = false;
+            foreach (Match span in parts)
+            {
+                var part = span.Value.Trim();
+                if (part.Length == 0) continue;
+                int v = 0, n = 0;
+                foreach (var c in part)
+                {
+                    if (c == Verb) v++;
+                    if (c == Noun) n++;
+                }
+                var local = Candidates(part);
+                var plan = Whole(part, local, v > 0, n > 0, v > 1, n > 1, offer);
+                var role = Boundary(part, local, v > 0, n > 0, n > 1, plan.StartsWith("cancel:", StringComparison.Ordinal), !plan.Contains(":"));
+                if (v > 0 || n > 0)
+                {
+                    blocked |= command || predicate;
+                    veto = comment = choice = doubt = false;
+                }
+                veto |= role == "veto" || (role == "soft_stop" && (hasVerb || !hasItem));
+                deny |= !seen && role == "source";
+                seen |= v > 0 || n > 0;
+                comment |= role == "comment";
+                choice |= role == "choice";
+                doubt |= role == "doubt";
+                command |= role == "command";
+                predicate |= role == "predicate";
+                blocked |= role == "source" || role == "blocked";
+                remark |= !command && !predicate && (role == "remark" || role == "comment");
+            }
+            var answer = Scoped(text, gate, hasVerb, hasItem, manyItems, offer, veto, choice, doubt, command, predicate,
+                blocked, remark, comment, deny, !pick.Contains(":"));
+            return answer.Length == 0 ? pick : answer;
+        }"""
+    else:
+        yield """
+
+static var _parts := RegEx.create_from_string("[^,;.!?…—]+")
+
+
+static func _policy(text: String, gate: PackedByteArray, has_verb: bool, has_item: bool, many_verbs: bool, many_items: bool, offer: bool) -> String:
+\tvar pick := _joined(text, gate, has_verb, has_item, many_verbs, many_items, offer)
+\tif ":" in pick:
+\t\treturn pick
+\tvar refusal := _veto(text, gate, has_verb, many_items, offer)
+\treturn pick if refusal.is_empty() else refusal
+
+
+static func _joined(text: String, gate: PackedByteArray, has_verb: bool, has_item: bool, many_verbs: bool, many_items: bool, offer: bool) -> String:
+\tvar pick := _whole(text, gate, has_verb, has_item, many_verbs, many_items, offer)
+\tif pick.begins_with("cancel:"):
+\t\treturn pick
+\tif offer and not has_verb and not has_item and _echo(text, gate) and ":" in pick:
+\t\tfor k in range(2, 5):
+\t\t\tif k * 2 <= text.length() and (k * 2 == text.length() or text[k * 2] in ",.!;"):
+\t\t\t\tif text.left(k) == text.substr(k, k):
+\t\t\t\t\treturn "cancel:withdrawn"
+\tvar parts := _parts.search_all(text)
+\tif parts.size() < 2 or parts.size() > 7:
+\t\treturn pick
+\tvar veto := false
+\tvar choice := false
+\tvar doubt := false
+\tvar command := false
+\tvar predicate := false
+\tvar blocked := false
+\tvar remark := false
+\tvar comment := false
+\tvar deny := false
+\tvar seen := false
+\tfor span: RegExMatch in parts:
+\t\tvar part := span.get_string().strip_edges()
+\t\tif part.is_empty():
+\t\t\tcontinue
+\t\tvar v := part.count(VERB)
+\t\tvar n := part.count(NOUN)
+\t\tvar local := candidates(part)
+\t\tvar plan := _whole(part, local, v > 0, n > 0, v > 1, n > 1, offer)
+\t\tvar role := _boundary(part, local, v > 0, n > 0, n > 1, plan.begins_with("cancel:"), ":" not in plan)
+\t\tif v > 0 or n > 0:
+\t\t\tblocked = blocked or command or predicate
+\t\t\tveto = false
+\t\t\tcomment = false
+\t\t\tchoice = false
+\t\t\tdoubt = false
+\t\tveto = veto or role == "veto" or (role == "soft_stop" and (has_verb or not has_item))
+\t\tdeny = deny or (not seen and role == "source")
+\t\tseen = seen or v > 0 or n > 0
+\t\tcomment = comment or role == "comment"
+\t\tchoice = choice or role == "choice"
+\t\tdoubt = doubt or role == "doubt"
+\t\tcommand = command or role == "command"
+\t\tpredicate = predicate or role == "predicate"
+\t\tblocked = blocked or role in ["source", "blocked"]
+\t\tremark = remark or (not command and not predicate and role in ["remark", "comment"])
+\tvar answer := _scoped(text, gate, has_verb, has_item, many_items, offer, veto, choice, doubt, command, predicate,
+\t\t\tblocked, remark, comment, deny, ":" not in pick)
+\treturn pick if answer.is_empty() else answer"""
+
+
 def rank_reader(cs):
     tag = list(PATTERNS).index("counted")
     if cs:
@@ -899,6 +1209,18 @@ def policy(has_verb, has_item, many_verbs, many_items, offer, hit):
         return "cancel:withdrawn"
     if hit("withdraw_turn"):
         return "cancel:withdrawn"
+    if not hit("recorded") and not hit("framed") and not hit("speech_source"):
+        if (hit("retract_request") and not hit("quoted_event") and not hit("remote_clause")
+                and not hit("inquiry") and not hit("new_choice")):
+            return "cancel:withdrawn"
+        if (offer and not has_item and not hit("remote_clause") and not hit("independent_switch")
+                and not hit("new_choice") and not hit("forbidden")):
+            if hit("repeat_refusal") or hit("single_refusal"):
+                return "cancel:withdrawn"
+        if many_items and (has_verb or offer) and hit("choice_question") and not hit("quoted_event"):
+            return "clarify:undecided"
+        if has_item and has_verb and hit("slot_question") and not hit("independent_switch"):
+            return "none:question"
     if hit("recorded") and not hit("independent_switch"):
         return "none:reported"
     if (hit("spoken_veto") and not hit("quoted_event") and not hit("framed") and not hit("history")
@@ -1288,7 +1610,7 @@ static func _hit(i: int, gate: PackedByteArray, text: String) -> bool:
 \tif gate[i] == 1:
 \t\tgate[i] = 2 if _patterns[i].search(text) != null else 0
 \treturn gate[i] == 2"""
-    for name in ("topic", "old_target", "repeated_verb"):
+    for name in ("topic", "old_target", "repeated_verb", "echo"):
         index = list(PATTERNS).index(name)
         yield ""
         if cs:
@@ -1299,11 +1621,15 @@ static func _hit(i: int, gate: PackedByteArray, text: String) -> bool:
             yield f"static func _{name}(text: String, gate: PackedByteArray) -> bool:"
             yield f"\treturn _hit({index}, gate, text)"
     yield from rank_reader(cs)
-    for method in (policy, axis):
+    for method in (policy, boundary, scoped, veto, axis):
         yield ""
         if not cs:
             yield ""
-        yield from emit(method, cs)
+        for line in emit(method, cs):
+            if method is policy:
+                line = line.replace("string Policy(", "string Whole(").replace("func _policy(", "func _whole(")
+            yield line
+    yield from emit_turn(cs)
 
 
 def main():

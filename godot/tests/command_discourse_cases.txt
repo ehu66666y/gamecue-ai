@@ -289,3 +289,69 @@ scan|clarify|Either mint or amber, I haven't decided which.
 -|scan/a|Scan the amber box. Oops, sorry, check the mint box.
 scan|cancel|给薄荷箱扫描一下，免得我下次又忘了。算啦。
 -|cancel|Could you check the amber box? I've never tried that. Don't do it.
+# Scope across observations, interruptions, ambiguous questions and new requests.
+scan|cancel|不搬不搬，点错了。
+scan|cancel|不看了不看了。
+scan|cancel|不拿不拿！
+scan|cancel|不去了不去了，天快黑了。
+scan|cancel|不试了不试了。
+scan|cancel|不用不用。
+scan|cancel|不检查了，这里太暗了。
+scan|cancel|不检查不检查，我自己看。
+scan|cancel|前面那个请求撤回吧。
+scan|cancel|刚才的请求帮我收回。
+scan|cancel|刚刚的扫描指令请撤销。
+scan|cancel|这次操作帮我取消。
+scan|cancel|I retract my previous request.
+scan|cancel|Undo the last instruction.
+scan|cancel|Cancel that scan request.
+scan|cancel|Ignore the previous command, wrong button.
+scan|none|不大不小。
+scan|none|不高不低，刚刚好。
+scan|none|不长不短！
+scan|none|不慌不忙。
+scan|none|不管不顾。
+scan|none|他问我“取消操作”是什么意思。
+scan|none|Did you hear him say "cancel that instruction"?
+scan|none|They told me to cancel the order.
+scan|clarify|薄荷箱还是琥珀箱来着？
+scan|clarify|薄荷箱还是琥珀箱好呢？
+scan|clarify|是琥珀箱还是薄荷箱啊？
+scan|clarify|Was it the amber box or the mint box?
+-|none|说要检查薄荷箱的是哪一组？
+-|none|刚才检查琥珀箱要等几分钟？
+-|none|昨天有人扫描琥珀箱算不算犯规？
+-|none|Who asked you to paint the amber box?
+-|none|Which team said they would scan the mint box?
+-|none|请问检查琥珀箱的是几号？
+-|scan/a|I lost my place. Check the mint box.
+-|scan/b|I forgot my glasses. Scan the amber box.
+-|scan/b|好像有点暗，帮我检查琥珀箱。
+-|scan/a|那边太吵了。请检查薄荷箱。
+-|scan/b|The mint box is fine. Check the amber box.
+-|scan/a|琥珀箱先放着。你检查薄荷箱。
+# Pairs that differ only in authority, timing, ambiguity or what the second clause says.
+scan|none|The memo was: please scan the mint box.
+scan|scan/a|The note was useful. Could you scan the mint box?
+scan|none|I suddenly remembered, please scan the mint box.
+scan|scan/a|I can't remember what happened. Please scan the mint box.
+scan|none|Once the light changes, could you scan the mint box?
+scan|scan/a|If you can, scan the mint box.
+scan|none|The recording plays: please scan the mint box.
+scan|scan/a|The recording stopped. Scan the mint box.
+scan|none|Please scan the mint box. Wait, has the amber box been fixed?
+scan|scan/b|Please scan the mint box. No, I meant the amber box.
+scan|clarify|Scan the mint box or the amber box instead?
+scan|cancel|Don't. Please scan the mint box.
+scan|none|提示是，请检查薄荷箱。
+scan|scan/a|我没看明白提示。请帮我检查一下薄荷箱吧。
+scan|none|上面写的是，请帮我检查薄荷箱。
+scan|scan/a|我收到消息了。检查薄荷箱。
+scan|none|等他回来，请帮我检查薄荷箱。
+scan|scan/a|等得太久了。检查薄荷箱。
+scan|none|左边的字是：请检查薄荷箱。
+scan|scan/b|检查薄荷箱，不对，我要的是琥珀箱。
+scan|none|检查薄荷箱，等等，琥珀箱到底长啥样？
+scan|clarify|检查薄荷箱，呃或者改选琥珀箱也行。
+scan|clarify|检查薄荷箱。等等，要不琥珀箱？
+scan|cancel|检查薄荷箱，搞错了，琥珀箱。先别动。
