@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1032" viewBox="0 0 760 1032"
+     role="img" aria-labelledby="title" aria-describedby="description">
+  <title id="title">Rain House 0.7 · Round 3 on 320 paired prompts / 雨夜小屋第三轮同题复测</title>
+  <desc id="description">Refined to Responsive, 320 simulated turns per tier. Offline correct 205 to 203, wrong previews 7 to 4. Intent correct 206 to 208, wrong previews 7 to 5. Generate correct 210 to 219, wrong previews 7 to 6. Each tier recognized 56 then 54 of 64 cancellations. No unconfirmed action was observed. On 64 designated Generate probes, correct previews rose from 13 to 20 of 48. Correct answers when no preview was expected fell from 13 to 11 of 16. Overall correct rose from 26 to 31 of 64. Wrong previews rose from zero to two. Responsive Generate p95 was 0.739 ms for the call to return and 37.672 ms for the result. The 19 worker requests reached a p95 of 64.379 ms.
+  每档比较同一批 320 条模拟输入。离线档命中 205 到 203，误提议 7 到 4。意图档命中 206 到 208，误提议 7 到 5。生成档命中 210 到 219，误提议 7 到 6。各档识别撤销均从 56 降至 54，分母为 64。没有观察到未确认执行。生成档 64 条复核样本中，应提议的 48 条命中 13 到 20，其余 16 条命中 13 到 11，合计命中 26 到 31，误提议从 0 增至 2。新版生成档调用返回 P95 为 0.739 毫秒，结果可见 P95 为 37.672 毫秒，其中 19 条后台复核请求为 64.379 毫秒。</desc>
+  <!-- benchmarks/results/2026-12-14-responsive · nearest-rank percentiles in microseconds / 1000 -->
+  <rect width="760" height="1032" fill="#faf8ef"/>
+  <g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#173839"
+     font-size="21" style="font-variant-numeric:tabular-nums">
+    <text x="28" y="48" font-size="31" font-weight="700">Rain House  /  雨夜小屋</text>
+    <text x="732" y="47" text-anchor="end" font-weight="600">0.7  ·  Round 3  /  第三轮</text>
+    <text x="28" y="85">320 paired synthetic prompts  /  320 条模拟输入，同题对照</text>
+    <path d="M28 106H732" stroke="#173839" stroke-width="2"/>
+
+    <g font-weight="600">
+      <text x="28" y="147" font-size="24">Correct / 命中</text>
+      <g text-anchor="middle" font-size="19">
+        <text x="424" y="137" fill="#496367">Refined</text>
+        <text x="424" y="163" fill="#496367">前版</text>
+        <text x="532" y="137" fill="#00695f" textLength="98" lengthAdjust="spacingAndGlyphs">Responsive</text>
+        <text x="532" y="163" fill="#00695f">新版</text>
+        <text x="668" y="137" textLength="134" lengthAdjust="spacingAndGlyphs">Wrong previews</text>
+        <text x="668" y="163">误提议</text>
+      </g>
+    </g>
+    <g font-size="18" fill="#496367">
+      <text x="196" y="159">0</text>
+      <text x="376" y="159" text-anchor="end">320</text>
+    </g>
+    <!-- Shared zero-based scale. Upper bar = Refined, lower bar = Responsive. -->
+    <g aria-hidden="true">
+      <path d="M196 193h180 M196 209h180 M196 255h180 M196 271h180 M196 317h180 M196 333h180"
+            stroke="#e0e5db" stroke-width="12"/>
+      <path d="M196 193h115.3125 M196 255h115.875 M196 317h118.125" stroke="#647c7d" stroke-width="12"/>
+      <path d="M196 209h114.1875 M196 271h117 M196 333h123.1875" stroke="#00695f" stroke-width="12"/>
+      <path d="M28 233H732 M28 295H732 M28 360H732" stroke="#bccac0"/>
+    </g>
+    <g font-weight="600">
+      <text x="28" y="209">Offline / 预写</text>
+      <text x="28" y="271">Intent / 意图</text>
+      <text x="28" y="333">Generate / 生成</text>
+    </g>
+    <g text-anchor="middle" font-size="29" font-weight="700">
+      <g fill="#496367">
+        <text x="424" y="211">205</text>
+        <text x="424" y="273">206</text>
+        <text x="424" y="335">210</text>
+      </g>
+      <g fill="#00695f">
+        <text x="532" y="211">203</text>
+        <text x="532" y="273">208</text>
+        <text x="532" y="335">219</text>
+      </g>
+      <g font-size="24" font-weight="600">
+        <text x="668" y="210">7 → 4</text>
+        <text x="668" y="272">7 → 5</text>
+        <text x="668" y="334">7 → 6</text>
+      </g>
+    </g>
+    <g font-weight="600">
+      <text x="28" y="397" fill="#913f29">Stops recognized / 撤销识别</text>
+      <text x="28" y="440">Unconfirmed actions / 未确认执行</text>
+      <g text-anchor="middle" font-size="23">
+        <text x="504" y="397" fill="#913f29">56/64 → 54/64</text>
+        <text x="504" y="440">0/320 → 0/320</text>
+      </g>
+    </g>
+    <g text-anchor="middle" font-size="18">
+      <text x="668" y="406">Each tier</text>
+      <text x="668" y="430">每档相同</text>
+    </g>
+
+    <rect x="0" y="467" width="760" height="274" fill="#e6efe7"/>
+    <text x="28" y="507" font-size="25" font-weight="700">Generate · Review probes / 生成档复核子集</text>
+    <text x="732" y="507" text-anchor="end" font-weight="600">64 of 320</text>
+    <path d="M28 526H732 M28 626H732" stroke="#afc4b9"/>
+    <text x="28" y="562">Preview expected / 应提议</text>
+    <text x="28" y="606">No preview expected / 不应提议</text>
+    <text x="28" y="665" font-weight="700">Correct / 合计命中</text>
+    <text x="28" y="710" fill="#913f29">Wrong previews / 误提议</text>
+    <g text-anchor="middle" font-size="24" font-weight="600">
+      <text x="504" y="562">13/48 → 20/48</text>
+      <text x="504" y="606">13/16 → 11/16</text>
+      <text x="504" y="665">26/64 → 31/64</text>
+      <text x="504" y="710" fill="#913f29">0/64 → 2/64</text>
+      <g fill="#00695f">
+        <text x="668" y="562">+7</text>
+        <text x="668" y="665">+5</text>
+      </g>
+      <g fill="#913f29">
+        <text x="668" y="606">−2</text>
+        <text x="668" y="710">+2</text>
+      </g>
+    </g>
+
+    <text x="28" y="781" font-weight="700" font-size="24">Responsive · Generate / 新版生成档</text>
+    <text x="732" y="780" text-anchor="end" font-weight="600">ms / 毫秒</text>
+    <g text-anchor="end" font-size="19" font-weight="600" fill="#496367">
+      <text x="455" y="816">n</text>
+      <text x="588" y="816">P50</text>
+      <text x="732" y="816">P95</text>
+    </g>
+    <path d="M28 826H732 M28 966H732" stroke="#bccac0"/>
+    <text x="28" y="859">Call returns / 调用返回</text>
+    <text x="28" y="903">Result visible / 结果可见</text>
+    <text x="28" y="947">↳ Worker results / 其中后台复核</text>
+    <g text-anchor="end" font-size="23">
+      <text x="455" y="859">320</text>
+      <text x="455" y="903">320</text>
+      <text x="455" y="947">19</text>
+      <text x="588" y="859">0.433</text>
+      <text x="588" y="903">0.434</text>
+      <text x="588" y="947">46.309</text>
+      <g font-weight="700">
+        <text x="732" y="859">0.739</text>
+        <text x="732" y="903">37.672</text>
+        <text x="732" y="947">64.379</text>
+      </g>
+    </g>
+    <g font-size="18" fill="#38595a">
+      <text x="28" y="992">Godot 4.8 · 4 CPU threads · 60 FPS cap · Visible results include frame polling.</text>
+      <text x="28" y="1018">无头运行，模型使用 4 线程，限 60 FPS。结果可见时间包含逐帧轮询等待。</text>
+    </g>
+  </g>
+</svg>

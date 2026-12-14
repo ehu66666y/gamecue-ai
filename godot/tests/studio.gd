@@ -120,6 +120,12 @@ func _review() -> void:
 	panel.replay()
 	_check(panel.comparison.reason == "consensus" and panel.comparison.requires_confirmation, "replayed gate")
 	_check(panel.comparison.reused_votes and panel.comparison.stages[-2].us == 0, "no model duration credited")
+	panel.experimental.button_pressed = true
+	_check(panel.comparison.policy == "responsive" and panel.comparison.decision == "review", "compare the same input")
+	_check(panel.reuse_votes.disabled and panel.comparison.votes.is_empty(), "no cross-policy votes")
+	panel.experimental.button_pressed = false
+	_check(not panel.reuse_votes.disabled and not panel.reuse_votes.button_pressed, "switching back needs explicit replay")
+	panel.reuse_votes.button_pressed = true
 	panel.floor_score.value = 0.9
 	panel.replay()
 	_check(panel.comparison.decision == "clarify" and panel.comparison.reason == "disagreement", "veto at higher threshold")

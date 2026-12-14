@@ -2,6 +2,7 @@
 import argparse
 import os
 from pathlib import Path
+import re
 import secrets
 import shutil
 import subprocess
@@ -30,7 +31,9 @@ def verify(engine, project):
                 or (marker and marker not in proc.stdout)):
             raise RuntimeError("\n".join(lines[-24:]))
         if marker:
-            print(next(text for text in lines if marker in text)[:95])
+            line = next(text for text in lines if marker in text)
+            print(line[:95])
+            return line
 
     # Simulate adding the plugin to a new game. Do this only in the disposable copy.
     config = project / "project.godot"
@@ -44,7 +47,15 @@ def verify(engine, project):
     run("--script", "res://tests/companions.gd", marker="GAMECUE_COMPANIONS ")
     run("--script", "res://tests/session.gd", marker="GAMECUE_SESSION ")
     run("--script", "res://tests/adaptive.gd", "--", "--trace-export", marker="GAMECUE_ADAPTIVE_TEST ")
-    run("--script", "res://tests/refined_session.gd", marker="GAMECUE_REFINED_SESSION ")
+    session_counts = []
+    for flags in ((), ("--", "--responsive")):
+        result = run("--script", "res://tests/refined_session.gd", *flags, marker="GAMECUE_REFINED_SESSION ")
+        match = re.search(r"GAMECUE_REFINED_SESSION checks=([1-9]\d*) failures=0\s*$", result)
+        if not match:
+            raise RuntimeError("Missing or failed session checks: " + result)
+        session_counts.append(int(match.group(1)))
+    if session_counts[1] < session_counts[0]:
+        raise RuntimeError("Responsive session ran fewer checks than the baseline.")
     run("--script", "res://tests/studio.gd", marker="GAMECUE_STUDIO ")
     run("--script", "res://tests/nav_approach_3d.gd", marker="GAMECUE_NAV ")
     run("--script", "res://tests/behavior.gd", "--", "--validation", marker="GAMECUE_BEHAVIOR ")

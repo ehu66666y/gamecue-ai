@@ -92,7 +92,8 @@ class AssetTests(unittest.TestCase):
                 for link in links:
                     self.assertIn(link, sources, name)
         for script in ("session", "crowd", "behavior", "cuepack", "nav_approach_3d",
-                       "adaptive", "adaptive_field", "refined_session", "refinement", "studio"):
+                       "adaptive", "adaptive_field", "refined_session", "refinement",
+                       "cadence07", "review_repeats", "studio"):
             self.assertIn(f"tests/{script}.gd", demo)
             self.assertNotIn(f"tests/{script}.gd", addon)
         habits = {"habits/habits.tscn", "habits/habits.gd", "habits/harbour.gd"}
@@ -131,12 +132,15 @@ class AssetTests(unittest.TestCase):
         for folder, names in {
             "benchmarks": ("field.py", "field.lock.json", "field_chart.py", "field_audit.py", "crowd.py", "overview.py"),
             "godot/tests": ("field.gd", "crowd.gd", "behavior.gd", "cuepack.gd", "session.gd",
-                            "adaptive.gd", "adaptive_field.gd", "refined_session.gd", "refinement.gd", "studio.gd"),
+                            "adaptive.gd", "adaptive_field.gd", "refined_session.gd", "refinement.gd", "studio.gd",
+                            "cadence07.gd", "review_repeats.gd"),
+            "godot/demo": ("responsive_session.gd",),
+            "godot/addons/gamecue_ai": ("turn_guard.gd", "review_cache.gd"),
             "tools/gamecue_fit": ("cuepack.py", "behavior.py", "distill.py", "optimize.py", "adaptive_probe.gd",
                                   "turn_model.py"),
             "docs": ("CUEPACK.md", "SESSION.md", "CROWD.md", "NAVIGATION.md", "BEHAVIOR.md",
                      "ADAPTIVE.md", "ADAPTIVE-FIT.md", "STUDIO.md", "adaptive-results.svg",
-                     "TURN-MODEL.md", "REFINEMENT.md", "refinement.svg"),
+                     "TURN-MODEL.md", "REFINEMENT.md", "refinement.svg", "RESPONSIVE.md", "responsive.svg"),
             "examples/behavior": ("events.csv", "phrases.csv"),
             "examples/adaptive": ("measurements.json", "recommendation.json"),
             "examples/turns": ("intent.csv",),
@@ -202,6 +206,27 @@ class AssetTests(unittest.TestCase):
         self.assertEqual(package.refinement_evidence_files(), expected)
         self.assertTrue(fit.isdisjoint(expected))
         self.assertFalse(any(name.startswith((inputs, results)) for name in fit))
+
+    def test_responsive_evaluation_is_separate_from_fit(self):
+        fit = package.training_files() | package.snapshot_files()
+        inputs = "benchmarks/holdout07c/"
+        results = "benchmarks/results/2026-12-14-responsive/"
+        cadence = "benchmarks/results/2026-12-14-cadence/"
+        expected = {"benchmarks/cadence07.py", "benchmarks/CADENCE07.md",
+                    "benchmarks/review_threads.py", "benchmarks/review_repeats.py",
+                    "benchmarks/paired07.py", results + "paired.csv", cadence + "repeats-first.json",
+                    "benchmarks/cadence_threads.py", cadence + "long-turns.json",
+                    cadence + "threads.json", cadence + "repeats.json",
+                    results + "metadata.json", results + "summary.json"}
+        expected.update(inputs + name for name in
+                        ("README.md", "build.py", "accepted.json", "groups.json", "zh.txt", "en.txt", "lock.json"))
+        expected.update(results + f"{tier}-{mode}.json" for mode in ("refined", "responsive")
+                        for tier in ("offline", "intent", "generate"))
+        self.assertEqual(package.responsive_evidence_files(), expected)
+        self.assertEqual(package.independent_files(),
+                         expected | package.refinement_evidence_files() | package.adaptive_evidence_files())
+        self.assertTrue(fit.isdisjoint(expected))
+        self.assertFalse(any(name.startswith((inputs, results, cadence)) for name in fit))
 
 
 if __name__ == "__main__":

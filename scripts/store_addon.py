@@ -10,7 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 PREFIX = "addons/gamecue_ai/"
 SCENE = "examples/first_scene/first_scene.tscn"
 SCRIPTS = (
-    "adaptive", "adaptive_review", "refined", "turn_model", "studio", "studio_plugin", "actor_journal",
+    "adaptive", "adaptive_review", "refined", "turn_model", "turn_guard", "review_cache",
+    "studio", "studio_plugin", "actor_journal",
     "affordances", "approach", "behavior_heads", "bundle", "client", "control_access",
     "control_checks", "crowd", "cuepack", "cuepack_schema", "frame_policy", "interaction", "local_reader",
     "micro_motion", "motion_clips", "motion_timeline", "nav_approach_3d", "plugin", "requests", "rules",

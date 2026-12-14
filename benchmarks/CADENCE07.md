@@ -1,8 +1,8 @@
 # 0.7 · How often does the game need a model? / 游戏何时需要调用模型
 
-Compare the [second 0.7 session](REFINEMENT.md) at `2e3392c` with the responsive session. Both see the same ordered prompts. Each of the six runs starts a fresh headless Godot process in its own project and user directory. A run keeps its own session state across prompts. No result cache passes between adapters or tiers.
+Compare the [second 0.7 session](REFINEMENT.md) at `2e3392c` with the responsive session. Both see the same ordered prompts. Each of the six runs starts a fresh headless Godot process in its own project and user directory. Each prompt receives a fresh offer and reset scene. The native models stay loaded. No review evidence carries across prompts, adapters or tiers.
 
-对照组来自提交 `2e3392c` 的第二轮 0.7，实验组为本轮实现。两个版本按相同顺序接收输入。三档各跑两次，每次使用独立的 Godot 工程、用户目录和无头进程。单轮内可以复用会话状态，各轮不共享缓存。
+对照组来自提交 `2e3392c` 的第二轮 0.7，实验组为本轮实现。两个版本按相同顺序接收输入。三档各跑两次，每次使用独立的 Godot 工程、用户目录和无头进程。每题重置场景和选择，模型保持加载。跨题、跨档和跨版本都不复用复核票据。
 
 ## Verify the record / 复算记录
 
@@ -10,7 +10,17 @@ Run from the source root or the unpacked benchmark archive with Python 3.11+.
 
 ```sh
 python benchmarks/cadence07.py --check
+python benchmarks/paired07.py --check
+python benchmarks/review_threads.py --check
+python benchmarks/review_repeats.py --check
+python benchmarks/cadence_threads.py --check
 ```
+
+[Paired CSV](results/2026-12-14-responsive/paired.csv) · [Interpretation / 解读](../docs/RESPONSIVE.md) · [Thread retest / 线程复测](results/2026-12-14-cadence/long-turns.json)
+
+The adapter and labels were frozen at `c55950e`. The first measurements were recorded at `dc949c1`. The later repeat check uses the updated menu and Studio scripts. The two-phrase thread driver pins the earlier `8f25420` scene files for capture. The post-disclosure 320-turn thread driver can retrieve two frozen scene files from local Git history for capture. All five offline checks work without Git, Godot, weights or network access.
+
+实现与标签冻结在 `c55950e`，首轮记录保存在 `dc949c1`。更新游戏菜单和 Studio 后另做重复请求复测。两句短输入的线程测试在录制时使用 `8f25420` 的场景文件。新题揭晓后的 320 句线程复测在录制时可从本地 Git 历史读取两份冻结场景文件。上面五条离线复算命令均不需要 Git、引擎、模型或网络。
 
 This checks the archived source and configuration hashes, ordered probe digest, sealed labels, row schema, per-run digests and recomputed summaries. A changed result or observed unconfirmed action fails verification. The command starts no engine or model. Recounting observations cannot establish fresh machine timings.
 

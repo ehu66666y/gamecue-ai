@@ -1,5 +1,13 @@
 # Verification record / 验收记录
 
+## 0.7 development · 2026-12-14
+
+- Windows x64, Godot 4.8 headless. The clean store project passed 75 checks. The session tests passed 179 standard and 278 experimental checks. The latter include the former. Studio passed 65 checks. The in-game trace test includes a mode change and stale-click rejection.
+- Local Windows Review exports with four and eight CPU threads passed the model-backed room checks in both modes. The packaged model manifests differ only in thread count. The same 49 compiled scripts and 21 runtime data files were compared in both exports.
+- [Third study](RESPONSIVE.md) covers 320 new synthetic cases. The two-phrase repetition test and post-disclosure thread comparison answer separate performance questions. No mobile or rendered-frame claim follows from these runs.
+
+Windows x64 上用 Godot 4.8 无头验证。商店包空项目通过 75 项，标准会话 179 项，实验会话 278 项（包含前者），Studio 65 项。4、8 线程 Windows Review 成品都跑过标准和实验模式的真实模型检查，两份包内的 49 个编译脚本与 21 份运行数据一致。详见[新题与延迟](RESPONSIVE.md#中文)。本轮未测手机或实际渲染帧率。
+
 ## [0.6.1](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.6.1) · 2026-12-14
 
 - Windows x64, Godot 4.8 stable. The store archive passed **74** checks in a fresh project with graphical replay. The 68 headless checks are a subset. The existing scene and bridge suite passed. The two isolated cue pack runs checked 543 and 544 assertions.

@@ -33,7 +33,12 @@ small {color:#405d59;line-height:1.45;display:block}
 <main>
 <header>
 <p>GAMECUE AI &nbsp; / &nbsp; 0.7.0 &nbsp; / &nbsp; 2026.12.14</p>
-<h1>320 fresh turns · 第二轮 320 句模拟口语</h1>
+<h1>When players change their minds · 第三轮口语对照</h1>
+<p>320 new inputs, two policies. With both models, 20 answers improved and 11 regressed. The experimental policy missed ten withdrawals. No unconfirmed action ran.<br>
+<span lang="zh">完整模型在同一组新题上改对 20 句、改错 11 句。实验模式漏掉 10 次撤销。六次运行均未观察到未经确认的执行。</span></p>
+<figure><img src="docs/responsive.svg" alt="Third 0.7 study / 两种策略的正确数、撤销和等待时间"></figure>
+<nav><a href="docs/RESPONSIVE.md">Results / 实测</a><a href="benchmarks/holdout07c/README.md">Design / 题集</a><a href="benchmarks/results/2026-12-14-responsive/paired.csv">Paired counts / 配对统计</a><a href="benchmarks/results/2026-12-14-responsive/summary.json">Metrics / 汇总</a><a href="benchmarks/results/2026-12-14-cadence/repeats.json">Repeats / 重复请求</a><a href="benchmarks/results/2026-12-14-cadence/long-turns.json">Threads / 线程对照</a></nav>
+<h2>Second study · 第二轮 320 句模拟口语</h2>
 <p>Two 0.7 builds, same inputs. Accuracy rose from 212/320 to 258/320. Eleven withdrawals still went unrecognized.<br>
 <span lang="zh">同一批新题，0.7 两版分别命中 212 句和 258 句。漏掉了 11 句撤销。移除语气分类器后命中 257 句。</span></p>
 <figure><img src="docs/refinement.svg" alt="Second 0.7 comparison / 0.7 第二轮复测"></figure>

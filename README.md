@@ -20,9 +20,13 @@ In this checkout, open `godot/project.godot` in Godot 4.8, press **F5**, ask for
 
 [Use the planner](docs/ADAPTIVE.md) · [Train](skills/gamecue-train/SKILL.md) · [Optimize](skills/gamecue-optimize/SKILL.md) · [Debug](skills/gamecue-debug/SKILL.md) · [Test](skills/gamecue-benchmark/SKILL.md) · [Character](skills/gamecue-character/SKILL.md) · [Package](skills/gamecue-package/SKILL.md)
 
-**Second evaluation.** The two 0.7 builds matched 212 and 258 of the same 320 new synthetic follow-ups. Wrong previews fell from six to three. The update missed 11 of 64 cancellations. Keep a direct stop input. Removing the optional 20 KB speech-act classifier cost one correct answer. Most of the improvement came from contextual parsing. [Results and limits](docs/REFINEMENT.md) · [Train the profile](docs/TURN-MODEL.md) · [First 1,024 cases](docs/ADAPTIVE.md#evidence)
+**Compare two interpretations.** Open the Rain House menu and turn on **Experimental phrasing**. Ask for an umbrella, then try “Whichever takes you the fewest steps.” In Studio, toggle the same option to compare the recorded scene. A change of mode cancels the pending preview.
 
-![Two 0.7 builds on 320 synthetic inputs](docs/refinement.svg)
+On a third set of **320 fresh, synthetic follow-ups**, the full CPU bundle matched 210 with standard phrasing and 219 with the experimental option. The latter recognized fewer withdrawals (54 vs 56 out of 64). Standard remains the default. Keep **Stop** and confirmation available. The 19 new requests sent for review took a median **46.31 ms** to resolve. Exact repeats in a separate two-phrase test took **0.53 ms** with caching.
+
+[Third study and timing](docs/RESPONSIVE.md) · [Earlier 320 cases](docs/REFINEMENT.md) · [Train the profile](docs/TURN-MODEL.md) · [First 1,024 cases](docs/ADAPTIVE.md#evidence)
+
+![Third paired comparison of three offline configurations](docs/responsive.svg)
 
 | What are you building? | Start here | Check before shipping |
 | --- | --- | --- |

@@ -2,6 +2,10 @@
 
 ## 0.7.0 · In development
 
+- Compare two input policies on the same scene in GameCue Studio. Rain House defaults to standard phrasing. Switching to the experimental policy revokes pending previews. F8 records the selected policy.
+- Reuse accepted review evidence for identical requests under the same live context, model and prompt for up to 30 seconds. Every request gets a fresh ticket, deadline and confirmation check. Changed, disputed or stale results cannot authorize a transfer.
+- [Third paired study](docs/RESPONSIVE.md) with 320 previously unseen synthetic follow-ups, including 64 effort and control cases. The full configuration gained 20 correct responses and lost 11. It missed 10 of 64 withdrawals. The study separates model review, immediate return, prompt KV reuse and exact repetition.
+
 - [Second paired study](docs/REFINEMENT.md) with 320 new prompts. Resolve exclusions and revised requests against the live scene. The optional [speech classifier](docs/TURN-MODEL.md) can flag history and withdrawals. It cannot authorize an action. The updated adapter missed 11 of 64 cancellations.
 
 - [Adaptive session](docs/ADAPTIVE.md) for Godot. Resolve corrections against live objects, recheck revisions and distances, and request bounded secondary evidence for indirect references. Keep explicit confirmation.

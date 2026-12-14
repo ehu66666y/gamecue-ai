@@ -20,9 +20,13 @@ GameCue AI 帮游戏开发者把小模型接到角色的对白、观察和动画
 
 [接入判断流程](docs/ADAPTIVE.md#中文) · [训练](skills/gamecue-train/SKILL.md) · [选型](skills/gamecue-optimize/SKILL.md) · [排错](skills/gamecue-debug/SKILL.md) · [测评](skills/gamecue-benchmark/SKILL.md) · [角色](skills/gamecue-character/SKILL.md) · [打包](skills/gamecue-package/SKILL.md)
 
-**第二轮新题**里，两个 0.7 开发版本分别答对 212/320 和 258/320。错误预览从 6 次降到 3 次，仍漏掉 64 句撤销中的 11 句。请保留预览和停止按钮。新增的 20 KB 语气分类器可以替换，单独移除它后只少答对一句。主要改善来自改口、否定和距离判断。[新题与实测](docs/REFINEMENT.md#中文) · [自行训练](docs/TURN-MODEL.md) · [首轮 1,024 句对照](docs/ADAPTIVE.md#中文)
+**同一句话，小梅会怎么理解？** 在小屋菜单里勾选「实验性语句理解」，让她拿把伞，再说「拿把伸手就够得着的」。将 F8 记录导入 Studio，切换同名选项，就能看两种判断哪里不同。切换小屋模式时，旧预览会作废。
 
-![两次 0.7 开发构建在同一批 320 条模拟口语上的表现](docs/refinement.svg)
+第三轮用了 **320 句全新的中英文模拟口语**。完整 CPU 包在标准模式下答对 210 句，实验模式答对 219 句。但 64 句撤销里，实验模式只识别了 54 句，少于标准模式的 56 句。因此仍默认使用标准模式，保留确认和「停下」。实验组送入后台复核的 19 句新请求，中位等待 **46.31 毫秒**。另测两句原话重复询问，命中缓存后为 **0.53 毫秒**。
+
+[第三轮数据与耗时](docs/RESPONSIVE.md#中文) · [上轮 320 句](docs/REFINEMENT.md#中文) · [自行训练](docs/TURN-MODEL.md) · [首轮 1,024 句对照](docs/ADAPTIVE.md#中文)
+
+![三档离线配置在第三轮新题上的表现](docs/responsive.svg)
 
 | 开发目标 | 从这里开始 | 接入后如何判断做对了 |
 | --- | --- | --- |

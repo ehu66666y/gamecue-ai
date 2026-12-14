@@ -46,6 +46,11 @@ jobs:
       - run: python benchmarks/review07.py --check
       - run: python benchmarks/refinement.py --check
       - run: python benchmarks/refinement_report.py --check
+      - run: python benchmarks/cadence07.py --check
+      - run: python benchmarks/review_threads.py --check
+      - run: python benchmarks/review_repeats.py --check
+      - run: python benchmarks/paired07.py --check
+      - run: python benchmarks/cadence_threads.py --check
       - run: python tests/motion.py
       - run: python tests/drafts.py
       - run: python tests/behavior.py

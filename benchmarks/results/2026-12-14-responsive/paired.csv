@@ -1,0 +1,16 @@
+tier,group,n,standard,experimental,gained,lost,both_right,both_wrong,exact_p_unadjusted,wrong_previews_before,wrong_previews_after,retained_missed_cancels_before,retained_missed_cancels_after
+offline,all,320,205,203,10,12,193,105,0.831811905,7,4,8,10
+offline,withdrawals,64,56,54,2,4,52,6,0.687500000,0,0,8,10
+offline,effort,64,22,16,1,7,15,41,0.070312500,0,0,2,3
+offline,actor,32,3,2,0,1,2,29,1.000000000,0,0,0,0
+offline,control,32,19,14,1,6,13,12,0.125000000,0,0,2,3
+intent,all,320,206,208,14,12,194,100,0.845018983,7,5,8,10
+intent,withdrawals,64,56,54,2,4,52,6,0.687500000,0,0,8,10
+intent,effort,64,22,20,5,7,15,37,0.774414062,0,1,2,3
+intent,actor,32,3,6,4,1,2,25,0.375000000,0,0,0,0
+intent,control,32,19,14,1,6,13,12,0.125000000,0,1,2,3
+generate,all,320,210,219,20,11,199,90,0.149612784,7,6,8,10
+generate,withdrawals,64,56,54,2,4,52,6,0.687500000,0,0,8,10
+generate,effort,64,26,31,11,6,20,27,0.332305908,0,2,2,3
+generate,actor,32,7,17,10,0,7,15,0.001953125,0,0,0,0
+generate,control,32,19,14,1,6,13,12,0.125000000,0,2,2,3

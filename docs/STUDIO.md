@@ -4,7 +4,9 @@
 
 ## Inspect a decision
 
-Enable **GameCue AI** under **Project Settings → Plugins**. Open **GameCue Studio** in the bottom panel. The panel has its own [planner](../godot/addons/gamecue_ai/adaptive.gd). You can use it without a running scene, model, key or network connection. It never calls a game's movement, inventory or confirmation handlers.
+**Compare policies.** In Rain House choose **Experimental phrasing** in the room menu. The switch invalidates the previous preview. F8 saves the current policy with the input. Open the JSON in Studio and change **Experimental phrasing**. Studio keeps the original column and replays the same input and scene on the other policy. Votes from the original policy are disabled for that comparison. Older files without a policy open in Standard. Replaying never calls the model. See the [paired evaluation](RESPONSIVE.md).
+
+Enable **GameCue AI** under **Project Settings → Plugins**. Open **GameCue Studio** in the bottom panel. The panel has its own [planner](../godot/addons/gamecue_ai/refined.gd). You can use it without a running scene, model, key or network connection. It never calls a game's movement, inventory or confirmation handlers.
 
 1. Press **Inspect** on the default line, “Red, wait, switch to blue”. Look for a proposal for `blue`. Scroll through the details to see the cancellation of the red choice and the new proposal. The game would still need to confirm the handoff.
 2. Press **Replay**. With **Cache** enabled, the second run should show a cache hit. Click **Next**, **Previous** or a colored segment to inspect the corresponding stage. **Δ** marks changed results or a stage present on just one path. **—** means the path skipped that stage.
@@ -51,6 +53,8 @@ Stage bars show measured work in trace order on a common scale. The first row is
 Files stay in `user://gamecue_studio/`. The status line shows the full path. Recordings end in `.local.json`, drafts in `.draft.json`. In-memory traces disappear when the panel is unloaded.
 
 ## 在编辑器里追踪一次判断
+
+**对照两种判断。** 在小屋菜单中勾选「实验性语句理解」，切换时旧预览会作废。F8 保存本句和当前模式。在 Studio 中打开 JSON，切换同名选项，原始列会保留，另一列用相同输入和场景重新判断。跨模式时不能复用旧投票，重放也不会启动模型。旧文件没有模式字段时按标准模式打开。[第三轮实测](RESPONSIVE.md#中文)
 
 在 Godot 4.8「项目设置 → 插件」里启用 **GameCue AI**，打开底部的 **GameCue Studio**，需要时点击 **中文**。面板独立运行，无需启动游戏、加载模型或联网。它只展示判断过程，不会调用游戏里的移动、背包或确认逻辑。
 

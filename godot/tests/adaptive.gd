@@ -133,6 +133,30 @@ func trace_roundtrip() -> void:
 			imported += 1
 	check(imported==1,"single local trace")
 	check(cabin.w.current.state=="preview" and cabin.w.inventory.is_empty(),"replay has no effect")
+	check(not cabin.experimental_turns and panel.original.policy == "refined", "standard by default")
+	cabin._open_menu()
+	var popup: PopupMenu = cabin.menu.get_popup()
+	check(not popup.is_item_checked(popup.get_item_index(6)), "experimental opt-in")
+	cabin._menu(6)
+	check(cabin.experimental_turns and not cabin.turns.can_confirm(), "policy switch cancels old preview")
+	cabin._confirm()
+	check(not cabin.w.moving and cabin.w.inventory.is_empty(), "stale click after policy switch")
+	await cabin._ask("Bring an umbrella")
+	await cabin._ask("Red, wait, switch to blue")
+	check(cabin.turns.can_confirm() and cabin.w.current.target == "cabin.blue", "experimental preview")
+	cabin._input(event)
+	var opts := 0
+	for name in DirAccess.get_files_at("user://"):
+		if name not in before and name.ends_with(".local.json"):
+			panel._read_file("user://"+name)
+			if panel.original.get("policy") == "responsive":
+				opts += 1
+				check(panel.experimental.button_pressed, "F8 captures policy")
+				panel.experimental.button_pressed = false
+				check(panel.comparison.policy == "refined" and panel.original.policy == "responsive", "direct comparison")
+	check(opts == 1, "one experimental export")
+	cabin._menu(6)
+	check(not cabin.experimental_turns and not cabin.turns.can_confirm(), "return to standard drops the preview")
 	panel.queue_free()
 	cabin.queue_free()
 	await process_frame

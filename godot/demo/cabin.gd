@@ -1,4 +1,6 @@
 extends Control
+const StandardPlanner := preload("res://addons/gamecue_ai/refined.gd")
+const ExperimentalPlanner := preload("res://addons/gamecue_ai/turn_guard.gd")
 const World := preload("res://demo/cabin_world.gd")
 const Art := preload("res://demo/cabin_art.gd")
 const Timeline := preload("res://addons/gamecue_ai/motion_timeline.gd")
@@ -21,6 +23,7 @@ var ready_room := false
 var previous_threshold := 0.72
 var camp := preload("res://demo/delivery.gd").new()
 var turns := preload("res://demo/responsive_session.gd").new()
+var experimental_turns := false
 var menu: MenuButton
 var behavior := preload("res://addons/gamecue_ai/behavior_heads.gd").new()
 var use_hints := false
@@ -54,6 +57,7 @@ func _ready() -> void:
 	font.font_names = PackedStringArray(["Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC","Segoe UI","sans-serif"])
 	w.en = en
 	add_child(w)
+	_set_policy("--experimental-turns" in OS.get_cmdline_user_args())
 	turns.setup(w)
 	art.w = w
 	add_child(art)
@@ -323,6 +327,16 @@ func _editing(_text: String) -> void:
 	_refresh()
 
 
+func _set_policy(enabled: bool) -> void:
+	# Keep room history, inventory and model loading independent of policy.
+	# Never transfer a pending command or an accepted vote across a switch.
+	experimental_turns = enabled
+	turns.invalidate_reviews()
+	var current: StandardPlanner = ExperimentalPlanner.new() if enabled else StandardPlanner.new()
+	current.load_profile()
+	turns.planner = current
+
+
 func _open_menu() -> void:
 	if camp.active() or w.current.get("state") in ["running","thinking"]:
 		_stop()
@@ -335,6 +349,8 @@ func _open_menu() -> void:
 	popup.set_item_disabled(popup.get_item_index(5),turns.trace.is_empty() or turns.review!="")
 	popup.add_check_item(say("点击小梅获取提示","Tap Mei for hints"),4)
 	popup.set_item_checked(popup.get_item_index(4),use_hints)
+	popup.add_check_item(say("实验性语句理解","Experimental phrasing"),6)
+	popup.set_item_checked(popup.get_item_index(6),experimental_turns)
 	popup.add_separator()
 	popup.add_item(say("百人避雨","Crowd in the rain"),3)
 
@@ -349,7 +365,9 @@ func _export_turn() -> void:
 	var file := FileAccess.open(path,FileAccess.WRITE)
 	var saved := false
 	if file:
-		file.store_string(JSON.stringify(turns.trace,"",true,true))
+		var record: Dictionary = turns.trace.duplicate(true)
+		record.policy = "responsive" if experimental_turns else "refined"
+		file.store_string(JSON.stringify(record,"",true,true))
 		file.flush()
 		saved = file.get_error()==OK
 		file.close()
@@ -366,6 +384,13 @@ func _menu(id: int) -> void:
 		_stop()
 	turns.clear()
 	match id:
+		6:
+			_stop()
+			_set_policy(not experimental_turns)
+			turns.answer = say("已切换到实验模式。请重新说一遍，行动前仍要确认。","Experimental phrasing on. Ask again and confirm before I act.") if experimental_turns else say("已切回标准模式。请重新说一遍。","Standard phrasing on. Please ask again.")
+			turns.source = "none"
+			_refresh()
+			return
 		0: turns.answer = turns.history.recall(en)
 		4:
 			use_hints = not use_hints

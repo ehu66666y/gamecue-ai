@@ -36,7 +36,11 @@ ADAPTIVE_INPUTS = "benchmarks/holdout07/"
 ADAPTIVE_RESULTS = "benchmarks/results/2026-12-14-adaptive/"
 REFINEMENT_INPUTS = "benchmarks/holdout07b/"
 REFINEMENT_RESULTS = "benchmarks/results/2026-12-14-refinement/"
-EVALUATION_FOLDERS = (ADAPTIVE_INPUTS, ADAPTIVE_RESULTS, REFINEMENT_INPUTS, REFINEMENT_RESULTS)
+RESPONSIVE_INPUTS = "benchmarks/holdout07c/"
+RESPONSIVE_RESULTS = "benchmarks/results/2026-12-14-responsive/"
+CADENCE_RESULTS = "benchmarks/results/2026-12-14-cadence/"
+EVALUATION_FOLDERS = (ADAPTIVE_INPUTS, ADAPTIVE_RESULTS, REFINEMENT_INPUTS, REFINEMENT_RESULTS,
+                      RESPONSIVE_INPUTS, RESPONSIVE_RESULTS, CADENCE_RESULTS)
 
 
 def checked_files(root):
@@ -73,7 +77,7 @@ def package_unity(target):
 
 
 def godot_tests():
-    tests = ("adaptive", "adaptive_field", "refined_session", "refinement", "studio",
+    tests = ("adaptive", "adaptive_field", "refined_session", "refinement", "cadence07", "review_repeats", "studio",
              "behavior", "capture", "check", "companions", "crowd", "cuepack", "edge", "field",
              "interactions", "memory_provider", "nav_approach_3d", "read_probe", "session", "simulate", "turns_probe")
     folder = package_fitted.checked(GODOT / "tests")
@@ -145,6 +149,7 @@ def package_godot(target, demo):
         if archive.testzip() is not None:
             raise RuntimeError("Godot archive failed its CRC check.")
         for name in ("adaptive.gd", "adaptive_review.gd", "refined.gd", "turn_model.gd",
+                     "turn_guard.gd", "review_cache.gd",
                      "studio.gd", "studio_plugin.gd",
                      "actor_journal.gd", "behavior_heads.gd", "crowd.gd", "nav_approach_3d.gd", "cuepack.gd", "cuepack_schema.gd",
                      "side_dialogue.gd", "local_reader.gd", "spatial_choice.gd", "approach.gd", "smart_object.gd", "interaction.gd", "affordances.gd", "plugin.cfg", "client.gd", "rules.gd", "requests.gd", "control_checks.gd", "control_access.gd", "bundle.gd",
@@ -164,7 +169,7 @@ def package_godot(target, demo):
             for name in HABITS_FILES:
                 archive.getinfo("habits/" + name)
             for cabin in ("cabin.tscn", "cabin.gd", "cabin_world.gd", "cabin_art.gd", "delivery.gd", "room_turns.gd",
-                          "adaptive_session.gd", "refined_session.gd",
+                          "adaptive_session.gd", "refined_session.gd", "responsive_session.gd",
                           "companion_session.gd", "room_history.gd", "crowd.tscn", "crowd.gd", "crowd_scenario.gd"):
                 archive.getinfo("demo/" + cabin)
             archive.getinfo("data/cabin.json")
@@ -274,6 +279,7 @@ def training_files():
         "tests/adaptive_fit.py", "docs/ADAPTIVE.md", "docs/ADAPTIVE-FIT.md", "docs/STUDIO.md",
         "tools/gamecue_fit/turn_model.py", "tests/turn_model.py", "examples/turns/intent.csv",
         "docs/TURN-MODEL.md", "docs/REFINEMENT.md", "docs/refinement.svg",
+        "docs/RESPONSIVE.md", "docs/responsive.svg",
         "docs/adaptive-results.svg",
         "skills/gamecue-integrate/agents/openai.yaml", "benchmarks/transfer.lock.json",
         "benchmarks/SPECIALISTS.md", "benchmarks/compare.py", "benchmarks/access.gd", "benchmarks/holdout.json",
@@ -366,9 +372,28 @@ def refinement_evidence_files():
     return names
 
 
+def responsive_evidence_files():
+    names = {"benchmarks/cadence07.py", "benchmarks/CADENCE07.md",
+             "benchmarks/review_threads.py", "benchmarks/review_repeats.py",
+             "benchmarks/paired07.py", RESPONSIVE_RESULTS + "paired.csv",
+             "benchmarks/cadence_threads.py", CADENCE_RESULTS + "long-turns.json",
+             CADENCE_RESULTS + "repeats-first.json",
+             CADENCE_RESULTS + "threads.json", CADENCE_RESULTS + "repeats.json"}
+    names.update(RESPONSIVE_INPUTS + name for name in
+                 ("README.md", "build.py", "accepted.json", "groups.json", "zh.txt", "en.txt", "lock.json"))
+    names.update(RESPONSIVE_RESULTS + name for name in ("metadata.json", "summary.json"))
+    names.update(f"{RESPONSIVE_RESULTS}{tier}-{policy}.json" for tier in ("offline", "intent", "generate")
+                 for policy in ("refined", "responsive"))
+    return names
+
+
+def independent_files():
+    return adaptive_evidence_files() | refinement_evidence_files() | responsive_evidence_files()
+
+
 def package_fit(target, work):
     names = training_files() | snapshot_files()
-    if (not names.isdisjoint(adaptive_evidence_files() | refinement_evidence_files())
+    if (not names.isdisjoint(independent_files())
             or any(name.startswith(EVALUATION_FOLDERS) for name in names)):
         raise ValueError("Independent evaluation evidence cannot enter the training kit.")
     with zipfile.ZipFile(target, "w") as archive:
@@ -404,7 +429,7 @@ def package_benchmarks(target, work):
         "godot/data/edge/checks.en.json", "godot/data/edge/control.json", "godot/data/edge/control.en.json",
     )}
     files["index.html"] = ROOT / "scripts/benchmark-index.html"
-    for name in snapshot_files() | training_files() | adaptive_evidence_files() | refinement_evidence_files():
+    for name in snapshot_files() | training_files() | independent_files():
         files[name] = ROOT / name
     with zipfile.ZipFile(target, "w") as archive:
         for name, path in sorted(files.items()):
@@ -418,7 +443,8 @@ def package_benchmarks(target, work):
             raise RuntimeError("Benchmark archive failed its CRC check.")
         archive.extractall(work)
     check_replays(work)
-    for check in ("adaptive", "adaptive_chart", "review07", "refinement", "refinement_report"):
+    for check in ("adaptive", "adaptive_chart", "review07", "refinement", "refinement_report",
+                  "cadence07", "review_threads", "review_repeats", "paired07", "cadence_threads"):
         subprocess.run([sys.executable, f"benchmarks/{check}.py", "--check"], cwd=work, check=True)
     subprocess.run([sys.executable, "benchmarks/cabin.py", "--check"], cwd=work, check=True)
     subprocess.run([sys.executable, "benchmarks/turns.py", "--check"], cwd=work, check=True)

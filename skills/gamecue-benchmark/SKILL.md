@@ -11,12 +11,22 @@ Start from the requested claim, release and measurement scope. Work read-only fr
 
 Confirm the corresponding scripts and saved artifacts exist at the requested revision and support `--check`. If unavailable, report the missing prerequisite. Never fall back to running the script without the flag.
 
-For the two 0.7 evaluations, keep the original 1,024 cases separate from the new 320. The second run compares two development builds. Report the profile ablation separately. Use the saved observations.
+Keep all three 0.7 studies separate. The two 320-case sets have different questions. Report the speech-profile ablation only for the second study. For the third, compare the same tier on both policies and include newly correct and newly wrong answers. Break out actor-effort requests, controls, missed withdrawals and wrong previews.
 
 ```sh
 python benchmarks/adaptive.py --check
 python benchmarks/refinement.py --check
 python benchmarks/refinement_report.py --check
+python benchmarks/cadence07.py --check
+python benchmarks/paired07.py --check
+```
+
+For performance claims, distinguish the previous short-input thread sweep, the repeated two-phrase test, and the later same-input thread comparison. A KV prefix hit still spends decoder time. An exact evidence hit bypasses the worker. Report initial call return, visible result and dispatched-worker timings separately. Never use repeated hits as a first-response estimate.
+
+```sh
+python benchmarks/review_threads.py --check
+python benchmarks/review_repeats.py --check
+python benchmarks/cadence_threads.py --check
 ```
 
 For a claim based on the 0.6 field evaluation, verify the recorded results, independent recount and chart separately.
