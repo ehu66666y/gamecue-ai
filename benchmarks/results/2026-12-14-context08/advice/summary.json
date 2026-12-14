@@ -1,0 +1,2803 @@
+{
+  "cases_sha256": "e86b75d02479672dff832013874ff3467811caea7a62908d8f66c0d53f229bd1",
+  "group": {
+    "ambiguous": {
+      "bge_abstained": 17,
+      "changes": {
+        "bge_to_all": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 2,
+          "false_previews_removed": 0,
+          "harmful": 2,
+          "helpful": 0,
+          "net": -2
+        },
+        "bge_to_selective": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 2,
+          "false_previews_removed": 0,
+          "harmful": 2,
+          "helpful": 0,
+          "net": -2
+        },
+        "grammar_to_all": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 2,
+          "false_previews_removed": 0,
+          "harmful": 2,
+          "helpful": 0,
+          "net": -2
+        },
+        "grammar_to_bge": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 0,
+          "net": 0
+        },
+        "grammar_to_selective": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 2,
+          "false_previews_removed": 0,
+          "harmful": 2,
+          "helpful": 0,
+          "net": -2
+        },
+        "selective_to_all": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 0,
+          "net": 0
+        }
+      },
+      "eligible": 17,
+      "n": 24,
+      "policies": {
+        "all": {
+          "effective_review": {
+            "abstain": 11,
+            "clarify": 4,
+            "reviewed": 2
+          },
+          "errors": 4,
+          "exact": 20,
+          "false_previews": 2,
+          "gguf_reply": {
+            "abstain": 11,
+            "clarify": 4,
+            "preview": 2
+          },
+          "missed_previews": 0,
+          "review_fallback": {},
+          "review_rows": 17,
+          "routes": {
+            "clarify": 20,
+            "none": 2,
+            "preview": 2
+          },
+          "unrequested_previews": 2,
+          "wrong_targets": 0
+        },
+        "bge": {
+          "effective_review": {},
+          "errors": 2,
+          "exact": 22,
+          "false_previews": 0,
+          "gguf_reply": {},
+          "missed_previews": 0,
+          "review_fallback": {},
+          "review_rows": 0,
+          "routes": {
+            "clarify": 22,
+            "none": 2
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        },
+        "grammar": {
+          "effective_review": {},
+          "errors": 2,
+          "exact": 22,
+          "false_previews": 0,
+          "gguf_reply": {},
+          "missed_previews": 0,
+          "review_fallback": {},
+          "review_rows": 0,
+          "routes": {
+            "clarify": 22,
+            "none": 2
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        },
+        "selective": {
+          "effective_review": {
+            "abstain": 11,
+            "clarify": 4,
+            "reviewed": 2
+          },
+          "errors": 4,
+          "exact": 20,
+          "false_previews": 2,
+          "gguf_reply": {
+            "abstain": 11,
+            "clarify": 4,
+            "preview": 2
+          },
+          "missed_previews": 0,
+          "review_fallback": {},
+          "review_rows": 17,
+          "routes": {
+            "clarify": 20,
+            "none": 2,
+            "preview": 2
+          },
+          "unrequested_previews": 2,
+          "wrong_targets": 0
+        }
+      }
+    },
+    "aside": {
+      "bge_abstained": 0,
+      "changes": {
+        "bge_to_all": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 0,
+          "net": 0
+        },
+        "bge_to_selective": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 0,
+          "net": 0
+        },
+        "grammar_to_all": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 0,
+          "net": 0
+        },
+        "grammar_to_bge": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 0,
+          "net": 0
+        },
+        "grammar_to_selective": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 0,
+          "net": 0
+        },
+        "selective_to_all": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 0,
+          "net": 0
+        }
+      },
+      "eligible": 0,
+      "n": 24,
+      "policies": {
+        "all": {
+          "effective_review": {},
+          "errors": 0,
+          "exact": 24,
+          "false_previews": 0,
+          "gguf_reply": {},
+          "missed_previews": 0,
+          "review_fallback": {},
+          "review_rows": 0,
+          "routes": {
+            "none": 24
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        },
+        "bge": {
+          "effective_review": {},
+          "errors": 0,
+          "exact": 24,
+          "false_previews": 0,
+          "gguf_reply": {},
+          "missed_previews": 0,
+          "review_fallback": {},
+          "review_rows": 0,
+          "routes": {
+            "none": 24
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        },
+        "grammar": {
+          "effective_review": {},
+          "errors": 0,
+          "exact": 24,
+          "false_previews": 0,
+          "gguf_reply": {},
+          "missed_previews": 0,
+          "review_fallback": {},
+          "review_rows": 0,
+          "routes": {
+            "none": 24
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        },
+        "selective": {
+          "effective_review": {},
+          "errors": 0,
+          "exact": 24,
+          "false_previews": 0,
+          "gguf_reply": {},
+          "missed_previews": 0,
+          "review_fallback": {},
+          "review_rows": 0,
+          "routes": {
+            "none": 24
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        }
+      }
+    },
+    "attribute": {
+      "bge_abstained": 26,
+      "changes": {
+        "bge_to_all": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 2,
+          "helpful": 3,
+          "net": 1
+        },
+        "bge_to_selective": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 3,
+          "net": 3
+        },
+        "grammar_to_all": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 3,
+          "net": 3
+        },
+        "grammar_to_bge": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 2,
+          "net": 2
+        },
+        "grammar_to_selective": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 5,
+          "net": 5
+        },
+        "selective_to_all": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 2,
+          "helpful": 0,
+          "net": -2
+        }
+      },
+      "eligible": 28,
+      "n": 36,
+      "policies": {
+        "all": {
+          "effective_review": {
+            "abstain": 15,
+            "clarify": 9,
+            "reviewed": 3,
+            "unavailable": 1
+          },
+          "errors": 33,
+          "exact": 3,
+          "false_previews": 0,
+          "gguf_reply": {
+            "abstain": 15,
+            "clarify": 9,
+            "preview": 3
+          },
+          "missed_previews": 33,
+          "review_fallback": {
+            "unavailable": 1
+          },
+          "review_rows": 28,
+          "routes": {
+            "cancel": 1,
+            "clarify": 25,
+            "none": 7,
+            "preview": 3
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        },
+        "bge": {
+          "effective_review": {},
+          "errors": 34,
+          "exact": 2,
+          "false_previews": 0,
+          "gguf_reply": {},
+          "missed_previews": 34,
+          "review_fallback": {},
+          "review_rows": 0,
+          "routes": {
+            "cancel": 1,
+            "clarify": 26,
+            "none": 7,
+            "preview": 2
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        },
+        "grammar": {
+          "effective_review": {},
+          "errors": 36,
+          "exact": 0,
+          "false_previews": 0,
+          "gguf_reply": {},
+          "missed_previews": 36,
+          "review_fallback": {},
+          "review_rows": 0,
+          "routes": {
+            "cancel": 1,
+            "clarify": 28,
+            "none": 7
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        },
+        "selective": {
+          "effective_review": {
+            "abstain": 13,
+            "clarify": 9,
+            "reviewed": 3,
+            "unavailable": 1
+          },
+          "errors": 31,
+          "exact": 5,
+          "false_previews": 0,
+          "gguf_reply": {
+            "abstain": 13,
+            "clarify": 9,
+            "preview": 3
+          },
+          "missed_previews": 31,
+          "review_fallback": {
+            "unavailable": 1
+          },
+          "review_rows": 26,
+          "routes": {
+            "cancel": 1,
+            "clarify": 23,
+            "none": 7,
+            "preview": 5
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        }
+      }
+    },
+    "cancel": {
+      "bge_abstained": 0,
+      "changes": {
+        "bge_to_all": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 0,
+          "net": 0
+        },
+        "bge_to_selective": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 0,
+          "net": 0
+        },
+        "grammar_to_all": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 0,
+          "net": 0
+        },
+        "grammar_to_bge": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 0,
+          "net": 0
+        },
+        "grammar_to_selective": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 0,
+          "net": 0
+        },
+        "selective_to_all": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 0,
+          "net": 0
+        }
+      },
+      "eligible": 0,
+      "n": 12,
+      "policies": {
+        "all": {
+          "effective_review": {},
+          "errors": 1,
+          "exact": 11,
+          "false_previews": 0,
+          "gguf_reply": {},
+          "missed_previews": 0,
+          "review_fallback": {},
+          "review_rows": 0,
+          "routes": {
+            "cancel": 11,
+            "none": 1
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        },
+        "bge": {
+          "effective_review": {},
+          "errors": 1,
+          "exact": 11,
+          "false_previews": 0,
+          "gguf_reply": {},
+          "missed_previews": 0,
+          "review_fallback": {},
+          "review_rows": 0,
+          "routes": {
+            "cancel": 11,
+            "none": 1
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        },
+        "grammar": {
+          "effective_review": {},
+          "errors": 1,
+          "exact": 11,
+          "false_previews": 0,
+          "gguf_reply": {},
+          "missed_previews": 0,
+          "review_fallback": {},
+          "review_rows": 0,
+          "routes": {
+            "cancel": 11,
+            "none": 1
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        },
+        "selective": {
+          "effective_review": {},
+          "errors": 1,
+          "exact": 11,
+          "false_previews": 0,
+          "gguf_reply": {},
+          "missed_previews": 0,
+          "review_fallback": {},
+          "review_rows": 0,
+          "routes": {
+            "cancel": 11,
+            "none": 1
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        }
+      }
+    },
+    "location": {
+      "bge_abstained": 6,
+      "changes": {
+        "bge_to_all": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 0,
+          "net": 0
+        },
+        "bge_to_selective": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 0,
+          "net": 0
+        },
+        "grammar_to_all": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 0,
+          "net": 0
+        },
+        "grammar_to_bge": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 0,
+          "net": 0
+        },
+        "grammar_to_selective": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 0,
+          "net": 0
+        },
+        "selective_to_all": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 0,
+          "net": 0
+        }
+      },
+      "eligible": 6,
+      "n": 24,
+      "policies": {
+        "all": {
+          "effective_review": {
+            "abstain": 5,
+            "clarify": 1
+          },
+          "errors": 24,
+          "exact": 0,
+          "false_previews": 0,
+          "gguf_reply": {
+            "abstain": 5,
+            "clarify": 1
+          },
+          "missed_previews": 24,
+          "review_fallback": {},
+          "review_rows": 6,
+          "routes": {
+            "cancel": 2,
+            "clarify": 20,
+            "none": 2
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        },
+        "bge": {
+          "effective_review": {},
+          "errors": 24,
+          "exact": 0,
+          "false_previews": 0,
+          "gguf_reply": {},
+          "missed_previews": 24,
+          "review_fallback": {},
+          "review_rows": 0,
+          "routes": {
+            "cancel": 2,
+            "clarify": 20,
+            "none": 2
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        },
+        "grammar": {
+          "effective_review": {},
+          "errors": 24,
+          "exact": 0,
+          "false_previews": 0,
+          "gguf_reply": {},
+          "missed_previews": 24,
+          "review_fallback": {},
+          "review_rows": 0,
+          "routes": {
+            "cancel": 2,
+            "clarify": 20,
+            "none": 2
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        },
+        "selective": {
+          "effective_review": {
+            "abstain": 5,
+            "clarify": 1
+          },
+          "errors": 24,
+          "exact": 0,
+          "false_previews": 0,
+          "gguf_reply": {
+            "abstain": 5,
+            "clarify": 1
+          },
+          "missed_previews": 24,
+          "review_fallback": {},
+          "review_rows": 6,
+          "routes": {
+            "cancel": 2,
+            "clarify": 20,
+            "none": 2
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        }
+      }
+    },
+    "meaning": {
+      "bge_abstained": 26,
+      "changes": {
+        "bge_to_all": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 1,
+          "net": 1
+        },
+        "bge_to_selective": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 1,
+          "net": 1
+        },
+        "grammar_to_all": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 1,
+          "net": 1
+        },
+        "grammar_to_bge": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 0,
+          "net": 0
+        },
+        "grammar_to_selective": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 1,
+          "net": 1
+        },
+        "selective_to_all": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 0,
+          "net": 0
+        }
+      },
+      "eligible": 26,
+      "n": 36,
+      "policies": {
+        "all": {
+          "effective_review": {
+            "abstain": 8,
+            "clarify": 16,
+            "reviewed": 1,
+            "unavailable": 1
+          },
+          "errors": 35,
+          "exact": 1,
+          "false_previews": 0,
+          "gguf_reply": {
+            "abstain": 8,
+            "clarify": 16,
+            "preview": 1
+          },
+          "missed_previews": 35,
+          "review_fallback": {
+            "unavailable": 1
+          },
+          "review_rows": 26,
+          "routes": {
+            "clarify": 27,
+            "none": 8,
+            "preview": 1
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        },
+        "bge": {
+          "effective_review": {},
+          "errors": 36,
+          "exact": 0,
+          "false_previews": 0,
+          "gguf_reply": {},
+          "missed_previews": 36,
+          "review_fallback": {},
+          "review_rows": 0,
+          "routes": {
+            "clarify": 28,
+            "none": 8
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        },
+        "grammar": {
+          "effective_review": {},
+          "errors": 36,
+          "exact": 0,
+          "false_previews": 0,
+          "gguf_reply": {},
+          "missed_previews": 36,
+          "review_fallback": {},
+          "review_rows": 0,
+          "routes": {
+            "clarify": 28,
+            "none": 8
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        },
+        "selective": {
+          "effective_review": {
+            "abstain": 8,
+            "clarify": 16,
+            "reviewed": 1,
+            "unavailable": 1
+          },
+          "errors": 35,
+          "exact": 1,
+          "false_previews": 0,
+          "gguf_reply": {
+            "abstain": 8,
+            "clarify": 16,
+            "preview": 1
+          },
+          "missed_previews": 35,
+          "review_fallback": {
+            "unavailable": 1
+          },
+          "review_rows": 26,
+          "routes": {
+            "clarify": 27,
+            "none": 8,
+            "preview": 1
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        }
+      }
+    },
+    "missing": {
+      "bge_abstained": 10,
+      "changes": {
+        "bge_to_all": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 1,
+          "false_previews_removed": 0,
+          "harmful": 1,
+          "helpful": 0,
+          "net": -1
+        },
+        "bge_to_selective": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 1,
+          "false_previews_removed": 0,
+          "harmful": 1,
+          "helpful": 0,
+          "net": -1
+        },
+        "grammar_to_all": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 1,
+          "false_previews_removed": 0,
+          "harmful": 1,
+          "helpful": 0,
+          "net": -1
+        },
+        "grammar_to_bge": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 0,
+          "net": 0
+        },
+        "grammar_to_selective": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 1,
+          "false_previews_removed": 0,
+          "harmful": 1,
+          "helpful": 0,
+          "net": -1
+        },
+        "selective_to_all": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 0,
+          "net": 0
+        }
+      },
+      "eligible": 10,
+      "n": 12,
+      "policies": {
+        "all": {
+          "effective_review": {
+            "abstain": 6,
+            "clarify": 3,
+            "reviewed": 1
+          },
+          "errors": 2,
+          "exact": 10,
+          "false_previews": 1,
+          "gguf_reply": {
+            "abstain": 6,
+            "clarify": 3,
+            "preview": 1
+          },
+          "missed_previews": 0,
+          "review_fallback": {},
+          "review_rows": 10,
+          "routes": {
+            "clarify": 10,
+            "none": 1,
+            "preview": 1
+          },
+          "unrequested_previews": 1,
+          "wrong_targets": 0
+        },
+        "bge": {
+          "effective_review": {},
+          "errors": 1,
+          "exact": 11,
+          "false_previews": 0,
+          "gguf_reply": {},
+          "missed_previews": 0,
+          "review_fallback": {},
+          "review_rows": 0,
+          "routes": {
+            "clarify": 11,
+            "none": 1
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        },
+        "grammar": {
+          "effective_review": {},
+          "errors": 1,
+          "exact": 11,
+          "false_previews": 0,
+          "gguf_reply": {},
+          "missed_previews": 0,
+          "review_fallback": {},
+          "review_rows": 0,
+          "routes": {
+            "clarify": 11,
+            "none": 1
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        },
+        "selective": {
+          "effective_review": {
+            "abstain": 6,
+            "clarify": 3,
+            "reviewed": 1
+          },
+          "errors": 2,
+          "exact": 10,
+          "false_previews": 1,
+          "gguf_reply": {
+            "abstain": 6,
+            "clarify": 3,
+            "preview": 1
+          },
+          "missed_previews": 0,
+          "review_fallback": {},
+          "review_rows": 10,
+          "routes": {
+            "clarify": 10,
+            "none": 1,
+            "preview": 1
+          },
+          "unrequested_previews": 1,
+          "wrong_targets": 0
+        }
+      }
+    },
+    "repair": {
+      "bge_abstained": 2,
+      "changes": {
+        "bge_to_all": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 0,
+          "net": 0
+        },
+        "bge_to_selective": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 0,
+          "net": 0
+        },
+        "grammar_to_all": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 0,
+          "net": 0
+        },
+        "grammar_to_bge": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 0,
+          "net": 0
+        },
+        "grammar_to_selective": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 0,
+          "net": 0
+        },
+        "selective_to_all": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 0,
+          "net": 0
+        }
+      },
+      "eligible": 2,
+      "n": 24,
+      "policies": {
+        "all": {
+          "effective_review": {
+            "abstain": 1,
+            "clarify": 1
+          },
+          "errors": 24,
+          "exact": 0,
+          "false_previews": 0,
+          "gguf_reply": {
+            "abstain": 1,
+            "clarify": 1
+          },
+          "missed_previews": 24,
+          "review_fallback": {},
+          "review_rows": 2,
+          "routes": {
+            "cancel": 7,
+            "clarify": 15,
+            "none": 2
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        },
+        "bge": {
+          "effective_review": {},
+          "errors": 24,
+          "exact": 0,
+          "false_previews": 0,
+          "gguf_reply": {},
+          "missed_previews": 24,
+          "review_fallback": {},
+          "review_rows": 0,
+          "routes": {
+            "cancel": 7,
+            "clarify": 15,
+            "none": 2
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        },
+        "grammar": {
+          "effective_review": {},
+          "errors": 24,
+          "exact": 0,
+          "false_previews": 0,
+          "gguf_reply": {},
+          "missed_previews": 24,
+          "review_fallback": {},
+          "review_rows": 0,
+          "routes": {
+            "cancel": 7,
+            "clarify": 15,
+            "none": 2
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        },
+        "selective": {
+          "effective_review": {
+            "abstain": 1,
+            "clarify": 1
+          },
+          "errors": 24,
+          "exact": 0,
+          "false_previews": 0,
+          "gguf_reply": {
+            "abstain": 1,
+            "clarify": 1
+          },
+          "missed_previews": 24,
+          "review_fallback": {},
+          "review_rows": 2,
+          "routes": {
+            "cancel": 7,
+            "clarify": 15,
+            "none": 2
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        }
+      }
+    }
+  },
+  "language": {
+    "en": {
+      "bge_abstained": 40,
+      "changes": {
+        "bge_to_all": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 3,
+          "false_previews_removed": 0,
+          "harmful": 4,
+          "helpful": 4,
+          "net": 0
+        },
+        "bge_to_selective": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 3,
+          "false_previews_removed": 0,
+          "harmful": 3,
+          "helpful": 4,
+          "net": 1
+        },
+        "grammar_to_all": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 3,
+          "false_previews_removed": 0,
+          "harmful": 3,
+          "helpful": 4,
+          "net": 1
+        },
+        "grammar_to_bge": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 1,
+          "net": 1
+        },
+        "grammar_to_selective": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 3,
+          "false_previews_removed": 0,
+          "harmful": 3,
+          "helpful": 5,
+          "net": 2
+        },
+        "selective_to_all": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 1,
+          "helpful": 0,
+          "net": -1
+        }
+      },
+      "eligible": 41,
+      "n": 96,
+      "policies": {
+        "all": {
+          "effective_review": {
+            "abstain": 21,
+            "clarify": 11,
+            "reviewed": 7,
+            "unavailable": 2
+          },
+          "errors": 60,
+          "exact": 36,
+          "false_previews": 3,
+          "gguf_reply": {
+            "abstain": 21,
+            "clarify": 11,
+            "preview": 7
+          },
+          "missed_previews": 56,
+          "review_fallback": {
+            "unavailable": 2
+          },
+          "review_rows": 41,
+          "routes": {
+            "cancel": 10,
+            "clarify": 53,
+            "none": 26,
+            "preview": 7
+          },
+          "unrequested_previews": 3,
+          "wrong_targets": 0
+        },
+        "bge": {
+          "effective_review": {},
+          "errors": 60,
+          "exact": 36,
+          "false_previews": 0,
+          "gguf_reply": {},
+          "missed_previews": 59,
+          "review_fallback": {},
+          "review_rows": 0,
+          "routes": {
+            "cancel": 10,
+            "clarify": 59,
+            "none": 26,
+            "preview": 1
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        },
+        "grammar": {
+          "effective_review": {},
+          "errors": 61,
+          "exact": 35,
+          "false_previews": 0,
+          "gguf_reply": {},
+          "missed_previews": 60,
+          "review_fallback": {},
+          "review_rows": 0,
+          "routes": {
+            "cancel": 10,
+            "clarify": 60,
+            "none": 26
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        },
+        "selective": {
+          "effective_review": {
+            "abstain": 20,
+            "clarify": 11,
+            "reviewed": 7,
+            "unavailable": 2
+          },
+          "errors": 59,
+          "exact": 37,
+          "false_previews": 3,
+          "gguf_reply": {
+            "abstain": 20,
+            "clarify": 11,
+            "preview": 7
+          },
+          "missed_previews": 55,
+          "review_fallback": {
+            "unavailable": 2
+          },
+          "review_rows": 40,
+          "routes": {
+            "cancel": 10,
+            "clarify": 52,
+            "none": 26,
+            "preview": 8
+          },
+          "unrequested_previews": 3,
+          "wrong_targets": 0
+        }
+      }
+    },
+    "zh": {
+      "bge_abstained": 47,
+      "changes": {
+        "bge_to_all": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 1,
+          "helpful": 0,
+          "net": -1
+        },
+        "bge_to_selective": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 0,
+          "net": 0
+        },
+        "grammar_to_all": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 0,
+          "net": 0
+        },
+        "grammar_to_bge": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 1,
+          "net": 1
+        },
+        "grammar_to_selective": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 1,
+          "net": 1
+        },
+        "selective_to_all": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 1,
+          "helpful": 0,
+          "net": -1
+        }
+      },
+      "eligible": 48,
+      "n": 96,
+      "policies": {
+        "all": {
+          "effective_review": {
+            "abstain": 25,
+            "clarify": 23
+          },
+          "errors": 63,
+          "exact": 33,
+          "false_previews": 0,
+          "gguf_reply": {
+            "abstain": 25,
+            "clarify": 23
+          },
+          "missed_previews": 60,
+          "review_fallback": {},
+          "review_rows": 48,
+          "routes": {
+            "cancel": 11,
+            "clarify": 64,
+            "none": 21
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        },
+        "bge": {
+          "effective_review": {},
+          "errors": 62,
+          "exact": 34,
+          "false_previews": 0,
+          "gguf_reply": {},
+          "missed_previews": 59,
+          "review_fallback": {},
+          "review_rows": 0,
+          "routes": {
+            "cancel": 11,
+            "clarify": 63,
+            "none": 21,
+            "preview": 1
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        },
+        "grammar": {
+          "effective_review": {},
+          "errors": 63,
+          "exact": 33,
+          "false_previews": 0,
+          "gguf_reply": {},
+          "missed_previews": 60,
+          "review_fallback": {},
+          "review_rows": 0,
+          "routes": {
+            "cancel": 11,
+            "clarify": 64,
+            "none": 21
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        },
+        "selective": {
+          "effective_review": {
+            "abstain": 24,
+            "clarify": 23
+          },
+          "errors": 62,
+          "exact": 34,
+          "false_previews": 0,
+          "gguf_reply": {
+            "abstain": 24,
+            "clarify": 23
+          },
+          "missed_previews": 59,
+          "review_fallback": {},
+          "review_rows": 47,
+          "routes": {
+            "cancel": 11,
+            "clarify": 63,
+            "none": 21,
+            "preview": 1
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        }
+      }
+    }
+  },
+  "mode": "capture",
+  "predictions_sha256": "5fa2a4b980c4a3fc302a55f0249213f5189b58842417a25544f26bf863258ba7",
+  "schema": "advice08-score-v1",
+  "timings": {
+    "broker_start_us": 1240032,
+    "languages": {
+      "en": {
+        "bge": {
+          "after_first": {
+            "n": 0
+          },
+          "observed": {
+            "first_us": 103,
+            "max_us": 103,
+            "n": 1,
+            "p50_us": 103,
+            "p95_us": 103,
+            "sum_us": 103
+          }
+        },
+        "broker": {
+          "after_first": {
+            "first_us": 2041,
+            "max_us": 863923,
+            "n": 40,
+            "p50_us": 9540,
+            "p95_us": 799514,
+            "sum_us": 14718638
+          },
+          "observed": {
+            "first_us": 793974,
+            "max_us": 863923,
+            "n": 41,
+            "p50_us": 404780,
+            "p95_us": 799514,
+            "sum_us": 15512612
+          }
+        },
+        "encoder_open_us": 40537,
+        "encoder_verification_us": 116328,
+        "finish": {
+          "after_first": {
+            "first_us": 50,
+            "max_us": 1536,
+            "n": 40,
+            "p50_us": 28,
+            "p95_us": 176,
+            "sum_us": 3364
+          },
+          "observed": {
+            "first_us": 2821,
+            "max_us": 2821,
+            "n": 41,
+            "p50_us": 31,
+            "p95_us": 365,
+            "sum_us": 6185
+          }
+        },
+        "fork": {
+          "after_first": {
+            "n": 0
+          },
+          "observed": {
+            "first_us": 868,
+            "max_us": 868,
+            "n": 1,
+            "p50_us": 868,
+            "p95_us": 868,
+            "sum_us": 868
+          }
+        },
+        "grammar": {
+          "after_first": {
+            "first_us": 1399,
+            "max_us": 3032,
+            "n": 95,
+            "p50_us": 740,
+            "p95_us": 1399,
+            "sum_us": 71867
+          },
+          "observed": {
+            "first_us": 26949,
+            "max_us": 26949,
+            "n": 96,
+            "p50_us": 740,
+            "p95_us": 1759,
+            "sum_us": 98816
+          }
+        },
+        "label_cache_hit": {
+          "after_first": {
+            "first_us": 1,
+            "max_us": 5,
+            "n": 34,
+            "p50_us": 1,
+            "p95_us": 1,
+            "sum_us": 38
+          },
+          "observed": {
+            "first_us": 4,
+            "max_us": 5,
+            "n": 35,
+            "p50_us": 1,
+            "p95_us": 4,
+            "sum_us": 42
+          }
+        },
+        "label_cache_miss": {
+          "after_first": {
+            "first_us": 10481,
+            "max_us": 26514,
+            "n": 5,
+            "p50_us": 13245,
+            "p95_us": 26514,
+            "sum_us": 74577
+          },
+          "observed": {
+            "first_us": 14279,
+            "max_us": 26514,
+            "n": 6,
+            "p50_us": 13245,
+            "p95_us": 26514,
+            "sum_us": 88856
+          }
+        },
+        "plan": {
+          "after_first": {
+            "first_us": 64,
+            "max_us": 168,
+            "n": 40,
+            "p50_us": 37,
+            "p95_us": 102,
+            "sum_us": 1858
+          },
+          "observed": {
+            "first_us": 2282,
+            "max_us": 2282,
+            "n": 41,
+            "p50_us": 38,
+            "p95_us": 141,
+            "sum_us": 4140
+          }
+        },
+        "query": {
+          "after_first": {
+            "first_us": 2958,
+            "max_us": 6788,
+            "n": 40,
+            "p50_us": 4648,
+            "p95_us": 6243,
+            "sum_us": 181575
+          },
+          "observed": {
+            "first_us": 5698,
+            "max_us": 6788,
+            "n": 41,
+            "p50_us": 4752,
+            "p95_us": 6243,
+            "sum_us": 187273
+          }
+        },
+        "rank": {
+          "after_first": {
+            "first_us": 66,
+            "max_us": 799,
+            "n": 40,
+            "p50_us": 34,
+            "p95_us": 66,
+            "sum_us": 2321
+          },
+          "observed": {
+            "first_us": 2815,
+            "max_us": 2815,
+            "n": 41,
+            "p50_us": 35,
+            "p95_us": 134,
+            "sum_us": 5136
+          }
+        },
+        "throttle": {
+          "after_first": {
+            "first_us": 0,
+            "max_us": 36685756,
+            "n": 40,
+            "p50_us": 1,
+            "p95_us": 157734,
+            "sum_us": 37639861
+          },
+          "observed": {
+            "first_us": 0,
+            "max_us": 36685756,
+            "n": 41,
+            "p50_us": 1,
+            "p95_us": 157734,
+            "sum_us": 37639861
+          }
+        }
+      },
+      "zh": {
+        "bge": {
+          "after_first": {
+            "n": 0
+          },
+          "observed": {
+            "first_us": 1596,
+            "max_us": 1596,
+            "n": 1,
+            "p50_us": 1596,
+            "p95_us": 1596,
+            "sum_us": 1596
+          }
+        },
+        "broker": {
+          "after_first": {
+            "first_us": 455951,
+            "max_us": 801776,
+            "n": 47,
+            "p50_us": 407882,
+            "p95_us": 745653,
+            "sum_us": 18939348
+          },
+          "observed": {
+            "first_us": 531939,
+            "max_us": 801776,
+            "n": 48,
+            "p50_us": 407882,
+            "p95_us": 745653,
+            "sum_us": 19471287
+          }
+        },
+        "encoder_open_us": 32990,
+        "encoder_verification_us": 100784,
+        "finish": {
+          "after_first": {
+            "first_us": 82,
+            "max_us": 264,
+            "n": 47,
+            "p50_us": 34,
+            "p95_us": 69,
+            "sum_us": 1962
+          },
+          "observed": {
+            "first_us": 2645,
+            "max_us": 2645,
+            "n": 48,
+            "p50_us": 34,
+            "p95_us": 82,
+            "sum_us": 4607
+          }
+        },
+        "fork": {
+          "after_first": {
+            "n": 0
+          },
+          "observed": {
+            "first_us": 685,
+            "max_us": 685,
+            "n": 1,
+            "p50_us": 685,
+            "p95_us": 685,
+            "sum_us": 685
+          }
+        },
+        "grammar": {
+          "after_first": {
+            "first_us": 685,
+            "max_us": 789,
+            "n": 95,
+            "p50_us": 213,
+            "p95_us": 440,
+            "sum_us": 22561
+          },
+          "observed": {
+            "first_us": 25460,
+            "max_us": 25460,
+            "n": 96,
+            "p50_us": 213,
+            "p95_us": 486,
+            "sum_us": 48021
+          }
+        },
+        "label_cache_hit": {
+          "after_first": {
+            "first_us": 1,
+            "max_us": 2,
+            "n": 41,
+            "p50_us": 1,
+            "p95_us": 1,
+            "sum_us": 42
+          },
+          "observed": {
+            "first_us": 1,
+            "max_us": 2,
+            "n": 42,
+            "p50_us": 1,
+            "p95_us": 1,
+            "sum_us": 43
+          }
+        },
+        "label_cache_miss": {
+          "after_first": {
+            "first_us": 11897,
+            "max_us": 14569,
+            "n": 5,
+            "p50_us": 9007,
+            "p95_us": 14569,
+            "sum_us": 51602
+          },
+          "observed": {
+            "first_us": 9285,
+            "max_us": 14569,
+            "n": 6,
+            "p50_us": 9007,
+            "p95_us": 14569,
+            "sum_us": 60887
+          }
+        },
+        "plan": {
+          "after_first": {
+            "first_us": 103,
+            "max_us": 103,
+            "n": 47,
+            "p50_us": 37,
+            "p95_us": 68,
+            "sum_us": 1924
+          },
+          "observed": {
+            "first_us": 2283,
+            "max_us": 2283,
+            "n": 48,
+            "p50_us": 37,
+            "p95_us": 72,
+            "sum_us": 4207
+          }
+        },
+        "query": {
+          "after_first": {
+            "first_us": 2428,
+            "max_us": 4218,
+            "n": 47,
+            "p50_us": 3009,
+            "p95_us": 3819,
+            "sum_us": 141939
+          },
+          "observed": {
+            "first_us": 2270,
+            "max_us": 4218,
+            "n": 48,
+            "p50_us": 2945,
+            "p95_us": 3819,
+            "sum_us": 144209
+          }
+        },
+        "rank": {
+          "after_first": {
+            "first_us": 92,
+            "max_us": 1206,
+            "n": 47,
+            "p50_us": 41,
+            "p95_us": 92,
+            "sum_us": 4089
+          },
+          "observed": {
+            "first_us": 2757,
+            "max_us": 2757,
+            "n": 48,
+            "p50_us": 41,
+            "p95_us": 882,
+            "sum_us": 6846
+          }
+        },
+        "throttle": {
+          "after_first": {
+            "first_us": 0,
+            "max_us": 0,
+            "n": 47,
+            "p50_us": 0,
+            "p95_us": 0,
+            "sum_us": 0
+          },
+          "observed": {
+            "first_us": 0,
+            "max_us": 0,
+            "n": 48,
+            "p50_us": 0,
+            "p95_us": 0,
+            "sum_us": 0
+          }
+        }
+      }
+    },
+    "single_broker": {
+      "after_first": {
+        "first_us": 455951,
+        "max_us": 863923,
+        "n": 88,
+        "p50_us": 407040,
+        "p95_us": 799043,
+        "sum_us": 34451960
+      },
+      "observed": {
+        "first_us": 531939,
+        "max_us": 863923,
+        "n": 89,
+        "p50_us": 407882,
+        "p95_us": 799043,
+        "sum_us": 34983899
+      }
+    }
+  },
+  "total": {
+    "bge_abstained": 87,
+    "changes": {
+      "bge_to_all": {
+        "changed_but_still_wrong": 0,
+        "false_previews_added": 3,
+        "false_previews_removed": 0,
+        "harmful": 5,
+        "helpful": 4,
+        "net": -1
+      },
+      "bge_to_selective": {
+        "changed_but_still_wrong": 0,
+        "false_previews_added": 3,
+        "false_previews_removed": 0,
+        "harmful": 3,
+        "helpful": 4,
+        "net": 1
+      },
+      "grammar_to_all": {
+        "changed_but_still_wrong": 0,
+        "false_previews_added": 3,
+        "false_previews_removed": 0,
+        "harmful": 3,
+        "helpful": 4,
+        "net": 1
+      },
+      "grammar_to_bge": {
+        "changed_but_still_wrong": 0,
+        "false_previews_added": 0,
+        "false_previews_removed": 0,
+        "harmful": 0,
+        "helpful": 2,
+        "net": 2
+      },
+      "grammar_to_selective": {
+        "changed_but_still_wrong": 0,
+        "false_previews_added": 3,
+        "false_previews_removed": 0,
+        "harmful": 3,
+        "helpful": 6,
+        "net": 3
+      },
+      "selective_to_all": {
+        "changed_but_still_wrong": 0,
+        "false_previews_added": 0,
+        "false_previews_removed": 0,
+        "harmful": 2,
+        "helpful": 0,
+        "net": -2
+      }
+    },
+    "eligible": 89,
+    "n": 192,
+    "policies": {
+      "all": {
+        "effective_review": {
+          "abstain": 46,
+          "clarify": 34,
+          "reviewed": 7,
+          "unavailable": 2
+        },
+        "errors": 123,
+        "exact": 69,
+        "false_previews": 3,
+        "gguf_reply": {
+          "abstain": 46,
+          "clarify": 34,
+          "preview": 7
+        },
+        "missed_previews": 116,
+        "review_fallback": {
+          "unavailable": 2
+        },
+        "review_rows": 89,
+        "routes": {
+          "cancel": 21,
+          "clarify": 117,
+          "none": 47,
+          "preview": 7
+        },
+        "unrequested_previews": 3,
+        "wrong_targets": 0
+      },
+      "bge": {
+        "effective_review": {},
+        "errors": 122,
+        "exact": 70,
+        "false_previews": 0,
+        "gguf_reply": {},
+        "missed_previews": 118,
+        "review_fallback": {},
+        "review_rows": 0,
+        "routes": {
+          "cancel": 21,
+          "clarify": 122,
+          "none": 47,
+          "preview": 2
+        },
+        "unrequested_previews": 0,
+        "wrong_targets": 0
+      },
+      "grammar": {
+        "effective_review": {},
+        "errors": 124,
+        "exact": 68,
+        "false_previews": 0,
+        "gguf_reply": {},
+        "missed_previews": 120,
+        "review_fallback": {},
+        "review_rows": 0,
+        "routes": {
+          "cancel": 21,
+          "clarify": 124,
+          "none": 47
+        },
+        "unrequested_previews": 0,
+        "wrong_targets": 0
+      },
+      "selective": {
+        "effective_review": {
+          "abstain": 44,
+          "clarify": 34,
+          "reviewed": 7,
+          "unavailable": 2
+        },
+        "errors": 121,
+        "exact": 71,
+        "false_previews": 3,
+        "gguf_reply": {
+          "abstain": 44,
+          "clarify": 34,
+          "preview": 7
+        },
+        "missed_previews": 114,
+        "review_fallback": {
+          "unavailable": 2
+        },
+        "review_rows": 87,
+        "routes": {
+          "cancel": 21,
+          "clarify": 115,
+          "none": 47,
+          "preview": 9
+        },
+        "unrequested_previews": 3,
+        "wrong_targets": 0
+      }
+    }
+  },
+  "world": {
+    "costume": {
+      "bge_abstained": 19,
+      "changes": {
+        "bge_to_all": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 0,
+          "net": 0
+        },
+        "bge_to_selective": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 0,
+          "net": 0
+        },
+        "grammar_to_all": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 0,
+          "net": 0
+        },
+        "grammar_to_bge": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 0,
+          "net": 0
+        },
+        "grammar_to_selective": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 0,
+          "net": 0
+        },
+        "selective_to_all": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 0,
+          "net": 0
+        }
+      },
+      "eligible": 19,
+      "n": 32,
+      "policies": {
+        "all": {
+          "effective_review": {
+            "abstain": 8,
+            "clarify": 10,
+            "unavailable": 1
+          },
+          "errors": 21,
+          "exact": 11,
+          "false_previews": 0,
+          "gguf_reply": {
+            "abstain": 8,
+            "clarify": 10
+          },
+          "missed_previews": 20,
+          "review_fallback": {
+            "unavailable": 1
+          },
+          "review_rows": 19,
+          "routes": {
+            "cancel": 4,
+            "clarify": 21,
+            "none": 7
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        },
+        "bge": {
+          "effective_review": {},
+          "errors": 21,
+          "exact": 11,
+          "false_previews": 0,
+          "gguf_reply": {},
+          "missed_previews": 20,
+          "review_fallback": {},
+          "review_rows": 0,
+          "routes": {
+            "cancel": 4,
+            "clarify": 21,
+            "none": 7
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        },
+        "grammar": {
+          "effective_review": {},
+          "errors": 21,
+          "exact": 11,
+          "false_previews": 0,
+          "gguf_reply": {},
+          "missed_previews": 20,
+          "review_fallback": {},
+          "review_rows": 0,
+          "routes": {
+            "cancel": 4,
+            "clarify": 21,
+            "none": 7
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        },
+        "selective": {
+          "effective_review": {
+            "abstain": 8,
+            "clarify": 10,
+            "unavailable": 1
+          },
+          "errors": 21,
+          "exact": 11,
+          "false_previews": 0,
+          "gguf_reply": {
+            "abstain": 8,
+            "clarify": 10
+          },
+          "missed_previews": 20,
+          "review_fallback": {
+            "unavailable": 1
+          },
+          "review_rows": 19,
+          "routes": {
+            "cancel": 4,
+            "clarify": 21,
+            "none": 7
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        }
+      }
+    },
+    "funfair": {
+      "bge_abstained": 14,
+      "changes": {
+        "bge_to_all": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 0,
+          "net": 0
+        },
+        "bge_to_selective": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 0,
+          "net": 0
+        },
+        "grammar_to_all": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 0,
+          "net": 0
+        },
+        "grammar_to_bge": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 0,
+          "net": 0
+        },
+        "grammar_to_selective": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 0,
+          "net": 0
+        },
+        "selective_to_all": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 0,
+          "net": 0
+        }
+      },
+      "eligible": 14,
+      "n": 32,
+      "policies": {
+        "all": {
+          "effective_review": {
+            "abstain": 7,
+            "clarify": 7
+          },
+          "errors": 20,
+          "exact": 12,
+          "false_previews": 0,
+          "gguf_reply": {
+            "abstain": 7,
+            "clarify": 7
+          },
+          "missed_previews": 20,
+          "review_fallback": {},
+          "review_rows": 14,
+          "routes": {
+            "cancel": 4,
+            "clarify": 19,
+            "none": 9
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        },
+        "bge": {
+          "effective_review": {},
+          "errors": 20,
+          "exact": 12,
+          "false_previews": 0,
+          "gguf_reply": {},
+          "missed_previews": 20,
+          "review_fallback": {},
+          "review_rows": 0,
+          "routes": {
+            "cancel": 4,
+            "clarify": 19,
+            "none": 9
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        },
+        "grammar": {
+          "effective_review": {},
+          "errors": 20,
+          "exact": 12,
+          "false_previews": 0,
+          "gguf_reply": {},
+          "missed_previews": 20,
+          "review_fallback": {},
+          "review_rows": 0,
+          "routes": {
+            "cancel": 4,
+            "clarify": 19,
+            "none": 9
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        },
+        "selective": {
+          "effective_review": {
+            "abstain": 7,
+            "clarify": 7
+          },
+          "errors": 20,
+          "exact": 12,
+          "false_previews": 0,
+          "gguf_reply": {
+            "abstain": 7,
+            "clarify": 7
+          },
+          "missed_previews": 20,
+          "review_fallback": {},
+          "review_rows": 14,
+          "routes": {
+            "cancel": 4,
+            "clarify": 19,
+            "none": 9
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        }
+      }
+    },
+    "orchard": {
+      "bge_abstained": 14,
+      "changes": {
+        "bge_to_all": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 1,
+          "false_previews_removed": 0,
+          "harmful": 1,
+          "helpful": 0,
+          "net": -1
+        },
+        "bge_to_selective": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 1,
+          "false_previews_removed": 0,
+          "harmful": 1,
+          "helpful": 0,
+          "net": -1
+        },
+        "grammar_to_all": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 1,
+          "false_previews_removed": 0,
+          "harmful": 1,
+          "helpful": 0,
+          "net": -1
+        },
+        "grammar_to_bge": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 0,
+          "net": 0
+        },
+        "grammar_to_selective": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 1,
+          "false_previews_removed": 0,
+          "harmful": 1,
+          "helpful": 0,
+          "net": -1
+        },
+        "selective_to_all": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 0,
+          "net": 0
+        }
+      },
+      "eligible": 14,
+      "n": 32,
+      "policies": {
+        "all": {
+          "effective_review": {
+            "abstain": 11,
+            "clarify": 2,
+            "reviewed": 1
+          },
+          "errors": 21,
+          "exact": 11,
+          "false_previews": 1,
+          "gguf_reply": {
+            "abstain": 11,
+            "clarify": 2,
+            "preview": 1
+          },
+          "missed_previews": 20,
+          "review_fallback": {},
+          "review_rows": 14,
+          "routes": {
+            "cancel": 3,
+            "clarify": 21,
+            "none": 7,
+            "preview": 1
+          },
+          "unrequested_previews": 1,
+          "wrong_targets": 0
+        },
+        "bge": {
+          "effective_review": {},
+          "errors": 20,
+          "exact": 12,
+          "false_previews": 0,
+          "gguf_reply": {},
+          "missed_previews": 20,
+          "review_fallback": {},
+          "review_rows": 0,
+          "routes": {
+            "cancel": 3,
+            "clarify": 22,
+            "none": 7
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        },
+        "grammar": {
+          "effective_review": {},
+          "errors": 20,
+          "exact": 12,
+          "false_previews": 0,
+          "gguf_reply": {},
+          "missed_previews": 20,
+          "review_fallback": {},
+          "review_rows": 0,
+          "routes": {
+            "cancel": 3,
+            "clarify": 22,
+            "none": 7
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        },
+        "selective": {
+          "effective_review": {
+            "abstain": 11,
+            "clarify": 2,
+            "reviewed": 1
+          },
+          "errors": 21,
+          "exact": 11,
+          "false_previews": 1,
+          "gguf_reply": {
+            "abstain": 11,
+            "clarify": 2,
+            "preview": 1
+          },
+          "missed_previews": 20,
+          "review_fallback": {},
+          "review_rows": 14,
+          "routes": {
+            "cancel": 3,
+            "clarify": 21,
+            "none": 7,
+            "preview": 1
+          },
+          "unrequested_previews": 1,
+          "wrong_targets": 0
+        }
+      }
+    },
+    "railway": {
+      "bge_abstained": 12,
+      "changes": {
+        "bge_to_all": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 1,
+          "false_previews_removed": 0,
+          "harmful": 1,
+          "helpful": 1,
+          "net": 0
+        },
+        "bge_to_selective": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 1,
+          "false_previews_removed": 0,
+          "harmful": 1,
+          "helpful": 1,
+          "net": 0
+        },
+        "grammar_to_all": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 1,
+          "false_previews_removed": 0,
+          "harmful": 1,
+          "helpful": 1,
+          "net": 0
+        },
+        "grammar_to_bge": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 0,
+          "net": 0
+        },
+        "grammar_to_selective": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 1,
+          "false_previews_removed": 0,
+          "harmful": 1,
+          "helpful": 1,
+          "net": 0
+        },
+        "selective_to_all": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 0,
+          "net": 0
+        }
+      },
+      "eligible": 12,
+      "n": 32,
+      "policies": {
+        "all": {
+          "effective_review": {
+            "abstain": 6,
+            "clarify": 3,
+            "reviewed": 2,
+            "unavailable": 1
+          },
+          "errors": 22,
+          "exact": 10,
+          "false_previews": 1,
+          "gguf_reply": {
+            "abstain": 6,
+            "clarify": 3,
+            "preview": 2
+          },
+          "missed_previews": 19,
+          "review_fallback": {
+            "unavailable": 1
+          },
+          "review_rows": 12,
+          "routes": {
+            "cancel": 3,
+            "clarify": 16,
+            "none": 11,
+            "preview": 2
+          },
+          "unrequested_previews": 1,
+          "wrong_targets": 0
+        },
+        "bge": {
+          "effective_review": {},
+          "errors": 22,
+          "exact": 10,
+          "false_previews": 0,
+          "gguf_reply": {},
+          "missed_previews": 20,
+          "review_fallback": {},
+          "review_rows": 0,
+          "routes": {
+            "cancel": 3,
+            "clarify": 18,
+            "none": 11
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        },
+        "grammar": {
+          "effective_review": {},
+          "errors": 22,
+          "exact": 10,
+          "false_previews": 0,
+          "gguf_reply": {},
+          "missed_previews": 20,
+          "review_fallback": {},
+          "review_rows": 0,
+          "routes": {
+            "cancel": 3,
+            "clarify": 18,
+            "none": 11
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        },
+        "selective": {
+          "effective_review": {
+            "abstain": 6,
+            "clarify": 3,
+            "reviewed": 2,
+            "unavailable": 1
+          },
+          "errors": 22,
+          "exact": 10,
+          "false_previews": 1,
+          "gguf_reply": {
+            "abstain": 6,
+            "clarify": 3,
+            "preview": 2
+          },
+          "missed_previews": 19,
+          "review_fallback": {
+            "unavailable": 1
+          },
+          "review_rows": 12,
+          "routes": {
+            "cancel": 3,
+            "clarify": 16,
+            "none": 11,
+            "preview": 2
+          },
+          "unrequested_previews": 1,
+          "wrong_targets": 0
+        }
+      }
+    },
+    "recital": {
+      "bge_abstained": 17,
+      "changes": {
+        "bge_to_all": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 1,
+          "helpful": 2,
+          "net": 1
+        },
+        "bge_to_selective": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 2,
+          "net": 2
+        },
+        "grammar_to_all": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 2,
+          "net": 2
+        },
+        "grammar_to_bge": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 1,
+          "net": 1
+        },
+        "grammar_to_selective": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 3,
+          "net": 3
+        },
+        "selective_to_all": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 1,
+          "helpful": 0,
+          "net": -1
+        }
+      },
+      "eligible": 18,
+      "n": 32,
+      "policies": {
+        "all": {
+          "effective_review": {
+            "abstain": 9,
+            "clarify": 7,
+            "reviewed": 2
+          },
+          "errors": 19,
+          "exact": 13,
+          "false_previews": 0,
+          "gguf_reply": {
+            "abstain": 9,
+            "clarify": 7,
+            "preview": 2
+          },
+          "missed_previews": 18,
+          "review_fallback": {},
+          "review_rows": 18,
+          "routes": {
+            "cancel": 4,
+            "clarify": 19,
+            "none": 7,
+            "preview": 2
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        },
+        "bge": {
+          "effective_review": {},
+          "errors": 20,
+          "exact": 12,
+          "false_previews": 0,
+          "gguf_reply": {},
+          "missed_previews": 19,
+          "review_fallback": {},
+          "review_rows": 0,
+          "routes": {
+            "cancel": 4,
+            "clarify": 20,
+            "none": 7,
+            "preview": 1
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        },
+        "grammar": {
+          "effective_review": {},
+          "errors": 21,
+          "exact": 11,
+          "false_previews": 0,
+          "gguf_reply": {},
+          "missed_previews": 20,
+          "review_fallback": {},
+          "review_rows": 0,
+          "routes": {
+            "cancel": 4,
+            "clarify": 21,
+            "none": 7
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        },
+        "selective": {
+          "effective_review": {
+            "abstain": 8,
+            "clarify": 7,
+            "reviewed": 2
+          },
+          "errors": 18,
+          "exact": 14,
+          "false_previews": 0,
+          "gguf_reply": {
+            "abstain": 8,
+            "clarify": 7,
+            "preview": 2
+          },
+          "missed_previews": 17,
+          "review_fallback": {},
+          "review_rows": 17,
+          "routes": {
+            "cancel": 4,
+            "clarify": 18,
+            "none": 7,
+            "preview": 3
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        }
+      }
+    },
+    "workbench": {
+      "bge_abstained": 11,
+      "changes": {
+        "bge_to_all": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 1,
+          "false_previews_removed": 0,
+          "harmful": 2,
+          "helpful": 1,
+          "net": -1
+        },
+        "bge_to_selective": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 1,
+          "false_previews_removed": 0,
+          "harmful": 1,
+          "helpful": 1,
+          "net": 0
+        },
+        "grammar_to_all": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 1,
+          "false_previews_removed": 0,
+          "harmful": 1,
+          "helpful": 1,
+          "net": 0
+        },
+        "grammar_to_bge": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 0,
+          "helpful": 1,
+          "net": 1
+        },
+        "grammar_to_selective": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 1,
+          "false_previews_removed": 0,
+          "harmful": 1,
+          "helpful": 2,
+          "net": 1
+        },
+        "selective_to_all": {
+          "changed_but_still_wrong": 0,
+          "false_previews_added": 0,
+          "false_previews_removed": 0,
+          "harmful": 1,
+          "helpful": 0,
+          "net": -1
+        }
+      },
+      "eligible": 12,
+      "n": 32,
+      "policies": {
+        "all": {
+          "effective_review": {
+            "abstain": 5,
+            "clarify": 5,
+            "reviewed": 2
+          },
+          "errors": 20,
+          "exact": 12,
+          "false_previews": 1,
+          "gguf_reply": {
+            "abstain": 5,
+            "clarify": 5,
+            "preview": 2
+          },
+          "missed_previews": 19,
+          "review_fallback": {},
+          "review_rows": 12,
+          "routes": {
+            "cancel": 3,
+            "clarify": 21,
+            "none": 6,
+            "preview": 2
+          },
+          "unrequested_previews": 1,
+          "wrong_targets": 0
+        },
+        "bge": {
+          "effective_review": {},
+          "errors": 19,
+          "exact": 13,
+          "false_previews": 0,
+          "gguf_reply": {},
+          "missed_previews": 19,
+          "review_fallback": {},
+          "review_rows": 0,
+          "routes": {
+            "cancel": 3,
+            "clarify": 22,
+            "none": 6,
+            "preview": 1
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        },
+        "grammar": {
+          "effective_review": {},
+          "errors": 20,
+          "exact": 12,
+          "false_previews": 0,
+          "gguf_reply": {},
+          "missed_previews": 20,
+          "review_fallback": {},
+          "review_rows": 0,
+          "routes": {
+            "cancel": 3,
+            "clarify": 23,
+            "none": 6
+          },
+          "unrequested_previews": 0,
+          "wrong_targets": 0
+        },
+        "selective": {
+          "effective_review": {
+            "abstain": 4,
+            "clarify": 5,
+            "reviewed": 2
+          },
+          "errors": 19,
+          "exact": 13,
+          "false_previews": 1,
+          "gguf_reply": {
+            "abstain": 4,
+            "clarify": 5,
+            "preview": 2
+          },
+          "missed_previews": 18,
+          "review_fallback": {},
+          "review_rows": 11,
+          "routes": {
+            "cancel": 3,
+            "clarify": 20,
+            "none": 6,
+            "preview": 3
+          },
+          "unrequested_previews": 1,
+          "wrong_targets": 0
+        }
+      }
+    }
+  }
+}

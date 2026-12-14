@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="590" viewBox="0 0 1200 590" font-family="Segoe UI, Microsoft YaHei, sans-serif" role="img">
+<title>How often does review correct a decision?</title>
+<rect width="1200" height="590" fill="#faf9f4"/>
+<text x="46" y="48" font-size="15" fill="#537172" font-weight="600" text-anchor="start">GAMECUE AI    /    Paired capture</text>
+<text x="46" y="104" font-size="32" fill="#1c383d" font-weight="650" text-anchor="start">How often does review correct a decision?</text>
+<text x="46" y="143" font-size="18" fill="#1c383d" font-weight="400" text-anchor="start">192 turns in six rooms · 89 eligible for review · Chinese and English</text>
+<rect x="262" y="188" width="13" height="13" fill="#167760"/>
+<text x="284" y="200" font-size="14" fill="#1c383d" font-weight="400" text-anchor="start">Exact</text>
+<rect x="396" y="188" width="13" height="13" fill="#ba4c32"/>
+<text x="418" y="200" font-size="14" fill="#1c383d" font-weight="400" text-anchor="start">False preview</text>
+<rect x="565" y="188" width="13" height="13" fill="#dbdcd3"/>
+<text x="587" y="200" font-size="14" fill="#1c383d" font-weight="400" text-anchor="start">Other error</text>
+<text x="750" y="200" font-size="15" fill="#1c383d" font-weight="600" text-anchor="middle">Exact</text>
+<text x="845" y="200" font-size="15" fill="#1c383d" font-weight="600" text-anchor="middle">False picks</text>
+<text x="995" y="200" font-size="15" fill="#1c383d" font-weight="600" text-anchor="middle">Fixed / Lost</text>
+<text x="1130" y="200" font-size="15" fill="#1c383d" font-weight="600" text-anchor="middle">Reviews</text>
+<text x="46" y="249" font-size="18" fill="#1c383d" font-weight="600" text-anchor="start">Local grammar</text>
+<rect x="262.000" y="230" width="145.208" height="24" fill="#167760"/>
+<rect x="407.208" y="230" width="0.000" height="24" fill="#ba4c32"/>
+<rect x="407.208" y="230" width="264.792" height="24" fill="#dbdcd3"/>
+<text x="750" y="249" font-size="18" fill="#1c383d" font-weight="400" text-anchor="middle">68/192</text>
+<text x="845" y="249" font-size="18" fill="#1c383d" font-weight="400" text-anchor="middle">0</text>
+<text x="995" y="249" font-size="18" fill="#1c383d" font-weight="400" text-anchor="middle">—</text>
+<text x="1130" y="249" font-size="18" fill="#1c383d" font-weight="400" text-anchor="middle">0</text>
+<text x="46" y="311" font-size="18" fill="#1c383d" font-weight="600" text-anchor="start">BGE gate</text>
+<rect x="262.000" y="292" width="149.479" height="24" fill="#167760"/>
+<rect x="411.479" y="292" width="0.000" height="24" fill="#ba4c32"/>
+<rect x="411.479" y="292" width="260.521" height="24" fill="#dbdcd3"/>
+<text x="750" y="311" font-size="18" fill="#1c383d" font-weight="400" text-anchor="middle">70/192</text>
+<text x="845" y="311" font-size="18" fill="#1c383d" font-weight="400" text-anchor="middle">0</text>
+<text x="995" y="311" font-size="18" fill="#1c383d" font-weight="400" text-anchor="middle">2 / 0</text>
+<text x="1130" y="311" font-size="18" fill="#1c383d" font-weight="400" text-anchor="middle">0</text>
+<text x="46" y="373" font-size="18" fill="#1c383d" font-weight="600" text-anchor="start">Selective review</text>
+<rect x="262.000" y="354" width="151.615" height="24" fill="#167760"/>
+<rect x="413.615" y="354" width="6.406" height="24" fill="#ba4c32"/>
+<rect x="420.021" y="354" width="251.979" height="24" fill="#dbdcd3"/>
+<text x="750" y="373" font-size="18" fill="#1c383d" font-weight="400" text-anchor="middle">71/192</text>
+<text x="845" y="373" font-size="18" fill="#1c383d" font-weight="400" text-anchor="middle">3</text>
+<text x="995" y="373" font-size="18" fill="#1c383d" font-weight="400" text-anchor="middle">6 / 3</text>
+<text x="1130" y="373" font-size="18" fill="#1c383d" font-weight="400" text-anchor="middle">87</text>
+<text x="46" y="435" font-size="18" fill="#1c383d" font-weight="600" text-anchor="start">All eligible</text>
+<rect x="262.000" y="416" width="147.344" height="24" fill="#167760"/>
+<rect x="409.344" y="416" width="6.406" height="24" fill="#ba4c32"/>
+<rect x="415.750" y="416" width="256.250" height="24" fill="#dbdcd3"/>
+<text x="750" y="435" font-size="18" fill="#1c383d" font-weight="400" text-anchor="middle">69/192</text>
+<text x="845" y="435" font-size="18" fill="#1c383d" font-weight="400" text-anchor="middle">3</text>
+<text x="995" y="435" font-size="18" fill="#1c383d" font-weight="400" text-anchor="middle">4 / 3</text>
+<text x="1130" y="435" font-size="18" fill="#1c383d" font-weight="400" text-anchor="middle">89</text>
+<path d="M46 479H1154" stroke="#c6cdc6"/>
+<text x="46" y="509" font-size="16" fill="#1c383d" font-weight="400" text-anchor="start">Fixed and lost are relative to grammar. Wrong targets and unwarranted previews count as false.</text>
+<text x="46" y="537" font-size="16" fill="#1c383d" font-weight="400" text-anchor="start">Abstentions stay in the denominator. Selective and full review share one observation per eligible turn.</text>
+<text x="46" y="567" font-size="13" fill="#537172" font-weight="400" text-anchor="start">SHA-256  5fa2a4b980c4a3fc302a55f0249213f5189b58842417a25544f26bf863258ba7</text>
+</svg>
