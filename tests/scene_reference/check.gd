@@ -1,5 +1,6 @@
 extends SceneTree
 
+const Attributes := preload("res://addons/gamecue_ai/attribute_evidence.gd")
 const Ref := preload("res://addons/gamecue_ai/scene_reference.gd")
 const Plan := preload("res://addons/gamecue_ai/review_plan.gd")
 const Shelf := preload("res://shelf.gd")
@@ -42,13 +43,14 @@ func _run(item: Dictionary) -> Array:
 			row.y = int(row.y)
 	var current := _request(item)
 	var ranked := _publish(item, current)
-	var result := Ref.resolve(item.text, ranked, item.nouns, item.prefixes)
+	var reader: Variant = Attributes if item.evidence else Ref
+	var result: Dictionary = reader.resolve(item.text, ranked, item.nouns, item.prefixes)
 	var fields := [result.index, result.reason, result.relation, result.clues,
 			result.matches, result.immediate, result.corrected]
 	_require(result.size() == 7 and result.is_read_only(), "Unexpected diagnostic fields")
-	_require(result == Ref.resolve(item.text, item.rows, item.nouns, item.prefixes), "Unbound diagnostics changed")
-	_require(Ref.vote(current, item.rows, item.nouns, item.prefixes).is_empty(), "Unbound vote")
-	var ballot := Ref.vote(current, ranked, item.nouns, item.prefixes)
+	_require(result == reader.resolve(item.text, item.rows, item.nouns, item.prefixes), "Unbound diagnostics changed")
+	_require(reader.vote(current, item.rows, item.nouns, item.prefixes).is_empty(), "Unbound vote")
+	var ballot: Dictionary = reader.vote(current, ranked, item.nouns, item.prefixes)
 	if result.index < 0:
 		_require(ballot.is_empty(), "Abstention cast a vote")
 		return fields
@@ -72,10 +74,10 @@ func _run(item: Dictionary) -> Array:
 		var opposing := Plan.vote(current, "conflicting", scores, 10000, 10000)
 		_require(Plan.combine(current, [ballot, opposing]).disagreement, "Disagreement lost")
 		ranked.reverse()
-		_require(Ref.vote(current, ranked, item.nouns, item.prefixes).is_empty(), "Unsorted vote")
+		_require(reader.vote(current, ranked, item.nouns, item.prefixes).is_empty(), "Unsorted vote")
 		ranked.reverse()
 	var later := _request(item, current.choices)
-	_require(Ref.vote(later, ranked, item.nouns, item.prefixes).is_empty(), "Reused observation")
+	_require(reader.vote(later, ranked, item.nouns, item.prefixes).is_empty(), "Reused observation")
 	_require(Plan.combine(later, [ballot]).is_empty(), "Reused ballot")
 	return fields
 

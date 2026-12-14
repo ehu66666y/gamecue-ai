@@ -34,11 +34,11 @@ BOARD = [
 def scenarios():
     cases, expected = [], []
 
-    def add(text, answer, rows=BOARD, nouns=NOUNS, prefixes=PREFIXES):
+    def add(text, answer, rows=BOARD, nouns=NOUNS, prefixes=PREFIXES, evidence=False):
         for reverse in (False, True):
             order = rows[::-1] if reverse else rows
             cases.append(dict(text=text, rows=[dict(row, rank=i + 1) for i, row in enumerate(order)],
-                              nouns=nouns, prefixes=prefixes))
+                              nouns=nouns, prefixes=prefixes, evidence=evidence))
             if isinstance(answer, int):
                 expected.append((len(rows) - answer - 1 if reverse else answer, "match"))
             else:
@@ -136,6 +136,69 @@ def scenarios():
             add(f"scan the shard immediately right of {terms[i]}", i + 1, rows, ["shard"], ["scan"])
             add(f"定位刻纹{i + 1}左边一格的部件", i, rows, ["部件"], ["定位"])
             add(f"scan {terms[i]} rough", "unknown_word", rows, [], ["scan"])
+
+    # Attribute resolution is an opt-in vote inside a host-approved scope.
+    # These are independent fixtures, separate from held-out recordings.
+    for phrase, answer in [
+        ("I'd love a good look at the slate-grey one!", 7),
+        ("Could you please inspect the blue square for me?", 1),
+        ("嗯...麻烦你检查一下绿色的那个吧？", 3),
+        ("Inspect the red circle. Thanks!", 4),
+        ("我要带条纹的样本，麻烦啦。", 5),
+        ("I believe it's the red square", 2),
+        ("Give me the blue one please", "ambiguous"),
+        ("I really liked the blue triangle!", "no_match"),
+        ("Please inspect the one directly above the reed?", 1),
+        ("Could you show me the one just to the right of the moss?", "no_match"),
+        ("正好在芦苇上面那个，帮我瞧瞧", 1),
+        ("Check the blue tile, sorry, I mean the red circle.", 4),
+        ("不是芦苇，是墨玉！", 6),
+        ("蓝色方形那个，改成带条纹的那个吧。", 5),
+        ("What's a mystery?", "unknown_word"),
+        ("blueberry", "unknown_word"),
+        ("WANT IVY? I'm kidding.", "conflict"),
+        ("Don't select ivy", "conflict"),
+        ("I’d like something other than ivy", "conflict"),
+        ("Hold on. Wait. The reed.", "conflict"),
+        ("Ivy, no thanks", "conflict"),
+        ("Ivy or reed", "conflict"),
+        ("别选绿色那个", "conflict"),
+        ("墨玉、芦苇，我还没想好", "conflict"),
+        ("墨玉，算了。", "conflict"),
+        ("Inspect 'ivy'", "invalid_text"),
+        ("Blue one without the etching", "conflict"),
+        ("The one named v4", "unknown_word"),
+        ("v8 or ivy", "conflict"),
+        ("This one behind the fern", "incomplete"),
+        ("the second blue one", "incomplete"),
+        ("Inspect the red square or maybe just leave it", "conflict"),
+        ("Inspect the red square if available", "conflict"),
+        ("The reed isn't my choice", "conflict"),
+        ("我不拿墨玉。", "incomplete"),
+        ("没准备好取芦苇。", "incomplete"),
+        ("甭检查芦苇。", "incomplete"),
+        ("禁止操作芦苇", "conflict"),
+    ]:
+        add(phrase, answer, evidence=True)
+    for size in range(2, 9):
+        items = [cell(i, 0, f"p{i}|薄片{i}", "white|白", "orange|橘" if i % 2 else "grey|灰")
+                 for i in range(size)]
+        for i in range(size):
+            add(f"Would you get p{i} for me?", i, items, evidence=True)
+            add(f"啊对，薄片{i}，谢谢！", i, items, evidence=True)
+        add("a white one", "ambiguous", items, evidence=True)
+        add("whatever it is, stop", "conflict", items, evidence=True)
+    for veto in ["forget that", "don't do it", "stop", "cancel", "I changed my mind", "scratch it",
+                 "never mind", "等一下", "先不拿了", "不必了", "撤回", "算啦", "还是不需要", "收回刚才的"]:
+        add("inspect ivy, " + veto.lower(), "conflict", evidence=True)
+    # A misleading name cannot override a cancellation or a noun ignored by the host.
+    trick = [cell(1, 0, "never mind|cancel please|red"), cell(2, 0, "tile|blue")]
+    add("cancel please", "conflict", trick, evidence=True)
+    add("never mind", "conflict", trick, evidence=True)
+    add("tile", "unknown_word", trick, evidence=True)
+    add("red", 0, trick, evidence=True)
+    add("red", "invalid_rows", trick[:1], evidence=True)
+    add("green", "invalid_vocabulary", [cell(1, 0, "green"), cell(2, 0, "a" * 129)], evidence=True)
     return cases, expected
 
 
@@ -150,7 +213,7 @@ def invoke(command, folder, env):
 def dotnet(folder, env):
     runtime = folder / "Runtime"
     runtime.mkdir()
-    for filename in ["ReviewTransport.cs", "ReviewProtocol.cs", "ReviewPlan.cs", "SceneReference.cs"]:
+    for filename in ["ReviewTransport.cs", "ReviewProtocol.cs", "ReviewPlan.cs", "SceneReference.cs", "AttributeEvidence.cs"]:
         shutil.copyfile(ROOT / "packages/com.lsm.gameai/Runtime" / filename, runtime / filename)
     shutil.copyfile(HERE / "Check.cs", folder / "Check.cs")
     shutil.copyfile(HERE / "Shelf.cs", folder / "Shelf.cs")
@@ -176,7 +239,8 @@ def dotnet(folder, env):
 def godot(folder, env, binary):
     addons = folder / "addons/gamecue_ai"
     addons.mkdir(parents=True)
-    for name in ["review_wire.gd", "review_plan.gd", "scene_reference.gd", "scene_reference.gd.uid"]:
+    for name in ["review_wire.gd", "review_plan.gd", "scene_reference.gd", "scene_reference.gd.uid",
+                 "attribute_evidence.gd", "attribute_evidence.gd.uid"]:
         shutil.copyfile(ROOT / "godot/addons/gamecue_ai" / name, addons / name)
     shutil.copyfile(HERE / "check.gd", folder / "check.gd")
     shutil.copyfile(HERE / "shelf.gd", folder / "shelf.gd")
@@ -190,6 +254,14 @@ def main():
     parser.add_argument("--engine", choices=["both", "dotnet", "godot"], default="both")
     parser.add_argument("--godot", type=Path, help="Path to the Godot 4.8 executable")
     args = parser.parse_args()
+    def table(file):
+        return [json.loads(s.strip()[:-1]) for s in file.read_text("utf-8").splitlines()
+                if s.strip().startswith('"') and "|" in s and s.strip().endswith('",')]
+
+    cs = table(ROOT / "packages/com.lsm.gameai/Runtime/AttributeEvidence.cs")
+    gd = table(ROOT / "godot/addons/gamecue_ai/attribute_evidence.gd")
+    if len(cs) < 20 or cs != gd:
+        raise AssertionError("Attribute evidence vocabularies must match")
     stages = ROOT / ".artifacts/spatial08"
     stages.mkdir(parents=True, exist_ok=True)
     cases, expected = scenarios()
@@ -209,11 +281,14 @@ def main():
             rows = output["results"]
             if len(rows) != len(cases):
                 raise AssertionError(f"{engine} returned {len(rows)} of {len(cases)} cases")
+            errors = []
             for i, (row, target) in enumerate(zip(rows, expected)):
                 if tuple(row[:2]) != target:
-                    raise AssertionError((engine, i, cases[i]["text"], target, row))
+                    errors.append((engine, i, cases[i]["text"], target, row))
                 if previous and previous[i] != row:
                     raise AssertionError(("parity", i, cases[i]["text"], previous[i], row))
+            if errors:
+                raise AssertionError(errors[:12])
             previous = rows
             print(f"{engine} passed {len(rows)} cases, eight-choice mean in microseconds "
                   f"resolve {output['resolve_us']:.1f}, vote {output['vote_us']:.1f}, "

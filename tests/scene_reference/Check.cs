@@ -16,6 +16,7 @@ public sealed class Row
 
 public sealed class Example
 {
+    public bool evidence { get; set; }
     public string text { get; set; }
     public Row[] rows { get; set; }
     public string[] nouns { get; set; }
@@ -50,11 +51,15 @@ static class Check
         var current = Request(item);
         var ranked = Publish(item, current);
         var raw = item.rows.Select(row => new SceneCandidate(row.rank, row.features, row.x, row.y)).ToArray();
-        var result = SceneReference.Resolve(item.text, ranked, item.nouns, item.prefixes);
-        var local = SceneReference.Resolve(item.text, raw, item.nouns, item.prefixes);
+        SceneReferenceResult Resolve(string text, SceneCandidate[] rows, string[] nouns, string[] prefixes) =>
+            item.evidence ? AttributeEvidence.Resolve(text, rows, nouns, prefixes) : SceneReference.Resolve(text, rows, nouns, prefixes);
+        ReviewVote Vote(ReviewRequest r, SceneCandidate[] rows, string[] nouns, string[] prefixes) =>
+            item.evidence ? AttributeEvidence.Vote(r, rows, nouns, prefixes) : SceneReference.Vote(r, rows, nouns, prefixes);
+        var result = Resolve(item.text, ranked, item.nouns, item.prefixes);
+        var local = Resolve(item.text, raw, item.nouns, item.prefixes);
         Require(Fields(result).SequenceEqual(Fields(local)), "Unbound diagnostics changed");
-        Require(SceneReference.Vote(current, raw, item.nouns, item.prefixes) == null, "Unbound vote");
-        var ballot = SceneReference.Vote(current, ranked, item.nouns, item.prefixes);
+        Require(Vote(current, raw, item.nouns, item.prefixes) == null, "Unbound vote");
+        var ballot = Vote(current, ranked, item.nouns, item.prefixes);
         if (result.Index < 0)
         {
             Require(ballot == null, "Abstention cast a vote");
@@ -78,11 +83,11 @@ static class Check
             scores[(slot + 1) % scores.Length] = 10000;
             var opposing = new ReviewVote(current, "conflicting", scores, 10000, 10000);
             Require(ReviewPlan.Combine(current, new[] { ballot, opposing }).Disagreement, "Disagreement lost");
-            Require(SceneReference.Vote(current, ranked.Reverse().ToArray(), item.nouns, item.prefixes) == null,
+            Require(Vote(current, ranked.Reverse().ToArray(), item.nouns, item.prefixes) == null,
                 "Unsorted vote");
         }
         var later = Request(item, current.Choices.ToArray());
-        Require(SceneReference.Vote(later, ranked, item.nouns, item.prefixes) == null, "Reused observation");
+        Require(Vote(later, ranked, item.nouns, item.prefixes) == null, "Reused observation");
         Require(ReviewPlan.Combine(later, new[] { ballot }) == null, "Reused ballot");
         return Fields(result);
     }
