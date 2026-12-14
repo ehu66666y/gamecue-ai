@@ -8,8 +8,10 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import zipfile
 
+import package_unity_kit as kit
 from build_native import newest
 from bundle_models import create
 from prepare_vendor import SOURCES, verify
@@ -21,6 +23,18 @@ QWEN = "qwen2.5-0.5b-instruct-q4_k_m.gguf"
 NOTICES = ("llama.cpp", "ggml", "BGE", "Qwen")
 PLUGIN = Path("Assets/Plugins/x86_64")
 STREAMING = Path("Assets/StreamingAssets")
+
+# Reviewed inputs from the 0.7.0 Unity and source releases. The native digest
+# is also enforced independently by LSM.GameAI.Review/LocalGguf.cs.
+KIT_070 = "87ae34d62ae9d70fe933b3b4b639572b07ba4daea0a557116a853f6f4ac0d31d"
+NATIVE_070 = "51A589FAE03DE7086CF35D48281C28B012CB2F729BC0974ECD3558D504C08100"
+OPENMP_070 = "fdad1758a9e1f9d5a81e18879b3406772115edc92c24bfa36b70c654f325e8e4"
+SOURCES_070 = {
+    "runtime.cpp": "159c217311de188155e4e174eef0acc1e05ce6ba3460077c2ba0ceb90dd0bf80",
+    "runtime.hpp": "b7979432e5d088b20a9ac92d1d7abeb468279ad5fc3f9340e7dd9766849d6269",
+    "unity_binding.cpp": "ea118cb90da80198335553320be0cc467a488fa533358686a7b53575ab69b842",
+    "sources.json": "8622a6c35d804892586e0c5f55177e9bd816134afd98a056cb8cedd1764e6afe",
+}
 
 
 def digest(file):
@@ -80,19 +94,109 @@ def build_native(vendor, out):
                     "/OUT:" + str(plugins / "GameCueUnity.dll"), "/IMPLIB:GameCueUnity.lib",
                     *["/LIBPATH:" + str(path) for path in libs], "llama.lib", "ggml.lib"],
                    check=True, cwd=work, timeout=180)
-    for name in ("LICENSE", "NOTICE", "AUTHORS.md"):
-        shutil.copyfile(ROOT / name, notices / name)
     for name in NOTICES:
         filename = name + "-LICENSE.txt"
         shutil.copyfile(vendor / "licenses" / filename, notices / filename)
-    (notices / "THIRD-PARTY.txt").write_text(
+    write_notices(notices)
+
+
+def third_party_notice():
+    return (
         "GameCueUnity.dll and the managed SDK · LSM · Apache-2.0\n"
         "llama.cpp b13171 CPU and ggml · MIT. libomp · see OpenMP.txt.\n"
         "BGE small zh v1.5 Q8_0 from CompendiumLabs · MIT. Qwen2.5 0.5B Instruct Q4_K_M · Apache-2.0.\n"
         "Microsoft Visual C++ Redistributable (x64) · Microsoft terms apply. Verify redistribution "
         "rights for your build before shipping. Unity is supplied separately.\n\n" +
         "\n".join(f"{name}\n{SOURCES[name]['url']}\nSHA-256 {SOURCES[name]['sha256']}\n"
-                  for name in ("llama-cpu.zip", BGE, QWEN)), encoding="utf-8")
+                  for name in ("llama-cpu.zip", BGE, QWEN)))
+
+
+def write_notices(notices):
+    for name in kit.DOCS:
+        shutil.copyfile(kit.plain(ROOT / name), notices / name)
+    (notices / "THIRD-PARTY.txt").write_text(third_party_notice(), encoding="utf-8")
+
+
+def read_070(archive, out, threads):
+    # Never unpack the old managed package, README, project notices or manifest.
+    # All destination names come from the current kit's explicit allowlist.
+    assets = [entry for entry in archive.infolist() if entry.filename.startswith("Assets/")]
+    if sorted(entry.filename for entry in assets) != sorted(kit.ASSETS):
+        raise ValueError("Unexpected, duplicate or missing 0.7.0 Assets member.")
+    approved = ({(PLUGIN / (name + ".dll")).as_posix() for name in kit.DLLS}
+                | {kit.LICENSES + name for name in kit.THIRD_PARTY | {"OpenMP.txt"}}
+                | {kit.BUNDLE + key + ".gguf" for key in kit.MODELS})
+    for name in sorted(approved):
+        entry = archive.getinfo(name)
+        canonical = kit.entry(name)
+        if (entry.orig_filename != name or entry.create_system != canonical.create_system or
+                entry.external_attr != canonical.external_attr or entry.compress_type != canonical.compress_type):
+            raise ValueError("Unexpected 0.7.0 member metadata: " + name)
+        target = out / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with archive.open(entry) as source, target.open("xb") as dest:
+            shutil.copyfileobj(source, dest, 1024 * 1024)
+    write_notices(out / kit.LICENSES)
+    manifest = dict(version=1, runtime="llama.cpp", storage="sidecar", threads=threads)
+    for key, pin in kit.MODELS.items():
+        model = out / kit.BUNDLE / (key + ".gguf")
+        manifest[key] = dict(file=model.name, sha256=SOURCES[pin]["sha256"], bytes=model.stat().st_size)
+    (out / kit.BUNDLE / "bundle.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    (out / "obj").mkdir()
+    (out / "reports").mkdir()
+    (out / "reports" / kit.CHECKSUMS).write_text(checksums(out), encoding="utf-8", newline="\n")
+
+
+def verify_reuse(out):
+    # Re-hash the staged files, including both GGUF models, independently of
+    # the generated checksums and manifest before compiling or loading code.
+    files, values = kit.native_files(out, SOURCES)
+    lines = []
+    for name in sorted(name + ".dll" for name in kit.DLLS):
+        key = (PLUGIN / name).as_posix()
+        lines.append(f"{name} {files[key].stat().st_size} {values[key].upper()}")
+    seal = hashlib.sha256("\n".join(lines).encode("utf-8")).hexdigest().upper()
+    if len(lines) != 22 or seal != NATIVE_070:
+        raise ValueError("Native DLL manifest differs from the 0.7.0 review runtime.")
+    if (values[kit.LICENSES + "OpenMP.txt"] != OPENMP_070 or
+            files[kit.LICENSES + "THIRD-PARTY.txt"].read_text("utf-8") != third_party_notice()):
+        raise ValueError("Unexpected OpenMP or third-party notice.")
+
+
+def reuse_070(path, version, out, threads, data, *, check, compile_only):
+    if version != "0.8.0":
+        raise ValueError("The 0.7.0 runtime is approved for 0.8.0 only.")
+    for name, pin in SOURCES_070.items():
+        if digest(kit.plain(ROOT / "native" / name)) != pin:
+            raise ValueError("Changed native source or dependency pins: " + name)
+    if not check and (out.exists() or out.is_symlink()):
+        raise FileExistsError("Choose a new directory for the overlay, or use --check.")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    kit.plain(out.parent, folder=True)
+    with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
+        stage = out if check else Path(tmp) / "overlay"
+        # Check and read the same open file. Never trust an adjacent checksum.
+        with kit.plain(path).open("rb") as stream:
+            if kit.digest(stream) != KIT_070:
+                raise ValueError("Unity 0.7.0 ZIP SHA-256 mismatch.")
+            if not check:
+                stream.seek(0)
+                with zipfile.ZipFile(stream) as archive:
+                    read_070(archive, stage, threads)
+        verify_reuse(stage)
+        kit.plain(stage / "obj", folder=True)
+        if check:
+            # The compiler and probe rewrite these outputs. Do not follow
+            # a link to a file outside the build, even for a trusted recheck.
+            for name in ("obj/LSM.GameAI.dll", "obj/NativeSmoke.exe", "reports/mono.log"):
+                target = stage / name
+                if target.exists() or target.is_symlink():
+                    kit.plain(target)
+        probe = compile_probe(data, stage)
+        if not compile_only:
+            smoke(data, stage, probe)
+        if not check:
+            stage.rename(out)
 
 
 def compile_probe(data, out):
@@ -211,7 +315,10 @@ def smoke(data, out, probe):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--editor", type=Path, required=True, help="Existing Unity 2022.3 Editor/Unity.exe")
-    parser.add_argument("--vendor", type=Path, default=VENDOR)
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("--vendor", type=Path, default=VENDOR)
+    source.add_argument("--reuse-0.7.0", dest="reuse", type=Path, metavar="ZIP",
+                        help="Use the pinned 0.7.0 Windows x64 Unity ZIP for 0.8.0, without vendor files or MSVC")
     parser.add_argument("--output", type=Path, help="New native directory, defaults to the current package version")
     parser.add_argument("--threads", type=int, choices=range(1, 9), default=4)
     mode = parser.add_mutually_exclusive_group()
@@ -222,7 +329,13 @@ def main():
     version = json.loads((ROOT / "packages/com.lsm.gameai/package.json").read_text("utf8"))["version"]
     if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version):
         raise ValueError("Unexpected Unity version")
-    out = (args.output or ROOT / ".artifacts" / f"unity-native-{version}").resolve()
+    out = args.output or ROOT / ".artifacts" / f"unity-native-{version}"
+    if args.reuse:
+        reuse_070(args.reuse.absolute(), version, out.absolute(), args.threads, data,
+                  check=args.check, compile_only=args.compile_only)
+        print("Unity Windows x64 overlay (verified 0.7.0 DLLs):", out / "Assets")
+        return
+    out = out.resolve()
     vendor = args.vendor.resolve(strict=True)
     lock = out / "reports/SHA256SUMS.txt"
     if args.check:
