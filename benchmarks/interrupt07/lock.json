@@ -1,0 +1,24 @@
+{
+  "cases_sha256": "e3bd46a05a998f2a473d11463d24bdd61cf6955bd3754b3fecb95eb35f2c143a",
+  "columns": [
+    "language",
+    "utterance",
+    "expected"
+  ],
+  "count": 176,
+  "counts": {
+    "en": {
+      "cancel": 48,
+      "neutral": 24,
+      "switch": 16
+    },
+    "zh": {
+      "cancel": 48,
+      "neutral": 24,
+      "switch": 16
+    }
+  },
+  "normalization": "NFKC, casefold, alphanumeric characters only",
+  "suite": "interrupt07",
+  "version": "0.7"
+}
