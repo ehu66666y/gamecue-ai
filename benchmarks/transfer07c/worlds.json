@@ -1,0 +1,886 @@
+[
+  {
+    "id": "tideway_green",
+    "actor": "park_steward",
+    "addresses": [
+      "阿沅",
+      "Yuan"
+    ],
+    "verbs": {
+      "open_shade": [
+        "open",
+        "撑开",
+        "put up",
+        "unfold",
+        "extend",
+        "撑起来",
+        "展开",
+        "打开",
+        "支开",
+        "拉开",
+        "支起来",
+        "撑上"
+      ],
+      "fold_shade": [
+        "close",
+        "收起",
+        "retract",
+        "fold up",
+        "fold",
+        "take down",
+        "收起来",
+        "合上",
+        "卷起来",
+        "收一下",
+        "收了",
+        "收上"
+      ],
+      "water_rinse": [
+        "rinse",
+        "冲洗",
+        "hose down",
+        "wash down",
+        "rinse off",
+        "冲一下",
+        "冲一冲",
+        "冲冲",
+        "冲干净",
+        "冲一遍"
+      ],
+      "rope_area": [
+        "rope off",
+        "围起来",
+        "cordon off",
+        "block off",
+        "fence off",
+        "围住",
+        "围上",
+        "拉上围绳",
+        "封起来",
+        "封闭",
+        "围一下"
+      ]
+    },
+    "items": [
+      {
+        "id": "tg_48",
+        "generation": 1,
+        "label": "red parasol",
+        "names": [
+          "red parasol",
+          "红条纹伞",
+          "striped parasol",
+          "red umbrella",
+          "条纹伞",
+          "红伞",
+          "parasol",
+          "遮阳伞",
+          "umbrella"
+        ],
+        "verbs": [
+          "open_shade",
+          "fold_shade",
+          "water_rinse"
+        ],
+        "tags": [
+          "shade",
+          "fabric"
+        ],
+        "distance": 7.211,
+        "player_distance": 11.18,
+        "horizontal": -4,
+        "alignment": 0.8321
+      },
+      {
+        "id": "tg_13",
+        "generation": 1,
+        "label": "blue parasol",
+        "names": [
+          "blue parasol",
+          "蓝边伞",
+          "blue umbrella",
+          "蓝伞",
+          "蓝色那把",
+          "parasol",
+          "遮阳伞",
+          "umbrella"
+        ],
+        "verbs": [
+          "open_shade",
+          "fold_shade",
+          "water_rinse"
+        ],
+        "tags": [
+          "shade",
+          "fabric"
+        ],
+        "distance": 5.385,
+        "player_distance": 1.414,
+        "horizontal": 5,
+        "alignment": 0.3714
+      },
+      {
+        "id": "tg_72",
+        "generation": 1,
+        "label": "tea stall awning",
+        "names": [
+          "tea stall awning",
+          "茶亭雨篷",
+          "tea awning",
+          "awning",
+          "茶亭的篷子",
+          "雨篷"
+        ],
+        "verbs": [
+          "open_shade",
+          "fold_shade"
+        ],
+        "tags": [
+          "shade",
+          "canopy"
+        ],
+        "distance": 1.414,
+        "player_distance": 5.0,
+        "horizontal": 1,
+        "alignment": 0.7071
+      },
+      {
+        "id": "tg_39",
+        "generation": 1,
+        "label": "fountain basin",
+        "names": [
+          "fountain basin",
+          "喷泉池",
+          "fountain",
+          "喷泉",
+          "水池"
+        ],
+        "verbs": [
+          "water_rinse",
+          "rope_area"
+        ],
+        "tags": [
+          "amenity",
+          "stone"
+        ],
+        "distance": 7.071,
+        "player_distance": 13.0,
+        "horizontal": -7,
+        "alignment": 0.1414
+      },
+      {
+        "id": "tg_62",
+        "generation": 1,
+        "label": "spiral slide",
+        "names": [
+          "spiral slide",
+          "旋转滑梯",
+          "slide",
+          "滑梯",
+          "大滑梯"
+        ],
+        "verbs": [
+          "water_rinse",
+          "rope_area"
+        ],
+        "tags": [
+          "amenity",
+          "play"
+        ],
+        "distance": 9.434,
+        "player_distance": 4.472,
+        "horizontal": 8,
+        "alignment": 0.53
+      },
+      {
+        "id": "tg_26",
+        "generation": 1,
+        "label": "boardwalk",
+        "names": [
+          "boardwalk",
+          "木栈道",
+          "wooden walkway",
+          "栈道"
+        ],
+        "verbs": [
+          "water_rinse",
+          "rope_area"
+        ],
+        "tags": [
+          "path",
+          "timber"
+        ],
+        "distance": 3.162,
+        "player_distance": 7.28,
+        "horizontal": -1,
+        "alignment": 0.9487
+      }
+    ]
+  },
+  {
+    "id": "paper_quay",
+    "actor": "desk_attendant",
+    "addresses": [
+      "小唐",
+      "Tang"
+    ],
+    "verbs": {
+      "read_barcode": [
+        "scan",
+        "扫描",
+        "scan the barcode on",
+        "scan the code on",
+        "扫一下",
+        "扫个码",
+        "扫条码",
+        "扫一遍",
+        "扫下",
+        "扫一下码",
+        "扫码"
+      ],
+      "extend_loan": [
+        "renew",
+        "续借",
+        "extend the loan on",
+        "extend my loan on",
+        "续一下",
+        "再续",
+        "续上",
+        "续期",
+        "续个期",
+        "续一次"
+      ],
+      "shelve_copy": [
+        "reshelve",
+        "上架",
+        "shelve",
+        "put back",
+        "归架",
+        "归位",
+        "放回架上",
+        "放回书架",
+        "放回原位",
+        "放回去"
+      ],
+      "reserve_copy": [
+        "reserve",
+        "预约",
+        "put a hold on",
+        "place a hold on",
+        "save",
+        "set aside",
+        "预留",
+        "留一下",
+        "留着",
+        "留一本",
+        "留起来",
+        "预订"
+      ]
+    },
+    "items": [
+      {
+        "id": "pq_57",
+        "generation": 1,
+        "label": "Cinder City",
+        "names": [
+          "Cinder City",
+          "烬城",
+          "the Cinder novel",
+          "烬城那本小说",
+          "小说",
+          "novel"
+        ],
+        "verbs": [
+          "read_barcode",
+          "extend_loan"
+        ],
+        "tags": [
+          "fiction",
+          "loan"
+        ],
+        "distance": 8.944,
+        "player_distance": 3.606,
+        "horizontal": -8,
+        "alignment": 0.4472
+      },
+      {
+        "id": "pq_22",
+        "generation": 1,
+        "label": "Planetarium Annual",
+        "names": [
+          "Planetarium Annual",
+          "天文馆年刊",
+          "the yearbook",
+          "年刊",
+          "天文年刊",
+          "annual"
+        ],
+        "verbs": [
+          "read_barcode",
+          "extend_loan"
+        ],
+        "tags": [
+          "annual",
+          "loan"
+        ],
+        "distance": 3.0,
+        "player_distance": 5.099,
+        "horizontal": 0,
+        "alignment": 1.0
+      },
+      {
+        "id": "pq_14",
+        "generation": 1,
+        "label": "North Atlas",
+        "names": [
+          "North Atlas",
+          "北域图册",
+          "northern atlas",
+          "北册",
+          "北域那本",
+          "atlas",
+          "图册"
+        ],
+        "verbs": [
+          "read_barcode",
+          "shelve_copy",
+          "reserve_copy"
+        ],
+        "tags": [
+          "maps",
+          "circulating"
+        ],
+        "distance": 4.472,
+        "player_distance": 1.0,
+        "horizontal": -4,
+        "alignment": 0.4472
+      },
+      {
+        "id": "pq_68",
+        "generation": 1,
+        "label": "South Atlas",
+        "names": [
+          "South Atlas",
+          "南域图册",
+          "southern atlas",
+          "南册",
+          "南域那本",
+          "atlas",
+          "图册"
+        ],
+        "verbs": [
+          "read_barcode",
+          "shelve_copy",
+          "reserve_copy"
+        ],
+        "tags": [
+          "maps",
+          "circulating"
+        ],
+        "distance": 7.81,
+        "player_distance": 11.402,
+        "horizontal": 6,
+        "alignment": 0.6402
+      },
+      {
+        "id": "pq_41",
+        "generation": 1,
+        "label": "Paper Bridges",
+        "names": [
+          "Paper Bridges",
+          "纸桥",
+          "bridge manual",
+          "造桥手册",
+          "纸桥手册"
+        ],
+        "verbs": [
+          "read_barcode",
+          "shelve_copy",
+          "reserve_copy"
+        ],
+        "tags": [
+          "manual",
+          "circulating"
+        ],
+        "distance": 2.236,
+        "player_distance": 3.162,
+        "horizontal": -2,
+        "alignment": 0.4472
+      },
+      {
+        "id": "pq_83",
+        "generation": 1,
+        "label": "Quay Weekly",
+        "names": [
+          "Quay Weekly",
+          "码头周刊",
+          "weekly",
+          "weekly magazine",
+          "周刊",
+          "杂志"
+        ],
+        "verbs": [
+          "read_barcode",
+          "shelve_copy"
+        ],
+        "tags": [
+          "magazine",
+          "reference"
+        ],
+        "distance": 3.606,
+        "player_distance": 8.0,
+        "horizontal": 3,
+        "alignment": 0.5547
+      }
+    ]
+  },
+  {
+    "id": "meridian_arc",
+    "actor": "orbit_tech",
+    "addresses": [
+      "露卡",
+      "Luca"
+    ],
+    "verbs": {
+      "trim_sensor": [
+        "calibrate",
+        "校准",
+        "recalibrate",
+        "校正",
+        "标定",
+        "重新标定",
+        "校一校",
+        "校一下",
+        "校个准"
+      ],
+      "precool": [
+        "cool",
+        "预冷",
+        "chill",
+        "cool down",
+        "start cooling",
+        "降温",
+        "冷却",
+        "降降温",
+        "降一下温",
+        "开始预冷"
+      ],
+      "sensor_read": [
+        "sample",
+        "采样",
+        "take a reading from",
+        "get a reading from",
+        "read",
+        "poll",
+        "take a sample with",
+        "读一下",
+        "读数",
+        "读个数",
+        "采个样",
+        "取样",
+        "读一遍"
+      ],
+      "link_sync": [
+        "sync",
+        "同步",
+        "synchronize",
+        "sync up",
+        "同步一下",
+        "做同步",
+        "对时",
+        "校时"
+      ],
+      "cycle_power": [
+        "reboot",
+        "重启",
+        "restart",
+        "power cycle",
+        "重新启动",
+        "重开",
+        "重启一下",
+        "重新开机"
+      ]
+    },
+    "items": [
+      {
+        "id": "ma_65",
+        "generation": 1,
+        "label": "UV camera",
+        "names": [
+          "UV camera",
+          "紫外相机",
+          "ultraviolet camera",
+          "UV imager",
+          "紫外成像仪",
+          "紫外那台",
+          "camera",
+          "相机"
+        ],
+        "verbs": [
+          "trim_sensor",
+          "precool",
+          "sensor_read",
+          "link_sync",
+          "cycle_power"
+        ],
+        "tags": [
+          "optic",
+          "ultraviolet"
+        ],
+        "distance": 2.828,
+        "player_distance": 3.162,
+        "horizontal": 2,
+        "alignment": 0.7071
+      },
+      {
+        "id": "ma_27",
+        "generation": 1,
+        "label": "thermal camera",
+        "names": [
+          "thermal camera",
+          "热像仪",
+          "infrared camera",
+          "红外相机",
+          "热成像仪",
+          "camera",
+          "相机"
+        ],
+        "verbs": [
+          "trim_sensor",
+          "precool",
+          "sensor_read",
+          "link_sync",
+          "cycle_power"
+        ],
+        "tags": [
+          "optic",
+          "infrared"
+        ],
+        "distance": 8.062,
+        "player_distance": 13.153,
+        "horizontal": -8,
+        "alignment": 0.124
+      },
+      {
+        "id": "ma_51",
+        "generation": 1,
+        "label": "spectrometer",
+        "names": [
+          "spectrometer",
+          "光谱仪",
+          "spectrum analyzer",
+          "分光仪"
+        ],
+        "verbs": [
+          "trim_sensor",
+          "precool",
+          "sensor_read",
+          "cycle_power"
+        ],
+        "tags": [
+          "optic",
+          "spectral"
+        ],
+        "distance": 7.211,
+        "player_distance": 1.414,
+        "horizontal": 6,
+        "alignment": 0.5547
+      },
+      {
+        "id": "ma_90",
+        "generation": 1,
+        "label": "magnetometer",
+        "names": [
+          "magnetometer",
+          "磁强计",
+          "magnetic sensor",
+          "磁场传感器"
+        ],
+        "verbs": [
+          "trim_sensor",
+          "sensor_read",
+          "cycle_power"
+        ],
+        "tags": [
+          "field",
+          "sensor"
+        ],
+        "distance": 6.708,
+        "player_distance": 8.544,
+        "horizontal": -3,
+        "alignment": 0.8944
+      },
+      {
+        "id": "ma_16",
+        "generation": 1,
+        "label": "particle counter",
+        "names": [
+          "particle counter",
+          "粒子计数器",
+          "particle detector",
+          "粒子探测器",
+          "计数器"
+        ],
+        "verbs": [
+          "trim_sensor",
+          "sensor_read",
+          "cycle_power"
+        ],
+        "tags": [
+          "particle",
+          "sensor"
+        ],
+        "distance": 1.0,
+        "player_distance": 5.385,
+        "horizontal": 0,
+        "alignment": 1.0
+      },
+      {
+        "id": "ma_38",
+        "generation": 1,
+        "label": "dawn relay",
+        "names": [
+          "dawn relay",
+          "晨光中继",
+          "dawn link",
+          "晨光站",
+          "晨光",
+          "relay",
+          "中继站"
+        ],
+        "verbs": [
+          "link_sync",
+          "cycle_power"
+        ],
+        "tags": [
+          "comms",
+          "relay"
+        ],
+        "distance": 10.296,
+        "player_distance": 4.472,
+        "horizontal": 9,
+        "alignment": 0.4856
+      },
+      {
+        "id": "ma_44",
+        "generation": 1,
+        "label": "dusk relay",
+        "names": [
+          "dusk relay",
+          "暮色中继",
+          "dusk link",
+          "暮色站",
+          "暮色",
+          "relay",
+          "中继站"
+        ],
+        "verbs": [
+          "link_sync",
+          "cycle_power"
+        ],
+        "tags": [
+          "comms",
+          "relay"
+        ],
+        "distance": 5.831,
+        "player_distance": 10.0,
+        "horizontal": -5,
+        "alignment": 0.5145
+      }
+    ]
+  },
+  {
+    "id": "third_bell_gym",
+    "actor": "floor_coach",
+    "addresses": [
+      "秦教练",
+      "Quinn"
+    ],
+    "verbs": {
+      "raise_gear": [
+        "raise",
+        "升高",
+        "lift",
+        "move up",
+        "bring up",
+        "调高",
+        "升上去",
+        "升起来",
+        "往上调",
+        "抬高",
+        "升一点",
+        "升一格"
+      ],
+      "lower_gear": [
+        "lower",
+        "降低",
+        "drop",
+        "bring down",
+        "move down",
+        "调低",
+        "降下来",
+        "降一点",
+        "往下调",
+        "放低",
+        "降一格"
+      ],
+      "clear_time": [
+        "reset",
+        "重置",
+        "zero",
+        "clear",
+        "reset the time on",
+        "归零",
+        "清零",
+        "调回零",
+        "复位",
+        "清一下"
+      ],
+      "pause_clock": [
+        "pause",
+        "暂停",
+        "stop",
+        "freeze",
+        "hold",
+        "停一下",
+        "停表",
+        "停住",
+        "停了",
+        "停下来",
+        "按停"
+      ]
+    },
+    "items": [
+      {
+        "id": "tb_82",
+        "generation": 1,
+        "label": "main hoop",
+        "names": [
+          "main hoop",
+          "主场篮筐",
+          "main basket",
+          "主篮筐",
+          "主筐",
+          "hoop",
+          "篮筐"
+        ],
+        "verbs": [
+          "raise_gear",
+          "lower_gear"
+        ],
+        "tags": [
+          "basket",
+          "main"
+        ],
+        "distance": 6.403,
+        "player_distance": 11.402,
+        "horizontal": 5,
+        "alignment": 0.6247
+      },
+      {
+        "id": "tb_18",
+        "generation": 1,
+        "label": "practice hoop",
+        "names": [
+          "practice hoop",
+          "练习篮筐",
+          "side hoop",
+          "practice basket",
+          "练习筐",
+          "副筐",
+          "hoop",
+          "篮筐"
+        ],
+        "verbs": [
+          "raise_gear",
+          "lower_gear"
+        ],
+        "tags": [
+          "basket",
+          "drills"
+        ],
+        "distance": 5.099,
+        "player_distance": 1.0,
+        "horizontal": -5,
+        "alignment": 0.1961
+      },
+      {
+        "id": "tb_43",
+        "generation": 1,
+        "label": "volleyball net",
+        "names": [
+          "volleyball net",
+          "排球网",
+          "net",
+          "球网"
+        ],
+        "verbs": [
+          "raise_gear",
+          "lower_gear"
+        ],
+        "tags": [
+          "volleyball",
+          "net"
+        ],
+        "distance": 2.236,
+        "player_distance": 7.071,
+        "horizontal": 1,
+        "alignment": 0.8944
+      },
+      {
+        "id": "tb_29",
+        "generation": 1,
+        "label": "wall timer",
+        "names": [
+          "wall timer",
+          "墙上的计时器",
+          "wall clock",
+          "wall stopwatch",
+          "墙上那块表",
+          "大计时器",
+          "timer",
+          "计时器"
+        ],
+        "verbs": [
+          "clear_time",
+          "pause_clock"
+        ],
+        "tags": [
+          "timer",
+          "wall"
+        ],
+        "distance": 9.434,
+        "player_distance": 4.472,
+        "horizontal": -8,
+        "alignment": 0.53
+      },
+      {
+        "id": "tb_77",
+        "generation": 1,
+        "label": "bench timer",
+        "names": [
+          "bench timer",
+          "长凳上的计时器",
+          "bench clock",
+          "portable timer",
+          "便携计时器",
+          "小计时器",
+          "timer",
+          "计时器"
+        ],
+        "verbs": [
+          "clear_time",
+          "pause_clock"
+        ],
+        "tags": [
+          "timer",
+          "portable"
+        ],
+        "distance": 3.162,
+        "player_distance": 3.0,
+        "horizontal": -3,
+        "alignment": 0.3162
+      }
+    ]
+  }
+]
