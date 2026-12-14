@@ -259,4 +259,6 @@ Include your engine version, reproduction steps and the expected game state. Rem
 
 ## Credits and license
 
-Created by **[LSM](https://github.com/ehu66666y)** with [partial AI assistance](AUTHORS.md). Thanks to the Godot, llama.cpp, PyTorch, BGE and Qwen communities. GameCue AI's original code, documentation and examples use [Apache-2.0](LICENSE). Retain applicable [notices](NOTICE) and review the [distribution checklist](docs/LICENSE-GUIDE.md). Models, runtimes and engine components keep their respective licenses.
+Created by **[LSM](https://github.com/ehu66666y)**. AI assisted with the test workflow, regression cases, promotional illustrations, scene drawing code and parts of the implementation, dialogue and documentation. The Godot Store screenshots show the running example. [See how AI was used and inspect the replay script](AUTHORS.md#how-ai-helped-during-development).
+
+Thanks to the Godot, llama.cpp, PyTorch, BGE and Qwen communities. GameCue AI's original code, documentation and examples use [Apache-2.0](LICENSE). Retain applicable [notices](NOTICE) and review the [distribution checklist](docs/LICENSE-GUIDE.md). Models, runtimes and engine components keep their respective licenses.

@@ -322,6 +322,8 @@ python benchmarks/crowd.py --check .artifacts/my-crowd-run
 
 ## 致谢与许可
 
-作者为 **[LSM](https://github.com/ehu66666y)**。感谢 Godot、llama.cpp、PyTorch、BGE 和 Qwen 等开源项目。部分代码、测试、文档和示例文本由 AI 辅助编写与校对，运行时无需访问开发辅助工具。[作者与 AI 使用说明](AUTHORS.md)
+作者为 **[LSM](https://github.com/ehu66666y)**。开发时使用 AI 辅助优化测试流程、设计回归用例、绘制宣传插画，并协助编写场景绘图代码、部分功能代码、示例对白和文档。Godot 商店截图均来自实际运行的示例。[查看 AI 使用说明和自动回放脚本](AUTHORS.md#ai-使用说明)。
+
+感谢 Godot、llama.cpp、PyTorch、BGE 和 Qwen 等开源项目。
 
 版权所有 © 2026 LSM。自 0.2.1 起，GameCue AI 的原创代码、示例和文档采用 [Apache-2.0](LICENSE) 许可，可用于收费和闭源游戏，也可修改、再分发。发行时附许可原文，保留 [NOTICE](NOTICE) 中适用的署名，并标明修改过的文件。第三方模型、运行库和引擎组件沿用各自的许可。[发行核对表](docs/LICENSE-GUIDE.md) · [安全说明](SECURITY.md)
