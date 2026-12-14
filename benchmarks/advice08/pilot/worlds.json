@@ -1,0 +1,36 @@
+[
+  {"id":"loom","kind":"bring","noun":{"zh":"线轴","en":"spool"},"items":[
+    {"id":"l1","zh":"琥珀色丝线轴","en":"amber silk spool"},
+    {"id":"l2","zh":"靛蓝棉线轴","en":"indigo cotton spool"},
+    {"id":"l3","zh":"象牙白麻线轴","en":"ivory linen spool"}
+  ]},
+  {"id":"orchard","kind":"bring","noun":{"zh":"果酱","en":"jam"},"items":[
+    {"id":"o1","zh":"杏子果酱","en":"apricot jam"},
+    {"id":"o2","zh":"覆盆子果酱","en":"raspberry jam"},
+    {"id":"o3","zh":"无花果果酱","en":"fig jam"},
+    {"id":"o4","zh":"红醋栗果酱","en":"redcurrant jam"},
+    {"id":"o5","zh":"青梅果酱","en":"green plum jam"}
+  ]},
+  {"id":"press","kind":"inspect","noun":{"zh":"印章","en":"stamp"},"items":[
+    {"id":"p1","zh":"云纹方印章","en":"square cloud stamp"},
+    {"id":"p2","zh":"燕子圆印章","en":"round swallow stamp"},
+    {"id":"p3","zh":"杉树方印章","en":"square cedar stamp"},
+    {"id":"p4","zh":"月牙圆印章","en":"round crescent stamp"}
+  ]},
+  {"id":"archive","kind":"inspect","noun":{"zh":"磁带","en":"tape"},"items":[
+    {"id":"a1","zh":"海浪录音磁带","en":"ocean waves tape"},
+    {"id":"a2","zh":"铜管乐磁带","en":"brass band tape"},
+    {"id":"a3","zh":"林中鸟鸣磁带","en":"woodland birdsong tape"}
+  ]},
+  {"id":"weather","kind":"inspect","noun":{"zh":"风筒","en":"windsock"},"items":[
+    {"id":"w1","zh":"黑白格风筒","en":"checkered windsock"},
+    {"id":"w2","zh":"橙色条纹风筒","en":"orange striped windsock"},
+    {"id":"w3","zh":"纯白风筒","en":"plain white windsock"}
+  ]},
+  {"id":"weaver","kind":"bring","noun":{"zh":"篮子","en":"basket"},"items":[
+    {"id":"b1","zh":"双耳柳条篮子","en":"two-handled willow basket"},
+    {"id":"b2","zh":"竹编带盖篮子","en":"lidded bamboo basket"},
+    {"id":"b3","zh":"矮沿藤条篮子","en":"low wicker basket"},
+    {"id":"b4","zh":"高沿藤条篮子","en":"tall wicker basket"}
+  ]}
+]
