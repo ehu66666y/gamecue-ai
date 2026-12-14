@@ -12,6 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 RESULTS = "benchmarks/results/2026-12-14-grounded/"
 REPEATS = "benchmarks/results/2026-12-14-cadence/repeats.json"
 PINS = {
+    "godot/addons/gamecue_ai/client.gd", "godot/addons/gamecue_ai/bundle.gd",
+    "godot/addons/gamecue_ai/frame_policy.gd", "godot/addons/gamecue_ai/specialists.gd",
+    "packages/com.lsm.gameai/Runtime/InteractionSession.cs",
     "godot/addons/gamecue_ai/plugin.cfg",
     "godot/addons/gamecue_ai/adaptive.gd",
     "godot/addons/gamecue_ai/smart_object.gd",

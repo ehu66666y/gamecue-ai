@@ -12,11 +12,21 @@ func _run() -> void:
 			quit(4)
 			return
 		var pooling: String = ClassDB.class_call_static("GameCueNative", "dispatch", "pooling")
+		# Older adapters return an empty string for unknown commands. Writing
+		# that as a number would silently produce invalid JSON for every vector.
+		if pooling not in ["1", "2", "3"]:
+			printerr("GameCueNative has missing or unsupported pooling. Use the matching native adapter.")
+			file.close()
+			ClassDB.class_call_static("GameCueNative", "dispatch", "close")
+			quit(7)
+			return
 		for text in job.inputs:
 			var started := Time.get_ticks_usec()
 			var data: String = ClassDB.class_call_static("GameCueNative", "dispatch", "embed", text)
 			var elapsed := Time.get_ticks_usec() - started
 			if data.is_empty():
+				file.close()
+				ClassDB.class_call_static("GameCueNative", "dispatch", "close")
 				quit(5)
 				return
 			file.store_line("[%d,%s,%s]" % [elapsed, data, pooling])
@@ -52,5 +62,10 @@ func _run() -> void:
 			reply = await client.specialize(item.request, item.mode, int(job.budgetMs))
 		reply.wallUs = Time.get_ticks_usec() - started
 		file.store_line(JSON.stringify(reply))
+		# A rejected call can finish synchronously. Record it once, then yield
+		# before the next case so the batch doesn't spin through an entire
+		# corpus while one timed-out worker drains. Never retry or alter wallUs.
+		if reply.get("reason") == "busy" and job.get("yieldAfterBusy", false):
+			await process_frame
 	file.close()
 	quit(0)

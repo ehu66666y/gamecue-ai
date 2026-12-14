@@ -92,6 +92,8 @@ func suggest(client: Node, request: Dictionary, mode := "fast", budget_ms := 0) 
 	if not Rules.valid_cue(cue) or (not action and cue.kind != "dialogue"):
 		return {}
 	if action and Requests.should_halt(snapshot):
+		if is_instance_valid(client) and client.has_method("cancel_specialist"):
+			client.cancel_specialist(snapshot.actorId)
 		clear()
 		return _project(snapshot, cue, "", "halted")
 	if not action and mode in ["fast", "auto"]:
@@ -119,6 +121,12 @@ func suggest(client: Node, request: Dictionary, mode := "fast", budget_ms := 0) 
 	var flight := key + "/" + str(window)
 	var epoch := _epoch
 	var reply: Dictionary
+	# A coalesced caller shares its leader. A different revision can instead
+	# retire an old preview even when this request is cached or over budget.
+	if action and not _running.has(flight) and client.has_method("cancel_specialist"):
+		client.cancel_specialist(snapshot.actorId, int(snapshot.get("revision", 0)))
+		if epoch != _epoch or not is_instance_valid(client) or not client.has_specialists() or version != client.specialist_revision():
+			return {}
 	if not saved.is_empty() and start < saved.expires:
 		reply = _project(snapshot, cue, saved.id, "ok")
 		reply.cached = true

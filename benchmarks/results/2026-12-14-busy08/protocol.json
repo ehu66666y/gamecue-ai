@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "snapshot": "2026-12-14",
+  "build": "0.8 development",
+  "host": "Windows x64, AMD Ryzen 9 9950X3D2",
+  "engine": "Godot 4.8.stable.official.6b1d9928d console, headless",
+  "mask": "0x5",
+  "verifiedGodotLaunchesPerRun": 2,
+  "threadsPerEncoder": 2,
+  "split": "validation",
+  "budgetMs": 16,
+  "repeats": 3,
+  "modes": [
+    "baseline",
+    "guarded",
+    "fast",
+    "auto",
+    "parallel",
+    "review"
+  ],
+  "controlCases": 48,
+  "dialogueCases": 16,
+  "order": "Within each task, rotate modes left by (one-based repeat + zero-based case index) modulo six. Omit guarded on dialogue.",
+  "timing": "wallUs covers the caller until return. workerUs is a supplied worker duration, zero when unavailable. A yield occurs only after a busy reply was recorded.",
+  "pilot": "The first eight development runs are preserved separately. Their evolving scripts were not independently hashed. Do not pool them with the interleaved comparison.",
+  "interleaved": "The original kit uses the 0.7.0 native library, models and trained profile. The client, bundle and specialist scripts come from 0.8 development. The driver directly calls the client. No frame policy runs in this measurement.",
+  "sourceSHA256": {
+    "Godot_v4.8-stable_win64_console.exe": "ed6b4ff9746751385a42427bc2000307002a220d3672a9aed9c0fea44669527e",
+    "Godot_v4.8-stable_win64.exe": "8c7728414c31641c0ce9411dc0e00f2f06915890d7fbf94e63b6592379ee491c",
+    "bundle.json": "77f04afba85e33547a22c3697aa0da30c6331a8da88b1dd05aff042cb5b26c14",
+    "profile.json": "4c31539ed19b95c38f15299e2781a322a52d3adc9b4ea353138b32ea2f087dbb",
+    "intent.gguf": "a4caa9d1fc30879f34c10fbb6ea5b573cf92e41f8e3efdaaf64d400d58b5c7b6",
+    "peer1.gguf": "b6a17ea36a2961f946861c805c5e94e2726ca3eb943868d79ee3f9cb75eef14a",
+    "peer2.gguf": "694ad04f629723407fd23b6458297e7ee80a36f1be2a2f7684acd1ec3a9b76ad",
+    "gamecue.dll": "9efb7b4d90b8562ceaf27b7f91d50d677aa65047162719e6d71bbfe97ff0924c",
+    "client.gd": "aadf8cb5c026121cd5077b9f75f684422af1a48a19c2830c2ca59da2b2093d10",
+    "bundle.gd": "8c9033e5db2c310c04fd13c423ca315d9788f3c9c87e8147848c0d08d34b8944",
+    "specialists.gd": "d234b333d77067f71dbd99e592bfbbac3fdbf8849dfa9e46e9b17cad54c9009c",
+    "fit.py": "a182a7a4319b2ac914e319b4b21548b8b3b4b789505b4cd57b2e0720343217e3",
+    "measure.py": "447beff546c546d92beeb568979d4cac254cda0fe80f9b6f2430473b524dd305",
+    "runner.py": "affc6f49fca2838dcd22c59892859f8da33d2251531a772177b954bdc4e60d05",
+    "driver.gd": "ee6c98ac6c979070559e30cb153998c38546d86eb81d7c372ea501d121e847d7",
+    "data.py": "986ea61d7274bffcec1b8e6c251dd0c380672ae0bd4f0067813526f399e5d365",
+    "train.py": "0eb2218b12867c5403bcd38996c022a4e1578a35baa21060e864ef4b3149f71e",
+    "ferry.json": "20f3e5394e855e9a5e1afa756b3e64672520dee99b4affa632204907a1b19798",
+    "timeout_probe.gd": "cab8cfe7b752e9e8ddd3689a0ee10925a201835eee6f0cf65300b6e2a938c162",
+    "control.json": "b92f64f67a5a071ad9ae23dcd324ad2059384f1468974d410ad6e27ec3b22958"
+  },
+  "probe": {
+    "delayMs": 160,
+    "budgetMs": 18,
+    "immediateReviewBudgetMs": 250,
+    "recoveryDelayMs": 250,
+    "priorWorkerAlive": [
+      true,
+      true
+    ],
+    "oldClientSHA256": "5d3c1bdda51e1d773b4152e9ceb6b91a780f62874ddb86cc823b7489f775e282",
+    "oldBundleSHA256": "2e75e464438a61dd737914a2aa277d2e0a805baf3544030eb477afbfa83f5ecb",
+    "oldSpecialistsSHA256": "8f7962b472d94bc627378c712e216458a09a0dcfc1aab3499818e48ee4257c7f"
+  },
+  "files": {
+    "timing.tsv": "ff43945f4c86bd5d3598ff24949cb738bdbc3c2124d80c06a12ddd4599412f55",
+    "cases.tsv": "d08368b18f65b73f6307fceb963a3984e7a961038557610dda323070b374829b",
+    "probe.tsv": "b69443921d29c2c143137a5407d3fc4a3740eda6e7775f584dc48fb1160216ba"
+  },
+  "runs": [
+    {
+      "run": 1,
+      "stage": "pilot",
+      "schedule": "saturated",
+      "originalCSV": "df08e88a6555534aadd57146cfd9454d1c04d05525ddef51434752822d329c15"
+    },
+    {
+      "run": 2,
+      "stage": "pilot",
+      "schedule": "saturated",
+      "originalCSV": "ec6da821f79ea4d3a10b756261c7b838b52ef0f2286da63f1196169367e539a7"
+    },
+    {
+      "run": 3,
+      "stage": "pilot",
+      "schedule": "saturated",
+      "originalCSV": "8f721096614291052d247208b8de9a08763b61efd965b51db7a75d05027998a4"
+    },
+    {
+      "run": 4,
+      "stage": "pilot",
+      "schedule": "saturated",
+      "originalCSV": "e1b3894b6936a27ec16e7147aeebc48077ed545a52da6c211398749161cbddb6"
+    },
+    {
+      "run": 5,
+      "stage": "pilot",
+      "schedule": "yield",
+      "originalCSV": "3bfbc9c9da63fd60cb7edb204a96fbb606a04086dc2fc36696d5f0232b4d75a7"
+    },
+    {
+      "run": 6,
+      "stage": "pilot",
+      "schedule": "yield",
+      "originalCSV": "780921b878eda9c1dfbade30b2151e14770ed440bb74a7e168a66544b755bd08"
+    },
+    {
+      "run": 7,
+      "stage": "pilot",
+      "schedule": "yield",
+      "originalCSV": "eefb703db9b5b59b766f46318854b7d0079aebd18c9f50129b6506ebc4dcfaef"
+    },
+    {
+      "run": 8,
+      "stage": "pilot",
+      "schedule": "yield",
+      "originalCSV": "e1b2ac9ca2dcf64b7c4d6e5a363cca1227e78cae6722a74c20e970e0852b59f2"
+    },
+    {
+      "run": 9,
+      "stage": "interleaved",
+      "schedule": "saturated",
+      "originalCSV": "7a9e832f451fd39b031f55c3b5881cf8048786ef766c5bf255015a324b9f20de"
+    },
+    {
+      "run": 10,
+      "stage": "interleaved",
+      "schedule": "yield",
+      "originalCSV": "df101771dec3e38764d08cb25878de81b35314a4d877341086fbce4a80468ea7"
+    },
+    {
+      "run": 11,
+      "stage": "interleaved",
+      "schedule": "yield",
+      "originalCSV": "362a41183fc3ee020dcb183607278fd470b5106a51feb2728e69f7983b2bb728"
+    },
+    {
+      "run": 12,
+      "stage": "interleaved",
+      "schedule": "saturated",
+      "originalCSV": "bb2aa8cf1c9d3b8f12145e3fbec20ae277c34a602c10818c0c58ddef13b6dc06"
+    },
+    {
+      "run": 13,
+      "stage": "interleaved",
+      "schedule": "saturated",
+      "originalCSV": "511998887473c7fc531479281358f464bf5e6b5088f72e99fa55fc81c9901e79"
+    },
+    {
+      "run": 14,
+      "stage": "interleaved",
+      "schedule": "yield",
+      "originalCSV": "2759fde3e5f9ae8d55c04026a9be386380ef98ea6d0ab23c1dc3c184c9bcc9c1"
+    },
+    {
+      "run": 15,
+      "stage": "interleaved",
+      "schedule": "yield",
+      "originalCSV": "96eaa69f44deb225003bc612f2fab1cc3e7cf8bdfbe5ba00a0ac886e6a8b090a"
+    },
+    {
+      "run": 16,
+      "stage": "interleaved",
+      "schedule": "saturated",
+      "originalCSV": "b00bde50f866f92d17db4c978959c8964e0292fdafd392b6170a5f2e3254da7a"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+build	request	reason	action	choiceId	requiresConfirmation	elapsedUs
+0.7.0	expire	timeout	stop	wait	0	20892
+0.7.0	immediate	backendError	stop	wait	0	119
+0.7.0	stop	halted	stop	wait	0	63
+0.7.0	fresh	ok	walk	pier	1	6916
+0.8-dev	expire	timeout	stop	wait	0	20899
+0.8-dev	immediate	busy	stop	wait	0	94
+0.8-dev	stop	halted	stop	wait	0	53
+0.8-dev	fresh	ok	walk	pier	1	6915

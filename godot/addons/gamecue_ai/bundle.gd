@@ -7,6 +7,7 @@ const CACHE := "user://gamecue"
 var _loader := Thread.new()
 var _workers := {}
 var _stopping := false
+var _cancelled := false
 var _mutex := Mutex.new()
 var _cached_labels := PackedStringArray()
 var _cached_rows: Array = []
@@ -27,7 +28,7 @@ func poll() -> Dictionary:
 
 func _stopped() -> bool:
 	_mutex.lock()
-	var stopping := _stopping
+	var stopping := _stopping or _cancelled
 	_mutex.unlock()
 	return stopping
 
@@ -84,7 +85,7 @@ func _specialize(bundle: Dictionary, threads: String) -> bool:
 
 
 func predict(job: Dictionary, deliver: Callable) -> void:
-	_dispatch("specialize", specialists.infer.bind(job, deliver), deliver)
+	_dispatch("specialize", specialists.infer.bind(job, deliver, _stopped), deliver)
 
 
 func _matches(path: String, size: int, digest: String) -> bool:
@@ -148,14 +149,26 @@ func _locate(entry: Dictionary, storage: String) -> Dictionary:
 	return {"path": target, "origin": "extracted"}
 
 
+## Main thread only. Native intent, generation and specialist jobs share a gate.
+## Ending the caller's wait does not mean the worker has relinquished that gate.
+func is_busy() -> bool:
+	for worker: Thread in _workers.values():
+		if worker.is_alive():
+			return true
+	return false
+
+
 func _dispatch(kind: String, job: Callable, deliver: Callable) -> void:
-	if _workers.has(kind):
-		var last: Thread = _workers[kind]
-		if last.is_alive():
-			deliver.call(null)
-			return
-		if last.is_started():
-			last.wait_to_finish()
+	if is_busy():
+		deliver.call({"reason": "busy"} if kind == "specialize" else null)
+		return
+	var last: Thread = _workers.get(kind)
+	if last != null and last.is_started():
+		last.wait_to_finish()
+	# No worker can still be reading the previous cancellation flag.
+	_mutex.lock()
+	_cancelled = false
+	_mutex.unlock()
 	var worker := Thread.new()
 	_workers[kind] = worker
 	if worker.start(job) != OK:
@@ -226,15 +239,18 @@ func _embed(texts: PackedStringArray, deliver: Callable) -> void:
 
 
 func cancel(_kind: String) -> void:
-	ClassDB.class_call_static(NATIVE, "dispatch", "cancel")
+	_mutex.lock()
+	_cancelled = true
+	_mutex.unlock()
+	if specialists == null or specialists.encoder.is_null():
+		ClassDB.class_call_static(NATIVE, "dispatch", "cancel")
 
 
 func close() -> void:
 	_mutex.lock()
 	_stopping = true
 	_mutex.unlock()
-	if specialists == null or specialists.encoder.is_null():
-		cancel("all")
+	cancel("all")
 	if _loader.is_started():
 		_loader.wait_to_finish()
 	for worker: Thread in _workers.values():

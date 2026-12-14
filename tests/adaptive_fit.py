@@ -131,6 +131,40 @@ class ProfileTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.rank()
 
+    def test_busy_is_a_failed_deadline_even_when_the_fallback_matches(self):
+        saved = next(c for c in self.data["candidates"] if c["mix"] == 0)
+        self.data["candidates"] = [saved]
+        self.assertIsNotNone(self.rank()["selected"])
+        case = next(r for r in saved["rows"] if r["repeat"] == 2 and r["expected"] == r["actual"] == r["fallback"])
+        case.update(reason="busy", wallUs=80, workerUs=0, votes=0)
+        report = self.rank()
+        self.assertIsNone(report["selected"])
+        verdict, = report["candidates"]
+        self.assertEqual((verdict["busy"], verdict["deadlineMisses"], verdict["samples"]), (1, 1, 128))
+        self.assertEqual(verdict["rejected"], ["deadline"])
+        for field, value in (("reason", "backendError"), ("votes", 1), ("workerUs", 500), ("actual", "pier")):
+            old = case[field]
+            case[field] = value
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "Unsafe replay response"):
+                self.rank()
+            case[field] = old
+
+    def test_probe_can_record_a_busy_worker_but_never_an_active_choice(self):
+        task = {"kind": "control", "keys": ["wait", "pier"],
+                "contexts": {"en": {}}, "splits": {"validation": [
+                    {"id": "case", "language": "en", "input": "go", "expected": "pier"}]}}
+        args = Namespace(engine=None, runtime=None, threads=2, repeat=1, mode="review", budget_ms=16)
+        with tempfile.TemporaryDirectory() as tmp, patch.object(optimize, "copy_addon", lambda _, dest: dest.mkdir()):
+            def capture(chosen, reason):
+                with patch.object(optimize, "probe", return_value={"results": [[chosen, reason, 70, 0, 0]]}):
+                    return optimize.replay(args, [SPEC], {"guide": task}, {"models": [digest(SPEC)]}, tmp)
+
+            row, = capture("wait", "busy")["rows"]
+            self.assertEqual((row["actual"], row["reason"], row["workerUs"]), ("wait", "busy", 0))
+            for chosen, reason in (("wait", "backendError"), ("pier", "busy")):
+                with self.assertRaisesRegex(ValueError, "Unexpected response"):
+                    capture(chosen, reason)
+
     def test_slot_validation(self):
         args = Namespace(model=[["a", SPEC]], candidate=[["pair", "review", "0.25", "a,a"]])
         with self.assertRaises(ValueError):

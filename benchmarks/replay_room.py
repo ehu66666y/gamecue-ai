@@ -11,7 +11,11 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 CABIN = "benchmarks/results/2026-12-13-cabin/"
 FIELD = "benchmarks/results/2026-12-13-field/"
-PINS = {"godot/addons/gamecue_ai/smart_object.gd", "godot/demo/cabin_world.gd"}
+PINS = {
+    "godot/addons/gamecue_ai/client.gd", "godot/addons/gamecue_ai/bundle.gd",
+    "godot/addons/gamecue_ai/frame_policy.gd", "godot/addons/gamecue_ai/specialists.gd",
+    "godot/addons/gamecue_ai/smart_object.gd", "godot/demo/cabin_world.gd",
+}
 
 # Authenticate the two source lists before following any path they contain.
 SEALED = {

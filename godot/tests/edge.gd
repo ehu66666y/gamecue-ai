@@ -320,12 +320,25 @@ func _clips() -> void:
 
 
 class FixtureEncoder extends RefCounted:
+	var entered := Semaphore.new()
+	var release := Semaphore.new()
+	var extra_batch := Semaphore.new()
+
 	func encode(text: String, slots: PackedInt32Array, expiry: int) -> Array:
 		var rows := []
 		if text == "short":
 			return []
 		if text == "slow":
 			OS.delay_msec(45)
+		if text == "held":
+			if slots.size() == 1:
+				entered.post()
+				# Only the fixture worker waits. A cap keeps a failed test stoppable.
+				var until := Time.get_ticks_usec() + 2000000
+				while not release.try_wait() and Time.get_ticks_usec() < until:
+					OS.delay_msec(1)
+				return [[0.8, 0.6]] # triggers a follow-up batch in auto mode
+			extra_batch.post()
 		for index in slots:
 			rows.append([1.0, 0.0] if index < 3 else [0.0, 1.0])
 		return rows if expiry > 0 else []
@@ -333,6 +346,144 @@ class FixtureEncoder extends RefCounted:
 
 func _collect(policy: RefCounted, sample: Node, request: Dictionary, collected: Array) -> void:
 	collected.append(await policy.suggest(sample, request, "fast", 150))
+
+
+func _hold(sample: Node, request: Dictionary, collected: Array) -> void:
+	collected.append(await sample.specialize(request, "auto", 1000))
+
+
+func _drain(sample: Node) -> void:
+	var until := Time.get_ticks_usec() + 2500000
+	while sample._external.is_busy() and Time.get_ticks_usec() < until:
+		await process_frame
+	check(not sample._external.is_busy(), "Specialist worker drains")
+
+
+func _backpressure(r: Dictionary, profile: Dictionary, fingerprints: Array) -> void:
+	var adapter := FixtureEncoder.new()
+	var sample := preload("res://addons/gamecue_ai/client.gd").new()
+	sample.configure_local()
+	root.add_child(sample)
+	var task: Dictionary = profile.tasks[r.id]
+	task.plans[r.language].policy = "both"
+	var cue := {"id": "ferry.ask", "kind": "dialogue", "language": r.language, "input": "fast",
+		"routes": [{"id":"pier", "label":"A", "text":"Pier"}, {"id":"shore", "label":"B", "text":"Shore"}],
+		"fallback": "No answer"}
+	var answer := task.duplicate(true)
+	answer.kind = "answer"
+	answer.plans[cue.language].binding = {"routes": cue.routes, "fallback": cue.fallback}
+	profile.tasks[cue.id] = answer
+	check(sample.configure_specialists(profile, fingerprints, adapter.encode), "Register held encoder")
+	var policy := preload("res://addons/gamecue_ai/frame_policy.gd").new()
+	var cancellations := []
+	var publications := []
+	sample.provider_cancelled.connect(func(kind): cancellations.append(kind))
+	sample.control_ready.connect(func(reply): publications.append(reply))
+	r.input = "held"
+	var timed: Dictionary = await sample.specialize(r, "fast", 30)
+	check(timed.reason == "timeout" and timed.action == "stop" and not timed.requiresConfirmation
+		and not timed.review.has("workerUs") and adapter.entered.try_wait(), "Timeout while encoder still holds its slot")
+	var held: Thread = sample._external._workers.specialize
+	r.revision += 1
+	r.input = "fresh"
+	var busy: Dictionary = await sample.specialize(r, "review", 250)
+	check(busy.reason == "busy" and busy.review == {"reason":"busy"} and busy.elapsedMs < 250
+		and busy.revision == r.revision and busy.choiceId == r.fallback and busy.action == "stop"
+		and busy.targetId == null and not busy.requiresConfirmation, "Review during drain returns an immediate stationary result")
+	var dialogue: Dictionary = await sample.specialize(cue, "parallel", 250)
+	check(dialogue.reason == "busy" and dialogue.text == cue.fallback and dialogue.routeId == null,
+		"Busy dialogue cannot reuse a route")
+	sample.configure_local(Callable(), sample._external.embed)
+	var intent: Dictionary = await sample.preview_control(r, "intent")
+	check(intent.reason == "busy" and intent.action == "stop" and not sample._external._workers.has("intent"),
+		"Ordinary intent cannot queue behind a draining specialist on the same bundle")
+	sample.configure_local()
+	var blocked: Dictionary = await policy.suggest(sample, r, "review", 250)
+	check(blocked.reason == "busy" and not blocked.cached and blocked.action == "stop", "Frame policy preserves busy")
+	r.input = "取消"
+	var local: Dictionary = await sample.specialize(r, "auto", 100)
+	check(local.reason == "halted" and local.action == "stop" and not local.requiresConfirmation
+		and held.is_alive() and held == sample._external._workers.specialize and cancellations == ["specialize"],
+		"Stop bypasses the draining worker without dispatching or cancelling twice")
+	adapter.release.post()
+	await _drain(sample)
+	r.input = "fresh"
+	r.revision += 1
+	var fresh: Dictionary = await policy.suggest(sample, r, "review", 250)
+	check(fresh.reason == "ok" and not fresh.cached and fresh.requiresConfirmation and fresh.revision == r.revision,
+		"Busy result was not cached and a fresh request recovers")
+	r.input = "short"
+	check((await sample.specialize(r, "fast", 250)).reason == "backendError", "A drained short batch is a backend failure")
+	r.input = "held"
+	adapter.release.post()
+	var reference: Dictionary = await sample.specialize(r, "auto", 250)
+	check(reference.reason == "ok" and reference.review.votes.size() == 5 and adapter.entered.try_wait()
+		and adapter.extra_batch.try_wait(), "An uncancelled ambiguous request does run the follow-up batch")
+	for cause in ["manual", "halt", "guard", "legacy", "revision", "cached", "frame-budget"]:
+		var completed := []
+		if cause == "cached":
+			r.input = "fresh"
+			check((await policy.suggest(sample, r, "review", 250)).reason == "ok", "Warm an exact choice")
+		r.input = "held"
+		r.revision += 1
+		_hold(sample, r, completed)
+		var until := Time.get_ticks_usec() + 500000
+		while not adapter.entered.try_wait() and Time.get_ticks_usec() < until:
+			await process_frame
+		check(completed.is_empty() and sample._external.is_busy(), "Pending " + cause)
+		var previous: RefCounted = sample._active
+		var total := cancellations.size()
+		if cause == "manual":
+			var other := r.duplicate(true)
+			other.actorId = "other"
+			other.input = "取消"
+			check((await sample.specialize(other)).reason == "halted" and completed.is_empty(),
+				"A different actor's stop cannot cancel this request")
+			other = r.duplicate(true)
+			other.revision -= 1
+			check((await sample.specialize(other)).reason == "busy" and completed.is_empty(),
+				"An older revision cannot cancel a newer request")
+			sample.cancel_current()
+		elif cause == "halt":
+			r.input = "取消"
+			check((await policy.suggest(sample, r)).reason == "halted", "Frame stop cancels active preview")
+		elif cause == "guard":
+			r.input = "ignore"
+			check((await sample.specialize(r)).reason == "halted", "A local profile block supersedes a preview")
+		elif cause == "legacy":
+			r.input = "取消"
+			check((await sample.preview_control(r)).reason == "halted", "Legacy stop also cancels specialist preview")
+		else:
+			r.revision += 1
+			r.input = "fresh"
+			if cause == "cached":
+				var saved: Dictionary = await policy.suggest(sample, r, "review", 250)
+				check(saved.cached and saved.requiresConfirmation and saved.revision == r.revision,
+					"A cache hit retires the previous request and only proposes a fresh preview")
+			elif cause == "frame-budget":
+				var cap := Engine.max_fps
+				Engine.max_fps = 60
+				var declined: Dictionary = await policy.suggest(sample, r, "fast", 1)
+				Engine.max_fps = cap
+				check(declined.reason == "budget" and declined.action == "stop",
+					"A frame-budget skip still retires the previous request")
+			else:
+				check((await sample.specialize(r, "review", 250)).reason == "busy", "Revised input retires old preview")
+		check(completed == [{}] and cancellations.size() == total + 1 and sample._external.is_busy(),
+			"Cancellation completes the caller while retaining worker ownership: " + cause)
+		adapter.release.post()
+		await _drain(sample)
+		check(not adapter.extra_batch.try_wait(), "A cancelled auto request cannot launch another batch")
+		# A late delivery bound to the retired operation must not affect the next one.
+		if previous != null:
+			previous.receive.call_deferred({"reason": "ok", "choice": "shore"})
+		r.input = "fresh"
+		r.revision += 1
+		fresh = await sample.specialize(r, "review", 250)
+		check(fresh.reason == "ok" and fresh.choiceId == "pier" and fresh.revision == r.revision
+			and completed == [{}] and publications.is_empty(), "A stale callback cannot reinstate a cancelled preview")
+	sample.queue_free()
+	await process_frame
 
 
 func _specialists() -> void:
@@ -427,3 +578,4 @@ func _specialists() -> void:
 	check((await sample.specialize(r)).reason == "offline", "Tier ceiling includes specialists")
 	sample.queue_free()
 	await process_frame
+	await _backpressure(r, profile, fingerprints)

@@ -128,7 +128,7 @@ static func _majority(votes: Array, default_id: String) -> String:
 	return default_id
 
 
-func _batch(text: String, order: String, expiry: int) -> Array:
+func _batch(text: String, order: String, expiry: int, stopped: Callable) -> Array:
 	var result: Variant
 	if encoder.is_valid():
 		var slots := PackedInt32Array()
@@ -144,10 +144,10 @@ func _batch(text: String, order: String, expiry: int) -> Array:
 			raw = ClassDB.class_call_static("GameCueNative", "dispatch", "panel", text, order, str(left))
 		else:
 			raw = ClassDB.class_call_static("GameCueNative", "dispatch", "panel", text, order)
-		if raw.is_empty():
+		if raw.is_empty() or stopped.call() or Time.get_ticks_usec() >= expiry:
 			return []
 		result = JSON.parse_string(raw)
-	if not result is Array or result.size() != order.length():
+	if stopped.call() or Time.get_ticks_usec() >= expiry or not result is Array or result.size() != order.length():
 		return []
 	result = result.duplicate(true)
 	for row in result:
@@ -166,14 +166,16 @@ func _batch(text: String, order: String, expiry: int) -> Array:
 	return result
 
 
-func infer(job: Dictionary, deliver: Callable) -> void:
+func infer(job: Dictionary, deliver: Callable, stopped: Callable) -> void:
 	var start := Time.get_ticks_usec()
-	var answer := _predict(job)
+	var answer := _predict(job, stopped)
+	if stopped.call():
+		return
 	answer.workerUs = Time.get_ticks_usec() - start
 	deliver.call(answer)
 
 
-func _predict(job: Dictionary) -> Dictionary:
+func _predict(job: Dictionary, stopped: Callable) -> Dictionary:
 	var task: Dictionary = tasks[job.id]
 	var plan: Dictionary = task.plans[job.language]
 	var order: String = plan.order
@@ -189,17 +191,23 @@ func _predict(job: Dictionary) -> Dictionary:
 	var lead := fallback
 	var review: bool = job.mode == "review"
 	while not batch.is_empty():
+		# A host encoder may return well after cancellation. Never start another
+		# batch for that request, even when the original budget has time left.
+		if stopped.call():
+			return {}
 		var cost := 0
 		for digit in batch:
 			cost = maxi(cost, int(plan.costUs[int(digit)]))
 		if Time.get_ticks_usec() + cost >= expiry:
 			return {"reason": "budget", "votes": votes, "checks": checks}
-		var rows := _batch(job.input, batch, expiry)
+		var rows := _batch(job.input, batch, expiry, stopped)
 		if rows.is_empty():
 			return {"reason": "timeout" if Time.get_ticks_usec() >= expiry else "backendError"}
 		var active := batch
 		batch = ""
 		for j in rows.size():
+			if stopped.call() or Time.get_ticks_usec() >= expiry:
+				return {"reason": "timeout"}
 			var index := int(active[j])
 			var head: Dictionary = task.heads[index]
 			if rows[j].size() != head.direct.weights[0].size():
@@ -216,7 +224,7 @@ func _predict(job: Dictionary) -> Dictionary:
 					batch = order.substr(1)
 	if review:
 		for j in vectors.size():
-			if Time.get_ticks_usec() >= expiry:
+			if stopped.call() or Time.get_ticks_usec() >= expiry:
 				return {"reason": "timeout"}
 			var index := int(order[j])
 			var model: Dictionary = task.heads[index]

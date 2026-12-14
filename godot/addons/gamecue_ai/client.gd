@@ -72,7 +72,6 @@ func _process(_delta: float) -> void:
 			_generator = _bundle.generate
 		if loaded.intent:
 			_embedder = _bundle.embed
-		provider_cancelled.connect(_bundle.cancel)
 	bundle_ready.emit(bundle_status.duplicate(true))
 
 
@@ -82,6 +81,8 @@ class Pending extends RefCounted:
 	var ended := false
 	var reason := ""
 	var value: Variant
+	var specialist_actor := ""
+	var specialist_revision := 0
 
 	func resolve(response: Variant) -> void:
 		if ended:
@@ -229,7 +230,10 @@ func specialize(request: Dictionary, mode := "fast", budget_ms := 16) -> Diction
 	var info := {}
 	var active_bundle := _external if _external != null else _bundle
 	var version := _specialist_revision
-	if control and Requests.should_halt(snapshot):
+	var halt := control and Requests.should_halt(snapshot)
+	if control:
+		cancel_specialist(snapshot.actorId, -1 if halt else int(snapshot.get("revision", 0)))
+	if halt:
 		info.reason = "halted"
 	elif not has_specialists():
 		info.reason = "offline"
@@ -238,6 +242,7 @@ func specialize(request: Dictionary, mode := "fast", budget_ms := 16) -> Diction
 	elif not Rules.plain(snapshot.get("input"), mini(256, max_input_chars)):
 		info.reason = "invalidInput"
 	elif control and active_bundle.specialists.blocked(snapshot):
+		cancel_specialist(snapshot.actorId)
 		info.reason = "halted"
 	elif not is_inside_tree() or Time.get_ticks_usec() + active_bundle.specialists.minimum_us(snapshot, mode) >= started + budget_ms * 1000:
 		# Skip even the worker dispatch when there is no room for one measured pass.
@@ -247,7 +252,8 @@ func specialize(request: Dictionary, mode := "fast", budget_ms := 16) -> Diction
 	else:
 		_busy = true
 		var job := {"id": snapshot.id, "language": snapshot.language, "input": snapshot.input,
-			"mode": mode, "expiresUs": started + budget_ms * 1000}
+			"mode": mode, "expiresUs": started + budget_ms * 1000,
+			"actorId": snapshot.get("actorId", ""), "revision": int(snapshot.get("revision", 0)) if control else 0}
 		var op := await _invoke(active_bundle.predict, job, budget_ms, "specialize")
 		_active = null
 		_busy = false
@@ -257,6 +263,12 @@ func specialize(request: Dictionary, mode := "fast", budget_ms := 16) -> Diction
 			info.reason = "offline" if not has_specialists() else "providerChanged"
 		elif Time.get_ticks_usec() >= job.expiresUs or op.reason == "timeout":
 			info.reason = "timeout"
+			# Count measured work only if this operation actually delivered it.
+			# Late choices and votes are never exposed to the caller.
+			if op.value is Dictionary and op.value.has("workerUs"):
+				info.workerUs = op.value.workerUs
+		elif op.reason == "busy":
+			info.reason = "busy"
 		elif not op.value is Dictionary:
 			info.reason = "backendError"
 		else:
@@ -296,7 +308,9 @@ func _decide_control(request: Dictionary, cap: String, publish: bool) -> Diction
 	var snapshot := request.duplicate(true)
 	snapshot.revision = int(snapshot.get("revision", 0))
 	var decision: Dictionary
-	if Requests.should_halt(snapshot):
+	var halt := Requests.should_halt(snapshot)
+	cancel_specialist(snapshot.actorId, -1 if halt else snapshot.revision)
+	if halt:
 		decision = Rules.result(cue, cue.fallback, "halted")
 	else:
 		decision = await _run(cue, cap, snapshot)
@@ -338,6 +352,14 @@ func _run(cue: Dictionary, cap: String, control: Dictionary) -> Dictionary:
 func cancel_current() -> void:
 	if _active != null:
 		_active.fail("cancelled")
+
+
+## Stop affects this actor's outstanding preview only. A newer revision also
+## supersedes a pending preview, without granting a second worker slot.
+func cancel_specialist(actor_id: String, before_revision := -1) -> void:
+	if not actor_id.is_empty() and _active != null and _active.specialist_actor == actor_id:
+		if before_revision < 0 or _active.specialist_revision < before_revision:
+			_active.fail("cancelled")
 
 
 ## Query only visible journal entries, recipes, map markers or items.
@@ -555,15 +577,26 @@ func _local(cue: Dictionary, limit: int, started: int, control: bool) -> Diction
 
 func _invoke(provider: Callable, input: Variant, window: int, kind: String) -> Pending:
 	var op := Pending.new()
+	var runtime := provider.get_object() as Bundle
+	if runtime != null and runtime.is_busy():
+		op.fail("busy")
+		return op
 	_active = op
 	var deadline := Time.get_ticks_usec() + window * 1000
+	if kind == "specialize":
+		deadline = input.expiresUs
+		op.specialist_actor = input.actorId
+		op.specialist_revision = input.revision
 	op.expire(get_tree(), deadline)
-	provider.call(input, _deliver.bind(op))
+	if not op.ended:
+		provider.call(input, _deliver.bind(op))
 	if not op.ended:
 		await op.done
 	if op.reason.is_empty() and Time.get_ticks_usec() >= deadline:
 		op.reason = "timeout"
 	if op.reason in ["timeout", "cancelled"]:
+		if runtime != null:
+			runtime.cancel(kind)
 		provider_cancelled.emit(kind)
 	return op
 

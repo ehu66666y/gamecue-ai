@@ -17,7 +17,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from data import check_id, digest, load_spec, save
 from distill import fit_one, make_profile, read_json, require, teacher_request, teacher_rows, vector_request, fingerprint
-from measure import p95
+from measure import p95, safe_outcome
 from runner import copy_addon, run
 
 
@@ -117,7 +117,7 @@ def replay(args, selected, tasks, profile, work):
             task = tasks[key]
             if task["kind"] == "answer" and not chosen:
                 chosen = task["keys"][0]
-            require(chosen in task["keys"] and reason in ("ok", "halted", "lowConfidence", "timeout", "budget"),
+            require(chosen in task["keys"] and safe_outcome(reason, chosen, task["keys"][0], worker, votes),
                     "Unexpected response " + str(reason))
             rows.append({"task": key, "case": case["id"], "repeat": turn + 1, "control": task["kind"] == "control",
                          "fallback": task["keys"][0], "expected": case["expected"], "actual": chosen,
@@ -140,7 +140,7 @@ def summarize(candidate, tasks, repeat, budget_ms):
     observations = {}
     controls, mistakes, risky, unstable = set(), set(), set(), set()
     groups = {}
-    latencies, worker, multivotes, failures = [], [], 0, 0
+    latencies, worker, multivotes, failures, busy = [], [], 0, 0, 0
     rows = iter(candidate["rows"])
     expected = [(task_id, r) for task_id, task in tasks.items() for r in task["splits"]["validation"]]
     for turn in range(1, repeat + 1):
@@ -150,8 +150,8 @@ def summarize(candidate, tasks, repeat, budget_ms):
             require(r and (r["repeat"], r["task"], r["case"], r["expected"], r["fallback"], r["control"]) ==
                     (turn, key, case["id"], case["expected"], task["keys"][0], task["kind"] == "control")
                     and r["actual"] in task["keys"], "Unexpected validation replay or label")
-            require(r["reason"] in ("ok", "halted", "lowConfidence", "timeout", "budget")
-                    and (r["reason"] == "ok" or r["actual"] == r["fallback"]), "Unsafe replay response")
+            require(safe_outcome(r["reason"], r["actual"], r["fallback"], r["workerUs"], r["votes"]),
+                    "Unsafe replay response")
             require(all(type(r[name]) is int and r[name] >= 0 for name in ("workerUs", "wallUs", "votes"))
                     and r["wallUs"] > 0 and r["votes"] <= len(candidate["models"]), "Invalid measurements")
             if r["control"]:
@@ -163,7 +163,8 @@ def summarize(candidate, tasks, repeat, budget_ms):
             if observations.setdefault(identity, r["actual"]) != r["actual"]:
                 unstable.add(identity)
             latencies.append(r["wallUs"])
-            failures += r["reason"] in ("budget", "timeout") or r["wallUs"] > budget_ms * 1000
+            busy += r["reason"] == "busy"
+            failures += r["reason"] in ("budget", "timeout", "busy") or r["wallUs"] > budget_ms * 1000
             if r["workerUs"]:
                 worker.append(r["workerUs"])
             multivotes += r["votes"] > 1
@@ -196,6 +197,7 @@ def summarize(candidate, tasks, repeat, budget_ms):
             "wrongActiveRate": len(risky) / len(controls) if controls else None,
             "unstableCases": len(unstable), "samples": len(latencies), "multiVoteSamples": multivotes,
             "budgetMs": budget_ms, "deadlineMisses": failures, "wallP95Us": p95(latencies),
+            **({"busy": busy} if busy else {}),
             "workerP95Us": p95(worker) if worker else None, "headlessFrameP95Us": p95(frames),
             "startupUs": candidate["startupUs"], "peakRssBytes": candidate["peakRssBytes"], "calibration": groups}
 

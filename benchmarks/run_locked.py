@@ -19,8 +19,12 @@ def stage(dest):
     for name in [*names, "benchmarks/transfer.lock.json", "LICENSE", "NOTICE"]:
         source = ROOT / name
         # Keep the measured client, voting and timeout behavior, even after live updates.
-        if name in {"godot/addons/gamecue_ai/client.gd", "godot/addons/gamecue_ai/specialists.gd", "native/runtime.cpp"}:
+        if name in {"godot/addons/gamecue_ai/client.gd", "godot/addons/gamecue_ai/specialists.gd",
+                    "native/runtime.cpp",
+                    "tools/gamecue_fit/driver.gd", "tools/gamecue_fit/measure.py", "tools/gamecue_fit/runner.py"}:
             source = ROOT / "benchmarks/fixtures" / ("transfer-" + source.name)
+        elif name == "godot/addons/gamecue_ai/bundle.gd":
+            source = ROOT / "benchmarks/pinned/grounded/bundle.gd.txt"
         contents = source.read_bytes()
         if name in names and hashlib.sha256(contents).hexdigest() != names[name]:
             raise ValueError(f"Frozen input changed: {name}")

@@ -1,18 +1,21 @@
 """CI contract tests for the local workflow. No GPU, network, engine or PyTorch required."""
 import copy
+import csv
 import json
 from pathlib import Path
 import struct
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools/gamecue_fit"))
 sys.path.insert(0, str(ROOT / "scripts"))
 from data import digest, load_spec, read, save
 from fit import make_profile, vector_request
-from measure import stats
+from measure import MODES, evaluate, stats
+from runner import decode_results
 from quantize import candidates, source_is_float
 from train import calibrate, normalized
 from export_windows import import_specialists
@@ -87,6 +90,66 @@ class FitTests(unittest.TestCase):
         self.assertEqual([3, 2, 1, 1, 1, 1, 1, 3, 6], [result[k] for k in (
             "n", "wrong", "falsePositive", "missed", "agreedWrong", "fixedByReview", "harmedByReview",
             "deadlineMisses", "timingSamples")])
+        self.assertNotIn("busy", result)
+
+    def test_admission_failures_remain_in_the_denominator(self):
+        _, tasks = load_spec(SPEC)
+        task = tasks["ferry.guide"]
+        task["splits"]["validation"] = [next(row for row in task["splits"]["validation"]
+                                                   if row["expected"] != task["keys"][0])]
+        denied = dict(reason="busy", choiceId=task["keys"][0], action="stop", targetId=None,
+                      requiresConfirmation=False, review={"reason": "busy"}, wallUs=95)
+        expired = dict(denied, reason="timeout", review={"reason": "timeout", "workerUs": 14000}, wallUs=18000)
+        skipped = dict(denied, reason="budget", review={"reason": "budget"}, wallUs=70)
+        replies = [r for r in (denied, expired, skipped) for _ in MODES]
+        with patch("runner.run", return_value=replies) as run:
+            report = evaluate(None, None, {"ferry.guide": task}, self.root, "validation", 16, 3)
+        self.assertEqual(len(run.call_args.args[2]["inputs"]), 3 * len(MODES))
+        self.assertIs(run.call_args.args[2]["yieldAfterBusy"], True)
+        for summary in report["ferry.guide"].values():
+            self.assertEqual([summary[k] for k in ("n", "missed", "timingSamples", "busy", "timeouts", "skipped",
+                                                    "workerSamples", "workerP95Us", "deadlineMisses")],
+                             [1, 1, 3, 1, 1, 1, 1, 14000, 1])
+        with (self.root / "decisions.csv").open(encoding="utf8", newline="") as stream:
+            rows = list(csv.DictReader(stream))
+        self.assertEqual([row["reason"] for row in rows], [r["reason"] for r in replies])
+        self.assertTrue(all(row["workerUs"] == "0" for row in rows if row["reason"] == "busy"))
+        for bad in ({"reason": "backendError"}, {"choiceId": task["keys"][1]}, {"requiresConfirmation": True},
+                    {"action": "walk"}, {"targetId": "dock_end"}, {"review": {"votes": ["pier"]}},
+                    {"review": {"workerUs": 30}}):
+            with self.subTest(bad=bad), patch("runner.run", return_value=[{**denied, **bad}] * len(MODES)):
+                with self.assertRaisesRegex(ValueError, "Invalid run"):
+                    evaluate(None, None, {"ferry.guide": task}, self.root, "validation", 16, 1)
+
+    def test_saturated_dialogue_preserves_authored_fallback(self):
+        _, tasks = load_spec(SPEC)
+        task = tasks["ferry.ask"]
+        row = task["splits"]["validation"][0]
+        task["splits"]["validation"] = [row]
+        denied = dict(reason="busy", routeId=None, text=task["contexts"][row["language"]]["fallback"], wallUs=50)
+        replies = [denied for mode in MODES if mode != "guarded"]
+        with patch("runner.run", return_value=replies) as run:
+            scores = evaluate(None, None, {"ferry.ask": task}, self.root, "validation", 16, 1, yield_after_busy=False)
+        self.assertIs(run.call_args.args[2]["yieldAfterBusy"], False)
+        self.assertTrue(all(m["busy"] == 1 for m in scores["ferry.ask"].values()))
+        for change in ({"routeId": task["keys"][1]}, {"text": "stale answer"}):
+            with patch("runner.run", return_value=[{**r, **change} for r in replies]):
+                with self.assertRaisesRegex(ValueError, "Invalid run"):
+                    evaluate(None, None, {"ferry.ask": task}, self.root, "validation", 16, 1)
+
+    def test_native_pooling_diagnostics(self):
+        job = {"model": "fixture", "inputs": ["a"]}
+        for line in ("[123,[1,2],]", "[123,[1,2]]", "[123,[1,2],0]", "[123,[1,2],true]", "[123,[1,2],null]"):
+            with self.subTest(line=line), self.assertRaisesRegex(RuntimeError, "pooling.*matching native adapter"):
+                decode_results([line], job)
+        with self.assertRaisesRegex(RuntimeError, "pooling"):
+            decode_results(["[1,[1,2],2]", "[1,[1,2],3]"], dict(job, inputs=["a", "b"]))
+        with self.assertRaisesRegex(RuntimeError, "Malformed .*row 1"):
+            decode_results(["[private,broken"], job)
+        for mode in (1, 2, 3):
+            result = [123, [1, 2], mode]
+            self.assertEqual(decode_results([json.dumps(result)], job), [result])
+        self.assertEqual(decode_results(['{"reason":"busy"}'], {"inputs": [{}]}), [{"reason": "busy"}])
 
     def test_no_duplicate_votes(self):
         with self.assertRaisesRegex(ValueError, "distinct"):
