@@ -1,0 +1,214 @@
+extends RefCounted
+# Both arms run this exact driver. Only preload roots differ.
+const Live := preload("res://addons/gamecue_ai/live_commands.gd")
+const Ledger := preload("res://addons/gamecue_ai/interaction.gd")
+const P := preload("res://addons/gamecue_ai/perception.gd")
+const VOCAB := {"mark": ["mark", "标记"], "look": ["study", "查看"]}
+const REV := 9007199254741113
+const EPOCH := 7
+
+var world := Ledger.new()
+var catalog := P.Catalog.new()
+var slots := []
+var visible := []
+var index := {}
+var streams := []
+var sensors := []
+var subjects := []
+var changing := false
+var sense := false
+var tick := 0
+var trial := 0
+var prepare_us := 0
+var select_us := 0
+var sight_us := 0
+var sample_us := 0
+var guards := {}
+var writes := {}
+var effect_calls := 0
+
+
+func configure(mode: String, count: int, prepare: bool) -> bool:
+	changing = mode.ends_with("dynamic")
+	sense = mode.begins_with("sense")
+	if not world.reset(EPOCH):
+		return false
+	for j in 256:
+		var tag := str(27000 + (53 * j + 11) % 341)
+		var row := catalog.prepare({"id": "p_" + tag, "generation": REV + j, "label": "Beacon " + tag,
+			"search": "coast signal " + tag, "verbs": ["mark", "look"], "tags": ["coast", "signal"],
+			"names": ["信标" + tag], "distance": j * 0.25, "alignment": 0.75, "horizontal": j - 128,
+			"player_distance": 100.0 + j * 0.4})
+		var slot := {"row": row, "allowed": j % 4 != 1, "visible": j % 4 != 3}
+		slots.append(slot)
+		index[row.id] = slot
+		if slot.allowed and slot.visible:
+			visible.append(row)
+	for i in count:
+		var actor := "pilot_%02d" % i
+		var stream := Live.new()
+		if not stream.configure(VOCAB, [], 30, world, true):
+			return false
+		if prepare:
+			var start := Time.get_ticks_usec()
+			var ok: bool = stream.call("prepare", visible)
+			prepare_us += Time.get_ticks_usec() - start
+			if not ok:
+				return false
+		streams.append(stream)
+		subjects.append(actor)
+		sensors.append(P.new(actor, EPOCH))
+	return visible.size() == 128 and index.size() == 256
+
+
+func generation(row: Dictionary) -> int:
+	return row.generation + (512 * (trial + 1) if changing else 0)
+
+
+func observe(i: int) -> Dictionary:
+	var start := Time.get_ticks_usec()
+	var fresh := []
+	for slot: Dictionary in slots:
+		if not slot.visible or not slot.allowed:
+			continue
+		var row: Dictionary = slot.row
+		if changing:
+			row = row.duplicate(true)
+			row.generation = generation(row)
+			row.distance += 0.01 * ((trial + i) % 97)
+		fresh.append(row)
+	select_us += Time.get_ticks_usec() - start
+	if sense:
+		start = Time.get_ticks_usec()
+		var evidence := []
+		for item: Dictionary in fresh:
+			evidence.append(P.sight(item, 94 if tick % 2 else 91, "front", catalog))
+		sight_us += Time.get_ticks_usec() - start
+		start = Time.get_ticks_usec()
+		var p: P = sensors[i]
+		var view := p.sample(subjects[i], EPOCH, REV, tick, tick, evidence, fresh, catalog)
+		sample_us += Time.get_ticks_usec() - start
+		if not view.valid or not p.is_current(view, subjects[i], EPOCH, REV, tick, tick):
+			return {}
+		fresh = view.items
+	if fresh.size() != 128:
+		return {}
+	return {"actor": subjects[i], "revision": REV, "items": fresh}
+
+
+func guard(cmd: Dictionary) -> String:
+	guards[cmd.actor] = guards.get(cmd.actor, 0) + 1
+	var slot: Dictionary = index[cmd.target]
+	if not slot.allowed or not slot.visible or generation(slot.row) != cmd.generation:
+		return "changed"
+	return ""
+
+
+func apply(cmd: Dictionary) -> bool:
+	effect_calls += 1
+	if writes.has(cmd.actor) or cmd.verb != "mark":
+		return false
+	writes[cmd.actor] = [cmd.target, cmd.generation]
+	return writes[cmd.actor][1] == cmd.generation
+
+
+func batch(number: int) -> Array:
+	trial = number
+	guards.clear()
+	writes.clear()
+	effect_calls = 0
+	select_us = 0
+	sight_us = 0
+	sample_us = 0
+	var ask_us := 0
+	var confirm_us := 0
+	var settle_us := 0
+	var retry_us := 0
+	var text := []
+	var offers := []
+	var confirmed := []
+	var settled := []
+	var retried := []
+	for i in streams.size():
+		var goal: Dictionary = visible[(trial * 13 + i * 7) % 128]
+		text.append("mark " + goal.label if (trial + i) % 2 == 0 else "标记" + goal.names[0])
+	var start := Time.get_ticks_usec()
+	tick += 1
+	for i in streams.size():
+		var room := observe(i)
+		var stream: Live = streams[i]
+		var t := Time.get_ticks_usec()
+		var result := stream.ask(text[i], room, tick)
+		ask_us += Time.get_ticks_usec() - t
+		offers.append(result)
+	tick += 1
+	for i in streams.size():
+		var room := observe(i)
+		var stream: Live = streams[i]
+		var t := Time.get_ticks_usec()
+		var ok := stream.confirm(offers[i].token, room, tick, guard)
+		confirm_us += Time.get_ticks_usec() - t
+		confirmed.append(ok)
+	tick += 1
+	for i in streams.size():
+		var room := observe(i)
+		var stream: Live = streams[i]
+		var t := Time.get_ticks_usec()
+		var ok := stream.settle(offers[i].token, room, tick, guard, apply)
+		settle_us += Time.get_ticks_usec() - t
+		t = Time.get_ticks_usec()
+		var again := stream.settle(offers[i].token, room, tick, guard, apply)
+		retry_us += Time.get_ticks_usec() - t
+		settled.append(ok)
+		retried.append(again)
+	var elapsed := Time.get_ticks_usec() - start
+	if effect_calls != streams.size():
+		return []
+	# No receipt tokens in evidence. Hash the actual ordered decisions and verified effects.
+	var decisions := PackedStringArray()
+	for i in streams.size():
+		var actor: String = subjects[i]
+		var result: Dictionary = offers[i]
+		if not writes.has(actor) or not result.can_confirm or result.token.is_empty():
+			return []
+		decisions.append("%s|%s|%s|%s|%s|%d|%d|%d|%d|%s|%d" % [actor, result.route, result.reason,
+			result.verb, result.target, int(confirmed[i]), int(settled[i]), int(retried[i]),
+			guards.get(actor, 0), writes[actor][0], writes[actor][1]])
+	return [select_us, sight_us, sample_us, ask_us, confirm_us, settle_us, retry_us, elapsed,
+		"\n".join(decisions).sha256_text()]
+
+
+# Untimed controls on the same streams and clock after the measured requests.
+func controls() -> bool:
+	var stream: Live = streams[0]
+	var first: Dictionary = visible[0]
+	var text: String = "mark " + first.label
+	var room := {"actor": subjects[0], "revision": REV, "items": visible.duplicate()}
+	var allow := func(_cmd): return ""
+	var forbidden := func(_cmd): return "forbidden"
+	var effects := []
+	var effect := func(cmd):
+		effects.append(cmd.target)
+		return true
+	var offer := stream.ask(text, room, tick)
+	if not stream.confirm(offer.token, room, tick, allow):
+		return false
+	if stream.ask("stop", {}, tick).route != "cancel" or stream.settle(offer.token, room, tick, allow, effect):
+		return false
+	offer = stream.ask(text, room, tick)
+	var changed := func(_cmd):
+		var row: Dictionary = visible[127].duplicate()
+		row.generation += 1
+		room.items[127] = row
+		return ""
+	if not offer.can_confirm or stream.confirm(offer.token, room, tick, changed):
+		return false
+	room.items[127] = visible[127]
+	offer = stream.ask(text, room, tick)
+	if not stream.confirm(offer.token, room, tick, allow) or stream.settle(offer.token, room, tick, forbidden, effect):
+		return false
+	room.items.pop_front()
+	if stream.ask(text, room, tick).can_confirm:
+		return false
+	room.items = visible + [first]
+	return stream.ask(text, room, tick).reason == "invalid_context" and effects.is_empty()

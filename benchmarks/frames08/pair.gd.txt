@@ -1,0 +1,47 @@
+extends SceneTree
+const Before := preload("res://before/workload.gd")
+const After := preload("res://after/workload.gd")
+const ARMS := ["before", "after", "prepared"]
+const ORDERS := [[0,1,2], [2,1,0], [1,2,0], [0,2,1], [2,0,1], [1,0,2]]
+
+
+func _initialize() -> void:
+	var argv := OS.get_cmdline_user_args()
+	var mode := argv[0]
+	var count := int(argv[1])
+	var warm := int(argv[2])
+	var samples := int(argv[3])
+	var runs := []
+	var output := []
+	var metadata := {"engine": Engine.get_version_info().string, "setup": {}}
+	for i in 3:
+		var t := Time.get_ticks_usec()
+		var run = Before.new() if i == 0 else After.new()
+		if not run.configure(mode, count, i == 2):
+			quit(1)
+			return
+		metadata.setup[ARMS[i]] = [Time.get_ticks_usec() - t, run.prepare_us]
+		runs.append(run)
+	for trial in warm + samples:
+		var expected := ""
+		for i in ORDERS[trial % 6]:
+			var row: Array = runs[i].batch(trial)
+			if row.is_empty() or (expected != "" and expected != row[-1]):
+				printerr("Mismatch at ", trial, " ", ARMS[i])
+				quit(1)
+				return
+			expected = row[-1]
+			if trial >= warm:
+				output.append([mode, count, trial, ARMS[i]] + row)
+	for run in runs:
+		if not run.controls():
+			printerr("Control failed")
+			quit(1)
+			return
+	print("META ", JSON.stringify(metadata))
+	for row in output:
+		var fields := PackedStringArray()
+		for value in row:
+			fields.append(str(value))
+		print("ROW ", "\t".join(fields))
+	quit()
