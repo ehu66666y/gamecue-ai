@@ -1,0 +1,935 @@
+[
+  {
+    "id": "slipway_studio",
+    "actor": "bench_partner",
+    "addresses": [
+      "陶陶",
+      "Taffy"
+    ],
+    "verbs": {
+      "clear_glaze": [
+        "glaze",
+        "上釉",
+        "put glaze on",
+        "挂釉",
+        "apply glaze to",
+        "上一层釉",
+        "brush glaze on",
+        "刷釉",
+        "coat with glaze",
+        "上个釉",
+        "give a coat of glaze",
+        "施釉"
+      ],
+      "stripe_rim": [
+        "paint the rim",
+        "描边",
+        "add a rim stripe",
+        "口沿画线",
+        "line the rim",
+        "画边",
+        "stripe the rim",
+        "描一圈边",
+        "rim stripe",
+        "描个边",
+        "paint a line around the rim",
+        "描一下边"
+      ],
+      "mark_base": [
+        "stamp",
+        "盖章",
+        "put a stamp on",
+        "盖印",
+        "mark the base",
+        "盖个章",
+        "add the maker's mark",
+        "落款",
+        "stamp the base",
+        "印底款",
+        "add the studio mark",
+        "打底款"
+      ],
+      "polish_foot": [
+        "polish",
+        "磨底",
+        "smooth the base",
+        "打磨",
+        "buff",
+        "磨平",
+        "smooth out",
+        "磨一下底",
+        "sand the foot",
+        "磨一磨",
+        "smooth",
+        "磨光"
+      ]
+    },
+    "items": [
+      {
+        "id": "swirl_mug",
+        "generation": 1,
+        "label": "Swirl mug",
+        "verbs": [
+          "clear_glaze",
+          "stripe_rim",
+          "mark_base",
+          "polish_foot"
+        ],
+        "names": [
+          "swirl mug",
+          "旋纹杯",
+          "spiral mug",
+          "螺旋杯",
+          "swirly cup",
+          "卷纹杯",
+          "swirl cup",
+          "螺纹杯"
+        ],
+        "tags": [
+          "mug",
+          "cup",
+          "swirl"
+        ],
+        "distance": 4.623,
+        "player_distance": 5.954,
+        "horizontal": -3.6,
+        "alignment": 0.6273
+      },
+      {
+        "id": "fern_mug",
+        "generation": 1,
+        "label": "Fern mug",
+        "verbs": [
+          "clear_glaze",
+          "stripe_rim",
+          "mark_base"
+        ],
+        "names": [
+          "fern mug",
+          "蕨叶杯",
+          "fern cup",
+          "叶子杯",
+          "leaf mug",
+          "树叶杯",
+          "leaf cup",
+          "叶纹杯"
+        ],
+        "tags": [
+          "mug",
+          "cup",
+          "leaf"
+        ],
+        "distance": 3.199,
+        "player_distance": 1.874,
+        "horizontal": 2.9,
+        "alignment": 0.422
+      },
+      {
+        "id": "sparrow_dish",
+        "generation": 1,
+        "label": "Sparrow dish",
+        "verbs": [
+          "clear_glaze",
+          "stripe_rim",
+          "polish_foot"
+        ],
+        "names": [
+          "sparrow dish",
+          "雀纹碟",
+          "sparrow plate",
+          "麻雀碟",
+          "bird dish",
+          "小鸟盘",
+          "bird plate",
+          "麻雀盘"
+        ],
+        "tags": [
+          "dish",
+          "plate",
+          "bird"
+        ],
+        "distance": 3.705,
+        "player_distance": 4.115,
+        "horizontal": -0.2,
+        "alignment": 0.9985
+      },
+      {
+        "id": "lemon_dish",
+        "generation": 1,
+        "label": "Lemon dish",
+        "verbs": [
+          "stripe_rim",
+          "mark_base",
+          "polish_foot"
+        ],
+        "names": [
+          "lemon dish",
+          "柠檬碟",
+          "lemon plate",
+          "柠檬盘",
+          "citrus dish",
+          "柠檬小碟"
+        ],
+        "tags": [
+          "dish",
+          "plate",
+          "citrus"
+        ],
+        "distance": 1.43,
+        "player_distance": 0.962,
+        "horizontal": 1.15,
+        "alignment": 0.5944
+      },
+      {
+        "id": "shell_rest",
+        "generation": 1,
+        "label": "Shell spoon rest",
+        "verbs": [
+          "clear_glaze",
+          "polish_foot"
+        ],
+        "names": [
+          "shell spoon rest",
+          "贝壳勺托",
+          "shell rest",
+          "贝壳托",
+          "spoon rest",
+          "勺托"
+        ],
+        "tags": [
+          "rest",
+          "shell"
+        ],
+        "distance": 0.878,
+        "player_distance": 2.242,
+        "horizontal": -0.53,
+        "alignment": 0.7973
+      },
+      {
+        "id": "raindrop_tile",
+        "generation": 1,
+        "label": "Raindrop tile",
+        "verbs": [
+          "clear_glaze",
+          "mark_base",
+          "polish_foot"
+        ],
+        "names": [
+          "raindrop tile",
+          "雨滴砖",
+          "drop tile",
+          "水滴砖",
+          "rain tile",
+          "雨点砖"
+        ],
+        "tags": [
+          "tile",
+          "rain"
+        ],
+        "distance": 5.532,
+        "player_distance": 4.441,
+        "horizontal": 4.2,
+        "alignment": 0.6508
+      }
+    ]
+  },
+  {
+    "id": "breakwater_fm",
+    "actor": "deck_partner",
+    "addresses": [
+      "小浪",
+      "Echo"
+    ],
+    "verbs": {
+      "silence_pad": [
+        "mute",
+        "静音",
+        "silence",
+        "关声音",
+        "cut the sound",
+        "关掉声音",
+        "mute the sound",
+        "消音",
+        "turn off the sound",
+        "关了声音",
+        "shut off the sound",
+        "把声音关了"
+      ],
+      "loop_pad": [
+        "loop",
+        "循环播放",
+        "on repeat",
+        "单曲循环",
+        "on a loop",
+        "循环",
+        "keep repeating",
+        "反复放",
+        "repeat mode",
+        "重复播放",
+        "play on a loop",
+        "循环放"
+      ],
+      "fade_pad": [
+        "fade out",
+        "淡出",
+        "fade",
+        "渐弱",
+        "fade-out",
+        "渐弱收尾",
+        "fadeout",
+        "淡出处理",
+        "fade the ending",
+        "尾音渐弱",
+        "fade at the end",
+        "渐隐"
+      ],
+      "queue_pad": [
+        "queue",
+        "加入队列",
+        "put in the queue",
+        "加进队列",
+        "add to the queue",
+        "排进队列",
+        "enqueue",
+        "加入播放列表",
+        "add to the playlist",
+        "加到播放列表",
+        "put on the playlist",
+        "加进播放列表",
+        "queue up",
+        "加入待播"
+      ]
+    },
+    "items": [
+      {
+        "id": "tower_chime",
+        "generation": 1,
+        "label": "Tower bells",
+        "verbs": [
+          "silence_pad",
+          "loop_pad",
+          "queue_pad"
+        ],
+        "names": [
+          "tower bells",
+          "钟楼声",
+          "clock chime",
+          "钟楼钟声",
+          "tower chime",
+          "钟楼报时",
+          "clock tower bells",
+          "钟楼铃声"
+        ],
+        "tags": [
+          "bells",
+          "chime",
+          "tower"
+        ],
+        "distance": 1.064,
+        "player_distance": 2.024,
+        "horizontal": 0.17,
+        "alignment": 0.9871
+      },
+      {
+        "id": "bike_chime",
+        "generation": 1,
+        "label": "Bike bell",
+        "verbs": [
+          "silence_pad",
+          "fade_pad",
+          "queue_pad"
+        ],
+        "names": [
+          "bike bell",
+          "车铃声",
+          "bicycle bell",
+          "单车铃",
+          "bike chime",
+          "自行车铃声",
+          "cycle bell",
+          "自行车铃"
+        ],
+        "tags": [
+          "bells",
+          "chime",
+          "bike"
+        ],
+        "distance": 4.346,
+        "player_distance": 6.14,
+        "horizontal": -4.0,
+        "alignment": 0.3911
+      },
+      {
+        "id": "roof_rain",
+        "generation": 1,
+        "label": "Rain on tin",
+        "verbs": [
+          "silence_pad",
+          "loop_pad",
+          "fade_pad",
+          "queue_pad"
+        ],
+        "names": [
+          "rain on tin",
+          "铁皮雨声",
+          "roof rain",
+          "屋顶雨声",
+          "rain on the roof",
+          "雨打铁皮",
+          "rain on the tin roof",
+          "雨打屋檐"
+        ],
+        "tags": [
+          "rain",
+          "roof"
+        ],
+        "distance": 3.512,
+        "player_distance": 4.713,
+        "horizontal": -1.65,
+        "alignment": 0.8827
+      },
+      {
+        "id": "window_rain",
+        "generation": 1,
+        "label": "Window rain",
+        "verbs": [
+          "silence_pad",
+          "loop_pad",
+          "fade_pad"
+        ],
+        "names": [
+          "window rain",
+          "窗边雨声",
+          "rain on glass",
+          "玻璃雨声",
+          "rain on the window",
+          "雨打玻璃",
+          "glass rain",
+          "窗上雨声"
+        ],
+        "tags": [
+          "rain",
+          "window"
+        ],
+        "distance": 4.429,
+        "player_distance": 2.9,
+        "horizontal": 3.9,
+        "alignment": 0.4741
+      },
+      {
+        "id": "dock_gulls",
+        "generation": 1,
+        "label": "Gulls",
+        "verbs": [
+          "loop_pad",
+          "fade_pad",
+          "queue_pad"
+        ],
+        "names": [
+          "gulls",
+          "海鸥声",
+          "seagulls",
+          "海鸥叫",
+          "gull calls",
+          "鸥鸣"
+        ],
+        "tags": [
+          "birds",
+          "gull"
+        ],
+        "distance": 4.863,
+        "player_distance": 5.346,
+        "horizontal": -0.35,
+        "alignment": 0.9974
+      },
+      {
+        "id": "bazaar",
+        "generation": 1,
+        "label": "Market chatter",
+        "verbs": [
+          "silence_pad",
+          "fade_pad",
+          "queue_pad"
+        ],
+        "names": [
+          "market chatter",
+          "早市人声",
+          "market noise",
+          "集市声",
+          "crowd murmur",
+          "人群嘈杂声",
+          "market crowd",
+          "市集人声"
+        ],
+        "tags": [
+          "crowd",
+          "market"
+        ],
+        "distance": 1.812,
+        "player_distance": 0.901,
+        "horizontal": 1.6,
+        "alignment": 0.4692
+      }
+    ]
+  },
+  {
+    "id": "eelgrass_cove",
+    "actor": "tide_partner",
+    "addresses": [
+      "小潮",
+      "Ripple"
+    ],
+    "verbs": {
+      "offer_food": [
+        "feed",
+        "喂食",
+        "give food to",
+        "喂一下",
+        "give a snack to",
+        "投喂",
+        "serve food to",
+        "喂点吃的",
+        "feed a snack to",
+        "喂一喂",
+        "give a treat to",
+        "喂"
+      ],
+      "take_photo": [
+        "photograph",
+        "拍照",
+        "take a picture of",
+        "拍张照",
+        "snap",
+        "拍一张",
+        "take a photo of",
+        "留影",
+        "get a picture of",
+        "拍个照",
+        "get a shot of",
+        "拍下来",
+        "snap a photo of",
+        "照一张"
+      ],
+      "measure_length": [
+        "measure",
+        "量体长",
+        "check the length",
+        "量一下",
+        "take a measurement",
+        "量一量",
+        "measure the length",
+        "测量",
+        "get a length on",
+        "量个身长",
+        "get a measurement of",
+        "量量"
+      ],
+      "log_sighting": [
+        "log",
+        "登记",
+        "record a sighting",
+        "记一笔",
+        "add to the log",
+        "做记录",
+        "enter in the log",
+        "记到观察簿",
+        "log a sighting",
+        "记进观察簿",
+        "register",
+        "记下"
+      ]
+    },
+    "items": [
+      {
+        "id": "dotted_ray",
+        "generation": 1,
+        "label": "Spotted ray",
+        "verbs": [
+          "offer_food",
+          "take_photo",
+          "measure_length",
+          "log_sighting"
+        ],
+        "names": [
+          "spotted ray",
+          "斑点鳐",
+          "dotty ray",
+          "点点鳐",
+          "polka-dot ray",
+          "花点鳐"
+        ],
+        "tags": [
+          "ray",
+          "spotted"
+        ],
+        "distance": 4.828,
+        "player_distance": 6.382,
+        "horizontal": 4.1,
+        "alignment": 0.5281
+      },
+      {
+        "id": "banded_ray",
+        "generation": 1,
+        "label": "Striped ray",
+        "verbs": [
+          "offer_food",
+          "take_photo",
+          "log_sighting"
+        ],
+        "names": [
+          "striped ray",
+          "条纹鳐",
+          "stripey ray",
+          "条条鳐",
+          "banded ray",
+          "横纹鳐"
+        ],
+        "tags": [
+          "ray",
+          "striped"
+        ],
+        "distance": 0.87,
+        "player_distance": 1.51,
+        "horizontal": -0.44,
+        "alignment": 0.8625
+      },
+      {
+        "id": "gold_pony",
+        "generation": 1,
+        "label": "Gold seahorse",
+        "verbs": [
+          "offer_food",
+          "take_photo",
+          "measure_length"
+        ],
+        "names": [
+          "gold seahorse",
+          "金海马",
+          "yellow seahorse",
+          "黄海马",
+          "golden seahorse",
+          "金色海马"
+        ],
+        "tags": [
+          "seahorse",
+          "gold"
+        ],
+        "distance": 2.11,
+        "player_distance": 1.101,
+        "horizontal": -1.8,
+        "alignment": 0.5215
+      },
+      {
+        "id": "rose_pony",
+        "generation": 1,
+        "label": "Pink seahorse",
+        "verbs": [
+          "take_photo",
+          "measure_length",
+          "log_sighting"
+        ],
+        "names": [
+          "pink seahorse",
+          "粉海马",
+          "rose seahorse",
+          "玫红海马",
+          "rosy seahorse",
+          "粉色海马"
+        ],
+        "tags": [
+          "seahorse",
+          "pink"
+        ],
+        "distance": 3.108,
+        "player_distance": 4.177,
+        "horizontal": 1.35,
+        "alignment": 0.9008
+      },
+      {
+        "id": "moon_jelly",
+        "generation": 1,
+        "label": "Moon jelly",
+        "verbs": [
+          "take_photo",
+          "log_sighting"
+        ],
+        "names": [
+          "moon jelly",
+          "月亮水母",
+          "moon jellyfish",
+          "海月水母",
+          "jellyfish",
+          "水母"
+        ],
+        "tags": [
+          "jelly",
+          "moon"
+        ],
+        "distance": 5.451,
+        "player_distance": 5.7,
+        "horizontal": -0.08,
+        "alignment": 0.9999
+      },
+      {
+        "id": "green_turtle",
+        "generation": 1,
+        "label": "Green turtle",
+        "verbs": [
+          "offer_food",
+          "measure_length",
+          "log_sighting"
+        ],
+        "names": [
+          "green turtle",
+          "绿海龟",
+          "sea turtle",
+          "海龟",
+          "turtle",
+          "小海龟"
+        ],
+        "tags": [
+          "turtle",
+          "green"
+        ],
+        "distance": 4.169,
+        "player_distance": 2.64,
+        "horizontal": -3.85,
+        "alignment": 0.3838
+      }
+    ]
+  },
+  {
+    "id": "cloudpost_depot",
+    "actor": "mail_partner",
+    "addresses": [
+      "小邮",
+      "Pip"
+    ],
+    "verbs": {
+      "seal_mail": [
+        "seal",
+        "封口",
+        "seal up",
+        "封上",
+        "close up",
+        "封好",
+        "seal shut",
+        "封住",
+        "close the flap",
+        "粘好",
+        "seal the flap",
+        "封一下"
+      ],
+      "weigh_mail": [
+        "weigh",
+        "称重",
+        "put on the scale",
+        "过秤",
+        "check the weight",
+        "称一下",
+        "get the weight",
+        "称一称",
+        "put on the scales",
+        "称称",
+        "weigh in",
+        "上秤"
+      ],
+      "mark_express": [
+        "mark as express",
+        "加急",
+        "send express",
+        "标加急",
+        "express delivery",
+        "走快件",
+        "make express",
+        "改成快件",
+        "mark express",
+        "走加急",
+        "express",
+        "标成急件"
+      ],
+      "bag_mail": [
+        "bag",
+        "装袋",
+        "put in the mailbag",
+        "装进邮袋",
+        "bag up",
+        "入袋",
+        "drop in the sack",
+        "放进邮袋",
+        "into the mailbag",
+        "进袋",
+        "into the sack",
+        "收进邮袋",
+        "in the mailbag",
+        "进邮袋"
+      ]
+    },
+    "items": [
+      {
+        "id": "plum_parcel",
+        "generation": 1,
+        "label": "Purple box",
+        "verbs": [
+          "seal_mail",
+          "weigh_mail",
+          "mark_express"
+        ],
+        "names": [
+          "purple box",
+          "紫盒子",
+          "purple parcel",
+          "紫包裹",
+          "violet box",
+          "紫色盒子",
+          "plum box",
+          "紫盒"
+        ],
+        "tags": [
+          "box",
+          "parcel",
+          "purple"
+        ],
+        "distance": 2.442,
+        "player_distance": 0.955,
+        "horizontal": 2.25,
+        "alignment": 0.389
+      },
+      {
+        "id": "lime_parcel",
+        "generation": 1,
+        "label": "Green box",
+        "verbs": [
+          "seal_mail",
+          "weigh_mail",
+          "bag_mail"
+        ],
+        "names": [
+          "green box",
+          "绿盒子",
+          "green parcel",
+          "绿包裹",
+          "lime box",
+          "绿色盒子",
+          "lime parcel",
+          "绿盒"
+        ],
+        "tags": [
+          "box",
+          "parcel",
+          "green"
+        ],
+        "distance": 4.808,
+        "player_distance": 6.509,
+        "horizontal": -3.4,
+        "alignment": 0.7071
+      },
+      {
+        "id": "bee_envelope",
+        "generation": 1,
+        "label": "Bee envelope",
+        "verbs": [
+          "seal_mail",
+          "mark_express",
+          "bag_mail"
+        ],
+        "names": [
+          "bee envelope",
+          "蜜蜂信封",
+          "bee letter",
+          "蜜蜂信",
+          "honeybee envelope",
+          "小蜜蜂信封"
+        ],
+        "tags": [
+          "envelope",
+          "letter",
+          "bee"
+        ],
+        "distance": 5.864,
+        "player_distance": 5.836,
+        "horizontal": 1.15,
+        "alignment": 0.9806
+      },
+      {
+        "id": "kite_envelope",
+        "generation": 1,
+        "label": "Kite envelope",
+        "verbs": [
+          "seal_mail",
+          "weigh_mail",
+          "mark_express",
+          "bag_mail"
+        ],
+        "names": [
+          "kite envelope",
+          "风筝信封",
+          "kite letter",
+          "风筝信",
+          "kite mail",
+          "纸鸢信封"
+        ],
+        "tags": [
+          "envelope",
+          "letter",
+          "kite"
+        ],
+        "distance": 0.766,
+        "player_distance": 2.515,
+        "horizontal": -0.26,
+        "alignment": 0.9406
+      },
+      {
+        "id": "map_tube",
+        "generation": 1,
+        "label": "Map tube",
+        "verbs": [
+          "seal_mail",
+          "weigh_mail",
+          "mark_express"
+        ],
+        "names": [
+          "map tube",
+          "地图筒",
+          "cardboard tube",
+          "纸筒",
+          "mailing tube",
+          "长筒"
+        ],
+        "tags": [
+          "tube",
+          "map"
+        ],
+        "distance": 4.475,
+        "player_distance": 2.524,
+        "horizontal": 4.25,
+        "alignment": 0.3129
+      },
+      {
+        "id": "coast_card",
+        "generation": 1,
+        "label": "Coast postcard",
+        "verbs": [
+          "mark_express",
+          "bag_mail"
+        ],
+        "names": [
+          "coast postcard",
+          "海岸明信片",
+          "beach card",
+          "海边明信片",
+          "postcard",
+          "明信片"
+        ],
+        "tags": [
+          "card",
+          "coast"
+        ],
+        "distance": 2.603,
+        "player_distance": 4.291,
+        "horizontal": -1.63,
+        "alignment": 0.7797
+      }
+    ]
+  }
+]
