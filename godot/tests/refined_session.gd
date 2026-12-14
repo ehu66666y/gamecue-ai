@@ -5,7 +5,8 @@ const Session := preload("res://demo/refined_session.gd")
 const DT := 1.0 / 60.0
 
 var room := World.new()
-var session := Session.new()
+const Responsive := preload("res://demo/responsive_session.gd")
+var session: Session = Responsive.new() if "--responsive" in OS.get_cmdline_user_args() else Session.new()
 var checks := 0
 var failures := 0
 
@@ -224,6 +225,84 @@ func _boundaries() -> void:
 	check(not session.can_confirm(),"hard stop beats an unmarked change")
 
 
+func _responsive(host: Responsive) -> void:
+	for line in ["不要改成蓝的","我不想换成红的","我够得着哪把？","我够得着吗？","他说过，我要蓝的","She said, I'll take the red one","I once owned a blue umbrella","My cousin lent me a red umbrella","Can I reach the easiest one?","Don't switch to blue","假如我说拿红伞呢？"]:
+		_reset()
+		await _choose()
+		await host.ask(line)
+		check(not host.can_confirm() and host.review == "", "preserve scope "+line)
+		_still(2, "no hidden interaction")
+	for line in ["我以前借过了，不用了", "I had one, I don't need it.", "不用了，别再跑一趟", "Never mind the easiest one."]:
+		_reset()
+		await _choose()
+		await host.ask("red")
+		_preview("cabin.red", "original proposal")
+		await host.ask(line)
+		check(not host.can_confirm() and room.current.get("state") == "cancelled", "revoke old preview "+line)
+		_press_confirm()
+		_still(20, "retracted proposal")
+	_reset()
+	await _choose()
+	await host.ask("不要红的，改成蓝的")
+	_preview("cabin.blue", "replace a rejected target")
+	host.invalidate_reviews()
+	check(host.can_confirm(), "model invalidation leaves an explicit choice alone")
+	_reset()
+	await _choose()
+	var scope := host._context(true)
+	var planner := host.planner
+	var text := "Easiest to reach"
+	var options := {"budget_us":200000, "experts":true, "cache":true}
+	var t := planner.decide(text, scope, options)
+	check(t.decision == "review" and not t.requires_confirmation, "indirect always needs evidence")
+	var accepted := [{"expert":"encoder","target":t.target,"score":0.9,"us":0}]
+	var calibration := {"encoder":0.7}
+	var changed := scope.duplicate(true)
+	changed.targets.front().generation += 1
+	check(planner.finish(t.ticket, changed, accepted, calibration).reason == "stale", "live generation vetoes old evidence")
+	var old: int = t.ticket
+	t = planner.decide(text, scope, options)
+	check(t.ticket != old and planner.finish(old, scope, accepted, calibration).is_empty(), "fresh request identity")
+	check(planner.finish(t.ticket, scope, accepted, calibration).reason == "consensus", "current evidence")
+	check(planner.finish(t.ticket, scope, accepted, calibration).is_empty(), "one shot")
+	options.experts = false
+	check(planner.decide(text, scope, options).decision == "clarify", "disabled even after reuse")
+	options.experts = true
+	options.budget_us = 0
+	check(planner.decide(text, scope, options).decision == "clarify", "no budget even after reuse")
+	await host.ask(text)
+	check(not host.can_confirm() and host.source == "clarify", "model absent")
+	host._warming_anchors = true
+	host.warming = true
+	host.invalidate_reviews()
+	check(not host.warming and not host._warming_anchors, "invalidating during warmup releases the wait")
+	# Simulate delivery of a trusted vote after the gate, with no native service.
+	var cache := host.evidence
+	cache.bind_model("fixture")
+	var key := cache._fingerprint(text, t.target, "p", ["a","b"], "intent", false)
+	check(key != "" and key != cache._fingerprint(text, t.target, "v2", ["a","b"], "intent", false), "prompt-scoped cache")
+	cache._delivered = {"key":key,"ticket":t.ticket,"votes":accepted,"calibration":calibration}
+	cache.accept({"reason":"stale","ticket":t.ticket})
+	check(cache._entries.is_empty(), "stale votes rejected")
+	cache._delivered = {"key":key,"ticket":t.ticket,"votes":accepted,"calibration":calibration}
+	cache.accept({"reason":"consensus","decision":"propose","requires_confirmation":true,"ticket":t.ticket,"target":t.target})
+	check(cache.begin(812,text,t.target,"p",["a","b"],"intent",100000,false) and cache.immediate(), "instant evidence delivery")
+	var record := cache.poll()
+	check(record.ticket==812 and record.votes[0].us==0 and not cache.immediate(), "no copied latency or ticket")
+	check(cache.begin(813,text,t.target,"p",["a","b"],"intent",100000,false), "second evidence delivery")
+	cache.cancel()
+	check(cache.poll().is_empty(), "cancel pending hit")
+	room.objects[t.target].generation += 1
+	check(key != cache._fingerprint(text,t.target,"p",["a","b"],"intent",false), "object replacement prevents replay")
+	room.objects[t.target].generation -= 1
+	cache._entries[key].expires = 0
+	check(not cache.begin(814,text,t.target,"p",["a","b"],"intent",100000,false) and cache._entries.is_empty(), "expired entry evicted without native provider")
+	cache.bind_model("other")
+	check(key != cache._fingerprint(text,t.target,"p",["a","b"],"intent",false), "provider replacement")
+	host.setup(room)
+	check(cache._entries.is_empty(), "room reset drops cache")
+
+
 func _run() -> void:
 	root.add_child(room)
 	await physics_frame
@@ -233,6 +312,8 @@ func _run() -> void:
 	await _conversation()
 	await _live_authority()
 	await _scene_changes()
+	if session is Responsive:
+		await _responsive(session)
 	session.close()
 	room.queue_free()
 	await process_frame

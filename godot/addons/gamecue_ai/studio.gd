@@ -1,7 +1,7 @@
 @tool
 extends VBoxContainer
 ## Editor-only intent inspector. It never connects to a game autoload or grants a receipt.
-const Adaptive := preload("res://addons/gamecue_ai/refined.gd")
+const Adaptive := preload("res://addons/gamecue_ai/turn_guard.gd")
 const LIMIT := 65536
 const EXAMPLES := ["Red, wait, switch to blue", "红的好了，啊等等，换成蓝的"]
 const ROUTES := ["propose", "cancel", "clarify", "aside", "ignore", "review", "defer"]

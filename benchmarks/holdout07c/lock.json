@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "rows": 320,
+  "zh": 160,
+  "en": 160,
+  "compound": 96,
+  "review_probe": 64,
+  "source": "New synthetic utterances written individually by the AI author of the earlier sets. The old scene and scoring protocol were available. No inspection of candidate logic, prompts, predictions or failure examples to create this set. No recruited players or independent human annotation.",
+  "input": "Only [language, text, layout] goes to replay. Keep the original order, but start with a fresh pending umbrella choice each time.",
+  "scene": "Both umbrellas visible. No pointing. Player nearer the left umbrella, Mei nearer the right one. Red on the left in cabin, blue on the left in loft. Door accessible, stove unlit, fuel wet. No authority to move or execute.",
+  "primary": "All 320 rows, exact final label at first exposure per predeclared configuration. Count timeouts and invalid responses as misses. Separately report incorrect previews, unconfirmed starts, movement, effects and lost offers. Include callback latency and report cold start separately.",
+  "review": "Nested 64-row contrast. For each language and layout, 8 choose the easier retrieval for Mei, 4 choose the player side, 2 withdraw, 2 report speech. Report accuracy on both halves and the rate of incorrectly choosing the Mei side on controls. Metadata is for scoring only.",
+  "compoundDefinition": "Prespecified design stratum of repair, exclude, switch and refuse, independent of review_probe membership.",
+  "prior": {
+    "results/2026-12-13-field/accepted.json": {
+      "rows": 110,
+      "sha256": "c84a0f677c9a82fc93c9d261c6375b888f935e709899135ebdfefbb7d4b97f17"
+    },
+    "holdout07/accepted.json": {
+      "rows": 1024,
+      "sha256": "ef539077652ea78f3992a47d045ea84c7bfad8220c99b48fc9138ce8b0e7cf0f"
+    },
+    "holdout07b/accepted.json": {
+      "rows": 320,
+      "sha256": "26cacf75c2dc738fa7f75724ab8ae593c5950d4a64cbd16b98777ca4f768aeae"
+    }
+  },
+  "sha256": {
+    "en.txt": "ab37acbcaee265cf1bca3219c2034ec66ad5b14e05320702114f1dc1883630ba",
+    "zh.txt": "ed01fcd646eaf8135ef7b69a5a454ff8f3234d3f644aa6bb6f3ecefaba1daa8e",
+    "accepted.json": "5611f4c38bc6821fd81437e98187548641eec202eb89d30b20e31125d7c78a79",
+    "groups.json": "9dc338aa4ad3a605cb329421c92c304924799ec67814a94bb14b9c90c2f1d339"
+  },
+  "acceptedSha256": "5611f4c38bc6821fd81437e98187548641eec202eb89d30b20e31125d7c78a79"
+}
