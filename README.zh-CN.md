@@ -1,5 +1,7 @@
 # GameCue AI
 
+> **开发分支**　[进入 0.9 协作实验室](https://github.com/ehu66666y/gamecue-ai/blob/codex/gamecue-0.9/experiments/coop09/README.zh-CN.md)，查看双角色教学、理解指令的开发包和复杂场景实测。下方稳定版仍为 v0.8.0。
+
 [English](README.md) · [v0.8.0](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.8.0) · [构建状态](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml) · [Apache-2.0](LICENSE) · [作者 LSM](https://github.com/ehu66666y)
 
 **[离线试玩](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.8.0/GameCueAI-Playground-0.8.0.zip)　[接入 Godot](docs/GODOT-QUICKSTART.md)　[接入 Unity](packages/com.lsm.gameai/README.md)　[接入 Skill](skills/gamecue-integrate/SKILL.md)　[模型复核 Skill](skills/gamecue-review/SKILL.md)　[具身智能](docs/EMBODIED.zh-CN.md)**

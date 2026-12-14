@@ -117,6 +117,16 @@ jobs:
       - run: python benchmarks/run_locked.py --check
       - run: python benchmarks/render.py --check
       - run: python benchmarks/compare.py --check
+      - name: Recheck cooperation simulations with .NET and saved scheduling studies
+        run: python -I -B -S experiments/coop09/check.py
+      - name: Reproduce reader evidence and report unmet qualification criteria
+        run: python -I -B -S experiments/coop09/verify_reader.py
+      - name: Verify the dense-view replay and its first-six control
+        run: python -I -B -S experiments/coop09/density/compare.py --check
+      - name: Verify the competing-item and twin replay
+        run: python -I -B -S experiments/coop09/density/rivals.py --check
+      - name: Recompute the bilingual tool-scope charts
+        run: python -I -B -S experiments/coop09/density/chart.py --check
       - run: python scripts/package_press.py
       - run: python scripts/package.py
       - run: python tests/package_release.py

@@ -1,6 +1,8 @@
 # GameCue AI
 
-[简体中文](README.zh-CN.md) · [v0.8.0](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.8.0) · [![Build and verify](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml) · [Apache-2.0](LICENSE) · [LSM](https://github.com/ehu66666y)
+> **Development branch** · [Open the 0.9 cooperation lab](https://github.com/ehu66666y/gamecue-ai/tree/codex/gamecue-0.9/experiments/coop09) for a two-agent lesson, a reader kit and scale tests. The stable release below remains v0.8.0.
+
+[简体中文](README.zh-CN.md) · [v0.8.0](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.8.0) · [![Build and verify](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml/badge.svg?branch=codex%2Fgamecue-0.9)](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml) · [Apache-2.0](LICENSE) · [LSM](https://github.com/ehu66666y)
 
 **[Play offline](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.8.0/GameCueAI-Playground-0.8.0.zip) · [Godot](docs/GODOT-QUICKSTART.md) · [Unity](packages/com.lsm.gameai/README.md) · [Integration Skill](skills/gamecue-integrate/SKILL.md) · [Model review Skill](skills/gamecue-review/SKILL.md) · [Embodied AI](docs/EMBODIED.md)**
 
