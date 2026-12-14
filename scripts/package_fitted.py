@@ -32,9 +32,14 @@ PLAY = "Play - 开始游戏.txt"
 CUEPACK_FILES = ("rain.cuepack", "cabin.json", "ferry.json", "example-encoder.json",
                  "source/manifest.json", "source/vocabulary.json", "source/reactions.json",
                  "source/checks.json", "source/clips.json", "source/head.json")
-MARKET_GUIDE = """在左上角打开「雨夜小屋」菜单，可回忆刚发生的事、按 F6 保存小屋或按 F9 读档。
+MARKET_GUIDE = """这些小场景只用于教学。实际项目需用自己的地图、用语、权限和设备重新测量。
+从小屋点「去雨亭」。按 W 掀帘，P 预览，C 确认，Esc 取消。这里用视线和规则判断，不调用模型。
+在左上角打开「雨夜小屋」菜单，可回忆刚发生的事、按 F6 保存小屋或按 F9 读档。
 选择「百人避雨」，按空格让雨落下。左键敲铃，右键让一人停下，Tab 切换事件分发方式，Home 回屋。
 
+These small scenes are teaching examples. Test your own maps, language, permissions and devices.
+From the house, choose Rain Shelter. Press W to lift the blind, P to preview, C to confirm and
+Esc to cancel. This exercise relies on sight and game rules alone.
 Open the Rain House menu at the top left to recall the last event, save (F6) or load (F9).
 Choose Crowd in the rain. Press Space for rain, left-click to ring the bell and right-click to stop
 one person. Tab changes how events are delivered. Home returns to the cabin."""

@@ -141,7 +141,11 @@ def replay(root, scene, good, invalid):
             continue
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(godot / name, target)
-        modules.update(re.findall(r'res://((?:demo|addons/gamecue_ai)/[a-zA-Z0-9_]+\.gd)"', target.read_text("utf8")))
+        # A preloaded child scene must exist at parse time, even if the user
+        # never opens that room. Navigation links alone don't need staging.
+        source = target.read_text("utf8")
+        modules.update(re.findall(r'preload\(\s*"res://(demo/[a-zA-Z0-9_]+\.tscn)"\s*\)', source))
+        modules.update(re.findall(r'res://((?:demo|addons/gamecue_ai)/[a-zA-Z0-9_]+\.gd)"', source))
     (project / "project.godot").write_text(
         f'config_version=5\n[application]\nconfig/name="Cuepack-{scene}"\nrun/main_scene="res://{boot}"\n'
         '[autoload]\nGameCueAI="*res://addons/gamecue_ai/client.gd"\n[display]\n'

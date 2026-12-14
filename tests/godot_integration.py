@@ -1,5 +1,6 @@
 """Run a real Godot 4 project against isolated local fixtures. No model or engine downloads."""
 import argparse
+import json
 import os
 from pathlib import Path
 import re
@@ -57,6 +58,18 @@ def verify(engine, project):
     alignment = run("--script", "res://tests/observation_alignment.gd", marker="GAMECUE_OBSERVATION_ALIGNMENT ")
     if not re.search(r"checks=[1-9]\d* failures=0\b", alignment):
         raise RuntimeError("Observation alignment failed: " + alignment)
+    for name, marker in (("coordination", "GAMECUE_COORDINATION checks="),
+                         ("catalog", "CATALOG_OK checks="), ("perception", "PERCEPTION_OK ")):
+        result = run("--script", f"res://tests/{name}.gd", marker=marker)
+        if not re.search(re.escape(marker) + r"[1-9]\d* failures=0\b", result):
+            raise RuntimeError(f"{name} failed: {result}")
+    # Simulate the full sequence at 60 physics ticks per second without
+    # sleeping through the memory-expiry and interruption windows.
+    shelter = run("--fixed-fps", "60", "--script", "res://tests/lookout.gd",
+                  "--quit-after", "5800", marker="GAMECUE_LOOKOUT ")
+    report = json.loads(shelter.split("GAMECUE_LOOKOUT ", 1)[1])
+    if not report["checks"] or report["failures"]:
+        raise RuntimeError("Rain Shelter failed: " + shelter)
     reader = run("--script", "res://tests/command_reader.gd", marker="GAMECUE_COMMAND_READER ")
     if "failures=0" not in reader:
         raise RuntimeError("Literal command reader checks failed")
@@ -135,10 +148,14 @@ def verify(engine, project):
             server.shutdown()
             worker.join(timeout=2)
     # Each standalone test constructs its own project, bindings and fixture data.
-    subprocess.run([sys.executable, "benchmarks/crowd.py", "--engine", engine, "--test"],
-                   cwd=ROOT, check=True, timeout=90, creationflags=FLAGS)
-    subprocess.run([sys.executable, "tests/cuepack.py", "--engine", engine],
-                   cwd=ROOT, check=True, timeout=150, creationflags=FLAGS)
+    for script, extra, limit in (("benchmarks/crowd.py", ["--test"], 90), ("tests/cuepack.py", [], 150)):
+        # Windows CREATE_NO_WINDOW can otherwise hide the child test report.
+        child = subprocess.run([sys.executable, script, "--engine", engine, *extra], cwd=ROOT,
+                               timeout=limit, creationflags=FLAGS, stdout=subprocess.PIPE,
+                               stderr=subprocess.STDOUT, encoding="utf8", errors="replace")
+        if child.returncode:
+            raise RuntimeError(f"{script} failed\n{child.stdout[-3000:]}")
+        print(child.stdout.strip())
     print("Godot project, standalone scene tests and authenticated bridge passed.")
 
 

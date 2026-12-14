@@ -1,13 +1,15 @@
-GameCue AI · 雨夜小屋与北湾渡口
+GameCue AI · 雨夜小屋、雨亭与北湾渡口
 作者 LSM，部分开发使用 AI 辅助。
 GameCue AI 原创部分采用 Apache-2.0 许可。许可、署名和第三方条款见 Licenses 文件夹。
 
-小屋与渡口是刻意简化的教学示例。用它们体验预览、改口和撤销。
+这些场景是刻意简化的教学示例。用它们体验预览、改口和撤销。
 真实项目还需要用自己的地图、权限、玩家用语和目标设备单独验证。
 这里的响应速度和识别结果不能代表大型关卡或真实设备。
 
 解压整个目录，双击 GameCueAI.exe。请保留同目录的 DLL 和 Licenses 文件夹。
 可用右上角按钮切换中文或英文。
+在小屋点“去雨亭”。试试让小梅辨认帘后的红伞。按 W 掀帘，P 预览，C 确认，Esc 取消。
+这个场景用游戏视线和规则演示感知，无需模型。
 在小屋试试“递给我一把伞”。点红伞，点红伞柜上锁，再点确认。试试让小梅走到门口，途中点过道放下木箱。
 试试先问“明天早上吃什么”，再说“递给我离它近的那一把”。窗边是玩家的位置。“试送柴”会在门前停下，方向键或停下按钮可中断。
 点击去渡口，可点击三个问题，也可以写下一句话，按回车和摆渡人交谈。
@@ -20,7 +22,7 @@ GameCue AI 原创部分采用 Apache-2.0 许可。许可、署名和第三方条
 
 本地模型生成的回答可能不准确。按窗口关闭按钮退出，推理工作随游戏一起结束。
 
-GameCue AI · Rain House and North Bay Ferry
+GameCue AI · Rain House, Rain Shelter and North Bay Ferry
 By LSM, developed with partial AI assistance.
 GameCue AI is licensed under Apache-2.0. See Licenses for the license, attribution
 and separate third-party terms.
@@ -31,6 +33,8 @@ do not establish accuracy or speed in a larger game or on a physical robot.
 
 Extract the whole folder and double-click GameCueAI.exe. Keep the DLLs and Licenses
 folder beside the game. Use the top-right button to switch between English and Chinese.
+From the house, choose Rain Shelter. Can Mei see the red umbrella? Press W to lift the blind,
+P to preview, C to confirm and Esc to cancel. This example uses sight and game rules alone.
 Try “Bring an umbrella”, select red, lock the case and confirm. For a moving obstacle,
 ask Mei to walk to the door, confirm, then block the aisle. Select Ferry for the earlier demo.
 While choosing an umbrella, ask about breakfast. Then say “Closest to you”. The player stands by the left window.
