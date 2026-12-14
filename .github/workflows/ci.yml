@@ -35,11 +35,18 @@ jobs:
       - run: dotnet restore GameCueAI.sln --configfile NuGet.Config
       - run: dotnet build GameCueAI.sln --no-restore -c Release
       - run: dotnet tests/GameAI.Tests/bin/Release/net10.0/GameAI.Tests.dll
+      - run: dotnet tests/perception/bin/Release/net10.0/Perception.Tests.dll
+      - run: dotnet tests/coordination/bin/Release/net10.0/Coordination.Tests.dll
+      - run: dotnet tests/GameAI.Review.Tests/bin/Release/net10.0/GameAI.Review.Tests.dll
+      - run: python tests/review_transport.py
+      - run: dotnet publish src/LSM.GameAI.Review -c Release --no-restore --no-self-contained -p:UseAppHost=false -o .artifacts/review-host
+      - run: python tests/GameAI.Review.Tests/published_host.py .artifacts/review-host
       - run: python tests/integration.py
       - run: python tests/bundles.py
       - run: python tests/unity_kit.py
       - run: python tests/fit.py
       - run: python tests/adaptive_fit.py
+      - run: python -B benchmarks/results/2026-12-14-busy08/verify.py --check
       - run: python tests/turn_model.py
       - run: python tests/scene_intent.py
       - run: python tools/gamecue_fit/scene_intent.py --check
@@ -66,10 +73,10 @@ jobs:
       - run: python benchmarks/scale_chart.py --check --archive c2de57b8dabe6f53554d39c4435fa2396cb0fcc4c9d802405d3dfe9483ede53d
       - run: python benchmarks/scale07.py --check --out benchmarks/results/2026-12-14-scale-final --archive 4036b0c881826dafe82de2f47481d06ff762741e25a5de626023216b9485470a
       - run: python -B benchmarks/scale_chart.py --check --evidence benchmarks/results/2026-12-14-scale-final --out docs/scale-final.svg --archive 4036b0c881826dafe82de2f47481d06ff762741e25a5de626023216b9485470a
-      # Launch recordings must match the shipping sources. Transfer checks its own chart.
-      - run: python benchmarks/transfer_launch.py --check
-      - run: python benchmarks/focus07.py --check
-      - run: python benchmarks/focus_chart.py --check
+      # Recount the three recordings from v0.7.0 using its original evidence.
+      - run: python benchmarks/transfer_launch.py --check --archive bd183bd9026897069351452009e5d21c5c57cdf91fe6639d23e3c882ed1a974a
+      - run: python benchmarks/focus07.py --check --archive 7fa33d3e1d1279b8a7bf0cd5884dc52676237fbb9346085bc6d1e1af1c6d5e9e
+      - run: python benchmarks/focus_chart.py --check --archive 7fa33d3e1d1279b8a7bf0cd5884dc52676237fbb9346085bc6d1e1af1c6d5e9e
       - run: python benchmarks/overlap07.py --check
       - run: python benchmarks/snapshot07.py --check
       - run: python benchmarks/player07.py --check

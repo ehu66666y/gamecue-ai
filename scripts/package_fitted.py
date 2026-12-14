@@ -218,7 +218,8 @@ def demo_config(source):
 def project_sources():
     # Only reviewed scene files. Never take plugin scripts, editor state or export secrets from a fit run.
     godot = ROOT / "godot"
-    names = {"demo/cabin.tscn", "demo/cabin.gd", "demo/cabin_art.gd", "demo/cabin_world.gd",
+    names = {"demo/lookout.tscn", "demo/lookout.gd", "demo/lookout_room.gd", "demo/lookout_art.gd",
+             "demo/cabin.tscn", "demo/cabin.gd", "demo/cabin_art.gd", "demo/cabin_world.gd",
              "demo/adaptive_session.gd", "demo/refined_session.gd", "demo/responsive_session.gd",
              "demo/scoped_session.gd", "demo/grounded_session.gd", "demo/scene_session.gd", "demo/companion_session.gd",
              "demo/room_history.gd", "data/behavior.json", "data/phrasing.json", "data/turn_model.json",
@@ -232,6 +233,8 @@ def project_sources():
                                           "turn_guard.gd", "review_cache.gd", "scope.gd",
                                           "grounded.gd", "role_signals.gd", "role_data.gd", "scene_turns.gd", "scene_data.gd",
                                           "command_language.gd", "live_commands.gd",
+                                          "perception.gd", "perception_sensor_2d.gd", "review_wire.gd",
+                                          "review_client.gd", "review_coordinator.gd", "review_plan.gd",
                                           "studio.gd", "studio_plugin.gd",
                                           "actor_journal.gd", "behavior_heads.gd", "crowd.gd", "nav_approach_3d.gd",
                                           "cuepack.gd", "cuepack_schema.gd",

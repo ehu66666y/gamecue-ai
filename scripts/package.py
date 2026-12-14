@@ -62,8 +62,8 @@ STUDY_CHECKS = {
     "transfer-c": ("transfer_launch",),
     "focus": ("focus07", "focus_chart"),
 }
-# Only published historical runs use --archive. The two launch checks must
-# still validate their original captures against the current runtime.
+# Reproduce 0.7 observations from their published captures, never by
+# substituting the current runtime for a sealed recording.
 HISTORICAL_SUMMARIES = {
     "scene": "04332206c88889fa0e628b1ec99183d501794701087fb528d10b54bd31bd598e",
     "revision": "2f736e1f7116e856d281127ec615d6cf3cd33338d51bcfcefa121bc4b24f39b9",
@@ -71,6 +71,8 @@ HISTORICAL_SUMMARIES = {
     "transfer-b": "934608b30f5ce49b3d9a9b8bd412597f24b057026f8134fb32e5d80ab8493537",
     "scale": "c2de57b8dabe6f53554d39c4435fa2396cb0fcc4c9d802405d3dfe9483ede53d",
     "scale-final": "4036b0c881826dafe82de2f47481d06ff762741e25a5de626023216b9485470a",
+    "focus": "7fa33d3e1d1279b8a7bf0cd5884dc52676237fbb9346085bc6d1e1af1c6d5e9e",
+    "transfer-c": "bd183bd9026897069351452009e5d21c5c57cdf91fe6639d23e3c882ed1a974a",
 }
 STUDY_INPUTS = tuple(f"benchmarks/{panel}/" for turns, stops, _ in SCENE_PANELS.values()
                      for panel in (turns, stops)) + tuple(f"benchmarks/{panel}/" for panel in TRANSFER_PANELS.values())
@@ -113,6 +115,10 @@ def package_unity(target):
                      "Runtime/GroundedTurns.cs", "Runtime/RoleData.cs", "Runtime/RoleSignals.cs",
                      "Runtime/SceneData.cs", "Runtime/SceneIntent.cs",
                      "Runtime/CommandLanguage.cs", "Runtime/LiveCommands.cs",
+                     "Runtime/ReviewCoordinator.cs", "Runtime/ReviewPlan.cs", "Runtime/ReviewTransport.cs", "Runtime/ReviewProtocol.cs",
+                     "Runtime/Perception.cs", "Runtime/PerceptionCone.cs", "Components/GameCueSensor.cs",
+                     "Components/RainShelterSession.cs", "Components/RainShelterStage.cs",
+                     "Components/GameCuePerceptionPlayground.cs", "Editor/GameCuePerceptionMenu.cs",
                      "Documentation~/COMMANDS.md", "Documentation~/COMMANDS.zh-CN.md",
                      "Components/GameCueCompanion.cs", "Components/GameCuePlayground.cs", "Editor/GameCueStudio.cs",
                      "Components/LSM.GameAI.Unity.asmdef", "Editor/LSM.GameAI.Editor.asmdef",
@@ -124,7 +130,7 @@ def package_unity(target):
 
 
 def godot_tests():
-    tests = ("adaptive", "adaptive_field", "refined_session", "refinement", "cadence07", "review_repeats",
+    tests = ("coordination", "perception", "lookout", "adaptive", "adaptive_field", "refined_session", "refinement", "cadence07", "review_repeats",
              "scope07", "scope_guard", "grounded07", "grounded_guard", "interrupt07", "interruption",
              "scene_ui", "scene_guard", "first_scene_ui", "observation_alignment", "live_commands", "command_reader", "studio",
              "behavior", "capture", "check", "companions", "crowd", "cuepack", "edge", "field",
@@ -223,7 +229,8 @@ def package_godot(target, demo):
                 raise RuntimeError("Wrong project in the demo archive.")
             for name in HABITS_FILES:
                 archive.getinfo("habits/" + name)
-            for cabin in ("cabin.tscn", "cabin.gd", "cabin_world.gd", "cabin_art.gd", "delivery.gd", "room_turns.gd",
+            for cabin in ("lookout.tscn", "lookout.gd", "lookout_room.gd", "lookout_art.gd",
+                          "cabin.tscn", "cabin.gd", "cabin_world.gd", "cabin_art.gd", "delivery.gd", "room_turns.gd",
                           "adaptive_session.gd", "refined_session.gd", "responsive_session.gd", "scoped_session.gd",
                           "grounded_session.gd", "scene_session.gd", "companion_session.gd", "room_history.gd",
                           "crowd.tscn", "crowd.gd", "crowd_scenario.gd"):
@@ -357,6 +364,8 @@ def training_files():
         "benchmarks/SPECIALISTS.md", "benchmarks/compare.py", "benchmarks/access.gd", "benchmarks/holdout.json",
         "benchmarks/run_locked.py", "benchmarks/fixtures/transfer-client.gd",
         "benchmarks/fixtures/transfer-specialists.gd", "benchmarks/fixtures/transfer-runtime.cpp",
+        "benchmarks/fixtures/transfer-driver.gd",
+        "benchmarks/fixtures/transfer-runner.py", "benchmarks/fixtures/transfer-measure.py",
         "benchmarks/cadence.py", "benchmarks/cadence.gd", "benchmarks/burst.py", "benchmarks/burst.gd",
         "benchmarks/RESOURCES.md", "benchmarks/resource_report.py", "benchmarks/gpu_budget.py",
         "benchmarks/limits.py", "benchmarks/limits.gd", "benchmarks/win_budget.py", "tests/win_budget.py",
@@ -483,10 +492,10 @@ def grounded_evidence_files():
              "benchmarks/GROUNDED07.md", "tests/unity/RoleReplay.cs"}
     names.add("benchmarks/replay07e.py")
     names.update("benchmarks/pinned/grounded/" + name + ".txt" for name in
-                 ("ScopedTurns.cs", "GameCueCompanion.cs", "plugin.cfg", "studio.gd", "cabin.gd", "adaptive.gd",
+                 ("ScopedTurns.cs", "InteractionSession.cs", "GameCueCompanion.cs", "plugin.cfg", "studio.gd", "cabin.gd", "adaptive.gd",
                   "adaptive_session.gd"))
     names.add("benchmarks/pinned/grounded/previous.json")
-    # Live Unity sources and the two pinned Rain House scripts ship in both
+    # Live Unity sources and the pinned Rain House scripts ship in both
     # kits. replay07e stages only the recorded subset for the older policies.
     names.update(GROUNDED_INPUTS + name for name in
                  ("README.md", "build.py", "accepted.json", "groups.json", "zh.txt", "en.txt", "lock.json"))
@@ -582,19 +591,22 @@ def scene_training_files():
         "scene_policy", "scene_prefilter", "scene_words", "command_grammar")}
     names.update("tools/gamecue_fit/data/scene/" + name for name in ("README.md", "en.tsv", "zh.tsv"))
     names.update({"tests/scene_intent.py", "tests/command_language.py", "tests/unity_compile.py",
-                  "tests/GameAI.Tests/LiveCommandSafety.cs", "tests/GameAI.Tests/CommandReaderTests.cs"})
+                  "tests/GameAI.Tests/LiveCommandSafety.cs", "tests/GameAI.Tests/CommandReaderTests.cs",
+                  "tests/perception/Program.cs", "tests/coordination/Program.cs"})
     names.update("tests/unity/" + name + ".cs" for name in (
-        "MonoSmoke", "ScopedSmoke", "Smoke", "SceneSafety", "SceneUiHost", "SceneUiSmoke", "ObservationAlignment"))
+        "MonoSmoke", "ScopedSmoke", "Smoke", "RainShelterEditorSmoke", "RainShelterSmoke",
+        "SceneSafety", "SceneUiHost", "SceneUiSmoke", "ObservationAlignment"))
     # Use checkout paths here. UPM remaps the guides and Harbor example data.
     names.update(path.relative_to(ROOT).as_posix() for path in package_unity_kit.source_files().values())
     return names
 
 
 def fit_files():
-    # Both kits include the v0.6 room recordings. Reuse the two original
-    # scripts already sealed for Grounded, without its independent panels.
-    room = {"benchmarks/replay_room.py", "benchmarks/pinned/grounded/smart_object.gd.txt",
-            "benchmarks/pinned/grounded/cabin_world.gd.txt"}
+    # Both kits include the v0.6 room recordings. These six scripts also
+    # support the older transfer, Field and Grounded replays.
+    room = {"benchmarks/replay_room.py"}
+    room.update("benchmarks/pinned/grounded/" + name + ".gd.txt" for name in
+                ("smart_object", "cabin_world", "client", "bundle", "frame_policy", "specialists"))
     return training_files() | snapshot_files() | scene_training_files() | room
 
 

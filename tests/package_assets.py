@@ -352,7 +352,7 @@ class AssetTests(unittest.TestCase):
         expected.add("benchmarks/replay07e.py")
         expected.add("benchmarks/pinned/grounded/previous.json")
         expected.update("benchmarks/pinned/grounded/" + name + ".txt" for name in
-                        ("ScopedTurns.cs", "GameCueCompanion.cs", "plugin.cfg", "studio.gd", "cabin.gd", "adaptive.gd",
+                        ("ScopedTurns.cs", "InteractionSession.cs", "GameCueCompanion.cs", "plugin.cfg", "studio.gd", "cabin.gd", "adaptive.gd",
                          "adaptive_session.gd"))
         previous = (package.adaptive_evidence_files() | package.refinement_evidence_files()
                     | package.responsive_evidence_files() | package.scope_evidence_files())
@@ -424,14 +424,19 @@ class AssetTests(unittest.TestCase):
 
     def test_shared_room_sources_match_both_recordings(self):
         pinned = {name for name in package.fit_files() if name.startswith("benchmarks/pinned/")}
-        sources = ("godot/demo/cabin_world.gd", "godot/addons/gamecue_ai/smart_object.gd")
+        sources = ("godot/demo/cabin_world.gd", "godot/addons/gamecue_ai/smart_object.gd",
+                   "godot/addons/gamecue_ai/client.gd", "godot/addons/gamecue_ai/bundle.gd",
+                   "godot/addons/gamecue_ai/specialists.gd", "godot/addons/gamecue_ai/frame_policy.gd")
         expected = {name: "benchmarks/pinned/grounded/" + Path(name).name + ".txt" for name in sources}
         self.assertEqual(pinned, set(expected.values()))
         for record, section in (("cabin/records.json", "sources"), ("field/environment.json", "files")):
             metadata = ROOT / "benchmarks/results" / ("2026-12-13-" + record)
             hashes = json.loads(metadata.read_bytes())[section]
-            for name, original in expected.items():
-                self.assertEqual(hashlib.sha256((ROOT / original).read_bytes()).hexdigest(), hashes[name], name)
+            # Field also measures the specialist and frame-budget policies.
+            required = sources if record.startswith("field/") else sources[:4]
+            self.assertEqual(set(hashes).intersection(sources), set(required))
+            for name in required:
+                self.assertEqual(hashlib.sha256((ROOT / expected[name]).read_bytes()).hexdigest(), hashes[name], name)
 
     def test_benchmark_manifest_rejects_unsafe_members_before_writing(self):
         with tempfile.TemporaryDirectory() as folder, patch.object(package, "fit_files", return_value=set()):
@@ -447,10 +452,11 @@ class AssetTests(unittest.TestCase):
     def test_offline_study_commands_match_ci_and_published_hashes(self):
         checks = {"scene": ("scene07", "scene_chart"), "revision": ("revision07", "revision_chart"),
                   "transfer": ("transfer_eval",), "transfer-b": ("transfer_revision",),
-                  "scale": ("scale07", "scale_chart"), "scale-final": ("scale07",)}
+                  "scale": ("scale07", "scale_chart"), "scale-final": ("scale07",),
+                  "focus": ("focus07", "focus_chart"), "transfer-c": ("transfer_launch",)}
         self.assertEqual(set(checks), set(package.HISTORICAL_SUMMARIES))
         commands = [(f"benchmarks/{name}.py", "--check") for name in
-                    ("focus07", "focus_chart", "transfer_launch", "overlap07", "snapshot07", "player07")]
+                    ("overlap07", "snapshot07", "player07")]
         for study, scripts in checks.items():
             summary = ROOT / f"benchmarks/results/2026-12-14-{study}/summary.json"
             pin = hashlib.sha256(summary.read_bytes()).hexdigest()

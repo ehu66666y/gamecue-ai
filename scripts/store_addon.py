@@ -12,6 +12,7 @@ SCENE = "examples/first_scene/first_scene.tscn"
 SCRIPTS = (
     "adaptive", "adaptive_review", "refined", "turn_model", "turn_guard", "review_cache", "scope",
     "grounded", "role_signals", "role_data", "scene_turns", "scene_data", "command_language", "live_commands",
+    "perception", "perception_sensor_2d", "review_client", "review_wire", "review_coordinator", "review_plan",
     "studio", "studio_plugin", "actor_journal",
     "affordances", "approach", "behavior_heads", "bundle", "client", "control_access",
     "control_checks", "crowd", "cuepack", "cuepack_schema", "frame_policy", "interaction", "local_reader",
