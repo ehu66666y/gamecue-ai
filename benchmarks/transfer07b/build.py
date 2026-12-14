@@ -1,0 +1,208 @@
+"""Transfer 0.7 B data audit. No generator, engine imports, scoring, or writes."""
+
+import argparse
+from collections import Counter
+from hashlib import sha256
+import json
+from math import isfinite
+from pathlib import Path
+import re
+import sys
+from unicodedata import normalize
+
+
+HERE = Path(__file__).resolve().parent
+WORLD_HASH = "0dc41489c1590b81e514ca597e64248282e59c560479ae289629c9f06a85f71e"
+CASE_HASH = "b971e3c3ff10b0bd30699496d55d21b73fd4b5d667f434bd90d037b1fe987e77"
+ID = re.compile(r"[a-z][a-z0-9_]{1,31}")
+HAN = re.compile(r"[\u3400-\u9fff]")
+LATIN = re.compile("[A-Za-z]")
+LANGUAGES = ("zh", "en")
+# Each quota applies separately to every (world, language) cell.
+# Values are (route, count, count with an active offer).
+GROUPS = {
+    "named": ("preview", 8, 0),
+    "offered": ("preview", 3, 3),
+    "spatial": ("preview", 4, 2),
+    "repair": ("preview", 3, 2),
+    "cancel": ("cancel", 4, 4),
+    "report": ("none", 4, 2),
+    "ambiguous": ("clarify", 3, 2),
+    "aside": ("none", 3, 1),
+}
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def unique_keys(pairs):
+    result = {}
+    for key, value in pairs:
+        require(key not in result, "duplicate JSON key")
+        result[key] = value
+    return result
+
+
+def decode(data):
+    return json.loads(data.decode("utf-8"), object_pairs_hook=unique_keys)
+
+
+def compact(value):
+    """Ignore case, spaces, punctuation and compatibility variants."""
+    return "".join(c for c in normalize("NFKC", value).casefold() if c.isalnum())
+
+
+def line(value, limit=48):
+    return (isinstance(value, str) and 1 <= len(value) <= limit
+            and value == value.strip() and value.isprintable()
+            and not any(token in value for token in ("  ", "<", ">")))
+
+
+def bilingual(values, where):
+    require(isinstance(values, list) and 2 <= len(values) <= 16, where)
+    require(all(line(x) for x in values), where)
+    require(len({x.casefold() for x in values}) == len(values), where)
+    require(any(HAN.search(x) for x in values) and any(LATIN.search(x) for x in values), where)
+
+
+def audit_worlds(data):
+    require(isinstance(data, list) and len(data) == 4, "world count")
+    ids = set()
+    index = {}
+    item_fields = {"id", "generation", "label", "verbs", "names", "tags",
+                   "distance", "player_distance", "horizontal", "alignment"}
+
+    def register(value, where):
+        require(isinstance(value, str) and ID.fullmatch(value) and value not in ids, where)
+        ids.add(value)
+
+    for number, world in enumerate(data, 1):
+        at = f"world {number}"
+        require(isinstance(world, dict) and set(world) == {
+            "id", "actor", "addresses", "verbs", "items"}, at + " fields")
+        register(world["id"], at + " id")
+        register(world["actor"], at + " actor")
+        addresses = world["addresses"]
+        bilingual(addresses, at + " addresses")
+        require(len(addresses) == 2 and HAN.search(addresses[0]) and LATIN.search(addresses[1]),
+                at + " address order")
+        verbs = world["verbs"]
+        require(isinstance(verbs, dict) and 3 <= len(verbs) <= 5, at + " verb count")
+        for key, aliases in verbs.items():
+            register(key, at + " verb id")
+            bilingual(aliases, at + " verb aliases")
+            require(LATIN.search(aliases[0]) and HAN.search(aliases[1]), at + " verb order")
+
+        objects = world["items"]
+        require(isinstance(objects, list) and 4 <= len(objects) <= 7, at + " item count")
+        items = {}
+        eligible = Counter()
+        positions = {key: set() for key in ("distance", "player_distance", "horizontal")}
+        for ordinal, item in enumerate(objects, 1):
+            here = f"{at}, item {ordinal}"
+            require(isinstance(item, dict) and set(item) == item_fields, here + " fields")
+            register(item["id"], here + " id")
+            require(type(item["generation"]) is int and item["generation"] == 1, here + " generation")
+            require(line(item["label"]), here + " label")
+            bilingual(item["names"], here + " names")
+            for key in ("verbs", "tags"):
+                values = item[key]
+                require(isinstance(values, list) and values
+                        and all(isinstance(x, str) and ID.fullmatch(x) for x in values)
+                        and len(set(values)) == len(values), here + " " + key)
+            require(set(item["verbs"]) <= verbs.keys(), here + " unknown action")
+            eligible.update(item["verbs"])
+            for key in (*positions, "alignment"):
+                value = item[key]
+                require(type(value) in (int, float) and isfinite(value), here + " numeric field")
+                if key == "alignment":
+                    require(-1 <= value <= 1, here + " alignment")
+                else:
+                    require(key == "horizontal" or value >= 0, here + " distance")
+                    require(value not in positions[key], here + " tied position")
+                    positions[key].add(value)
+            items[item["id"]] = item
+        require(eligible.keys() == verbs.keys() and max(eligible.values()) >= 3
+                and min(eligible.values()) < len(objects), at + " eligibility")
+        index[world["id"]] = (verbs, items)
+    return index
+
+
+def mentions(text, aliases, lang):
+    if lang == "zh":
+        return any(alias in text for alias in aliases)
+    return any(re.search(r"(?<![A-Za-z])" + re.escape(alias) + r"(?![A-Za-z])",
+                         text, re.IGNORECASE) for alias in aliases)
+
+
+def audit_cases(data, worlds):
+    require(isinstance(data, list) and len(data) == 256, "case count")
+    seen = set()
+    quotas, active, routes = Counter(), Counter(), Counter()
+    for number, row in enumerate(data, 1):
+        at = f"row {number}"
+        require(isinstance(row, list) and len(row) == 8 and all(isinstance(x, str) for x in row),
+                at + " shape")
+        wid, lang, text, prior, route, verb, target, group = row
+        require(wid in worlds and lang in LANGUAGES and group in GROUPS, at + " category")
+        verbs, items = worlds[wid]
+        require(line(text, 180) and bool(HAN.search(text)) == (lang == "zh"), at + " text")
+        key = compact(text)
+        require(key and key not in seen, at + " duplicate or empty")
+        seen.add(key)
+        require(route == GROUPS[group][0], at + " route")
+        require(not prior or prior in verbs, at + " unknown offer")
+        if route == "preview":
+            require(verb in verbs and target in items and verb in items[target]["verbs"],
+                    at + " invalid pair")
+            require(not prior or prior == verb, at + " offer mismatch")
+            require(prior or mentions(text, verbs[verb], lang), at + " missing action")
+            require(group == "spatial" or mentions(text, items[target]["names"], lang),
+                    at + " missing target")
+            if group == "offered":
+                require(not mentions(text, verbs[verb], lang), at + " repeated offer")
+        else:
+            require(verb == target == "", at + " unexpected pair")
+        quotas[wid, lang, group] += 1
+        active[wid, lang, group] += bool(prior)
+        routes[route] += 1
+
+    for wid in worlds:
+        for lang in LANGUAGES:
+            for group, (_, size, offers) in GROUPS.items():
+                require(quotas[wid, lang, group] == size and active[wid, lang, group] == offers,
+                        "group or offer quota")
+    return {"worlds": len(worlds), "verbs": sum(len(v) for v, _ in worlds.values()),
+            "items": sum(len(i) for _, i in worlds.values()), "cases": len(data),
+            "distinct": len(seen), "offers": sum(active.values()), "routes": dict(routes)}
+
+
+def check():
+    names = ("worlds.json", "cases.json", "README.md", "build.py")
+    raw = {name: (HERE / name).read_bytes() for name in names}
+    hashes = {name: sha256(raw[name]).hexdigest() for name in names}
+    worlds = audit_worlds(decode(raw["worlds.json"]))
+    counts = audit_cases(decode(raw["cases.json"]), worlds)
+    require(hashes["worlds.json"] == WORLD_HASH, "world seal")
+    require(hashes["cases.json"] == CASE_HASH, "case seal")
+    expected = {"version": "0.7", "sha256": hashes, "counts": counts}
+    require(decode((HERE / "lock.json").read_bytes()) == expected, "lock mismatch")
+    print(json.dumps(expected, sort_keys=True))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", required=True, help="verify frozen files")
+    parser.parse_args()
+    try:
+        check()
+    except (OSError, TypeError, KeyError, OverflowError, ValueError) as exc:
+        print(f"Audit failed: {exc}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
