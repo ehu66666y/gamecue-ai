@@ -24,6 +24,64 @@ public static class GameCueSceneUiSmoke
         return ticket;
     }
 
+#if GAMECUE_UI_HOST
+    // Only this host can advance the frame clock without running the editor.
+    static void CheckOfferDeadlines(GameCueCompanion actor)
+    {
+        foreach (TurnPolicy policy in Enum.GetValues(typeof(TurnPolicy)))
+        {
+            actor.Policy = policy;
+            actor.Prepare();
+            Time.frameCount += 300;
+            var old = Preview(actor, "Bring the red umbrella", "red");
+            var press = new ConfirmationPress();
+            press.Begin(old);
+            Time.frameCount += 300;
+            var fresh = Preview(actor, "Bring the blue umbrella", "blue");
+            Check(press.Release(fresh) == null && !old.CanConfirm && !actor.Confirm(old),
+                $"{policy} reused consent after an expired offer.");
+            Time.frameCount += 300;
+            Check(!actor.Confirm(fresh) && actor.Current.Route == "stale",
+                $"{policy} renewed a preview without new input.");
+
+            actor.Prepare();
+            Time.frameCount += 299;
+            var late = Preview(actor, "Bring the blue umbrella", "blue");
+            Time.frameCount += 299;
+            Check(actor.Confirm(late), $"{policy} charged reading time to a new preview.");
+            Time.frameCount++;
+            int applied = 0;
+            Check(!actor.Complete(late, _ => ++applied == 1) && applied == 0,
+                $"{policy} extended the deadline of a running action.");
+
+            if (policy == TurnPolicy.Standard || policy == TurnPolicy.Scoped)
+            {
+                Preview(actor, "Walk to the door", "door");
+                actor.Submit("How are you?");
+                Time.frameCount += 299;
+                var door = Preview(actor, "door", "door");
+                Time.frameCount++;
+                Check(actor.Confirm(door), $"{policy} lost the door offer after a side question.");
+                actor.Stop();
+            }
+
+            var moved = Preview(actor, "Bring the red umbrella", "red");
+            var position = actor.red.position;
+            actor.red.position = new Vector3(-4, 0, 0);
+            actor.CaptureContext();
+            Check(!actor.Confirm(moved) && !moved.CanConfirm, $"{policy} confirmed a moved target.");
+            actor.red.position = position;
+            var disabled = Preview(actor, "Bring the blue umbrella", "blue");
+            actor.gameObject.SetActive(false);
+            actor.Submit("Bring the red umbrella");
+            Check(!actor.Confirm(disabled) && actor.LastInput == "Bring the blue umbrella",
+                $"{policy} accepted input while disabled.");
+            actor.gameObject.SetActive(true);
+            actor.Stop();
+        }
+    }
+#endif
+
     public static void Run()
     {
         checks = 0;
@@ -43,6 +101,7 @@ public static class GameCueSceneUiSmoke
             actor.player = Marker("player", -5);
             actor.red = Marker("red", -3);
             actor.blue = Marker("blue", 2);
+            actor.door = Marker("door", 5);
             room.SetActive(true);
             var red = actor.red.position;
             var blue = actor.blue.position;
@@ -69,7 +128,8 @@ public static class GameCueSceneUiSmoke
             actor.Submit("");
             Check(!scene.CanConfirm && !actor.Confirm(scene), "Clearing the input left a valid Scene preview.");
 #if GAMECUE_UI_HOST
-            // Only the managed host can advance its clock without running a frame.
+            CheckOfferDeadlines(actor);
+            actor.Policy = TurnPolicy.Scene;
             old = Preview(actor, "Bring the red umbrella", "red");
             Time.frameCount += 301;
             Check(!actor.Confirm(old) && actor.Current.Route == "stale", "Expired consent reached the host.");

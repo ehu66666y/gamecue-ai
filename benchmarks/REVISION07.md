@@ -60,15 +60,31 @@ are reported separately. They remain visible even when all required thresholds p
 图中三列分别表示距离 288、304、317 句正确还差几句，首轮总分以中间一列为门槛。误预览包含
 动作选错目标，以及非动作请求触发预览。中立请求和更换目标另列通过数，即使达标也应检查这两项。
 
+## Development overlap / 补充查重
+
+Before running either controller, a second audit compared normalized and slot-masked keys against
+[1,651 additional development entries](revision07-development.json). These are hashes of synthetic
+material, including repeated stress tests. One G input also appears in an older local practice set.
+The first-pass table retains all 320. The `unseen` slice excludes the collision and **must also
+reach 95%** (304/319). C has no such overlap. Do not count the independent reviewer as a player
+or drop passages they marked ambiguous. The same audit found one practice overlap in the historical
+176-item interruption set B. That study is preserved unchanged.
+
+正式回放前又对 1,651 条开发记录做了规范化和掩码查重，文件只保存合成输入的指纹，含重复压力测试。
+G 有一句与较早的本地练习题重合。总表保留全部 320 句，独立的 `unseen` 切片按 319 句计算，
+同样须达到 95%（304/319）。C 没有重合。盲审标记歧义的题照常计分。补查也发现历史打断题
+B 的 176 句中有一句与练习题重合，原始结果保持不变。
+
 ## How the comparison works / 对照设计
 
 - **Source / 源码** · The baseline is Git commit `355956c112e8e7404f82dd2cd7d171358ac06cd5`.
   Its runtime blobs must match the [frozen Scene manifest](results/2026-12-14-scene/metadata.json).
   The baseline DLL and replay executable must reproduce the published hashes. The candidate can
   change the Scene decision code and generated data in both languages, plus the fitting scripts
-  `tools/gamecue_fit/scene_*.py`. The four training TSVs and the common drivers stay fixed.
-  旧版逐文件核对 Git 内容，并复核编译产物。新版只允许更改两端的 Scene 判断逻辑、生成数据及
-  对应的拟合脚本，四份训练表和公共驱动保持原样。
+  `tools/gamecue_fit/scene_*.py`. The candidate Godot host also keeps a single remaining item
+  selectable during clarification and clamps finite alignment round-off before validation. The four training TSVs and the common drivers stay fixed.
+  旧版逐文件核对 Git 内容，并复核编译产物。新版改变了两端的 Scene 判断逻辑、生成数据及
+  对应的拟合脚本。Godot 小屋在仅剩一个可见选项时仍允许手动选择，并在入账前校正朝向点积的浮点舍入误差。四份训练表和公共驱动保持原样。
 - **Hosts / 宿主** · Separate temporary trees run the same `scene` entry points through
   `cadence07.gd`, `interrupt07.gd` and `RoleReplay.cs`. For each panel Godot runs base then new,
   Mono runs new then base. Each record binds the host, version, panel and metadata digest.

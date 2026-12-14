@@ -25,12 +25,16 @@ var tween: Tween
 var client: Node
 var ready_room := false
 var previous_threshold := 0.72
-var camp := preload("res://demo/delivery.gd").new()
+const Delivery := preload("res://demo/delivery.gd")
+var camp := Delivery.new()
 var turns := preload("res://demo/grounded_session.gd").new()
 var grounded_turns := false
 var scene_turns := false
 var _pressed_ticket := ""
 var _press_revoked := false
+# Editing belongs to the input widget. Closing a menu or clearing dialogue
+# must not turn a draft into permission to confirm an older preview.
+var _draft := false
 var scoped_turns := false
 var experimental_turns := false
 var menu: MenuButton
@@ -186,6 +190,7 @@ func _ids() -> Array:
 
 
 func _refresh() -> void:
+	turns.composing = _draft
 	menu.text = say("雨夜小屋  ▾","Rain House  ▾")
 	if w.current.get("state","") != status_key and w.current.get("reason","") in ["locked","wet","crate"] and use_hints:
 		failed_at = Time.get_ticks_msec()
@@ -257,8 +262,8 @@ func _refresh() -> void:
 		voice = say("柴已经送到。今晚他能睡个暖和觉了。","He’s got the wood. At least he’ll be warm tonight.")
 	if state == "clarify" and w.current.get("verb") == "bring":
 		labels.info.text = say("你在左窗边   /   说离谁近，或直接点伞","You’re by the left window   /   Say who it’s closest to")
-		controls.preset0.text = say("递给我离它近的那一把","Closest to you")
-		controls.preset3.text = say("拿把伸手就够得着的","Easiest to reach") if client.bundle_status.tier == "generate" else say("挑一把你少走几步就能拿到的","Closest to me")
+		controls.preset0.text = say("离你最近的","Closest to you")
+		controls.preset3.text = say("拿把伸手就够得着的","Easiest to reach") if client.bundle_status.tier == "generate" else say("离我最近的","Closest to me")
 		input.placeholder_text = say("试试“离你最近的”或“离我最近的”","Try “closest to you” or “closest to me”")
 	if turns.source in ["spatial","review"] and state == "preview":
 		var origin := say("我","me") if turns._relation.begins_with("actor.") else say("你","you")
@@ -330,6 +335,9 @@ func _look_back(now: int) -> void:
 
 func _editing(_text: String) -> void:
 	_dismiss_hint()
+	_draft = true
+	_pressed_ticket = ""
+	_press_revoked = true
 	if scene_turns or (grounded_turns and not _text.strip_edges().is_empty()):
 		await turns.interrupt()
 		if camp.active():
@@ -340,7 +348,6 @@ func _editing(_text: String) -> void:
 		w.cancel()
 	if camp.active() and camp.path.state != "boundary":
 		camp.cancel()
-	turns.composing = not _text.strip_edges().is_empty()
 	_refresh()
 
 
@@ -460,6 +467,7 @@ func _menu(id: int) -> void:
 		2:
 			if turns.history.load_room(w,camp):
 				input.text = ""
+				_draft = false
 				turns.answer = say("已读档。","Restored. ") + turns.history.recall(en)
 			else:
 				turns.answer = say("没有可用的存档。","No valid save yet.")
@@ -475,6 +483,7 @@ func _camp() -> void:
 	_dismiss_hint()
 	turns.clear()
 	input.text = ""
+	_draft = false
 	if camp.begin(w):
 		timeline.trigger("proposal",[],1,Time.get_ticks_msec())
 	else:
@@ -490,6 +499,8 @@ func _ask(text: String) -> void:
 	if text.strip_edges().is_empty():
 		return
 	_dismiss_hint()
+	_draft = false
+	_pressed_ticket = ""
 	input.text = text
 	var before := w.current.get("state","") as String
 	if camp.active() and (grounded_turns or scene_turns):
@@ -521,6 +532,8 @@ func _preset(i: int) -> void:
 func _arm_confirmation() -> void:
 	_press_revoked = false
 	_pressed_ticket = ""
+	if _draft:
+		return
 	if camp.active() and camp.path.state == "boundary":
 		_pressed_ticket = camp.receipt.get("token","")
 	elif turns.can_confirm():
@@ -529,19 +542,18 @@ func _arm_confirmation() -> void:
 
 func _confirm() -> void:
 	# Releasing a press begun under another policy must not act on the new preview.
-	if _press_revoked:
+	if _press_revoked or _draft:
 		return
 	var receipt := _pressed_ticket
 	_pressed_ticket = ""
-	var require_ticket := grounded_turns or scene_turns
 	if camp.active():
-		if require_ticket and (receipt == "" or receipt != camp.receipt.get("token")):
+		if receipt.is_empty() or receipt != camp.receipt.get("token"):
 			return
 		if not turns.composing and camp.path.resume(w.epoch):
 			turns.clear()
 			_refresh()
 		return
-	if not turns.can_confirm() or (require_ticket and not turns.can_confirm_token(receipt)):
+	if not turns.can_confirm_token(receipt):
 		return
 	turns.clear()
 	w.confirm()
@@ -561,9 +573,11 @@ func _reset() -> void:
 	behavior.reset()
 	modulation_token = ""
 	camp.cancel()
+	camp = Delivery.new()
 	w.restore({})
 	turns.setup(w)
 	input.text = ""
+	_draft = false
 	_refresh()
 
 
@@ -580,6 +594,7 @@ func _toggle(i: int) -> void:
 			save.variant = not w.variant
 			save.inventory = []
 			w.restore(save)
+			camp = Delivery.new()
 			turns.setup(w)
 	_refresh()
 
@@ -589,11 +604,17 @@ func _language() -> void:
 	camp.cancel()
 	en = not en
 	w.en = en
+	var delivered_here := camp._epoch == w.epoch and camp.delivered
 	w.restore(w.save_state())
+	# A language switch recreates the world clock. Keep the fact, never the
+	# previous timeline, cooldown, outstanding receipt or a past room’s state.
+	camp = Delivery.new()
+	camp.delivered = delivered_here
 	turns.clear()
 	turns.talk.configure(turns._pack,int(en))
 	camp._epoch = w.epoch
 	input.text = ""
+	_draft = false
 	_refresh()
 
 
@@ -619,6 +640,9 @@ func _point(i: int) -> void:
 	if not w._seen(id):
 		return
 	if w.current.get("state") == "clarify" and id in w.current.options:
+		_draft = false
+		_pressed_ticket = ""
+		input.text = ""
 		w.choose(id)
 	else:
 		w.cancel()
@@ -742,19 +766,23 @@ func _test() -> void:
 		controls.object0.pressed.emit()
 		ok = ok and w.current.state == "preview"
 		controls.setting0.pressed.emit()
+		controls.go.button_down.emit()
 		controls.go.pressed.emit()
 		ok = ok and w.current.reason == "locked"
 		controls.setting0.pressed.emit()
 		controls.preset3.pressed.emit()
+		controls.go.button_down.emit()
 		controls.go.pressed.emit()
 		for i in 210:
 			w.step(1.0/60)
 		ok = ok and w.current.state == "succeeded" and w.inventory == ["cabin.red"]
 		controls.preset1.pressed.emit()
+		controls.go.button_down.emit()
 		controls.go.pressed.emit()
 		ok = ok and w.current.reason == "wet"
 		_menu(4)
 		controls.preset1.pressed.emit()
+		controls.go.button_down.emit()
 		controls.go.pressed.emit()
 		if failed_at < 0:
 			ok = false
@@ -763,6 +791,7 @@ func _test() -> void:
 		_menu(4)
 		ok = ok and not hint_visible and not use_hints
 		controls.preset2.pressed.emit()
+		controls.go.button_down.emit()
 		controls.go.pressed.emit()
 		controls.stop.pressed.emit()
 		ok = ok and w.current.state == "cancelled"
@@ -776,6 +805,7 @@ func _test() -> void:
 		ok = ok and camp.path.state == "boundary" and w.body.position.x == 795.0 and not camp.delivered
 		controls.aside.pressed.emit()
 		ok = ok and camp.path.state == "boundary" and not controls.go.disabled and turns.source == "authored"
+		controls.go.button_down.emit()
 		controls.go.pressed.emit()
 		for i in 70:
 			_physics_process(1.0/60)

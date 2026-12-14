@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
@@ -165,18 +166,25 @@ namespace LSM.GameAI.Unity
             if (turns == null || ModeChanged) Prepare();
             var previous = context;
             var live = Observe();
-            // Clarifications and chatter also have a deadline. Renew a spent offer
-            // before processing the next line so a pause does not swallow input.
-            if (RequiresFreshConfirmation && previous == live && Current != null) turns.Poll(live, Time.frameCount);
-            if (previous != live || Current == null || Current.Route == "stale" ||
-                Current.Route == "cancel" || Current.Route == "failed" || Current.Route == "succeeded" ||
-                Current.Route == "blocked")
+            var tick = Time.frameCount;
+            var prior = turns.Poll(live, tick);
+            if (previous != live || prior == null || prior.Route == "stale" ||
+                prior.Route == "cancel" || prior.Route == "failed" || prior.Route == "succeeded" ||
+                prior.Route == "blocked")
             {
                 turns.Invalidate();
-                if (offer.Length > 0) turns.Begin(live, Time.frameCount, "bring", offer);
+                if (offer.Length > 0) turns.Begin(live, tick, "bring", offer);
+            }
+            else if (!prior.CanConfirm && prior.Route != "running" && prior.Verb.Length != 0)
+            {
+                // Give the new answer a full interval even on the last frame of
+                // a question or aside. Ask handles previews and interruptions.
+                var ids = prior.Verb == "bring" ? offer :
+                    live.Items.Where(i => i.Verbs.Contains(prior.Verb)).Select(i => i.Id).ToArray();
+                turns.Begin(live, tick, prior.Verb, ids);
             }
             LastInput = text ?? "";
-            turns.Ask(text, live, Time.frameCount);
+            turns.Ask(text, live, tick);
             Changed?.Invoke(Current);
         }
 

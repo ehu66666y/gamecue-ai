@@ -260,6 +260,13 @@ def resolve(role, delta, last, first, score):
         speaker = last("player_loc player") > last("actor_loc actor")
     elif score("owner") <= 8 and score("owner") >= -8 and origin != 0:
         speaker = last("player_loc player") > last("actor_loc actor")
+    # The same utterance can mention both people. Prefer the participant
+    # next to the final direction word over an earlier effort comparison.
+    if direction > 0 and origin == direction + 1 and location == 0 and last("from") < direction and last("request destination") < direction:
+        if last("near far") == direction and last("player") > 0 and last("actor") > 0:
+            speaker = last("player") == origin
+    if last("here") > location and location > 0 and last("here") > boundary and reverse < location and boundary > location and last("destination") > last("here") and last("actor player") < last("here"):
+        speaker = False
     distant = score("remote") > 0
     if location > 0 and reverse > first("actor_loc player_loc") and location > reverse and last("actor_loc") > 0 and last("player_loc") > 0:
         speaker = last("player_loc") < last("actor_loc")
@@ -276,7 +283,7 @@ def resolve(role, delta, last, first, score):
         distant = False
     if last("far") > 0 and (last("far") < location and boundary < location and boundary > last("far") and last("cost") > last("far")):
         distant = False
-    if a > 0 and a == last("far") + 1 and first("player") < last("far") and first("player") > 0 and location == 0:
+    if last("far") > closeness and a > 0 and a == last("far") + 1 and first("player") < last("far") and first("player") > 0 and location == 0:
         speaker = False
     if location > 0 and location > direction and (edit > direction and edit < location or pick > direction and pick < location) and second == 0:
         distant = False
@@ -292,6 +299,8 @@ def resolve(role, delta, last, first, score):
         distant = last("far") > closeness
     if direction > 0 and first("ask") > 0 and first("ask") < direction and last("cost") > direction and last("cost") > last("effort") and last("far") == direction:
         distant = False
+    if last("far") > 0 and closeness == 0 and last("neg") == 0 and last("cost") == 0 and edit == 0 and location > last("far") and pick < location:
+        distant = True
     if last("reject") > 0 and last("reject") < first("one") and first("one") < relative and pick < relative:
         second = relative + 1
     if second > relative or (last("except reject") > 0 and last("except reject") >= relative and edit <= relative and pick < relative):

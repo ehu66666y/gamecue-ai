@@ -23,7 +23,8 @@ func sample(eye: Vector2, forward: Vector2, radius: float, allowed := true) -> D
 	if not allowed or not enabled or not is_inside_tree() or is_queued_for_deletion() or not is_visible_in_tree():
 		return {}
 	var offset := global_position - eye
-	if not is_finite(radius) or radius < 0 or offset.length() > radius:
+	var distance := offset.length()
+	if not forward.is_finite() or not is_finite(distance) or not is_finite(radius) or radius < 0 or distance > radius:
 		return {}
 	if occluders:
 		var query := PhysicsRayQueryParameters2D.create(eye, global_position, occluders)
@@ -31,6 +32,10 @@ func sample(eye: Vector2, forward: Vector2, radius: float, allowed := true) -> D
 		query.collide_with_areas = true
 		if not get_world_2d().direct_space_state.intersect_ray(query).is_empty():
 			return {}
+	# Parallel unit vectors can round slightly past either end of the cosine range.
+	var alignment := forward.normalized().dot(offset.normalized())
+	if not is_finite(alignment):
+		return {}
 	return {"id": object_id, "generation": generation, "label": description, "search": description if search_label.is_empty() else search_label, "names": names.duplicate(),
-		"tags": tags.duplicate(), "verbs": verbs.duplicate(), "distance": offset.length(),
-		"alignment": forward.normalized().dot(offset.normalized())}
+		"tags": tags.duplicate(), "verbs": verbs.duplicate(), "distance": distance,
+		"alignment": clampf(alignment, -1.0, 1.0)}

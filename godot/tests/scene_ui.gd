@@ -170,12 +170,100 @@ func _studio(record: Dictionary) -> void:
 	_check(panel._policy() == "refined" and panel.comparison.get("policy") == "refined", "opt back out")
 
 
+func _draft_and_single_target() -> void:
+	# The menu, settings and dialogue share a room. None of them owns text
+	# composition. These cases also guard old policies in existing projects.
+	for mode in 5:
+		cabin._reset()
+		cabin._set_policy(mode == 1, mode == 2, mode == 3, mode == 4)
+		if cabin.en:
+			cabin._language()
+		cabin.controls.preset0.pressed.emit()
+		cabin.controls.preset3.pressed.emit()
+		_check(_preview("cabin.red"), "Chinese shortcut must use the player's position, policy %d" % mode)
+		cabin.controls.go.button_down.emit()
+		cabin.input.text = "带我去门口"
+		cabin.input.text_changed.emit(cabin.input.text)
+		_select(0)
+		_check(cabin.controls.go.disabled and cabin.turns.composing, "menu preserves the draft %d" % mode)
+		cabin._toggle(1)
+		cabin.controls.go.pressed.emit()
+		_check(cabin.controls.go.disabled and not cabin.w.moving and cabin.w.inventory.is_empty(),
+			"menu and settings cannot restore old consent %d" % mode)
+		cabin._reset()
+		cabin.controls.preset0.pressed.emit()
+		cabin.controls.preset0.pressed.emit()
+		_check(_preview("cabin.blue"), "Chinese shortcut must use the companion's position %d" % mode)
+		cabin.controls.go.pressed.emit()
+		_check(_preview("cabin.blue"), "unpaired release discarded %d" % mode)
+		cabin.controls.go.button_down.emit()
+		cabin.controls.go.pressed.emit()
+		for tick in 240:
+			cabin._physics_process(1.0 / 60.0)
+		_check(cabin.w.inventory == ["cabin.blue"], "confirmed single delivery %d" % mode)
+		if mode >= 3:
+			cabin.controls.preset0.pressed.emit()
+			_check(cabin.w.current.get("state") == "clarify" and cabin.controls.go.disabled,
+				"single remaining item is selectable after clarification %d" % mode)
+			cabin.controls.object0.pressed.emit()
+			_check(_preview("cabin.red"), "fresh pointing selects the remaining object %d" % mode)
+	cabin._reset()
+
+
+func _renewal() -> void:
+	cabin._reset()
+	cabin._set_policy(false, false, false, true)
+	cabin.controls.preset0.pressed.emit()
+	var offer: String = cabin.w.current.token
+	for i in 880:
+		cabin.w.step(1.0 / 60.0)
+	cabin.controls.object0.pressed.emit()
+	_check(_preview("cabin.red") and offer != cabin.w.current.token, "late answer gets a fresh ticket")
+	_check(cabin.w.book.receipt("mei", offer).get("state") == "cancelled", "old offer is closed")
+	cabin.controls.go.button_down.emit()
+	cabin.controls.go.pressed.emit()
+	for i in 240:
+		cabin._physics_process(1.0 / 60.0)
+	_check(cabin.w.inventory == ["cabin.red"], "answer on the last second has time to finish")
+	cabin._reset()
+	cabin.controls.preset0.pressed.emit()
+	cabin.w.step(1.0 / 60.0)
+	cabin.w.objects["cabin.red"].generation += 1
+	cabin.controls.object0.pressed.emit()
+	_check(not cabin.turns.can_confirm(), "renewal cannot select a replacement")
+	cabin._reset()
+	cabin._camp()
+	for i in 210:
+		cabin._physics_process(1.0 / 60.0)
+	cabin.controls.go.button_down.emit()
+	cabin.controls.go.pressed.emit()
+	for i in 70:
+		cabin._physics_process(1.0 / 60.0)
+	cabin._language()
+	_check(cabin.camp.delivered, "language keeps the current delivery")
+	cabin._reset()
+	cabin._language()
+	cabin._camp()
+	_check(cabin.camp.active() and not cabin.camp.delivered, "reset clears delivery even across locales")
+	cabin._stop()
+	cabin._reset()
+	cabin.w.tick = 3600
+	cabin._camp()
+	cabin._stop()
+	cabin._language()
+	cabin._camp()
+	_check(cabin.camp.active(), "a new clock cannot inherit a future cooldown")
+	cabin._reset()
+
+
 func _run() -> void:
 	root.content_scale_size = Vector2i(1000, 600)
 	root.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
 	root.add_child(cabin)
 	await process_frame
 	var trace := await _room()
+	_draft_and_single_target()
+	_renewal()
 	cabin.queue_free()
 	await process_frame
 	if not trace.get("context", {}).is_empty():

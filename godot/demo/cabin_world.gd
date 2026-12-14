@@ -157,7 +157,7 @@ func cancel() -> Dictionary:
 	return current
 
 
-func ask(input: String, client: Node = null) -> Dictionary:
+func ask(input: String, client: Node = null, require_choice := false) -> Dictionary:
 	cancel()
 	var serial := _seq
 	var frame := snapshot()
@@ -188,7 +188,7 @@ func ask(input: String, client: Node = null) -> Dictionary:
 		_token = ""
 		current = {"state": "none", "reason": "unknown"}
 		return current
-	current = book.propose(DEMO, _token, tick, plan.verb, plan.ids, model_used)
+	current = book.propose(DEMO, _token, tick, plan.verb, plan.ids, model_used or require_choice)
 	if current.get("state") == "preview":
 		_look(current.target)
 	return current
@@ -200,10 +200,30 @@ func _look(target: String) -> void:
 
 
 func choose(id: String) -> Dictionary:
+	# An explicit answer on a later tick starts a fresh preview. First let
+	# the old offer validate expiry and membership. Never extend a preview,
+	# a pending review or an executing receipt in place.
+	var fresh: bool = current.get("state") == "clarify" and tick > int(current.get("tick", tick))
 	var result := book.choose(DEMO, _token, tick, id)
-	if not result.is_empty():
-		current = result
-		_look(id)
+	if result.is_empty():
+		return {}
+	if fresh:
+		cancel()
+		if not _seen(id) or objects[id].generation != result.generation or result.verb not in objects[id].verbs:
+			return {}
+		var frame := snapshot()
+		if frame.is_empty():
+			return {}
+		_token = frame.token
+		if not frame.objects.has(id) or frame.objects[id].generation != result.generation:
+			cancel()
+			return {}
+		result = book.propose(DEMO, _token, tick, result.verb, [id])
+		if result.is_empty():
+			cancel()
+			return {}
+	current = result
+	_look(id)
 	return result
 
 

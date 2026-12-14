@@ -8,6 +8,8 @@ static var _spaces := RegEx.create_from_string("\\s+")
 static var _vocabulary := {}
 static var _checks := {}
 static var _ascii := {}
+static var _non_latin := {}
+static var _latin := RegEx.create_from_string("[a-z]")
 static var _tag_names: Array = []
 
 
@@ -24,11 +26,14 @@ static func warmup() -> void:
 	var names := []
 	var checks := {}
 	var ascii := {}
+	var non_latin := {}
 	for key in Model.CHECKS:
 		var source: String = Model.CHECKS[key][0]
 		var split: int = Model.CHECKS[key][1]
 		checks[key] = RegEx.create_from_string(source)
 		ascii[key] = RegEx.create_from_string(source.substr(split)) if split > 0 else checks[key]
+		non_latin[key] = RegEx.create_from_string(source.left(split - 1)) if split > 0 else checks[key]
+	_non_latin = non_latin
 	_checks = checks
 	_ascii = ascii
 	for term in Model.WORDS:
@@ -115,7 +120,8 @@ static func interpret(text: String) -> Dictionary:
 	var gap := scores[winner] - runner_up
 	var role: String = Model.MODEL_LABELS[winner]
 	var key := Model.resolve(role, gap, first, last, scores)
-	var checks := _ascii if line.to_utf8_buffer().size() == line.length() else _checks
+	var checks := _ascii if line.to_utf8_buffer().size() == line.length() else (_checks if _latin.search(line) else _non_latin)
+	key = Model.focus(key, role, gap, first, last, scores, line, checks)
 	return {"label": role, "margin": float(gap) / Model.MODEL_QUANTUM,
 		"reference": Model.guard(key, gap, line, checks)}
 

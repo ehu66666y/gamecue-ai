@@ -51,6 +51,7 @@ var buttons := {}
 var labels := {}
 var _line := "welcome"
 var _breakfast := ""
+var _pressed_token := ""
 
 
 func _ready() -> void:
@@ -89,6 +90,7 @@ func _reset() -> void:
 	swapped = false
 	held = ""
 	order = {}
+	_pressed_token = ""
 	_line = "welcome"
 	_language()
 
@@ -182,10 +184,17 @@ func _deliver(command: Dictionary) -> bool:
 	return _rows().size() == 1 and _rows()[0].id != held
 
 
+func _arm_confirmation() -> void:
+	# A canopy click can change the selection while ui_accept is held.
+	_pressed_token = order.token if order.get("state") == "preview" else ""
+
+
 func _confirm() -> void:
-	if order.get("state") != "preview":
+	var token := _pressed_token
+	_pressed_token = ""
+	if token.is_empty() or order.get("state") != "preview" or order.token != token:
 		return
-	order = book.confirm(ACTOR, order.token, tick, _guard)
+	order = book.confirm(ACTOR, token, tick, _guard)
 	if order.get("state") == "running":
 		order = book.settle(ACTOR, order.token, tick, _guard, _deliver)
 	_line = "done" if order.get("state") == "succeeded" else "blocked"
@@ -301,6 +310,8 @@ func _build_ui() -> void:
 	_label("status", Rect2(830, 487, 405, 49), 26, INK, true)
 	_button("swap", Rect2(830, 548, 403, 47))
 	_button("confirm", Rect2(830, 612, 252, 61), "confirm")
+	buttons.confirm.button_down.connect(_arm_confirmation)
+	buttons.confirm.button_up.connect(func(): _pressed_token = "")
 	_button("stop", Rect2(1094, 612, 139, 61))
 	for id in ["red", "blue"]:
 		_button(id, Rect2(0, 580, 206, 47), "rack")

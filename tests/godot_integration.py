@@ -54,6 +54,13 @@ def verify(engine, project):
         panel = run("--script", "res://tests/scene_ui.gd", *flags, marker="GAMECUE_SCENE_UI ")
         if not re.search(r"checks=[1-9]\d* failures=0\b", panel):
             raise RuntimeError("Scene UI checks failed: " + panel)
+    alignment = run("--script", "res://tests/observation_alignment.gd", marker="GAMECUE_OBSERVATION_ALIGNMENT ")
+    if not re.search(r"checks=[1-9]\d* failures=0\b", alignment):
+        raise RuntimeError("Observation alignment failed: " + alignment)
+    for language in ("--zh", "--en"):
+        sample = run("--script", "res://tests/first_scene_ui.gd", "--", language, marker="GAMECUE_FIRST_SCENE_UI ")
+        if not re.search(r"checks=[1-9]\d* failures=0\b", sample):
+            raise RuntimeError("First scene input checks failed: " + sample)
     from scene_intent import write_vectors
     vectors = home / "safety.tsv"
     count = write_vectors(vectors)

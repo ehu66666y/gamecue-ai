@@ -6,8 +6,10 @@ the matcher. Expressions ship as fixed source, never loaded from dialogue.
 """
 if __package__:
     from .role_rules import RULES, pair
+    from .scene_focus import FOCUS
 else:
     from role_rules import RULES, pair
+    from scene_focus import FOCUS
 
 # Keep the high-signal constraints shared with the opt-in Grounded policy.
 SHARED = ("prohibited", "guarded", "observer", "speaker_guard", "countermand",
@@ -15,6 +17,7 @@ SHARED = ("prohibited", "guarded", "observer", "speaker_guard", "countermand",
           "different_copy", "description", "real_question", "information_only", "explicit_stop")
 GUARDS = {k: RULES[k] for k in SHARED}
 
+GUARDS.update(FOCUS)
 GUARDS.update({
     # A self-contained withdrawal may refer to an earlier quoted request.
     # Do not mistake a report of someone else's stop command for a new one.
@@ -236,6 +239,32 @@ GUARDS.update({k: RULES[k] for k in ("quote", "new_task", "request", "correction
 
 
 def guard(key, delta, hit):
+    if hit("withdraw_end") and not (hit("quote") and not hit("withdraw_now") and hit("report")):
+        return "cancel"
+    replacement_job = key == "now_wood" or key == "now_exit"
+    replacement = key == "pick_red" or key == "pick_blue" or key == "pick_left" or key == "pick_right"
+    if (replacement_job or replacement or key == "exit" or key == "wood") and hit("scope_block"):
+        return "none"
+    if replacement_job or replacement:
+        if not replacement_job and (hit("hold_all") or hit("negated_set") and not hit("two_objects")):
+            return "cancel"
+        if hit("delayed") and not (replacement_job and hit("old_offer")):
+            return "clarify"
+        if hit("third_party") or hit("external_question") or hit("hard_veto") or hit("which"):
+            return "clarify"
+        if hit("speaker_guard") or hit("inquiry") or hit("hypothetical"):
+            return "none"
+        if replacement_job:
+            if hit("deny_new_task"):
+                return "cancel"
+            return "wood" if key == "now_wood" else "exit"
+        if hit("negative_action") and not hit("two_objects") and not hit("old_action"):
+            return "cancel"
+        if hit("unsupported") or hit("choice_issue") or hit("different_copy"):
+            return "clarify"
+        if key == "pick_red" or key == "pick_blue":
+            return "red" if key == "pick_red" else "blue"
+        return "left" if key == "pick_left" else "right"
     if hit("withdraw_now") and not hit("redirect"):
         return "cancel"
     movement = key == "exit" or key == "wood"
@@ -248,10 +277,12 @@ def guard(key, delta, hit):
             return "cancel"
         if key != "cancel" and hit("which"):
             return "clarify"
-        if key == "forecast" and not hit("weather"):
+        if key == "forecast" and not (hit("weather") or hit("sky")):
             return "unknown"
         return key
-    if hit("delayed") or hit("which"):
+    if not movement and hit("scope_block"):
+        return "none"
+    if hit("delayed") or hit("which") and not hit("answered_self"):
         return "clarify"
     veto = hit("negative_action")
     if hit("refusal_only"):
@@ -274,7 +305,7 @@ def guard(key, delta, hit):
     if hit("prohibited") or (hit("negated_set") and not hit("other") and not picked):
         return "cancel"
     replacement = hit("veto_item") and hit("two_objects") and hit("redirect") and not hit("negated_set")
-    revision = hit("afterthought") or picked or replacement
+    revision = hit("afterthought") or picked or replacement or (hit("redirect") and (hit("other") or hit("switch_origin")))
     direct = revision or hit("commitment")
     if hit("countermand") and not revision and not hit("retain"):
         return "cancel"

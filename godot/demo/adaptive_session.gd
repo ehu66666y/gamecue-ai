@@ -182,7 +182,8 @@ func ask(text: String, client: Node = null) -> void:
 		"review":
 			if w.current.get("state")!="clarify" or w.current.get("verb")!="bring":
 				w.focus = ""
-				await w.ask("Bring an umbrella")
+				# Do not promote or discard a single visible option while awaiting clarification.
+				await w.ask("Bring an umbrella", null, true)
 			var left := int(options.budget_us) - (Time.get_ticks_usec()-_initial)
 			if w.current.get("state")=="clarify" and not warming and client!=null and client.bundle_status.state=="ready" and worker.begin(local.ticket,text,local.target,config.prompt,ANCHORS,client.bundle_status.tier,left,client.bundle_status.tier=="generate"):
 				review = w.current.token
@@ -198,7 +199,8 @@ func ask(text: String, client: Node = null) -> void:
 		"clarify":
 			if w.current.get("state")!="clarify" and request_item:
 				w.focus = ""
-				await w.ask("Bring an umbrella")
+				# Do not promote or discard a single visible option while awaiting clarification.
+				await w.ask("Bring an umbrella", null, true)
 			if w.current.get("state")=="preview":
 				w.cancel()
 			_explain()

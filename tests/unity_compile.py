@@ -2,6 +2,7 @@
 from pathlib import Path
 import argparse
 import json
+import os
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -77,6 +78,16 @@ def build(editor):
     if f"GAMECUE_SCENE_GUARD rows={count} ".encode() not in result.stdout:
         raise RuntimeError("Incomplete managed safety checks")
     print(result.stdout.decode("utf-8-sig").strip())
+    # Only normalized finite values may enter a live observation. Run the
+    # same vendor math used by the sample without loading the editor.
+    alignment = out / "ObservationAlignment.exe"
+    subprocess.run([*common, "-target:exe", "-out:" + str(alignment), "-r:" + str(runtime),
+                    "-r:" + str(engine / "UnityEngine.CoreModule.dll"),
+                    "-r:" + str(engine / "UnityEngine.PhysicsModule.dll"),
+                    PACK / "Samples~/Harbor/SceneAffordance.cs", ROOT / "tests/unity/ObservationAlignment.cs"],
+                   check=True, cwd=ROOT, timeout=60)
+    subprocess.run([mono, alignment], cwd=out, env={**os.environ, "MONO_PATH": str(engine)},
+                   check=True, timeout=15)
     # Compile the real component a second time with a minimal Transform/Time
     # host for Mono. Only the compile above uses actual UnityEngine modules.
     probe = out / "SceneUiSmoke.exe"

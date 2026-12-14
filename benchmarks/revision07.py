@@ -30,7 +30,9 @@ MANIFEST_SHA = "eea8a63858fcfbaf37b2749a73f8a31dfd2bda4ecae278b9175a2149988971a9
 POLICIES = ("baseline", "scene")
 ORDER = ("godot-baseline", "godot-scene", "mono-scene", "mono-baseline")
 RUNTIME = ("godot/", "packages/", "tests/")
-CHANGES = {"godot/addons/gamecue_ai/scene_turns.gd", "godot/addons/gamecue_ai/scene_data.gd",
+DEVELOPMENT = HERE / "revision07-development.json"
+CHANGES = {"godot/addons/gamecue_ai/smart_object.gd", "godot/demo/cabin_world.gd", "godot/demo/adaptive_session.gd",
+           "godot/addons/gamecue_ai/scene_turns.gd", "godot/addons/gamecue_ai/scene_data.gd",
            "packages/com.lsm.gameai/Runtime/SceneIntent.cs", "packages/com.lsm.gameai/Runtime/SceneData.cs"}
 RAW = {("turns", "godot"): {"adapter", "tier", "startupUs", "prefillUs"},
        ("turns", "mono"): {"run", "processWallUs", "setupUs", "rulesUs", "firstGreetingUs"},
@@ -51,6 +53,7 @@ def locks(mode):
     for panel in SPLITS:
         for name in ("build.py", "lock.json"):
             require(digest(HERE / panel / name) == lock[panel][name], "Changed " + panel + "/" + name)
+    require(digest(DEVELOPMENT) == lock["development"], "Changed development fingerprints")
     return lock["blindSha256"]
 
 
@@ -64,6 +67,7 @@ def paths(mode):
             yield module.relative_to(ROOT).as_posix()
     if mode == "capture":
         yield LOCK.relative_to(ROOT).as_posix()
+        yield DEVELOPMENT.relative_to(ROOT).as_posix()
         for panel in SPLITS:
             yield f"benchmarks/{panel}/lock.json"
             yield f"benchmarks/{panel}/build.py"
@@ -108,6 +112,8 @@ def overlap(mode, probes, cases):
         training = [keys(line.split("\t")[1]) for lang in ("zh", "en")
                     for line in (ROOT / f"tools/gamecue_fit/data/{name}/{lang}.tsv").read_text("utf8").splitlines()]
         compare(name, tuple(map(set, zip(*training))), len(training))
+    secondary = [row for group in read(DEVELOPMENT).values() for row in group]
+    compare("secondaryDevelopment", tuple(map(set, zip(*secondary, strict=True))), len(secondary))
     compare("prior", build.reference(), sum(n for n, _ in build.PRIOR.values()))
     shared = tuple(set(a) & set(b) for a, b in zip(*(zip(*panel) for panel in panels), strict=True))
     compare("otherPanel", shared, None)
@@ -160,8 +166,10 @@ def observations(folder, panel, name, raw, batch):
 
 def turns_score(rows, cases, parts):
     report = scene_score(rows, cases, parts)
-    total = report["all"]
-    total["shortfall"] = {str(p): max(0, (p * total["n"] + 99) // 100 - total["correct"]) for p in (90, 95, 99)}
+    for split in ("all", "unseen"):
+        if split in report:
+            total = report[split]
+            total["shortfall"] = {str(p): max(0, (p * total["n"] + 99) // 100 - total["correct"]) for p in (90, 95, 99)}
     return report
 
 
@@ -169,6 +177,8 @@ def failures(turns, stops):
     missed = [k for k in scene_failures(turns, stops) if k != "accuracy"]
     if turns["all"]["shortfall"]["95"]:
         missed.insert(0, "accuracy")
+    if "unseen" in turns and turns["unseen"]["shortfall"]["95"]:
+        missed.append("unseenAccuracy")
     return missed
 
 

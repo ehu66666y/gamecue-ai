@@ -15,10 +15,12 @@ if __package__:
     from .scene_words import TOKEN, tokens, vocabulary
     from .scene_checks import GUARDS, guard
     from .scene_policy import resolve
+    from .scene_focus import focus
 else:
     from scene_words import TOKEN, tokens, vocabulary
     from scene_checks import GUARDS, guard
     from scene_policy import resolve
+    from scene_focus import focus
 
 ROOT = Path(__file__).resolve().parents[2]
 DIRECTORY = Path(__file__).with_name("data") / "scene"
@@ -200,10 +202,14 @@ def inspect_line(text, weights):
         last[tag] = index
         first.setdefault(tag, index)
 
-    key = resolve(label, gap, lambda names: max(last.get(n, 0) for n in names.split()),
-                  lambda names: min((first[n] for n in names.split() if n in first), default=0),
-                  lambda names: max(scores[n] for n in names.split()))
-    final = guard(key, gap, lambda signal: CHECKS[signal].search(clean) is not None)
+    def hit(signal):
+        return CHECKS[signal].search(clean) is not None
+
+    features_at = (label, gap, lambda names: max(last.get(n, 0) for n in names.split()),
+                   lambda names: min((first[n] for n in names.split() if n in first), default=0),
+                   lambda names: max(scores[n] for n in names.split()))
+    key = focus(resolve(*features_at), *features_at, hit)
+    final = guard(key, gap, hit)
     return label, gap, final
 
 

@@ -14,8 +14,11 @@ REPEATS = "benchmarks/results/2026-12-14-cadence/repeats.json"
 PINS = {
     "godot/addons/gamecue_ai/plugin.cfg",
     "godot/addons/gamecue_ai/adaptive.gd",
+    "godot/addons/gamecue_ai/smart_object.gd",
     "godot/addons/gamecue_ai/studio.gd",
     "godot/demo/cabin.gd",
+    "godot/demo/cabin_world.gd",
+    "godot/demo/adaptive_session.gd",
     "packages/com.lsm.gameai/Components/GameCueCompanion.cs",
     "packages/com.lsm.gameai/Runtime/ScopedTurns.cs",
 }

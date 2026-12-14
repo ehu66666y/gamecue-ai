@@ -28,6 +28,7 @@ namespace LSM.GameAI
         static readonly Node Root = new Node();
         static readonly Dictionary<string, Regex> Checks = new Dictionary<string, Regex>(StringComparer.Ordinal);
         static readonly Dictionary<string, Regex> Ascii = new Dictionary<string, Regex>(StringComparer.Ordinal);
+        static readonly Dictionary<string, Regex> NonLatin = new Dictionary<string, Regex>(StringComparer.Ordinal);
         static readonly string[] Names = new string[SceneData.Fields.Length];
 
         sealed class Node
@@ -43,6 +44,7 @@ namespace LSM.GameAI
             {
                 var regex = Compile(rule.pattern);
                 Checks.Add(rule.name, regex);
+                NonLatin.Add(rule.name, rule.split > 0 ? Compile(rule.pattern.Substring(0, rule.split - 1)) : regex);
                 Ascii.Add(rule.name, rule.split > 0 ? Compile(rule.pattern.Substring(rule.split)) : regex);
             }
             foreach (var pair in SceneData.Words)
@@ -151,7 +153,8 @@ namespace LSM.GameAI
             string reference = SceneData.Resolve(role, diff, first, last, scores);
             try
             {
-                var rules = text.All(c => c <= 127) ? Ascii : Checks;
+                var rules = text.All(c => c <= 127) ? Ascii : text.Any(c => c >= 'a' && c <= 'z') ? Checks : NonLatin;
+                reference = SceneData.Focus(reference, role, diff, first, last, scores, text, rules);
                 return new SceneHint(role, diff, SceneData.Guard(reference, diff, text, rules));
             }
             catch (RegexMatchTimeoutException)
