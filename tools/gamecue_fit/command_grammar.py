@@ -712,6 +712,80 @@ PATTERNS.update({
     ),
 })
 
+# An explicitly counted reference is never simplified to an extreme. Keep
+# the ordinal spelling table in the generator, shared by both runtimes.
+RANK_MARK = (
+    r"第[ ]*(?:[一二两三四五六七八九十百零〇]+|[0-9]+)(?![一二两三四五六七八九十百零〇0-9]|次|天|(?:场|轮|回|组|关|局|段)[了啦啊呵吧哈][,.!…])|"
+    r"(?<![a-z0-9])(?:[0-9]+(?:st|nd|rd|th)|(?<!a )(?<!one )second|third|fourth|fifth|sixth|seventh|eighth|ninth|"
+    r"tenth|eleventh|twelfth|thirteenth|fourteenth|fifteenth|sixteenth|seventeenth|eighteenth|nineteenth|"
+    r"twentieth)(?![a-z0-9]| (?:time|ago|later|thought|thoughts|guess)\b)"
+)
+RANK_NAMES = {
+    "第两": 2,
+    **{"第" + c: i for i, c in enumerate("一二三四五六七八九十", 1)},
+    **{k: i for i, k in enumerate(("second", "third", "fourth", "fifth", "sixth", "seventh",
+                                    "eighth", "ninth", "tenth", "eleventh", "twelfth"), 2)},
+}
+PATTERNS.update({
+    "counted": RANK_MARK,
+    "order_left": r"(?<!往)(?<!向)(?<!到)从?左(?:起|(?:边|侧|手|面|头)?(?:往|向|到)右(?:数|看|算)?|(?:边|侧|手|面|头)?(?:数|算)(?:起|过来)?)",
+    "order_right": r"(?<!往)(?<!向)(?<!到)从?右(?:起|(?:边|侧|手|面|头)?(?:往|向|到)左(?:数|看|算)?|(?:边|侧|手|面|头)?(?:数|算)(?:起|过来)?)",
+    "literal_second": r"(?:a|one|just a|wait a|spare a|give me a|hold on a) second(?:[,.! ]|$)",
+})
+
+
+def rank_reader(cs):
+    tag = list(PATTERNS).index("counted")
+    if cs:
+        yield """
+        // Rank 0 means no explicit ordinal. A negative value means ask again.
+        static int Ordinal(string text, byte[] gate)
+        {"""
+        yield f"            if (!Hit({tag}, gate, text)) return 0;"
+        yield f"            Match match = Patterns[{tag}].Match(text);"
+        yield """            if (!match.Success || match.NextMatch().Success) return -1;
+            string token = match.Value.Replace(" ", "");
+            switch (token)
+            {"""
+        for name, n in RANK_NAMES.items():
+            yield f'                case "{name}": return {n};'
+        yield """            }
+            bool chinese = token[0] == '第';
+            string digits = chinese ? token.Substring(1) : token.Substring(0, token.Length - 2);
+            if (digits.Length == 0 || digits.Length > 3 || digits[0] == '0' ||
+                !int.TryParse(digits, System.Globalization.NumberStyles.None,
+                    System.Globalization.CultureInfo.InvariantCulture, out int k) || k < 1 || k > 128) return -1;
+            string suffix = k % 100 >= 11 && k % 100 <= 13 ? "th" :
+                k % 10 == 1 ? "st" : k % 10 == 2 ? "nd" : k % 10 == 3 ? "rd" : "th";
+            return chinese || token.EndsWith(suffix, StringComparison.Ordinal) ? k : -1;
+        }"""
+    else:
+        yield """
+
+# Rank 0 means no explicit ordinal. A negative value means ask again.
+static func _ordinal(text: String, gate: PackedByteArray) -> int:"""
+        yield f"\tif not _hit({tag}, gate, text):"
+        yield "\t\treturn 0"
+        yield f"\tvar marks: Array[RegExMatch] = _patterns[{tag}].search_all(text)"
+        yield """\tif marks.size() != 1:
+\t\treturn -1
+\tvar token := marks[0].get_string().replace(" ", "")
+\tmatch token:"""
+        for name, n in RANK_NAMES.items():
+            yield f'\t\t"{name}": return {n}'
+        yield """\tvar chinese := token.begins_with("第")
+\tvar digits := token.substr(1) if chinese else token.left(-2)
+\tif digits.is_empty() or digits.length() > 3 or digits.begins_with("0") or not digits.is_valid_int():
+\t\treturn -1
+\tvar k := digits.to_int()
+\tif k < 1 or k > 128:
+\t\treturn -1
+\tvar suffix := "th"
+\tif k % 100 < 11 or k % 100 > 13:
+\t\tsuffix = {1: "st", 2: "nd", 3: "rd"}.get(k % 10, "th")
+\treturn k if chinese or token.ends_with(suffix) else -1"""
+
+
 def policy(has_verb, has_item, many_verbs, many_items, offer, hit):
     """Return a slot selection or a terminal decision. No effects or IDs."""
     multi = many_items or many_verbs
@@ -893,6 +967,8 @@ def policy(has_verb, has_item, many_verbs, many_items, offer, hit):
     if not has_verb and has_item and not (hit("answer_head") or clause or polite or hit("offer_choice") or
             hit("close") or hit("far") or hit("left") or hit("right") or hit("looking")):
         return "none:unrelated"
+    if hit("counted") and not hit("literal_second"):
+        return "single"
     if not has_item and (hit("count_left") or hit("count_right") or hit("edge_answer")):
         return "single"
     if not has_verb and not has_item and not (hit("close") or hit("far") or hit("left") or hit("right") or hit("looking")):
@@ -905,6 +981,11 @@ def policy(has_verb, has_item, many_verbs, many_items, offer, hit):
         return "clarify:multiple"
     return "single"
 def axis(hit):
+    if hit("counted"):
+        if hit("order_left") and not hit("order_right"):
+            return "left"
+        if hit("order_right") and not hit("order_left"):
+            return "right"
     if hit("count_left") and not hit("count_right"):
         return "left"
     if hit("count_right") and not hit("count_left"):
@@ -1080,6 +1161,7 @@ static func _hit(i: int, gate: PackedByteArray, text: String) -> bool:
             yield ""
             yield f"static func _{name}(text: String, gate: PackedByteArray) -> bool:"
             yield f"\treturn _hit({index}, gate, text)"
+    yield from rank_reader(cs)
     for method in (policy, axis):
         yield ""
         if not cs:

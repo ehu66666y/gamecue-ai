@@ -15,9 +15,48 @@ internal static class CommandReaderTests
     static ObservedItem Box(string id, string label, string[] names, float distance, params string[] verbs) =>
         new ObservedItem(id, 1, label, verbs, Array.Empty<string>(), names, distance, distance - 1);
 
+    static void CheckOrder(CommandLanguage language)
+    {
+        const int size = 128;
+        var positions = Enumerable.Range(0, size).ToDictionary(i => "k" + i, i => (i - 64) / 64f);
+        var items = Enumerable.Range(0, size).Select(i => new ObservedItem(
+            "k" + i, 1, "Plate " + i, i == 1 ? new[] { "scan" } : new[] { "scan", "paint" },
+            Array.Empty<string>(), new[] { "plate", "盘子" }, i + 1, 0)).ToArray();
+        var strict = new CommandLanguage(Verbs, true);
+        for (int pass = 0; pass < 2; pass++)
+        {
+            var frame = new TurnContext("host", 1, items, null, positions);
+            for (int k = 1; k <= size; k++)
+            {
+                string suffix = k % 100 >= 11 && k % 100 <= 13 ? "th" :
+                    k % 10 == 1 ? "st" : k % 10 == 2 ? "nd" : k % 10 == 3 ? "rd" : "th";
+                var left = language.Resolve("scan the " + k + suffix + " from the left", frame);
+                var right = language.Resolve("从右往左数第" + k + "个", frame, "scan");
+                if (left.Route != "preview" || left.TargetId != "k" + (k - 1) ||
+                    right.Route != "preview" || right.TargetId != "k" + (size - k))
+                    throw new Exception($"Ordinal mismatch for {k}, left {left}, right {right}");
+            }
+            if (strict.Resolve("paint the second from the left", frame).Route != "clarify" ||
+                language.Resolve("paint the second from the left", frame).TargetId != "k2")
+                throw new Exception("Ordinal bypassed capability policy.");
+            foreach (var text in new[] { "scan the 129th from the right", "scan the 0th from the left",
+                "scan the 13rd from the left", "scan the second or third from the right",
+                "从右往左数第129个", "从左往右数第零个", "从左侧数第二个，算了" })
+                if (language.Resolve(text, frame, "scan").Route == "preview")
+                    throw new Exception("Unsupported ordinal became actionable.");
+            Array.Reverse(items);
+        }
+        positions["k1"] = positions["k0"];
+        var tied = new TurnContext("host", 1, items, null, positions);
+        foreach (string text in new[] { "scan the second from the left", "从右起第127个", "从左往右第二个" })
+            if (language.Resolve(text, tied, "scan").Route != "clarify")
+                throw new Exception("Ordered tie must ask again.");
+    }
+
     public static void Run()
     {
         var language = new CommandLanguage(Verbs, new[] { "Nori", "诺里" });
+        CheckOrder(language);
         var items = new[]
         {
             Box("a", "Mint box", new[] { "mint", "薄荷箱", "box", "箱子" }, 1, "scan"),

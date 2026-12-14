@@ -5,6 +5,48 @@ const Live := preload("res://addons/gamecue_ai/live_commands.gd")
 const Verbs := {"scan": ["scan", "check", "checking", "检查", "扫描", "看看"], "paint": ["paint", "涂色"]}
 
 
+func _check_order(reader: RefCounted) -> int:
+	const SIZE = 128
+	var items := []
+	for i in SIZE:
+		items.append({"id": "k%d" % i, "generation": 1, "label": "Plate %d" % i,
+			"names": ["plate", "盘子"], "tags": [],
+			"verbs": ["scan"] if i == 1 else ["scan", "paint"],
+			"distance": i + 1, "alignment": 0, "horizontal": (i - 64) / 64.0})
+	var frame := {"actor": "host", "revision": 1, "items": items}
+	var strict := Reader.new()
+	if not strict.configure(Verbs, [], true):
+		return 1
+	var failures := 0
+	for pass_id in 2:
+		for k in range(1, SIZE + 1):
+			var suffix := "th"
+			if k % 100 < 11 or k % 100 > 13:
+				suffix = {1: "st", 2: "nd", 3: "rd"}.get(k % 10, "th")
+			var left: Dictionary = reader.resolve("scan the %d%s from the left" % [k, suffix], frame)
+			var right: Dictionary = reader.resolve("从右往左数第%d个" % k, frame, "scan")
+			if left.route != "preview" or left.target != "k%d" % (k - 1) or \
+					right.route != "preview" or right.target != "k%d" % (SIZE - k):
+				failures += 1
+				if failures < 4:
+					push_error("Rank %d pass %d, got %s %s" % [k, pass_id, left, right])
+		if strict.resolve("paint the second from the left", frame).route != "clarify" or \
+				reader.resolve("paint the second from the left", frame).target != "k2":
+			failures += 1
+		for text in ["scan the 129th from the right", "scan the 0th from the left",
+				"scan the 13rd from the left", "scan the second or third from the right",
+				"从右往左数第129个", "从左往右数第零个", "从左侧数第二个，算了"]:
+			if reader.resolve(text, frame, "scan").route == "preview":
+				failures += 1
+		items.reverse()
+	items[1].horizontal = items[0].horizontal
+	for text in ["scan the second from the left", "从右起第127个", "从左往右第二个"]:
+		if reader.resolve(text, frame, "scan").route != "clarify":
+			failures += 1
+	print("GAMECUE_COMMAND_ORDINAL ranks=128 orders=2 failures=%d" % failures)
+	return failures
+
+
 func _init() -> void:
 	var reader := Reader.new()
 	var frame := {"actor": "host", "revision": 1, "items": [
@@ -17,6 +59,7 @@ func _init() -> void:
 	if not reader.configure(Verbs, ["Nori", "诺里"]):
 		quit(1)
 		return
+	failures += _check_order(reader)
 	for order in 2:
 		var strict := Live.new()
 		if not strict.configure(Verbs, ["Nori", "诺里"], 300, null, true):

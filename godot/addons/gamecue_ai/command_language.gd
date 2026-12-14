@@ -120,8 +120,12 @@ static var _patterns := [
 	RegEx.create_from_string("\\A(?:\ue002[, ]*)?(?:(?:well|uh|oh|um|actually|hey|okay|ok|right|wow|then|哎呀|哎|唔|欸|嗯|呃|喔|啊|那个|诶|哦|那)[ ,]*)?(?:\ue002[, ]*)?(?:any chance (?:of |you (?:could|can|would) )|could i (?:ask|trouble|bother) you to |(?:i'd|i would) (?:really )?appreciate it if you (?:could|would) |(?:could|can) you (?:do me |do us )?a (?:quick )?favou?r and )(?:just |please |possibly )?\ue000 (?:the |that |this )?\ue001(?:[, ]+(?:please|if possible|thanks|thank you|for (?:me|us)|\ue002|this time|now|once more|again))*[ !?.…]*\\Z|\\A(?:\ue002[, ]*)?(?:(?:well|uh|oh|um|actually|hey|okay|ok|right|wow|then|哎呀|哎|唔|欸|嗯|呃|喔|啊|那个|诶|哦|那)[ ,]*)?(?:\ue002[, ]*)?(?:顺便|顺手|另外|还要|麻烦|请|帮忙|帮我|劳烦|拜托|记得)(?:[你您我了呀先也帮忙就下把用再请 ,]{0,10})(?:\ue001[给还也都再先去顺便帮忙]{0,4}\ue000|\ue000[一下那这只个把台张]{0,5}\ue001)(?:了|一下|好){0,2}[吧哈啊呀呗啦嘛][ !?.…]*\\Z"), # polite_framing
 	RegEx.create_from_string("\\A(?:\ue002[, ]*)?(?:(?:well|uh|oh|um|actually|hey|okay|ok|right|wow|then|哎呀|哎|唔|欸|嗯|呃|喔|啊|那个|诶|哦|那)[ ,]*)?(?:\ue002[, ]*)?(?:(?:这回|那就|就|要|我要|那|先|还是|那个|那只|那把|这把|这个|这只|我选|我指的是|我挑|我想要|我说的是|选|请|给我|麻烦|拜托|劳驾)[, ]*){0,4}(?:\ue001|(?:最|在|靠|左手|右手|正|偏){0,2}(?:左|右)[手边侧面方的头]*(?:那个|那只|那件|那台|那把|那边|那种|这一只|这个|这个的)?|(?:离|靠|最靠)[你我](?:最近|最远|那只|最近的|近一点|远一点|近一些|远一些)(?:的|那个)*)(?:[的啊吧呀哈啦呗哦]|那个|好了|就好|这一只|那一只|那一个){0,5}(?:[,! ]+(?:\ue002|谢谢[你您啦啊]*|辛苦[你您啦啊了]*|麻烦了|(?:别的|其他的?|其它的?|其余的?|剩下的?)(?:都|就|先|暂时)*(?:不要|不管|不用管|不用|放着|别动|算了)[了吧啊]*))*[ !?.…]*\\Z|\\A(?:\ue002[, ]*)?(?:(?:well|uh|oh|um|actually|hey|okay|ok|right|wow|then|哎呀|哎|唔|欸|嗯|呃|喔|啊|那个|诶|哦|那)[ ,]*)?(?:\ue002[, ]*)?(?:just |only |the |i'll take |i want |let's (?:do|try|go with) |please ){0,3}(?:\ue001(?: one)?|(?:one )?(?:to (?:your|my|the) (?:left|right)|(?:nearest|closest|furthest|farthest)(?: to| from)? (?:you|me)))(?:[, .!]+(?:(?:if (?:it(?:'s| is)|that(?:'s| is)) (?:okay|ok|fine|all right|alright)|if (?:you (?:could|can)|possible|you don't mind|that's doable))|nothing else|no others|and no other|for (?:me|now)|please|thanks|thank you|appreciate it|\ue002|(?:i'm )?curious (?:what|how) [a-z ]{1,27}))*[ !?.…]*\\Z"), # narrow_reply
 	RegEx.create_from_string("\ue001[^\ue001]{0,25}(?:口误|说岔|说拧|嘴瓢|选错|按错|说错|搞反|认反|打错|搞错|让我重选|重来|重新选|选反|抱歉|不好意思|不对|哦不|我的意思是|其实我想|我想说|我指的是|我选的是|我要的[是就]|应该是|还是换|改主意|换成|改成|改选|\\b(?:sorry|i (?:meant|mean)|my (?:mistake|bad)|wrong (?:way|one|order|item)|oops|whoops|correction|change (?:my (?:choice|pick)|that|it) to|on second thought|make (?:that|it)|the other way (?:round|around))\\b)[^\ue001]{0,28}\ue001(?:[ ,]*(?:那个|那把|那一只|吧|呀|啊|才对|才是|就好|instead|please|thanks|rather|one|\ue002))*[ !?.…]*\\Z"), # final_repair
+	RegEx.create_from_string("第[ ]*(?:[一二两三四五六七八九十百零〇]+|[0-9]+)(?![一二两三四五六七八九十百零〇0-9]|次|天|(?:场|轮|回|组|关|局|段)[了啦啊呵吧哈][,.!…])|(?<![a-z0-9])(?:[0-9]+(?:st|nd|rd|th)|(?<!a )(?<!one )second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth|thirteenth|fourteenth|fifteenth|sixteenth|seventeenth|eighteenth|nineteenth|twentieth)(?![a-z0-9]| (?:time|ago|later|thought|thoughts|guess)\\b)"), # counted
+	RegEx.create_from_string("(?<!往)(?<!向)(?<!到)从?左(?:起|(?:边|侧|手|面|头)?(?:往|向|到)右(?:数|看|算)?|(?:边|侧|手|面|头)?(?:数|算)(?:起|过来)?)"), # order_left
+	RegEx.create_from_string("(?<!往)(?<!向)(?<!到)从?右(?:起|(?:边|侧|手|面|头)?(?:往|向|到)左(?:数|看|算)?|(?:边|侧|手|面|头)?(?:数|算)(?:起|过来)?)"), # order_right
+	RegEx.create_from_string("(?:a|one|just a|wait a|spare a|give me a|hold on a) second(?:[,.! ]|$)"), # literal_second
 ]
-const DEFAULTS := [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+const DEFAULTS := [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
 const GRAMS := {
 	32: [1,8,21,29,32,33,37,38,52,54,56,57,58,59,60,62,63,65,66,68,76,77,78,87,88,90,97,98,99,100,101],
 	33: [35,57,58,62,63,75,76,77],
@@ -164,7 +168,7 @@ const GRAMS := {
 	21247: [7],
 	21478: [12,50],
 	21483: [52],
-	21491: [16,49,64,70,71,94,104],
+	21491: [16,49,64,70,71,94,104,108],
 	21516: [32],
 	21543: [3,44,88,103],
 	21548: [34],
@@ -185,7 +189,7 @@ const GRAMS := {
 	23427: [1,32,50,52],
 	23436: [52],
 	23601: [44,50],
-	24038: [15,49,64,70,71,72,94,104],
+	24038: [15,49,64,70,71,72,94,104,107],
 	24110: [42],
 	24149: [55],
 	24403: [32],
@@ -208,6 +212,7 @@ const GRAMS := {
 	30340: [52,91],
 	30475: [29],
 	31163: [46,47],
+	31532: [106],
 	31561: [1,6,32,33],
 	31639: [6,26,41,81],
 	34892: [3],
@@ -238,8 +243,12 @@ const GRAMS := {
 	6881396: [50],
 	7143525: [104],
 	7143545: [17],
+	7209060: [106],
 	7209071: [7,30,40,90],
 	7274610: [13],
+	7471204: [106],
+	7536756: [106],
+	7602280: [106],
 	7798885: [40,69,78,101],
 	1308642827: [3],
 	1308642858: [80],
@@ -569,6 +578,7 @@ const GRAMS := {
 	137446228078: [96],
 	137446293612: [57],
 	137446424673: [57,97],
+	137446490213: [109],
 	137446490228: [35],
 	137446555759: [68,84,90,98],
 	137446621296: [96],
@@ -623,7 +633,9 @@ const GRAMS := {
 	433798053987: [13],
 	433798054002: [1,52],
 	433798054003: [17],
+	433798578279: [106],
 	433798578292: [13,48,50],
+	433798774885: [106],
 	433799430245: [1,13,89],
 	433799561313: [1,34,51,74],
 	433799561315: [7,12],
@@ -632,9 +644,10 @@ const GRAMS := {
 	438093021292: [6],
 	438093021298: [15,16,18,46],
 	438093283429: [5],
+	438093545574: [106],
 	438093545582: [2,57],
 	438093938802: [0,3,6,40,41,53,69,80,81],
-	438093938805: [5],
+	438093938805: [5,106],
 	438094135397: [0,6],
 	438094135407: [19],
 	438094332018: [15,18,46],
@@ -708,6 +721,7 @@ const GRAMS := {
 	472453021801: [6,48,80],
 	472453021814: [0,6,7,31,40,41,53,69,79,81,88,96],
 	472453021816: [1,17,32],
+	472453283950: [106],
 	472453677088: [0,6,40,53,54,69,79,81,97],
 	472453677154: [69,79],
 	472453677166: [80],
@@ -752,11 +766,14 @@ const GRAMS := {
 	493927596151: [1,5],
 	493927596153: [1,34,51,55],
 	493927727218: [6,40,53,81],
+	493927858275: [106],
 	493927858277: [5],
+	493927858294: [106],
 	493928054881: [4],
 	493928054885: [34,52],
 	493928054895: [1,2,4,7,55],
 	493928120423: [55],
+	493928120440: [106],
 	493928251497: [6,53,81],
 	493928382565: [5],
 	493928513644: [5],
@@ -769,10 +786,11 @@ const GRAMS := {
 	498222563435: [6,57],
 	498222563445: [68],
 	498222825580: [2,4,45],
+	498222825582: [106],
 	498222825592: [1],
 	498223022177: [29,50,53,78,91,96],
 	498223022181: [52],
-	498223022185: [17,19,50,57,78,91,96],
+	498223022185: [17,19,50,57,78,91,96,106],
 	498223022191: [4,96],
 	498223480864: [19,104],
 	498223480940: [1,34,51],
@@ -781,6 +799,7 @@ const GRAMS := {
 	498223480943: [5,29],
 	498223677537: [2],
 	498223874164: [1,55],
+	498224005221: [106],
 	502518382691: [39],
 	502518382692: [0,6,8,81],
 	502518382700: [1,32],
@@ -1040,6 +1059,50 @@ static func _repeated_verb(text: String, gate: PackedByteArray) -> bool:
 	return _hit(73, gate, text)
 
 
+# Rank 0 means no explicit ordinal. A negative value means ask again.
+static func _ordinal(text: String, gate: PackedByteArray) -> int:
+	if not _hit(106, gate, text):
+		return 0
+	var marks: Array[RegExMatch] = _patterns[106].search_all(text)
+	if marks.size() != 1:
+		return -1
+	var token := marks[0].get_string().replace(" ", "")
+	match token:
+		"第两": return 2
+		"第一": return 1
+		"第二": return 2
+		"第三": return 3
+		"第四": return 4
+		"第五": return 5
+		"第六": return 6
+		"第七": return 7
+		"第八": return 8
+		"第九": return 9
+		"第十": return 10
+		"second": return 2
+		"third": return 3
+		"fourth": return 4
+		"fifth": return 5
+		"sixth": return 6
+		"seventh": return 7
+		"eighth": return 8
+		"ninth": return 9
+		"tenth": return 10
+		"eleventh": return 11
+		"twelfth": return 12
+	var chinese := token.begins_with("第")
+	var digits := token.substr(1) if chinese else token.left(-2)
+	if digits.is_empty() or digits.length() > 3 or digits.begins_with("0") or not digits.is_valid_int():
+		return -1
+	var k := digits.to_int()
+	if k < 1 or k > 128:
+		return -1
+	var suffix := "th"
+	if k % 100 < 11 or k % 100 > 13:
+		suffix = {1: "st", 2: "nd", 3: "rd"}.get(k % 10, "th")
+	return k if chinese or token.ends_with(suffix) else -1
+
+
 static func _policy(text: String, gate: PackedByteArray, p_has_verb: bool, p_has_item: bool, p_many_verbs: bool, p_many_items: bool, p_offer: bool) -> String:
 	var p_multi = (p_many_items or p_many_verbs)
 	if (_hit(0, gate, text) or _hit(8, gate, text)):
@@ -1202,6 +1265,8 @@ static func _policy(text: String, gate: PackedByteArray, p_has_verb: bool, p_has
 		return "none:no_action"
 	if ((not p_has_verb) and p_has_item and (not (_hit(86, gate, text) or p_clause or p_polite or _hit(99, gate, text) or _hit(17, gate, text) or _hit(18, gate, text) or _hit(15, gate, text) or _hit(16, gate, text) or _hit(21, gate, text)))):
 		return "none:unrelated"
+	if (_hit(106, gate, text) and (not _hit(109, gate, text))):
+		return "single"
 	if ((not p_has_item) and (_hit(92, gate, text) or _hit(93, gate, text) or _hit(94, gate, text))):
 		return "single"
 	if ((not p_has_verb) and (not p_has_item) and (not (_hit(17, gate, text) or _hit(18, gate, text) or _hit(15, gate, text) or _hit(16, gate, text) or _hit(21, gate, text)))):
@@ -1216,6 +1281,11 @@ static func _policy(text: String, gate: PackedByteArray, p_has_verb: bool, p_has
 
 
 static func _axis(text: String, gate: PackedByteArray) -> String:
+	if _hit(106, gate, text):
+		if (_hit(107, gate, text) and (not _hit(108, gate, text))):
+			return "left"
+		if (_hit(108, gate, text) and (not _hit(107, gate, text))):
+			return "right"
 	if (_hit(92, gate, text) and (not _hit(93, gate, text))):
 		return "left"
 	if (_hit(93, gate, text) and (not _hit(92, gate, text))):
@@ -1431,6 +1501,9 @@ func _read(input: String, items: Array, offered_verb: String, scope: Variant = n
 	var axis := _axis(line, gate)
 	if axis == "conflict" or verbs.size() > 2 or names.size() > 2:
 		return _end("clarify", "conflicting")
+	var ordinal := _ordinal(line, gate)
+	if ordinal < 0 or (ordinal != 0 and axis in ["name", "gaze"]):
+		return _end("clarify", "unresolved_order")
 	var last := pick == "last"
 	var exclude := pick == "exclude"
 	var verb := offered_verb
@@ -1452,11 +1525,12 @@ func _read(input: String, items: Array, offered_verb: String, scope: Variant = n
 	var available := false
 	var best := INF
 	var second := INF
+	var ordered: Array = []
 	for item: Dictionary in items:
 		if not noun.is_empty() and noun.ids.has(item.id) == exclude:
 			continue
 		var supports: bool = verb in item.verbs
-		if scope != null and supports:
+		if scope != null and supports and ordinal == 0:
 			scope[item.id] = verb
 		if not _strict_reference and not supports:
 			continue
@@ -1474,6 +1548,9 @@ func _read(input: String, items: Array, offered_verb: String, scope: Variant = n
 				cost = -item.distance if axis == "actor_far" else item.distance
 			"gaze":
 				cost = -item.alignment
+		if ordinal:
+			ordered.append([cost, item.id, supports])
+			continue
 		if cost < best:
 			second = best
 			best = cost
@@ -1481,6 +1558,19 @@ func _read(input: String, items: Array, offered_verb: String, scope: Variant = n
 			available = supports
 		elif cost < second:
 			second = cost
+	if ordinal:
+		if ordered.size() < ordinal:
+			return _end("clarify", "unresolved_order")
+		ordered.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
+		var chosen: Array = ordered[ordinal - 1]
+		if (ordinal > 1 and chosen[0] - ordered[ordinal - 2][0] <= 0.001) or \
+				(ordinal < ordered.size() and ordered[ordinal][0] - chosen[0] <= 0.001):
+			return _end("clarify", "ambiguous_order")
+		if not chosen[2]:
+			return _end("clarify", "unavailable")
+		if scope != null:
+			scope[chosen[1]] = verb
+		return {"route": "preview", "verb": verb, "target": chosen[1], "reason": "ordinal"}
 	if not available:
 		return _end("clarify", "unavailable")
 	if second - best <= 0.001 or (axis == "gaze" and best > -0.9):
