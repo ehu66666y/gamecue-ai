@@ -19,6 +19,12 @@ namespace LSM.GameAI
             "?|above all|apart from|away from|closest|nearest|furthest|farthest|near|nearer|next row|further|farther|besides|first|second|third|fourth|fifth|sixth|seventh|eighth|last one|other side|behind|in front|outside|opposite of",
             "!|取消|作废|撤回|撤销|收回|别|停|算了|算啦|算吧|等等|等一下|等会|先别|先不|取消了|撤掉|勿|休想|禁止|并非|没想好|没决定|不必|不用|不想|不需要|不要|不许|不能|不行|不对劲|不再|没让|没有|没说|没想|放弃|作罢|打住|开玩笑|反悔|当我没说|当没说过|免了|开个玩笑|不确定|不知道|忘了",
             "!|他问|她问|说过|他说|她说|都说|据说|听说|提到|原来|昨天|上次|以前|如果|假如|假设|为什么|谁|多少|什么|是不是|有没有|或|二选一|还是|全部|一起|两个|随便|随意|任意|任选|哪个都行|都可以|其中一|都要|远一点|近一点|更近|更远|最近|最远|后面|前面|对面|之外|除了|第|不可以",
+            "nw|upper left|top left|north west|northwest|upper left hand|top left hand|top lefthand|左上|左上方|左上角|最左上角|西北|西北角",
+            "ne|upper right|top right|north east|northeast|upper right hand|top right hand|top righthand|右上|右上方|右上角|最右上角|东北|东北角",
+            "sw|lower left|bottom left|south west|southwest|lower left hand|bottom left hand|bottom lefthand|左下|左下方|左下角|最左下角|西南|西南角",
+            "se|lower right|bottom right|south east|southeast|lower right hand|bottom right hand|bottom righthand|右下|右下方|右下角|最右下角|东南|东南角",
+            "mid|dead center|middle one|right in the middle|dead centre|正中央|正中心|正中间|正中",
+            "-|bring over|hand over|pass over|take over|bring it over|take it over|hand it over|over there|over here|over to",
             "not|not|不是",
             "but|but|而是|是",
             "actually|actually|scratch that|i mean|i meant|make that|correction|sorry i mean|不对|我是说|改成|换成|改为|说错了",
@@ -104,9 +110,43 @@ namespace LSM.GameAI
 
         static string Label(int mask) => "v" + mask.ToString(System.Globalization.CultureInfo.InvariantCulture);
 
+        // A corner is the intersection of two visible extrema. Never choose
+        // the nearest occupied cell when the literal cell is empty.
+        static int Grid(string role, SceneCandidate[] rows)
+        {
+            int left = int.MaxValue, top = int.MaxValue, right = int.MinValue, bottom = int.MinValue;
+            for (int i = 0; i < rows.Length; i++)
+            {
+                var row = rows[i];
+                if (!row.X.HasValue) return -1;
+                for (int j = 0; j < i; j++) if (row.X == rows[j].X && row.Y == rows[j].Y) return -2;
+                left = Math.Min(left, row.X.Value);
+                right = Math.Max(right, row.X.Value);
+                top = Math.Min(top, row.Y.Value);
+                bottom = Math.Max(bottom, row.Y.Value);
+            }
+            if (role != "mid" && (left == right || top == bottom)) return 0;
+            int x2 = role == "mid" ? left + right : role[1] == 'w' ? 2 * left : 2 * right;
+            int y2 = role == "mid" ? top + bottom : role[0] == 'n' ? 2 * top : 2 * bottom;
+            for (int i = 0; i < rows.Length; i++)
+                if (rows[i].X * 2 == x2 && rows[i].Y * 2 == y2) return 1 << i;
+            return 0;
+        }
+
+        static bool Relative(string role)
+        {
+            switch (role)
+            {
+                case "left of": case "right of": case "above": case "below": case "next to":
+                case "diagonal to": case "between": case "左": case "右": case "上面":
+                case "下面": case "旁边": case "对角": case "之间": return true;
+                default: return false;
+            }
+        }
+
         /// <summary>Only information disclosed in this turn can identify an item.</summary>
         public static SceneReferenceResult Resolve(string phrase, SceneCandidate[] ranked,
-            string[] nouns, string[] actionPrefixes = null)
+            string[] nouns, string[] actionPrefixes = null, bool allowRelativeAnchors = false)
         {
             var words = Split(phrase, 256);
             if (words == null || words.Count == 0) return new SceneReferenceResult("invalid_text");
@@ -159,6 +199,17 @@ namespace LSM.GameAI
                     if (syntax) { role = candidate; best = 0; end = j + 1; }
                     else if (role == null && masks.TryGetValue(key, out int mask)) { best = mask; end = j + 1; }
                 }
+                if (role == "-") continue;
+                // An alias may describe a landmark near an item, not the item
+                // itself. Inferring an anchor from that tag requires host consent.
+                if (!allowRelativeAnchors && Relative(role)) return new SceneReferenceResult("missing_anchor");
+                if (role == "nw" || role == "ne" || role == "sw" || role == "se" || role == "mid")
+                {
+                    best = Grid(role, ranked);
+                    if (best == -1) return new SceneReferenceResult("missing_geometry");
+                    if (best == -2) return new SceneReferenceResult("duplicate_cell");
+                    if (best == 0) return new SceneReferenceResult("no_match");
+                }
                 if (best > 0) { use.Add(best); terms.Add(Label(best)); }
                 else if (role == "?") return new SceneReferenceResult("incomplete");
                 else if (role != null)
@@ -197,7 +248,7 @@ namespace LSM.GameAI
 
         /// <summary>Bind evidence to this exact request and rank ownership.</summary>
         public static ReviewVote Vote(ReviewRequest current, SceneCandidate[] ranked,
-            string[] nouns, string[] actionPrefixes = null)
+            string[] nouns, string[] actionPrefixes = null, bool allowRelativeAnchors = false)
         {
             if (current == null || ranked == null || ranked.Length != current.Choices.Count ||
                 ReviewProtocol.Encode(current) == null) return null;
@@ -206,7 +257,7 @@ namespace LSM.GameAI
                 var item = ranked[choice.Rank - 1];
                 if (item == null || item.Observation != current || item.Choice != choice) return null;
             }
-            int target = Resolve(current.Text, ranked, nouns, actionPrefixes).Index;
+            int target = Resolve(current.Text, ranked, nouns, actionPrefixes, allowRelativeAnchors).Index;
             if (target < 0) return null;
             var scores = new int[ranked.Length];
             for (int i = 0; i < scores.Length; i++)

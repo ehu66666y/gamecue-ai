@@ -17,6 +17,7 @@ public sealed class Row
 public sealed class Example
 {
     public bool evidence { get; set; }
+    public bool anchors { get; set; }
     public string text { get; set; }
     public Row[] rows { get; set; }
     public string[] nouns { get; set; }
@@ -52,9 +53,9 @@ static class Check
         var ranked = Publish(item, current);
         var raw = item.rows.Select(row => new SceneCandidate(row.rank, row.features, row.x, row.y)).ToArray();
         SceneReferenceResult Resolve(string text, SceneCandidate[] rows, string[] nouns, string[] prefixes) =>
-            item.evidence ? AttributeEvidence.Resolve(text, rows, nouns, prefixes) : SceneReference.Resolve(text, rows, nouns, prefixes);
+            item.evidence ? AttributeEvidence.Resolve(text, rows, nouns, prefixes, item.anchors) : SceneReference.Resolve(text, rows, nouns, prefixes);
         ReviewVote Vote(ReviewRequest r, SceneCandidate[] rows, string[] nouns, string[] prefixes) =>
-            item.evidence ? AttributeEvidence.Vote(r, rows, nouns, prefixes) : SceneReference.Vote(r, rows, nouns, prefixes);
+            item.evidence ? AttributeEvidence.Vote(r, rows, nouns, prefixes, item.anchors) : SceneReference.Vote(r, rows, nouns, prefixes);
         var result = Resolve(item.text, ranked, item.nouns, item.prefixes);
         var local = Resolve(item.text, raw, item.nouns, item.prefixes);
         Require(Fields(result).SequenceEqual(Fields(local)), "Unbound diagnostics changed");

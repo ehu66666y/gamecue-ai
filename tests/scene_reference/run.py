@@ -34,11 +34,11 @@ BOARD = [
 def scenarios():
     cases, expected = [], []
 
-    def add(text, answer, rows=BOARD, nouns=NOUNS, prefixes=PREFIXES, evidence=False):
+    def add(text, answer, rows=BOARD, nouns=NOUNS, prefixes=PREFIXES, evidence=False, anchors=False):
         for reverse in (False, True):
             order = rows[::-1] if reverse else rows
             cases.append(dict(text=text, rows=[dict(row, rank=i + 1) for i, row in enumerate(order)],
-                              nouns=nouns, prefixes=prefixes, evidence=evidence))
+                              nouns=nouns, prefixes=prefixes, evidence=evidence, anchors=anchors))
             if isinstance(answer, int):
                 expected.append((len(rows) - answer - 1 if reverse else answer, "match"))
             else:
@@ -179,7 +179,7 @@ def scenarios():
         ("甭检查芦苇。", "incomplete"),
         ("禁止操作芦苇", "conflict"),
     ]:
-        add(phrase, answer, evidence=True)
+        add(phrase, answer, evidence=True, anchors=True)
     for size in range(2, 9):
         items = [cell(i, 0, f"p{i}|薄片{i}", "white|白", "orange|橘" if i % 2 else "grey|灰")
                  for i in range(size)]
@@ -199,6 +199,21 @@ def scenarios():
     add("red", 0, trick, evidence=True)
     add("red", "invalid_rows", trick[:1], evidence=True)
     add("green", "invalid_vocabulary", [cell(1, 0, "green"), cell(2, 0, "a" * 129)], evidence=True)
+    grid = [cell(0, 0, "dry|干"), cell(1, 0, "mist|雾"), cell(0, 1, "wet|湿"), cell(1, 1, "dew|露水")]
+    for prompt, wanted in [
+        ("Please bring over the wet tile", 2), ("Could I have the one on the upper right?", 1),
+        ("选择最左上角那个", 0), ("那块西南角的样本", 2), ("The southeast one!", 3),
+        ("top left one that's wet", "no_match"), ("the one above the dew", "missing_anchor"),
+        ("near the mist", "incomplete"), ("干的旁边那个", "missing_anchor"),
+        ("the one in the dead centre", "no_match"), ("bring over the first one", "incomplete"),
+        ("please bring the wet one over here", 2), ("下雨了，右下角的样本", 3),
+    ]:
+        add(prompt, wanted, grid, evidence=True)
+    add("Inspect the one above the dew", 1, grid, evidence=True, anchors=True)
+    add("top left", "missing_geometry", [cell(None, None, "green"), cell(2, 0, "blue")], evidence=True)
+    add("top left", "duplicate_cell", grid + [grid[0]], evidence=True)
+    add("the bottom right", "no_match", grid[:-1], evidence=True)
+    add("the middle one", 1, [cell(i, 0, f"key-{i}") for i in range(3)], evidence=True)
     return cases, expected
 
 

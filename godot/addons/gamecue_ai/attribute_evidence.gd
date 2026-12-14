@@ -13,6 +13,12 @@ const TERMS := [
 	"?|above all|apart from|away from|closest|nearest|furthest|farthest|near|nearer|next row|further|farther|besides|first|second|third|fourth|fifth|sixth|seventh|eighth|last one|other side|behind|in front|outside|opposite of",
 	"!|取消|作废|撤回|撤销|收回|别|停|算了|算啦|算吧|等等|等一下|等会|先别|先不|取消了|撤掉|勿|休想|禁止|并非|没想好|没决定|不必|不用|不想|不需要|不要|不许|不能|不行|不对劲|不再|没让|没有|没说|没想|放弃|作罢|打住|开玩笑|反悔|当我没说|当没说过|免了|开个玩笑|不确定|不知道|忘了",
 	"!|他问|她问|说过|他说|她说|都说|据说|听说|提到|原来|昨天|上次|以前|如果|假如|假设|为什么|谁|多少|什么|是不是|有没有|或|二选一|还是|全部|一起|两个|随便|随意|任意|任选|哪个都行|都可以|其中一|都要|远一点|近一点|更近|更远|最近|最远|后面|前面|对面|之外|除了|第|不可以",
+	"nw|upper left|top left|north west|northwest|upper left hand|top left hand|top lefthand|左上|左上方|左上角|最左上角|西北|西北角",
+	"ne|upper right|top right|north east|northeast|upper right hand|top right hand|top righthand|右上|右上方|右上角|最右上角|东北|东北角",
+	"sw|lower left|bottom left|south west|southwest|lower left hand|bottom left hand|bottom lefthand|左下|左下方|左下角|最左下角|西南|西南角",
+	"se|lower right|bottom right|south east|southeast|lower right hand|bottom right hand|bottom righthand|右下|右下方|右下角|最右下角|东南|东南角",
+	"mid|dead center|middle one|right in the middle|dead centre|正中央|正中心|正中间|正中",
+	"-|bring over|hand over|pass over|take over|bring it over|take it over|hand it over|over there|over here|over to",
 	"not|not|不是",
 	"but|but|而是|是",
 	"actually|actually|scratch that|i mean|i meant|make that|correction|sorry i mean|不对|我是说|改成|换成|改为|说错了",
@@ -107,7 +113,40 @@ static func _error(reason: String) -> Dictionary:
 	result.erase("_mask")
 	result.make_read_only()
 	return result
-static func resolve(phrase: String, ranked: Array, nouns: Array, action_prefixes: Array = []) -> Dictionary:
+# Select the literal cell only. A void corner or half-cell centre has no match.
+static func _grid(role: String, rows: Array) -> int:
+	var left := 32768
+	var right := -32768
+	var top := 32768
+	var bottom := -32768
+	for i in rows.size():
+		var row: Dictionary = rows[i]
+		if row.get("x") == null:
+			return -1
+		for j in i:
+			if row.x == rows[j].x and row.y == rows[j].y:
+				return -2
+		left = mini(left, row.x)
+		right = maxi(right, row.x)
+		top = mini(top, row.y)
+		bottom = maxi(bottom, row.y)
+	if role != "mid" and (left == right or top == bottom):
+		return 0
+	var x2 := left + right if role == "mid" else 2 * (left if role[1] == "w" else right)
+	var y2 := top + bottom if role == "mid" else 2 * (top if role[0] == "n" else bottom)
+	for i in rows.size():
+		if rows[i].x * 2 == x2 and rows[i].y * 2 == y2:
+			return 1 << i
+	return 0
+
+
+static func _relative(role: String) -> bool:
+	return role in ["left of", "right of", "above", "below", "next to", "diagonal to", "between",
+			"左", "右", "上面", "下面", "旁边", "对角", "之间"]
+
+
+static func resolve(phrase: String, ranked: Array, nouns: Array, action_prefixes: Array = [],
+		allow_relative_anchors := false) -> Dictionary:
 	var words := _split(phrase, 256)
 	if words.is_empty():
 		return _error("invalid_text")
@@ -164,6 +203,18 @@ static func resolve(phrase: String, ranked: Array, nouns: Array, action_prefixes
 			elif role.is_empty() and masks.has(key):
 				best = masks[key]
 				end = j + 1
+		if role == "-":
+			continue
+		if not allow_relative_anchors and _relative(role):
+			return _error("missing_anchor")
+		if role in ["nw", "ne", "sw", "se", "mid"]:
+			best = _grid(role, ranked)
+			if best == -1:
+				return _error("missing_geometry")
+			if best == -2:
+				return _error("duplicate_cell")
+			if best == 0:
+				return _error("no_match")
 		if best > 0:
 			used[best] = true
 			terms.append("v%d" % best)
@@ -200,7 +251,8 @@ static func resolve(phrase: String, ranked: Array, nouns: Array, action_prefixes
 
 
 ## Only accept the exact immutable observation and choices that supplied these rows.
-static func vote(current: Dictionary, ranked: Array, nouns: Array, action_prefixes: Array = []) -> Dictionary:
+static func vote(current: Dictionary, ranked: Array, nouns: Array, action_prefixes: Array = [],
+		allow_relative_anchors := false) -> Dictionary:
 	if not Scene._frozen(current) or not Wire.valid_request(current) or current.choices.size() != ranked.size():
 		return {}
 	for choice in current.choices:
@@ -210,7 +262,7 @@ static func vote(current: Dictionary, ranked: Array, nouns: Array, action_prefix
 				not row.features.is_read_only() or row.features.size() > 8 or \
 				not row.features.all(func(group): return group is Array and group.is_read_only()):
 			return {}
-	var result := resolve(current.text, ranked, nouns, action_prefixes)
+	var result := resolve(current.text, ranked, nouns, action_prefixes, allow_relative_anchors)
 	if result.index < 0:
 		return {}
 	var scores := []

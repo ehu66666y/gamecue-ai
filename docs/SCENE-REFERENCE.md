@@ -106,3 +106,23 @@ For diagnostics, use `SceneReference.Resolve(phrase, rows, nouns, actionPrefixes
 Use a complete public description of each choice. Omitted features cannot be inferred. Supply 0–8 groups per row, 1–8 aliases per group, at most 16 common nouns and 16 action prefixes. Terms are at most 48 characters and 16 words or Han characters. The phrase limit is 256 characters. ASCII words, digits, hyphens and Han characters are supported. Whole English words and longest declared terms are matched. ASCII case is folded except for an explicitly published letter `A`, which is distinct from the article `a`. Keep terms distinct from grammatical operators. Avoid giving one compound alias a competing literal meaning.
 
 Both coordinates are optional together for attribute-only matching. A spatial request requires **every** row to have a distinct integer cell, each component from −32767 through 32767. Use one declared view frame for the entire turn. Depth, continuously moving geometry, nested relations, pronouns from old turns and arbitrary free-form speech are outside this grammar. For a simulation, the cell describes a public observation only. The host still handles motion planning and safety constraints.
+
+## Conversational attribute evidence
+
+When someone says “Could you bring over the blue square, please?”, a strict spatial parser can decline the extra words. The optional `AttributeEvidence` reader recognizes whole public aliases, intersects their candidate sets and ignores unmatched words. Pass the same published rows, nouns and action prefixes as above. It accepts 2–8 current choices. A shared feature such as *blue* can narrow the set without silently choosing the first blue item. Letter runs stay whole, so *blueberry* cannot select *blue*.
+
+```csharp
+var hint = AttributeEvidence.Vote(request, rows, nouns, prefixes);
+```
+
+```gdscript
+const Attributes := preload("res://addons/gamecue_ai/attribute_evidence.gd")
+# In the callback for this observation
+var hint := Attributes.vote(request, rows, nouns, prefixes)
+```
+
+Both readers use the `scene_reference` family. Pick one for a request. A successful ballot uses a binary 10000 score to denote a unique match within this restricted vocabulary. It has no statistical confidence interpretation. With the default quorum of two, add an independent family such as a similarity model. Catch missing or disputed evidence locally. This reader cannot authorize a verb, confirm a receipt or establish that the requested action is feasible.
+
+**Which object is the reference point?** Suppose the tag *globe* describes a window above a globe. Treating that window as the globe would select the wrong window. By default the conversational path abstains on relative references. Only pass `allowRelativeAnchors: true` (the fifth argument in GDScript) if you know all anchor aliases describe the objects themselves. Absolute corners and the centre require complete integer coordinates. An empty corner, a missing coordinate, a half-cell centre or duplicate cells means abstain. Run a new query after any change.
+
+**Unknown details matter.** If only *blue* is registered, “blue with the missing clasp” might describe an absent object. The reader blocks many negative, alternative and reported phrases, but it cannot recognize every qualifier. Publish distinguishing features, include unavailable examples in testing and ask the player to confirm the visible label. For critical choices use exact selection or clarification. The [two-engine example](COORDINATION.md) illustrates the control flow. The [independent recordings](../benchmarks/meaning08/PROTOCOL.md) preserve the original measurements including the errors that led to the more conservative default.
