@@ -1,0 +1,935 @@
+[
+  {
+    "id": "reedcut_dub_stage",
+    "actor": "kit",
+    "addresses": [
+      "Kit",
+      "阿奇"
+    ],
+    "verbs": {
+      "solo_clip": [
+        "solo",
+        "isolate",
+        "on its own",
+        "by itself",
+        "in solo",
+        "独听",
+        "单听",
+        "只听",
+        "单独听",
+        "独奏",
+        "单放"
+      ],
+      "mute_clip": [
+        "mute",
+        "silence",
+        "kill",
+        "sound off",
+        "turn off",
+        "静音",
+        "消音",
+        "关掉",
+        "关了",
+        "关一下",
+        "别出声"
+      ],
+      "loop_clip": [
+        "loop",
+        "on repeat",
+        "repeat",
+        "keep replaying",
+        "循环",
+        "单曲循环",
+        "反复放",
+        "循环播放",
+        "循环听"
+      ],
+      "seek_clip": [
+        "cue up",
+        "cue",
+        "jump to",
+        "go to",
+        "take me to",
+        "seek to",
+        "跳到",
+        "跳去",
+        "定位到",
+        "回到",
+        "拉到",
+        "回去找"
+      ]
+    },
+    "items": [
+      {
+        "id": "ferry_bell",
+        "generation": 1,
+        "label": "Ferry Bell",
+        "verbs": [
+          "solo_clip",
+          "mute_clip",
+          "loop_clip"
+        ],
+        "names": [
+          "Ferry Bell",
+          "ferry chime",
+          "boat bell",
+          "渡轮铃声",
+          "轮渡的铃",
+          "船铃",
+          "铃声",
+          "bell"
+        ],
+        "tags": [
+          "foley",
+          "harbor"
+        ],
+        "distance": 4.871,
+        "player_distance": 6.28,
+        "horizontal": -4.15,
+        "alignment": 0.5235
+      },
+      {
+        "id": "tram_bell",
+        "generation": 1,
+        "label": "Tram Bell",
+        "verbs": [
+          "mute_clip",
+          "loop_clip",
+          "seek_clip"
+        ],
+        "names": [
+          "Tram Bell",
+          "trolley bell",
+          "streetcar bell",
+          "电车铃声",
+          "电车的铃",
+          "车铃",
+          "铃声",
+          "bell"
+        ],
+        "tags": [
+          "foley",
+          "street"
+        ],
+        "distance": 6.061,
+        "player_distance": 3.645,
+        "horizontal": 3.7,
+        "alignment": 0.792
+      },
+      {
+        "id": "mina_close",
+        "generation": 1,
+        "label": "Mina Close",
+        "verbs": [
+          "solo_clip",
+          "mute_clip",
+          "seek_clip"
+        ],
+        "names": [
+          "Mina Close",
+          "mina's close mic",
+          "mina close mic",
+          "close mic",
+          "米娜近麦",
+          "米娜的近麦",
+          "近麦",
+          "米娜",
+          "mina"
+        ],
+        "tags": [
+          "speech",
+          "dry"
+        ],
+        "distance": 1.304,
+        "player_distance": 2.787,
+        "horizontal": -0.7,
+        "alignment": 0.8437
+      },
+      {
+        "id": "mina_room",
+        "generation": 1,
+        "label": "Mina Room",
+        "verbs": [
+          "solo_clip",
+          "loop_clip",
+          "seek_clip"
+        ],
+        "names": [
+          "Mina Room",
+          "mina room mic",
+          "mina's room mic",
+          "room mic",
+          "米娜远麦",
+          "米娜的远麦",
+          "远麦",
+          "米娜",
+          "mina"
+        ],
+        "tags": [
+          "speech",
+          "room"
+        ],
+        "distance": 4.253,
+        "player_distance": 3.296,
+        "horizontal": 0.16,
+        "alignment": 0.9993
+      },
+      {
+        "id": "tunnel_bed",
+        "generation": 1,
+        "label": "Tunnel Bed",
+        "verbs": [
+          "solo_clip",
+          "mute_clip",
+          "loop_clip",
+          "seek_clip"
+        ],
+        "names": [
+          "Tunnel Bed",
+          "tunnel ambience",
+          "tunnel tone",
+          "隧道底噪",
+          "隧道环境声",
+          "隧道声"
+        ],
+        "tags": [
+          "bed",
+          "texture"
+        ],
+        "distance": 6.32,
+        "player_distance": 6.339,
+        "horizontal": -2.75,
+        "alignment": 0.9004
+      },
+      {
+        "id": "platform_pa",
+        "generation": 1,
+        "label": "Platform PA",
+        "verbs": [
+          "mute_clip",
+          "loop_clip"
+        ],
+        "names": [
+          "Platform PA",
+          "station announcement",
+          "platform announcement",
+          "站台广播",
+          "车站广播",
+          "报站声"
+        ],
+        "tags": [
+          "speech",
+          "station"
+        ],
+        "distance": 2.959,
+        "player_distance": 0.394,
+        "horizontal": 2.4,
+        "alignment": 0.5847
+      }
+    ]
+  },
+  {
+    "id": "brackish_trace_archive",
+    "actor": "rin",
+    "addresses": [
+      "Rin",
+      "小凛"
+    ],
+    "verbs": {
+      "pin_trace": [
+        "pin",
+        "pin up",
+        "keep on top",
+        "lock to the top",
+        "固定",
+        "置顶",
+        "钉住",
+        "钉上",
+        "钉到上面"
+      ],
+      "flag_trace": [
+        "flag",
+        "mark suspect",
+        "mark as suspect",
+        "mark for review",
+        "tag for review",
+        "标疑",
+        "标成可疑",
+        "标为可疑",
+        "打疑点",
+        "标记待查",
+        "标个疑"
+      ],
+      "smooth_trace": [
+        "smooth",
+        "smooth out",
+        "smoothing",
+        "moving average",
+        "平滑",
+        "平滑处理",
+        "滑动平均",
+        "做个均线",
+        "去毛刺"
+      ],
+      "overlay_trace": [
+        "overlay",
+        "superimpose",
+        "layer",
+        "add to the plot",
+        "叠加",
+        "叠到",
+        "叠上",
+        "叠一层",
+        "叠进",
+        "叠在"
+      ]
+    },
+    "items": [
+      {
+        "id": "north_salt",
+        "generation": 1,
+        "label": "North Pier Salinity",
+        "verbs": [
+          "pin_trace",
+          "flag_trace",
+          "overlay_trace"
+        ],
+        "names": [
+          "North Pier Salinity",
+          "north salinity",
+          "north pier salt",
+          "北栈桥盐度",
+          "北桥盐度",
+          "北栈桥的盐度",
+          "salinity",
+          "盐度",
+          "north pier",
+          "北栈桥"
+        ],
+        "tags": [
+          "salt",
+          "north"
+        ],
+        "distance": 3.103,
+        "player_distance": 0.272,
+        "horizontal": -2.32,
+        "alignment": 0.664
+      },
+      {
+        "id": "north_flow",
+        "generation": 1,
+        "label": "North Pier Speed",
+        "verbs": [
+          "pin_trace",
+          "flag_trace",
+          "smooth_trace"
+        ],
+        "names": [
+          "North Pier Speed",
+          "north pier flow",
+          "north speed",
+          "北栈桥流速",
+          "北桥流速",
+          "北栈桥的流速",
+          "speed",
+          "流速",
+          "north pier",
+          "北栈桥"
+        ],
+        "tags": [
+          "speed",
+          "north"
+        ],
+        "distance": 5.914,
+        "player_distance": 6.866,
+        "horizontal": 4.48,
+        "alignment": 0.6527
+      },
+      {
+        "id": "bar_salt",
+        "generation": 1,
+        "label": "Outer Bar Salinity",
+        "verbs": [
+          "pin_trace",
+          "smooth_trace",
+          "overlay_trace"
+        ],
+        "names": [
+          "Outer Bar Salinity",
+          "bar salt",
+          "outer salinity",
+          "外沙洲盐度",
+          "外滩盐度",
+          "外沙洲的盐度",
+          "salinity",
+          "盐度",
+          "outer bar",
+          "外沙洲"
+        ],
+        "tags": [
+          "salt",
+          "bar"
+        ],
+        "distance": 5.25,
+        "player_distance": 3.927,
+        "horizontal": -0.05,
+        "alignment": 1.0
+      },
+      {
+        "id": "bar_flow",
+        "generation": 1,
+        "label": "Outer Bar Speed",
+        "verbs": [
+          "flag_trace",
+          "smooth_trace",
+          "overlay_trace"
+        ],
+        "names": [
+          "Outer Bar Speed",
+          "bar flow",
+          "outer speed",
+          "外沙洲流速",
+          "外滩流速",
+          "外沙洲的流速",
+          "speed",
+          "流速",
+          "outer bar",
+          "外沙洲"
+        ],
+        "tags": [
+          "speed",
+          "bar"
+        ],
+        "distance": 1.416,
+        "player_distance": 3.29,
+        "horizontal": 1.05,
+        "alignment": 0.6709
+      },
+      {
+        "id": "marsh_oxygen",
+        "generation": 1,
+        "label": "Marsh Oxygen",
+        "verbs": [
+          "pin_trace",
+          "flag_trace",
+          "smooth_trace",
+          "overlay_trace"
+        ],
+        "names": [
+          "Marsh Oxygen",
+          "marsh o2",
+          "marsh do",
+          "marsh dissolved oxygen",
+          "沼泽溶氧",
+          "沼泽溶解氧",
+          "湿地溶氧",
+          "芦苇荡溶氧"
+        ],
+        "tags": [
+          "oxygen",
+          "wetland"
+        ],
+        "distance": 6.29,
+        "player_distance": 3.488,
+        "horizontal": -4.18,
+        "alignment": 0.7472
+      },
+      {
+        "id": "canal_murk",
+        "generation": 1,
+        "label": "Canal Turbidity",
+        "verbs": [
+          "flag_trace",
+          "overlay_trace"
+        ],
+        "names": [
+          "Canal Turbidity",
+          "canal haze",
+          "canal cloudiness",
+          "运河浊度",
+          "运河的浊度",
+          "运河浑浊度"
+        ],
+        "tags": [
+          "canal",
+          "turbidity"
+        ],
+        "distance": 3.525,
+        "player_distance": 4.534,
+        "horizontal": 2.38,
+        "alignment": 0.7376
+      }
+    ]
+  },
+  {
+    "id": "thistle_post_guild",
+    "actor": "pip",
+    "addresses": [
+      "Pip",
+      "皮皮"
+    ],
+    "verbs": {
+      "appraise_parcel": [
+        "appraise",
+        "price",
+        "price check",
+        "value",
+        "estimate the value",
+        "估价",
+        "鉴价",
+        "估个价",
+        "估一下价",
+        "看看值多少",
+        "估值"
+      ],
+      "ward_parcel": [
+        "ward",
+        "protect",
+        "shield",
+        "put a ward on",
+        "下护咒",
+        "加护",
+        "上护咒",
+        "护咒",
+        "防护咒",
+        "套个盾"
+      ],
+      "seal_parcel": [
+        "seal",
+        "wax",
+        "stamp shut",
+        "封蜡",
+        "火漆",
+        "封口",
+        "封上",
+        "封一下",
+        "封好"
+      ],
+      "return_parcel": [
+        "return",
+        "send back",
+        "bounce",
+        "back to sender",
+        "退回",
+        "退件",
+        "退给寄件人",
+        "退掉",
+        "退回去",
+        "原路退",
+        "退还"
+      ]
+    },
+    "items": [
+      {
+        "id": "egret_letter",
+        "generation": 1,
+        "label": "Egret Letter",
+        "verbs": [
+          "ward_parcel",
+          "seal_parcel",
+          "return_parcel"
+        ],
+        "names": [
+          "Egret Letter",
+          "egret's letter",
+          "egret note",
+          "白鹭的信",
+          "白鹭信件",
+          "白鹭来信",
+          "白鹭",
+          "信件",
+          "egret",
+          "letter"
+        ],
+        "tags": [
+          "paper",
+          "egret"
+        ],
+        "distance": 2.999,
+        "player_distance": 0.277,
+        "horizontal": 1.9,
+        "alignment": 0.7737
+      },
+      {
+        "id": "egret_crate",
+        "generation": 1,
+        "label": "Egret Crate",
+        "verbs": [
+          "appraise_parcel",
+          "seal_parcel",
+          "return_parcel"
+        ],
+        "names": [
+          "Egret Crate",
+          "egret's crate",
+          "egret box",
+          "白鹭木箱",
+          "白鹭的箱子",
+          "白鹭箱",
+          "白鹭",
+          "木箱",
+          "egret",
+          "crate"
+        ],
+        "tags": [
+          "wood",
+          "egret"
+        ],
+        "distance": 5.81,
+        "player_distance": 6.675,
+        "horizontal": -4.52,
+        "alignment": 0.6283
+      },
+      {
+        "id": "lark_letter",
+        "generation": 1,
+        "label": "Lark Letter",
+        "verbs": [
+          "appraise_parcel",
+          "ward_parcel",
+          "seal_parcel"
+        ],
+        "names": [
+          "Lark Letter",
+          "lark's letter",
+          "lark note",
+          "云雀的信",
+          "云雀信件",
+          "云雀来信",
+          "云雀",
+          "信件",
+          "lark",
+          "letter"
+        ],
+        "tags": [
+          "paper",
+          "lark"
+        ],
+        "distance": 3.451,
+        "player_distance": 2.474,
+        "horizontal": -0.08,
+        "alignment": 0.9997
+      },
+      {
+        "id": "lark_jar",
+        "generation": 1,
+        "label": "Lark Jar",
+        "verbs": [
+          "appraise_parcel",
+          "ward_parcel",
+          "return_parcel"
+        ],
+        "names": [
+          "Lark Jar",
+          "lark's jar",
+          "lark pot",
+          "云雀罐子",
+          "云雀的罐子",
+          "云雀陶罐",
+          "云雀",
+          "lark"
+        ],
+        "tags": [
+          "clay",
+          "lark"
+        ],
+        "distance": 1.366,
+        "player_distance": 3.302,
+        "horizontal": -1.1,
+        "alignment": 0.5929
+      },
+      {
+        "id": "pearl_crate",
+        "generation": 1,
+        "label": "Pearl Crate",
+        "verbs": [
+          "appraise_parcel",
+          "ward_parcel",
+          "seal_parcel",
+          "return_parcel"
+        ],
+        "names": [
+          "Pearl Crate",
+          "pearl box",
+          "box of pearls",
+          "珍珠木箱",
+          "珍珠箱",
+          "装珍珠的箱子",
+          "木箱",
+          "crate"
+        ],
+        "tags": [
+          "wood",
+          "pearls"
+        ],
+        "distance": 6.48,
+        "player_distance": 3.917,
+        "horizontal": 2.68,
+        "alignment": 0.9105
+      },
+      {
+        "id": "glass_finch",
+        "generation": 1,
+        "label": "Glass Finch",
+        "verbs": [
+          "appraise_parcel",
+          "ward_parcel"
+        ],
+        "names": [
+          "Glass Finch",
+          "crystal finch",
+          "finch figurine",
+          "玻璃雀",
+          "玻璃小雀",
+          "水晶雀"
+        ],
+        "tags": [
+          "glass",
+          "fragile"
+        ],
+        "distance": 4.675,
+        "player_distance": 2.793,
+        "horizontal": 4.56,
+        "alignment": 0.2203
+      }
+    ]
+  },
+  {
+    "id": "hollow_tide_party",
+    "actor": "noor",
+    "addresses": [
+      "Noor",
+      "诺尔"
+    ],
+    "verbs": {
+      "mend_ally": [
+        "heal",
+        "mend",
+        "top up",
+        "top off",
+        "patch up",
+        "heals",
+        "治疗",
+        "回血",
+        "抬血",
+        "补血",
+        "加血",
+        "奶",
+        "抬一口"
+      ],
+      "cleanse_ally": [
+        "cleanse",
+        "dispel",
+        "purge",
+        "remove debuffs",
+        "clear the debuff",
+        "驱散",
+        "净化",
+        "解控",
+        "解状态",
+        "去负面",
+        "清掉负面"
+      ],
+      "veil_ally": [
+        "veil",
+        "cloak",
+        "hide",
+        "stealth",
+        "make invisible",
+        "隐身",
+        "隐形",
+        "开隐",
+        "上隐",
+        "藏起来",
+        "藏下",
+        "套隐"
+      ],
+      "haste_ally": [
+        "haste",
+        "speed up",
+        "speed buff",
+        "accelerate",
+        "give haste",
+        "加速",
+        "提速",
+        "上急速",
+        "挂急速",
+        "给急速",
+        "加移速"
+      ]
+    },
+    "items": [
+      {
+        "id": "echo_knight",
+        "generation": 1,
+        "label": "Echo Knight",
+        "verbs": [
+          "mend_ally",
+          "cleanse_ally",
+          "haste_ally"
+        ],
+        "names": [
+          "Echo Knight",
+          "echo's knight",
+          "回声骑士",
+          "回音骑",
+          "回声骑",
+          "回声",
+          "骑士",
+          "echo",
+          "knight"
+        ],
+        "tags": [
+          "echo",
+          "front"
+        ],
+        "distance": 4.752,
+        "player_distance": 3.021,
+        "horizontal": 0.12,
+        "alignment": 0.9997
+      },
+      {
+        "id": "echo_oracle",
+        "generation": 1,
+        "label": "Echo Oracle",
+        "verbs": [
+          "cleanse_ally",
+          "veil_ally",
+          "haste_ally"
+        ],
+        "names": [
+          "Echo Oracle",
+          "echo seer",
+          "回声先知",
+          "回音先知",
+          "回声预言家",
+          "回声",
+          "先知",
+          "echo",
+          "oracle"
+        ],
+        "tags": [
+          "echo",
+          "seer"
+        ],
+        "distance": 6.434,
+        "player_distance": 3.671,
+        "horizontal": -3.72,
+        "alignment": 0.8159
+      },
+      {
+        "id": "ash_knight",
+        "generation": 1,
+        "label": "Ash Knight",
+        "verbs": [
+          "mend_ally",
+          "cleanse_ally",
+          "veil_ally"
+        ],
+        "names": [
+          "Ash Knight",
+          "ashen knight",
+          "灰烬骑士",
+          "灰烬骑",
+          "灰骑",
+          "灰烬",
+          "骑士",
+          "ash",
+          "knight"
+        ],
+        "tags": [
+          "ash",
+          "front"
+        ],
+        "distance": 2.702,
+        "player_distance": 0.194,
+        "horizontal": -1.7,
+        "alignment": 0.7772
+      },
+      {
+        "id": "ash_piper",
+        "generation": 1,
+        "label": "Ash Piper",
+        "verbs": [
+          "mend_ally",
+          "veil_ally",
+          "haste_ally"
+        ],
+        "names": [
+          "Ash Piper",
+          "ash flutist",
+          "灰烬笛手",
+          "灰笛",
+          "灰烬吹笛人",
+          "灰烬",
+          "ash"
+        ],
+        "tags": [
+          "ash",
+          "music"
+        ],
+        "distance": 6.116,
+        "player_distance": 6.484,
+        "horizontal": 4.67,
+        "alignment": 0.6458
+      },
+      {
+        "id": "mist_oracle",
+        "generation": 1,
+        "label": "Mist Oracle",
+        "verbs": [
+          "mend_ally",
+          "cleanse_ally",
+          "veil_ally",
+          "haste_ally"
+        ],
+        "names": [
+          "Mist Oracle",
+          "mist seer",
+          "雾隐先知",
+          "雾先知",
+          "雾隐预言家",
+          "雾隐",
+          "先知",
+          "mist",
+          "oracle"
+        ],
+        "tags": [
+          "mist",
+          "seer"
+        ],
+        "distance": 1.154,
+        "player_distance": 2.744,
+        "horizontal": 0.77,
+        "alignment": 0.745
+      },
+      {
+        "id": "mist_hound",
+        "generation": 1,
+        "label": "Mist Hound",
+        "verbs": [
+          "veil_ally",
+          "haste_ally"
+        ],
+        "names": [
+          "Mist Hound",
+          "mist dog",
+          "fog hound",
+          "雾隐猎犬",
+          "雾犬",
+          "雾狗",
+          "雾隐",
+          "mist"
+        ],
+        "tags": [
+          "mist",
+          "beast"
+        ],
+        "distance": 4.704,
+        "player_distance": 3.125,
+        "horizontal": -4.54,
+        "alignment": 0.2615
+      }
+    ]
+  }
+]

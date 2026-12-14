@@ -1,0 +1,613 @@
+{
+  "worlds_sha256": "49ef92102794652b66b39422924c1a8e15734cd1515cf81125160ad7aa0bebc3",
+  "index_base": 0,
+  "geometry": {
+    "reedcut_dub_stage": {
+      "player": [
+        2.05,
+        1.55
+      ],
+      "points": {
+        "ferry_bell": [
+          -4.15,
+          2.55
+        ],
+        "tram_bell": [
+          3.7,
+          4.8
+        ],
+        "mina_close": [
+          -0.7,
+          1.1
+        ],
+        "mina_room": [
+          0.16,
+          4.25
+        ],
+        "tunnel_bed": [
+          -2.75,
+          5.69
+        ],
+        "platform_pa": [
+          2.4,
+          1.73
+        ]
+      }
+    },
+    "brackish_trace_archive": {
+      "player": [
+        -2.1,
+        1.9
+      ],
+      "points": {
+        "north_salt": [
+          -2.32,
+          2.06
+        ],
+        "north_flow": [
+          4.48,
+          3.86
+        ],
+        "bar_salt": [
+          -0.05,
+          5.25
+        ],
+        "bar_flow": [
+          1.05,
+          0.95
+        ],
+        "marsh_oxygen": [
+          -4.18,
+          4.7
+        ],
+        "canal_murk": [
+          2.38,
+          2.6
+        ]
+      }
+    },
+    "thistle_post_guild": {
+      "player": [
+        1.96,
+        2.05
+      ],
+      "points": {
+        "egret_letter": [
+          1.9,
+          2.32
+        ],
+        "egret_crate": [
+          -4.52,
+          3.65
+        ],
+        "lark_letter": [
+          -0.08,
+          3.45
+        ],
+        "lark_jar": [
+          -1.1,
+          0.81
+        ],
+        "pearl_crate": [
+          2.68,
+          5.9
+        ],
+        "glass_finch": [
+          4.56,
+          1.03
+        ]
+      }
+    },
+    "hollow_tide_party": {
+      "player": [
+        -1.59,
+        2.26
+      ],
+      "points": {
+        "echo_knight": [
+          0.12,
+          4.75
+        ],
+        "echo_oracle": [
+          -3.72,
+          5.25
+        ],
+        "ash_knight": [
+          -1.7,
+          2.1
+        ],
+        "ash_piper": [
+          4.67,
+          3.95
+        ],
+        "mist_oracle": [
+          0.77,
+          0.86
+        ],
+        "mist_hound": [
+          -4.54,
+          1.23
+        ]
+      }
+    }
+  },
+  "spatial": {
+    "1": [
+      "horizontal",
+      "min",
+      "bar_salt",
+      4.13,
+      4
+    ],
+    "23": [
+      "horizontal",
+      "max",
+      "mist_oracle",
+      3.9,
+      5
+    ],
+    "26": [
+      "horizontal",
+      "max",
+      "platform_pa",
+      1.3,
+      5
+    ],
+    "38": [
+      "player_distance",
+      "min",
+      "lark_letter",
+      2.197,
+      4
+    ],
+    "40": [
+      "player_distance",
+      "max",
+      "tram_bell",
+      2.694,
+      4
+    ],
+    "45": [
+      "alignment",
+      "max",
+      "marsh_oxygen",
+      0.2528,
+      4
+    ],
+    "46": [
+      "horizontal",
+      "min",
+      "echo_knight",
+      1.82,
+      4
+    ],
+    "49": [
+      "player_distance",
+      "min",
+      "mina_room",
+      2.902,
+      5
+    ],
+    "52": [
+      "distance",
+      "min",
+      "bar_salt",
+      2.147,
+      4
+    ],
+    "53": [
+      "horizontal",
+      "min",
+      "mina_close",
+      2.05,
+      4
+    ],
+    "80": [
+      "distance",
+      "max",
+      "north_flow",
+      0.376,
+      5
+    ],
+    "104": [
+      "player_distance",
+      "min",
+      "bar_flow",
+      3.018,
+      5
+    ],
+    "109": [
+      "distance",
+      "min",
+      "platform_pa",
+      1.655,
+      5
+    ],
+    "120": [
+      "horizontal",
+      "min",
+      "tunnel_bed",
+      1.4,
+      4
+    ],
+    "126": [
+      "horizontal",
+      "max",
+      "pearl_crate",
+      1.88,
+      5
+    ],
+    "127": [
+      "distance",
+      "min",
+      "lark_letter",
+      2.085,
+      5
+    ],
+    "133": [
+      "player_distance",
+      "max",
+      "echo_oracle",
+      2.813,
+      5
+    ],
+    "140": [
+      "distance",
+      "max",
+      "egret_crate",
+      0.67,
+      4
+    ],
+    "142": [
+      "player_distance",
+      "min",
+      "mist_oracle",
+      2.55,
+      4
+    ],
+    "155": [
+      "player_distance",
+      "min",
+      "bar_flow",
+      3.018,
+      5
+    ],
+    "160": [
+      "player_distance",
+      "max",
+      "pearl_crate",
+      2.758,
+      4
+    ],
+    "162": [
+      "alignment",
+      "max",
+      "echo_oracle",
+      0.1838,
+      4
+    ],
+    "170": [
+      "horizontal",
+      "max",
+      "bar_flow",
+      1.33,
+      5
+    ],
+    "174": [
+      "alignment",
+      "max",
+      "pearl_crate",
+      0.0892,
+      5
+    ],
+    "177": [
+      "distance",
+      "max",
+      "ash_piper",
+      0.318,
+      5
+    ],
+    "182": [
+      "horizontal",
+      "min",
+      "lark_letter",
+      1.02,
+      5
+    ],
+    "191": [
+      "alignment",
+      "max",
+      "echo_oracle",
+      0.1838,
+      4
+    ],
+    "208": [
+      "distance",
+      "min",
+      "ash_knight",
+      1.548,
+      5
+    ],
+    "210": [
+      "alignment",
+      "max",
+      "tunnel_bed",
+      0.0989,
+      4
+    ],
+    "211": [
+      "horizontal",
+      "max",
+      "bar_flow",
+      3.43,
+      4
+    ],
+    "218": [
+      "horizontal",
+      "max",
+      "platform_pa",
+      1.3,
+      5
+    ],
+    "245": [
+      "horizontal",
+      "min",
+      "lark_jar",
+      3.42,
+      4
+    ]
+  },
+  "ambiguous": {
+    "6": [
+      "solo_clip",
+      "米娜",
+      [
+        "mina_close",
+        "mina_room"
+      ]
+    ],
+    "13": [
+      "appraise_parcel",
+      "云雀",
+      [
+        "lark_letter",
+        "lark_jar"
+      ]
+    ],
+    "31": [
+      "haste_ally",
+      "echo",
+      [
+        "echo_knight",
+        "echo_oracle"
+      ]
+    ],
+    "32": [
+      "overlay_trace",
+      "盐度",
+      [
+        "north_salt",
+        "bar_salt"
+      ]
+    ],
+    "41": [
+      "ward_parcel",
+      "lark",
+      [
+        "lark_letter",
+        "lark_jar"
+      ]
+    ],
+    "64": [
+      "veil_ally",
+      "mist",
+      [
+        "mist_oracle",
+        "mist_hound"
+      ]
+    ],
+    "67": [
+      "haste_ally",
+      "雾隐",
+      [
+        "mist_oracle",
+        "mist_hound"
+      ]
+    ],
+    "77": [
+      "pin_trace",
+      "北栈桥",
+      [
+        "north_salt",
+        "north_flow"
+      ]
+    ],
+    "119": [
+      "mend_ally",
+      "灰烬",
+      [
+        "ash_knight",
+        "ash_piper"
+      ]
+    ],
+    "122": [
+      "loop_clip",
+      "铃声",
+      [
+        "ferry_bell",
+        "tram_bell"
+      ]
+    ],
+    "125": [
+      "loop_clip",
+      "",
+      [
+        "ferry_bell",
+        "tram_bell",
+        "mina_room",
+        "tunnel_bed",
+        "platform_pa"
+      ]
+    ],
+    "129": [
+      "cleanse_ally",
+      "骑士",
+      [
+        "echo_knight",
+        "ash_knight"
+      ]
+    ],
+    "139": [
+      "ward_parcel",
+      "信件",
+      [
+        "egret_letter",
+        "lark_letter"
+      ]
+    ],
+    "141": [
+      "seal_parcel",
+      "crate",
+      [
+        "egret_crate",
+        "pearl_crate"
+      ]
+    ],
+    "158": [
+      "solo_clip",
+      "mina",
+      [
+        "mina_close",
+        "mina_room"
+      ]
+    ],
+    "178": [
+      "pin_trace",
+      "salinity",
+      [
+        "north_salt",
+        "bar_salt"
+      ]
+    ],
+    "189": [
+      "smooth_trace",
+      "流速",
+      [
+        "north_flow",
+        "bar_flow"
+      ]
+    ],
+    "201": [
+      "return_parcel",
+      "egret",
+      [
+        "egret_letter",
+        "egret_crate"
+      ]
+    ],
+    "203": [
+      "seek_clip",
+      "米娜",
+      [
+        "mina_close",
+        "mina_room"
+      ]
+    ],
+    "214": [
+      "flag_trace",
+      "speed",
+      [
+        "north_flow",
+        "bar_flow"
+      ]
+    ],
+    "223": [
+      "overlay_trace",
+      "outer bar",
+      [
+        "bar_salt",
+        "bar_flow"
+      ]
+    ],
+    "229": [
+      "cleanse_ally",
+      "oracle",
+      [
+        "echo_oracle",
+        "mist_oracle"
+      ]
+    ],
+    "235": [
+      "return_parcel",
+      "木箱",
+      [
+        "egret_crate",
+        "pearl_crate"
+      ]
+    ],
+    "236": [
+      "mute_clip",
+      "bell",
+      [
+        "ferry_bell",
+        "tram_bell"
+      ]
+    ]
+  },
+  "repair": {
+    "19": "north_flow",
+    "25": "egret_letter",
+    "29": "platform_pa",
+    "34": "echo_knight",
+    "37": "bar_flow",
+    "79": "lark_letter",
+    "91": "ferry_bell",
+    "94": "canal_murk",
+    "96": "marsh_oxygen",
+    "101": "mist_hound",
+    "113": "egret_letter",
+    "150": "mina_room",
+    "154": "pearl_crate",
+    "161": "tram_bell",
+    "172": "echo_knight",
+    "173": "pearl_crate",
+    "193": "ferry_bell",
+    "194": "mist_oracle",
+    "202": "mist_hound",
+    "213": "egret_crate",
+    "221": "north_flow",
+    "230": "echo_knight",
+    "241": "mina_close",
+    "254": "north_salt"
+  },
+  "action_then_cancel": [
+    3,
+    15,
+    21,
+    60,
+    98,
+    102,
+    103,
+    165
+  ],
+  "incidental_overlap": [
+    55,
+    57,
+    78,
+    82,
+    92,
+    136,
+    169,
+    246
+  ],
+  "discontinuous_phrases": {
+    "88": [
+      "send",
+      "back"
+    ],
+    "187": [
+      "add",
+      "to the plot"
+    ]
+  }
+}
