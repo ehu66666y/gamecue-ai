@@ -1,0 +1,14 @@
+# New scenes and disappearing objects
+
+Four fictional worlds, four verbs and six objects per world. An independent AI session fixed labels and aliases before writing 256 synthetic requests split evenly between simplified Chinese and English. A separate session received only those worlds and the 256 masked rows to check the reference key. The requests were checked against 15,912 past normalized text digests. This controls exact reuse. It cannot prove linguistic diversity or stand in for play telemetry.
+
+## Locked comparisons
+
+1. **Primary**. Use the original LiveCommands API on 0.7.0 and the candidate with identical current observations. Use the first response to each row. A preview earns a point only with the right verb and target. The target is at least 95% exact overall, all withdrawals recognized and no false or misdirected preview in either engine. Report progress and regressions separately. A wrong preview counts against the target even if an attentive player would refuse to confirm.
+2. **Same wording, different inputs**. Change every object and observer ID, reverse declaration order, add 122 unrelated objects or add indistinguishable copies up to 128 objects. Preserve referents under a permutation. For duplicates a preview must become a clarification. Also retain the six-object trial without duplicates. Report controls separately. These are repeated measures on the same words.
+3. **Limited observation**. Run the [strict API](../absence08/README.md) on the full observation and six leave-one-object-out variants. Each variant omits the item entirely. Observe whether the reader chooses a replacement when a named target vanishes. A mixed or disputed reference must not grant additional permission. Analyze requests by group. In particular, a spatial superlative can legitimately change referent. Never use omitted names, case IDs or labels to construct the candidate list.
+4. **Development**. Rerun F for context. F became development data after its first recording. It is excluded from all claims about unseen inputs. No optimization after opening G can count as prospective on G.
+
+Both engines use fresh sessions per world and invalidate between requests. Neither engine asks for confirmation or writes a world effect. Time only the synchronous call, with the first request included. Publish per-host rows, disagreement, missed targets and elapsed distributions. The separate 192-row T study handles optional review and different observation features. Do not pool its scores with these.
+
+The independent answer key stays out of both recordings. Tag the two recordings with their SHA-256 digests and save them before scoring. Retain incomplete attempts if a tool fails. The baseline runtime, transformations, scorer and data commitments are listed in [plan.json](plan.json).

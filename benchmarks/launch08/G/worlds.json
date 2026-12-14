@@ -1,0 +1,871 @@
+[
+  {
+    "id": "rooftop_nursery",
+    "actor": "pip",
+    "addresses": [
+      "栗子",
+      "Pip"
+    ],
+    "verbs": {
+      "water_pot": [
+        "water",
+        "浇水",
+        "sprinkle",
+        "give some water",
+        "浇",
+        "浇点水",
+        "补水",
+        "补点水"
+      ],
+      "prune_plant": [
+        "prune",
+        "修剪",
+        "trim",
+        "cut back",
+        "剪枝",
+        "修枝",
+        "剪一剪",
+        "修一修",
+        "剪",
+        "修下"
+      ],
+      "repot_plant": [
+        "repot",
+        "换盆",
+        "transplant",
+        "re-pot",
+        "换个盆",
+        "倒盆",
+        "换大盆",
+        "移栽",
+        "换个大盆",
+        "换个花盆"
+      ],
+      "gather_crop": [
+        "harvest",
+        "采摘",
+        "pick",
+        "gather",
+        "采收",
+        "采",
+        "摘",
+        "收获"
+      ]
+    },
+    "items": [
+      {
+        "id": "sweet_basil",
+        "generation": 1,
+        "label": "Sweet basil",
+        "verbs": [
+          "water_pot",
+          "repot_plant",
+          "gather_crop"
+        ],
+        "names": [
+          "Sweet basil",
+          "罗勒",
+          "basil",
+          "甜罗勒",
+          "九层塔",
+          "basil plant"
+        ],
+        "tags": [
+          "pot",
+          "herb"
+        ],
+        "distance": 3.265,
+        "player_distance": 4.743,
+        "horizontal": -2.9,
+        "alignment": 0.4594
+      },
+      {
+        "id": "cherry_tomato",
+        "generation": 1,
+        "label": "Cherry tomato",
+        "verbs": [
+          "water_pot",
+          "prune_plant",
+          "gather_crop"
+        ],
+        "names": [
+          "Cherry tomato",
+          "小番茄",
+          "tomato",
+          "圣女果",
+          "樱桃番茄",
+          "番茄",
+          "tomatoes",
+          "tomato plant",
+          "cherry tomatoes"
+        ],
+        "tags": [
+          "pot",
+          "fruit"
+        ],
+        "distance": 0.921,
+        "player_distance": 2.165,
+        "horizontal": -0.4,
+        "alignment": 0.9008
+      },
+      {
+        "id": "blue_hydrangea",
+        "generation": 1,
+        "label": "Blue hydrangea",
+        "verbs": [
+          "water_pot",
+          "prune_plant",
+          "repot_plant"
+        ],
+        "names": [
+          "Blue hydrangea",
+          "绣球花",
+          "hydrangea",
+          "绣球",
+          "蓝绣球",
+          "hydrangeas"
+        ],
+        "tags": [
+          "pot",
+          "flower"
+        ],
+        "distance": 4.978,
+        "player_distance": 5.064,
+        "horizontal": 0.53,
+        "alignment": 0.9943
+      },
+      {
+        "id": "berry_pot",
+        "generation": 1,
+        "label": "Strawberry plant",
+        "verbs": [
+          "water_pot",
+          "repot_plant",
+          "gather_crop"
+        ],
+        "names": [
+          "Strawberry plant",
+          "草莓",
+          "strawberry",
+          "草莓苗",
+          "草莓盆栽",
+          "strawberries"
+        ],
+        "tags": [
+          "pot",
+          "fruit"
+        ],
+        "distance": 1.888,
+        "player_distance": 0.604,
+        "horizontal": 1.8,
+        "alignment": 0.3019
+      },
+      {
+        "id": "rosemary_bush",
+        "generation": 1,
+        "label": "Rosemary bush",
+        "verbs": [
+          "water_pot",
+          "prune_plant",
+          "gather_crop"
+        ],
+        "names": [
+          "Rosemary bush",
+          "迷迭香",
+          "rosemary",
+          "迷迭香苗",
+          "rosemary plant"
+        ],
+        "tags": [
+          "pot",
+          "herb"
+        ],
+        "distance": 4.049,
+        "player_distance": 2.951,
+        "horizontal": 3.2,
+        "alignment": 0.6126
+      },
+      {
+        "id": "small_ficus",
+        "generation": 1,
+        "label": "Dwarf ficus",
+        "verbs": [
+          "water_pot",
+          "prune_plant",
+          "repot_plant"
+        ],
+        "names": [
+          "Dwarf ficus",
+          "小叶榕",
+          "ficus",
+          "榕树",
+          "小榕树",
+          "ficus tree",
+          "榕树盆景"
+        ],
+        "tags": [
+          "pot",
+          "tree"
+        ],
+        "distance": 2.633,
+        "player_distance": 3.864,
+        "horizontal": -1.7,
+        "alignment": 0.7635
+      }
+    ]
+  },
+  {
+    "id": "station_laundry",
+    "actor": "yuzu",
+    "addresses": [
+      "柚子",
+      "Yuzu"
+    ],
+    "verbs": {
+      "wash_linen": [
+        "wash",
+        "清洗",
+        "launder",
+        "洗",
+        "洗一下",
+        "洗洗",
+        "搓洗"
+      ],
+      "tumble_dry": [
+        "dry",
+        "烘干",
+        "tumble dry",
+        "tumble-dry",
+        "dryer",
+        "烘一下",
+        "烘",
+        "烘一烘",
+        "进烘干机"
+      ],
+      "press_linen": [
+        "iron",
+        "熨烫",
+        "press",
+        "熨",
+        "熨平",
+        "烫平",
+        "熨一下"
+      ],
+      "fold_linen": [
+        "fold",
+        "折叠",
+        "fold up",
+        "叠",
+        "叠好",
+        "折好",
+        "叠起来"
+      ]
+    },
+    "items": [
+      {
+        "id": "blue_sheet",
+        "generation": 1,
+        "label": "Blue sheet",
+        "verbs": [
+          "wash_linen",
+          "tumble_dry",
+          "fold_linen"
+        ],
+        "names": [
+          "Blue sheet",
+          "蓝床单",
+          "sheet",
+          "床单",
+          "bed sheet",
+          "蓝色床单"
+        ],
+        "tags": [
+          "linen",
+          "bedding"
+        ],
+        "distance": 1.275,
+        "player_distance": 2.652,
+        "horizontal": 0.55,
+        "alignment": 0.9021
+      },
+      {
+        "id": "bath_towel",
+        "generation": 1,
+        "label": "Bath towel",
+        "verbs": [
+          "wash_linen",
+          "tumble_dry",
+          "fold_linen"
+        ],
+        "names": [
+          "Bath towel",
+          "浴巾",
+          "towel",
+          "大毛巾",
+          "毛巾",
+          "大浴巾"
+        ],
+        "tags": [
+          "linen",
+          "bath"
+        ],
+        "distance": 5.409,
+        "player_distance": 5.354,
+        "horizontal": -1.08,
+        "alignment": 0.9799
+      },
+      {
+        "id": "silk_scarf",
+        "generation": 1,
+        "label": "Silk scarf",
+        "verbs": [
+          "wash_linen",
+          "press_linen",
+          "fold_linen"
+        ],
+        "names": [
+          "Silk scarf",
+          "丝巾",
+          "scarf",
+          "真丝围巾",
+          "围巾",
+          "真丝丝巾"
+        ],
+        "tags": [
+          "garment",
+          "accessory"
+        ],
+        "distance": 4.005,
+        "player_distance": 5.69,
+        "horizontal": 3.52,
+        "alignment": 0.4769
+      },
+      {
+        "id": "button_shirt",
+        "generation": 1,
+        "label": "White shirt",
+        "verbs": [
+          "wash_linen",
+          "tumble_dry",
+          "press_linen"
+        ],
+        "names": [
+          "White shirt",
+          "白衬衫",
+          "shirt",
+          "衬衫",
+          "衬衣",
+          "白衬衣",
+          "button-down"
+        ],
+        "tags": [
+          "garment",
+          "shirt"
+        ],
+        "distance": 2.093,
+        "player_distance": 0.47,
+        "horizontal": -2.05,
+        "alignment": 0.2007
+      },
+      {
+        "id": "dining_cloth",
+        "generation": 1,
+        "label": "Tablecloth",
+        "verbs": [
+          "wash_linen",
+          "press_linen",
+          "fold_linen"
+        ],
+        "names": [
+          "Tablecloth",
+          "桌布",
+          "table linen",
+          "台布",
+          "餐桌布",
+          "dining cloth"
+        ],
+        "tags": [
+          "linen",
+          "dining"
+        ],
+        "distance": 3.601,
+        "player_distance": 2.157,
+        "horizontal": -3.18,
+        "alignment": 0.4693
+      },
+      {
+        "id": "blue_denim",
+        "generation": 1,
+        "label": "Blue jeans",
+        "verbs": [
+          "wash_linen",
+          "tumble_dry",
+          "press_linen"
+        ],
+        "names": [
+          "Blue jeans",
+          "牛仔裤",
+          "jeans",
+          "牛仔长裤",
+          "denims"
+        ],
+        "tags": [
+          "garment",
+          "trousers"
+        ],
+        "distance": 2.688,
+        "player_distance": 3.9,
+        "horizontal": 1.25,
+        "alignment": 0.8853
+      }
+    ]
+  },
+  {
+    "id": "cobbled_flea_market",
+    "actor": "nora",
+    "addresses": [
+      "阿诺",
+      "Nora"
+    ],
+    "verbs": {
+      "appraise_goods": [
+        "appraise",
+        "估价",
+        "value",
+        "do an appraisal",
+        "give me an appraisal",
+        "get a valuation",
+        "估个价",
+        "估值",
+        "估一下价",
+        "估下价",
+        "估估价",
+        "估个值"
+      ],
+      "wipe_goods": [
+        "clean",
+        "擦拭",
+        "wipe",
+        "wipe down",
+        "擦亮",
+        "擦",
+        "擦一擦",
+        "擦干净",
+        "清理",
+        "擦擦"
+      ],
+      "mend_goods": [
+        "repair",
+        "修理",
+        "fix",
+        "mend",
+        "维修",
+        "修",
+        "修好",
+        "修修"
+      ],
+      "list_goods": [
+        "list",
+        "上架",
+        "put up for sale",
+        "list for sale",
+        "挂上去卖",
+        "挂出去卖",
+        "挂出来卖",
+        "摆上架",
+        "摆出来卖",
+        "上个架"
+      ]
+    },
+    "items": [
+      {
+        "id": "copper_kettle",
+        "generation": 1,
+        "label": "Copper kettle",
+        "verbs": [
+          "appraise_goods",
+          "wipe_goods",
+          "list_goods"
+        ],
+        "names": [
+          "Copper kettle",
+          "铜壶",
+          "kettle",
+          "铜水壶",
+          "铜茶壶",
+          "水壶",
+          "tea kettle"
+        ],
+        "tags": [
+          "goods",
+          "kitchen",
+          "metal"
+        ],
+        "distance": 3.035,
+        "player_distance": 4.42,
+        "horizontal": -1.17,
+        "alignment": 0.9227
+      },
+      {
+        "id": "windup_clock",
+        "generation": 1,
+        "label": "Alarm clock",
+        "verbs": [
+          "appraise_goods",
+          "wipe_goods",
+          "mend_goods"
+        ],
+        "names": [
+          "Alarm clock",
+          "闹钟",
+          "clock",
+          "机械闹钟",
+          "老闹钟",
+          "windup clock"
+        ],
+        "tags": [
+          "goods",
+          "timepiece",
+          "metal"
+        ],
+        "distance": 4.471,
+        "player_distance": 2.722,
+        "horizontal": 3.92,
+        "alignment": 0.4809
+      },
+      {
+        "id": "leather_case",
+        "generation": 1,
+        "label": "Leather suitcase",
+        "verbs": [
+          "appraise_goods",
+          "mend_goods",
+          "list_goods"
+        ],
+        "names": [
+          "Leather suitcase",
+          "皮箱",
+          "suitcase",
+          "老皮箱",
+          "旅行箱",
+          "行李箱",
+          "travel case"
+        ],
+        "tags": [
+          "goods",
+          "luggage",
+          "leather"
+        ],
+        "distance": 0.849,
+        "player_distance": 2.912,
+        "horizontal": -0.6,
+        "alignment": 0.7071
+      },
+      {
+        "id": "enamel_mug",
+        "generation": 1,
+        "label": "Enamel mug",
+        "verbs": [
+          "appraise_goods",
+          "wipe_goods",
+          "list_goods"
+        ],
+        "names": [
+          "Enamel mug",
+          "搪瓷杯",
+          "mug",
+          "搪瓷缸",
+          "搪瓷缸子",
+          "杯子",
+          "enamel cup"
+        ],
+        "tags": [
+          "goods",
+          "kitchen",
+          "metal"
+        ],
+        "distance": 2.353,
+        "player_distance": 0.581,
+        "horizontal": 2.28,
+        "alignment": 0.2465
+      },
+      {
+        "id": "vinyl_player",
+        "generation": 1,
+        "label": "Record player",
+        "verbs": [
+          "appraise_goods",
+          "mend_goods",
+          "list_goods"
+        ],
+        "names": [
+          "Record player",
+          "唱片机",
+          "turntable",
+          "黑胶唱机",
+          "唱机",
+          "电唱机",
+          "record deck"
+        ],
+        "tags": [
+          "goods",
+          "audio"
+        ],
+        "distance": 5.719,
+        "player_distance": 5.788,
+        "horizontal": 0.95,
+        "alignment": 0.9861
+      },
+      {
+        "id": "brass_lamp",
+        "generation": 1,
+        "label": "Brass lamp",
+        "verbs": [
+          "appraise_goods",
+          "wipe_goods",
+          "mend_goods"
+        ],
+        "names": [
+          "Brass lamp",
+          "台灯",
+          "lamp",
+          "老台灯",
+          "黄铜台灯",
+          "desk lamp"
+        ],
+        "tags": [
+          "goods",
+          "lighting",
+          "metal"
+        ],
+        "distance": 3.698,
+        "player_distance": 5.768,
+        "horizontal": -3.23,
+        "alignment": 0.4868
+      }
+    ]
+  },
+  {
+    "id": "boardwalk_grill",
+    "actor": "june",
+    "addresses": [
+      "小满",
+      "June"
+    ],
+    "verbs": {
+      "slice_food": [
+        "slice",
+        "切片",
+        "cut",
+        "cut into slices",
+        "切",
+        "切成片",
+        "切薄片",
+        "切几片"
+      ],
+      "season_food": [
+        "season",
+        "调味",
+        "salt",
+        "spice up",
+        "add seasoning",
+        "add some seasoning",
+        "撒料",
+        "加点料",
+        "撒点盐",
+        "撒盐",
+        "调个味",
+        "加点盐",
+        "放点盐",
+        "调下味"
+      ],
+      "grill_food": [
+        "grill",
+        "烤",
+        "barbecue",
+        "chargrill",
+        "bbq",
+        "烤制",
+        "烤熟",
+        "烤一下",
+        "上烤架",
+        "烤一烤"
+      ],
+      "plate_food": [
+        "plate",
+        "装盘",
+        "plate up",
+        "dish up",
+        "serve up",
+        "摆盘",
+        "摆到盘里",
+        "装到盘子里",
+        "装进盘子",
+        "摆进盘子"
+      ]
+    },
+    "items": [
+      {
+        "id": "sweet_corn",
+        "generation": 1,
+        "label": "Sweet corn",
+        "verbs": [
+          "season_food",
+          "grill_food",
+          "plate_food"
+        ],
+        "names": [
+          "Sweet corn",
+          "甜玉米",
+          "corn",
+          "玉米",
+          "玉米棒",
+          "corn on the cob",
+          "corn cob",
+          "玉米棒子"
+        ],
+        "tags": [
+          "food",
+          "vegetable"
+        ],
+        "distance": 5.341,
+        "player_distance": 6.027,
+        "horizontal": 0.66,
+        "alignment": 0.9923
+      },
+      {
+        "id": "shiitake",
+        "generation": 1,
+        "label": "Shiitake mushrooms",
+        "verbs": [
+          "season_food",
+          "grill_food",
+          "plate_food"
+        ],
+        "names": [
+          "Shiitake mushrooms",
+          "香菇",
+          "mushroom",
+          "蘑菇",
+          "鲜香菇",
+          "mushrooms",
+          "shiitake"
+        ],
+        "tags": [
+          "food",
+          "mushroom"
+        ],
+        "distance": 2.615,
+        "player_distance": 0.702,
+        "horizontal": -2.54,
+        "alignment": 0.2371
+      },
+      {
+        "id": "red_pepper",
+        "generation": 1,
+        "label": "Red pepper",
+        "verbs": [
+          "slice_food",
+          "season_food",
+          "grill_food"
+        ],
+        "names": [
+          "Red pepper",
+          "红椒",
+          "bell pepper",
+          "甜椒",
+          "彩椒",
+          "红甜椒",
+          "pepper",
+          "peppers"
+        ],
+        "tags": [
+          "food",
+          "vegetable"
+        ],
+        "distance": 0.866,
+        "player_distance": 2.622,
+        "horizontal": 0.28,
+        "alignment": 0.9463
+      },
+      {
+        "id": "purple_eggplant",
+        "generation": 1,
+        "label": "Purple eggplant",
+        "verbs": [
+          "slice_food",
+          "season_food",
+          "grill_food"
+        ],
+        "names": [
+          "Purple eggplant",
+          "长茄子",
+          "eggplant",
+          "茄子",
+          "紫茄子",
+          "aubergine"
+        ],
+        "tags": [
+          "food",
+          "vegetable"
+        ],
+        "distance": 4.141,
+        "player_distance": 2.307,
+        "horizontal": -3.78,
+        "alignment": 0.4082
+      },
+      {
+        "id": "gold_pineapple",
+        "generation": 1,
+        "label": "Pineapple",
+        "verbs": [
+          "slice_food",
+          "grill_food",
+          "plate_food"
+        ],
+        "names": [
+          "Pineapple",
+          "菠萝",
+          "golden pineapple",
+          "凤梨",
+          "鲜菠萝",
+          "pineapple rings"
+        ],
+        "tags": [
+          "food",
+          "fruit"
+        ],
+        "distance": 2.563,
+        "player_distance": 4.136,
+        "horizontal": 1.28,
+        "alignment": 0.8663
+      },
+      {
+        "id": "field_cucumber",
+        "generation": 1,
+        "label": "Cucumber",
+        "verbs": [
+          "slice_food",
+          "season_food",
+          "plate_food"
+        ],
+        "names": [
+          "Cucumber",
+          "黄瓜",
+          "field cucumber",
+          "青瓜",
+          "小黄瓜",
+          "cucumbers"
+        ],
+        "tags": [
+          "food",
+          "vegetable"
+        ],
+        "distance": 3.708,
+        "player_distance": 5.71,
+        "horizontal": 3.16,
+        "alignment": 0.5232
+      }
+    ]
+  }
+]

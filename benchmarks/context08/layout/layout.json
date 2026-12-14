@@ -1,0 +1,600 @@
+[
+  {
+    "id": "workbench",
+    "items": [
+      {
+        "id": "whim",
+        "x": 0,
+        "y": 0,
+        "zh": [
+          ["线轴", "绕线轴", "卷轴", "线盘", "绕线盘", "线卷"],
+          ["木制", "木头", "木质", "木做的", "木头做的"],
+          ["红", "红色", "红的"],
+          ["缝纫线", "缝衣线", "针线", "缝线", "红线", "红色缝纫线"],
+          ["缝纫", "缝衣服", "补衣服", "缝补", "针线活", "缝扣子", "缝纽扣", "钉扣子"],
+          ["穿针", "穿针引线", "针眼", "缝衣针", "针和线", "针"]
+        ],
+        "en": [
+          ["spool", "reel", "bobbin"],
+          ["wood", "wooden", "made of wood"],
+          ["red", "red-colored", "red-coloured"],
+          ["thread", "sewing thread", "red thread", "red sewing thread", "spool of thread", "thread spool"],
+          ["sewing", "stitching", "mending", "sew", "sewing clothes", "mending clothes", "sewing on buttons", "hemming"],
+          ["threading a needle", "needle and thread", "sewing needle", "needle", "needle eye"]
+        ]
+      },
+      {
+        "id": "lull",
+        "x": 1,
+        "y": 0,
+        "zh": [
+          ["线轴", "绕线轴", "卷轴", "线盘", "绕线盘", "线卷"],
+          ["塑料", "塑料制", "塑料做的"],
+          ["透明", "透明的", "无色", "透亮"],
+          ["鱼线", "渔线", "钓鱼线", "钓线", "透明鱼线", "钓丝"],
+          ["钓鱼", "垂钓", "抛竿", "甩竿", "钓鱼用的"],
+          ["钓竿", "鱼竿", "钓鱼竿", "鱼钩", "钓钩", "绑鱼钩", "系鱼钩"]
+        ],
+        "en": [
+          ["spool", "reel", "bobbin"],
+          ["plastic", "made of plastic"],
+          ["clear", "transparent", "see-through", "colorless", "colourless"],
+          ["fishing line", "angling line", "clear fishing line", "transparent fishing line", "line"],
+          ["fishing", "angling", "catching fish", "casting a line"],
+          ["fishing rod", "rod", "fishing pole", "fishhook", "fishing hook", "hook", "tying a hook"]
+        ]
+      },
+      {
+        "id": "dawn",
+        "x": 0,
+        "y": 1,
+        "zh": [
+          ["线轴", "绕线轴", "卷轴", "线盘", "绕线盘", "线卷"],
+          ["塑料", "塑料制", "塑料做的"],
+          ["铜", "铜制", "铜丝", "铜线", "铜导线", "金属", "金属丝", "金属线"],
+          ["裸露", "裸线", "裸铜", "裸铜丝", "裸铜线", "没包皮", "没有绝缘层", "无绝缘层"],
+          ["导电", "导体", "导线", "电线", "传导电流", "通电", "导电性好"],
+          ["接线", "接电线", "电路", "接电路", "连接电路", "绕线圈", "线圈", "电工用"]
+        ],
+        "en": [
+          ["spool", "reel", "bobbin"],
+          ["plastic", "made of plastic"],
+          ["copper", "copper wire", "metal", "metal wire", "metallic", "wire"],
+          ["bare", "exposed", "bare wire", "bare copper", "bare copper wire", "uninsulated", "uncoated", "without insulation"],
+          ["conductive", "conductor", "electrical wire", "electrical conductor", "conducting electricity", "conducts electricity", "carry current", "conduct electricity"],
+          ["wiring", "electrical wiring", "circuit", "circuits", "electrical work", "connecting a circuit", "winding coils", "coil"]
+        ]
+      },
+      {
+        "id": "waltz",
+        "x": 1,
+        "y": 1,
+        "zh": [
+          ["线轴", "绕线轴", "卷轴", "线盘", "绕线盘", "线卷"],
+          ["木制", "木头", "木质", "木做的", "木头做的"],
+          ["绿", "绿色", "绿的"],
+          ["缎带", "丝带", "绸带", "彩带", "缎子", "缎面", "绿丝带", "绿色缎带"],
+          ["包装", "包礼物", "包装礼物", "礼品包装", "礼物", "礼盒", "装饰", "装饰礼盒"],
+          ["蝴蝶结", "打蝴蝶结", "系蝴蝶结", "扎蝴蝶结", "扎花束", "绑礼物"]
+        ],
+        "en": [
+          ["spool", "reel", "bobbin"],
+          ["wood", "wooden", "made of wood"],
+          ["green", "green-colored", "green-coloured"],
+          ["ribbon", "satin", "satin ribbon", "green ribbon", "green satin ribbon"],
+          ["gift wrapping", "wrapping gifts", "gift wrap", "wrapping presents", "gift box", "decoration", "decorating"],
+          ["bow", "bows", "tying a bow", "making bows", "tying gifts", "tying a bouquet"]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "costume",
+    "items": [
+      {
+        "id": "roam",
+        "x": 1,
+        "y": 0,
+        "zh": [
+          ["面具", "假面", "动物面具", "动物造型", "动物"],
+          ["纸", "纸制", "纸质", "纸做的", "纸面具"],
+          ["哺乳动物", "哺乳类", "兽类", "四条腿"],
+          ["橙", "橙色", "橘色", "橙黑", "橙黑相间"],
+          ["黑", "黑色", "黑纹", "黑条纹", "黑色条纹"],
+          ["条纹", "条纹图案", "条状花纹", "斑纹", "虎纹", "虎斑", "一道道条纹"],
+          ["虎", "老虎", "虎头", "老虎脸", "老虎面具"],
+          ["猫科", "猫科动物", "大猫", "猛兽", "虎啸", "会吼叫的"]
+        ],
+        "en": [
+          ["mask", "face mask", "animal mask", "animal"],
+          ["paper", "paper mask", "made of paper"],
+          ["mammal", "four legs", "four-legged animal"],
+          ["orange", "orange and black", "black and orange"],
+          ["black", "black stripes", "black markings", "black-striped"],
+          ["striped", "stripes", "stripe", "stripy", "tiger stripes", "tiger-striped", "striped pattern"],
+          ["tiger", "tiger face", "tiger mask", "tiger head"],
+          ["big cat", "large cat", "feline", "wild cat", "roaring", "roar"]
+        ]
+      },
+      {
+        "id": "knot",
+        "x": 0,
+        "y": 1,
+        "zh": [
+          ["面具", "假面", "动物面具", "动物造型", "动物"],
+          ["绒布", "绒面", "毛绒", "毛茸茸", "软绒", "软乎乎", "布制", "布面具"],
+          ["白", "白色", "白的"],
+          ["哺乳动物", "哺乳类", "兽类", "四条腿"],
+          ["兔", "兔子", "白兔", "小白兔", "小兔子", "小兔", "兔子面具", "兔脸"],
+          ["长耳", "长耳朵", "两只长耳朵", "兔耳", "兔耳朵"],
+          ["蹦蹦跳跳", "蹦跳", "一蹦一跳", "跳来跳去", "爱吃胡萝卜", "胡萝卜"]
+        ],
+        "en": [
+          ["mask", "face mask", "animal mask", "animal"],
+          ["plush", "fabric", "cloth", "fuzzy", "fluffy", "soft", "soft fabric", "plush mask"],
+          ["white", "white-colored", "white-coloured"],
+          ["mammal", "four legs", "four-legged animal"],
+          ["rabbit", "bunny", "bunny rabbit", "white rabbit", "white bunny", "rabbit mask", "bunny mask"],
+          ["long ears", "long-eared", "rabbit ears", "bunny ears", "two long ears"],
+          ["hopping", "hops", "hop", "hopping animal", "carrot", "carrots"]
+        ]
+      },
+      {
+        "id": "easel",
+        "x": 1,
+        "y": 1,
+        "zh": [
+          ["面具", "假面", "动物面具", "动物造型", "动物"],
+          ["纸", "纸制", "纸质", "纸做的", "纸面具"],
+          ["白", "白色", "白的"],
+          ["鸟", "鸟类", "禽类", "有翅膀", "羽毛", "鸟嘴", "鸟喙"],
+          ["猫头鹰", "鸮", "白猫头鹰", "猫头鹰面具"],
+          ["大眼", "大眼睛", "圆眼睛", "又大又圆的眼睛", "大圆眼"],
+          ["夜行", "夜里活动", "夜间活动", "夜行动物", "夜行鸟", "夜里叫", "咕咕叫", "夜间捕猎"],
+          ["猛禽", "捕鼠", "抓老鼠", "捉老鼠"]
+        ],
+        "en": [
+          ["mask", "face mask", "animal mask", "animal"],
+          ["paper", "paper mask", "made of paper"],
+          ["white", "white-colored", "white-coloured"],
+          ["bird", "avian", "wings", "winged", "feathers", "beak", "feathered"],
+          ["owl", "white owl", "owl face", "owl mask"],
+          ["big eyes", "large eyes", "round eyes", "big round eyes", "wide eyes", "big-eyed"],
+          ["nocturnal", "nocturnal bird", "night bird", "active at night", "hoot", "hoots", "hooting", "night hunter"],
+          ["bird of prey", "raptor", "catches mice", "hunts mice"]
+        ]
+      },
+      {
+        "id": "dusk",
+        "x": 2,
+        "y": 1,
+        "zh": [
+          ["面具", "假面", "动物面具", "动物造型", "动物"],
+          ["绒布", "绒面", "毛绒", "毛茸茸", "软绒", "软乎乎", "布制", "布面具"],
+          ["哺乳动物", "哺乳类", "兽类", "四条腿"],
+          ["灰", "灰色", "灰的"],
+          ["象", "大象", "象脸", "大象脸", "大象面具"],
+          ["长鼻", "长鼻子", "长长的鼻子", "象鼻", "象鼻子", "卷鼻子", "鼻子长"],
+          ["大耳", "大耳朵", "象耳", "扇子一样的耳朵"]
+        ],
+        "en": [
+          ["mask", "face mask", "animal mask", "animal"],
+          ["plush", "fabric", "cloth", "fuzzy", "fluffy", "soft", "soft fabric", "plush mask"],
+          ["mammal", "four legs", "four-legged animal"],
+          ["grey", "gray", "gray-colored", "grey-coloured"],
+          ["elephant", "elephant face", "elephant mask", "grey elephant", "gray elephant"],
+          ["trunk", "long trunk", "elephant trunk", "long nose", "long-nosed"],
+          ["large ears", "big ears", "elephant ears", "fan-shaped ears", "big-eared"]
+        ]
+      },
+      {
+        "id": "jet",
+        "x": 1,
+        "y": 2,
+        "zh": [
+          ["面具", "假面", "动物面具", "动物造型", "动物"],
+          ["纸", "纸制", "纸质", "纸做的", "纸面具"],
+          ["黄", "黄色", "黄的"],
+          ["鸟", "鸟类", "禽类", "有翅膀", "羽毛", "鸟嘴", "鸟喙"],
+          ["鸭", "鸭子", "小鸭", "小鸭子", "黄鸭", "小黄鸭", "鸭子面具", "鸭脸"],
+          ["鸭嘴", "扁嘴", "扁嘴巴", "扁扁的嘴", "扁平的嘴", "扁喙"],
+          ["嘎嘎", "嘎嘎叫", "鸭叫"],
+          ["水鸟", "水禽", "会游泳", "游水", "蹼", "脚蹼", "鸭蹼"]
+        ],
+        "en": [
+          ["mask", "face mask", "animal mask", "animal"],
+          ["paper", "paper mask", "made of paper"],
+          ["yellow", "yellow-colored", "yellow-coloured"],
+          ["bird", "avian", "wings", "winged", "feathers", "beak", "feathered"],
+          ["duck", "duckling", "yellow duck", "little duck", "duck face", "duck mask"],
+          ["bill", "flat bill", "duck bill", "flat beak", "broad bill", "duckbill"],
+          ["quack", "quacks", "quacking", "quacking bird"],
+          ["water bird", "waterfowl", "swims", "swimming", "webbed feet", "webbed toes"]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "recital",
+    "items": [
+      {
+        "id": "rose",
+        "x": 0,
+        "y": 0,
+        "zh": [
+          ["乐器", "演奏乐器"],
+          ["木制", "木头", "木质", "木做的", "木头做的"],
+          ["小提琴", "提琴"],
+          ["弦", "琴弦", "弦乐", "弦乐器", "拉弦乐器", "弓弦乐器", "四根弦", "四弦"],
+          ["琴弓", "弓", "弓子", "拉弦的弓", "小提琴弓", "配有琴弓", "带弓的"],
+          ["拉琴", "拉小提琴", "拉弦", "用弓拉", "用弓演奏", "琴弓拉弦", "运弓", "拉的"],
+          ["肩膀", "肩头", "架在肩上", "放在肩上", "下巴", "下巴夹着", "夹在下巴下"]
+        ],
+        "en": [
+          ["instrument", "musical instrument"],
+          ["wood", "wooden", "made of wood"],
+          ["violin", "fiddle"],
+          ["strings", "string", "string instrument", "stringed instrument", "bowed instrument", "bowed strings", "four strings", "four-stringed"],
+          ["bow", "violin bow", "with a bow", "bow beside it", "bow next to it"],
+          ["bowed", "bowing", "played with a bow", "bow across the strings", "drawing a bow", "fiddling"],
+          ["shoulder", "on the shoulder", "chin", "under the chin", "held under the chin", "between chin and shoulder"]
+        ]
+      },
+      {
+        "id": "hush",
+        "x": 1,
+        "y": 0,
+        "zh": [
+          ["乐器", "演奏乐器"],
+          ["管乐器", "管乐", "吹奏乐器", "吹管乐器", "吹的", "吹奏", "用嘴吹", "靠吹气"],
+          ["黄铜", "黄铜制", "铜制", "铜质", "铜", "金属", "金属制"],
+          ["铜管", "铜管乐", "铜管乐器", "铜管类"],
+          ["小号", "喇叭", "铜号", "小喇叭", "号"],
+          ["活塞", "活塞阀", "按键", "阀门", "阀", "按阀", "按活塞", "按钮"],
+          ["三个活塞", "三只活塞", "三枚活塞", "三个按键", "三个按钮", "三个阀门", "三键", "三活塞"],
+          ["喇叭口", "喇叭状", "喇叭形", "扩口", "号嘴", "吹嘴", "嘴唇振动"]
+        ],
+        "en": [
+          ["instrument", "musical instrument"],
+          ["wind", "wind instrument", "winds", "blown", "blowing", "blow into", "played by blowing", "breath"],
+          ["brass", "made of brass", "metal", "metallic", "metal instrument"],
+          ["brass instrument", "brass wind instrument", "brass family", "brass section"],
+          ["trumpet", "horn", "brass horn"],
+          ["valves", "valve", "piston valves", "pistons", "buttons", "valve buttons", "pressing valves", "pressing buttons"],
+          ["three valves", "three pistons", "three piston valves", "three buttons", "three-valved", "3 valves", "3 pistons", "3 buttons"],
+          ["bell", "flared bell", "flared end", "trumpet bell", "mouthpiece", "buzzing lips"]
+        ]
+      },
+      {
+        "id": "veil",
+        "x": 2,
+        "y": 0,
+        "zh": [
+          ["乐器", "演奏乐器"],
+          ["管乐器", "管乐", "吹奏乐器", "吹管乐器", "吹的", "吹奏", "用嘴吹", "靠吹气"],
+          ["木制", "木头", "木质", "木做的", "木头做的"],
+          ["笛子", "横笛", "木笛", "横吹的笛子", "木制横笛", "笛"],
+          ["木管", "木管乐", "木管乐器", "木管类"],
+          ["指孔", "音孔", "笛孔", "孔", "小孔", "孔洞", "一排指孔", "一排孔"],
+          ["按孔", "按住指孔", "按笛孔", "按住音孔", "手指堵孔", "用手指盖住孔", "捂孔", "盖住指孔"],
+          ["横吹", "横着吹", "横着拿", "横持", "吹笛子", "对着吹孔吹"]
+        ],
+        "en": [
+          ["instrument", "musical instrument"],
+          ["wind", "wind instrument", "winds", "blown", "blowing", "blow into", "played by blowing", "breath"],
+          ["wood", "wooden", "made of wood"],
+          ["flute", "wooden flute", "transverse flute", "side-blown flute"],
+          ["woodwind", "woodwind instrument", "woodwind family", "woodwind section"],
+          ["finger holes", "fingerholes", "finger hole", "holes", "tone holes", "row of holes", "row of finger holes", "line of holes"],
+          ["covering holes", "covering the holes", "covering finger holes", "fingers over holes", "fingering the holes"],
+          ["held sideways", "played sideways", "held horizontally", "blown across", "blowing across a hole", "blowing across the opening"]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "railway",
+    "items": [
+      {
+        "id": "basilisk",
+        "x": 1,
+        "y": 0,
+        "zh": [
+          ["车厢", "列车车厢", "火车车厢", "车皮"],
+          ["蓝", "蓝色", "蓝的"],
+          ["客车", "乘客", "客运", "旅客", "客运车厢"],
+          ["餐车", "餐车车厢", "餐厅", "餐厅车厢", "餐饮车", "餐饮车厢"],
+          ["桌", "桌子", "餐桌", "饭桌", "摆着桌子"],
+          ["餐具", "碗碟", "碗", "碟子", "盘子", "碗盘", "餐盘"],
+          ["用餐", "就餐", "吃饭", "吃东西", "吃午饭", "吃晚饭", "吃顿饭", "开饭"],
+          ["饭菜", "饭", "食物", "餐食", "早餐", "午餐", "晚餐", "伙食"]
+        ],
+        "en": [
+          ["car", "railcar", "rail car", "train car", "railroad car", "carriage", "train carriage"],
+          ["blue", "blue-colored", "blue-coloured"],
+          ["passenger", "passengers", "passenger car", "passenger carriage"],
+          ["dining car", "restaurant car", "diner", "dining carriage", "restaurant carriage", "dining", "restaurant"],
+          ["table", "tables", "dining table", "dining tables", "tables for dining"],
+          ["dishes", "dish", "plates", "bowls", "crockery", "tableware", "dinnerware"],
+          ["eating", "eat", "eat a meal", "have a meal", "have lunch", "have dinner", "serving meals", "meal"],
+          ["food", "meals", "breakfast", "lunch", "dinner", "supper"]
+        ]
+      },
+      {
+        "id": "dune",
+        "x": 0,
+        "y": 1,
+        "zh": [
+          ["车厢", "列车车厢", "火车车厢", "车皮"],
+          ["红", "红色", "红的"],
+          ["货车", "货运", "货运车厢", "运货", "载货", "货运列车"],
+          ["敞车", "敞顶", "露天", "敞口", "无顶", "没有车顶", "没顶棚", "敞顶货车"],
+          ["煤", "煤块", "煤炭", "煤堆", "一堆煤", "一车煤", "装满煤", "堆满煤块"],
+          ["煤车", "运煤", "运煤车", "运送煤炭", "装煤", "拉煤"],
+          ["燃料", "固体燃料", "燃煤", "烧煤", "供暖", "生火"]
+        ],
+        "en": [
+          ["car", "railcar", "rail car", "train car", "railroad car", "carriage", "train carriage"],
+          ["red", "red-colored", "red-coloured"],
+          ["freight", "freight car", "goods wagon", "cargo", "cargo car", "hauling goods", "wagon"],
+          ["open", "open top", "open-top", "open-topped", "open freight car", "open wagon", "no roof", "roofless"],
+          ["coal", "lumps of coal", "coal heap", "pile of coal", "heaped with coal", "loaded with coal", "full of coal", "coal load"],
+          ["coal car", "coal wagon", "hauling coal", "carrying coal", "transporting coal"],
+          ["fuel", "solid fuel", "burning coal", "heating", "fuel for a fire"]
+        ]
+      },
+      {
+        "id": "beam",
+        "x": 1,
+        "y": 1,
+        "zh": [
+          ["车厢", "列车车厢", "火车车厢", "车皮"],
+          ["红", "红色", "红的"],
+          ["客车", "乘客", "客运", "旅客", "客运车厢"],
+          ["卧铺", "卧铺车", "卧铺车厢"],
+          ["床", "床铺", "铺位", "床位", "睡铺"],
+          ["上下铺", "双层床", "上下床", "双层铺位", "两层床", "上铺", "下铺", "高低床"],
+          ["睡", "睡觉", "睡眠", "睡一觉", "打盹", "午睡", "休息", "躺下休息"],
+          ["过夜", "住宿", "留宿", "过一夜", "睡一晚"]
+        ],
+        "en": [
+          ["car", "railcar", "rail car", "train car", "railroad car", "carriage", "train carriage"],
+          ["red", "red-colored", "red-coloured"],
+          ["passenger", "passengers", "passenger car", "passenger carriage"],
+          ["sleeper", "sleeper car", "sleeping car", "sleeping carriage", "sleeper carriage", "sleeper coach"],
+          ["bed", "beds", "berth", "berths", "sleeping berth", "sleeping berths"],
+          ["bunk", "bunks", "bunk bed", "bunk beds", "upper bunk", "lower bunk", "stacked beds", "double-decker beds"],
+          ["sleeping", "sleep", "take a nap", "napping", "nap", "rest", "resting", "lie down"],
+          ["overnight", "overnight stay", "staying overnight", "spend the night", "sleep overnight"]
+        ]
+      },
+      {
+        "id": "cove",
+        "x": 2,
+        "y": 1,
+        "zh": [
+          ["车厢", "列车车厢", "火车车厢", "车皮"],
+          ["蓝", "蓝色", "蓝的"],
+          ["货车", "货运", "货运车厢", "运货", "载货", "货运列车"],
+          ["罐", "罐车", "罐式车", "罐式车厢", "储罐", "大罐子", "水罐", "水罐车"],
+          ["水", "清水", "一罐水", "满罐清水", "装满水", "装满清水", "装水的"],
+          ["液体", "液态", "液体货物", "液体运输", "运送液体", "液体货运"],
+          ["运水", "送水", "装水", "储水", "供水", "载水", "运送清水", "运输清水"]
+        ],
+        "en": [
+          ["car", "railcar", "rail car", "train car", "railroad car", "carriage", "train carriage"],
+          ["blue", "blue-colored", "blue-coloured"],
+          ["freight", "freight car", "goods wagon", "cargo", "cargo car", "hauling goods", "wagon"],
+          ["tank", "tanker", "tank car", "tanker car", "tank wagon", "water tank", "water tanker", "water car"],
+          ["water", "clear water", "clean water", "full of water", "filled with water", "tank of water"],
+          ["liquid", "liquids", "liquid cargo", "liquid freight", "transporting liquids", "carrying liquid"],
+          ["carrying water", "transporting water", "hauling water", "water transport", "water storage", "storing water", "water supply"]
+        ]
+      },
+      {
+        "id": "silk",
+        "x": 1,
+        "y": 2,
+        "zh": [
+          ["车厢", "列车车厢", "火车车厢", "车皮"],
+          ["货车", "货运", "货运车厢", "运货", "载货", "货运列车"],
+          ["银", "银色", "银白", "银白色"],
+          ["牲畜", "牲口", "家畜", "动物", "活物", "活牲畜", "活体动物"],
+          ["牲畜车", "牲畜车厢", "运牲畜", "运送动物", "运牛", "运牛车", "装牛的车厢", "载牛"],
+          ["牛", "奶牛", "乳牛", "牛群", "奶牛群", "母牛", "一群牛"],
+          ["牛奶", "产奶", "挤奶", "奶源", "产牛奶"]
+        ],
+        "en": [
+          ["car", "railcar", "rail car", "train car", "railroad car", "carriage", "train carriage"],
+          ["freight", "freight car", "goods wagon", "cargo", "cargo car", "hauling goods", "wagon"],
+          ["silver", "silvery", "silver-colored", "silver-coloured"],
+          ["livestock", "animals", "live animals", "farm animals", "stock"],
+          ["livestock car", "stock car", "cattle car", "cattle wagon", "livestock wagon", "carrying cattle", "transporting livestock", "carrying cows"],
+          ["cow", "cows", "cattle", "dairy cows", "dairy cattle", "dairy cow", "herd", "herd of cows"],
+          ["milk", "dairy", "milking", "producing milk", "milk production"]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "orchard",
+    "items": [
+      {
+        "id": "lucid",
+        "x": 0,
+        "y": 0,
+        "zh": [
+          ["树", "果树", "盆栽", "盆栽果树", "果子", "水果", "花盆"],
+          ["白", "白色", "白盆", "白花盆", "白色花盆", "白色的盆", "白色盆子"],
+          ["黄", "黄色", "黄果", "黄果子", "黄色的果实", "黄色水果", "结黄果", "黄的"],
+          ["果汁", "榨汁", "榨果汁", "做果汁"],
+          ["柠檬", "柠檬树", "黄柠檬", "黄色柠檬"],
+          ["柑橘", "柑橘类", "柑橘类水果", "柑橘树", "柑桔类"],
+          ["酸", "酸味", "酸的", "酸酸的", "酸溜溜", "很酸", "酸果子", "酸味水果"],
+          ["柠檬汁", "柠檬水", "柠檬茶", "柠檬片", "泡水", "泡柠檬水", "挤柠檬汁", "调酸味"]
+        ],
+        "en": [
+          ["tree", "fruit tree", "potted tree", "potted plant", "fruit", "pot", "planter"],
+          ["white", "white pot", "white flowerpot", "white planter", "white container"],
+          ["yellow", "yellow fruit", "yellow fruits", "yellow-fruited"],
+          ["juice", "fruit juice", "juicing", "making juice"],
+          ["lemon", "lemons", "lemon tree", "yellow lemon", "yellow lemons"],
+          ["citrus", "citrus fruit", "citrus tree", "citrus fruits"],
+          ["sour", "tart", "acidic", "tangy", "sour fruit", "sour taste", "zesty"],
+          ["lemon juice", "lemonade", "lemon water", "lemon tea", "lemon slices", "lemon zest", "making lemonade", "squeezing lemons"]
+        ]
+      },
+      {
+        "id": "veilwood",
+        "x": 1,
+        "y": 0,
+        "zh": [
+          ["树", "果树", "盆栽", "盆栽果树", "果子", "水果", "花盆"],
+          ["陶", "陶制", "陶土", "陶盆", "陶土盆", "陶花盆", "陶制花盆", "陶土花盆"],
+          ["红", "红色", "红果", "红果子", "红色的果实", "红色水果", "结红果", "红的"],
+          ["果汁", "榨汁", "榨果汁", "做果汁"],
+          ["樱桃", "樱桃树", "红樱桃", "红色樱桃", "车厘子"],
+          ["核果", "樱桃核", "硬核", "有硬核", "果核"],
+          ["小果", "小果子", "小红果", "小圆果", "圆圆的小果子", "小颗", "小红果子", "圆果"],
+          ["樱桃酱", "樱桃派", "樱桃汁", "糖渍樱桃", "蛋糕装饰"]
+        ],
+        "en": [
+          ["tree", "fruit tree", "potted tree", "potted plant", "fruit", "pot", "planter"],
+          ["clay", "clay pot", "clay planter", "earthenware", "earthenware pot", "terracotta", "terracotta pot", "clay flowerpot"],
+          ["red", "red fruit", "red fruits", "red-fruited"],
+          ["juice", "fruit juice", "juicing", "making juice"],
+          ["cherry", "cherries", "cherry tree", "red cherry", "red cherries"],
+          ["stone fruit", "cherry pit", "pit", "pits", "single pit", "cherry stone", "stone inside"],
+          ["small fruit", "small red fruit", "little red fruits", "small round fruit", "bite-sized fruit", "round fruit"],
+          ["cherry jam", "cherry pie", "cherry juice", "candied cherries", "cake topping", "sundae topping", "cherry on top"]
+        ]
+      },
+      {
+        "id": "mist",
+        "x": 0,
+        "y": 1,
+        "zh": [
+          ["树", "果树", "盆栽", "盆栽果树", "果子", "水果", "花盆"],
+          ["白", "白色", "白盆", "白花盆", "白色花盆", "白色的盆", "白色盆子"],
+          ["红", "红色", "红果", "红果子", "红色的果实", "红色水果", "结红果", "红的"],
+          ["果汁", "榨汁", "榨果汁", "做果汁"],
+          ["仁果", "果核", "果心"],
+          ["苹果", "苹果树", "红苹果", "红色苹果"],
+          ["苹果汁", "苹果酒", "苹果醋", "苹果酱", "榨苹果汁", "酿苹果酒"],
+          ["苹果派", "苹果馅饼", "烤苹果", "焦糖苹果", "糖苹果"]
+        ],
+        "en": [
+          ["tree", "fruit tree", "potted tree", "potted plant", "fruit", "pot", "planter"],
+          ["white", "white pot", "white flowerpot", "white planter", "white container"],
+          ["red", "red fruit", "red fruits", "red-fruited"],
+          ["juice", "fruit juice", "juicing", "making juice"],
+          ["pome", "core", "fruit core"],
+          ["apple", "apples", "apple tree", "red apple", "red apples"],
+          ["apple juice", "cider", "apple cider", "apple cider vinegar", "applesauce", "apple sauce", "making cider"],
+          ["apple pie", "baked apples", "apple crumble", "caramel apple", "candy apple", "apple tart"]
+        ]
+      },
+      {
+        "id": "opal",
+        "x": 1,
+        "y": 1,
+        "zh": [
+          ["树", "果树", "盆栽", "盆栽果树", "果子", "水果", "花盆"],
+          ["陶", "陶制", "陶土", "陶盆", "陶土盆", "陶花盆", "陶制花盆", "陶土花盆"],
+          ["黄", "黄色", "黄果", "黄果子", "黄色的果实", "黄色水果", "结黄果", "黄的"],
+          ["果汁", "榨汁", "榨果汁", "做果汁"],
+          ["仁果", "果核", "果心"],
+          ["梨", "梨子", "梨树", "黄梨", "黄梨子", "黄色的梨"],
+          ["梨形", "梨状", "上细下粗", "上窄下宽", "底部较宽", "一头细一头粗"],
+          ["梨汁", "梨汤", "梨膏", "炖梨", "冰糖炖梨", "冰糖梨水", "梨水", "烤梨"]
+        ],
+        "en": [
+          ["tree", "fruit tree", "potted tree", "potted plant", "fruit", "pot", "planter"],
+          ["clay", "clay pot", "clay planter", "earthenware", "earthenware pot", "terracotta", "terracotta pot", "clay flowerpot"],
+          ["yellow", "yellow fruit", "yellow fruits", "yellow-fruited"],
+          ["juice", "fruit juice", "juicing", "making juice"],
+          ["pome", "core", "fruit core"],
+          ["pear", "pears", "pear tree", "yellow pear", "yellow pears"],
+          ["pear-shaped", "pear shape", "pear shaped", "narrow neck", "wide base", "wider at the bottom"],
+          ["pear juice", "pear nectar", "poached pears", "stewed pears", "baked pears", "pears in syrup"]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "funfair",
+    "items": [
+      {
+        "id": "chime",
+        "x": 0,
+        "y": 0,
+        "zh": [
+          ["游乐设施", "游乐项目", "游乐器械", "游乐设备", "游艺设施"],
+          ["蓝", "蓝色", "蓝的"],
+          ["旋转", "转动", "转圈", "转圈圈", "绕圈", "圆形", "圆的"],
+          ["旋转木马", "木马", "转马", "回转木马", "旋转马"],
+          ["马", "小马", "马匹", "骑马", "骑木马", "骑小马", "马背"],
+          ["顶棚", "顶篷", "棚顶", "篷顶", "篷子", "遮阳棚", "遮篷", "顶盖"],
+          ["条纹", "条纹图案", "条纹顶棚", "条纹顶篷", "条纹棚顶", "带条纹", "有条纹的棚子"]
+        ],
+        "en": [
+          ["ride", "fairground ride", "amusement ride", "carnival ride", "attraction"],
+          ["blue", "blue-colored", "blue-coloured"],
+          ["spinning", "turning", "rotating", "goes around", "goes round", "round", "circular", "rotation"],
+          ["carousel", "merry-go-round", "merry go round", "roundabout", "carrousel"],
+          ["horse", "horses", "pony", "ponies", "carousel horses", "riding horses", "horseback", "riding a horse"],
+          ["canopy", "roof", "awning", "cover", "shade canopy", "canopy roof"],
+          ["striped", "stripes", "stripe", "striped canopy", "striped roof", "striped top", "striped awning"]
+        ]
+      },
+      {
+        "id": "lark",
+        "x": 1,
+        "y": 0,
+        "zh": [
+          ["游乐设施", "游乐项目", "游乐器械", "游乐设备", "游艺设施"],
+          ["黄", "黄色", "黄的"],
+          ["过山车", "云霄飞车", "翻滚过山车", "飞车"],
+          ["轨", "轨道", "铁轨", "车轨", "过山车轨道"],
+          ["回环", "环形轨道", "环形", "圆环", "环道", "轨道回环", "环形回路", "环状轨道"],
+          ["翻转", "倒转", "倒过来", "翻跟头", "空翻", "翻圈", "头朝下", "倒着绕一圈"],
+          ["刺激", "惊险", "高速", "速度快", "飞驰", "俯冲"]
+        ],
+        "en": [
+          ["ride", "fairground ride", "amusement ride", "carnival ride", "attraction"],
+          ["yellow", "yellow-colored", "yellow-coloured"],
+          ["roller coaster", "rollercoaster", "roller-coaster", "coaster", "looping coaster"],
+          ["track", "tracks", "rail", "rails", "roller coaster track", "coaster tracks", "on rails"],
+          ["loop", "loops", "looping", "looped track", "loop in the track", "loop in the tracks", "vertical loop", "loop-the-loop"],
+          ["upside down", "upside-down", "goes upside down", "inversion", "inverted", "turns upside down", "flips", "looping upside down"],
+          ["thrill ride", "thrilling", "fast", "high speed", "high-speed", "speed", "plunging"]
+        ]
+      },
+      {
+        "id": "vale",
+        "x": 2,
+        "y": 0,
+        "zh": [
+          ["游乐设施", "游乐项目", "游乐器械", "游乐设备", "游艺设施"],
+          ["蓝", "蓝色", "蓝的"],
+          ["旋转", "转动", "转圈", "转圈圈", "绕圈", "圆形", "圆的"],
+          ["摩天轮", "观览车", "观景轮", "大转轮", "大轮子", "大圆轮", "观光轮"],
+          ["吊舱", "小吊舱", "舱", "座舱", "吊厢", "吊篮", "小车厢", "观景舱"],
+          ["悬挂", "挂着", "吊着", "悬吊", "悬挂的座舱", "挂着的小舱", "悬空的吊舱"],
+          ["高空", "升高", "升到高处", "高处观景", "高空观景", "高高的", "高空俯瞰"],
+          ["观景", "观光", "俯瞰", "看风景", "看全景", "眺望", "看远处", "鸟瞰"]
+        ],
+        "en": [
+          ["ride", "fairground ride", "amusement ride", "carnival ride", "attraction"],
+          ["blue", "blue-colored", "blue-coloured"],
+          ["spinning", "turning", "rotating", "goes around", "goes round", "round", "circular", "rotation"],
+          ["Ferris wheel", "big wheel", "giant wheel", "observation wheel", "wheel", "large wheel", "great wheel"],
+          ["cabin", "cabins", "gondola", "gondolas", "pod", "pods", "passenger cars", "small cabins"],
+          ["hanging", "suspended", "hanging cabins", "suspended cabins", "hanging gondolas", "suspended gondolas", "hanging pods", "hanging cars"],
+          ["tall", "goes up high", "rises high", "high above the ground"],
+          ["view", "views", "sightseeing", "panoramic view", "scenic view", "seeing the sights", "looking down", "view from above"]
+        ]
+      }
+    ]
+  }
+]

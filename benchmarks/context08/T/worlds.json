@@ -1,0 +1,182 @@
+[
+  {
+    "id": "workbench",
+    "kind": "bring",
+    "noun": {
+      "zh": "线轴",
+      "en": "spool"
+    },
+    "items": [
+      {
+        "id": "whim",
+        "zh": "第1行第1列 | 缠着红色缝纫线的木制线轴",
+        "en": "R1C1 | Wooden spool of red sewing thread"
+      },
+      {
+        "id": "lull",
+        "zh": "第1行第2列 | 缠着透明鱼线的塑料线轴",
+        "en": "R1C2 | Plastic spool of clear fishing line"
+      },
+      {
+        "id": "dawn",
+        "zh": "第2行第1列 | 缠着裸铜丝的塑料线轴",
+        "en": "R2C1 | Plastic spool of bare copper wire"
+      },
+      {
+        "id": "waltz",
+        "zh": "第2行第2列 | 缠着绿色缎带的木制线轴",
+        "en": "R2C2 | Wooden spool of green satin ribbon"
+      }
+    ]
+  },
+  {
+    "id": "costume",
+    "kind": "bring",
+    "noun": {
+      "zh": "面具",
+      "en": "mask"
+    },
+    "items": [
+      {
+        "id": "roam",
+        "zh": "第1行第2列 | 有橙黑条纹的老虎纸面具",
+        "en": "R1C2 | Orange and black striped paper tiger mask"
+      },
+      {
+        "id": "knot",
+        "zh": "第2行第1列 | 白色绒布兔子面具",
+        "en": "R2C1 | White plush rabbit mask"
+      },
+      {
+        "id": "easel",
+        "zh": "第2行第2列 | 白色纸制猫头鹰面具",
+        "en": "R2C2 | White paper owl mask"
+      },
+      {
+        "id": "dusk",
+        "zh": "第2行第3列 | 灰色绒布大象面具",
+        "en": "R2C3 | Grey plush elephant mask"
+      },
+      {
+        "id": "jet",
+        "zh": "第3行第2列 | 黄色纸制鸭子面具",
+        "en": "R3C2 | Yellow paper duck mask"
+      }
+    ]
+  },
+  {
+    "id": "recital",
+    "kind": "bring",
+    "noun": {
+      "zh": "乐器",
+      "en": "instrument"
+    },
+    "items": [
+      {
+        "id": "rose",
+        "zh": "第1行第1列 | 木制乐器小提琴，旁边有琴弓",
+        "en": "R1C1 | Wooden instrument, violin with a bow beside it"
+      },
+      {
+        "id": "hush",
+        "zh": "第1行第2列 | 黄铜乐器小号，带三个活塞",
+        "en": "R1C2 | Brass instrument, trumpet with three valves"
+      },
+      {
+        "id": "veil",
+        "zh": "第1行第3列 | 木制乐器横笛，笛身有一排指孔",
+        "en": "R1C3 | Wooden instrument, flute with a row of finger holes"
+      }
+    ]
+  },
+  {
+    "id": "railway",
+    "kind": "inspect",
+    "noun": {
+      "zh": "车厢",
+      "en": "car"
+    },
+    "items": [
+      {
+        "id": "basilisk",
+        "zh": "第1行第2列 | 摆有餐桌和碗碟的蓝色餐车车厢",
+        "en": "R1C2 | Blue dining car with tables and dishes"
+      },
+      {
+        "id": "dune",
+        "zh": "第2行第1列 | 堆满煤块的红色敞顶货运车厢",
+        "en": "R2C1 | Red open freight car heaped with coal"
+      },
+      {
+        "id": "beam",
+        "zh": "第2行第2列 | 红色卧铺车厢，配有上下铺",
+        "en": "R2C2 | Red sleeping car with bunk beds"
+      },
+      {
+        "id": "cove",
+        "zh": "第2行第3列 | 装满清水的蓝色罐式车厢",
+        "en": "R2C3 | Blue tank car full of water"
+      },
+      {
+        "id": "silk",
+        "zh": "第3行第2列 | 运送奶牛的银色牲畜车厢",
+        "en": "R3C2 | Silver livestock car carrying dairy cows"
+      }
+    ]
+  },
+  {
+    "id": "orchard",
+    "kind": "inspect",
+    "noun": {
+      "zh": "树",
+      "en": "tree"
+    },
+    "items": [
+      {
+        "id": "lucid",
+        "zh": "第1行第1列 | 白盆里结着黄柠檬的树",
+        "en": "R1C1 | Lemon tree with yellow fruit in a white pot"
+      },
+      {
+        "id": "veilwood",
+        "zh": "第1行第2列 | 陶盆里结着红樱桃的树",
+        "en": "R1C2 | Cherry tree with red fruit in a clay pot"
+      },
+      {
+        "id": "mist",
+        "zh": "第2行第1列 | 白盆里结着红苹果的树",
+        "en": "R2C1 | Apple tree with red fruit in a white pot"
+      },
+      {
+        "id": "opal",
+        "zh": "第2行第2列 | 陶盆里结着黄梨的树",
+        "en": "R2C2 | Pear tree with yellow fruit in a clay pot"
+      }
+    ]
+  },
+  {
+    "id": "funfair",
+    "kind": "inspect",
+    "noun": {
+      "zh": "游乐设施",
+      "en": "ride"
+    },
+    "items": [
+      {
+        "id": "chime",
+        "zh": "第1行第1列 | 蓝色游乐设施旋转木马，带条纹顶棚",
+        "en": "R1C1 | Blue carousel ride with a striped canopy"
+      },
+      {
+        "id": "lark",
+        "zh": "第1行第2列 | 黄色游乐设施过山车，轨道有回环",
+        "en": "R1C2 | Yellow roller coaster ride with a loop in the tracks"
+      },
+      {
+        "id": "vale",
+        "zh": "第1行第3列 | 蓝色游乐设施摩天轮，挂着小吊舱",
+        "en": "R1C3 | Blue Ferris wheel ride with hanging cabins"
+      }
+    ]
+  }
+]
