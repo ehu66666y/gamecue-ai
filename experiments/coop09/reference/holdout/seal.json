@@ -1,0 +1,10 @@
+{
+  "adaptation": "410968288d486c286fa50d15c751b84c2d002e4d5ae2dea3959394e8c870c19d",
+  "adapter": "a1459f3e91a7185b85b2d6e8f43e36bd20fb5393",
+  "attempt": 2,
+  "capture": "a914e60f8c21477d751e160ddd2507fffa0c228b13e432d99c76c0c7313d5a67",
+  "freeze": "184a6ec864f78fd9b9e3fbd3af21bb8194538671",
+  "lock": "27201110fb8687fb4ed5c3d1c00d699b381b36de91d92de902514d16102922b3",
+  "opened": "Only masked.json and worlds.json. Both reference keys remain unopened at this commit.",
+  "source": "aa7144db825d8f3f4c0641869cf71e14972f3f1c1e01630f7b34c30af2525e8d"
+}
