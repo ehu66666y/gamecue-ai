@@ -1,0 +1,8 @@
+{"group":1,"slice":1,"expected":"1/1","outcome":"once"}
+{"group":2,"slice":1,"expected":"1/2","outcome":"none"}
+{"group":3,"slice":1,"expected":"cancel","outcome":"none"}
+{"group":4,"slice":1,"expected":"none","outcome":"none"}
+{"group":5,"slice":2,"expected":"1/1","outcome":"revoked"}
+{"group":6,"slice":2,"expected":"2/1","outcome":"none"}
+{"group":7,"slice":2,"expected":"cancel","outcome":"none"}
+{"group":8,"slice":2,"expected":"clarify","outcome":"none"}

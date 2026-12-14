@@ -1,0 +1,40 @@
+{
+  "schema": "worldcheck/v1",
+  "source": "teaching",
+  "mode": "sandbox",
+  "min_ticks": 8,
+  "min_complete_low95": 0.3,
+  "min_pair_low95": 0.3,
+  "max_wrong_previews": 0,
+  "max_p95_us": 3000000,
+  "max_losses": null,
+  "slices": [
+    {
+      "scenario": "gallery",
+      "visibility": "stable",
+      "visible": [1, 8],
+      "min_windows": 4,
+      "min_previews": 2,
+      "min_cancels": 1,
+      "min_writes": 1
+    },
+    {
+      "scenario": "gallery",
+      "visibility": "stable",
+      "visible": [97, 128],
+      "min_windows": 4,
+      "min_previews": 2,
+      "min_cancels": 1,
+      "min_writes": 1
+    },
+    {
+      "scenario": "gallery",
+      "visibility": "changed",
+      "visible": [97, 128],
+      "min_windows": 2,
+      "min_previews": 2,
+      "min_cancels": 0,
+      "min_writes": 0
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{"group":1,"visible":6,"visibility":"stable","answer":"1/1","us":60,"ticks":30,"confirmed":true,"writes":["1/1"]}
+{"group":2,"visible":7,"visibility":"stable","answer":"1/2","us":80,"ticks":30,"confirmed":false,"writes":[]}
+{"group":3,"visible":5,"visibility":"stable","answer":"cancel","us":30,"ticks":30,"confirmed":false,"writes":[]}
+{"group":4,"visible":3,"visibility":"stable","answer":"none","us":20,"ticks":30,"confirmed":false,"writes":[]}
+{"group":5,"visible":128,"visibility":"lost","answer":"1/1","us":2001,"ticks":30,"confirmed":true,"writes":[]}
+{"group":6,"visible":97,"visibility":"lost","answer":"2/3","us":1700,"ticks":30,"confirmed":false,"writes":[]}
+{"group":7,"visible":120,"visibility":"lost","answer":"cancel","us":60,"ticks":30,"confirmed":false,"writes":["1/1"]}
+{"group":8,"visible":100,"visibility":"lost","answer":"clarify","us":1600,"ticks":30,"confirmed":false,"writes":[]}

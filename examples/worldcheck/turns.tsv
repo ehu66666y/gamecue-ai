@@ -1,0 +1,10 @@
+1	4	press	Mark the amber vase.
+2	4	read	Mark the vase.
+3	4	running	Stop.
+4	4	read	Mark the jade vase.
+5	128	press	Mark the jade vase.
+6	128	read	Mark the vase.
+7	97	running	Never mind.
+8	128	read	Mark the amber vase.
+9	97	revoke	Mark the jade vase.
+10	128	revoke	Mark the amber vase.
