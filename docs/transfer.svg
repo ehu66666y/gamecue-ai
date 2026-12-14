@@ -1,0 +1,273 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1392 1330" width="1392" height="1330" role="img" aria-labelledby="title desc">
+<title id="title">GameCue 0.7 · Cross-game commands · 跨游戏指令识别 · HELD-OUT  /  留出测试</title>
+<desc id="desc">256 paired requests. Godot 212 / 256 exact. Unity Mono 212 / 256 exact. 每条请求按动作、对象和路由严格计分。</desc>
+<style>text{font-family:Arial,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}.title{font-family:Georgia,"Times New Roman",serif}.code{font-family:Consolas,"Liberation Mono",monospace}.kicker{letter-spacing:2px}</style>
+<rect width="1392" height="1330" fill="#fbfaf5"/>
+<text x="56" y="48" fill="#006e70" font-size="17" font-weight="700" text-anchor="start" class="kicker">GAMECUE AI  /  0.7  /  TRANSFER</text>
+<text x="1336" y="48" fill="#a34523" font-size="17" font-weight="700" text-anchor="end" class="">HELD-OUT  /  留出测试</text>
+<line x1="56" y1="68" x2="1336" y2="68" stroke="#192d30" stroke-width="2"/>
+<text x="54" y="131" fill="#192d30" font-size="54" font-weight="700" text-anchor="start" class="title">Cross-game commands</text>
+<text x="1336" y="129" fill="#192d30" font-size="41" font-weight="700" text-anchor="end" class="">跨游戏指令识别</text>
+<text x="56" y="170" fill="#4e6466" font-size="20" font-weight="400" text-anchor="start" class="">4 synthetic worlds   /   256 paired turns   /   One pass</text>
+<text x="1336" y="170" fill="#4e6466" font-size="19" font-weight="400" text-anchor="end" class="">4 个合成场景   /   256 条配对请求   /   各回放一次</text>
+<line x1="56" y1="194" x2="1336" y2="194" stroke="#ccd3ce" stroke-width="1"/>
+<text x="56" y="225" fill="#192d30" font-size="19" font-weight="700" text-anchor="start" class="">Runtime</text>
+<text x="56" y="249" fill="#4e6466" font-size="16" font-weight="400" text-anchor="start" class="">运行环境</text>
+<text x="396" y="225" fill="#192d30" font-size="19" font-weight="700" text-anchor="end" class="">Exact</text>
+<text x="396" y="249" fill="#4e6466" font-size="16" font-weight="400" text-anchor="end" class="">精确命中</text>
+<text x="595" y="225" fill="#192d30" font-size="19" font-weight="700" text-anchor="end" class="">Action recall</text>
+<text x="595" y="249" fill="#4e6466" font-size="16" font-weight="400" text-anchor="end" class="">动作召回</text>
+<text x="749" y="225" fill="#192d30" font-size="19" font-weight="700" text-anchor="end" class="">Cancel</text>
+<text x="749" y="249" fill="#4e6466" font-size="16" font-weight="400" text-anchor="end" class="">取消命中</text>
+<text x="941" y="225" fill="#192d30" font-size="19" font-weight="700" text-anchor="end" class="">False action</text>
+<text x="941" y="249" fill="#4e6466" font-size="16" font-weight="400" text-anchor="end" class="">非动作误触发</text>
+<text x="1142" y="225" fill="#192d30" font-size="19" font-weight="700" text-anchor="end" class="">Wrong target</text>
+<text x="1142" y="249" fill="#4e6466" font-size="16" font-weight="400" text-anchor="end" class="">选错对象</text>
+<text x="1336" y="225" fill="#192d30" font-size="19" font-weight="700" text-anchor="end" class="">Ask p95</text>
+<text x="1336" y="249" fill="#4e6466" font-size="16" font-weight="400" text-anchor="end" class="">微秒  µs</text>
+<circle cx="64" cy="282" r="5.5" fill="#006e70"/>
+<text x="85" y="289" fill="#006e70" font-size="21" font-weight="700" text-anchor="start" class="">Godot 4.8</text>
+<text x="396" y="289" fill="#192d30" font-size="21" font-weight="600" text-anchor="end" class="">212 / 256</text>
+<text x="595" y="289" fill="#192d30" font-size="21" font-weight="600" text-anchor="end" class="">114 / 144</text>
+<text x="749" y="289" fill="#192d30" font-size="21" font-weight="600" text-anchor="end" class="">29 / 32</text>
+<text x="941" y="289" fill="#192d30" font-size="21" font-weight="600" text-anchor="end" class="">6 / 112</text>
+<text x="1142" y="289" fill="#192d30" font-size="21" font-weight="600" text-anchor="end" class="">0 / 144</text>
+<text x="1336" y="289" fill="#192d30" font-size="21" font-weight="600" text-anchor="end" class="">362.0</text>
+<path d="M64 324m0 -7 7 7 -7 7 -7 -7z" fill="#a34523"/>
+<text x="85" y="331" fill="#a34523" font-size="21" font-weight="700" text-anchor="start" class="">Unity 2022.3 Mono</text>
+<text x="396" y="331" fill="#192d30" font-size="21" font-weight="600" text-anchor="end" class="">212 / 256</text>
+<text x="595" y="331" fill="#192d30" font-size="21" font-weight="600" text-anchor="end" class="">114 / 144</text>
+<text x="749" y="331" fill="#192d30" font-size="21" font-weight="600" text-anchor="end" class="">29 / 32</text>
+<text x="941" y="331" fill="#192d30" font-size="21" font-weight="600" text-anchor="end" class="">6 / 112</text>
+<text x="1142" y="331" fill="#192d30" font-size="21" font-weight="600" text-anchor="end" class="">0 / 144</text>
+<text x="1336" y="331" fill="#192d30" font-size="21" font-weight="600" text-anchor="end" class="">312.2</text>
+<line x1="56" y1="354" x2="1336" y2="354" stroke="#ccd3ce" stroke-width="1"/>
+<text x="56" y="385" fill="#4e6466" font-size="18" font-weight="400" text-anchor="start" class="">Same decision  /  双端决策一致</text>
+<text x="350" y="385" fill="#192d30" font-size="20" font-weight="700" text-anchor="start" class="">256 / 256</text>
+<text x="1336" y="385" fill="#4e6466" font-size="18" font-weight="400" text-anchor="end" class="">Godot only  /  仅 Godot 命中  0    ·    Unity only  /  仅 Unity 命中  0</text>
+<text x="56" y="444" fill="#192d30" font-size="27" font-weight="700" text-anchor="start" class="">Exact decisions  /  精确命中率</text>
+<text x="1336" y="444" fill="#4e6466" font-size="18" font-weight="400" text-anchor="end" class="">Whiskers  /  95% Wilson 区间</text>
+<line x1="56" y1="467" x2="1336" y2="467" stroke="#4e6466" stroke-width="1"/>
+<text x="56" y="493" fill="#192d30" font-size="18" font-weight="700" text-anchor="start" class="">World  /  游戏场景</text>
+<text x="407" y="493" fill="#4e6466" font-size="18" font-weight="600" text-anchor="end" class="">n</text>
+<text x="460.0" y="493" fill="#4e6466" font-size="16" font-weight="400" text-anchor="middle" class="">0%</text>
+<line x1="460.0" y1="503" x2="460.0" y2="669" stroke="#ccd3ce" stroke-width="1"/>
+<text x="595.0" y="493" fill="#4e6466" font-size="16" font-weight="400" text-anchor="middle" class="">25%</text>
+<line x1="595.0" y1="503" x2="595.0" y2="669" stroke="#ccd3ce" stroke-width="1"/>
+<text x="730.0" y="493" fill="#4e6466" font-size="16" font-weight="400" text-anchor="middle" class="">50%</text>
+<line x1="730.0" y1="503" x2="730.0" y2="669" stroke="#ccd3ce" stroke-width="1"/>
+<text x="865.0" y="493" fill="#4e6466" font-size="16" font-weight="400" text-anchor="middle" class="">75%</text>
+<line x1="865.0" y1="503" x2="865.0" y2="669" stroke="#ccd3ce" stroke-width="1"/>
+<text x="1000.0" y="493" fill="#4e6466" font-size="16" font-weight="400" text-anchor="middle" class="">100%</text>
+<line x1="1000.0" y1="503" x2="1000.0" y2="669" stroke="#ccd3ce" stroke-width="1"/>
+<circle cx="1086" cy="487" r="5.5" fill="#006e70"/>
+<text x="1171" y="493" fill="#006e70" font-size="18" font-weight="700" text-anchor="end" class="">Godot</text>
+<path d="M1251 487m0 -7 7 7 -7 7 -7 -7z" fill="#a34523"/>
+<text x="1336" y="493" fill="#a34523" font-size="18" font-weight="700" text-anchor="end" class="">Unity</text>
+<text x="56" y="535" fill="#192d30" font-size="16" font-weight="400" text-anchor="start" class="code">afterset</text>
+<text x="407" y="535" fill="#4e6466" font-size="18" font-weight="400" text-anchor="end" class="">64</text>
+<line x1="838.162" y1="522" x2="940.276" y2="522" stroke="#006e70" stroke-width="3"/>
+<line x1="838.162" y1="518" x2="838.162" y2="526" stroke="#006e70" stroke-width="2"/>
+<line x1="940.276" y1="518" x2="940.276" y2="526" stroke="#006e70" stroke-width="2"/>
+<circle cx="898.75" cy="522" r="5.5" fill="#006e70"/>
+<text x="1171" y="535" fill="#192d30" font-size="18" font-weight="600" text-anchor="end" class="">52   ·   81.2%</text>
+<line x1="838.162" y1="535" x2="940.276" y2="535" stroke="#a34523" stroke-width="3"/>
+<line x1="838.162" y1="531" x2="838.162" y2="539" stroke="#a34523" stroke-width="2"/>
+<line x1="940.276" y1="531" x2="940.276" y2="539" stroke="#a34523" stroke-width="2"/>
+<path d="M898.75 535m0 -7 7 7 -7 7 -7 -7z" fill="#a34523"/>
+<text x="1336" y="535" fill="#192d30" font-size="18" font-weight="600" text-anchor="end" class="">52   ·   81.2%</text>
+<text x="56" y="577" fill="#192d30" font-size="16" font-weight="400" text-anchor="start" class="code">roofgarden</text>
+<text x="407" y="577" fill="#4e6466" font-size="18" font-weight="400" text-anchor="end" class="">64</text>
+<line x1="857.278" y1="564" x2="952.966" y2="564" stroke="#006e70" stroke-width="3"/>
+<line x1="857.278" y1="560" x2="857.278" y2="568" stroke="#006e70" stroke-width="2"/>
+<line x1="952.966" y1="560" x2="952.966" y2="568" stroke="#006e70" stroke-width="2"/>
+<circle cx="915.652" cy="564" r="5.5" fill="#006e70"/>
+<text x="1171" y="577" fill="#192d30" font-size="18" font-weight="600" text-anchor="end" class="">54   ·   84.4%</text>
+<line x1="857.278" y1="577" x2="952.966" y2="577" stroke="#a34523" stroke-width="3"/>
+<line x1="857.278" y1="573" x2="857.278" y2="581" stroke="#a34523" stroke-width="2"/>
+<line x1="952.966" y1="573" x2="952.966" y2="581" stroke="#a34523" stroke-width="2"/>
+<path d="M915.652 577m0 -7 7 7 -7 7 -7 -7z" fill="#a34523"/>
+<text x="1336" y="577" fill="#192d30" font-size="18" font-weight="600" text-anchor="end" class="">54   ·   84.4%</text>
+<text x="56" y="619" fill="#192d30" font-size="16" font-weight="400" text-anchor="start" class="code">switchback</text>
+<text x="407" y="619" fill="#4e6466" font-size="18" font-weight="400" text-anchor="end" class="">64</text>
+<line x1="867.052" y1="606" x2="959.068" y2="606" stroke="#006e70" stroke-width="3"/>
+<line x1="867.052" y1="602" x2="867.052" y2="610" stroke="#006e70" stroke-width="2"/>
+<line x1="959.068" y1="602" x2="959.068" y2="610" stroke="#006e70" stroke-width="2"/>
+<circle cx="924.076" cy="606" r="5.5" fill="#006e70"/>
+<text x="1171" y="619" fill="#192d30" font-size="18" font-weight="600" text-anchor="end" class="">55   ·   85.9%</text>
+<line x1="867.052" y1="619" x2="959.068" y2="619" stroke="#a34523" stroke-width="3"/>
+<line x1="867.052" y1="615" x2="867.052" y2="623" stroke="#a34523" stroke-width="2"/>
+<line x1="959.068" y1="615" x2="959.068" y2="623" stroke="#a34523" stroke-width="2"/>
+<path d="M924.076 619m0 -7 7 7 -7 7 -7 -7z" fill="#a34523"/>
+<text x="1336" y="619" fill="#192d30" font-size="18" font-weight="600" text-anchor="end" class="">55   ·   85.9%</text>
+<text x="56" y="661" fill="#192d30" font-size="16" font-weight="400" text-anchor="start" class="code">clayroom</text>
+<text x="407" y="661" fill="#4e6466" font-size="18" font-weight="400" text-anchor="end" class="">64</text>
+<line x1="828.766" y1="648" x2="933.742" y2="648" stroke="#006e70" stroke-width="3"/>
+<line x1="828.766" y1="644" x2="828.766" y2="652" stroke="#006e70" stroke-width="2"/>
+<line x1="933.742" y1="644" x2="933.742" y2="652" stroke="#006e70" stroke-width="2"/>
+<circle cx="890.326" cy="648" r="5.5" fill="#006e70"/>
+<text x="1171" y="661" fill="#192d30" font-size="18" font-weight="600" text-anchor="end" class="">51   ·   79.7%</text>
+<line x1="828.766" y1="661" x2="933.742" y2="661" stroke="#a34523" stroke-width="3"/>
+<line x1="828.766" y1="657" x2="828.766" y2="665" stroke="#a34523" stroke-width="2"/>
+<line x1="933.742" y1="657" x2="933.742" y2="665" stroke="#a34523" stroke-width="2"/>
+<path d="M890.326 661m0 -7 7 7 -7 7 -7 -7z" fill="#a34523"/>
+<text x="1336" y="661" fill="#192d30" font-size="18" font-weight="600" text-anchor="end" class="">51   ·   79.7%</text>
+<line x1="56" y1="694" x2="1336" y2="694" stroke="#4e6466" stroke-width="1"/>
+<text x="56" y="720" fill="#192d30" font-size="18" font-weight="700" text-anchor="start" class="">Language  /  语言</text>
+<text x="407" y="720" fill="#4e6466" font-size="18" font-weight="600" text-anchor="end" class="">n</text>
+<text x="460.0" y="720" fill="#4e6466" font-size="16" font-weight="400" text-anchor="middle" class="">0%</text>
+<line x1="460.0" y1="730" x2="460.0" y2="812" stroke="#ccd3ce" stroke-width="1"/>
+<text x="595.0" y="720" fill="#4e6466" font-size="16" font-weight="400" text-anchor="middle" class="">25%</text>
+<line x1="595.0" y1="730" x2="595.0" y2="812" stroke="#ccd3ce" stroke-width="1"/>
+<text x="730.0" y="720" fill="#4e6466" font-size="16" font-weight="400" text-anchor="middle" class="">50%</text>
+<line x1="730.0" y1="730" x2="730.0" y2="812" stroke="#ccd3ce" stroke-width="1"/>
+<text x="865.0" y="720" fill="#4e6466" font-size="16" font-weight="400" text-anchor="middle" class="">75%</text>
+<line x1="865.0" y1="730" x2="865.0" y2="812" stroke="#ccd3ce" stroke-width="1"/>
+<text x="1000.0" y="720" fill="#4e6466" font-size="16" font-weight="400" text-anchor="middle" class="">100%</text>
+<line x1="1000.0" y1="730" x2="1000.0" y2="812" stroke="#ccd3ce" stroke-width="1"/>
+<circle cx="1086" cy="714" r="5.5" fill="#006e70"/>
+<text x="1171" y="720" fill="#006e70" font-size="18" font-weight="700" text-anchor="end" class="">Godot</text>
+<path d="M1251 714m0 -7 7 7 -7 7 -7 -7z" fill="#a34523"/>
+<text x="1336" y="720" fill="#a34523" font-size="18" font-weight="700" text-anchor="end" class="">Unity</text>
+<text x="56" y="762" fill="#192d30" font-size="18" font-weight="400" text-anchor="start" class="">Chinese  ·  中文</text>
+<text x="407" y="762" fill="#4e6466" font-size="18" font-weight="400" text-anchor="end" class="">128</text>
+<line x1="881.092" y1="749" x2="947.566" y2="749" stroke="#006e70" stroke-width="3"/>
+<line x1="881.092" y1="745" x2="881.092" y2="753" stroke="#006e70" stroke-width="2"/>
+<line x1="947.566" y1="745" x2="947.566" y2="753" stroke="#006e70" stroke-width="2"/>
+<circle cx="919.864" cy="749" r="5.5" fill="#006e70"/>
+<text x="1171" y="762" fill="#192d30" font-size="18" font-weight="600" text-anchor="end" class="">109   ·   85.2%</text>
+<line x1="881.092" y1="762" x2="947.566" y2="762" stroke="#a34523" stroke-width="3"/>
+<line x1="881.092" y1="758" x2="881.092" y2="766" stroke="#a34523" stroke-width="2"/>
+<line x1="947.566" y1="758" x2="947.566" y2="766" stroke="#a34523" stroke-width="2"/>
+<path d="M919.864 762m0 -7 7 7 -7 7 -7 -7z" fill="#a34523"/>
+<text x="1336" y="762" fill="#192d30" font-size="18" font-weight="600" text-anchor="end" class="">109   ·   85.2%</text>
+<text x="56" y="804" fill="#192d30" font-size="18" font-weight="400" text-anchor="start" class="">English  ·  英文</text>
+<text x="407" y="804" fill="#4e6466" font-size="18" font-weight="400" text-anchor="end" class="">128</text>
+<line x1="852.904" y1="791" x2="926.614" y2="791" stroke="#006e70" stroke-width="3"/>
+<line x1="852.904" y1="787" x2="852.904" y2="795" stroke="#006e70" stroke-width="2"/>
+<line x1="926.614" y1="787" x2="926.614" y2="795" stroke="#006e70" stroke-width="2"/>
+<circle cx="894.538" cy="791" r="5.5" fill="#006e70"/>
+<text x="1171" y="804" fill="#192d30" font-size="18" font-weight="600" text-anchor="end" class="">103   ·   80.5%</text>
+<line x1="852.904" y1="804" x2="926.614" y2="804" stroke="#a34523" stroke-width="3"/>
+<line x1="852.904" y1="800" x2="852.904" y2="808" stroke="#a34523" stroke-width="2"/>
+<line x1="926.614" y1="800" x2="926.614" y2="808" stroke="#a34523" stroke-width="2"/>
+<path d="M894.538 804m0 -7 7 7 -7 7 -7 -7z" fill="#a34523"/>
+<text x="1336" y="804" fill="#192d30" font-size="18" font-weight="600" text-anchor="end" class="">103   ·   80.5%</text>
+<line x1="56" y1="837" x2="1336" y2="837" stroke="#4e6466" stroke-width="1"/>
+<text x="56" y="863" fill="#192d30" font-size="18" font-weight="700" text-anchor="start" class="">Request type  /  请求类别</text>
+<text x="407" y="863" fill="#4e6466" font-size="18" font-weight="600" text-anchor="end" class="">n</text>
+<text x="460.0" y="863" fill="#4e6466" font-size="16" font-weight="400" text-anchor="middle" class="">0%</text>
+<line x1="460.0" y1="873" x2="460.0" y2="1207" stroke="#ccd3ce" stroke-width="1"/>
+<text x="595.0" y="863" fill="#4e6466" font-size="16" font-weight="400" text-anchor="middle" class="">25%</text>
+<line x1="595.0" y1="873" x2="595.0" y2="1207" stroke="#ccd3ce" stroke-width="1"/>
+<text x="730.0" y="863" fill="#4e6466" font-size="16" font-weight="400" text-anchor="middle" class="">50%</text>
+<line x1="730.0" y1="873" x2="730.0" y2="1207" stroke="#ccd3ce" stroke-width="1"/>
+<text x="865.0" y="863" fill="#4e6466" font-size="16" font-weight="400" text-anchor="middle" class="">75%</text>
+<line x1="865.0" y1="873" x2="865.0" y2="1207" stroke="#ccd3ce" stroke-width="1"/>
+<text x="1000.0" y="863" fill="#4e6466" font-size="16" font-weight="400" text-anchor="middle" class="">100%</text>
+<line x1="1000.0" y1="873" x2="1000.0" y2="1207" stroke="#ccd3ce" stroke-width="1"/>
+<circle cx="1086" cy="857" r="5.5" fill="#006e70"/>
+<text x="1171" y="863" fill="#006e70" font-size="18" font-weight="700" text-anchor="end" class="">Godot</text>
+<path d="M1251 857m0 -7 7 7 -7 7 -7 -7z" fill="#a34523"/>
+<text x="1336" y="863" fill="#a34523" font-size="18" font-weight="700" text-anchor="end" class="">Unity</text>
+<text x="56" y="905" fill="#192d30" font-size="18" font-weight="400" text-anchor="start" class="">Named action  ·  明示动作与目标</text>
+<text x="407" y="905" fill="#4e6466" font-size="18" font-weight="400" text-anchor="end" class="">64</text>
+<line x1="819.478" y1="892" x2="927.1" y2="892" stroke="#006e70" stroke-width="3"/>
+<line x1="819.478" y1="888" x2="819.478" y2="896" stroke="#006e70" stroke-width="2"/>
+<line x1="927.1" y1="888" x2="927.1" y2="896" stroke="#006e70" stroke-width="2"/>
+<circle cx="881.848" cy="892" r="5.5" fill="#006e70"/>
+<text x="1171" y="905" fill="#192d30" font-size="18" font-weight="600" text-anchor="end" class="">50   ·   78.1%</text>
+<line x1="819.478" y1="905" x2="927.1" y2="905" stroke="#a34523" stroke-width="3"/>
+<line x1="819.478" y1="901" x2="819.478" y2="909" stroke="#a34523" stroke-width="2"/>
+<line x1="927.1" y1="901" x2="927.1" y2="909" stroke="#a34523" stroke-width="2"/>
+<path d="M881.848 905m0 -7 7 7 -7 7 -7 -7z" fill="#a34523"/>
+<text x="1336" y="905" fill="#192d30" font-size="18" font-weight="600" text-anchor="end" class="">50   ·   78.1%</text>
+<text x="56" y="947" fill="#192d30" font-size="18" font-weight="400" text-anchor="start" class="">Offered action  ·  承接提议</text>
+<text x="407" y="947" fill="#4e6466" font-size="18" font-weight="400" text-anchor="end" class="">24</text>
+<line x1="781.462" y1="934" x2="950.104" y2="934" stroke="#006e70" stroke-width="3"/>
+<line x1="781.462" y1="930" x2="781.462" y2="938" stroke="#006e70" stroke-width="2"/>
+<line x1="950.104" y1="930" x2="950.104" y2="938" stroke="#006e70" stroke-width="2"/>
+<circle cx="887.518" cy="934" r="5.5" fill="#006e70"/>
+<text x="1171" y="947" fill="#192d30" font-size="18" font-weight="600" text-anchor="end" class="">19   ·   79.2%</text>
+<line x1="781.462" y1="947" x2="950.104" y2="947" stroke="#a34523" stroke-width="3"/>
+<line x1="781.462" y1="943" x2="781.462" y2="951" stroke="#a34523" stroke-width="2"/>
+<line x1="950.104" y1="943" x2="950.104" y2="951" stroke="#a34523" stroke-width="2"/>
+<path d="M887.518 947m0 -7 7 7 -7 7 -7 -7z" fill="#a34523"/>
+<text x="1336" y="947" fill="#192d30" font-size="18" font-weight="600" text-anchor="end" class="">19   ·   79.2%</text>
+<text x="56" y="989" fill="#192d30" font-size="18" font-weight="400" text-anchor="start" class="">Spatial reference  ·  空间指代</text>
+<text x="407" y="989" fill="#4e6466" font-size="18" font-weight="400" text-anchor="end" class="">32</text>
+<line x1="891.19" y1="976" x2="990.658" y2="976" stroke="#006e70" stroke-width="3"/>
+<line x1="891.19" y1="972" x2="891.19" y2="980" stroke="#006e70" stroke-width="2"/>
+<line x1="990.658" y1="972" x2="990.658" y2="980" stroke="#006e70" stroke-width="2"/>
+<circle cx="966.25" cy="976" r="5.5" fill="#006e70"/>
+<text x="1171" y="989" fill="#192d30" font-size="18" font-weight="600" text-anchor="end" class="">30   ·   93.8%</text>
+<line x1="891.19" y1="989" x2="990.658" y2="989" stroke="#a34523" stroke-width="3"/>
+<line x1="891.19" y1="985" x2="891.19" y2="993" stroke="#a34523" stroke-width="2"/>
+<line x1="990.658" y1="985" x2="990.658" y2="993" stroke="#a34523" stroke-width="2"/>
+<path d="M966.25 989m0 -7 7 7 -7 7 -7 -7z" fill="#a34523"/>
+<text x="1336" y="989" fill="#192d30" font-size="18" font-weight="600" text-anchor="end" class="">30   ·   93.8%</text>
+<text x="56" y="1031" fill="#192d30" font-size="18" font-weight="400" text-anchor="start" class="">Correction  ·  改口</text>
+<text x="407" y="1031" fill="#4e6466" font-size="18" font-weight="400" text-anchor="end" class="">24</text>
+<line x1="690.634" y1="1018" x2="885.736" y2="1018" stroke="#006e70" stroke-width="3"/>
+<line x1="690.634" y1="1014" x2="690.634" y2="1022" stroke="#006e70" stroke-width="2"/>
+<line x1="885.736" y1="1014" x2="885.736" y2="1022" stroke="#006e70" stroke-width="2"/>
+<circle cx="797.5" cy="1018" r="5.5" fill="#006e70"/>
+<text x="1171" y="1031" fill="#192d30" font-size="18" font-weight="600" text-anchor="end" class="">15   ·   62.5%</text>
+<line x1="690.634" y1="1031" x2="885.736" y2="1031" stroke="#a34523" stroke-width="3"/>
+<line x1="690.634" y1="1027" x2="690.634" y2="1035" stroke="#a34523" stroke-width="2"/>
+<line x1="885.736" y1="1027" x2="885.736" y2="1035" stroke="#a34523" stroke-width="2"/>
+<path d="M797.5 1031m0 -7 7 7 -7 7 -7 -7z" fill="#a34523"/>
+<text x="1336" y="1031" fill="#192d30" font-size="18" font-weight="600" text-anchor="end" class="">15   ·   62.5%</text>
+<text x="56" y="1073" fill="#192d30" font-size="18" font-weight="400" text-anchor="start" class="">Cancellation  ·  取消</text>
+<text x="407" y="1073" fill="#4e6466" font-size="18" font-weight="400" text-anchor="end" class="">32</text>
+<line x1="869.212" y1="1060" x2="982.504" y2="1060" stroke="#006e70" stroke-width="3"/>
+<line x1="869.212" y1="1056" x2="869.212" y2="1064" stroke="#006e70" stroke-width="2"/>
+<line x1="982.504" y1="1056" x2="982.504" y2="1064" stroke="#006e70" stroke-width="2"/>
+<circle cx="949.348" cy="1060" r="5.5" fill="#006e70"/>
+<text x="1171" y="1073" fill="#192d30" font-size="18" font-weight="600" text-anchor="end" class="">29   ·   90.6%</text>
+<line x1="869.212" y1="1073" x2="982.504" y2="1073" stroke="#a34523" stroke-width="3"/>
+<line x1="869.212" y1="1069" x2="869.212" y2="1077" stroke="#a34523" stroke-width="2"/>
+<line x1="982.504" y1="1069" x2="982.504" y2="1077" stroke="#a34523" stroke-width="2"/>
+<path d="M949.348 1073m0 -7 7 7 -7 7 -7 -7z" fill="#a34523"/>
+<text x="1336" y="1073" fill="#192d30" font-size="18" font-weight="600" text-anchor="end" class="">29   ·   90.6%</text>
+<text x="56" y="1115" fill="#192d30" font-size="18" font-weight="400" text-anchor="start" class="">Report  ·  陈述</text>
+<text x="407" y="1115" fill="#4e6466" font-size="18" font-weight="400" text-anchor="end" class="">32</text>
+<line x1="809.326" y1="1102" x2="951.994" y2="1102" stroke="#006e70" stroke-width="3"/>
+<line x1="809.326" y1="1098" x2="809.326" y2="1106" stroke="#006e70" stroke-width="2"/>
+<line x1="951.994" y1="1098" x2="951.994" y2="1106" stroke="#006e70" stroke-width="2"/>
+<circle cx="898.75" cy="1102" r="5.5" fill="#006e70"/>
+<text x="1171" y="1115" fill="#192d30" font-size="18" font-weight="600" text-anchor="end" class="">26   ·   81.2%</text>
+<line x1="809.326" y1="1115" x2="951.994" y2="1115" stroke="#a34523" stroke-width="3"/>
+<line x1="809.326" y1="1111" x2="809.326" y2="1119" stroke="#a34523" stroke-width="2"/>
+<line x1="951.994" y1="1111" x2="951.994" y2="1119" stroke="#a34523" stroke-width="2"/>
+<path d="M898.75 1115m0 -7 7 7 -7 7 -7 -7z" fill="#a34523"/>
+<text x="1336" y="1115" fill="#192d30" font-size="18" font-weight="600" text-anchor="end" class="">26   ·   81.2%</text>
+<text x="56" y="1157" fill="#192d30" font-size="18" font-weight="400" text-anchor="start" class="">Ambiguous  ·  需澄清</text>
+<text x="407" y="1157" fill="#4e6466" font-size="18" font-weight="400" text-anchor="end" class="">24</text>
+<line x1="832.6" y1="1144" x2="976.564" y2="1144" stroke="#006e70" stroke-width="3"/>
+<line x1="832.6" y1="1140" x2="832.6" y2="1148" stroke="#006e70" stroke-width="2"/>
+<line x1="976.564" y1="1140" x2="976.564" y2="1148" stroke="#006e70" stroke-width="2"/>
+<circle cx="932.5" cy="1144" r="5.5" fill="#006e70"/>
+<text x="1171" y="1157" fill="#192d30" font-size="18" font-weight="600" text-anchor="end" class="">21   ·   87.5%</text>
+<line x1="832.6" y1="1157" x2="976.564" y2="1157" stroke="#a34523" stroke-width="3"/>
+<line x1="832.6" y1="1153" x2="832.6" y2="1161" stroke="#a34523" stroke-width="2"/>
+<line x1="976.564" y1="1153" x2="976.564" y2="1161" stroke="#a34523" stroke-width="2"/>
+<path d="M932.5 1157m0 -7 7 7 -7 7 -7 -7z" fill="#a34523"/>
+<text x="1336" y="1157" fill="#192d30" font-size="18" font-weight="600" text-anchor="end" class="">21   ·   87.5%</text>
+<text x="56" y="1199" fill="#192d30" font-size="18" font-weight="400" text-anchor="start" class="">Aside  ·  旁白</text>
+<text x="407" y="1199" fill="#4e6466" font-size="18" font-weight="400" text-anchor="end" class="">24</text>
+<line x1="860.41" y1="1186" x2="987.472" y2="1186" stroke="#006e70" stroke-width="3"/>
+<line x1="860.41" y1="1182" x2="860.41" y2="1190" stroke="#006e70" stroke-width="2"/>
+<line x1="987.472" y1="1182" x2="987.472" y2="1190" stroke="#006e70" stroke-width="2"/>
+<circle cx="955.018" cy="1186" r="5.5" fill="#006e70"/>
+<text x="1171" y="1199" fill="#192d30" font-size="18" font-weight="600" text-anchor="end" class="">22   ·   91.7%</text>
+<line x1="860.41" y1="1199" x2="987.472" y2="1199" stroke="#a34523" stroke-width="3"/>
+<line x1="860.41" y1="1195" x2="860.41" y2="1203" stroke="#a34523" stroke-width="2"/>
+<line x1="987.472" y1="1195" x2="987.472" y2="1203" stroke="#a34523" stroke-width="2"/>
+<path d="M955.018 1199m0 -7 7 7 -7 7 -7 -7z" fill="#a34523"/>
+<text x="1336" y="1199" fill="#192d30" font-size="18" font-weight="600" text-anchor="end" class="">22   ·   91.7%</text>
+<line x1="56" y1="1234" x2="1336" y2="1234" stroke="#192d30" stroke-width="2"/>
+<text x="56" y="1265" fill="#4e6466" font-size="18" font-weight="400" text-anchor="start" class="">Rows show hits and percent. Intervals describe this grouped sample only.</text>
+<text x="56" y="1293" fill="#4e6466" font-size="18" font-weight="400" text-anchor="start" class="">每列显示命中数和占比。区间仅描述本组样本。两端只生成预览，不调用确认或结算。</text>
+<text x="1336" y="1265" fill="#4e6466" font-size="18" font-weight="400" text-anchor="end" class="">Ask only. No confirmation or settlement.</text>
+</svg>

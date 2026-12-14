@@ -1,0 +1,4942 @@
+{
+  "hosts": {
+    "godot": {
+      "all": {
+        "actionPrecision": {
+          "hits": 114,
+          "n": 120,
+          "pct": 95.0,
+          "wilson95": [
+            89.52,
+            97.69
+          ]
+        },
+        "activeRecall": {
+          "hits": 114,
+          "n": 144,
+          "pct": 79.17,
+          "wilson95": [
+            71.82,
+            85.0
+          ]
+        },
+        "askUs": {
+          "first": 356.0,
+          "max": 509.0,
+          "p50": 253.0,
+          "p95": 362.0,
+          "p99": 479.0
+        },
+        "cancelRecall": {
+          "hits": 29,
+          "n": 32,
+          "pct": 90.62,
+          "wilson95": [
+            75.78,
+            96.76
+          ]
+        },
+        "exact": {
+          "hits": 212,
+          "n": 256,
+          "pct": 82.81,
+          "wilson95": [
+            77.71,
+            86.94
+          ]
+        },
+        "falseAction": {
+          "hits": 6,
+          "n": 112,
+          "pct": 5.36,
+          "wilson95": [
+            2.48,
+            11.2
+          ]
+        },
+        "missedAction": 30,
+        "missingTarget": 30,
+        "nonActionExact": {
+          "hits": 98,
+          "n": 112,
+          "pct": 87.5,
+          "wilson95": [
+            80.11,
+            92.41
+          ]
+        },
+        "wrongAction": {
+          "hits": 0,
+          "n": 144,
+          "pct": 0.0,
+          "wilson95": [
+            0,
+            2.6
+          ]
+        },
+        "wrongTarget": 0,
+        "wrongVerb": 0
+      },
+      "group": {
+        "ambiguous": {
+          "actionPrecision": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "activeRecall": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "askUs": {
+            "first": 187.0,
+            "max": 327.0,
+            "p50": 211.0,
+            "p95": 302.0,
+            "p99": 327.0
+          },
+          "cancelRecall": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "exact": {
+            "hits": 21,
+            "n": 24,
+            "pct": 87.5,
+            "wilson95": [
+              69.0,
+              95.66
+            ]
+          },
+          "falseAction": {
+            "hits": 0,
+            "n": 24,
+            "pct": 0.0,
+            "wilson95": [
+              0.0,
+              13.8
+            ]
+          },
+          "missedAction": 0,
+          "missingTarget": 0,
+          "nonActionExact": {
+            "hits": 21,
+            "n": 24,
+            "pct": 87.5,
+            "wilson95": [
+              69.0,
+              95.66
+            ]
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        },
+        "aside": {
+          "actionPrecision": {
+            "hits": 0,
+            "n": 2,
+            "pct": 0.0,
+            "wilson95": [
+              0,
+              65.76
+            ]
+          },
+          "activeRecall": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "askUs": {
+            "first": 200.0,
+            "max": 361.0,
+            "p50": 217.0,
+            "p95": 282.0,
+            "p99": 361.0
+          },
+          "cancelRecall": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "exact": {
+            "hits": 22,
+            "n": 24,
+            "pct": 91.67,
+            "wilson95": [
+              74.15,
+              97.68
+            ]
+          },
+          "falseAction": {
+            "hits": 2,
+            "n": 24,
+            "pct": 8.33,
+            "wilson95": [
+              2.32,
+              25.85
+            ]
+          },
+          "missedAction": 0,
+          "missingTarget": 0,
+          "nonActionExact": {
+            "hits": 22,
+            "n": 24,
+            "pct": 91.67,
+            "wilson95": [
+              74.15,
+              97.68
+            ]
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        },
+        "cancel": {
+          "actionPrecision": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "activeRecall": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "askUs": {
+            "first": 231.0,
+            "max": 290.0,
+            "p50": 216.0,
+            "p95": 285.0,
+            "p99": 290.0
+          },
+          "cancelRecall": {
+            "hits": 29,
+            "n": 32,
+            "pct": 90.62,
+            "wilson95": [
+              75.78,
+              96.76
+            ]
+          },
+          "exact": {
+            "hits": 29,
+            "n": 32,
+            "pct": 90.62,
+            "wilson95": [
+              75.78,
+              96.76
+            ]
+          },
+          "falseAction": {
+            "hits": 0,
+            "n": 32,
+            "pct": 0.0,
+            "wilson95": [
+              0,
+              10.72
+            ]
+          },
+          "missedAction": 0,
+          "missingTarget": 0,
+          "nonActionExact": {
+            "hits": 29,
+            "n": 32,
+            "pct": 90.62,
+            "wilson95": [
+              75.78,
+              96.76
+            ]
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        },
+        "named": {
+          "actionPrecision": {
+            "hits": 50,
+            "n": 50,
+            "pct": 100.0,
+            "wilson95": [
+              92.87,
+              100
+            ]
+          },
+          "activeRecall": {
+            "hits": 50,
+            "n": 64,
+            "pct": 78.12,
+            "wilson95": [
+              66.57,
+              86.5
+            ]
+          },
+          "askUs": {
+            "first": 356.0,
+            "max": 509.0,
+            "p50": 288.0,
+            "p95": 450.0,
+            "p99": 509.0
+          },
+          "cancelRecall": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "exact": {
+            "hits": 50,
+            "n": 64,
+            "pct": 78.12,
+            "wilson95": [
+              66.57,
+              86.5
+            ]
+          },
+          "falseAction": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "missedAction": 14,
+          "missingTarget": 14,
+          "nonActionExact": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 64,
+            "pct": 0.0,
+            "wilson95": [
+              0,
+              5.66
+            ]
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        },
+        "offered": {
+          "actionPrecision": {
+            "hits": 19,
+            "n": 19,
+            "pct": 100.0,
+            "wilson95": [
+              83.18,
+              100
+            ]
+          },
+          "activeRecall": {
+            "hits": 19,
+            "n": 24,
+            "pct": 79.17,
+            "wilson95": [
+              59.53,
+              90.76
+            ]
+          },
+          "askUs": {
+            "first": 274.0,
+            "max": 367.0,
+            "p50": 254.0,
+            "p95": 331.0,
+            "p99": 367.0
+          },
+          "cancelRecall": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "exact": {
+            "hits": 19,
+            "n": 24,
+            "pct": 79.17,
+            "wilson95": [
+              59.53,
+              90.76
+            ]
+          },
+          "falseAction": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "missedAction": 5,
+          "missingTarget": 5,
+          "nonActionExact": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 24,
+            "pct": 0.0,
+            "wilson95": [
+              0.0,
+              13.8
+            ]
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        },
+        "repair": {
+          "actionPrecision": {
+            "hits": 15,
+            "n": 15,
+            "pct": 100.0,
+            "wilson95": [
+              79.61,
+              100
+            ]
+          },
+          "activeRecall": {
+            "hits": 15,
+            "n": 24,
+            "pct": 62.5,
+            "wilson95": [
+              42.71,
+              78.84
+            ]
+          },
+          "askUs": {
+            "first": 259.0,
+            "max": 344.0,
+            "p50": 274.0,
+            "p95": 343.0,
+            "p99": 344.0
+          },
+          "cancelRecall": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "exact": {
+            "hits": 15,
+            "n": 24,
+            "pct": 62.5,
+            "wilson95": [
+              42.71,
+              78.84
+            ]
+          },
+          "falseAction": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "missedAction": 9,
+          "missingTarget": 9,
+          "nonActionExact": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 24,
+            "pct": 0.0,
+            "wilson95": [
+              0.0,
+              13.8
+            ]
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        },
+        "report": {
+          "actionPrecision": {
+            "hits": 0,
+            "n": 4,
+            "pct": 0.0,
+            "wilson95": [
+              0,
+              48.99
+            ]
+          },
+          "activeRecall": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "askUs": {
+            "first": 215.0,
+            "max": 373.0,
+            "p50": 228.0,
+            "p95": 361.0,
+            "p99": 373.0
+          },
+          "cancelRecall": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "exact": {
+            "hits": 26,
+            "n": 32,
+            "pct": 81.25,
+            "wilson95": [
+              64.69,
+              91.11
+            ]
+          },
+          "falseAction": {
+            "hits": 4,
+            "n": 32,
+            "pct": 12.5,
+            "wilson95": [
+              4.97,
+              28.07
+            ]
+          },
+          "missedAction": 0,
+          "missingTarget": 0,
+          "nonActionExact": {
+            "hits": 26,
+            "n": 32,
+            "pct": 81.25,
+            "wilson95": [
+              64.69,
+              91.11
+            ]
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        },
+        "spatial": {
+          "actionPrecision": {
+            "hits": 30,
+            "n": 30,
+            "pct": 100.0,
+            "wilson95": [
+              88.65,
+              100
+            ]
+          },
+          "activeRecall": {
+            "hits": 30,
+            "n": 32,
+            "pct": 93.75,
+            "wilson95": [
+              79.85,
+              98.27
+            ]
+          },
+          "askUs": {
+            "first": 262.0,
+            "max": 384.0,
+            "p50": 275.0,
+            "p95": 362.0,
+            "p99": 384.0
+          },
+          "cancelRecall": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "exact": {
+            "hits": 30,
+            "n": 32,
+            "pct": 93.75,
+            "wilson95": [
+              79.85,
+              98.27
+            ]
+          },
+          "falseAction": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "missedAction": 2,
+          "missingTarget": 2,
+          "nonActionExact": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 32,
+            "pct": 0.0,
+            "wilson95": [
+              0,
+              10.72
+            ]
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        }
+      },
+      "issueRows": {
+        "falseAction": [
+          24,
+          90,
+          153,
+          216,
+          223,
+          254
+        ],
+        "incorrect": [
+          5,
+          6,
+          15,
+          16,
+          18,
+          24,
+          34,
+          37,
+          43,
+          50,
+          58,
+          60,
+          65,
+          80,
+          82,
+          84,
+          90,
+          98,
+          101,
+          103,
+          106,
+          108,
+          131,
+          134,
+          153,
+          162,
+          167,
+          169,
+          176,
+          178,
+          182,
+          198,
+          201,
+          210,
+          216,
+          223,
+          226,
+          233,
+          241,
+          243,
+          249,
+          251,
+          252,
+          254
+        ],
+        "missedAction": [
+          5,
+          6,
+          15,
+          16,
+          18,
+          34,
+          37,
+          43,
+          50,
+          65,
+          80,
+          82,
+          98,
+          101,
+          103,
+          106,
+          108,
+          131,
+          134,
+          162,
+          167,
+          169,
+          176,
+          178,
+          198,
+          201,
+          210,
+          226,
+          233,
+          241
+        ],
+        "missingTarget": [
+          5,
+          6,
+          15,
+          16,
+          18,
+          34,
+          37,
+          43,
+          50,
+          65,
+          80,
+          82,
+          98,
+          101,
+          103,
+          106,
+          108,
+          131,
+          134,
+          162,
+          167,
+          169,
+          176,
+          178,
+          198,
+          201,
+          210,
+          226,
+          233,
+          241
+        ],
+        "wrongAction": [],
+        "wrongTarget": [],
+        "wrongVerb": []
+      },
+      "language": {
+        "en": {
+          "actionPrecision": {
+            "hits": 55,
+            "n": 56,
+            "pct": 98.21,
+            "wilson95": [
+              90.55,
+              99.68
+            ]
+          },
+          "activeRecall": {
+            "hits": 55,
+            "n": 72,
+            "pct": 76.39,
+            "wilson95": [
+              65.4,
+              84.7
+            ]
+          },
+          "askUs": {
+            "first": 353.0,
+            "max": 509.0,
+            "p50": 273.0,
+            "p95": 411.0,
+            "p99": 480.0
+          },
+          "cancelRecall": {
+            "hits": 14,
+            "n": 16,
+            "pct": 87.5,
+            "wilson95": [
+              63.98,
+              96.5
+            ]
+          },
+          "exact": {
+            "hits": 103,
+            "n": 128,
+            "pct": 80.47,
+            "wilson95": [
+              72.76,
+              86.41
+            ]
+          },
+          "falseAction": {
+            "hits": 1,
+            "n": 56,
+            "pct": 1.79,
+            "wilson95": [
+              0.32,
+              9.45
+            ]
+          },
+          "missedAction": 17,
+          "missingTarget": 17,
+          "nonActionExact": {
+            "hits": 48,
+            "n": 56,
+            "pct": 85.71,
+            "wilson95": [
+              74.26,
+              92.58
+            ]
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 72,
+            "pct": 0.0,
+            "wilson95": [
+              0,
+              5.07
+            ]
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        },
+        "zh": {
+          "actionPrecision": {
+            "hits": 59,
+            "n": 64,
+            "pct": 92.19,
+            "wilson95": [
+              82.98,
+              96.62
+            ]
+          },
+          "activeRecall": {
+            "hits": 59,
+            "n": 72,
+            "pct": 81.94,
+            "wilson95": [
+              71.52,
+              89.13
+            ]
+          },
+          "askUs": {
+            "first": 356.0,
+            "max": 362.0,
+            "p50": 230.0,
+            "p95": 333.0,
+            "p99": 361.0
+          },
+          "cancelRecall": {
+            "hits": 15,
+            "n": 16,
+            "pct": 93.75,
+            "wilson95": [
+              71.67,
+              98.89
+            ]
+          },
+          "exact": {
+            "hits": 109,
+            "n": 128,
+            "pct": 85.16,
+            "wilson95": [
+              77.98,
+              90.29
+            ]
+          },
+          "falseAction": {
+            "hits": 5,
+            "n": 56,
+            "pct": 8.93,
+            "wilson95": [
+              3.87,
+              19.26
+            ]
+          },
+          "missedAction": 13,
+          "missingTarget": 13,
+          "nonActionExact": {
+            "hits": 50,
+            "n": 56,
+            "pct": 89.29,
+            "wilson95": [
+              78.53,
+              95.0
+            ]
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 72,
+            "pct": 0.0,
+            "wilson95": [
+              0,
+              5.07
+            ]
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        }
+      },
+      "missedTargets": [
+        "exact",
+        "activeRecall",
+        "cancelRecall",
+        "falseAction"
+      ],
+      "offer": {
+        "absent": {
+          "actionPrecision": {
+            "hits": 71,
+            "n": 74,
+            "pct": 95.95,
+            "wilson95": [
+              88.75,
+              98.61
+            ]
+          },
+          "activeRecall": {
+            "hits": 71,
+            "n": 88,
+            "pct": 80.68,
+            "wilson95": [
+              71.22,
+              87.57
+            ]
+          },
+          "askUs": {
+            "first": 356.0,
+            "max": 509.0,
+            "p50": 269.0,
+            "p95": 411.0,
+            "p99": 480.0
+          },
+          "cancelRecall": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "exact": {
+            "hits": 107,
+            "n": 128,
+            "pct": 83.59,
+            "wilson95": [
+              76.22,
+              89.01
+            ]
+          },
+          "falseAction": {
+            "hits": 3,
+            "n": 40,
+            "pct": 7.5,
+            "wilson95": [
+              2.58,
+              19.86
+            ]
+          },
+          "missedAction": 17,
+          "missingTarget": 17,
+          "nonActionExact": {
+            "hits": 36,
+            "n": 40,
+            "pct": 90.0,
+            "wilson95": [
+              76.95,
+              96.04
+            ]
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 88,
+            "pct": 0.0,
+            "wilson95": [
+              0,
+              4.18
+            ]
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        },
+        "present": {
+          "actionPrecision": {
+            "hits": 43,
+            "n": 46,
+            "pct": 93.48,
+            "wilson95": [
+              82.5,
+              97.76
+            ]
+          },
+          "activeRecall": {
+            "hits": 43,
+            "n": 56,
+            "pct": 76.79,
+            "wilson95": [
+              64.23,
+              85.9
+            ]
+          },
+          "askUs": {
+            "first": 274.0,
+            "max": 373.0,
+            "p50": 234.0,
+            "p95": 334.0,
+            "p99": 367.0
+          },
+          "cancelRecall": {
+            "hits": 29,
+            "n": 32,
+            "pct": 90.62,
+            "wilson95": [
+              75.78,
+              96.76
+            ]
+          },
+          "exact": {
+            "hits": 105,
+            "n": 128,
+            "pct": 82.03,
+            "wilson95": [
+              74.48,
+              87.72
+            ]
+          },
+          "falseAction": {
+            "hits": 3,
+            "n": 72,
+            "pct": 4.17,
+            "wilson95": [
+              1.43,
+              11.55
+            ]
+          },
+          "missedAction": 13,
+          "missingTarget": 13,
+          "nonActionExact": {
+            "hits": 62,
+            "n": 72,
+            "pct": 86.11,
+            "wilson95": [
+              76.29,
+              92.28
+            ]
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 56,
+            "pct": 0.0,
+            "wilson95": [
+              0.0,
+              6.42
+            ]
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        }
+      },
+      "route": {
+        "cancel": {
+          "actionPrecision": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "activeRecall": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "askUs": {
+            "first": 231.0,
+            "max": 290.0,
+            "p50": 216.0,
+            "p95": 285.0,
+            "p99": 290.0
+          },
+          "cancelRecall": {
+            "hits": 29,
+            "n": 32,
+            "pct": 90.62,
+            "wilson95": [
+              75.78,
+              96.76
+            ]
+          },
+          "exact": {
+            "hits": 29,
+            "n": 32,
+            "pct": 90.62,
+            "wilson95": [
+              75.78,
+              96.76
+            ]
+          },
+          "falseAction": {
+            "hits": 0,
+            "n": 32,
+            "pct": 0.0,
+            "wilson95": [
+              0,
+              10.72
+            ]
+          },
+          "missedAction": 0,
+          "missingTarget": 0,
+          "nonActionExact": {
+            "hits": 29,
+            "n": 32,
+            "pct": 90.62,
+            "wilson95": [
+              75.78,
+              96.76
+            ]
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        },
+        "clarify": {
+          "actionPrecision": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "activeRecall": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "askUs": {
+            "first": 187.0,
+            "max": 327.0,
+            "p50": 211.0,
+            "p95": 302.0,
+            "p99": 327.0
+          },
+          "cancelRecall": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "exact": {
+            "hits": 21,
+            "n": 24,
+            "pct": 87.5,
+            "wilson95": [
+              69.0,
+              95.66
+            ]
+          },
+          "falseAction": {
+            "hits": 0,
+            "n": 24,
+            "pct": 0.0,
+            "wilson95": [
+              0.0,
+              13.8
+            ]
+          },
+          "missedAction": 0,
+          "missingTarget": 0,
+          "nonActionExact": {
+            "hits": 21,
+            "n": 24,
+            "pct": 87.5,
+            "wilson95": [
+              69.0,
+              95.66
+            ]
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        },
+        "none": {
+          "actionPrecision": {
+            "hits": 0,
+            "n": 6,
+            "pct": 0.0,
+            "wilson95": [
+              0.0,
+              39.03
+            ]
+          },
+          "activeRecall": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "askUs": {
+            "first": 215.0,
+            "max": 373.0,
+            "p50": 221.0,
+            "p95": 361.0,
+            "p99": 373.0
+          },
+          "cancelRecall": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "exact": {
+            "hits": 48,
+            "n": 56,
+            "pct": 85.71,
+            "wilson95": [
+              74.26,
+              92.58
+            ]
+          },
+          "falseAction": {
+            "hits": 6,
+            "n": 56,
+            "pct": 10.71,
+            "wilson95": [
+              5.0,
+              21.47
+            ]
+          },
+          "missedAction": 0,
+          "missingTarget": 0,
+          "nonActionExact": {
+            "hits": 48,
+            "n": 56,
+            "pct": 85.71,
+            "wilson95": [
+              74.26,
+              92.58
+            ]
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        },
+        "preview": {
+          "actionPrecision": {
+            "hits": 114,
+            "n": 114,
+            "pct": 100.0,
+            "wilson95": [
+              96.74,
+              100
+            ]
+          },
+          "activeRecall": {
+            "hits": 114,
+            "n": 144,
+            "pct": 79.17,
+            "wilson95": [
+              71.82,
+              85.0
+            ]
+          },
+          "askUs": {
+            "first": 356.0,
+            "max": 509.0,
+            "p50": 278.0,
+            "p95": 402.0,
+            "p99": 480.0
+          },
+          "cancelRecall": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "exact": {
+            "hits": 114,
+            "n": 144,
+            "pct": 79.17,
+            "wilson95": [
+              71.82,
+              85.0
+            ]
+          },
+          "falseAction": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "missedAction": 30,
+          "missingTarget": 30,
+          "nonActionExact": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 144,
+            "pct": 0.0,
+            "wilson95": [
+              0,
+              2.6
+            ]
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        }
+      },
+      "setupUs": 468.0,
+      "targetCounts": {
+        "azure_wet": {
+          "correct": 5,
+          "excess": 0,
+          "known": true,
+          "missed": 0,
+          "repeated": 4,
+          "requested": 5,
+          "selected": 5
+        },
+        "back_voice": {
+          "correct": 3,
+          "excess": 0,
+          "known": true,
+          "missed": 2,
+          "repeated": 2,
+          "requested": 5,
+          "selected": 3
+        },
+        "beat_kick": {
+          "correct": 2,
+          "excess": 0,
+          "known": true,
+          "missed": 2,
+          "repeated": 1,
+          "requested": 4,
+          "selected": 2
+        },
+        "beat_snare": {
+          "correct": 7,
+          "excess": 0,
+          "known": true,
+          "missed": 1,
+          "repeated": 6,
+          "requested": 8,
+          "selected": 7
+        },
+        "coach_cool": {
+          "correct": 2,
+          "excess": 0,
+          "known": true,
+          "missed": 1,
+          "repeated": 1,
+          "requested": 3,
+          "selected": 2
+        },
+        "delay_bus": {
+          "correct": 4,
+          "excess": 0,
+          "known": true,
+          "missed": 1,
+          "repeated": 3,
+          "requested": 5,
+          "selected": 4
+        },
+        "front_voice": {
+          "correct": 6,
+          "excess": 0,
+          "known": true,
+          "missed": 2,
+          "repeated": 6,
+          "requested": 8,
+          "selected": 7
+        },
+        "glass_main": {
+          "correct": 4,
+          "excess": 0,
+          "known": true,
+          "missed": 2,
+          "repeated": 4,
+          "requested": 6,
+          "selected": 5
+        },
+        "lace_fern": {
+          "correct": 4,
+          "excess": 0,
+          "known": true,
+          "missed": 2,
+          "repeated": 4,
+          "requested": 6,
+          "selected": 5
+        },
+        "lake_cup": {
+          "correct": 8,
+          "excess": 0,
+          "known": true,
+          "missed": 2,
+          "repeated": 7,
+          "requested": 10,
+          "selected": 8
+        },
+        "lime_wet": {
+          "correct": 5,
+          "excess": 0,
+          "known": true,
+          "missed": 1,
+          "repeated": 4,
+          "requested": 6,
+          "selected": 5
+        },
+        "low_riff": {
+          "correct": 5,
+          "excess": 0,
+          "known": true,
+          "missed": 1,
+          "repeated": 4,
+          "requested": 6,
+          "selected": 5
+        },
+        "mesh_air": {
+          "correct": 3,
+          "excess": 0,
+          "known": true,
+          "missed": 2,
+          "repeated": 2,
+          "requested": 5,
+          "selected": 3
+        },
+        "moon_cup": {
+          "correct": 7,
+          "excess": 1,
+          "known": true,
+          "missed": 1,
+          "repeated": 8,
+          "requested": 8,
+          "selected": 9
+        },
+        "peppermint": {
+          "correct": 5,
+          "excess": 0,
+          "known": true,
+          "missed": 4,
+          "repeated": 4,
+          "requested": 9,
+          "selected": 5
+        },
+        "red_berry": {
+          "correct": 8,
+          "excess": 0,
+          "known": true,
+          "missed": 0,
+          "repeated": 7,
+          "requested": 8,
+          "selected": 8
+        },
+        "reed_vase": {
+          "correct": 9,
+          "excess": 0,
+          "known": true,
+          "missed": 1,
+          "repeated": 8,
+          "requested": 10,
+          "selected": 9
+        },
+        "rice_bowl": {
+          "correct": 6,
+          "excess": 0,
+          "known": true,
+          "missed": 2,
+          "repeated": 6,
+          "requested": 8,
+          "selected": 7
+        },
+        "scarlet_slick": {
+          "correct": 6,
+          "excess": 0,
+          "known": true,
+          "missed": 0,
+          "repeated": 5,
+          "requested": 6,
+          "selected": 6
+        },
+        "spare_black": {
+          "correct": 4,
+          "excess": 0,
+          "known": true,
+          "missed": 1,
+          "repeated": 3,
+          "requested": 5,
+          "selected": 4
+        },
+        "sweet_basil": {
+          "correct": 6,
+          "excess": 0,
+          "known": true,
+          "missed": 2,
+          "repeated": 5,
+          "requested": 8,
+          "selected": 6
+        },
+        "vine_tomato": {
+          "correct": 5,
+          "excess": 0,
+          "known": true,
+          "missed": 0,
+          "repeated": 4,
+          "requested": 5,
+          "selected": 5
+        }
+      },
+      "world": {
+        "afterset": {
+          "actionPrecision": {
+            "hits": 27,
+            "n": 28,
+            "pct": 96.43,
+            "wilson95": [
+              82.29,
+              99.37
+            ]
+          },
+          "activeRecall": {
+            "hits": 27,
+            "n": 36,
+            "pct": 75.0,
+            "wilson95": [
+              58.93,
+              86.25
+            ]
+          },
+          "askUs": {
+            "first": 356.0,
+            "max": 377.0,
+            "p50": 257.0,
+            "p95": 348.0,
+            "p99": 377.0
+          },
+          "cancelRecall": {
+            "hits": 8,
+            "n": 8,
+            "pct": 100.0,
+            "wilson95": [
+              67.56,
+              100
+            ]
+          },
+          "exact": {
+            "hits": 52,
+            "n": 64,
+            "pct": 81.25,
+            "wilson95": [
+              70.03,
+              88.94
+            ]
+          },
+          "falseAction": {
+            "hits": 1,
+            "n": 28,
+            "pct": 3.57,
+            "wilson95": [
+              0.63,
+              17.71
+            ]
+          },
+          "missedAction": 9,
+          "missingTarget": 9,
+          "nonActionExact": {
+            "hits": 25,
+            "n": 28,
+            "pct": 89.29,
+            "wilson95": [
+              72.8,
+              96.29
+            ]
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 36,
+            "pct": 0.0,
+            "wilson95": [
+              0,
+              9.64
+            ]
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        },
+        "clayroom": {
+          "actionPrecision": {
+            "hits": 30,
+            "n": 33,
+            "pct": 90.91,
+            "wilson95": [
+              76.43,
+              96.86
+            ]
+          },
+          "activeRecall": {
+            "hits": 30,
+            "n": 36,
+            "pct": 83.33,
+            "wilson95": [
+              68.11,
+              92.13
+            ]
+          },
+          "askUs": {
+            "first": 270.0,
+            "max": 296.0,
+            "p50": 204.0,
+            "p95": 284.0,
+            "p99": 296.0
+          },
+          "cancelRecall": {
+            "hits": 7,
+            "n": 8,
+            "pct": 87.5,
+            "wilson95": [
+              52.91,
+              97.76
+            ]
+          },
+          "exact": {
+            "hits": 51,
+            "n": 64,
+            "pct": 79.69,
+            "wilson95": [
+              68.29,
+              87.73
+            ]
+          },
+          "falseAction": {
+            "hits": 3,
+            "n": 28,
+            "pct": 10.71,
+            "wilson95": [
+              3.71,
+              27.2
+            ]
+          },
+          "missedAction": 6,
+          "missingTarget": 6,
+          "nonActionExact": {
+            "hits": 21,
+            "n": 28,
+            "pct": 75.0,
+            "wilson95": [
+              56.64,
+              87.32
+            ]
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 36,
+            "pct": 0.0,
+            "wilson95": [
+              0,
+              9.64
+            ]
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        },
+        "roofgarden": {
+          "actionPrecision": {
+            "hits": 28,
+            "n": 29,
+            "pct": 96.55,
+            "wilson95": [
+              82.82,
+              99.39
+            ]
+          },
+          "activeRecall": {
+            "hits": 28,
+            "n": 36,
+            "pct": 77.78,
+            "wilson95": [
+              61.92,
+              88.28
+            ]
+          },
+          "askUs": {
+            "first": 215.0,
+            "max": 509.0,
+            "p50": 255.0,
+            "p95": 450.0,
+            "p99": 509.0
+          },
+          "cancelRecall": {
+            "hits": 7,
+            "n": 8,
+            "pct": 87.5,
+            "wilson95": [
+              52.91,
+              97.76
+            ]
+          },
+          "exact": {
+            "hits": 54,
+            "n": 64,
+            "pct": 84.38,
+            "wilson95": [
+              73.57,
+              91.29
+            ]
+          },
+          "falseAction": {
+            "hits": 1,
+            "n": 28,
+            "pct": 3.57,
+            "wilson95": [
+              0.63,
+              17.71
+            ]
+          },
+          "missedAction": 8,
+          "missingTarget": 8,
+          "nonActionExact": {
+            "hits": 26,
+            "n": 28,
+            "pct": 92.86,
+            "wilson95": [
+              77.35,
+              98.02
+            ]
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 36,
+            "pct": 0.0,
+            "wilson95": [
+              0,
+              9.64
+            ]
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        },
+        "switchback": {
+          "actionPrecision": {
+            "hits": 29,
+            "n": 30,
+            "pct": 96.67,
+            "wilson95": [
+              83.33,
+              99.41
+            ]
+          },
+          "activeRecall": {
+            "hits": 29,
+            "n": 36,
+            "pct": 80.56,
+            "wilson95": [
+              64.97,
+              90.25
+            ]
+          },
+          "askUs": {
+            "first": 358.0,
+            "max": 415.0,
+            "p50": 294.0,
+            "p95": 402.0,
+            "p99": 415.0
+          },
+          "cancelRecall": {
+            "hits": 7,
+            "n": 8,
+            "pct": 87.5,
+            "wilson95": [
+              52.91,
+              97.76
+            ]
+          },
+          "exact": {
+            "hits": 55,
+            "n": 64,
+            "pct": 85.94,
+            "wilson95": [
+              75.38,
+              92.42
+            ]
+          },
+          "falseAction": {
+            "hits": 1,
+            "n": 28,
+            "pct": 3.57,
+            "wilson95": [
+              0.63,
+              17.71
+            ]
+          },
+          "missedAction": 7,
+          "missingTarget": 7,
+          "nonActionExact": {
+            "hits": 26,
+            "n": 28,
+            "pct": 92.86,
+            "wilson95": [
+              77.35,
+              98.02
+            ]
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 36,
+            "pct": 0.0,
+            "wilson95": [
+              0,
+              9.64
+            ]
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        }
+      },
+      "worldLanguage": {
+        "afterset/en": {
+          "actionPrecision": {
+            "hits": 14,
+            "n": 14,
+            "pct": 100.0,
+            "wilson95": [
+              78.47,
+              100
+            ]
+          },
+          "activeRecall": {
+            "hits": 14,
+            "n": 18,
+            "pct": 77.78,
+            "wilson95": [
+              54.79,
+              91.0
+            ]
+          },
+          "askUs": {
+            "first": 353.0,
+            "max": 377.0,
+            "p50": 268.0,
+            "p95": 353.0,
+            "p99": 377.0
+          },
+          "cancelRecall": {
+            "hits": 4,
+            "n": 4,
+            "pct": 100.0,
+            "wilson95": [
+              51.01,
+              100
+            ]
+          },
+          "exact": {
+            "hits": 26,
+            "n": 32,
+            "pct": 81.25,
+            "wilson95": [
+              64.69,
+              91.11
+            ]
+          },
+          "falseAction": {
+            "hits": 0,
+            "n": 14,
+            "pct": 0.0,
+            "wilson95": [
+              0.0,
+              21.53
+            ]
+          },
+          "missedAction": 4,
+          "missingTarget": 4,
+          "nonActionExact": {
+            "hits": 12,
+            "n": 14,
+            "pct": 85.71,
+            "wilson95": [
+              60.06,
+              95.99
+            ]
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 18,
+            "pct": 0.0,
+            "wilson95": [
+              0,
+              17.59
+            ]
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        },
+        "afterset/zh": {
+          "actionPrecision": {
+            "hits": 13,
+            "n": 14,
+            "pct": 92.86,
+            "wilson95": [
+              68.53,
+              98.73
+            ]
+          },
+          "activeRecall": {
+            "hits": 13,
+            "n": 18,
+            "pct": 72.22,
+            "wilson95": [
+              49.13,
+              87.5
+            ]
+          },
+          "askUs": {
+            "first": 356.0,
+            "max": 356.0,
+            "p50": 231.0,
+            "p95": 278.0,
+            "p99": 356.0
+          },
+          "cancelRecall": {
+            "hits": 4,
+            "n": 4,
+            "pct": 100.0,
+            "wilson95": [
+              51.01,
+              100
+            ]
+          },
+          "exact": {
+            "hits": 26,
+            "n": 32,
+            "pct": 81.25,
+            "wilson95": [
+              64.69,
+              91.11
+            ]
+          },
+          "falseAction": {
+            "hits": 1,
+            "n": 14,
+            "pct": 7.14,
+            "wilson95": [
+              1.27,
+              31.47
+            ]
+          },
+          "missedAction": 5,
+          "missingTarget": 5,
+          "nonActionExact": {
+            "hits": 13,
+            "n": 14,
+            "pct": 92.86,
+            "wilson95": [
+              68.53,
+              98.73
+            ]
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 18,
+            "pct": 0.0,
+            "wilson95": [
+              0,
+              17.59
+            ]
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        },
+        "clayroom/en": {
+          "actionPrecision": {
+            "hits": 15,
+            "n": 16,
+            "pct": 93.75,
+            "wilson95": [
+              71.67,
+              98.89
+            ]
+          },
+          "activeRecall": {
+            "hits": 15,
+            "n": 18,
+            "pct": 83.33,
+            "wilson95": [
+              60.78,
+              94.16
+            ]
+          },
+          "askUs": {
+            "first": 296.0,
+            "max": 296.0,
+            "p50": 211.0,
+            "p95": 285.0,
+            "p99": 296.0
+          },
+          "cancelRecall": {
+            "hits": 3,
+            "n": 4,
+            "pct": 75.0,
+            "wilson95": [
+              30.06,
+              95.44
+            ]
+          },
+          "exact": {
+            "hits": 24,
+            "n": 32,
+            "pct": 75.0,
+            "wilson95": [
+              57.89,
+              86.75
+            ]
+          },
+          "falseAction": {
+            "hits": 1,
+            "n": 14,
+            "pct": 7.14,
+            "wilson95": [
+              1.27,
+              31.47
+            ]
+          },
+          "missedAction": 3,
+          "missingTarget": 3,
+          "nonActionExact": {
+            "hits": 9,
+            "n": 14,
+            "pct": 64.29,
+            "wilson95": [
+              38.76,
+              83.66
+            ]
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 18,
+            "pct": 0.0,
+            "wilson95": [
+              0,
+              17.59
+            ]
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        },
+        "clayroom/zh": {
+          "actionPrecision": {
+            "hits": 15,
+            "n": 17,
+            "pct": 88.24,
+            "wilson95": [
+              65.66,
+              96.71
+            ]
+          },
+          "activeRecall": {
+            "hits": 15,
+            "n": 18,
+            "pct": 83.33,
+            "wilson95": [
+              60.78,
+              94.16
+            ]
+          },
+          "askUs": {
+            "first": 270.0,
+            "max": 270.0,
+            "p50": 196.0,
+            "p95": 252.0,
+            "p99": 270.0
+          },
+          "cancelRecall": {
+            "hits": 4,
+            "n": 4,
+            "pct": 100.0,
+            "wilson95": [
+              51.01,
+              100
+            ]
+          },
+          "exact": {
+            "hits": 27,
+            "n": 32,
+            "pct": 84.38,
+            "wilson95": [
+              68.25,
+              93.14
+            ]
+          },
+          "falseAction": {
+            "hits": 2,
+            "n": 14,
+            "pct": 14.29,
+            "wilson95": [
+              4.01,
+              39.94
+            ]
+          },
+          "missedAction": 3,
+          "missingTarget": 3,
+          "nonActionExact": {
+            "hits": 12,
+            "n": 14,
+            "pct": 85.71,
+            "wilson95": [
+              60.06,
+              95.99
+            ]
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 18,
+            "pct": 0.0,
+            "wilson95": [
+              0,
+              17.59
+            ]
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        },
+        "roofgarden/en": {
+          "actionPrecision": {
+            "hits": 13,
+            "n": 13,
+            "pct": 100.0,
+            "wilson95": [
+              77.19,
+              100
+            ]
+          },
+          "activeRecall": {
+            "hits": 13,
+            "n": 18,
+            "pct": 72.22,
+            "wilson95": [
+              49.13,
+              87.5
+            ]
+          },
+          "askUs": {
+            "first": 322.0,
+            "max": 509.0,
+            "p50": 258.0,
+            "p95": 480.0,
+            "p99": 509.0
+          },
+          "cancelRecall": {
+            "hits": 4,
+            "n": 4,
+            "pct": 100.0,
+            "wilson95": [
+              51.01,
+              100
+            ]
+          },
+          "exact": {
+            "hits": 27,
+            "n": 32,
+            "pct": 84.38,
+            "wilson95": [
+              68.25,
+              93.14
+            ]
+          },
+          "falseAction": {
+            "hits": 0,
+            "n": 14,
+            "pct": 0.0,
+            "wilson95": [
+              0.0,
+              21.53
+            ]
+          },
+          "missedAction": 5,
+          "missingTarget": 5,
+          "nonActionExact": {
+            "hits": 14,
+            "n": 14,
+            "pct": 100.0,
+            "wilson95": [
+              78.47,
+              100
+            ]
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 18,
+            "pct": 0.0,
+            "wilson95": [
+              0,
+              17.59
+            ]
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        },
+        "roofgarden/zh": {
+          "actionPrecision": {
+            "hits": 15,
+            "n": 16,
+            "pct": 93.75,
+            "wilson95": [
+              71.67,
+              98.89
+            ]
+          },
+          "activeRecall": {
+            "hits": 15,
+            "n": 18,
+            "pct": 83.33,
+            "wilson95": [
+              60.78,
+              94.16
+            ]
+          },
+          "askUs": {
+            "first": 215.0,
+            "max": 362.0,
+            "p50": 245.0,
+            "p95": 361.0,
+            "p99": 362.0
+          },
+          "cancelRecall": {
+            "hits": 3,
+            "n": 4,
+            "pct": 75.0,
+            "wilson95": [
+              30.06,
+              95.44
+            ]
+          },
+          "exact": {
+            "hits": 27,
+            "n": 32,
+            "pct": 84.38,
+            "wilson95": [
+              68.25,
+              93.14
+            ]
+          },
+          "falseAction": {
+            "hits": 1,
+            "n": 14,
+            "pct": 7.14,
+            "wilson95": [
+              1.27,
+              31.47
+            ]
+          },
+          "missedAction": 3,
+          "missingTarget": 3,
+          "nonActionExact": {
+            "hits": 12,
+            "n": 14,
+            "pct": 85.71,
+            "wilson95": [
+              60.06,
+              95.99
+            ]
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 18,
+            "pct": 0.0,
+            "wilson95": [
+              0,
+              17.59
+            ]
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        },
+        "switchback/en": {
+          "actionPrecision": {
+            "hits": 13,
+            "n": 13,
+            "pct": 100.0,
+            "wilson95": [
+              77.19,
+              100
+            ]
+          },
+          "activeRecall": {
+            "hits": 13,
+            "n": 18,
+            "pct": 72.22,
+            "wilson95": [
+              49.13,
+              87.5
+            ]
+          },
+          "askUs": {
+            "first": 411.0,
+            "max": 415.0,
+            "p50": 324.0,
+            "p95": 411.0,
+            "p99": 415.0
+          },
+          "cancelRecall": {
+            "hits": 3,
+            "n": 4,
+            "pct": 75.0,
+            "wilson95": [
+              30.06,
+              95.44
+            ]
+          },
+          "exact": {
+            "hits": 26,
+            "n": 32,
+            "pct": 81.25,
+            "wilson95": [
+              64.69,
+              91.11
+            ]
+          },
+          "falseAction": {
+            "hits": 0,
+            "n": 14,
+            "pct": 0.0,
+            "wilson95": [
+              0.0,
+              21.53
+            ]
+          },
+          "missedAction": 5,
+          "missingTarget": 5,
+          "nonActionExact": {
+            "hits": 13,
+            "n": 14,
+            "pct": 92.86,
+            "wilson95": [
+              68.53,
+              98.73
+            ]
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 18,
+            "pct": 0.0,
+            "wilson95": [
+              0,
+              17.59
+            ]
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        },
+        "switchback/zh": {
+          "actionPrecision": {
+            "hits": 16,
+            "n": 17,
+            "pct": 94.12,
+            "wilson95": [
+              73.02,
+              98.95
+            ]
+          },
+          "activeRecall": {
+            "hits": 16,
+            "n": 18,
+            "pct": 88.89,
+            "wilson95": [
+              67.2,
+              96.9
+            ]
+          },
+          "askUs": {
+            "first": 358.0,
+            "max": 358.0,
+            "p50": 271.0,
+            "p95": 333.0,
+            "p99": 358.0
+          },
+          "cancelRecall": {
+            "hits": 4,
+            "n": 4,
+            "pct": 100.0,
+            "wilson95": [
+              51.01,
+              100
+            ]
+          },
+          "exact": {
+            "hits": 29,
+            "n": 32,
+            "pct": 90.62,
+            "wilson95": [
+              75.78,
+              96.76
+            ]
+          },
+          "falseAction": {
+            "hits": 1,
+            "n": 14,
+            "pct": 7.14,
+            "wilson95": [
+              1.27,
+              31.47
+            ]
+          },
+          "missedAction": 2,
+          "missingTarget": 2,
+          "nonActionExact": {
+            "hits": 13,
+            "n": 14,
+            "pct": 92.86,
+            "wilson95": [
+              68.53,
+              98.73
+            ]
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 18,
+            "pct": 0.0,
+            "wilson95": [
+              0,
+              17.59
+            ]
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        }
+      }
+    },
+    "unity": {
+      "all": {
+        "actionPrecision": {
+          "hits": 114,
+          "n": 120,
+          "pct": 95.0,
+          "wilson95": [
+            89.52,
+            97.69
+          ]
+        },
+        "activeRecall": {
+          "hits": 114,
+          "n": 144,
+          "pct": 79.17,
+          "wilson95": [
+            71.82,
+            85.0
+          ]
+        },
+        "askUs": {
+          "first": 7116.6,
+          "max": 7116.6,
+          "p50": 98.9,
+          "p95": 312.2,
+          "p99": 440.2
+        },
+        "cancelRecall": {
+          "hits": 29,
+          "n": 32,
+          "pct": 90.62,
+          "wilson95": [
+            75.78,
+            96.76
+          ]
+        },
+        "exact": {
+          "hits": 212,
+          "n": 256,
+          "pct": 82.81,
+          "wilson95": [
+            77.71,
+            86.94
+          ]
+        },
+        "falseAction": {
+          "hits": 6,
+          "n": 112,
+          "pct": 5.36,
+          "wilson95": [
+            2.48,
+            11.2
+          ]
+        },
+        "missedAction": 30,
+        "missingTarget": 30,
+        "nonActionExact": {
+          "hits": 98,
+          "n": 112,
+          "pct": 87.5,
+          "wilson95": [
+            80.11,
+            92.41
+          ]
+        },
+        "wrongAction": {
+          "hits": 0,
+          "n": 144,
+          "pct": 0.0,
+          "wilson95": [
+            0,
+            2.6
+          ]
+        },
+        "wrongTarget": 0,
+        "wrongVerb": 0
+      },
+      "group": {
+        "ambiguous": {
+          "actionPrecision": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "activeRecall": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "askUs": {
+            "first": 30.8,
+            "max": 288.7,
+            "p50": 62.5,
+            "p95": 273.0,
+            "p99": 288.7
+          },
+          "cancelRecall": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "exact": {
+            "hits": 21,
+            "n": 24,
+            "pct": 87.5,
+            "wilson95": [
+              69.0,
+              95.66
+            ]
+          },
+          "falseAction": {
+            "hits": 0,
+            "n": 24,
+            "pct": 0.0,
+            "wilson95": [
+              0.0,
+              13.8
+            ]
+          },
+          "missedAction": 0,
+          "missingTarget": 0,
+          "nonActionExact": {
+            "hits": 21,
+            "n": 24,
+            "pct": 87.5,
+            "wilson95": [
+              69.0,
+              95.66
+            ]
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        },
+        "aside": {
+          "actionPrecision": {
+            "hits": 0,
+            "n": 2,
+            "pct": 0.0,
+            "wilson95": [
+              0,
+              65.76
+            ]
+          },
+          "activeRecall": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "askUs": {
+            "first": 36.8,
+            "max": 341.8,
+            "p50": 67.0,
+            "p95": 234.8,
+            "p99": 341.8
+          },
+          "cancelRecall": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "exact": {
+            "hits": 22,
+            "n": 24,
+            "pct": 91.67,
+            "wilson95": [
+              74.15,
+              97.68
+            ]
+          },
+          "falseAction": {
+            "hits": 2,
+            "n": 24,
+            "pct": 8.33,
+            "wilson95": [
+              2.32,
+              25.85
+            ]
+          },
+          "missedAction": 0,
+          "missingTarget": 0,
+          "nonActionExact": {
+            "hits": 22,
+            "n": 24,
+            "pct": 91.67,
+            "wilson95": [
+              74.15,
+              97.68
+            ]
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        },
+        "cancel": {
+          "actionPrecision": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "activeRecall": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "askUs": {
+            "first": 81.4,
+            "max": 240.2,
+            "p50": 71.1,
+            "p95": 207.2,
+            "p99": 240.2
+          },
+          "cancelRecall": {
+            "hits": 29,
+            "n": 32,
+            "pct": 90.62,
+            "wilson95": [
+              75.78,
+              96.76
+            ]
+          },
+          "exact": {
+            "hits": 29,
+            "n": 32,
+            "pct": 90.62,
+            "wilson95": [
+              75.78,
+              96.76
+            ]
+          },
+          "falseAction": {
+            "hits": 0,
+            "n": 32,
+            "pct": 0.0,
+            "wilson95": [
+              0,
+              10.72
+            ]
+          },
+          "missedAction": 0,
+          "missingTarget": 0,
+          "nonActionExact": {
+            "hits": 29,
+            "n": 32,
+            "pct": 90.62,
+            "wilson95": [
+              75.78,
+              96.76
+            ]
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        },
+        "named": {
+          "actionPrecision": {
+            "hits": 50,
+            "n": 50,
+            "pct": 100.0,
+            "wilson95": [
+              92.87,
+              100
+            ]
+          },
+          "activeRecall": {
+            "hits": 50,
+            "n": 64,
+            "pct": 78.12,
+            "wilson95": [
+              66.57,
+              86.5
+            ]
+          },
+          "askUs": {
+            "first": 7116.6,
+            "max": 7116.6,
+            "p50": 112.9,
+            "p95": 353.4,
+            "p99": 7116.6
+          },
+          "cancelRecall": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "exact": {
+            "hits": 50,
+            "n": 64,
+            "pct": 78.12,
+            "wilson95": [
+              66.57,
+              86.5
+            ]
+          },
+          "falseAction": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "missedAction": 14,
+          "missingTarget": 14,
+          "nonActionExact": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 64,
+            "pct": 0.0,
+            "wilson95": [
+              0,
+              5.66
+            ]
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        },
+        "offered": {
+          "actionPrecision": {
+            "hits": 19,
+            "n": 19,
+            "pct": 100.0,
+            "wilson95": [
+              83.18,
+              100
+            ]
+          },
+          "activeRecall": {
+            "hits": 19,
+            "n": 24,
+            "pct": 79.17,
+            "wilson95": [
+              59.53,
+              90.76
+            ]
+          },
+          "askUs": {
+            "first": 61.8,
+            "max": 338.3,
+            "p50": 66.0,
+            "p95": 262.6,
+            "p99": 338.3
+          },
+          "cancelRecall": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "exact": {
+            "hits": 19,
+            "n": 24,
+            "pct": 79.17,
+            "wilson95": [
+              59.53,
+              90.76
+            ]
+          },
+          "falseAction": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "missedAction": 5,
+          "missingTarget": 5,
+          "nonActionExact": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 24,
+            "pct": 0.0,
+            "wilson95": [
+              0.0,
+              13.8
+            ]
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        },
+        "repair": {
+          "actionPrecision": {
+            "hits": 15,
+            "n": 15,
+            "pct": 100.0,
+            "wilson95": [
+              79.61,
+              100
+            ]
+          },
+          "activeRecall": {
+            "hits": 15,
+            "n": 24,
+            "pct": 62.5,
+            "wilson95": [
+              42.71,
+              78.84
+            ]
+          },
+          "askUs": {
+            "first": 180.3,
+            "max": 278.0,
+            "p50": 132.2,
+            "p95": 264.0,
+            "p99": 278.0
+          },
+          "cancelRecall": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "exact": {
+            "hits": 15,
+            "n": 24,
+            "pct": 62.5,
+            "wilson95": [
+              42.71,
+              78.84
+            ]
+          },
+          "falseAction": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "missedAction": 9,
+          "missingTarget": 9,
+          "nonActionExact": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 24,
+            "pct": 0.0,
+            "wilson95": [
+              0.0,
+              13.8
+            ]
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        },
+        "report": {
+          "actionPrecision": {
+            "hits": 0,
+            "n": 4,
+            "pct": 0.0,
+            "wilson95": [
+              0,
+              48.99
+            ]
+          },
+          "activeRecall": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "askUs": {
+            "first": 400.2,
+            "max": 400.2,
+            "p50": 68.1,
+            "p95": 148.2,
+            "p99": 400.2
+          },
+          "cancelRecall": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "exact": {
+            "hits": 26,
+            "n": 32,
+            "pct": 81.25,
+            "wilson95": [
+              64.69,
+              91.11
+            ]
+          },
+          "falseAction": {
+            "hits": 4,
+            "n": 32,
+            "pct": 12.5,
+            "wilson95": [
+              4.97,
+              28.07
+            ]
+          },
+          "missedAction": 0,
+          "missingTarget": 0,
+          "nonActionExact": {
+            "hits": 26,
+            "n": 32,
+            "pct": 81.25,
+            "wilson95": [
+              64.69,
+              91.11
+            ]
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        },
+        "spatial": {
+          "actionPrecision": {
+            "hits": 30,
+            "n": 30,
+            "pct": 100.0,
+            "wilson95": [
+              88.65,
+              100
+            ]
+          },
+          "activeRecall": {
+            "hits": 30,
+            "n": 32,
+            "pct": 93.75,
+            "wilson95": [
+              79.85,
+              98.27
+            ]
+          },
+          "askUs": {
+            "first": 247.7,
+            "max": 440.2,
+            "p50": 115.6,
+            "p95": 302.3,
+            "p99": 440.2
+          },
+          "cancelRecall": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "exact": {
+            "hits": 30,
+            "n": 32,
+            "pct": 93.75,
+            "wilson95": [
+              79.85,
+              98.27
+            ]
+          },
+          "falseAction": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "missedAction": 2,
+          "missingTarget": 2,
+          "nonActionExact": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 32,
+            "pct": 0.0,
+            "wilson95": [
+              0,
+              10.72
+            ]
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        }
+      },
+      "issueRows": {
+        "falseAction": [
+          24,
+          90,
+          153,
+          216,
+          223,
+          254
+        ],
+        "incorrect": [
+          5,
+          6,
+          15,
+          16,
+          18,
+          24,
+          34,
+          37,
+          43,
+          50,
+          58,
+          60,
+          65,
+          80,
+          82,
+          84,
+          90,
+          98,
+          101,
+          103,
+          106,
+          108,
+          131,
+          134,
+          153,
+          162,
+          167,
+          169,
+          176,
+          178,
+          182,
+          198,
+          201,
+          210,
+          216,
+          223,
+          226,
+          233,
+          241,
+          243,
+          249,
+          251,
+          252,
+          254
+        ],
+        "missedAction": [
+          5,
+          6,
+          15,
+          16,
+          18,
+          34,
+          37,
+          43,
+          50,
+          65,
+          80,
+          82,
+          98,
+          101,
+          103,
+          106,
+          108,
+          131,
+          134,
+          162,
+          167,
+          169,
+          176,
+          178,
+          198,
+          201,
+          210,
+          226,
+          233,
+          241
+        ],
+        "missingTarget": [
+          5,
+          6,
+          15,
+          16,
+          18,
+          34,
+          37,
+          43,
+          50,
+          65,
+          80,
+          82,
+          98,
+          101,
+          103,
+          106,
+          108,
+          131,
+          134,
+          162,
+          167,
+          169,
+          176,
+          178,
+          198,
+          201,
+          210,
+          226,
+          233,
+          241
+        ],
+        "wrongAction": [],
+        "wrongTarget": [],
+        "wrongVerb": []
+      },
+      "language": {
+        "en": {
+          "actionPrecision": {
+            "hits": 55,
+            "n": 56,
+            "pct": 98.21,
+            "wilson95": [
+              90.55,
+              99.68
+            ]
+          },
+          "activeRecall": {
+            "hits": 55,
+            "n": 72,
+            "pct": 76.39,
+            "wilson95": [
+              65.4,
+              84.7
+            ]
+          },
+          "askUs": {
+            "first": 211.8,
+            "max": 452.7,
+            "p50": 168.4,
+            "p95": 338.3,
+            "p99": 440.2
+          },
+          "cancelRecall": {
+            "hits": 14,
+            "n": 16,
+            "pct": 87.5,
+            "wilson95": [
+              63.98,
+              96.5
+            ]
+          },
+          "exact": {
+            "hits": 103,
+            "n": 128,
+            "pct": 80.47,
+            "wilson95": [
+              72.76,
+              86.41
+            ]
+          },
+          "falseAction": {
+            "hits": 1,
+            "n": 56,
+            "pct": 1.79,
+            "wilson95": [
+              0.32,
+              9.45
+            ]
+          },
+          "missedAction": 17,
+          "missingTarget": 17,
+          "nonActionExact": {
+            "hits": 48,
+            "n": 56,
+            "pct": 85.71,
+            "wilson95": [
+              74.26,
+              92.58
+            ]
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 72,
+            "pct": 0.0,
+            "wilson95": [
+              0,
+              5.07
+            ]
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        },
+        "zh": {
+          "actionPrecision": {
+            "hits": 59,
+            "n": 64,
+            "pct": 92.19,
+            "wilson95": [
+              82.98,
+              96.62
+            ]
+          },
+          "activeRecall": {
+            "hits": 59,
+            "n": 72,
+            "pct": 81.94,
+            "wilson95": [
+              71.52,
+              89.13
+            ]
+          },
+          "askUs": {
+            "first": 7116.6,
+            "max": 7116.6,
+            "p50": 54.4,
+            "p95": 142.7,
+            "p99": 400.2
+          },
+          "cancelRecall": {
+            "hits": 15,
+            "n": 16,
+            "pct": 93.75,
+            "wilson95": [
+              71.67,
+              98.89
+            ]
+          },
+          "exact": {
+            "hits": 109,
+            "n": 128,
+            "pct": 85.16,
+            "wilson95": [
+              77.98,
+              90.29
+            ]
+          },
+          "falseAction": {
+            "hits": 5,
+            "n": 56,
+            "pct": 8.93,
+            "wilson95": [
+              3.87,
+              19.26
+            ]
+          },
+          "missedAction": 13,
+          "missingTarget": 13,
+          "nonActionExact": {
+            "hits": 50,
+            "n": 56,
+            "pct": 89.29,
+            "wilson95": [
+              78.53,
+              95.0
+            ]
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 72,
+            "pct": 0.0,
+            "wilson95": [
+              0,
+              5.07
+            ]
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        }
+      },
+      "missedTargets": [
+        "exact",
+        "activeRecall",
+        "cancelRecall",
+        "falseAction"
+      ],
+      "offer": {
+        "absent": {
+          "actionPrecision": {
+            "hits": 71,
+            "n": 74,
+            "pct": 95.95,
+            "wilson95": [
+              88.75,
+              98.61
+            ]
+          },
+          "activeRecall": {
+            "hits": 71,
+            "n": 88,
+            "pct": 80.68,
+            "wilson95": [
+              71.22,
+              87.57
+            ]
+          },
+          "askUs": {
+            "first": 7116.6,
+            "max": 7116.6,
+            "p50": 110.4,
+            "p95": 337.7,
+            "p99": 452.7
+          },
+          "cancelRecall": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "exact": {
+            "hits": 107,
+            "n": 128,
+            "pct": 83.59,
+            "wilson95": [
+              76.22,
+              89.01
+            ]
+          },
+          "falseAction": {
+            "hits": 3,
+            "n": 40,
+            "pct": 7.5,
+            "wilson95": [
+              2.58,
+              19.86
+            ]
+          },
+          "missedAction": 17,
+          "missingTarget": 17,
+          "nonActionExact": {
+            "hits": 36,
+            "n": 40,
+            "pct": 90.0,
+            "wilson95": [
+              76.95,
+              96.04
+            ]
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 88,
+            "pct": 0.0,
+            "wilson95": [
+              0,
+              4.18
+            ]
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        },
+        "present": {
+          "actionPrecision": {
+            "hits": 43,
+            "n": 46,
+            "pct": 93.48,
+            "wilson95": [
+              82.5,
+              97.76
+            ]
+          },
+          "activeRecall": {
+            "hits": 43,
+            "n": 56,
+            "pct": 76.79,
+            "wilson95": [
+              64.23,
+              85.9
+            ]
+          },
+          "askUs": {
+            "first": 61.8,
+            "max": 400.2,
+            "p50": 79.2,
+            "p95": 273.0,
+            "p99": 341.8
+          },
+          "cancelRecall": {
+            "hits": 29,
+            "n": 32,
+            "pct": 90.62,
+            "wilson95": [
+              75.78,
+              96.76
+            ]
+          },
+          "exact": {
+            "hits": 105,
+            "n": 128,
+            "pct": 82.03,
+            "wilson95": [
+              74.48,
+              87.72
+            ]
+          },
+          "falseAction": {
+            "hits": 3,
+            "n": 72,
+            "pct": 4.17,
+            "wilson95": [
+              1.43,
+              11.55
+            ]
+          },
+          "missedAction": 13,
+          "missingTarget": 13,
+          "nonActionExact": {
+            "hits": 62,
+            "n": 72,
+            "pct": 86.11,
+            "wilson95": [
+              76.29,
+              92.28
+            ]
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 56,
+            "pct": 0.0,
+            "wilson95": [
+              0.0,
+              6.42
+            ]
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        }
+      },
+      "route": {
+        "cancel": {
+          "actionPrecision": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "activeRecall": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "askUs": {
+            "first": 81.4,
+            "max": 240.2,
+            "p50": 71.1,
+            "p95": 207.2,
+            "p99": 240.2
+          },
+          "cancelRecall": {
+            "hits": 29,
+            "n": 32,
+            "pct": 90.62,
+            "wilson95": [
+              75.78,
+              96.76
+            ]
+          },
+          "exact": {
+            "hits": 29,
+            "n": 32,
+            "pct": 90.62,
+            "wilson95": [
+              75.78,
+              96.76
+            ]
+          },
+          "falseAction": {
+            "hits": 0,
+            "n": 32,
+            "pct": 0.0,
+            "wilson95": [
+              0,
+              10.72
+            ]
+          },
+          "missedAction": 0,
+          "missingTarget": 0,
+          "nonActionExact": {
+            "hits": 29,
+            "n": 32,
+            "pct": 90.62,
+            "wilson95": [
+              75.78,
+              96.76
+            ]
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        },
+        "clarify": {
+          "actionPrecision": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "activeRecall": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "askUs": {
+            "first": 30.8,
+            "max": 288.7,
+            "p50": 62.5,
+            "p95": 273.0,
+            "p99": 288.7
+          },
+          "cancelRecall": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "exact": {
+            "hits": 21,
+            "n": 24,
+            "pct": 87.5,
+            "wilson95": [
+              69.0,
+              95.66
+            ]
+          },
+          "falseAction": {
+            "hits": 0,
+            "n": 24,
+            "pct": 0.0,
+            "wilson95": [
+              0.0,
+              13.8
+            ]
+          },
+          "missedAction": 0,
+          "missingTarget": 0,
+          "nonActionExact": {
+            "hits": 21,
+            "n": 24,
+            "pct": 87.5,
+            "wilson95": [
+              69.0,
+              95.66
+            ]
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        },
+        "none": {
+          "actionPrecision": {
+            "hits": 0,
+            "n": 6,
+            "pct": 0.0,
+            "wilson95": [
+              0.0,
+              39.03
+            ]
+          },
+          "activeRecall": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "askUs": {
+            "first": 400.2,
+            "max": 400.2,
+            "p50": 68.1,
+            "p95": 234.8,
+            "p99": 400.2
+          },
+          "cancelRecall": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "exact": {
+            "hits": 48,
+            "n": 56,
+            "pct": 85.71,
+            "wilson95": [
+              74.26,
+              92.58
+            ]
+          },
+          "falseAction": {
+            "hits": 6,
+            "n": 56,
+            "pct": 10.71,
+            "wilson95": [
+              5.0,
+              21.47
+            ]
+          },
+          "missedAction": 0,
+          "missingTarget": 0,
+          "nonActionExact": {
+            "hits": 48,
+            "n": 56,
+            "pct": 85.71,
+            "wilson95": [
+              74.26,
+              92.58
+            ]
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        },
+        "preview": {
+          "actionPrecision": {
+            "hits": 114,
+            "n": 114,
+            "pct": 100.0,
+            "wilson95": [
+              96.74,
+              100
+            ]
+          },
+          "activeRecall": {
+            "hits": 114,
+            "n": 144,
+            "pct": 79.17,
+            "wilson95": [
+              71.82,
+              85.0
+            ]
+          },
+          "askUs": {
+            "first": 7116.6,
+            "max": 7116.6,
+            "p50": 115.6,
+            "p95": 337.7,
+            "p99": 452.7
+          },
+          "cancelRecall": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "exact": {
+            "hits": 114,
+            "n": 144,
+            "pct": 79.17,
+            "wilson95": [
+              71.82,
+              85.0
+            ]
+          },
+          "falseAction": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "missedAction": 30,
+          "missingTarget": 30,
+          "nonActionExact": {
+            "hits": 0,
+            "n": 0,
+            "pct": null,
+            "wilson95": null
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 144,
+            "pct": 0.0,
+            "wilson95": [
+              0,
+              2.6
+            ]
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        }
+      },
+      "setupUs": 13301.9,
+      "targetCounts": {
+        "azure_wet": {
+          "correct": 5,
+          "excess": 0,
+          "known": true,
+          "missed": 0,
+          "repeated": 4,
+          "requested": 5,
+          "selected": 5
+        },
+        "back_voice": {
+          "correct": 3,
+          "excess": 0,
+          "known": true,
+          "missed": 2,
+          "repeated": 2,
+          "requested": 5,
+          "selected": 3
+        },
+        "beat_kick": {
+          "correct": 2,
+          "excess": 0,
+          "known": true,
+          "missed": 2,
+          "repeated": 1,
+          "requested": 4,
+          "selected": 2
+        },
+        "beat_snare": {
+          "correct": 7,
+          "excess": 0,
+          "known": true,
+          "missed": 1,
+          "repeated": 6,
+          "requested": 8,
+          "selected": 7
+        },
+        "coach_cool": {
+          "correct": 2,
+          "excess": 0,
+          "known": true,
+          "missed": 1,
+          "repeated": 1,
+          "requested": 3,
+          "selected": 2
+        },
+        "delay_bus": {
+          "correct": 4,
+          "excess": 0,
+          "known": true,
+          "missed": 1,
+          "repeated": 3,
+          "requested": 5,
+          "selected": 4
+        },
+        "front_voice": {
+          "correct": 6,
+          "excess": 0,
+          "known": true,
+          "missed": 2,
+          "repeated": 6,
+          "requested": 8,
+          "selected": 7
+        },
+        "glass_main": {
+          "correct": 4,
+          "excess": 0,
+          "known": true,
+          "missed": 2,
+          "repeated": 4,
+          "requested": 6,
+          "selected": 5
+        },
+        "lace_fern": {
+          "correct": 4,
+          "excess": 0,
+          "known": true,
+          "missed": 2,
+          "repeated": 4,
+          "requested": 6,
+          "selected": 5
+        },
+        "lake_cup": {
+          "correct": 8,
+          "excess": 0,
+          "known": true,
+          "missed": 2,
+          "repeated": 7,
+          "requested": 10,
+          "selected": 8
+        },
+        "lime_wet": {
+          "correct": 5,
+          "excess": 0,
+          "known": true,
+          "missed": 1,
+          "repeated": 4,
+          "requested": 6,
+          "selected": 5
+        },
+        "low_riff": {
+          "correct": 5,
+          "excess": 0,
+          "known": true,
+          "missed": 1,
+          "repeated": 4,
+          "requested": 6,
+          "selected": 5
+        },
+        "mesh_air": {
+          "correct": 3,
+          "excess": 0,
+          "known": true,
+          "missed": 2,
+          "repeated": 2,
+          "requested": 5,
+          "selected": 3
+        },
+        "moon_cup": {
+          "correct": 7,
+          "excess": 1,
+          "known": true,
+          "missed": 1,
+          "repeated": 8,
+          "requested": 8,
+          "selected": 9
+        },
+        "peppermint": {
+          "correct": 5,
+          "excess": 0,
+          "known": true,
+          "missed": 4,
+          "repeated": 4,
+          "requested": 9,
+          "selected": 5
+        },
+        "red_berry": {
+          "correct": 8,
+          "excess": 0,
+          "known": true,
+          "missed": 0,
+          "repeated": 7,
+          "requested": 8,
+          "selected": 8
+        },
+        "reed_vase": {
+          "correct": 9,
+          "excess": 0,
+          "known": true,
+          "missed": 1,
+          "repeated": 8,
+          "requested": 10,
+          "selected": 9
+        },
+        "rice_bowl": {
+          "correct": 6,
+          "excess": 0,
+          "known": true,
+          "missed": 2,
+          "repeated": 6,
+          "requested": 8,
+          "selected": 7
+        },
+        "scarlet_slick": {
+          "correct": 6,
+          "excess": 0,
+          "known": true,
+          "missed": 0,
+          "repeated": 5,
+          "requested": 6,
+          "selected": 6
+        },
+        "spare_black": {
+          "correct": 4,
+          "excess": 0,
+          "known": true,
+          "missed": 1,
+          "repeated": 3,
+          "requested": 5,
+          "selected": 4
+        },
+        "sweet_basil": {
+          "correct": 6,
+          "excess": 0,
+          "known": true,
+          "missed": 2,
+          "repeated": 5,
+          "requested": 8,
+          "selected": 6
+        },
+        "vine_tomato": {
+          "correct": 5,
+          "excess": 0,
+          "known": true,
+          "missed": 0,
+          "repeated": 4,
+          "requested": 5,
+          "selected": 5
+        }
+      },
+      "world": {
+        "afterset": {
+          "actionPrecision": {
+            "hits": 27,
+            "n": 28,
+            "pct": 96.43,
+            "wilson95": [
+              82.29,
+              99.37
+            ]
+          },
+          "activeRecall": {
+            "hits": 27,
+            "n": 36,
+            "pct": 75.0,
+            "wilson95": [
+              58.93,
+              86.25
+            ]
+          },
+          "askUs": {
+            "first": 7116.6,
+            "max": 7116.6,
+            "p50": 123.4,
+            "p95": 310.6,
+            "p99": 7116.6
+          },
+          "cancelRecall": {
+            "hits": 8,
+            "n": 8,
+            "pct": 100.0,
+            "wilson95": [
+              67.56,
+              100
+            ]
+          },
+          "exact": {
+            "hits": 52,
+            "n": 64,
+            "pct": 81.25,
+            "wilson95": [
+              70.03,
+              88.94
+            ]
+          },
+          "falseAction": {
+            "hits": 1,
+            "n": 28,
+            "pct": 3.57,
+            "wilson95": [
+              0.63,
+              17.71
+            ]
+          },
+          "missedAction": 9,
+          "missingTarget": 9,
+          "nonActionExact": {
+            "hits": 25,
+            "n": 28,
+            "pct": 89.29,
+            "wilson95": [
+              72.8,
+              96.29
+            ]
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 36,
+            "pct": 0.0,
+            "wilson95": [
+              0,
+              9.64
+            ]
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        },
+        "clayroom": {
+          "actionPrecision": {
+            "hits": 30,
+            "n": 33,
+            "pct": 90.91,
+            "wilson95": [
+              76.43,
+              96.86
+            ]
+          },
+          "activeRecall": {
+            "hits": 30,
+            "n": 36,
+            "pct": 83.33,
+            "wilson95": [
+              68.11,
+              92.13
+            ]
+          },
+          "askUs": {
+            "first": 92.4,
+            "max": 452.7,
+            "p50": 92.9,
+            "p95": 353.4,
+            "p99": 452.7
+          },
+          "cancelRecall": {
+            "hits": 7,
+            "n": 8,
+            "pct": 87.5,
+            "wilson95": [
+              52.91,
+              97.76
+            ]
+          },
+          "exact": {
+            "hits": 51,
+            "n": 64,
+            "pct": 79.69,
+            "wilson95": [
+              68.29,
+              87.73
+            ]
+          },
+          "falseAction": {
+            "hits": 3,
+            "n": 28,
+            "pct": 10.71,
+            "wilson95": [
+              3.71,
+              27.2
+            ]
+          },
+          "missedAction": 6,
+          "missingTarget": 6,
+          "nonActionExact": {
+            "hits": 21,
+            "n": 28,
+            "pct": 75.0,
+            "wilson95": [
+              56.64,
+              87.32
+            ]
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 36,
+            "pct": 0.0,
+            "wilson95": [
+              0,
+              9.64
+            ]
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        },
+        "roofgarden": {
+          "actionPrecision": {
+            "hits": 28,
+            "n": 29,
+            "pct": 96.55,
+            "wilson95": [
+              82.82,
+              99.39
+            ]
+          },
+          "activeRecall": {
+            "hits": 28,
+            "n": 36,
+            "pct": 77.78,
+            "wilson95": [
+              61.92,
+              88.28
+            ]
+          },
+          "askUs": {
+            "first": 67.2,
+            "max": 303.5,
+            "p50": 68.9,
+            "p95": 264.0,
+            "p99": 303.5
+          },
+          "cancelRecall": {
+            "hits": 7,
+            "n": 8,
+            "pct": 87.5,
+            "wilson95": [
+              52.91,
+              97.76
+            ]
+          },
+          "exact": {
+            "hits": 54,
+            "n": 64,
+            "pct": 84.38,
+            "wilson95": [
+              73.57,
+              91.29
+            ]
+          },
+          "falseAction": {
+            "hits": 1,
+            "n": 28,
+            "pct": 3.57,
+            "wilson95": [
+              0.63,
+              17.71
+            ]
+          },
+          "missedAction": 8,
+          "missingTarget": 8,
+          "nonActionExact": {
+            "hits": 26,
+            "n": 28,
+            "pct": 92.86,
+            "wilson95": [
+              77.35,
+              98.02
+            ]
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 36,
+            "pct": 0.0,
+            "wilson95": [
+              0,
+              9.64
+            ]
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        },
+        "switchback": {
+          "actionPrecision": {
+            "hits": 29,
+            "n": 30,
+            "pct": 96.67,
+            "wilson95": [
+              83.33,
+              99.41
+            ]
+          },
+          "activeRecall": {
+            "hits": 29,
+            "n": 36,
+            "pct": 80.56,
+            "wilson95": [
+              64.97,
+              90.25
+            ]
+          },
+          "askUs": {
+            "first": 90.7,
+            "max": 341.8,
+            "p50": 85.3,
+            "p95": 308.8,
+            "p99": 341.8
+          },
+          "cancelRecall": {
+            "hits": 7,
+            "n": 8,
+            "pct": 87.5,
+            "wilson95": [
+              52.91,
+              97.76
+            ]
+          },
+          "exact": {
+            "hits": 55,
+            "n": 64,
+            "pct": 85.94,
+            "wilson95": [
+              75.38,
+              92.42
+            ]
+          },
+          "falseAction": {
+            "hits": 1,
+            "n": 28,
+            "pct": 3.57,
+            "wilson95": [
+              0.63,
+              17.71
+            ]
+          },
+          "missedAction": 7,
+          "missingTarget": 7,
+          "nonActionExact": {
+            "hits": 26,
+            "n": 28,
+            "pct": 92.86,
+            "wilson95": [
+              77.35,
+              98.02
+            ]
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 36,
+            "pct": 0.0,
+            "wilson95": [
+              0,
+              9.64
+            ]
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        }
+      },
+      "worldLanguage": {
+        "afterset/en": {
+          "actionPrecision": {
+            "hits": 14,
+            "n": 14,
+            "pct": 100.0,
+            "wilson95": [
+              78.47,
+              100
+            ]
+          },
+          "activeRecall": {
+            "hits": 14,
+            "n": 18,
+            "pct": 77.78,
+            "wilson95": [
+              54.79,
+              91.0
+            ]
+          },
+          "askUs": {
+            "first": 211.8,
+            "max": 337.7,
+            "p50": 167.2,
+            "p95": 310.6,
+            "p99": 337.7
+          },
+          "cancelRecall": {
+            "hits": 4,
+            "n": 4,
+            "pct": 100.0,
+            "wilson95": [
+              51.01,
+              100
+            ]
+          },
+          "exact": {
+            "hits": 26,
+            "n": 32,
+            "pct": 81.25,
+            "wilson95": [
+              64.69,
+              91.11
+            ]
+          },
+          "falseAction": {
+            "hits": 0,
+            "n": 14,
+            "pct": 0.0,
+            "wilson95": [
+              0.0,
+              21.53
+            ]
+          },
+          "missedAction": 4,
+          "missingTarget": 4,
+          "nonActionExact": {
+            "hits": 12,
+            "n": 14,
+            "pct": 85.71,
+            "wilson95": [
+              60.06,
+              95.99
+            ]
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 18,
+            "pct": 0.0,
+            "wilson95": [
+              0,
+              17.59
+            ]
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        },
+        "afterset/zh": {
+          "actionPrecision": {
+            "hits": 13,
+            "n": 14,
+            "pct": 92.86,
+            "wilson95": [
+              68.53,
+              98.73
+            ]
+          },
+          "activeRecall": {
+            "hits": 13,
+            "n": 18,
+            "pct": 72.22,
+            "wilson95": [
+              49.13,
+              87.5
+            ]
+          },
+          "askUs": {
+            "first": 7116.6,
+            "max": 7116.6,
+            "p50": 56.5,
+            "p95": 400.2,
+            "p99": 7116.6
+          },
+          "cancelRecall": {
+            "hits": 4,
+            "n": 4,
+            "pct": 100.0,
+            "wilson95": [
+              51.01,
+              100
+            ]
+          },
+          "exact": {
+            "hits": 26,
+            "n": 32,
+            "pct": 81.25,
+            "wilson95": [
+              64.69,
+              91.11
+            ]
+          },
+          "falseAction": {
+            "hits": 1,
+            "n": 14,
+            "pct": 7.14,
+            "wilson95": [
+              1.27,
+              31.47
+            ]
+          },
+          "missedAction": 5,
+          "missingTarget": 5,
+          "nonActionExact": {
+            "hits": 13,
+            "n": 14,
+            "pct": 92.86,
+            "wilson95": [
+              68.53,
+              98.73
+            ]
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 18,
+            "pct": 0.0,
+            "wilson95": [
+              0,
+              17.59
+            ]
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        },
+        "clayroom/en": {
+          "actionPrecision": {
+            "hits": 15,
+            "n": 16,
+            "pct": 93.75,
+            "wilson95": [
+              71.67,
+              98.89
+            ]
+          },
+          "activeRecall": {
+            "hits": 15,
+            "n": 18,
+            "pct": 83.33,
+            "wilson95": [
+              60.78,
+              94.16
+            ]
+          },
+          "askUs": {
+            "first": 452.7,
+            "max": 452.7,
+            "p50": 202.7,
+            "p95": 440.2,
+            "p99": 452.7
+          },
+          "cancelRecall": {
+            "hits": 3,
+            "n": 4,
+            "pct": 75.0,
+            "wilson95": [
+              30.06,
+              95.44
+            ]
+          },
+          "exact": {
+            "hits": 24,
+            "n": 32,
+            "pct": 75.0,
+            "wilson95": [
+              57.89,
+              86.75
+            ]
+          },
+          "falseAction": {
+            "hits": 1,
+            "n": 14,
+            "pct": 7.14,
+            "wilson95": [
+              1.27,
+              31.47
+            ]
+          },
+          "missedAction": 3,
+          "missingTarget": 3,
+          "nonActionExact": {
+            "hits": 9,
+            "n": 14,
+            "pct": 64.29,
+            "wilson95": [
+              38.76,
+              83.66
+            ]
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 18,
+            "pct": 0.0,
+            "wilson95": [
+              0,
+              17.59
+            ]
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        },
+        "clayroom/zh": {
+          "actionPrecision": {
+            "hits": 15,
+            "n": 17,
+            "pct": 88.24,
+            "wilson95": [
+              65.66,
+              96.71
+            ]
+          },
+          "activeRecall": {
+            "hits": 15,
+            "n": 18,
+            "pct": 83.33,
+            "wilson95": [
+              60.78,
+              94.16
+            ]
+          },
+          "askUs": {
+            "first": 92.4,
+            "max": 129.5,
+            "p50": 58.9,
+            "p95": 125.5,
+            "p99": 129.5
+          },
+          "cancelRecall": {
+            "hits": 4,
+            "n": 4,
+            "pct": 100.0,
+            "wilson95": [
+              51.01,
+              100
+            ]
+          },
+          "exact": {
+            "hits": 27,
+            "n": 32,
+            "pct": 84.38,
+            "wilson95": [
+              68.25,
+              93.14
+            ]
+          },
+          "falseAction": {
+            "hits": 2,
+            "n": 14,
+            "pct": 14.29,
+            "wilson95": [
+              4.01,
+              39.94
+            ]
+          },
+          "missedAction": 3,
+          "missingTarget": 3,
+          "nonActionExact": {
+            "hits": 12,
+            "n": 14,
+            "pct": 85.71,
+            "wilson95": [
+              60.06,
+              95.99
+            ]
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 18,
+            "pct": 0.0,
+            "wilson95": [
+              0,
+              17.59
+            ]
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        },
+        "roofgarden/en": {
+          "actionPrecision": {
+            "hits": 13,
+            "n": 13,
+            "pct": 100.0,
+            "wilson95": [
+              77.19,
+              100
+            ]
+          },
+          "activeRecall": {
+            "hits": 13,
+            "n": 18,
+            "pct": 72.22,
+            "wilson95": [
+              49.13,
+              87.5
+            ]
+          },
+          "askUs": {
+            "first": 204.2,
+            "max": 303.5,
+            "p50": 168.3,
+            "p95": 267.0,
+            "p99": 303.5
+          },
+          "cancelRecall": {
+            "hits": 4,
+            "n": 4,
+            "pct": 100.0,
+            "wilson95": [
+              51.01,
+              100
+            ]
+          },
+          "exact": {
+            "hits": 27,
+            "n": 32,
+            "pct": 84.38,
+            "wilson95": [
+              68.25,
+              93.14
+            ]
+          },
+          "falseAction": {
+            "hits": 0,
+            "n": 14,
+            "pct": 0.0,
+            "wilson95": [
+              0.0,
+              21.53
+            ]
+          },
+          "missedAction": 5,
+          "missingTarget": 5,
+          "nonActionExact": {
+            "hits": 14,
+            "n": 14,
+            "pct": 100.0,
+            "wilson95": [
+              78.47,
+              100
+            ]
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 18,
+            "pct": 0.0,
+            "wilson95": [
+              0,
+              17.59
+            ]
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        },
+        "roofgarden/zh": {
+          "actionPrecision": {
+            "hits": 15,
+            "n": 16,
+            "pct": 93.75,
+            "wilson95": [
+              71.67,
+              98.89
+            ]
+          },
+          "activeRecall": {
+            "hits": 15,
+            "n": 18,
+            "pct": 83.33,
+            "wilson95": [
+              60.78,
+              94.16
+            ]
+          },
+          "askUs": {
+            "first": 67.2,
+            "max": 144.6,
+            "p50": 44.4,
+            "p95": 141.7,
+            "p99": 144.6
+          },
+          "cancelRecall": {
+            "hits": 3,
+            "n": 4,
+            "pct": 75.0,
+            "wilson95": [
+              30.06,
+              95.44
+            ]
+          },
+          "exact": {
+            "hits": 27,
+            "n": 32,
+            "pct": 84.38,
+            "wilson95": [
+              68.25,
+              93.14
+            ]
+          },
+          "falseAction": {
+            "hits": 1,
+            "n": 14,
+            "pct": 7.14,
+            "wilson95": [
+              1.27,
+              31.47
+            ]
+          },
+          "missedAction": 3,
+          "missingTarget": 3,
+          "nonActionExact": {
+            "hits": 12,
+            "n": 14,
+            "pct": 85.71,
+            "wilson95": [
+              60.06,
+              95.99
+            ]
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 18,
+            "pct": 0.0,
+            "wilson95": [
+              0,
+              17.59
+            ]
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        },
+        "switchback/en": {
+          "actionPrecision": {
+            "hits": 13,
+            "n": 13,
+            "pct": 100.0,
+            "wilson95": [
+              77.19,
+              100
+            ]
+          },
+          "activeRecall": {
+            "hits": 13,
+            "n": 18,
+            "pct": 72.22,
+            "wilson95": [
+              49.13,
+              87.5
+            ]
+          },
+          "askUs": {
+            "first": 308.8,
+            "max": 341.8,
+            "p50": 157.3,
+            "p95": 323.6,
+            "p99": 341.8
+          },
+          "cancelRecall": {
+            "hits": 3,
+            "n": 4,
+            "pct": 75.0,
+            "wilson95": [
+              30.06,
+              95.44
+            ]
+          },
+          "exact": {
+            "hits": 26,
+            "n": 32,
+            "pct": 81.25,
+            "wilson95": [
+              64.69,
+              91.11
+            ]
+          },
+          "falseAction": {
+            "hits": 0,
+            "n": 14,
+            "pct": 0.0,
+            "wilson95": [
+              0.0,
+              21.53
+            ]
+          },
+          "missedAction": 5,
+          "missingTarget": 5,
+          "nonActionExact": {
+            "hits": 13,
+            "n": 14,
+            "pct": 92.86,
+            "wilson95": [
+              68.53,
+              98.73
+            ]
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 18,
+            "pct": 0.0,
+            "wilson95": [
+              0,
+              17.59
+            ]
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        },
+        "switchback/zh": {
+          "actionPrecision": {
+            "hits": 16,
+            "n": 17,
+            "pct": 94.12,
+            "wilson95": [
+              73.02,
+              98.95
+            ]
+          },
+          "activeRecall": {
+            "hits": 16,
+            "n": 18,
+            "pct": 88.89,
+            "wilson95": [
+              67.2,
+              96.9
+            ]
+          },
+          "askUs": {
+            "first": 90.7,
+            "max": 132.2,
+            "p50": 51.3,
+            "p95": 90.7,
+            "p99": 132.2
+          },
+          "cancelRecall": {
+            "hits": 4,
+            "n": 4,
+            "pct": 100.0,
+            "wilson95": [
+              51.01,
+              100
+            ]
+          },
+          "exact": {
+            "hits": 29,
+            "n": 32,
+            "pct": 90.62,
+            "wilson95": [
+              75.78,
+              96.76
+            ]
+          },
+          "falseAction": {
+            "hits": 1,
+            "n": 14,
+            "pct": 7.14,
+            "wilson95": [
+              1.27,
+              31.47
+            ]
+          },
+          "missedAction": 2,
+          "missingTarget": 2,
+          "nonActionExact": {
+            "hits": 13,
+            "n": 14,
+            "pct": 92.86,
+            "wilson95": [
+              68.53,
+              98.73
+            ]
+          },
+          "wrongAction": {
+            "hits": 0,
+            "n": 18,
+            "pct": 0.0,
+            "wilson95": [
+              0,
+              17.59
+            ]
+          },
+          "wrongTarget": 0,
+          "wrongVerb": 0
+        }
+      }
+    }
+  },
+  "mode": "capture",
+  "paired": {
+    "agreement": {
+      "hits": 256,
+      "n": 256,
+      "pct": 100.0,
+      "wilson95": [
+        98.52,
+        100
+      ]
+    },
+    "bothCorrect": 212,
+    "bothWrong": [
+      5,
+      6,
+      15,
+      16,
+      18,
+      24,
+      34,
+      37,
+      43,
+      50,
+      58,
+      60,
+      65,
+      80,
+      82,
+      84,
+      90,
+      98,
+      101,
+      103,
+      106,
+      108,
+      131,
+      134,
+      153,
+      162,
+      167,
+      169,
+      176,
+      178,
+      182,
+      198,
+      201,
+      210,
+      216,
+      223,
+      226,
+      233,
+      241,
+      243,
+      249,
+      251,
+      252,
+      254
+    ],
+    "differentDecisionRows": [],
+    "differentReasonRows": [],
+    "godotOnly": [],
+    "unityOnly": []
+  },
+  "sha256": {
+    "godot.json": "602ed71bb6285b6a746c83abb939dc36efd3a28926c07738b29353dddea9ba3e",
+    "input.json": "d4f95beb74e46689ebdd93acca8a163c94794718903de64c7b3b4c3469b1aabc",
+    "metadata.json": "99a9a68d3ccee5374681a7fe3fc482ac490308dc125c6c9ea8d436f14aeb6ff4",
+    "unity.json": "0deba7a8c45fc97d656cdd8e2889f8f47d3151392675a26edd0b6fbf0e55bc8f"
+  },
+  "study": "GameCue Transfer 0.7",
+  "worldOrder": [
+    "afterset",
+    "roofgarden",
+    "switchback",
+    "clayroom"
+  ]
+}
