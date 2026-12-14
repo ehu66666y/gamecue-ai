@@ -88,8 +88,10 @@ class AssetTests(unittest.TestCase):
                                    path.read_text("utf8"))
                 for link in links:
                     self.assertIn(link, sources, name)
-        for script in ("session", "crowd", "behavior", "cuepack", "nav_approach_3d"):
+        for script in ("session", "crowd", "behavior", "cuepack", "nav_approach_3d",
+                       "adaptive", "adaptive_field", "studio"):
             self.assertIn(f"tests/{script}.gd", demo)
+            self.assertNotIn(f"tests/{script}.gd", addon)
         habits = {"habits/habits.tscn", "habits/habits.gd", "habits/harbour.gd"}
         self.assertEqual({name for name in demo if name.startswith("habits/")}, habits)
         self.assertTrue(habits.isdisjoint(addon))
@@ -125,10 +127,14 @@ class AssetTests(unittest.TestCase):
         files = package.training_files() | package.snapshot_files()
         for folder, names in {
             "benchmarks": ("field.py", "field.lock.json", "field_chart.py", "field_audit.py", "crowd.py", "overview.py"),
-            "godot/tests": ("field.gd", "crowd.gd", "behavior.gd", "cuepack.gd", "session.gd"),
-            "tools/gamecue_fit": ("cuepack.py", "behavior.py"),
-            "docs": ("CUEPACK.md", "SESSION.md", "CROWD.md", "NAVIGATION.md", "BEHAVIOR.md"),
+            "godot/tests": ("field.gd", "crowd.gd", "behavior.gd", "cuepack.gd", "session.gd",
+                            "adaptive.gd", "adaptive_field.gd", "studio.gd"),
+            "tools/gamecue_fit": ("cuepack.py", "behavior.py", "distill.py", "optimize.py", "adaptive_probe.gd"),
+            "docs": ("CUEPACK.md", "SESSION.md", "CROWD.md", "NAVIGATION.md", "BEHAVIOR.md",
+                     "ADAPTIVE.md", "ADAPTIVE-FIT.md", "STUDIO.md", "adaptive-results.svg"),
             "examples/behavior": ("events.csv", "phrases.csv"),
+            "examples/adaptive": ("measurements.json", "recommendation.json"),
+            "tests": ("adaptive_fit.py",),
         }.items():
             for name in names:
                 self.assertIn(f"{folder}/{name}", files)
@@ -157,6 +163,24 @@ class AssetTests(unittest.TestCase):
         for name in files:
             self.assertFalse(name.startswith(".") or ".." in Path(name).parts or Path(name).is_absolute(), name)
             self.assertNotIn(Path(name).suffix.lower(), (".dll", ".exe", ".gguf", ".env", ".zip"))
+
+    def test_adaptive_evaluation_is_separate_from_fit(self):
+        # Check path names only. This test needs neither acceptance data nor inference.
+        fit = package.training_files() | package.snapshot_files()
+        self.assertEqual({f"skills/gamecue-{name}/SKILL.md" for name in
+                          ("integrate", "train", "debug", "benchmark", "character", "optimize", "package")},
+                         {name for name in fit if name.startswith("skills/") and name.endswith("/SKILL.md")})
+        inputs = "benchmarks/holdout07/"
+        results = "benchmarks/results/2026-12-14-adaptive/"
+        expected = {"benchmarks/adaptive.py", "benchmarks/adaptive_chart.py", "benchmarks/review07.py",
+                    results + "review.json", results + "metadata.json", results + "summary.json"}
+        expected.update(inputs + name for name in
+                        ("README.md", "build.py", "accepted.json", "groups.json", "zh.txt", "en.txt", "lock.json"))
+        expected.update(results + f"{tier}-{mode}.json" for mode in ("legacy", "adaptive")
+                        for tier in ("offline", "intent", "generate"))
+        self.assertEqual(package.adaptive_evidence_files(), expected)
+        self.assertTrue(fit.isdisjoint(expected))
+        self.assertFalse(any(name.startswith((inputs, results)) for name in fit))
 
 
 if __name__ == "__main__":

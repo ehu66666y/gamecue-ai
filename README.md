@@ -12,6 +12,16 @@ GameCue AI connects local models to NPC dialogue, perception and animation. Star
 
 **[Agent integration Skill](skills/gamecue-integrate/SKILL.md) · [10 minutes with Godot](docs/GODOT-QUICKSTART.md) · [Unity / C#](packages/com.lsm.gameai/README.md) · [Play on Windows](#downloads) · [Benchmarks](#benchmarks)**
 
+### 0.7 development · Try a change of mind
+
+In this checkout, open `godot/project.godot` in Godot 4.8, press **F5**, ask for an umbrella and say “Red, wait, switch to blue”. Inspect the blue preview before confirming. **F8** saves the input and scene locally for [GameCue Studio](docs/STUDIO.md). The downloads above still point to **0.6.1**.
+
+[Use the planner](docs/ADAPTIVE.md) · [Train](skills/gamecue-train/SKILL.md) · [Optimize](skills/gamecue-optimize/SKILL.md) · [Debug](skills/gamecue-debug/SKILL.md) · [Test](skills/gamecue-benchmark/SKILL.md) · [Character](skills/gamecue-character/SKILL.md) · [Package](skills/gamecue-package/SKILL.md)
+
+On **1,024 new synthetic follow-ups** with the same models available, the old and new sessions matched **524 and 735**. Wrong previews fell from 57 to 19, including **7 wrong targets** in the new session. No action ran without confirmation. The new session missed **43 of 160** cancellations. Keep an explicit stop control. [Method, timings and limits](docs/ADAPTIVE.md#evidence)
+
+![Paired exact matches, wrong previews and latency for 1,024 simulated turns](docs/adaptive-results.svg)
+
 | What are you building? | Start here | Check before shipping |
 | --- | --- | --- |
 | A local NPC conversation | [First scene](#your-first-godot-scene) | Remove the model and confirm that the fallback line still appears |

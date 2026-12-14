@@ -132,7 +132,7 @@ class StoreTests(unittest.TestCase):
                 self.assertRegex(name, r"^addons/gamecue_ai/(?:[a-z_0-9]+\.gd(?:\.uid)?|"
                                        r"(?:README|LICENSE|NOTICE)\.md|plugin\.cfg|icon\.svg|"
                                        r"examples/first_scene/(?:first_scene\.tscn|(?:first_scene|ferry_art)\.gd(?:\.uid)?))$")
-            for name in ["plugin.gd", "client.gd", "plugin.cfg", "README.md", "LICENSE.md", "NOTICE.md"]:
+            for name in ["studio_plugin.gd", "studio.gd", "adaptive.gd", "adaptive_review.gd", "plugin.gd", "client.gd", "plugin.cfg", "README.md", "LICENSE.md", "NOTICE.md"]:
                 self.assertEqual(archive.read(store.PREFIX + name), (ROOT / "godot" / store.PREFIX / name).read_bytes())
             svg = archive.read(store.PREFIX + "icon.svg")
             self.assertEqual(svg, (ROOT / "docs/brand/gamecue.svg").read_bytes())

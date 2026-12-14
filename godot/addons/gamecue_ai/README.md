@@ -1,5 +1,11 @@
 # GameCue AI for Godot
 
+## GameCue Studio · 0.7
+
+Enable the plugin and open **GameCue Studio** at the bottom of the editor. Inspect “Red, wait, switch to blue”, then replay and compare the two paths. The panel runs offline. It cannot confirm game actions. The optional native worker needs a separate model bundle.
+
+启用插件后打开编辑器底部的 **GameCue Studio**。输入“先拿红的，等等，换成蓝的”，检查提议，再重放并对照每一步。面板可离线运行，无法确认游戏里的动作。可选的原生模型复核需要另备模型包。
+
 ## Play Morning Rain / 试玩《渡口晨雨》
 
 1. Open a blank Godot 4.8 project. Install the store ZIP so that `res://addons/gamecue_ai/plugin.cfg` exists. Enable **GameCue AI** under **Project Settings → Plugins**. Check for one `GameCueAI` autoload.

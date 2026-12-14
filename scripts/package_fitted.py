@@ -12,7 +12,7 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.6.1"
+VERSION = "0.7.0"
 OUT = ROOT / "dist" / VERSION
 TRAINING = ROOT / "benchmarks/results/2026-12-13-specialists/training.json"
 ADDON = "addons/gamecue_ai/"
@@ -216,13 +216,14 @@ def project_sources():
     # Only reviewed scene files. Never take plugin scripts, editor state or export secrets from a fit run.
     godot = ROOT / "godot"
     names = {"demo/cabin.tscn", "demo/cabin.gd", "demo/cabin_art.gd", "demo/cabin_world.gd",
-             "demo/companion_session.gd", "demo/room_history.gd", "data/behavior.json", "data/phrasing.json",
+             "demo/adaptive_session.gd", "demo/companion_session.gd", "demo/room_history.gd", "data/behavior.json", "data/phrasing.json",
              "demo/crowd.tscn", "demo/crowd.gd", "demo/crowd_scenario.gd",
              "demo/room_turns.gd", "demo/delivery.gd", "data/relations.json", "data/side_dialogue.json",
              "data/cabin.json", "project.godot", "demo/ferry.tscn", "demo/ferry.gd", "demo/guide.gd",
              "data/edge/image.json", "data/edge/video.json", "data/edge/clips.json",
              "data/edge/motion.json", "data/edge/personality.json"}
     names.update(ADDON + name for name in ("interaction.gd", "smart_object.gd", "affordances.gd",
+                                          "adaptive.gd", "adaptive_review.gd", "studio.gd", "studio_plugin.gd",
                                           "actor_journal.gd", "behavior_heads.gd", "crowd.gd", "nav_approach_3d.gd",
                                           "cuepack.gd", "cuepack_schema.gd",
                                           "side_dialogue.gd", "spatial_choice.gd", "local_reader.gd", "approach.gd",

@@ -1,4 +1,4 @@
-"""Verify the actual output of scripts/package.py, including the archived 0.6.0 evidence."""
+"""Verify local developer archives and the separation of training and evaluation files."""
 import hashlib
 import json
 from pathlib import Path
@@ -48,9 +48,46 @@ class ReleaseTests(unittest.TestCase):
                     self.assertIn(b"habits/habits.tscn", archive.read("README.md"))
                     for name in ("habits.gd", "habits.tscn", "harbour.gd"):
                         self.assertEqual(archive.read("habits/" + name), (ROOT / "examples/habits" / name).read_bytes())
+                    for name in ("tests/adaptive.gd", "tests/adaptive_field.gd", "tests/studio.gd",
+                                 "demo/adaptive_session.gd"):
+                        self.assertEqual(archive.read(name), (ROOT / "godot" / name).read_bytes(), name)
                 else:
                     self.assertNotIn("project.godot", archive.namelist())
                     self.assertFalse(any(n.startswith("habits/") for n in archive.namelist()))
+                    self.assertFalse(any(n.startswith("tests/") for n in archive.namelist()))
+
+    def test_adaptive_kits(self):
+        shared = {f"skills/gamecue-{skill}/SKILL.md" for skill in package.SKILLS}
+        shared.update({
+            "skills/gamecue-integrate/agents/openai.yaml", "docs/ADAPTIVE.md", "docs/ADAPTIVE-FIT.md",
+            "docs/STUDIO.md", "docs/adaptive-results.svg", "tests/adaptive_fit.py",
+            "examples/adaptive/measurements.json", "examples/adaptive/recommendation.json",
+            "tools/gamecue_fit/adaptive_probe.gd", "tools/gamecue_fit/distill.py", "tools/gamecue_fit/optimize.py",
+            "godot/tests/adaptive.gd", "godot/tests/adaptive_field.gd", "godot/tests/studio.gd",
+            "godot/demo/adaptive_session.gd", "godot/addons/gamecue_ai/adaptive.gd",
+            "godot/addons/gamecue_ai/adaptive_review.gd", "godot/addons/gamecue_ai/studio.gd",
+            "godot/addons/gamecue_ai/studio_plugin.gd",
+        })
+        for kind in ("Fit", "benchmarks"):
+            with self.subTest(kind=kind), zipfile.ZipFile(asset(kind)) as archive:
+                expected = package.adaptive_evidence_files() if kind == "benchmarks" else set()
+                evidence = {name for name in archive.namelist() if name in {
+                    "benchmarks/adaptive.py", "benchmarks/adaptive_chart.py", "benchmarks/review07.py"}
+                            or name.startswith((package.ADAPTIVE_INPUTS, package.ADAPTIVE_RESULTS))}
+                self.assertEqual(evidence, expected)
+                for name in shared | expected:
+                    self.assertEqual(archive.read(name), (ROOT / name).read_bytes(), name)
+
+    def test_optional_press_kit_preserves_submission_record(self):
+        if not asset("Press").is_file():
+            self.skipTest("Optional press kit was not requested")
+        with zipfile.ZipFile(asset("Press")) as archive:
+            readme = archive.read("README.md").decode("utf-8")
+            self.assertIn(f"GameCue AI {VERSION}", readme)
+            self.assertIn("0.6.1", readme)
+            self.assertIn("0.6.0", readme)
+            self.assertEqual(archive.read("docs/LAUNCH.md"), (ROOT / "docs/LAUNCH.md").read_bytes())
+            self.assertFalse(any(name.lower().endswith(".zip") for name in archive.namelist()))
 
     def test_distribution_evidence_keeps_the_measured_sources(self):
         record = "benchmarks/results/2026-12-13-field/environment.json"

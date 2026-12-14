@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 720" role="img" aria-labelledby="title">
+<title id="title">Rain House · paired exact matches on simulated follow-ups / 雨夜小屋模拟口语对照</title>
+<rect width="1050" height="720" fill="#faf8ef"/>
+<g font-family="Segoe UI, Microsoft YaHei, sans-serif" fill="#15383a">
+<text x="40" y="49" font-size="29" font-weight="700">Rain House   /   1,024 turns   ·   雨夜小屋口语复测</text>
+<text x="40" y="81" font-size="17">BGE + Qwen available   ·   Same prompts and layouts   /   相同场景与输入，模型按需调用</text>
+<rect x="270" y="105" width="24" height="12" fill="#838d93"/>
+<text x="302" y="118" font-size="18">0.6 session</text>
+<rect x="515" y="105" width="24" height="12" fill="#00695f"/>
+<text x="547" y="118" font-size="18">0.7 adaptive</text>
+<text x="1008" y="118" font-size="17" text-anchor="end">Correct / 命中</text>
+<text x="40" y="164" font-size="20">All turns  /  全部</text>
+<rect x="270" y="140" width="510" height="13" fill="#e5e7dc"/>
+<rect x="270" y="140" width="260.98" height="13" fill="#838d93"/>
+<text x="1008" y="153" text-anchor="end" font-size="17" font-weight="400">524/1024 · 51.2%</text>
+<rect x="270" y="161" width="510" height="13" fill="#e5e7dc"/>
+<rect x="270" y="161" width="366.06" height="13" fill="#00695f"/>
+<text x="1008" y="174" text-anchor="end" font-size="17" font-weight="700">735/1024 · 71.8%</text>
+<text x="40" y="223" font-size="20">Compound  /  复合</text>
+<rect x="270" y="199" width="510" height="13" fill="#e5e7dc"/>
+<rect x="270" y="199" width="123.52" height="13" fill="#838d93"/>
+<text x="1008" y="212" text-anchor="end" font-size="17" font-weight="400">62/256 · 24.2%</text>
+<rect x="270" y="220" width="510" height="13" fill="#e5e7dc"/>
+<rect x="270" y="220" width="338.67" height="13" fill="#00695f"/>
+<text x="1008" y="233" text-anchor="end" font-size="17" font-weight="700">170/256 · 66.4%</text>
+<text x="40" y="282" font-size="20">Action  /  动作</text>
+<rect x="270" y="258" width="510" height="13" fill="#e5e7dc"/>
+<rect x="270" y="258" width="249.02" height="13" fill="#838d93"/>
+<text x="1008" y="271" text-anchor="end" font-size="17" font-weight="400">250/512 · 48.8%</text>
+<rect x="270" y="279" width="510" height="13" fill="#e5e7dc"/>
+<rect x="270" y="279" width="343.65" height="13" fill="#00695f"/>
+<text x="1008" y="292" text-anchor="end" font-size="17" font-weight="700">345/512 · 67.4%</text>
+<text x="40" y="341" font-size="20">Cancel  /  撤销</text>
+<rect x="270" y="317" width="510" height="13" fill="#e5e7dc"/>
+<rect x="270" y="317" width="274.12" height="13" fill="#838d93"/>
+<text x="1008" y="330" text-anchor="end" font-size="17" font-weight="400">86/160 · 53.8%</text>
+<rect x="270" y="338" width="510" height="13" fill="#e5e7dc"/>
+<rect x="270" y="338" width="372.94" height="13" fill="#00695f"/>
+<text x="1008" y="351" text-anchor="end" font-size="17" font-weight="700">117/160 · 73.1%</text>
+<text x="40" y="400" font-size="20">Aside  /  闲聊</text>
+<rect x="270" y="376" width="510" height="13" fill="#e5e7dc"/>
+<rect x="270" y="376" width="379.60" height="13" fill="#838d93"/>
+<text x="1008" y="389" text-anchor="end" font-size="17" font-weight="400">131/176 · 74.4%</text>
+<rect x="270" y="397" width="510" height="13" fill="#e5e7dc"/>
+<rect x="270" y="397" width="405.68" height="13" fill="#00695f"/>
+<text x="1008" y="410" text-anchor="end" font-size="17" font-weight="700">140/176 · 79.5%</text>
+<text x="40" y="459" font-size="20">Narrative  /  叙述</text>
+<rect x="270" y="435" width="510" height="13" fill="#e5e7dc"/>
+<rect x="270" y="435" width="177.59" height="13" fill="#838d93"/>
+<text x="1008" y="448" text-anchor="end" font-size="17" font-weight="400">39/112 · 34.8%</text>
+<rect x="270" y="456" width="510" height="13" fill="#e5e7dc"/>
+<rect x="270" y="456" width="450.80" height="13" fill="#00695f"/>
+<text x="1008" y="469" text-anchor="end" font-size="17" font-weight="700">99/112 · 88.4%</text>
+<text x="40" y="518" font-size="20">Clarify  /  追问</text>
+<rect x="270" y="494" width="510" height="13" fill="#e5e7dc"/>
+<rect x="270" y="494" width="143.44" height="13" fill="#838d93"/>
+<text x="1008" y="507" text-anchor="end" font-size="17" font-weight="400">18/64 · 28.1%</text>
+<rect x="270" y="515" width="510" height="13" fill="#e5e7dc"/>
+<rect x="270" y="515" width="270.94" height="13" fill="#00695f"/>
+<text x="1008" y="528" text-anchor="end" font-size="17" font-weight="700">34/64 · 53.1%</text>
+<path d="M40 555H1010" stroke="#abc0b4"/>
+<text x="40" y="591" font-size="18">Wrong previews / 误提议</text>
+<text x="40" y="629" font-weight="700" font-size="28">57 → 19</text>
+<text x="370" y="591" font-size="18">Executed / 未确认执行</text>
+<text x="370" y="629" font-weight="700" font-size="28">0 → 0</text>
+<text x="700" y="591" font-size="18">P95 / 95 分位 · ms</text>
+<text x="700" y="629" font-weight="700" font-size="28">0.450 → 0.506</text>
+<text x="40" y="665" font-size="16">Synthetic · one paired run · compound overlaps other rows · wall time includes frame waits</text>
+<text x="40" y="692" font-size="16">合成语料 · 配对单轮 · 复合句与其他分类重叠 · 墙钟时间包含等帧，不能代表单次模型推理速度</text>
+</g></svg>

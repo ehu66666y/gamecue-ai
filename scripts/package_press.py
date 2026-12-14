@@ -34,8 +34,20 @@ def package():
         files.update({ART + f"110-{kind}-{lang}.svg" for kind in ("misses", "paired")})
     output = ROOT / "dist" / VERSION / f"GameCueAI-Press-{VERSION}.zip"
     output.parent.mkdir(exist_ok=True, parents=True)
-    contents = {"README.md": b"[GameCue AI - Media and captions / " + "素材与图注".encode() +
-                b"](docs/brand/README.md)\n\n[Godot listing](docs/LAUNCH.md)\n"}
+    intro = f"""# GameCue AI {VERSION} · Press kit / 媒体资料
+
+[Media and captions / 素材与图注](docs/brand/README.md) · [Credits / 署名](AUTHORS.md)
+
+The [Godot submission record](docs/LAUNCH.md) documents **0.6.1** at submission time.
+Its download link points to the 0.6.1 add-on. The record makes no claim about
+the current review status or a {VERSION} store submission.
+The [110-turn study](docs/experiments/110-turns.md) uses **0.6.0** data.
+
+[Godot 送审记录](docs/LAUNCH.md)保留 **0.6.1** 提交时的状态和该版下载链接。
+请勿据此推断当前审核进度或 {VERSION} 的上架情况。
+[110 句实验复盘](docs/experiments/110-turns.zh-CN.md)使用 **0.6.0** 的数据。
+"""
+    contents = {"README.md": intro.encode("utf-8")}
     for name in sorted(files | sizes.keys()):
         raw = checked(ROOT / name).read_bytes()
         if name in sizes and (dimensions(raw) != sizes[name] or len(raw) > 1_000_000):

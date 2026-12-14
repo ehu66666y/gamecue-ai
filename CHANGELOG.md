@@ -1,5 +1,13 @@
 # 更新记录
 
+## 0.7.0 · In development
+
+- [Adaptive session](docs/ADAPTIVE.md) for Godot. Resolve corrections against live objects, recheck revisions and distances, and request bounded secondary evidence for indirect references. Keep explicit confirmation.
+- [GameCue Studio](docs/STUDIO.md) inspects local traces, compares settings and exports unapproved regression drafts. Rain House exports the current line and context only on request.
+- [Experimental distillation and profile selection](docs/ADAPTIVE-FIT.md) with measured validation results and seven agent skills.
+- Replay [1,024 synthetic turns](benchmarks/holdout07/README.md) against each session in three tiers. The model-equipped candidate missed 43 cancellations and produced 19 wrong previews. Release accuracy targets remain open.
+- Reuse test loopback connections and report per-reason fallback counts in CLI diagnostics. A single failed cue still blocks the entire draft.
+
 ## [0.6.1](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.6.1) · 2026-12-14
 
 - Try Morning Rain from an empty Godot 4.8 project. The store-format add-on includes the F6 scene and both languages.

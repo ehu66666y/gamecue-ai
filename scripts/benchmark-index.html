@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>GameCue AI 0.6.0 · Benchmark archive / 端侧实测</title>
+<title>GameCue AI 0.7.0 · Benchmark archive / 端侧实测</title>
 <style>
 * {box-sizing:border-box}
 body {margin:0; background:#fbfaf4; color:#15383a; font:17px/1.65 "Segoe UI","Microsoft YaHei",sans-serif}
@@ -32,8 +32,13 @@ small {color:#405d59;line-height:1.45;display:block}
 </style>
 <main>
 <header>
-<p>GAMECUE AI &nbsp; / &nbsp; 0.6.0 &nbsp; / &nbsp; 2026.12.13</p>
-<h1>110 new follow-ups · 110 条全新口语</h1>
+<p>GAMECUE AI &nbsp; / &nbsp; 0.7.0 &nbsp; / &nbsp; 2026.12.14</p>
+<h1>1,024 paired turns · 1,024 条模拟口语</h1>
+<p>With BGE and Qwen available, correct decisions rose from 524 to 735. Wrong previews fell from 57 to 19. Only one turn entered the adaptive review worker. Test model latency separately.<br>
+<span lang="zh">两版都可调用 BGE 与 Qwen。命中从 524 条增至 735 条，误提议从 57 次降至 19 次。0.7 只有一句触发动作复核，模型速度另做专项测试。</span></p>
+<figure><img src="docs/adaptive-results.svg" alt="Paired results / 新旧两版同题对照"></figure>
+<nav><a href="docs/ADAPTIVE.md">Method / 方法</a><a href="benchmarks/holdout07/README.md">Design / 题集</a><a href="benchmarks/results/2026-12-14-adaptive/summary.json">Metrics / 汇总</a><a href="benchmarks/results/2026-12-14-adaptive/review.json">Worker / 复核专项</a></nav>
+<h2>0.6 archive · 旧版 110 条口语</h2>
 <p>In the same room with the same 110 inputs, the earlier adapter matched 42 and the new session matched 79. One false preview, four unwanted cancellations, zero unconfirmed movements. No turn invoked the decoder.<br>
 <span lang="zh">同一组 110 条模拟口语中，早期逻辑命中 42 条，新版命中 79 条。改对 40 条，改错 3 条。1 次误提议、4 次误取消、未确认移动 0 次。三档新版命中相同，未触发解码复核。</span></p>
 <figure><img src="benchmarks/results/2026-12-13-field/field.svg" alt="First run results across three tiers / 三档首次结果"></figure>

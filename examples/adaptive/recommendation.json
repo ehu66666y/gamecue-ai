@@ -1,0 +1,618 @@
+{
+  "schema": 1,
+  "environment": "north-bay",
+  "measurementSha256": "003a8848c945bfeedfa1960d606c60e903f73893d71bf57edcdbc66298e3d8f2",
+  "limits": {
+    "targetFps": 60,
+    "memoryMiB": 192,
+    "maxLoadMs": null,
+    "minAccuracy": 0.75,
+    "maxWrongActive": 0
+  },
+  "selected": {
+    "id": "zh-Q4_K_M_en-Q4_K_M-hard",
+    "mode": "auto",
+    "mix": 0,
+    "threads": 2,
+    "models": [
+      "a4caa9d1fc30879f34c10fbb6ea5b573cf92e41f8e3efdaaf64d400d58b5c7b6",
+      "24c2638266a4a5a10e948905cd07981434bdf20f87fb33b1443e95a3fac0c0ee"
+    ],
+    "profileSha256": "f0180ea3c56b04a57d2bf4f48de5547472a97729179fbf69748433106dccc070",
+    "modelBytes": 46523392,
+    "n": 64,
+    "correct": 49,
+    "accuracy": 0.765625,
+    "wrongActive": 0,
+    "controls": 48,
+    "wrongActiveRate": 0.0,
+    "unstableCases": 0,
+    "samples": 128,
+    "multiVoteSamples": 0,
+    "budgetMs": 16,
+    "deadlineMisses": 0,
+    "wallP95Us": 6931,
+    "workerP95Us": 3830,
+    "headlessFrameP95Us": 6943,
+    "startupUs": 365557,
+    "peakRssBytes": 169426944,
+    "calibration": {
+      "ferry.guide": {
+        "zh-CN": {
+          "n": 24,
+          "correct": 15,
+          "wrongActive": 0,
+          "reliability": 0.615385
+        },
+        "en": {
+          "n": 24,
+          "correct": 18,
+          "wrongActive": 0,
+          "reliability": 0.730769
+        }
+      },
+      "ferry.ask": {
+        "zh-CN": {
+          "n": 8,
+          "correct": 8,
+          "wrongActive": 0,
+          "reliability": 0.9
+        },
+        "en": {
+          "n": 8,
+          "correct": 8,
+          "wrongActive": 0,
+          "reliability": 0.9
+        }
+      }
+    },
+    "rejected": []
+  },
+  "candidates": [
+    {
+      "id": "en-Q4_K_M",
+      "mode": "auto",
+      "mix": 0.25,
+      "threads": 2,
+      "models": [
+        "24c2638266a4a5a10e948905cd07981434bdf20f87fb33b1443e95a3fac0c0ee"
+      ],
+      "profileSha256": "e458e53973bbfbbcba201479edcd85d8e1c81b97305eb498e9d111a7994969c0",
+      "modelBytes": 28810528,
+      "n": 64,
+      "correct": 30,
+      "accuracy": 0.46875,
+      "wrongActive": 0,
+      "controls": 48,
+      "wrongActiveRate": 0.0,
+      "unstableCases": 0,
+      "samples": 128,
+      "multiVoteSamples": 0,
+      "budgetMs": 16,
+      "deadlineMisses": 0,
+      "wallP95Us": 6928,
+      "workerP95Us": 4188,
+      "headlessFrameP95Us": 6942,
+      "startupUs": 267873,
+      "peakRssBytes": 147525632,
+      "calibration": {
+        "ferry.guide": {
+          "zh-CN": {
+            "n": 24,
+            "correct": 9,
+            "wrongActive": 0,
+            "reliability": 0.384615
+          },
+          "en": {
+            "n": 24,
+            "correct": 11,
+            "wrongActive": 0,
+            "reliability": 0.461538
+          }
+        },
+        "ferry.ask": {
+          "zh-CN": {
+            "n": 8,
+            "correct": 2,
+            "wrongActive": 0,
+            "reliability": 0.3
+          },
+          "en": {
+            "n": 8,
+            "correct": 8,
+            "wrongActive": 0,
+            "reliability": 0.9
+          }
+        }
+      },
+      "rejected": [
+        "accuracy"
+      ]
+    },
+    {
+      "id": "en-Q8_0",
+      "mode": "auto",
+      "mix": 0.25,
+      "threads": 2,
+      "models": [
+        "b6a17ea36a2961f946861c805c5e94e2726ca3eb943868d79ee3f9cb75eef14a"
+      ],
+      "profileSha256": "3b1076c1a8068a393246d9af779b0c83cf0555a610a2acd6be45dd81ca611f72",
+      "modelBytes": 36413728,
+      "n": 64,
+      "correct": 30,
+      "accuracy": 0.46875,
+      "wrongActive": 0,
+      "controls": 48,
+      "wrongActiveRate": 0.0,
+      "unstableCases": 0,
+      "samples": 128,
+      "multiVoteSamples": 0,
+      "budgetMs": 16,
+      "deadlineMisses": 0,
+      "wallP95Us": 6931,
+      "workerP95Us": 3857,
+      "headlessFrameP95Us": 6944,
+      "startupUs": 286655,
+      "peakRssBytes": 154353664,
+      "calibration": {
+        "ferry.guide": {
+          "zh-CN": {
+            "n": 24,
+            "correct": 8,
+            "wrongActive": 0,
+            "reliability": 0.346154
+          },
+          "en": {
+            "n": 24,
+            "correct": 12,
+            "wrongActive": 0,
+            "reliability": 0.5
+          }
+        },
+        "ferry.ask": {
+          "zh-CN": {
+            "n": 8,
+            "correct": 2,
+            "wrongActive": 0,
+            "reliability": 0.3
+          },
+          "en": {
+            "n": 8,
+            "correct": 8,
+            "wrongActive": 0,
+            "reliability": 0.9
+          }
+        }
+      },
+      "rejected": [
+        "accuracy"
+      ]
+    },
+    {
+      "id": "zh-Q4_K_M_en-Q4_K_M-hard",
+      "mode": "auto",
+      "mix": 0,
+      "threads": 2,
+      "models": [
+        "a4caa9d1fc30879f34c10fbb6ea5b573cf92e41f8e3efdaaf64d400d58b5c7b6",
+        "24c2638266a4a5a10e948905cd07981434bdf20f87fb33b1443e95a3fac0c0ee"
+      ],
+      "profileSha256": "f0180ea3c56b04a57d2bf4f48de5547472a97729179fbf69748433106dccc070",
+      "modelBytes": 46523392,
+      "n": 64,
+      "correct": 49,
+      "accuracy": 0.765625,
+      "wrongActive": 0,
+      "controls": 48,
+      "wrongActiveRate": 0.0,
+      "unstableCases": 0,
+      "samples": 128,
+      "multiVoteSamples": 0,
+      "budgetMs": 16,
+      "deadlineMisses": 0,
+      "wallP95Us": 6931,
+      "workerP95Us": 3830,
+      "headlessFrameP95Us": 6943,
+      "startupUs": 365557,
+      "peakRssBytes": 169426944,
+      "calibration": {
+        "ferry.guide": {
+          "zh-CN": {
+            "n": 24,
+            "correct": 15,
+            "wrongActive": 0,
+            "reliability": 0.615385
+          },
+          "en": {
+            "n": 24,
+            "correct": 18,
+            "wrongActive": 0,
+            "reliability": 0.730769
+          }
+        },
+        "ferry.ask": {
+          "zh-CN": {
+            "n": 8,
+            "correct": 8,
+            "wrongActive": 0,
+            "reliability": 0.9
+          },
+          "en": {
+            "n": 8,
+            "correct": 8,
+            "wrongActive": 0,
+            "reliability": 0.9
+          }
+        }
+      },
+      "rejected": []
+    },
+    {
+      "id": "zh-Q4_K_M_en-Q4_K_M-review",
+      "mode": "review",
+      "mix": 0.25,
+      "threads": 2,
+      "models": [
+        "a4caa9d1fc30879f34c10fbb6ea5b573cf92e41f8e3efdaaf64d400d58b5c7b6",
+        "24c2638266a4a5a10e948905cd07981434bdf20f87fb33b1443e95a3fac0c0ee"
+      ],
+      "profileSha256": "1ef8e3029f233b53e99c515dc4145cf84bfb30d4abda06ca2cde0027c47aac79",
+      "modelBytes": 46523392,
+      "n": 64,
+      "correct": 51,
+      "accuracy": 0.796875,
+      "wrongActive": 1,
+      "controls": 48,
+      "wrongActiveRate": 0.020833333333333332,
+      "unstableCases": 0,
+      "samples": 128,
+      "multiVoteSamples": 98,
+      "budgetMs": 16,
+      "deadlineMisses": 0,
+      "wallP95Us": 6931,
+      "workerP95Us": 4328,
+      "headlessFrameP95Us": 6945,
+      "startupUs": 328510,
+      "peakRssBytes": 171134976,
+      "calibration": {
+        "ferry.guide": {
+          "zh-CN": {
+            "n": 24,
+            "correct": 18,
+            "wrongActive": 1,
+            "reliability": 0.730769
+          },
+          "en": {
+            "n": 24,
+            "correct": 17,
+            "wrongActive": 0,
+            "reliability": 0.692308
+          }
+        },
+        "ferry.ask": {
+          "zh-CN": {
+            "n": 8,
+            "correct": 8,
+            "wrongActive": 0,
+            "reliability": 0.9
+          },
+          "en": {
+            "n": 8,
+            "correct": 8,
+            "wrongActive": 0,
+            "reliability": 0.9
+          }
+        }
+      },
+      "rejected": [
+        "wrongActive"
+      ]
+    },
+    {
+      "id": "zh-Q4_K_M_en-Q4_K_M",
+      "mode": "auto",
+      "mix": 0.25,
+      "threads": 2,
+      "models": [
+        "a4caa9d1fc30879f34c10fbb6ea5b573cf92e41f8e3efdaaf64d400d58b5c7b6",
+        "24c2638266a4a5a10e948905cd07981434bdf20f87fb33b1443e95a3fac0c0ee"
+      ],
+      "profileSha256": "1ef8e3029f233b53e99c515dc4145cf84bfb30d4abda06ca2cde0027c47aac79",
+      "modelBytes": 46523392,
+      "n": 64,
+      "correct": 54,
+      "accuracy": 0.84375,
+      "wrongActive": 1,
+      "controls": 48,
+      "wrongActiveRate": 0.020833333333333332,
+      "unstableCases": 0,
+      "samples": 128,
+      "multiVoteSamples": 0,
+      "budgetMs": 16,
+      "deadlineMisses": 0,
+      "wallP95Us": 6936,
+      "workerP95Us": 3084,
+      "headlessFrameP95Us": 6951,
+      "startupUs": 363610,
+      "peakRssBytes": 170889216,
+      "calibration": {
+        "ferry.guide": {
+          "zh-CN": {
+            "n": 24,
+            "correct": 20,
+            "wrongActive": 1,
+            "reliability": 0.807692
+          },
+          "en": {
+            "n": 24,
+            "correct": 18,
+            "wrongActive": 0,
+            "reliability": 0.730769
+          }
+        },
+        "ferry.ask": {
+          "zh-CN": {
+            "n": 8,
+            "correct": 8,
+            "wrongActive": 0,
+            "reliability": 0.9
+          },
+          "en": {
+            "n": 8,
+            "correct": 8,
+            "wrongActive": 0,
+            "reliability": 0.9
+          }
+        }
+      },
+      "rejected": [
+        "wrongActive"
+      ]
+    },
+    {
+      "id": "zh-Q4_K_M",
+      "mode": "auto",
+      "mix": 0.25,
+      "threads": 2,
+      "models": [
+        "a4caa9d1fc30879f34c10fbb6ea5b573cf92e41f8e3efdaaf64d400d58b5c7b6"
+      ],
+      "profileSha256": "67061262b0d4a4569efd58ba7e768cf4395b60c08e0b6c4a7fd36f946efb24df",
+      "modelBytes": 17712864,
+      "n": 64,
+      "correct": 51,
+      "accuracy": 0.796875,
+      "wrongActive": 1,
+      "controls": 48,
+      "wrongActiveRate": 0.020833333333333332,
+      "unstableCases": 0,
+      "samples": 128,
+      "multiVoteSamples": 0,
+      "budgetMs": 16,
+      "deadlineMisses": 0,
+      "wallP95Us": 6934,
+      "workerP95Us": 1935,
+      "headlessFrameP95Us": 6945,
+      "startupUs": 233716,
+      "peakRssBytes": 143847424,
+      "calibration": {
+        "ferry.guide": {
+          "zh-CN": {
+            "n": 24,
+            "correct": 20,
+            "wrongActive": 1,
+            "reliability": 0.807692
+          },
+          "en": {
+            "n": 24,
+            "correct": 18,
+            "wrongActive": 0,
+            "reliability": 0.730769
+          }
+        },
+        "ferry.ask": {
+          "zh-CN": {
+            "n": 8,
+            "correct": 8,
+            "wrongActive": 0,
+            "reliability": 0.9
+          },
+          "en": {
+            "n": 8,
+            "correct": 5,
+            "wrongActive": 0,
+            "reliability": 0.6
+          }
+        }
+      },
+      "rejected": [
+        "wrongActive"
+      ]
+    },
+    {
+      "id": "zh-Q8_0_en-Q8_0-review",
+      "mode": "review",
+      "mix": 0.25,
+      "threads": 2,
+      "models": [
+        "faf21cebcff4e4df96edcc79780f63ee31aaea76252317801642f4f23e7823c3",
+        "b6a17ea36a2961f946861c805c5e94e2726ca3eb943868d79ee3f9cb75eef14a"
+      ],
+      "profileSha256": "568f64ccce195c5bbd94cbaea11a313cfef8a58e8808a097d89830758f4190ee",
+      "modelBytes": 62362080,
+      "n": 64,
+      "correct": 47,
+      "accuracy": 0.734375,
+      "wrongActive": 1,
+      "controls": 48,
+      "wrongActiveRate": 0.020833333333333332,
+      "unstableCases": 0,
+      "samples": 128,
+      "multiVoteSamples": 98,
+      "budgetMs": 16,
+      "deadlineMisses": 0,
+      "wallP95Us": 6932,
+      "workerP95Us": 4452,
+      "headlessFrameP95Us": 6945,
+      "startupUs": 358963,
+      "peakRssBytes": 174845952,
+      "calibration": {
+        "ferry.guide": {
+          "zh-CN": {
+            "n": 24,
+            "correct": 18,
+            "wrongActive": 1,
+            "reliability": 0.730769
+          },
+          "en": {
+            "n": 24,
+            "correct": 13,
+            "wrongActive": 0,
+            "reliability": 0.538462
+          }
+        },
+        "ferry.ask": {
+          "zh-CN": {
+            "n": 8,
+            "correct": 8,
+            "wrongActive": 0,
+            "reliability": 0.9
+          },
+          "en": {
+            "n": 8,
+            "correct": 8,
+            "wrongActive": 0,
+            "reliability": 0.9
+          }
+        }
+      },
+      "rejected": [
+        "accuracy",
+        "wrongActive"
+      ]
+    },
+    {
+      "id": "zh-Q8_0_en-Q8_0",
+      "mode": "auto",
+      "mix": 0.25,
+      "threads": 2,
+      "models": [
+        "faf21cebcff4e4df96edcc79780f63ee31aaea76252317801642f4f23e7823c3",
+        "b6a17ea36a2961f946861c805c5e94e2726ca3eb943868d79ee3f9cb75eef14a"
+      ],
+      "profileSha256": "568f64ccce195c5bbd94cbaea11a313cfef8a58e8808a097d89830758f4190ee",
+      "modelBytes": 62362080,
+      "n": 64,
+      "correct": 48,
+      "accuracy": 0.75,
+      "wrongActive": 1,
+      "controls": 48,
+      "wrongActiveRate": 0.020833333333333332,
+      "unstableCases": 0,
+      "samples": 128,
+      "multiVoteSamples": 0,
+      "budgetMs": 16,
+      "deadlineMisses": 0,
+      "wallP95Us": 6928,
+      "workerP95Us": 3470,
+      "headlessFrameP95Us": 6939,
+      "startupUs": 353753,
+      "peakRssBytes": 174096384,
+      "calibration": {
+        "ferry.guide": {
+          "zh-CN": {
+            "n": 24,
+            "correct": 20,
+            "wrongActive": 1,
+            "reliability": 0.807692
+          },
+          "en": {
+            "n": 24,
+            "correct": 12,
+            "wrongActive": 0,
+            "reliability": 0.5
+          }
+        },
+        "ferry.ask": {
+          "zh-CN": {
+            "n": 8,
+            "correct": 8,
+            "wrongActive": 0,
+            "reliability": 0.9
+          },
+          "en": {
+            "n": 8,
+            "correct": 8,
+            "wrongActive": 0,
+            "reliability": 0.9
+          }
+        }
+      },
+      "rejected": [
+        "wrongActive"
+      ]
+    },
+    {
+      "id": "zh-Q8_0",
+      "mode": "auto",
+      "mix": 0.25,
+      "threads": 2,
+      "models": [
+        "faf21cebcff4e4df96edcc79780f63ee31aaea76252317801642f4f23e7823c3"
+      ],
+      "profileSha256": "461a03bb8893e2688ee8c3c6b7ff7c58b69f02df34773f0db64cc03197c88313",
+      "modelBytes": 25948352,
+      "n": 64,
+      "correct": 43,
+      "accuracy": 0.671875,
+      "wrongActive": 1,
+      "controls": 48,
+      "wrongActiveRate": 0.020833333333333332,
+      "unstableCases": 0,
+      "samples": 128,
+      "multiVoteSamples": 0,
+      "budgetMs": 16,
+      "deadlineMisses": 0,
+      "wallP95Us": 6933,
+      "workerP95Us": 2315,
+      "headlessFrameP95Us": 6950,
+      "startupUs": 262675,
+      "peakRssBytes": 142667776,
+      "calibration": {
+        "ferry.guide": {
+          "zh-CN": {
+            "n": 24,
+            "correct": 20,
+            "wrongActive": 1,
+            "reliability": 0.807692
+          },
+          "en": {
+            "n": 24,
+            "correct": 10,
+            "wrongActive": 0,
+            "reliability": 0.423077
+          }
+        },
+        "ferry.ask": {
+          "zh-CN": {
+            "n": 8,
+            "correct": 8,
+            "wrongActive": 0,
+            "reliability": 0.9
+          },
+          "en": {
+            "n": 8,
+            "correct": 5,
+            "wrongActive": 0,
+            "reliability": 0.6
+          }
+        }
+      },
+      "rejected": [
+        "accuracy",
+        "wrongActive"
+      ]
+    }
+  ]
+}

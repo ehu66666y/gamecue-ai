@@ -100,5 +100,39 @@ func run() -> void:
 	client.close()
 	world.queue_free()
 	await process_frame
+	if "--trace-export" in OS.get_cmdline_user_args():
+		await trace_roundtrip()
 	print("GAMECUE_ADAPTIVE_TEST ",count," failures=",failures)
 	quit(2 if failures else 0)
+
+
+# Only invoked by the integration runner with isolated user data.
+func trace_roundtrip() -> void:
+	var before := DirAccess.get_files_at("user://")
+	var cabin := preload("res://demo/cabin.tscn").instantiate()
+	root.add_child(cabin)
+	await process_frame
+	await cabin._ask("递给我一把伞")
+	await cabin._ask("红的好了，等等，换成蓝的")
+	check(cabin.turns.can_confirm() and cabin.w.current.target=="cabin.blue","live preview")
+	check(DirAccess.get_files_at("user://")==before,"no automatic export")
+	var event := InputEventKey.new()
+	event.pressed = true
+	event.keycode = KEY_F8
+	cabin._input(event)
+	var panel := Studio.new()
+	root.add_child(panel)
+	await process_frame
+	var imported := 0
+	for name in DirAccess.get_files_at("user://"):
+		if name not in before and name.begins_with("gamecue-") and name.ends_with(".local.json"):
+			panel._read_file("user://"+name)
+			panel.replay()
+			check(panel.imported and panel.original.get("target")=="cabin.blue","imported live trace")
+			check(panel.comparison.get("target")=="cabin.blue" and panel.comparison.requires_confirmation,"replay")
+			imported += 1
+	check(imported==1,"single local trace")
+	check(cabin.w.current.state=="preview" and cabin.w.inventory.is_empty(),"replay has no effect")
+	panel.queue_free()
+	cabin.queue_free()
+	await process_frame

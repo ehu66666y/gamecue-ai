@@ -1,6 +1,6 @@
 {
   "name": "com.lsm.gameai",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "displayName": "GameCue AI",
   "description": "Offline dialogue, NPC control, semantic search and local image/video adapters. Portions developed with AI assistance.",
   "unity": "2021.3",

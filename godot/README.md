@@ -1,8 +1,12 @@
 # GameCue AI · Rain House / 雨夜小屋
 
-**0.6.0** · Ask for an umbrella, tap Breakfast, then say “Closest to you”. Play Carry logs and use an arrow key to interrupt before the camp boundary. The plain project handles direct references and scripted facts. The optional Review build adds a local decoder for indirect requests.
+**0.7.0** · Ask for an umbrella, tap Breakfast, then say “Closest to you”. Play Carry logs and use an arrow key to interrupt before the camp boundary. The plain project handles direct references and scripted facts. The optional Review build adds a local decoder for indirect requests.
 
 先说“递给我一把伞”，问“明天早上吃什么”，再说“递给我离它近的那一把”。试送柴时方向键可接管，到门前必须确认。基础工程可离线判断远近，Review 版可额外复核“拿把伸手就够得着的”。
+
+Press **F8** after a turn to save its text and scene locally. Open the resulting `user://gamecue-*.local.json` file in the editor’s **GameCue Studio** panel. It contains player text. Review before sharing.
+
+一句话处理完后，按 **F8** 在本机保存输入原文和场景。打开 Godot 编辑器底部的 **GameCue Studio** 面板，载入 `user://gamecue-*.local.json`。文件包含玩家原话，请先检查再分享。
 
 **Rain House** · Press F5. Ask for an umbrella, choose red and lock the case before confirmation. Click Aisle while Mei heads to the door. Swap layout to try new object IDs without training. Select Ferry to try the earlier scene. The plain project includes no model weights.
 

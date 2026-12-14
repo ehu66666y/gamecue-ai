@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PREFIX = "addons/gamecue_ai/"
 SCENE = "examples/first_scene/first_scene.tscn"
 SCRIPTS = (
-    "actor_journal", "affordances", "approach", "behavior_heads", "bundle", "client", "control_access",
+    "adaptive", "adaptive_review", "studio", "studio_plugin", "actor_journal", "affordances", "approach", "behavior_heads", "bundle", "client", "control_access",
     "control_checks", "crowd", "cuepack", "cuepack_schema", "frame_policy", "interaction", "local_reader",
     "micro_motion", "motion_clips", "motion_timeline", "nav_approach_3d", "plugin", "requests", "rules",
     "side_dialogue", "smart_object", "spatial_choice", "specialists",
@@ -40,7 +40,7 @@ def sources():
     files[PREFIX + "icon.svg"] = _read(ROOT / "docs/brand/gamecue.svg")
     config = ConfigParser(interpolation=None)
     config.read_string(files[PREFIX + "plugin.cfg"].decode("utf8"))
-    if config.get("plugin", "script", fallback="").strip('"') != "plugin.gd":
+    if config.get("plugin", "script", fallback="").strip('"') != "studio_plugin.gd":
         raise ValueError("Missing GameCue editor plugin entry point.")
     for name, data in files.items():
         if name.endswith((".gd", ".tscn")):
