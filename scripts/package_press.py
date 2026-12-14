@@ -31,12 +31,28 @@ def package():
     for lang in ("en", "zh"):
         sizes.update({BRAND + f"cover-{lang}.jpg": (1280, 640), BRAND + f"store-{lang}.jpg": (1280, 720),
                       BRAND + f"first-{lang}.png": (1280, 720), BRAND + f"habit-{lang}.png": (1000, 600)})
+        sizes[BRAND + f"shelter-{lang}.png"] = (1280, 720)
+        for topic in ("commands", "context", "batches"):
+            files.add(f"benchmarks/digest08/{topic}-{lang}.svg")
         files.update({ART + f"110-{kind}-{lang}.svg" for kind in ("misses", "paired")})
     output = ROOT / "dist" / VERSION / f"GameCueAI-Press-{VERSION}.zip"
     output.parent.mkdir(exist_ok=True, parents=True)
     intro = f"""# GameCue AI {VERSION} · Press kit / 媒体资料
 
 [Media and captions / 素材与图注](docs/brand/README.md) · [Credits / 署名](AUTHORS.md)
+
+[Rain Shelter](docs/brand/shelter-en.png) is a deliberately small teaching scene about a character’s changing view.
+The 0.8 charts cover [first answers](benchmarks/digest08/commands-en.svg),
+[model choices](benchmarks/digest08/context-en.svg) and [frame cost](benchmarks/digest08/batches-en.svg).
+The tests use synthetic prompts or scripted inputs. Get raw data and offline verification in
+[Edge Study](https://github.com/ehu66666y/gamecue-ai/releases/download/v{VERSION}/GameCueAI-Edge-Study-{VERSION}.zip).
+These exercises cannot establish accuracy in another game or on physical equipment.
+
+[雨亭](docs/brand/shelter-zh.png)是为讲解角色视野变化而刻意简化的教学场景。
+0.8 的图表分别展示[首次判断](benchmarks/digest08/commands-zh.svg)、
+[模型与场景对照](benchmarks/digest08/context-zh.svg)及[帧开销](benchmarks/digest08/batches-zh.svg)。
+这些实测使用合成句或脚本输入，不能代表其他游戏或真实设备的准确率。
+另可下载[原始数据与离线复算工具](https://github.com/ehu66666y/gamecue-ai/releases/download/v{VERSION}/GameCueAI-Edge-Study-{VERSION}.zip)。
 
 The [Godot submission record](docs/LAUNCH.md) documents **0.6.1** at submission time.
 Its download link points to the 0.6.1 add-on. The record makes no claim about

@@ -3,7 +3,9 @@ extends Node
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
 	var scene := "addons/gamecue_ai/examples/first_scene/first_scene"
-	if "--habits" in args:
+	if "--shelter" in args:
+		scene = "demo/lookout"
+	elif "--habits" in args:
 		scene = "habits/habits"
 	elif "--crowd" in args:
 		scene = "demo/crowd"

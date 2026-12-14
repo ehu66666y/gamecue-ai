@@ -80,6 +80,17 @@ def build(args):
             raise ValueError("Review the service-worker hooks in this template")
         engine = "// LSM: skip PWA checks on file URLs. See Godot-LICENSE.txt.\n" + engine.replace(
             probe, '(location.protocol!=="file:"&&"serviceWorker"in navigator)')
+        # WebAudio worklets normally live next to the server's loader. A file URL
+        # has no server and browsers give this page an opaque origin.
+        # Keep the two pinned scripts byte-identical in embedded data URLs.
+        for suffix in ("audio.worklet.js", "audio.position.worklet.js"):
+            location = "return `${loadPath}." + suffix + "`;"
+            if engine.count(location) != 1:
+                raise ValueError("Check how this Godot release locates " + suffix)
+            data = b64encode(template.read("godot." + suffix)).decode("ascii")
+            local = "return 'data:text/javascript;base64," + data + "';"
+            engine = engine.replace(location, local)
+        engine = "// LSM: load the original WebAudio processors from embedded data URLs.\n" + engine
         wasm = template.read("godot.wasm")
     font = verified(args.font, FONT_HASH)
     notices = {"LICENSE": ROOT / "LICENSE", "NOTICE": ROOT / "NOTICE",
@@ -102,7 +113,14 @@ def build(args):
         for name, data in (("ICON", (ROOT / "docs/brand/gamecue.svg").read_bytes()),
                            ("PACK", pack.read_bytes()), ("WASM", wasm)):
             html = html.replace("@" + name + "@", b64encode(data).decode("ascii"))
-        html = html.replace("@ENGINE@", engine)
+        html = html.replace("@ENGINE@", engine).replace("\r\n", "\n").replace("\r", "\n")
+        # Only our two pinned inline blocks should execute. Hash their exact
+        # HTML-parser text, including the leading and trailing line breaks.
+        blocks = re.findall(r"<script>(.*?)</script>", html, flags=re.S)
+        if len(blocks) != 2 or html.count("@SCRIPTS@") != 1:
+            raise ValueError("Unexpected launcher scripts")
+        hashes = [b64encode(hashlib.sha256(block.encode()).digest()).decode("ascii") for block in blocks]
+        html = html.replace("@SCRIPTS@", " ".join(f"'sha256-{digest}'" for digest in hashes))
         out = Path(tmp) / "play.zip"
         with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
             archive.writestr("index.html", html.encode())

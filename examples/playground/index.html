@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; worker-src blob:; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src @SCRIPTS@ 'wasm-unsafe-eval' data:; script-src-attr 'none'; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>GameCue AI · Offline playground</title>
 <link rel="icon" href="data:image/svg+xml;base64,@ICON@">
 <style>
@@ -13,6 +13,8 @@ header,nav,footer,section{display:flex;align-items:center;gap:12px}
 header,footer{justify-content:space-between;flex-wrap:wrap;padding:16px 0}
 header{min-height:70px}img{height:42px}b{font-size:21px;letter-spacing:-.5px}
 nav{flex-wrap:wrap;gap:4px}
+nav a{white-space:nowrap}
+nav a:focus-visible{outline:2px solid #f3c477;outline-offset:2px}
 a{padding:7px 12px;color:#f3e9cd;text-decoration:none;border-radius:4px;font-weight:500}
 a:hover,a:focus-visible{background:#28504c}
 a[aria-current]{background:#f3c477;color:#182f2b}
@@ -35,6 +37,7 @@ small{letter-spacing:1px;color:#edbe83}
 "use strict";
 const labels = [
  ["first","Morning Rain","渡口晨雨","Ask for an umbrella, ask about breakfast, then choose the nearer one.","先借伞，插一句早餐，再选离同伴近的那把。"],
+ ["shelter","Rain Shelter","雨亭","W to lift the blind, P to preview, C to confirm. Interrupt with Esc before the umbrella opens.","W 掀帘，P 预览，C 确认。开伞前按 Esc 中断。"],
  ["habits","Character habits","角色习惯","Compare the same cue with free hands and busy hands.","同样的求助信号，比较角色空着手和腾不出手时的反应。"],
  ["cabin","Rain House","雨屋","Switch the layout and repeat a request. This build uses local rules and authored replies.","换个布局再问一次。这里使用本地规则和预写回答。"],
  ["crowd","Rain Market","雨市","Click to ring the bell. Press Space for rain. Right-click to interrupt.","点击摇铃，空格降雨，右键打断行人。"]
@@ -42,10 +45,13 @@ const labels = [
 const parts=location.hash.slice(1).split("/");
 const zh=parts[0]==="zh" || (parts[0]!=="en" && navigator.language.startsWith("zh"));
 const row=labels.find(x=>x[0]===parts[1])||labels[0];
-const lang=zh?"zh":"en", scene=row[0], wide=scene==="first";
+const lang=zh?"zh":"en", scene=row[0], wide=scene==="first" || scene==="shelter";
 document.documentElement.lang=zh?"zh-CN":"en";
 document.querySelector("footer span").textContent=(zh?"教学示例 · ":"Teaching example · ")+row[zh?4:3];
 const canvas=document.querySelector("canvas"), statusLine=document.querySelector("output");
+canvas.setAttribute("aria-label",row[zh?2:1]);
+document.querySelector("nav").setAttribute("aria-label",zh?"教学场景和语言":"Examples and language");
+document.title=row[zh?2:1]+" · GameCue AI";
 if(!wide){canvas.width=1000;canvas.height=600;}
 document.querySelector("main").style.setProperty("--ratio",String(canvas.width/canvas.height));
 for(const [id,en,cn] of labels){
@@ -73,7 +79,7 @@ async function start(){
   return new Response(data,{headers:{"Content-Type":file.endsWith(".wasm")?"application/wasm":"application/octet-stream","Content-Length":String(data.length)}});
  };
  const game=new Engine({canvas,executable:"gamecue",mainPack:"gamecue.pck",canvasResizePolicy:0,
-   persistentPaths:[],args:["--audio-driver","Dummy","--","--"+lang,"--"+scene]});
+   persistentPaths:[],args:["--","--"+lang,"--"+scene]});
  await game.startGame();
  statusLine.textContent="";
  canvas.focus();
