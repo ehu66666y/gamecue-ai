@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="438" viewBox="0 0 1080 438" role="img" aria-labelledby="t d" font-family="Segoe UI,Arial,Microsoft YaHei,sans-serif">
+<title id="t">同样留下六件物品，结果为什么差这么多？</title><desc id="d">左图为 256 句中答对的数量，右图为 Godot 首答 P95。宿主在读句前已知当前工具。</desc>
+<rect width="1080" height="438" fill="#fcfbf7"/>
+<text x="32" y="34" fill="#087568" text-anchor="start" font-size="15" font-weight="700">GAMECUE AI    /    GODOT 4.8    /    J</text>
+<text x="1046" y="34" fill="#46616a" text-anchor="end" font-size="15" font-weight="400">已公开的 256 句</text>
+<text x="30" y="81" fill="#192d39" text-anchor="start" font-size="31" font-weight="700">同样留下六件物品，结果为什么差这么多？</text>
+<text x="32" y="119" fill="#46616a" text-anchor="start" font-size="16" font-weight="600">输入物品</text>
+<text x="280" y="119" fill="#46616a" text-anchor="start" font-size="16" font-weight="600">全对句数  /  256</text>
+<text x="689" y="119" fill="#46616a" text-anchor="start" font-size="16" font-weight="600">读句 P95  /  毫秒</text>
+<text x="32" y="161" fill="#46616a" text-anchor="start" font-size="19" font-weight="600">原始六件</text>
+<rect x="280" y="147" width="268.00" height="15" fill="#e1e8e4"/>
+<rect x="280" y="147" width="243.92" height="15" fill="#46616a"/>
+<text x="630" y="161" fill="#46616a" text-anchor="end" font-size="19" font-weight="600">233</text>
+<rect x="689" y="147" width="268.00" height="15" fill="#e1e8e4"/>
+<rect x="689" y="147" width="46.95" height="15" fill="#46616a"/>
+<text x="1039" y="161" fill="#46616a" text-anchor="end" font-size="19" font-weight="600">0.876</text>
+<text x="32" y="211" fill="#46616a" text-anchor="start" font-size="19" font-weight="600">完整 128 件</text>
+<rect x="280" y="197" width="268.00" height="15" fill="#e1e8e4"/>
+<rect x="280" y="197" width="243.92" height="15" fill="#46616a"/>
+<text x="630" y="211" fill="#46616a" text-anchor="end" font-size="19" font-weight="600">233</text>
+<rect x="689" y="197" width="268.00" height="15" fill="#e1e8e4"/>
+<rect x="689" y="197" width="238.09" height="15" fill="#46616a"/>
+<text x="1039" y="211" fill="#46616a" text-anchor="end" font-size="19" font-weight="600">4.442</text>
+<text x="32" y="261" fill="#ad4428" text-anchor="start" font-size="19" font-weight="600">只取前六件</text>
+<rect x="280" y="247" width="268.00" height="15" fill="#e1e8e4"/>
+<rect x="280" y="247" width="114.11" height="15" fill="#ad4428"/>
+<text x="630" y="261" fill="#ad4428" text-anchor="end" font-size="19" font-weight="600">109</text>
+<rect x="689" y="247" width="268.00" height="15" fill="#e1e8e4"/>
+<rect x="689" y="247" width="25.46" height="15" fill="#ad4428"/>
+<text x="1039" y="261" fill="#ad4428" text-anchor="end" font-size="19" font-weight="600">0.475</text>
+<text x="32" y="311" fill="#087568" text-anchor="start" font-size="19" font-weight="600">按当前工具保留六件</text>
+<rect x="280" y="297" width="268.00" height="15" fill="#e1e8e4"/>
+<rect x="280" y="297" width="243.92" height="15" fill="#087568"/>
+<text x="630" y="311" fill="#087568" text-anchor="end" font-size="19" font-weight="600">233</text>
+<rect x="689" y="297" width="268.00" height="15" fill="#e1e8e4"/>
+<rect x="689" y="297" width="44.65" height="15" fill="#087568"/>
+<text x="1039" y="311" fill="#087568" text-anchor="end" font-size="19" font-weight="600">0.833</text>
+<path d="M32 342H1044" stroke="#cbd7d3"/>
+<text x="32" y="375" fill="#192d39" text-anchor="start" font-size="17" font-weight="400">扩展组各有 4,096 个公开名词。新增的 122 件物品属于另一种工具。</text>
+<text x="32" y="405" fill="#46616a" text-anchor="start" font-size="16" font-weight="400">每种条件各测一次，计时不含准备、宿主筛选、渲染和外部推理。</text>
+</svg>

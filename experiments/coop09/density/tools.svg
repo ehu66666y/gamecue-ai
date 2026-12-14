@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="438" viewBox="0 0 1080 438" role="img" aria-labelledby="t d" font-family="Segoe UI,Arial,Microsoft YaHei,sans-serif">
+<title id="t">Which six objects should the reader see?</title><desc id="d">Exact answers and Godot Ask time at P95. The host knows the active tool before the prompt.</desc>
+<rect width="1080" height="438" fill="#fcfbf7"/>
+<text x="32" y="34" fill="#087568" text-anchor="start" font-size="15" font-weight="700">GAMECUE AI    /    GODOT 4.8    /    J</text>
+<text x="1046" y="34" fill="#46616a" text-anchor="end" font-size="15" font-weight="400">256 previously disclosed prompts</text>
+<text x="30" y="81" fill="#192d39" text-anchor="start" font-size="31" font-weight="700">Which six objects should the reader see?</text>
+<text x="32" y="119" fill="#46616a" text-anchor="start" font-size="16" font-weight="600">Visible items</text>
+<text x="280" y="119" fill="#46616a" text-anchor="start" font-size="16" font-weight="600">Exact answer  /  256</text>
+<text x="689" y="119" fill="#46616a" text-anchor="start" font-size="16" font-weight="600">Ask P95  /  ms</text>
+<text x="32" y="161" fill="#46616a" text-anchor="start" font-size="19" font-weight="600">Original six</text>
+<rect x="280" y="147" width="268.00" height="15" fill="#e1e8e4"/>
+<rect x="280" y="147" width="243.92" height="15" fill="#46616a"/>
+<text x="630" y="161" fill="#46616a" text-anchor="end" font-size="19" font-weight="600">233</text>
+<rect x="689" y="147" width="268.00" height="15" fill="#e1e8e4"/>
+<rect x="689" y="147" width="46.95" height="15" fill="#46616a"/>
+<text x="1039" y="161" fill="#46616a" text-anchor="end" font-size="19" font-weight="600">0.876</text>
+<text x="32" y="211" fill="#46616a" text-anchor="start" font-size="19" font-weight="600">All 128</text>
+<rect x="280" y="197" width="268.00" height="15" fill="#e1e8e4"/>
+<rect x="280" y="197" width="243.92" height="15" fill="#46616a"/>
+<text x="630" y="211" fill="#46616a" text-anchor="end" font-size="19" font-weight="600">233</text>
+<rect x="689" y="197" width="268.00" height="15" fill="#e1e8e4"/>
+<rect x="689" y="197" width="238.09" height="15" fill="#46616a"/>
+<text x="1039" y="211" fill="#46616a" text-anchor="end" font-size="19" font-weight="600">4.442</text>
+<text x="32" y="261" fill="#ad4428" text-anchor="start" font-size="19" font-weight="600">First six</text>
+<rect x="280" y="247" width="268.00" height="15" fill="#e1e8e4"/>
+<rect x="280" y="247" width="114.11" height="15" fill="#ad4428"/>
+<text x="630" y="261" fill="#ad4428" text-anchor="end" font-size="19" font-weight="600">109</text>
+<rect x="689" y="247" width="268.00" height="15" fill="#e1e8e4"/>
+<rect x="689" y="247" width="25.46" height="15" fill="#ad4428"/>
+<text x="1039" y="261" fill="#ad4428" text-anchor="end" font-size="19" font-weight="600">0.475</text>
+<text x="32" y="311" fill="#087568" text-anchor="start" font-size="19" font-weight="600">Six for this tool</text>
+<rect x="280" y="297" width="268.00" height="15" fill="#e1e8e4"/>
+<rect x="280" y="297" width="243.92" height="15" fill="#087568"/>
+<text x="630" y="311" fill="#087568" text-anchor="end" font-size="19" font-weight="600">233</text>
+<rect x="689" y="297" width="268.00" height="15" fill="#e1e8e4"/>
+<rect x="689" y="297" width="44.65" height="15" fill="#087568"/>
+<text x="1039" y="311" fill="#087568" text-anchor="end" font-size="19" font-weight="600">0.833</text>
+<path d="M32 342H1044" stroke="#cbd7d3"/>
+<text x="32" y="375" fill="#192d39" text-anchor="start" font-size="17" font-weight="400">Expanded views use 4,096 public nouns. Only the active tool can use the original six objects.</text>
+<text x="32" y="405" fill="#46616a" text-anchor="start" font-size="16" font-weight="400">One run per condition. Timing excludes preparation, host filtering, rendering and external inference.</text>
+</svg>

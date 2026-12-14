@@ -62,8 +62,8 @@ def digest(rows):
     return sha256(encode(rows)).hexdigest()
 
 
-def acquire(data, args):
-    raw = {"protocol":sha256((HERE/"PROTOCOL.md").read_bytes()).hexdigest(), "hosts":{}}
+def acquire(data, args, arms=ARMS, protocol="PROTOCOL.md"):
+    raw = {"protocol":sha256((HERE/protocol).read_bytes()).hexdigest(), "hosts":{}}
     model, _ = build.capsule([build.ROOT/"benchmarks"/p for p in build.CORPORA])
     check(sha256(model).hexdigest()==read(capture.LOCK)["modelDigest"], "refit failed")
     files = build.assemble(model)
@@ -79,9 +79,9 @@ def acquire(data, args):
         probe = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(probe)
         for host in startup.HOSTS:
-            baseline = startup.reference(host)
+            baseline = startup.reference(host)[:len(data['base']['turns'])]
             runs = raw["hosts"][host] = {}
-            for arm in ARMS:
+            for arm in arms:
                 inputs = data[arm]
                 clean, _ = probe.dataset({"worlds":inputs["worlds"],"cases":inputs["turns"]})
                 check({**clean,"prewarm":True}==inputs, "unexpected input rewrite")
@@ -98,10 +98,10 @@ def acquire(data, args):
 
 def restore(host, run, inputs):
     check(run["inputs"]==digest(inputs) and run["host"]==host,"input or host mismatch")
-    rows = list(startup.reference(host))
+    rows = startup.reference(host)[:len(inputs['turns'])]
     last = 0
     for tick,row in run["patch"]:
-        check(last < tick <= 1792 and len(row)==6 and row!=rows[tick-1],"bad reference delta")
+        check(last < tick <= len(rows) and len(row)==6 and row!=rows[tick-1],"bad reference delta")
         last = tick
         rows[tick-1] = row
     check(digest(rows)==run["receipt"],"decision digest")
