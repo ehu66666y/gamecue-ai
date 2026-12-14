@@ -1,8 +1,9 @@
 {
-  "commit": "undefined",
+  "commit": "68f1cd4b7338a14556e5768cc778f8117ef0a108",
   "lock": "ca08a5a2fa2eeb8a1d02bee9d3bc0ca13f6c51a4dd1b86bfd9482608a51a60f6",
   "capture": "fc59e8148cab76ef7c98b486ddad6419d6229a3af2ec75b9fe6f9e23afabbcd0",
   "source": "ec232c481569ad9515f8e15ef1419f1e3f0a23f4136107619493d74860d20184",
   "candidate": "6d1a4f83398d41954428ab3c4410544a521dca09659c55b6f42516ec43c3025c",
-  "closedAt": "2026-12-14T20:43:30.056635+00:00"
+  "closedAt": "2026-12-14T20:43:30.056635+00:00",
+  "predictionCommit": "610a95f370dc1ce0a78cf11e84dc3864476c342d"
 }
