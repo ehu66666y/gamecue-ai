@@ -53,10 +53,35 @@ internal static class CommandReaderTests
                 throw new Exception("Ordered tie must ask again.");
     }
 
+    // A short alias shared with a vanished or untrusted row is not a substitute.
+    static void CheckAbsent(string label, string[] names, string[] present, string[] absent)
+    {
+        var lamp = Box("only", label, names, 1, "scan");
+        var room = new TurnContext("host", 1, new[] { lamp }, null, new Dictionary<string, float> { ["only"] = -1 });
+        foreach (var strict in new[] { false, true })
+        {
+            var reader = new LiveCommands(new InteractionSession(1), Verbs, strict);
+            foreach (string input in present)
+                if (!reader.Ask(input, room, 1).CanConfirm) throw new Exception("Lost a present referent " + input);
+            foreach (string input in absent)
+            {
+                var choice = reader.Ask(input, room, 2);
+                if (choice.CanConfirm || choice.Route == "preview")
+                    throw new Exception("Substituted after disappearance " + input);
+            }
+        }
+    }
+
     public static void Run()
     {
         var language = new CommandLanguage(Verbs, new[] { "Nori", "诺里" });
         CheckOrder(language);
+        CheckAbsent("Green lamp at desk", new[] { "lamp", "clover" },
+            new[] { "scan green lamp", "scan the green lamp at desk", "scan clover", "scan the lamp" },
+            new[] { "scan the blue lamp", "scan the lamp at gate", "scan the green lamp behind desk", "scan the left blue lamp", "scan the lamp or poppy", "scan poppy or clover", "scan the lamp in darkness", "scan the lamp, no, poppy" });
+        CheckAbsent("仓库绿色台灯", new[] { "台灯", "三叶草" },
+            new[] { "扫描绿色台灯", "检查仓库的绿色台灯", "检查台灯", "检查三叶草" },
+            new[] { "检查银色台灯", "检查仓库的黄色台灯", "检查码头绿色台灯", "检查左边的蓝色台灯", "扫描三叶草或向日葵", "扫描向日葵或者三叶草", "扫描三叶草，不对，换成向日葵" });
         var items = new[]
         {
             Box("a", "Mint box", new[] { "mint", "薄荷箱", "box", "箱子" }, 1, "scan"),

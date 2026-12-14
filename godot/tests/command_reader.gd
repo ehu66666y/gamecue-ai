@@ -47,6 +47,27 @@ func _check_order(reader: RefCounted) -> int:
 	return failures
 
 
+func _check_absent(label: String, names: Array, present: Array, absent: Array) -> int:
+	var frame := {"actor": "host", "revision": 1, "items": [
+		{"id": "only", "generation": 1, "label": label, "names": names, "tags": [], "verbs": ["scan"],
+			"distance": 1, "alignment": 0, "horizontal": -1}]}
+	var errors := 0
+	for strict in [true, false]:
+		var stream := Live.new()
+		if not stream.configure(Verbs, [], 300, null, strict):
+			return 1
+		for text: String in present:
+			if not stream.ask(text, frame, 1).can_confirm:
+				push_error("Lost a present referent " + text)
+				errors += 1
+		for text: String in absent:
+			var proposal := stream.ask(text, frame, 2)
+			if proposal.can_confirm or proposal.route == "preview":
+				push_error("Substituted after disappearance " + text)
+				errors += 1
+	return errors
+
+
 func _init() -> void:
 	var reader := Reader.new()
 	var frame := {"actor": "host", "revision": 1, "items": [
@@ -60,6 +81,12 @@ func _init() -> void:
 		quit(1)
 		return
 	failures += _check_order(reader)
+	failures += _check_absent("Green lamp at desk", ["lamp","clover"],
+			["scan green lamp","scan the green lamp at desk","scan clover","scan the lamp"],
+			["scan the blue lamp","scan the lamp at gate","scan the green lamp behind desk","scan the left blue lamp","scan the lamp or poppy","scan poppy or clover","scan the lamp in darkness","scan the lamp, no, poppy"])
+	failures += _check_absent("仓库绿色台灯", ["台灯","三叶草"],
+			["扫描绿色台灯","检查仓库的绿色台灯","检查台灯","检查三叶草"],
+			["检查银色台灯","检查仓库的黄色台灯","检查码头绿色台灯","检查左边的蓝色台灯","扫描三叶草或向日葵","扫描向日葵或者三叶草","扫描三叶草，不对，换成向日葵"])
 	for order in 2:
 		var strict := Live.new()
 		if not strict.configure(Verbs, ["Nori", "诺里"], 300, null, true):

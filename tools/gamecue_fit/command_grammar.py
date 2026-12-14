@@ -859,6 +859,10 @@ PATTERNS.update({
         r"|[,!.…;](?:这次|现在|先|那就|还是|就|已经){0,3}(?:不用|不必|无需)(?:再|你|麻烦|帮[我忙]?|给我){0,3}"
         r"(?:#V#|[一-龥]{1,3})了[啊吧啦哈]?[.!…]*$"
     ),
+    "new_object": (
+        r"\A(?:#A#[, ]*)?(?:please )?#V# (?:[a-z][a-z'-]{0,19} ){0,3}[a-z][a-z'-]{0,19}"
+        r"[,;.!] *(?:no|i mean|sorry|i meant|make it)[,;.!] *(?:the |that |this )?#N#(?: please)?[.!… ]*\Z"
+    ),
     "choice_question": (
         r"#N#(?:好呢?|[呀啊嘛吗])?还是(?:要|选|用|那个|这个|#V#){0,2}#N#(?:好呢?|来着|[呢吗呀啊嘛]|更[好合]|合适|\?)"
         r"|\b(?:which (?:one )?(?:was|is) it|(?:was|is) it|do (?:we|i) want|should (?:we|i) (?:use|choose|pick))\b.{0,36}#N#.{0,16}\bor\b.{0,16}#N#"
@@ -1003,7 +1007,49 @@ PATTERNS.update({
 })
 
 
-def veto(has_verb, many_items, offer, hit):
+# A spoken repair can mention a known rejected item but name an unavailable
+# replacement. Do not recycle the rejected slot, or turn a directional phrase
+# attached to an unknown noun into an unrestricted spatial search.
+PATTERNS.update({
+    "unbound_repair": (
+        r"#N#[^#N#]{0,64}(?:\b(?:i (?:actually |really )?(?:meant|mean)(?= [a-z])|make (?:that|it)|i'd rather|"
+        r"replace (?:that|it) with|rather than|scratch that[, ]+|(?:actually|no|sorry|my mistake)[, ]+"
+        r"(?:it'?s |the |i |that |let's |wrong |my |wait |on |[a-z]{2,}(?=[.?!]|\Z))|"
+        r"change (?:that |it )?to|switch (?:to|it to)|instead (?:of|try)|on second thought|"
+        r"(?:o+ps|whoops|uh|no)[, ]+(?:wrong|my bad|wait|i need))\b|"
+        r"[,;.?!…—]+ *(?:欸|诶|哎|哦|噢|呃|我|啊|呀|哎呀|抱歉|对不起|嗯|等等|等下|把名字){0,4}"
+        r"(?:(?:弄|看|说|选|听|记|认|写|喊|搞|报|念|打|按|点|读)(?:错|岔|反|混|串)|"
+        r"(?:不好意思|抱歉|对不起)[,!.… ]+(?:是|我想|应该|要)|改[成为]|换[成为]|嘴瓢|不[不对是]?[,!.… ]+[一-龥#V#])|"
+        r"不[是对][,!.… ]*(?:#V#的?|应该)?是|(?:不对|不是|说反了|换成|改[为成]|搞错了)[,!.… ]*(?:我)?(?:要|是|换|选|该|应该|还|再))"
+        r"[^#N#]{1,68}\Z"
+        r"|#N#[^#N#]{0,42}(?:不[是对]|[, ]no[, ])[^#N#]{0,14}是[^#N#,.!?…;]{1,16}(?=[.!?,…;]|\Z)[^#N#]{0,42}\Z"
+        r"|#N#[^#N#]{0,48}(?:不对|说[错反]了|换成|改[为成]|错了)[^#N#]{1,28}[,.;!… ]*#N#(?:还|留|先|不|给|刚|就)"
+    ),
+    "unbound_clause": (
+        r"#N#[^#N#]{0,48}[,.;!?…—]+ *(?:please |can you |could you |you )?#V# "
+        r"(?:the|that|this|a|my) (?![^#N#.!?;,]{1,28} (?:of|on|for) (?:it|that)\b|one(?: |$)|same(?: |$)|other(?: |$))[^#N#,.!?; ]{2,32}[^#N#]*\Z"
+        r"|#N#[^#N#]{0,30}[,.;!?…—]+ *(?:请|麻烦|你|再|先|帮忙|帮我|替我|现在|还是|那就|就){0,4}#V#"
+        r"(?!一下|一点|一次|下|一遍|一回|一个|看看|交给|让我|完|它|那[只个]|这[只个]|给我|我看|了|吧|哈|呗|呀|啊|吗|出来|就|好)[一-龥]{2,20}[^#N#]*\Z"
+        r"|#N#(?:我来|让它|给我|留着|留下|先留|不用|算了|归我|别管)[^#N#]{0,40}[,;.!?…—]+[^#N#]{0,8}#V#[^#N#,.!?;]{1,20}[^#N#]*\Z"
+        r"|#N#[^#N#]{0,16}[,;.!?…—]+[^#N#]{0,35}#V#[^#N#,.!?;]{1,16}[,;.!?…—]+#N#(?:让它|留着|先留|我来|别|不用)"
+    ),
+    "unknown_anchor": (
+        r"\b(?:the|that|this|a|an|my|our|your) "
+        r"(?!(?:one|ones|thing|item|object|target|option|choice|side|end|other|same|hand|only|next|front|back|middle|very|"
+        r"left|right|far|near|closest|f[au]rthest|nearest|first|second|third|last|top|bottom|screen|way|lot|two|rest|"
+        r"farther|further|little|bit|view|position|place|direction|camera|reticle|crosshair|crosshairs|point|pair|row)\b)"
+        r"[a-z][a-z'-]{1,25}\b[^#N##V#.,!?;]{0,58}(?:\bto (?:my|your|the) (?:left|right)\b|"
+        r"\b(?:on|at) (?:my|your) end\b|\bup close\b|\bover (?:there|here)\b|\bon (?:the|your|my) (?:left|right)\b)"
+    ),
+})
+
+
+def veto(has_verb, has_item, many_items, offer, hit):
+    if not many_items:
+        if has_verb and not has_item and hit("unknown_anchor") and not hit("new_choice"):
+            return "clarify:unresolved_reference"
+        if (hit("unbound_repair") or hit("unbound_clause")) and not hit("final_stop"):
+            return "clarify:unresolved_reference"
     if hit("reported_request") or hit("independent_switch"):
         return ""
     if has_verb and not hit("polite_when"):
@@ -1032,7 +1078,7 @@ def emit_turn(cs):
         {
             var pick = Joined(text, gate, hasVerb, hasItem, manyVerbs, manyItems, offer);
             if (pick.Contains(":")) return pick;
-            var refusal = Veto(text, gate, hasVerb, manyItems, offer);
+            var refusal = Veto(text, gate, hasVerb, hasItem, manyItems, offer);
             return refusal.Length == 0 ? pick : refusal;
         }
 
@@ -1094,7 +1140,7 @@ static func _policy(text: String, gate: PackedByteArray, has_verb: bool, has_ite
 \tvar pick := _joined(text, gate, has_verb, has_item, many_verbs, many_items, offer)
 \tif ":" in pick:
 \t\treturn pick
-\tvar refusal := _veto(text, gate, has_verb, many_items, offer)
+\tvar refusal := _veto(text, gate, has_verb, has_item, many_items, offer)
 \treturn pick if refusal.is_empty() else refusal
 
 
@@ -1210,6 +1256,9 @@ def policy(has_verb, has_item, many_verbs, many_items, offer, hit):
     if hit("withdraw_turn"):
         return "cancel:withdrawn"
     if not hit("recorded") and not hit("framed") and not hit("speech_source"):
+        if (has_item and has_verb and not multi and hit("new_object") and not hit("report") and
+                not hit("quoted_event") and not hit("real_stop") and not hit("no_authority")):
+            return "last"
         if (hit("retract_request") and not hit("quoted_event") and not hit("remote_clause")
                 and not hit("inquiry") and not hit("new_choice")):
             return "cancel:withdrawn"
@@ -1569,6 +1618,49 @@ def command_index(checks):
                                       "把#N##V#", "给我#V##N#", "#N#", "#V#")), command=True)
 
 
+# One visible short alias is not proof that all its modifiers match.
+# These bounded expressions remove request scaffolding, never object words.
+# They run only after the text policy and never promote a non-command.
+_SCOPE_WORDS = {
+    "Opening": (
+        r"\A(?:(?:(?:the|an?|my|our|this|that|your|just|please|only|both|now|then|first|next|again|either|"
+        r"one of|for me|i (?:mean|meant|want|choose|pick|prefer)|i(?:'ll| would|'d) (?:choose|pick|take|go (?:for|with))|"
+        r"(?:i (?:can|could) (?:barely |hardly )?see|(?:i )?lost sight of|all that's left is|(?:it(?:'s| has) )?got(?:ta| to) be)|"
+        r"give (?:it to|me)|give|try|take|off|do|on|make (?:it|that|mine)|let's (?:do|go with)|how about|i'd like|go (?:with|for)|"
+        r"change (?:(?:that|this|my|the) )?(?:(?:pick|choice|selection|one|it) )?to|switch (?:it )?to|"
+        r"it is|it's|actually|no|yes|to|on|at|of|with|would you|can you|could you)(?: +|\Z))|"
+        r"(?:一下子?|一遍|一次|下|拜托|麻烦你?|帮忙|帮我|替我|请你?|给我|来个?|想要?|就要?|我要|我选|想选|"
+        r"别给|不用给|直接给|还是给|能给|轮到|我是说|还是|用|拿|跟|把|将|给|先|再|只|选|换成?|是|去|也|去把|[一这那个][个件只张台棵辆把套种条对组位颗枚本]?|对着|用|要|的|我|你) *){1,12}"
+    ),
+    "Spatial": (
+        r"\A(?:(?:far |very |closest |farther |furthest |farthest |nearest )?(?:right|left)(?:most|[- ]hand)?|"
+        r"(?:nearest|closest|furthest|farthest)(?: to (?:me|you))?)(?: +|\Z)"
+        r"|\A(?:画面|屏幕|你|我|离[我你]|距离[我你]|在|靠|挨着?|旁边|正对着?|紧靠|贴近|准星|对着|镜头|跟前|面前|手|"
+        r"这边|那边|最近|最远|最|左|右|边|头|侧|面|近|远|里|的|那个|这个|那只|这只|那件|这个){1,12}"
+    ),
+    "AxisTail": r"\A(?:near(?:est)?|close(?:st)? to|beside|by|in front of|next to|on (?:the |your |my )?(?:left|right)) *(?:me|you)?\Z",
+    "Closing": r" +(?:please|for me|thanks?|right now|now|next|again|this time|first|if you can|if possible|would you|will you|then) *\Z",
+    "Locator": r"\A(?:(?:in|at|by|under|above|behind|beneath|beside|near|over|on|with|from|inside|outside|next to|below|of|within|between) +|(?:旁边|旁的|边上|里面|面的|上方|下方|背后|附近|前面|后面))",
+    "Unfinished": (
+        r"(?:\b(?:and|or(?! rather)|versus|vs)\b|或[者是]?|和|以及)[^#V##N#,.!?;]{0,42}#N#"
+        r"|#N#[^#V##N#,.!?;]{0,42}(?:\b(?:or(?! rather)|versus|vs)\b|或[者是]?)"
+        r"|#N#[,.;! …—]+(?:(?:no|sorry|i mean|i meant|make it|scratch that|actually)\b|不对|改成|换成|说错了|说反了)"
+        r"[^#N#.!?;]{1,36}\Z"
+    ),
+}
+
+
+def emit_scope_words(cs):
+    for name, raw in _SCOPE_WORDS.items():
+        literal = json.dumps(expand(raw), ensure_ascii=False)
+        for i in range(3):
+            literal = literal.replace(chr(0xe000 + i), "\\ue00" + str(i))
+        if cs:
+            yield "        static readonly Regex " + name + " = new Regex(" + literal + ", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40));"
+        else:
+            yield "static var _" + name.lower() + " := RegEx.create_from_string(" + literal + ")"
+
+
 def code(cs):
     indent = "            " if cs else "\t"
     if cs:
@@ -1621,6 +1713,8 @@ static func _hit(i: int, gate: PackedByteArray, text: String) -> bool:
             yield f"static func _{name}(text: String, gate: PackedByteArray) -> bool:"
             yield f"\treturn _hit({index}, gate, text)"
     yield from rank_reader(cs)
+    yield ""
+    yield from emit_scope_words(cs)
     for method in (policy, boundary, scoped, veto, axis):
         yield ""
         if not cs:
