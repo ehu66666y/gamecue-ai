@@ -1,0 +1,63 @@
+{
+  "worlds": [
+    {
+      "id": "pier",
+      "actor": "piper",
+      "addresses": ["Piper", "派克"],
+      "verbs": {
+        "inspect": ["inspect", "check", "检查"],
+        "mark": ["mark", "标记"]
+      },
+      "items": [
+        {
+          "id": "red", "label": "Red buoy", "names": ["buoy", "浮标", "红浮标"],
+          "verbs": ["inspect"], "distance": 1, "player_distance": 5,
+          "horizontal": -1, "alignment": 0
+        },
+        {
+          "id": "gold", "label": "Gold buoy", "names": ["buoy", "浮标", "金浮标"],
+          "verbs": ["inspect", "mark"], "distance": 4, "player_distance": 1,
+          "horizontal": 1, "alignment": 1
+        }
+      ]
+    },
+    {
+      "id": "garden",
+      "actor": "jo",
+      "verbs": {"water": ["water", "浇水"]},
+      "items": [
+        {
+          "id": "plum", "label": "Plum tree", "names": ["李树"],
+          "verbs": ["water"], "distance": 2, "player_distance": 1,
+          "horizontal": 0, "alignment": 1
+        }
+      ]
+    }
+  ],
+  "turns": [
+    {"id": "t01", "world": "pier", "text": "Piper, inspect the red buoy."},
+    {"id": "t02", "world": "pier", "text": "检查浮标。"},
+    {"id": "t03", "world": "pier", "text": "金浮标", "offeredVerb": "inspect"},
+    {"id": "t04", "world": "pier", "text": "Check the buoy closest to me."},
+    {"id": "t05", "world": "pier", "text": "请标记金浮标。"},
+    {"id": "t06", "world": "pier", "text": "Never mind.", "offeredVerb": "inspect"},
+    {"id": "t07", "world": "pier", "text": "Who marked the gold buoy?"},
+    {"id": "t08", "world": "garden", "text": "Water the plum tree."},
+    {"id": "t09", "world": "garden", "text": "李树", "offeredVerb": "water"},
+    {"id": "t10", "world": "garden", "text": "取消。"},
+    {"id": "t11", "world": "garden", "text": "李树开花了吗？"}
+  ],
+  "expected": {
+    "t01": "inspect/red",
+    "t02": "clarify",
+    "t03": "inspect/gold",
+    "t04": "inspect/gold",
+    "t05": "mark/gold",
+    "t06": "cancel",
+    "t07": "none",
+    "t08": "water/plum",
+    "t09": "water/plum",
+    "t10": "cancel",
+    "t11": "none"
+  }
+}
