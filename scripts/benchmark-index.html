@@ -33,7 +33,26 @@ small {color:#405d59;line-height:1.45;display:block}
 <main>
 <header>
 <p>GAMECUE AI &nbsp; / &nbsp; 0.7.0 &nbsp; / &nbsp; 2026.12.14</p>
-<h1>Grounded · 改口后，旧指令还会执行吗？</h1>
+<h1>When a request changes · 改口后，旧指令还会执行吗？</h1>
+<p>Two paths, two questions. Can a small teaching scene track a change of mind? Can an application supply entirely different actions and objects? Compare policies within each panel of synthetic inputs. Timings cover the measured host code on a Windows PC. Neither series measures a large model's time to first token.<br>
+<span lang="zh">这里分开看两个问题。刻意简化的小屋能跟上玩家改口吗？换成开发者自己的动作和物品后，还能识别多少？请在同一组合成输入内比较策略。宿主判断耗时来自一台 Windows 电脑，没有测量大模型首字延迟。</span></p>
+<nav><a href="docs/summary-07-en.svg">Precision and recall</a><a href="docs/summary-07-zh.svg">精确率与召回率</a><a href="benchmarks/OVERLAP07.md">Text overlap audit / 补充查重</a></nav>
+<h2>Four new worlds · 换四组动作与物件</h2>
+<p>On panel C both hosts improved from 223 to 231 matches in 256 trials. Both caught 30 of 32 withdrawals and proposed an action on 2 of 112 non-action turns. Four scene-specific vocabularies were supplied before evaluation. The 95% target remains open.<br>
+<span lang="zh">两端都在 C 组的 256 题里从 223 条提高到 231 条。撤销认出 30/32，有 2/112 条无需动作的指令仍给出了动作建议。测试前提供了四个新场景的词表，结果未达到 95% 目标。</span></p>
+<figure><img src="docs/transfer-c.svg" alt="Transfer C. Nine fixes and one regression per host / C 组每端改对九条，退步一条"></figure>
+<nav aria-label="New game vocabularies / 跨游戏词表"><a href="benchmarks/results/2026-12-14-transfer-c/summary.json">C · launch / 发布版本</a><a href="docs/transfer-b.svg">B · figure / 图表</a><a href="benchmarks/results/2026-12-14-transfer-b/summary.json">B · data / 记录</a><a href="docs/transfer.svg">A · figure / 图表</a><a href="benchmarks/results/2026-12-14-transfer/summary.json">A · data / 记录</a></nav>
+<h2>Preview, walk, cancel · 预览、起步与撤销</h2>
+<p>Scene matched 292/320 in Godot and 290/320 in Unity Mono on H. Each produced three spurious previews and five wrong targets. On D both recognized 93/96 cancellations at each stage. In 272 staged interruptions per host, no superseded action took effect.<br>
+<span lang="zh">小屋的 Scene 策略在 H 组分别答对 292/320 和 290/320。每端有三次不该出现的预览，五次选错目标。D 组在预览和行走阶段都认出 93/96 条撤销。每端 272 次打断中，旧动作生效零次。</span></p>
+<figure><img src="docs/focus.svg" alt="H decisions and D interruptions / H 组判断与 D 组打断"></figure>
+<nav aria-label="Scene / 小屋"><a href="benchmarks/results/2026-12-14-focus/summary.json">H + D · data / 记录</a><a href="docs/revision.svg">G · figure / 图表</a><a href="benchmarks/results/2026-12-14-revision/summary.json">G · data / 记录</a><a href="docs/scene.svg">F · figure / 图表</a><a href="benchmarks/results/2026-12-14-scene/summary.json">F · data / 记录</a></nav>
+<h2>16,384 props · 物体多了，哪一步会慢？</h2>
+<p>Each host completed 2,880 scripted checks without an unauthorized effect. The final eight-actor P95 with 128 candidates per actor was 19.525 ms for Godot and 2.317 ms for Mono. These are sequential batches without rendering. This controlled vocabulary tests contention and timing, not natural speech accuracy.<br>
+<span lang="zh">每端 2,880 次预设检查都没有越权写入。最终版每个角色有 128 个候选时，八个角色串行处理一批的 P95 在 Godot 为 19.525 毫秒，在 Mono 为 2.317 毫秒，均未计渲染。固定词表用于检查并发争用与耗时，不能据此估算自然口语正确率。</span></p>
+<figure><img src="docs/scale-final.svg" alt="Timing for 8, 32 and 128 local candidates / 每个角色保留 8、32 与 128 个候选的开销"></figure>
+<nav aria-label="Scale / 规模"><a href="benchmarks/results/2026-12-14-scale-final/summary.json">Final / 最终复跑</a><a href="docs/scale.svg">First run / 首轮图表</a><a href="benchmarks/results/2026-12-14-scale/summary.json">First run / 首轮记录</a></nav>
+<h2>Earlier studies · 第五轮与更早的记录</h2>
 <p>Study five used 320 AI-written requests in English and Chinese. Offline, Grounded matched 213 in Godot and 210 in Unity’s Mono runtime. Each produced 11 wrong previews and executed zero unconfirmed actions. Both missed the 90% accuracy and zero wrong preview targets.<br>
 <span lang="zh">第五轮用 AI 编写的 320 条中英文请求做离线测试。Grounded 在 Godot 中答对 213 条，在 Unity 的 Mono 运行时中答对 210 条。两端各有 11 次错误预览，未经确认就执行的次数均为零。两端都没达到正确率 90% 和零错误预览的目标。</span></p>
 <figure><img src="docs/grounded.svg" alt="Fifth study, offline decisions and interruptions / 第五轮离线决策与打断测试"></figure>
@@ -185,7 +204,7 @@ small {color:#405d59;line-height:1.45;display:block}
 <a href="docs/INTERACTION-ROADMAP.md">0.4–0.6 roadmap / 三版路线</a></nav>
 </section>
 <section>
-<h2>0.3.0 archive · 上一版本</h2>
+<h2>0.3.0 archive · 旧版记录</h2>
 <p>Windows 11 x64 · AMD Ryzen 9 9950X3D2 · Godot 4.8 · llama.cpp b13171 · CPU × 4 threads</p>
 <p>One desktop, three offline builds. Each chart opens at full size. The CSV files include failed decisions.<br>
 <span lang="zh">同一台电脑，三档离线构建。点击图表可查看原图，原始记录保留了错误决策。</span></p>
@@ -220,15 +239,14 @@ small {color:#405d59;line-height:1.45;display:block}
 <p>Verify the charts offline from this folder using Python 3.11+ / <span lang="zh">在解压目录用 Python 3.11 或更新版本离线校验图表</span><br>
 <code>python benchmarks/holdout07e/build.py --check</code><br>
 <code>python benchmarks/holdout07e/audit/recompute.py</code><br>
+<code>python benchmarks/snapshot07.py --check</code><br>
+<code>python benchmarks/overlap07.py --check</code><br>
+<code>python benchmarks/focus07.py --check --archive 7fa33d3e1d1279b8a7bf0cd5884dc52676237fbb9346085bc6d1e1af1c6d5e9e</code><br>
+<code>python benchmarks/transfer_launch.py --check --archive bd183bd9026897069351452009e5d21c5c57cdf91fe6639d23e3c882ed1a974a</code><br>
+<code>python benchmarks/scale07.py --check --out benchmarks/results/2026-12-14-scale-final --archive 4036b0c881826dafe82de2f47481d06ff762741e25a5de626023216b9485470a</code><br>
 <code>python benchmarks/interrupt07/build.py --check</code><br>
-<code>python benchmarks/grounded07.py --check</code><br>
-<code>python benchmarks/unity07.py --check</code><br>
-<code>python benchmarks/interruptions07.py --check</code><br>
+<code>python benchmarks/replay07e.py --check</code><br>
 <code>python benchmarks/grounded_chart.py --check</code><br>
-<code>python benchmarks/scope07.py --check</code><br>
-<code>python benchmarks/cadence07.py --check</code><br>
-<code>python benchmarks/review_repeats.py --check</code><br>
-<code>python benchmarks/paired07.py --check</code><br>
 <code>python benchmarks/cabin.py --check</code><br>
 <code>python benchmarks/compare.py --check</code><br>
 <code>python benchmarks/render.py --check</code></p>

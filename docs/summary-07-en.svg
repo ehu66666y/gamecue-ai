@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 358" role="img" aria-labelledby="t d">
+<title id="t">Four new settings · 256 prompts in English and Chinese</title>
+<desc id="d">All requests 90.23%. Correct when proposed 97.73%. Requested actions found 89.58%. Withdrawals recognized 93.75%. Both runtimes agreed on these totals. Synthetic inputs. No action was executed in this test.</desc>
+<rect width="1130" height="358" fill="#f5f6ef"/>
+<g font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="30" y="44" fill="#143f42" text-anchor="start" font-weight="650" font-size="28">Four new settings</text>
+<text x="1100" y="42" fill="#476360" text-anchor="end" font-weight="450" font-size="20">256 prompts in English and Chinese</text>
+<path d="M30 64H1100" stroke="#9ab8b2"/>
+<text x="300" y="92" fill="#476360" text-anchor="middle" font-weight="550" font-size="15">0%</text>
+<text x="475" y="92" fill="#476360" text-anchor="middle" font-weight="550" font-size="15">50%</text>
+<text x="650" y="92" fill="#476360" text-anchor="middle" font-weight="550" font-size="15">100%</text>
+<text x="794" y="92" fill="#476360" text-anchor="end" font-weight="550" font-size="16">Correct / total</text>
+<text x="900" y="92" fill="#476360" text-anchor="end" font-weight="550" font-size="16">Rate</text>
+<text x="1100" y="92" fill="#476360" text-anchor="end" font-weight="550" font-size="16">95% Wilson interval</text>
+<text x="30" y="133" fill="#143f42" text-anchor="start" font-weight="600" font-size="19">All requests</text>
+<rect x="300" y="118" width="350.00" height="16" fill="#d4e1d8"/>
+<rect x="300" y="118" width="315.81" height="16" fill="#126654"/>
+<text x="794" y="133" fill="#143f42" text-anchor="end" font-weight="450" font-size="19">231 / 256</text>
+<text x="900" y="133" fill="#126654" text-anchor="end" font-weight="650" font-size="20">90.23%</text>
+<text x="1100" y="133" fill="#476360" text-anchor="end" font-weight="450" font-size="18">85.98–93.30%</text>
+<text x="30" y="181" fill="#143f42" text-anchor="start" font-weight="450" font-size="19">Correct when proposed</text>
+<rect x="300" y="166" width="350.00" height="16" fill="#d4e1d8"/>
+<rect x="300" y="166" width="342.06" height="16" fill="#307581"/>
+<text x="794" y="181" fill="#143f42" text-anchor="end" font-weight="450" font-size="19">129 / 132</text>
+<text x="900" y="181" fill="#307581" text-anchor="end" font-weight="650" font-size="20">97.73%</text>
+<text x="1100" y="181" fill="#476360" text-anchor="end" font-weight="450" font-size="18">93.53–99.22%</text>
+<text x="30" y="229" fill="#143f42" text-anchor="start" font-weight="450" font-size="19">Requested actions found</text>
+<rect x="300" y="214" width="350.00" height="16" fill="#d4e1d8"/>
+<rect x="300" y="214" width="313.53" height="16" fill="#307581"/>
+<text x="794" y="229" fill="#143f42" text-anchor="end" font-weight="450" font-size="19">129 / 144</text>
+<text x="900" y="229" fill="#307581" text-anchor="end" font-weight="650" font-size="20">89.58%</text>
+<text x="1100" y="229" fill="#476360" text-anchor="end" font-weight="450" font-size="18">83.52–93.59%</text>
+<text x="30" y="277" fill="#143f42" text-anchor="start" font-weight="450" font-size="19">Withdrawals recognized</text>
+<rect x="300" y="262" width="350.00" height="16" fill="#d4e1d8"/>
+<rect x="300" y="262" width="328.12" height="16" fill="#307581"/>
+<text x="794" y="277" fill="#143f42" text-anchor="end" font-weight="450" font-size="19">30 / 32</text>
+<text x="900" y="277" fill="#307581" text-anchor="end" font-weight="650" font-size="20">93.75%</text>
+<text x="1100" y="277" fill="#476360" text-anchor="end" font-weight="450" font-size="18">79.85–98.27%</text>
+<path d="M30 301H1100" stroke="#9ab8b2"/>
+<text x="30" y="335" fill="#476360" text-anchor="start" font-weight="400" font-size="18">Both runtimes agreed on these totals. Synthetic inputs. No action was executed in this test.</text>
+</g>
+</svg>
