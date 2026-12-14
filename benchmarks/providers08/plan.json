@@ -1,0 +1,23 @@
+{
+  "inputs": {
+    "benchmarks/providers08/DESIGN.md": "fd03346b9f37acdc43d46565543437b32d994c268b35a342714cac171d4f10c5",
+    "benchmarks/providers08/PROTOCOL.md": "0db0cc6d8db45a30277dba9108efc5f590f63406385fb42b66f8e53a65d34377",
+    "benchmarks/providers08/answers.jsonl": "ddb62b79066e647581ccdb9b402e20eff4dfa16f6d34aea396e974ef4cbe980e",
+    "benchmarks/providers08/capture.py": "479c52d40c22d4cc3979d89874257150bd7d992a62e99d2fd85ec7e49f072284",
+    "benchmarks/providers08/judge.jsonl": "fdd7e4ca89d887de81a15f01050e062adfb6e6cd5afaae4c0d55dc1324877f08",
+    "benchmarks/providers08/prompts.jsonl": "5dc7a8b8e2c2eace0cd29d1a5923b8ae6abd15a24015a1d573e8c5b32feb0c87",
+    "native/sources.json": "8622a6c35d804892586e0c5f55177e9bd816134afd98a056cb8cedd1764e6afe",
+    "src/LSM.GameAI.Review/ChatReviewModel.cs": "179dd57ed31197841418e85bec92c455757b36fe5e0a329a46572d99e5da3394",
+    "src/LSM.GameAI.Review/LSM.GameAI.Review.csproj": "97869f29b528696ccd9ddd832fa96d6abc760f53d05db3593331efe104200fc0",
+    "src/LSM.GameAI.Review/LocalGguf.cs": "2dd8e053d394a5d9ccca57b1b515afcd1fdc8a83c71f56ac24721471989286f3",
+    "src/LSM.GameAI.Review/Program.cs": "340a6d2ef9e04b5f77d75bc0a19de51a86d7d59b557f2bcf4c4525b898d45cae",
+    "src/LSM.GameAI.Review/ReviewBroker.cs": "d604711ba2c82fe309d6abe74515b7e9dfbfcf9bf2fbe6049015b27a2c56a9f9",
+    "src/LSM.GameAI.Review/ReviewPolicy.cs": "c365d17d89e867b40b56cafad4b713e7aa11852c79df247f2914cf9c35c6c5ee",
+    "src/LSM.GameAI.Review/ReviewServer.cs": "69ac4aa33dd2071e81d7dd57610e1f2d99663d49f2c7d7a3a847547309f4f358",
+    "src/LSM.GameAI.Review/ReviewSettings.cs": "449e790e8dd98d9076c51f7f5fa9e1982cfe2ab4ea64758b5242fcd591425c37",
+    "src/LSM.GameAI.Review/ReviewWire.cs": "916c6e002336c05f0b98ee841fde72bea70f9852dce131cb976547127a3eb065",
+    "src/LSM.GameAI.Review/reviewer.txt": "d07d8e9c2deecbe66735aff6631d8fcd8aeea6b20da45007c66097229a69d4ab",
+    "tests/GameAI.Review.Tests/published_host.py": "f30b4f2480a50777a08adc42232297d8d669a0378285c0f7303c73b492b7538d"
+  },
+  "schema": "providers08-v1"
+}
