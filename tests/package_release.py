@@ -43,18 +43,26 @@ class ReleaseTests(unittest.TestCase):
                 for name in package_fitted.FIRST_FILES:
                     key = package_fitted.FIRST_SCENE + name
                     self.assertEqual(archive.read(key), (ROOT / "godot" / key).read_bytes())
+                for script in ("refined", "turn_model"):
+                    key = f"addons/gamecue_ai/{script}.gd"
+                    self.assertEqual(archive.read(key), (ROOT / "godot" / key).read_bytes())
+                    uid = ROOT / "godot" / (key + ".uid")
+                    if uid.exists():
+                        self.assertEqual(archive.read(key + ".uid"), uid.read_bytes())
                 if kind == "Godot-demo":
                     self.assertIn(f'config/version="{VERSION}"'.encode(), archive.read("project.godot").splitlines())
                     self.assertIn(b"habits/habits.tscn", archive.read("README.md"))
                     for name in ("habits.gd", "habits.tscn", "harbour.gd"):
                         self.assertEqual(archive.read("habits/" + name), (ROOT / "examples/habits" / name).read_bytes())
                     for name in ("tests/adaptive.gd", "tests/adaptive_field.gd", "tests/studio.gd",
-                                 "demo/adaptive_session.gd"):
+                                 "tests/refinement.gd", "tests/refined_session.gd", "demo/adaptive_session.gd",
+                                 "demo/refined_session.gd", "data/turn_model.json"):
                         self.assertEqual(archive.read(name), (ROOT / "godot" / name).read_bytes(), name)
                 else:
                     self.assertNotIn("project.godot", archive.namelist())
                     self.assertFalse(any(n.startswith("habits/") for n in archive.namelist()))
                     self.assertFalse(any(n.startswith("tests/") for n in archive.namelist()))
+                    self.assertFalse(any(n.endswith(("turn_model.json", "refined_session.gd")) for n in archive.namelist()))
 
     def test_adaptive_kits(self):
         shared = {f"skills/gamecue-{skill}/SKILL.md" for skill in package.SKILLS}
@@ -67,13 +75,18 @@ class ReleaseTests(unittest.TestCase):
             "godot/demo/adaptive_session.gd", "godot/addons/gamecue_ai/adaptive.gd",
             "godot/addons/gamecue_ai/adaptive_review.gd", "godot/addons/gamecue_ai/studio.gd",
             "godot/addons/gamecue_ai/studio_plugin.gd",
+            "godot/demo/refined_session.gd", "godot/addons/gamecue_ai/refined.gd",
+            "godot/addons/gamecue_ai/turn_model.gd", "godot/data/turn_model.json",
+            "godot/tests/refined_session.gd", "godot/tests/refinement.gd",
+            "tools/gamecue_fit/turn_model.py", "tests/turn_model.py", "examples/turns/intent.csv",
+            "docs/TURN-MODEL.md", "docs/REFINEMENT.md",
         })
+        independent = package.adaptive_evidence_files() | package.refinement_evidence_files()
         for kind in ("Fit", "benchmarks"):
             with self.subTest(kind=kind), zipfile.ZipFile(asset(kind)) as archive:
-                expected = package.adaptive_evidence_files() if kind == "benchmarks" else set()
-                evidence = {name for name in archive.namelist() if name in {
-                    "benchmarks/adaptive.py", "benchmarks/adaptive_chart.py", "benchmarks/review07.py"}
-                            or name.startswith((package.ADAPTIVE_INPUTS, package.ADAPTIVE_RESULTS))}
+                expected = independent if kind == "benchmarks" else set()
+                evidence = {name for name in archive.namelist()
+                            if name in independent or name.startswith(package.EVALUATION_FOLDERS)}
                 self.assertEqual(evidence, expected)
                 for name in shared | expected:
                     self.assertEqual(archive.read(name), (ROOT / name).read_bytes(), name)

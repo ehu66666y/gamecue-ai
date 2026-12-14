@@ -31,6 +31,8 @@ renderer/rendering_method="gl_compatibility"
 
 # Exercise actual GUI hit testing, the plugin's receipt ledger and the host inventory.
 DRIVER = r'''extends SceneTree
+const Refined := preload("res://addons/gamecue_ai/refined.gd")
+const TurnModel := preload("res://addons/gamecue_ai/turn_model.gd")
 var scene
 var count := 0
 var failures := 0
@@ -69,6 +71,18 @@ func capture(suffix: String) -> void:
 
 func run() -> void:
     check(root.has_node("GameCueAI"), "autoload from editor activation")
+    check(not FileAccess.file_exists("res://data/turn_model.json"), "no demo model in the install")
+    var model := TurnModel.new()
+    check(model.predict("red").is_empty() and not model.load_profile(), "missing model is optional")
+    check(model.predict("red").is_empty(), "unloaded model stays silent")
+    var context := {"actor":"mei","revision":1,"choosing":true,"targets":[
+        {"id":"red","aliases":["red"],"actor_distance":2.0,"player_distance":6.0,"x":5},
+        {"id":"blue","aliases":["blue"],"actor_distance":6.0,"player_distance":2.0,"x":-4}]}
+    var planner := Refined.new()
+    var preview := planner.decide("red", context)
+    check(preview.decision=="propose" and preview.target=="red" and preview.requires_confirmation,
+        "authored choice remains a preview without a model")
+    check(planner.decide("取消", context).decision=="cancel", "cancel without a model")
     scene = load("res://addons/gamecue_ai/examples/first_scene/first_scene.tscn").instantiate()
     root.add_child(scene)
     await process_frame
@@ -132,7 +146,8 @@ class StoreTests(unittest.TestCase):
                 self.assertRegex(name, r"^addons/gamecue_ai/(?:[a-z_0-9]+\.gd(?:\.uid)?|"
                                        r"(?:README|LICENSE|NOTICE)\.md|plugin\.cfg|icon\.svg|"
                                        r"examples/first_scene/(?:first_scene\.tscn|(?:first_scene|ferry_art)\.gd(?:\.uid)?))$")
-            for name in ["studio_plugin.gd", "studio.gd", "adaptive.gd", "adaptive_review.gd", "plugin.gd", "client.gd", "plugin.cfg", "README.md", "LICENSE.md", "NOTICE.md"]:
+            for name in ["studio_plugin.gd", "studio.gd", "adaptive.gd", "adaptive_review.gd", "refined.gd",
+                         "turn_model.gd", "plugin.gd", "client.gd", "plugin.cfg", "README.md", "LICENSE.md", "NOTICE.md"]:
                 self.assertEqual(archive.read(store.PREFIX + name), (ROOT / "godot" / store.PREFIX / name).read_bytes())
             svg = archive.read(store.PREFIX + "icon.svg")
             self.assertEqual(svg, (ROOT / "docs/brand/gamecue.svg").read_bytes())

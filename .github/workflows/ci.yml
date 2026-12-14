@@ -39,10 +39,13 @@ jobs:
       - run: python tests/bundles.py
       - run: python tests/fit.py
       - run: python tests/adaptive_fit.py
+      - run: python tests/turn_model.py
       - run: python benchmarks/holdout07/build.py --check
       - run: python benchmarks/adaptive.py --check
       - run: python benchmarks/adaptive_chart.py --check
       - run: python benchmarks/review07.py --check
+      - run: python benchmarks/refinement.py --check
+      - run: python benchmarks/refinement_report.py --check
       - run: python tests/motion.py
       - run: python tests/drafts.py
       - run: python tests/behavior.py

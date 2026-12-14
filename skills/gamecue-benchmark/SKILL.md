@@ -11,10 +11,12 @@ Start from the requested claim, release and measurement scope. Work read-only fr
 
 Confirm the corresponding scripts and saved artifacts exist at the requested revision and support `--check`. If unavailable, report the missing prerequisite. Never fall back to running the script without the flag.
 
-For the 0.7 adaptive evaluation, run only the saved-results checker.
+For the two 0.7 evaluations, keep the original 1,024 cases separate from the new 320. The second run compares two development builds. Report the profile ablation separately. Use the saved observations.
 
 ```sh
 python benchmarks/adaptive.py --check
+python benchmarks/refinement.py --check
+python benchmarks/refinement_report.py --check
 ```
 
 For a claim based on the 0.6 field evaluation, verify the recorded results, independent recount and chart separately.

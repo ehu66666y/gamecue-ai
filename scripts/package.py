@@ -34,6 +34,9 @@ HABITS_FILES = ("habits.tscn", "habits.gd", "harbour.gd")
 SKILLS = ("integrate", "train", "debug", "benchmark", "character", "optimize", "package")
 ADAPTIVE_INPUTS = "benchmarks/holdout07/"
 ADAPTIVE_RESULTS = "benchmarks/results/2026-12-14-adaptive/"
+REFINEMENT_INPUTS = "benchmarks/holdout07b/"
+REFINEMENT_RESULTS = "benchmarks/results/2026-12-14-refinement/"
+EVALUATION_FOLDERS = (ADAPTIVE_INPUTS, ADAPTIVE_RESULTS, REFINEMENT_INPUTS, REFINEMENT_RESULTS)
 
 
 def checked_files(root):
@@ -70,7 +73,7 @@ def package_unity(target):
 
 
 def godot_tests():
-    tests = ("adaptive", "adaptive_field", "studio",
+    tests = ("adaptive", "adaptive_field", "refined_session", "refinement", "studio",
              "behavior", "capture", "check", "companions", "crowd", "cuepack", "edge", "field",
              "interactions", "memory_provider", "nav_approach_3d", "read_probe", "session", "simulate", "turns_probe")
     folder = package_fitted.checked(GODOT / "tests")
@@ -84,6 +87,10 @@ def godot_files(demo):
     # Use one reviewed runtime list for standalone, fitted and source distributions.
     files = package_fitted.cuepack_files()
     for name, path in package_fitted.project_sources().items():
+        # The demonstration owns this optional fitted head. A plugin install
+        # must never inject a game's intent model into another project.
+        if not demo and name == "data/turn_model.json":
+            continue
         if not demo and name.startswith("data/"):
             name = "gamecue_examples/" + name.removeprefix("data/")
         elif not demo and not name.startswith("addons/"):
@@ -137,7 +144,8 @@ def package_godot(target, demo):
     with zipfile.ZipFile(target) as archive:
         if archive.testzip() is not None:
             raise RuntimeError("Godot archive failed its CRC check.")
-        for name in ("adaptive.gd", "adaptive_review.gd", "studio.gd", "studio_plugin.gd",
+        for name in ("adaptive.gd", "adaptive_review.gd", "refined.gd", "turn_model.gd",
+                     "studio.gd", "studio_plugin.gd",
                      "actor_journal.gd", "behavior_heads.gd", "crowd.gd", "nav_approach_3d.gd", "cuepack.gd", "cuepack_schema.gd",
                      "side_dialogue.gd", "local_reader.gd", "spatial_choice.gd", "approach.gd", "smart_object.gd", "interaction.gd", "affordances.gd", "plugin.cfg", "client.gd", "rules.gd", "requests.gd", "control_checks.gd", "control_access.gd", "bundle.gd",
                      "frame_policy.gd", "specialists.gd", "motion_timeline.gd", "motion_clips.gd", "micro_motion.gd", "LICENSE.md", "NOTICE.md", "README.md"):
@@ -156,10 +164,11 @@ def package_godot(target, demo):
             for name in HABITS_FILES:
                 archive.getinfo("habits/" + name)
             for cabin in ("cabin.tscn", "cabin.gd", "cabin_world.gd", "cabin_art.gd", "delivery.gd", "room_turns.gd",
-                          "adaptive_session.gd",
+                          "adaptive_session.gd", "refined_session.gd",
                           "companion_session.gd", "room_history.gd", "crowd.tscn", "crowd.gd", "crowd_scenario.gd"):
                 archive.getinfo("demo/" + cabin)
             archive.getinfo("data/cabin.json")
+            archive.getinfo("data/turn_model.json")
             archive.getinfo("data/relations.json")
             archive.getinfo("data/side_dialogue.json")
             archive.getinfo("demo/ferry.tscn")
@@ -263,6 +272,8 @@ def training_files():
         "examples/fit/query.json", "examples/adaptive/measurements.json", "examples/adaptive/recommendation.json",
         "tools/gamecue_fit/adaptive_probe.gd", "tools/gamecue_fit/distill.py", "tools/gamecue_fit/optimize.py",
         "tests/adaptive_fit.py", "docs/ADAPTIVE.md", "docs/ADAPTIVE-FIT.md", "docs/STUDIO.md",
+        "tools/gamecue_fit/turn_model.py", "tests/turn_model.py", "examples/turns/intent.csv",
+        "docs/TURN-MODEL.md", "docs/REFINEMENT.md", "docs/refinement.svg",
         "docs/adaptive-results.svg",
         "skills/gamecue-integrate/agents/openai.yaml", "benchmarks/transfer.lock.json",
         "benchmarks/SPECIALISTS.md", "benchmarks/compare.py", "benchmarks/access.gd", "benchmarks/holdout.json",
@@ -344,11 +355,22 @@ def adaptive_evidence_files():
     return names
 
 
+def refinement_evidence_files():
+    names = {"benchmarks/refinement.py", "benchmarks/REFINEMENT.md",
+             "benchmarks/refinement_report.py", REFINEMENT_RESULTS + "without-head.json"}
+    names.update(REFINEMENT_INPUTS + name for name in
+                 ("README.md", "build.py", "accepted.json", "groups.json", "zh.txt", "en.txt", "lock.json"))
+    names.update(REFINEMENT_RESULTS + name for name in ("metadata.json", "summary.json"))
+    names.update(f"{REFINEMENT_RESULTS}{tier}-{policy}.json" for tier in ("offline", "intent", "generate")
+                 for policy in ("adaptive", "refined"))
+    return names
+
+
 def package_fit(target, work):
     names = training_files() | snapshot_files()
-    if any(name.startswith((ADAPTIVE_INPUTS, ADAPTIVE_RESULTS)) or name in adaptive_evidence_files()
-           for name in names):
-        raise ValueError("Independent adaptive evidence cannot enter the training kit.")
+    if (not names.isdisjoint(adaptive_evidence_files() | refinement_evidence_files())
+            or any(name.startswith(EVALUATION_FOLDERS) for name in names)):
+        raise ValueError("Independent evaluation evidence cannot enter the training kit.")
     with zipfile.ZipFile(target, "w") as archive:
         for name in sorted(names):
             path = ROOT / name
@@ -363,6 +385,7 @@ def package_fit(target, work):
         archive.extractall(work)
     subprocess.run([sys.executable, "tests/fit.py"], cwd=work, check=True)
     subprocess.run([sys.executable, "tests/adaptive_fit.py"], cwd=work, check=True)
+    subprocess.run([sys.executable, "tests/turn_model.py"], cwd=work, check=True)
     subprocess.run([sys.executable, "tests/package_fitted.py"], cwd=work, check=True)
     subprocess.run([sys.executable, "tests/motion.py"], cwd=work, check=True)
     subprocess.run([sys.executable, "tests/drafts.py"], cwd=work, check=True)
@@ -381,7 +404,7 @@ def package_benchmarks(target, work):
         "godot/data/edge/checks.en.json", "godot/data/edge/control.json", "godot/data/edge/control.en.json",
     )}
     files["index.html"] = ROOT / "scripts/benchmark-index.html"
-    for name in snapshot_files() | training_files() | adaptive_evidence_files():
+    for name in snapshot_files() | training_files() | adaptive_evidence_files() | refinement_evidence_files():
         files[name] = ROOT / name
     with zipfile.ZipFile(target, "w") as archive:
         for name, path in sorted(files.items()):
@@ -395,7 +418,7 @@ def package_benchmarks(target, work):
             raise RuntimeError("Benchmark archive failed its CRC check.")
         archive.extractall(work)
     check_replays(work)
-    for check in ("adaptive", "adaptive_chart", "review07"):
+    for check in ("adaptive", "adaptive_chart", "review07", "refinement", "refinement_report"):
         subprocess.run([sys.executable, f"benchmarks/{check}.py", "--check"], cwd=work, check=True)
     subprocess.run([sys.executable, "benchmarks/cabin.py", "--check"], cwd=work, check=True)
     subprocess.run([sys.executable, "benchmarks/turns.py", "--check"], cwd=work, check=True)

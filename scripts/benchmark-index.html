@@ -33,7 +33,12 @@ small {color:#405d59;line-height:1.45;display:block}
 <main>
 <header>
 <p>GAMECUE AI &nbsp; / &nbsp; 0.7.0 &nbsp; / &nbsp; 2026.12.14</p>
-<h1>1,024 paired turns · 1,024 条模拟口语</h1>
+<h1>320 fresh turns · 第二轮 320 句模拟口语</h1>
+<p>Two 0.7 builds, same inputs. Accuracy rose from 212/320 to 258/320. Eleven withdrawals still went unrecognized.<br>
+<span lang="zh">同一批新题，0.7 两版分别命中 212 句和 258 句。漏掉了 11 句撤销。移除语气分类器后命中 257 句。</span></p>
+<figure><img src="docs/refinement.svg" alt="Second 0.7 comparison / 0.7 第二轮复测"></figure>
+<nav><a href="docs/REFINEMENT.md">Results / 复盘</a><a href="benchmarks/holdout07b/README.md">Design / 题集</a><a href="benchmarks/results/2026-12-14-refinement/summary.json">Metrics / 汇总</a><a href="benchmarks/results/2026-12-14-refinement/without-head.json">Without profile / 移除分类器</a></nav>
+<h2>First study · 首轮 1,024 条模拟口语</h2>
 <p>With BGE and Qwen available, correct decisions rose from 524 to 735. Wrong previews fell from 57 to 19. Only one turn entered the adaptive review worker. Test model latency separately.<br>
 <span lang="zh">两版都可调用 BGE 与 Qwen。命中从 524 条增至 735 条，误提议从 57 次降至 19 次。0.7 只有一句触发动作复核，模型速度另做专项测试。</span></p>
 <figure><img src="docs/adaptive-results.svg" alt="Paired results / 新旧两版同题对照"></figure>

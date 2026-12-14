@@ -20,9 +20,9 @@ In this checkout, open `godot/project.godot` in Godot 4.8, press **F5**, ask for
 
 [Use the planner](docs/ADAPTIVE.md) · [Train](skills/gamecue-train/SKILL.md) · [Optimize](skills/gamecue-optimize/SKILL.md) · [Debug](skills/gamecue-debug/SKILL.md) · [Test](skills/gamecue-benchmark/SKILL.md) · [Character](skills/gamecue-character/SKILL.md) · [Package](skills/gamecue-package/SKILL.md)
 
-On **1,024 new synthetic follow-ups** with the same models available, the old and new sessions matched **524 and 735**. Wrong previews fell from 57 to 19, including **7 wrong targets** in the new session. No action ran without confirmation. The new session missed **43 of 160** cancellations. Keep an explicit stop control. [Method, timings and limits](docs/ADAPTIVE.md#evidence)
+**Second evaluation.** The two 0.7 builds matched 212 and 258 of the same 320 new synthetic follow-ups. Wrong previews fell from six to three. The update missed 11 of 64 cancellations. Keep a direct stop input. Removing the optional 20 KB speech-act classifier cost one correct answer. Most of the improvement came from contextual parsing. [Results and limits](docs/REFINEMENT.md) · [Train the profile](docs/TURN-MODEL.md) · [First 1,024 cases](docs/ADAPTIVE.md#evidence)
 
-![Paired exact matches, wrong previews and latency for 1,024 simulated turns](docs/adaptive-results.svg)
+![Two 0.7 builds on 320 synthetic inputs](docs/refinement.svg)
 
 | What are you building? | Start here | Check before shipping |
 | --- | --- | --- |

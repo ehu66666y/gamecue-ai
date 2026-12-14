@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 664" role="img" aria-labelledby="caption">
+<title id="caption">0.7 · Paired results on 320 new synthetic inputs / 320 句模拟口语</title>
+<rect width="1080" height="664" fill="#faf8ef"/>
+<g font-family="Segoe UI,Microsoft YaHei,sans-serif" fill="#173839">
+<text x="38" y="48" font-size="29" font-weight="700">0.7   /   Rain House   ·   320 new turns   /   雨夜小屋复测</text>
+<text x="38" y="84" font-size="17">BGE + Qwen available  ·  Synthetic, paired  /  同一批模拟口语，比较两次 0.7 开发构建</text>
+<g font-size="17"><text x="300" y="128">0%</text><text x="522" y="128" text-anchor="middle">50%</text><text x="744" y="128" text-anchor="end">100%</text></g>
+<text x="794" y="128" font-size="17">First / 初版</text>
+<text x="940" y="128" font-size="17" fill="#00695f" font-weight="700">Now / 改进</text>
+<text x="38" y="166" font-size="19">All / 全部</text>
+<rect x="300" y="150" width="444" height="9" fill="#e3e5db"/>
+<rect x="300" y="150" width="294.1" height="9" fill="#798a8a"/>
+<text x="794" y="166" font-size="20" font-weight="400">212/320</text>
+<rect x="300" y="162" width="444" height="9" fill="#e3e5db"/>
+<rect x="300" y="162" width="358.0" height="9" fill="#00695f"/>
+<text x="940" y="166" font-size="20" font-weight="700">258/320</text>
+<text x="38" y="215" font-size="19">Actions / 动作</text>
+<rect x="300" y="199" width="444" height="9" fill="#e3e5db"/>
+<rect x="300" y="199" width="274.7" height="9" fill="#798a8a"/>
+<text x="794" y="215" font-size="20" font-weight="400">99/160</text>
+<rect x="300" y="211" width="444" height="9" fill="#e3e5db"/>
+<rect x="300" y="211" width="333.0" height="9" fill="#00695f"/>
+<text x="940" y="215" font-size="20" font-weight="700">120/160</text>
+<text x="38" y="264" font-size="19">Cancel / 撤销</text>
+<rect x="300" y="248" width="444" height="9" fill="#e3e5db"/>
+<rect x="300" y="248" width="298.3" height="9" fill="#798a8a"/>
+<text x="794" y="264" font-size="20" font-weight="400">43/64</text>
+<rect x="300" y="260" width="444" height="9" fill="#e3e5db"/>
+<rect x="300" y="260" width="367.7" height="9" fill="#00695f"/>
+<text x="940" y="264" font-size="20" font-weight="700">53/64</text>
+<text x="38" y="313" font-size="19">Compound / 复合</text>
+<rect x="300" y="297" width="444" height="9" fill="#e3e5db"/>
+<rect x="300" y="297" width="294.6" height="9" fill="#798a8a"/>
+<text x="794" y="313" font-size="20" font-weight="400">69/104</text>
+<rect x="300" y="309" width="444" height="9" fill="#e3e5db"/>
+<rect x="300" y="309" width="333.0" height="9" fill="#00695f"/>
+<text x="940" y="313" font-size="20" font-weight="700">78/104</text>
+<text x="38" y="362" font-size="19">Aside / 闲聊</text>
+<rect x="300" y="346" width="444" height="9" fill="#e3e5db"/>
+<rect x="300" y="346" width="344.1" height="9" fill="#798a8a"/>
+<text x="794" y="362" font-size="20" font-weight="400">31/40</text>
+<rect x="300" y="358" width="444" height="9" fill="#e3e5db"/>
+<rect x="300" y="358" width="388.5" height="9" fill="#00695f"/>
+<text x="940" y="362" font-size="20" font-weight="700">35/40</text>
+<text x="38" y="411" font-size="19">Narrative / 叙述</text>
+<rect x="300" y="395" width="444" height="9" fill="#e3e5db"/>
+<rect x="300" y="395" width="360.8" height="9" fill="#798a8a"/>
+<text x="794" y="411" font-size="20" font-weight="400">26/32</text>
+<rect x="300" y="407" width="444" height="9" fill="#e3e5db"/>
+<rect x="300" y="407" width="402.4" height="9" fill="#00695f"/>
+<text x="940" y="411" font-size="20" font-weight="700">29/32</text>
+<text x="38" y="460" font-size="19">Clarify / 追问</text>
+<rect x="300" y="444" width="444" height="9" fill="#e3e5db"/>
+<rect x="300" y="444" width="240.5" height="9" fill="#798a8a"/>
+<text x="794" y="460" font-size="20" font-weight="400">13/24</text>
+<rect x="300" y="456" width="444" height="9" fill="#e3e5db"/>
+<rect x="300" y="456" width="388.5" height="9" fill="#00695f"/>
+<text x="940" y="460" font-size="20" font-weight="700">21/24</text>
+<path d="M38 493H1042" stroke="#abbdaf"/>
+<text x="38" y="527" font-size="18">Wrong previews / 误提议</text>
+<text x="38" y="563" font-size="27" font-weight="700">6 → 3</text>
+<text x="387" y="527" font-size="18">Executed / 未确认执行</text>
+<text x="387" y="563" font-size="27" font-weight="700">0 → 0</text>
+<text x="736" y="527" font-size="18">Wall P95 / 全程 · ms</text>
+<text x="736" y="563" font-size="27" font-weight="700">0.517 → 0.672</text>
+<text x="38" y="605" font-size="16">Offline labels changed by the optional profile   /   开关语气分类器后，离线结果改变 1 / 320</text>
+<text x="38" y="635" font-size="16">Compound overlaps other rows. No action reviews ran.   /   复合句与其他分类重叠。本批未触发动作模型复核。</text>
+</g></svg>

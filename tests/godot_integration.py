@@ -44,6 +44,7 @@ def verify(engine, project):
     run("--script", "res://tests/companions.gd", marker="GAMECUE_COMPANIONS ")
     run("--script", "res://tests/session.gd", marker="GAMECUE_SESSION ")
     run("--script", "res://tests/adaptive.gd", "--", "--trace-export", marker="GAMECUE_ADAPTIVE_TEST ")
+    run("--script", "res://tests/refined_session.gd", marker="GAMECUE_REFINED_SESSION ")
     run("--script", "res://tests/studio.gd", marker="GAMECUE_STUDIO ")
     run("--script", "res://tests/nav_approach_3d.gd", marker="GAMECUE_NAV ")
     run("--script", "res://tests/behavior.gd", "--", "--validation", marker="GAMECUE_BEHAVIOR ")

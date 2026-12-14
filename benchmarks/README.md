@@ -1,5 +1,7 @@
 # GameCue AI measurements / 端侧实测
 
+**[0.7 second study / 第二轮 320 句复测](../docs/REFINEMENT.md)** · [Follow-up protocol / 实验流程](REFINEMENT.md) · [Raw files / 原始数据](results/2026-12-14-refinement/)
+
 **[0.7 paired evaluation / 1,024 句同题对照](../docs/ADAPTIVE.md)** · [Protocol / 题集](holdout07/README.md) · [6,144 observations / 逐条数据](results/2026-12-14-adaptive/) · [Review latency / 复核耗时](results/2026-12-14-adaptive/review.json)
 
 **[0.6 protocol / 新口语测试](../docs/SESSION.md)** · [1,980 observations / 逐句对照](results/2026-12-13-field/trials.csv) · [Cache and CPU / 缓存与算力](TURNS.md) · [Crowd / 百人回放](../docs/CROWD.md)

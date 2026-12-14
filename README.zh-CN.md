@@ -20,9 +20,9 @@ GameCue AI 帮游戏开发者把小模型接到角色的对白、观察和动画
 
 [接入判断流程](docs/ADAPTIVE.md#中文) · [训练](skills/gamecue-train/SKILL.md) · [选型](skills/gamecue-optimize/SKILL.md) · [排错](skills/gamecue-debug/SKILL.md) · [测评](skills/gamecue-benchmark/SKILL.md) · [角色](skills/gamecue-character/SKILL.md) · [打包](skills/gamecue-package/SKILL.md)
 
-在 **1,024 条新编模拟口语**中，给新旧两版配上相同模型，命中从 **524 条增加到 735 条**。误提议从 57 次降到 19 次，其中新版有 **7 次选错目标**。没有动作绕过确认，但仍漏掉了 160 句撤销里的 43 句。请保留独立的停止按钮。[测法、延迟和限制](docs/ADAPTIVE.md#中文)
+**第二轮新题**里，两个 0.7 开发版本分别答对 212/320 和 258/320。错误预览从 6 次降到 3 次，仍漏掉 64 句撤销中的 11 句。请保留预览和停止按钮。新增的 20 KB 语气分类器可以替换，单独移除它后只少答对一句。主要改善来自改口、否定和距离判断。[新题与实测](docs/REFINEMENT.md#中文) · [自行训练](docs/TURN-MODEL.md) · [首轮 1,024 句对照](docs/ADAPTIVE.md#中文)
 
-![同一批模拟口语在新旧两版的命中、误提议和延迟](docs/adaptive-results.svg)
+![两次 0.7 开发构建在同一批 320 条模拟口语上的表现](docs/refinement.svg)
 
 | 开发目标 | 从这里开始 | 接入后如何判断做对了 |
 | --- | --- | --- |

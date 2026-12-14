@@ -2,6 +2,8 @@
 
 [中文](#中文) · [Studio](STUDIO.md) · [Model selection](ADAPTIVE-FIT.md) · [Data](../benchmarks/results/2026-12-14-adaptive/) · [Protocol](../benchmarks/holdout07/README.md)
 
+This page records the first 0.7 evaluation. For the current Rain House adapter see the [second study](REFINEMENT.md). 本页为 0.7 首轮记录，当前小屋采用[第二轮改进版](REFINEMENT.md#中文)。
+
 ## Use a live scene
 
 The Godot 4.8 planner proposes an interaction. A game supplies the visible objects, checks permissions and handles confirmation. The planner cannot move a character. It can run without a model. This development build adds the planner to Rain House. The Unity package retains its existing API.

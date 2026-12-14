@@ -2,6 +2,8 @@
 
 ## 0.7.0 · In development
 
+- [Second paired study](docs/REFINEMENT.md) with 320 new prompts. Resolve exclusions and revised requests against the live scene. The optional [speech classifier](docs/TURN-MODEL.md) can flag history and withdrawals. It cannot authorize an action. The updated adapter missed 11 of 64 cancellations.
+
 - [Adaptive session](docs/ADAPTIVE.md) for Godot. Resolve corrections against live objects, recheck revisions and distances, and request bounded secondary evidence for indirect references. Keep explicit confirmation.
 - [GameCue Studio](docs/STUDIO.md) inspects local traces, compares settings and exports unapproved regression drafts. Rain House exports the current line and context only on request.
 - [Experimental distillation and profile selection](docs/ADAPTIVE-FIT.md) with measured validation results and seven agent skills.
