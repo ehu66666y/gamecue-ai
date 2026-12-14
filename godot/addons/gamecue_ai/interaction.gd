@@ -3,6 +3,9 @@ extends RefCounted
 ## The sole mutation hook is a synchronous, non-yielding host callback after a second check.
 const Rules := preload("res://addons/gamecue_ai/rules.gd")
 const KEEP := 128
+# Two independent worlds can legitimately load the same save epoch. A
+# delayed button release from the first must never authorize the second.
+var _session := Crypto.new().generate_random_bytes(12).hex_encode()
 var _epoch := 0
 var _seq := 0
 var _now := 0
@@ -78,7 +81,7 @@ func observe(actor: String, tick: int, visible: Array, sounds: Array = [], ttl :
 	_seq += 1
 	_rev[actor] = _rev.get(actor, 0) + 1
 	var frame := {"epoch": _epoch, "actor": actor, "revision": _rev[actor], "tick": tick,
-		"token": "%d.%d" % [_epoch, _seq], "expires": tick + ttl, "objects": items, "sounds": cues}
+		"token": "%s.%d.%d" % [_session, _epoch, _seq], "expires": tick + ttl, "objects": items, "sounds": cues}
 	_open[actor] = {"frame": frame, "state": "observed"}
 	return frame.duplicate(true)
 

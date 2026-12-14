@@ -54,14 +54,14 @@ namespace LSM.GameAI
         public long? FinishedAt { get; internal set; }
 
         internal Interaction(string actor, long epoch, long revision, long tick, long until,
-            long serial, ObservedItem[] items)
+            string session, long serial, ObservedItem[] items)
         {
             Actor = actor;
             Epoch = epoch;
             Revision = revision;
             Tick = tick;
             Expires = until;
-            Token = epoch + "." + serial;
+            Token = session + "." + epoch + "." + serial;
             Items = Array.AsReadOnly(items);
         }
     }
@@ -72,6 +72,9 @@ namespace LSM.GameAI
         private readonly Dictionary<string, Interaction> active = new Dictionary<string, Interaction>();
         private readonly Dictionary<string, long> revisions = new Dictionary<string, long>();
         private readonly Dictionary<string, Interaction> claims = new Dictionary<string, Interaction>();
+        // Keep displayed tokens distinct even when a second world starts
+        // at the same epoch. In-process checks still require object identity.
+        private readonly string session = Guid.NewGuid().ToString("N").Substring(0, 24);
         private long epoch, serial, now;
         private bool inside;
 
@@ -108,7 +111,7 @@ namespace LSM.GameAI
                 visible.Any(v => v == null) || visible.Select(v => v.Id).Distinct().Count() != visible.Length)
                 throw new ArgumentException("Invalid snapshot or actor already has an open attempt.");
             revisions.TryGetValue(actor, out var revision);
-            var item = new Interaction(actor, epoch, revision + 1, now, checked(now + ttl), ++serial, visible.ToArray());
+            var item = new Interaction(actor, epoch, revision + 1, now, checked(now + ttl), session, ++serial, visible.ToArray());
             revisions[actor] = item.Revision;
             active.Add(actor, item);
             return item;

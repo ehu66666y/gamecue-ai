@@ -165,6 +165,13 @@ static class CoordinationTests
             var reply = k.Finish(j, Pick(j), fresh);
             Check(reply.Route == "stale" && !k.AwaitingReview && !reply.CanConfirm, "stale " + change);
         }
+        var first = new Rig();
+        var second = new Rig();
+        var old = first.Kernel.Ask("scan mint", first.See());
+        var freshWorld = second.Kernel.Ask("scan amber", second.See());
+        Check(old.Token != freshWorld.Token && !second.Kernel.Confirm(old, second.See(), Allow) &&
+              second.Kernel.Confirm(freshWorld, second.See(), Allow) &&
+              !second.Kernel.Settle(old, second.See(), Allow, Never), "independent worlds");
         var a = new Rig();
         var b = new Rig(actor: "ren", world: a.World);
         var ja = a.Start();

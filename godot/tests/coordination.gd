@@ -76,6 +76,37 @@ func start(deadline := 2000) -> Dictionary:
 	return job
 
 
+func _independent_worlds() -> void:
+	var first := Ledger.new()
+	var second := Ledger.new()
+	var a := Perception.new("mei", 1)
+	var b := Perception.new("mei", 1)
+	var x := Coordinator.new()
+	var y := Coordinator.new()
+	var mint := {"id": "vault.a", "generation": 1, "label": "Mint terminal", "tags": [],
+			"verbs": ["scan"], "names": ["mint", "terminal"], "distance": 1, "alignment": 0}
+	var amber := mint.duplicate(true)
+	amber.id = "vault.b"
+	amber.label = "Amber terminal"
+	amber.names = ["amber", "terminal"]
+	var items := [mint, amber]
+	var pulses := [Perception.sight(mint), Perception.sight(amber)]
+	check(first.reset(1) and second.reset(1) and x.configure(first, a, VERBS, true) and
+			y.configure(second, b, VERBS, true), "two worlds")
+	var old := x.ask("scan mint", a.sample("mei", 1, 1, 1, 1, pulses, items))
+	var frame := b.sample("mei", 1, 1, 1, 1, pulses, items)
+	var foreign := y.ask("scan terminal", frame)
+	check(y.begin_review(old, frame, "test", "en", OPTIONS).is_empty() and y.current() == foreign, "foreign review")
+	check(x.configure(second, b, VERBS, true), "replace session at same epoch")
+	var fresh := x.ask("scan amber", frame)
+	check(old.token != fresh.token and fresh.can_confirm, "distinct world tokens")
+	frame = b.sample("mei", 1, 1, 2, 2, pulses, items)
+	check(not x.confirm(old.token, frame, allow), "earlier mouse release")
+	check(x.confirm(fresh.token, frame, allow), "current button")
+	check(not x.settle(old.token, b.sample("mei", 1, 1, 3, 3, pulses, items), allow, apply), "earlier callback")
+	x.invalidate()
+
+
 func _local() -> void:
 	check(world.reset(1) and stream.configure(world, eyes, VERBS), "default configuration")
 	var frame := sample()
@@ -242,6 +273,7 @@ func _votes() -> void:
 
 
 func _run() -> void:
+	_independent_worlds()
 	_local()
 	_bindings()
 	_stale()

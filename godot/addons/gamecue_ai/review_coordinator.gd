@@ -54,6 +54,7 @@ func current() -> Dictionary:
 	var result := _stream.current()
 	if not result.is_empty():
 		result.turn = _turn
+		result.stream = get_instance_id()
 	return result
 
 
@@ -68,7 +69,7 @@ func awaiting_review() -> bool:
 
 
 func _live(frame: Dictionary) -> bool:
-	return _world != null and frame.get("valid") == true and frame.is_read_only() and \
+	return _world != null and is_same(frame, _senses._current) and frame.get("valid") == true and frame.is_read_only() and \
 		frame.has_all(["epoch", "tick", "actor", "revision", "sequence"]) and frame.epoch == _world._epoch and \
 		frame.tick >= _world._now and _senses.is_current(frame, frame.actor, frame.epoch, frame.revision, frame.tick, frame.sequence)
 
@@ -146,7 +147,8 @@ func _fits(frame: Dictionary, fresh: bool) -> bool:
 ## public text and labels go on the wire. Keep the returned request by identity.
 func begin_review(ticket: Dictionary, frame: Dictionary, public_text: String, lang: String,
 		ranked: Array, deadline_ms := 1000, verify_preview := false) -> Dictionary:
-	if _changing or not _enabled or awaiting_review() or ticket.get("turn") != _turn or \
+	if _changing or not _enabled or awaiting_review() or not is_same(ticket.get("stream"), get_instance_id()) or \
+			not is_same(ticket.get("turn"), _turn) or \
 			not _reviewable(_stream.current(), verify_preview):
 		return {}
 	if not _fits(frame, false):
