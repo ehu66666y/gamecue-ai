@@ -10,6 +10,7 @@ import zipfile
 
 from bundle_models import create, publish_folder
 from prepare_vendor import SOURCES, verify
+from package_fitted import demo_config
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT = ROOT / ".artifacts/vendor"
@@ -86,6 +87,9 @@ def export(engine, vendor, runtime, output, tier, storage, chat, intent, license
         game.mkdir()
         shutil.copytree(ROOT / "godot", project,
                         ignore=shutil.ignore_patterns(".godot", "tests", "gamecue", "native", "*.gguf"))
+        # Stamp only the staged demo. The repository copy is also a frozen test input.
+        staged_config = project / "project.godot"
+        staged_config.write_bytes(demo_config(staged_config))
         target = game / "GameCueAI.exe"
         template = stage / "windows_release_x86_64.exe"
         with zipfile.ZipFile(vendor / "windows.tpz") as archive, \

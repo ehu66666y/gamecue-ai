@@ -11,7 +11,7 @@ PREFIX = "addons/gamecue_ai/"
 SCENE = "examples/first_scene/first_scene.tscn"
 SCRIPTS = (
     "adaptive", "adaptive_review", "refined", "turn_model", "turn_guard", "review_cache", "scope",
-    "grounded", "role_signals", "role_data",
+    "grounded", "role_signals", "role_data", "scene_turns", "scene_data", "command_language", "live_commands",
     "studio", "studio_plugin", "actor_journal",
     "affordances", "approach", "behavior_heads", "bundle", "client", "control_access",
     "control_checks", "crowd", "cuepack", "cuepack_schema", "frame_policy", "interaction", "local_reader",
@@ -36,9 +36,7 @@ def sources():
     base = ROOT / "godot" / PREFIX
     names = ["plugin.cfg", "README.md", "LICENSE.md", "NOTICE.md", SCENE]
     for stem in SCRIPTS:
-        names.append(stem + ".gd")
-        if (base / (stem + ".gd.uid")).exists():
-            names.append(stem + ".gd.uid")
+        names.extend((stem + ".gd", stem + ".gd.uid"))
     files = {PREFIX + name: _read(base / name) for name in names}
     files[PREFIX + "icon.svg"] = _read(ROOT / "docs/brand/gamecue.svg")
     config = ConfigParser(interpolation=None)

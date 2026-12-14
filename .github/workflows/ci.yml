@@ -41,38 +41,49 @@ jobs:
       - run: python tests/fit.py
       - run: python tests/adaptive_fit.py
       - run: python tests/turn_model.py
+      - run: python tests/scene_intent.py
+      - run: python tools/gamecue_fit/scene_intent.py --check
+      - run: python tests/command_language.py
+      - run: python tools/gamecue_fit/command_grammar.py
+      - run: python tests/check_commands.py --dotnet
       - run: python tests/turn_roles.py
       - run: python tools/gamecue_fit/turn_roles.py --check
       - run: python benchmarks/holdout07/build.py --check
-      - run: python benchmarks/adaptive.py --check
-      - run: python benchmarks/adaptive_chart.py --check
-      - run: python benchmarks/review07.py --check
-      - run: python benchmarks/refinement.py --check
-      - run: python benchmarks/refinement_report.py --check
-      - run: python benchmarks/cadence07.py --check
-      - run: python benchmarks/review_threads.py --check
-      - run: python benchmarks/review_repeats.py --check
-      - run: python benchmarks/paired07.py --check
-      - run: python benchmarks/cadence_threads.py --check
-      - run: python benchmarks/scope07.py --check
+      # Replays all five earlier studies in their original, hash-checked tree.
       - run: python benchmarks/holdout07e/build.py --check
       - run: python benchmarks/holdout07e/audit/recompute.py
       - run: python benchmarks/interrupt07/build.py --check
-      - run: python benchmarks/grounded07.py --check
-      - run: python benchmarks/unity07.py --check
-      - run: python benchmarks/interruptions07.py --check
+      - run: python benchmarks/replay07e.py --check
       - run: python benchmarks/grounded_chart.py --check
+      # Recount published recordings, including any missed targets, from sealed evidence.
+      - run: python benchmarks/scene07.py --check --archive 04332206c88889fa0e628b1ec99183d501794701087fb528d10b54bd31bd598e
+      - run: python benchmarks/scene_chart.py --check --archive 04332206c88889fa0e628b1ec99183d501794701087fb528d10b54bd31bd598e
+      - run: python benchmarks/revision07.py --check --archive 2f736e1f7116e856d281127ec615d6cf3cd33338d51bcfcefa121bc4b24f39b9
+      - run: python benchmarks/revision_chart.py --check --archive 2f736e1f7116e856d281127ec615d6cf3cd33338d51bcfcefa121bc4b24f39b9
+      - run: python benchmarks/transfer_eval.py --check --archive 0c46b7ff30832b93bfe57e0f38a8acc6e2e2bb1cdebd311b51d46947acfa8e2d
+      - run: python benchmarks/transfer_revision.py --check --archive 934608b30f5ce49b3d9a9b8bd412597f24b057026f8134fb32e5d80ab8493537
+      - run: python benchmarks/scale07.py --check --archive c2de57b8dabe6f53554d39c4435fa2396cb0fcc4c9d802405d3dfe9483ede53d
+      - run: python benchmarks/scale_chart.py --check --archive c2de57b8dabe6f53554d39c4435fa2396cb0fcc4c9d802405d3dfe9483ede53d
+      - run: python benchmarks/scale07.py --check --out benchmarks/results/2026-12-14-scale-final --archive 4036b0c881826dafe82de2f47481d06ff762741e25a5de626023216b9485470a
+      - run: python -B benchmarks/scale_chart.py --check --evidence benchmarks/results/2026-12-14-scale-final --out docs/scale-final.svg --archive 4036b0c881826dafe82de2f47481d06ff762741e25a5de626023216b9485470a
+      # Launch recordings must match the shipping sources. Transfer checks its own chart.
+      - run: python benchmarks/transfer_launch.py --check
+      - run: python benchmarks/focus07.py --check
+      - run: python benchmarks/focus_chart.py --check
+      - run: python benchmarks/overlap07.py --check
+      - run: python benchmarks/snapshot07.py --check
+      - run: python benchmarks/player07.py --check
+      - run: dotnet run -c Release --project examples/inspection --artifacts-path .artifacts/inspection07 -- --zh
       - run: python tests/motion.py
       - run: python tests/drafts.py
       - run: python tests/behavior.py
       - run: python tools/gamecue_fit/behavior.py --check
       - run: python tests/cuepack.py
-      - run: python benchmarks/cabin.py --check
+      # Stage the archived Rain House sources and run the Cabin, Field and chart checks.
+      - run: python benchmarks/replay_room.py --check
       - run: python tests/package_assets.py
       - run: python tests/store_addon.py
-      - run: python benchmarks/field.py --check
       - run: python benchmarks/field_audit.py --check
-      - run: python benchmarks/field_chart.py --check
       - run: python docs/experiments/render.py --check
       - run: python benchmarks/runtime_figures.py --check
       - run: python benchmarks/crowd.py --check

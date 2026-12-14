@@ -52,6 +52,9 @@ small {color:#405d59;line-height:1.45;display:block}
 <span lang="zh">每端 2,880 次预设检查都没有越权写入。最终版每个角色有 128 个候选时，八个角色串行处理一批的 P95 在 Godot 为 19.525 毫秒，在 Mono 为 2.317 毫秒，均未计渲染。固定词表用于检查并发争用与耗时，不能据此估算自然口语正确率。</span></p>
 <figure><img src="docs/scale-final.svg" alt="Timing for 8, 32 and 128 local candidates / 每个角色保留 8、32 与 128 个候选的开销"></figure>
 <nav aria-label="Scale / 规模"><a href="benchmarks/results/2026-12-14-scale-final/summary.json">Final / 最终复跑</a><a href="docs/scale.svg">First run / 首轮图表</a><a href="benchmarks/results/2026-12-14-scale/summary.json">First run / 首轮记录</a></nav>
+<h2>Which builds ran? · 哪些玩家包实际跑过？</h2>
+<p>The three Windows x64 builds ran offline, headless, with five policies each. All 1,407 pack assertions passed. These repeated checks exercise known cases. They do not estimate conversational accuracy.<br><span lang="zh">三个 Windows x64 包都用无界面模式在本机运行，各测五种策略。挂载资源的 1,407 项断言全部通过。这些是预设回归检查，不能用来估计自然口语准确率。</span></p>
+<nav><a href="benchmarks/results/2026-12-14-windows-07/summary.json">Build hashes and results / 包摘要与运行结果</a></nav>
 <h2>Earlier studies · 第五轮与更早的记录</h2>
 <p>Study five used 320 AI-written requests in English and Chinese. Offline, Grounded matched 213 in Godot and 210 in Unity’s Mono runtime. Each produced 11 wrong previews and executed zero unconfirmed actions. Both missed the 90% accuracy and zero wrong preview targets.<br>
 <span lang="zh">第五轮用 AI 编写的 320 条中英文请求做离线测试。Grounded 在 Godot 中答对 213 条，在 Unity 的 Mono 运行时中答对 210 条。两端各有 11 次错误预览，未经确认就执行的次数均为零。两端都没达到正确率 90% 和零错误预览的目标。</span></p>
@@ -239,6 +242,7 @@ small {color:#405d59;line-height:1.45;display:block}
 <p>Verify the charts offline from this folder using Python 3.11+ / <span lang="zh">在解压目录用 Python 3.11 或更新版本离线校验图表</span><br>
 <code>python benchmarks/holdout07e/build.py --check</code><br>
 <code>python benchmarks/holdout07e/audit/recompute.py</code><br>
+<code>python benchmarks/player07.py --check</code><br>
 <code>python benchmarks/snapshot07.py --check</code><br>
 <code>python benchmarks/overlap07.py --check</code><br>
 <code>python benchmarks/focus07.py --check --archive 7fa33d3e1d1279b8a7bf0cd5884dc52676237fbb9346085bc6d1e1af1c6d5e9e</code><br>
@@ -247,7 +251,7 @@ small {color:#405d59;line-height:1.45;display:block}
 <code>python benchmarks/interrupt07/build.py --check</code><br>
 <code>python benchmarks/replay07e.py --check</code><br>
 <code>python benchmarks/grounded_chart.py --check</code><br>
-<code>python benchmarks/cabin.py --check</code><br>
+<code>python benchmarks/replay_room.py --check</code><br>
 <code>python benchmarks/compare.py --check</code><br>
 <code>python benchmarks/render.py --check</code></p>
 <p>© 2026 LSM · <a href="LICENSE">Apache-2.0</a> · <a href="NOTICE">NOTICE</a> · <a href="AUTHORS.md">AI assistance / AI 辅助声明</a></p>

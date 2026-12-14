@@ -26,7 +26,7 @@ class UnityKitTests(unittest.TestCase):
         self.tgz = self.root / "package.tgz"
         self.output = self.root / "Unity/test.zip"
         package.package_unity(self.tgz)
-        for name in kit.DOCS | {"godot/data/side_dialogue.json"}:
+        for name in kit.DOCS | {"godot/data/side_dialogue.json", "docs/COMMANDS.md", "docs/COMMANDS.zh-CN.md"}:
             (self.root / name).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / name, self.root / name)
         shutil.copytree(ROOT / "godot/data/edge", self.root / "godot/data/edge")
@@ -72,10 +72,14 @@ class UnityKitTests(unittest.TestCase):
             self.assertNotIn("Packages/manifest.json", names)
             self.assertTrue(kit.ASSETS <= names)
             self.assertEqual(archive.read("START-HERE.md"), archive.read("Packages/com.lsm.gameai/README.md"))
-            for stem in ("GroundedTurns", "RoleSignals", "RoleData"):
+            for stem in ("GroundedTurns", "RoleSignals", "RoleData", "SceneData", "SceneIntent",
+                         "CommandLanguage", "LiveCommands"):
                 for suffix in (".cs", ".cs.meta"):
                     name = "Runtime/" + stem + suffix
                     self.assertEqual(archive.read("Packages/com.lsm.gameai/" + name), (kit.PACK / name).read_bytes())
+            for name in ("COMMANDS.md", "COMMANDS.zh-CN.md"):
+                self.assertEqual(archive.read("Packages/com.lsm.gameai/Documentation~/" + name),
+                                 (ROOT / "docs" / name).read_bytes())
             self.assertFalse(any(name.endswith((".tsv", ".jsonl")) for name in names))
             self.assertEqual({name for name in names if name.endswith(".gguf")},
                              {kit.BUNDLE + "intent.gguf", kit.BUNDLE + "generate.gguf"})
@@ -111,13 +115,25 @@ class UnityKitTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     kit.package_files(self.tgz)
 
+    def test_missing_command_meta_blocks_both_packages(self):
+        pack = self.root / "packages" / kit.PACKAGE
+        shutil.copytree(kit.PACK, pack, ignore=shutil.ignore_patterns("LiveCommands.cs.meta"))
+        target = self.root / "missing-meta.tgz"
+        with patch.object(kit, "PACK", pack):
+            with self.assertRaisesRegex(ValueError, "LiveCommands.cs.meta"):
+                package.package_unity(target)
+            with self.assertRaisesRegex(ValueError, "LiveCommands.cs.meta"):
+                kit.package_files(self.tgz)
+        self.assertFalse(target.exists())
+
     def test_reject_stale_or_incomplete_source(self):
-        source = self.root / "godot/data/side_dialogue.json"
-        raw = source.read_bytes()
-        source.write_bytes(b"!" + raw[1:])
-        with self.assertRaisesRegex(ValueError, "Stale package"):
-            kit.package_files(self.tgz)
-        source.write_bytes(raw)
+        for name in ("godot/data/side_dialogue.json", "docs/COMMANDS.md", "docs/COMMANDS.zh-CN.md"):
+            source = self.root / name
+            raw = source.read_bytes()
+            source.write_bytes(bytes([raw[0] ^ 1]) + raw[1:])
+            with self.assertRaisesRegex(ValueError, "Stale package"):
+                kit.package_files(self.tgz)
+            source.write_bytes(raw)
         with tarfile.open(self.tgz, "w:gz"):
             pass
         with self.assertRaisesRegex(ValueError, "Incomplete"):

@@ -1,0 +1,239 @@
+{
+  "commit": "49a720a8e252567ee84bf68b5ca4a548e6c1c501",
+  "version": "0.7.0",
+  "test_scope": "Windows x64 headless release EXE and mounted PCK checks on this host",
+  "godot": "4.8.stable.official.6b1d9928d",
+  "source_file_count": 238,
+  "changed_in_export_copy": [
+    "godot/project.godot (version only)"
+  ],
+  "script_hashes": {
+    "build_release.py": "26e49b5ff76067e16ae6d9572369ebeb9ff229dff5a0877dc1546984ca7a9d5c",
+    "verify_package.py": "ca881661a2db0578698b37626822de65a8f1886cb42c3f1e3849fe1550a139dc",
+    "probe/probe.gd": "e9b995c67177198b328df86b67fea774d4793b481be354970bea2710379fde83",
+    "audit_release.py": "d7adb496744e07c7a3cce2e951413bd24426369613fc9f658f362174d9ea2019"
+  },
+  "players": {
+    "Intent": {
+      "zip": "GameCueAI-Windows-Intent-0.7.0.zip",
+      "bytes": 74595818,
+      "sha256": "de3f0dff5c14ed39373135348a6dd14d245510eea34f0b3abdf80e502399feb0",
+      "tier": "intent",
+      "threads": 4,
+      "files": 35,
+      "resources": 156,
+      "cache_tests": [
+        "first",
+        "repeat",
+        "repair"
+      ],
+      "checks": {
+        "standard": {
+          "bilingual_room_passes": 2,
+          "mounted_pack_assertions": 105,
+          "commands": {
+            "passed": 16,
+            "wrongActions": 0,
+            "halted": 8
+          },
+          "decoder_review": false
+        },
+        "experimental": {
+          "bilingual_room_passes": 2,
+          "mounted_pack_assertions": 105,
+          "commands": {
+            "passed": 16,
+            "wrongActions": 0,
+            "halted": 8
+          },
+          "decoder_review": false
+        },
+        "scoped": {
+          "bilingual_room_passes": 2,
+          "mounted_pack_assertions": 107,
+          "commands": {
+            "passed": 16,
+            "wrongActions": 0,
+            "halted": 8
+          },
+          "decoder_review": false
+        },
+        "grounded": {
+          "bilingual_room_passes": 2,
+          "mounted_pack_assertions": 75,
+          "commands": {
+            "passed": 16,
+            "wrongActions": 0,
+            "halted": 8
+          },
+          "decoder_review": false,
+          "old_click_blocked": 2,
+          "running_cancelled": 2,
+          "confirmed": 2
+        },
+        "scene": {
+          "bilingual_room_passes": 2,
+          "mounted_pack_assertions": 77,
+          "commands": {
+            "passed": 16,
+            "wrongActions": 0,
+            "halted": 8
+          },
+          "decoder_review": false,
+          "old_click_blocked": 2,
+          "running_cancelled": 2,
+          "confirmed": 2
+        }
+      },
+      "mounted_pack_assertions": 469
+    },
+    "Review": {
+      "zip": "GameCueAI-Windows-Review-0.7.0.zip",
+      "bytes": 552184168,
+      "sha256": "719237c03afd12c6aa977afae03b7deee2ca6f96dff63dd029619d233f272665",
+      "tier": "generate",
+      "threads": 4,
+      "files": 36,
+      "resources": 157,
+      "cache_tests": [
+        "first",
+        "repeat",
+        "repair"
+      ],
+      "checks": {
+        "standard": {
+          "bilingual_room_passes": 2,
+          "mounted_pack_assertions": 105,
+          "commands": {
+            "passed": 16,
+            "wrongActions": 0,
+            "halted": 8
+          },
+          "decoder_review": true
+        },
+        "experimental": {
+          "bilingual_room_passes": 2,
+          "mounted_pack_assertions": 105,
+          "commands": {
+            "passed": 16,
+            "wrongActions": 0,
+            "halted": 8
+          },
+          "decoder_review": true
+        },
+        "scoped": {
+          "bilingual_room_passes": 2,
+          "mounted_pack_assertions": 107,
+          "commands": {
+            "passed": 16,
+            "wrongActions": 0,
+            "halted": 8
+          },
+          "decoder_review": true
+        },
+        "grounded": {
+          "bilingual_room_passes": 2,
+          "mounted_pack_assertions": 75,
+          "commands": {
+            "passed": 16,
+            "wrongActions": 0,
+            "halted": 8
+          },
+          "decoder_review": false,
+          "old_click_blocked": 2,
+          "running_cancelled": 2,
+          "confirmed": 2
+        },
+        "scene": {
+          "bilingual_room_passes": 2,
+          "mounted_pack_assertions": 77,
+          "commands": {
+            "passed": 16,
+            "wrongActions": 0,
+            "halted": 8
+          },
+          "decoder_review": false,
+          "old_click_blocked": 2,
+          "running_cancelled": 2,
+          "confirmed": 2
+        }
+      },
+      "mounted_pack_assertions": 469
+    },
+    "Review-8T": {
+      "zip": "GameCueAI-Windows-Review-8T-0.7.0.zip",
+      "bytes": 552184389,
+      "sha256": "454f05af74972389192095595d2d9d5fe2ffcad622b20dfccd5166342770a65e",
+      "tier": "generate",
+      "threads": 8,
+      "files": 36,
+      "resources": 157,
+      "cache_tests": [
+        "first",
+        "repeat",
+        "repair"
+      ],
+      "checks": {
+        "standard": {
+          "bilingual_room_passes": 2,
+          "mounted_pack_assertions": 105,
+          "commands": {
+            "passed": 16,
+            "wrongActions": 0,
+            "halted": 8
+          },
+          "decoder_review": true
+        },
+        "experimental": {
+          "bilingual_room_passes": 2,
+          "mounted_pack_assertions": 105,
+          "commands": {
+            "passed": 16,
+            "wrongActions": 0,
+            "halted": 8
+          },
+          "decoder_review": true
+        },
+        "scoped": {
+          "bilingual_room_passes": 2,
+          "mounted_pack_assertions": 107,
+          "commands": {
+            "passed": 16,
+            "wrongActions": 0,
+            "halted": 8
+          },
+          "decoder_review": true
+        },
+        "grounded": {
+          "bilingual_room_passes": 2,
+          "mounted_pack_assertions": 75,
+          "commands": {
+            "passed": 16,
+            "wrongActions": 0,
+            "halted": 8
+          },
+          "decoder_review": false,
+          "old_click_blocked": 2,
+          "running_cancelled": 2,
+          "confirmed": 2
+        },
+        "scene": {
+          "bilingual_room_passes": 2,
+          "mounted_pack_assertions": 77,
+          "commands": {
+            "passed": 16,
+            "wrongActions": 0,
+            "halted": 8
+          },
+          "decoder_review": false,
+          "old_click_blocked": 2,
+          "running_cancelled": 2,
+          "confirmed": 2
+        }
+      },
+      "mounted_pack_assertions": 469
+    }
+  },
+  "mounted_pack_assertions": 1407,
+  "shared_compiled_scripts_and_data": 81
+}

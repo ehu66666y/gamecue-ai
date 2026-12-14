@@ -9,6 +9,21 @@ ROOT = Path(__file__).resolve().parents[1]
 PACK = ROOT / "packages/com.lsm.gameai"
 
 
+def check_commands(common, mono, runtime, out):
+    # Compile both portable SDK suites as one C# 8 probe. Its shared Godot
+    # fixtures use project-relative paths, including in an extracted Fit kit.
+    entry = out / "LiveCommandEntry.cs"
+    entry.write_text("static class LiveCommandEntry { static void Main() { "
+                     "LiveCommandSafety.Run(); CommandReaderTests.Run(); } }\n", encoding="utf-8")
+    probe = out / "LiveCommandSafety.exe"
+    tests = ROOT / "tests/GameAI.Tests"
+    subprocess.run([*common, "-target:exe", "-out:" + str(probe), "-r:" + str(runtime),
+                    tests / "LiveCommandSafety.cs", tests / "CommandReaderTests.cs", entry],
+                   check=True, cwd=ROOT, timeout=60)
+    subprocess.run([mono, probe], cwd=ROOT, check=True, timeout=30)
+    print("LiveCommandSafety and CommandReaderTests passed on Unity Mono", flush=True)
+
+
 def build(editor):
     data = Path(editor).resolve(strict=True).parent / "Data"
     net = data / "NetStandard"
@@ -68,6 +83,7 @@ def build(editor):
         subprocess.run([*common, "-target:exe", "-out:" + str(probe), "-r:" + str(runtime),
                         ROOT / "tests/unity" / (name + ".cs")], check=True, cwd=ROOT, timeout=60)
         subprocess.run([mono, probe], cwd=out, check=True, timeout=15)
+    check_commands(common, mono, runtime, out)
     from scene_intent import write_vectors
     probe = out / "SceneSafety.exe"
     vectors = out / "safety.tsv"

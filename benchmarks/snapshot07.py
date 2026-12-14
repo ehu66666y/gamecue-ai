@@ -9,10 +9,10 @@ from xml.sax.saxutils import escape
 HERE = Path(__file__).resolve().parent
 EXPECTED = "bd183bd9026897069351452009e5d21c5c57cdf91fe6639d23e3c882ed1a974a"
 ROWS = (
-    ("exact", "All requests", "全部口令"),
-    ("actionPrecision", "Correct when proposed", "已给出的动作建议中，答对"),
-    ("activeRecall", "Requested actions found", "应当提议动作时，答对"),
-    ("cancelRecall", "Withdrawals recognized", "应当撤销时，识别出来"),
+    ("exact", "All requests", "全部口令正确率"),
+    ("actionPrecision", "Correct when proposed", "动作建议精确率"),
+    ("activeRecall", "Requested actions found", "动作请求召回率"),
+    ("cancelRecall", "Withdrawals recognized", "撤销请求召回率"),
 )
 
 
@@ -28,7 +28,7 @@ def render(metrics, zh):
     ]
     title, sub, count, pct, interval, note = (s[zh] for s in words)
     lines = [
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 358" role="img" aria-labelledby="t d">',
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 358" width="1130" height="358" role="img" aria-labelledby="t d">',
         f'<title id="t">{title} · {sub}</title>',
         '<desc id="d">' + '. '.join(f"{r[1+zh]} {metrics[r[0]]['pct']}%" for r in ROWS) + '. ' + note + '</desc>',
         '<rect width="1130" height="358" fill="#f5f6ef"/>',

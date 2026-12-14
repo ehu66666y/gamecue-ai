@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 358" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 358" width="1130" height="358" role="img" aria-labelledby="t d">
 <title id="t">四个陌生场景 · 256 条中英文口令</title>
-<desc id="d">全部口令 90.23%. 已给出的动作建议中，答对 97.73%. 应当提议动作时，答对 89.58%. 应当撤销时，识别出来 93.75%. 两端统计结果一致。题目由 AI 编写。本组只检查建议，不执行游戏动作。</desc>
+<desc id="d">全部口令正确率 90.23%. 动作建议精确率 97.73%. 动作请求召回率 89.58%. 撤销请求召回率 93.75%. 两端统计结果一致。题目由 AI 编写。本组只检查建议，不执行游戏动作。</desc>
 <rect width="1130" height="358" fill="#f5f6ef"/>
 <g font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif" style="font-variant-numeric:tabular-nums">
 <text x="30" y="44" fill="#143f42" text-anchor="start" font-weight="650" font-size="28">四个陌生场景</text>
@@ -12,25 +12,25 @@
 <text x="794" y="92" fill="#476360" text-anchor="end" font-weight="550" font-size="16">命中数 / 总数</text>
 <text x="900" y="92" fill="#476360" text-anchor="end" font-weight="550" font-size="16">比例</text>
 <text x="1100" y="92" fill="#476360" text-anchor="end" font-weight="550" font-size="16">95% Wilson 区间</text>
-<text x="30" y="133" fill="#143f42" text-anchor="start" font-weight="600" font-size="19">全部口令</text>
+<text x="30" y="133" fill="#143f42" text-anchor="start" font-weight="600" font-size="19">全部口令正确率</text>
 <rect x="300" y="118" width="350.00" height="16" fill="#d4e1d8"/>
 <rect x="300" y="118" width="315.81" height="16" fill="#126654"/>
 <text x="794" y="133" fill="#143f42" text-anchor="end" font-weight="450" font-size="19">231 / 256</text>
 <text x="900" y="133" fill="#126654" text-anchor="end" font-weight="650" font-size="20">90.23%</text>
 <text x="1100" y="133" fill="#476360" text-anchor="end" font-weight="450" font-size="18">85.98–93.30%</text>
-<text x="30" y="181" fill="#143f42" text-anchor="start" font-weight="450" font-size="19">已给出的动作建议中，答对</text>
+<text x="30" y="181" fill="#143f42" text-anchor="start" font-weight="450" font-size="19">动作建议精确率</text>
 <rect x="300" y="166" width="350.00" height="16" fill="#d4e1d8"/>
 <rect x="300" y="166" width="342.06" height="16" fill="#307581"/>
 <text x="794" y="181" fill="#143f42" text-anchor="end" font-weight="450" font-size="19">129 / 132</text>
 <text x="900" y="181" fill="#307581" text-anchor="end" font-weight="650" font-size="20">97.73%</text>
 <text x="1100" y="181" fill="#476360" text-anchor="end" font-weight="450" font-size="18">93.53–99.22%</text>
-<text x="30" y="229" fill="#143f42" text-anchor="start" font-weight="450" font-size="19">应当提议动作时，答对</text>
+<text x="30" y="229" fill="#143f42" text-anchor="start" font-weight="450" font-size="19">动作请求召回率</text>
 <rect x="300" y="214" width="350.00" height="16" fill="#d4e1d8"/>
 <rect x="300" y="214" width="313.53" height="16" fill="#307581"/>
 <text x="794" y="229" fill="#143f42" text-anchor="end" font-weight="450" font-size="19">129 / 144</text>
 <text x="900" y="229" fill="#307581" text-anchor="end" font-weight="650" font-size="20">89.58%</text>
 <text x="1100" y="229" fill="#476360" text-anchor="end" font-weight="450" font-size="18">83.52–93.59%</text>
-<text x="30" y="277" fill="#143f42" text-anchor="start" font-weight="450" font-size="19">应当撤销时，识别出来</text>
+<text x="30" y="277" fill="#143f42" text-anchor="start" font-weight="450" font-size="19">撤销请求召回率</text>
 <rect x="300" y="262" width="350.00" height="16" fill="#d4e1d8"/>
 <rect x="300" y="262" width="328.12" height="16" fill="#307581"/>
 <text x="794" y="277" fill="#143f42" text-anchor="end" font-weight="450" font-size="19">30 / 32</text>

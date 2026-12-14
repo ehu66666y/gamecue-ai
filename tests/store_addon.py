@@ -31,6 +31,8 @@ renderer/rendering_method="gl_compatibility"
 
 # Exercise actual GUI hit testing, the plugin's receipt ledger and the host inventory.
 DRIVER = r'''extends SceneTree
+const LiveCommands := preload("res://addons/gamecue_ai/live_commands.gd")
+const SceneTurns := preload("res://addons/gamecue_ai/scene_turns.gd")
 const Grounded := preload("res://addons/gamecue_ai/grounded.gd")
 const Refined := preload("res://addons/gamecue_ai/refined.gd")
 const TurnModel := preload("res://addons/gamecue_ai/turn_model.gd")
@@ -70,9 +72,31 @@ func capture(suffix: String) -> void:
     check(image.get_pixel(42, 42) != image.get_pixel(989, 42), "scene and paper rendered")
     check(image.save_png(folder.path_join("first-" + suffix + ".png")) == OK, "saved " + suffix)
 
+func check_commands() -> void:
+    var commands := LiveCommands.new()
+    check(commands.configure({"scan":["scan", "扫描"], "paint":["paint", "涂色"]}), "custom verbs configured")
+    var room := {"actor":"bot", "revision":1, "items":[
+        {"id":"item.1", "generation":2, "label":"Mint box", "names":["mint", "薄荷箱"],
+            "verbs":["scan"], "tags":[], "distance":2, "alignment":0},
+        {"id":"item.2", "generation":1, "label":"Amber box", "names":["amber", "琥珀箱"],
+            "verbs":["paint"], "tags":[], "distance":5, "alignment":0}]}
+    var applied := []
+    var guard := func(_command: Dictionary) -> String: return ""
+    var apply := func(command: Dictionary) -> bool:
+        applied.append([command.verb, command.target])
+        return true
+    var first := commands.ask("扫描薄荷箱", room, 0)
+    check(first.can_confirm and first.target == "item.1", "preview using the game's own names")
+    var chosen := commands.ask("paint amber", room, 1)
+    check(not commands.confirm(first.token, room, 1, guard), "obsolete confirmation rejected")
+    check(commands.confirm(chosen.token, room, 2, guard) and applied.is_empty(), "confirm before effect")
+    check(commands.settle(chosen.token, room, 3, guard, apply), "settle an authorized command")
+    check(applied == [["paint", "item.2"]], "only the chosen target was affected")
+
 func run() -> void:
     check(root.has_node("GameCueAI"), "autoload from editor activation")
     check(not FileAccess.file_exists("res://data/turn_model.json"), "no demo model in the install")
+    check_commands()
     for name in ["review_cache", "turn_guard", "scope"]:
         var helper := load("res://addons/gamecue_ai/" + name + ".gd") as GDScript
         check(helper != null and helper.can_instantiate(), name + " available in an empty project")
@@ -94,6 +118,11 @@ func run() -> void:
     var stop := grounded.decide("取消", context)
     check(stop.decision=="cancel" and stop.target=="" and not stop.requires_confirmation,
         "Grounded cancellation clears the target")
+    var speaker := SceneTurns.new()
+    var near := speaker.decide("递给我离你近的那把", context)
+    check(near.decision=="propose" and near.target=="red" and near.requires_confirmation,
+        "Scene uses the supplied distance, including inside a fresh game")
+    check(speaker.decide("Do not continue.", context).decision=="cancel", "Scene understands withdrawal")
     scene = load("res://addons/gamecue_ai/examples/first_scene/first_scene.tscn").instantiate()
     root.add_child(scene)
     await process_frame
@@ -161,7 +190,8 @@ class StoreTests(unittest.TestCase):
                          "turn_model.gd", "turn_guard.gd", "review_cache.gd", "scope.gd",
                          "plugin.gd", "client.gd", "plugin.cfg", "README.md", "LICENSE.md", "NOTICE.md"]:
                 self.assertEqual(archive.read(store.PREFIX + name), (ROOT / "godot" / store.PREFIX / name).read_bytes())
-            for stem in ("grounded", "role_signals", "role_data"):
+            for stem in ("grounded", "role_signals", "role_data", "scene_turns", "scene_data",
+                         "command_language", "live_commands"):
                 for suffix in (".gd", ".gd.uid"):
                     name = store.PREFIX + stem + suffix
                     self.assertEqual(archive.read(name), (ROOT / "godot" / name).read_bytes())

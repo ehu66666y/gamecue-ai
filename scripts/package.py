@@ -14,9 +14,10 @@ import xml.etree.ElementTree as ET
 import zipfile
 
 if __package__:
-    from . import package_fitted
+    from . import package_fitted, package_unity_kit
 else:
     import package_fitted
+    import package_unity_kit
 
 ROOT = Path(__file__).resolve().parents[1]
 PACK = ROOT / "packages/com.lsm.gameai"
@@ -31,6 +32,7 @@ DEVELOPER_PACKAGES = (
 )
 EXTRA_PACKAGES = tuple(f"GameCueAI-{kind}-{VERSION}.zip" for kind in ("Press", "Playground", "source"))
 HABITS_FILES = ("habits.tscn", "habits.gd", "harbour.gd")
+COMMAND_CASES = ("command_cases.txt", "command_strict_cases.txt")
 SKILLS = ("integrate", "train", "debug", "benchmark", "character", "optimize", "package")
 ADAPTIVE_INPUTS = "benchmarks/holdout07/"
 ADAPTIVE_RESULTS = "benchmarks/results/2026-12-14-adaptive/"
@@ -44,9 +46,43 @@ SCOPE_RESULTS = "benchmarks/results/2026-12-14-scope/"
 GROUNDED_INPUTS = "benchmarks/holdout07e/"
 INTERRUPT_INPUTS = "benchmarks/interrupt07/"
 GROUNDED_RESULTS = "benchmarks/results/2026-12-14-grounded/"
+SCENE_PANELS = {
+    "scene": ("holdout07f", "interrupt07b", "grounded"),
+    "revision": ("holdout07g", "interrupt07c", "baseline"),
+    "focus": ("holdout07h", "interrupt07d", "baseline"),
+}
+TRANSFER_PANELS = {"transfer": "transfer07", "transfer-b": "transfer07b", "transfer-c": "transfer07c"}
+STUDY_CHECKS = {
+    "scene": ("scene07", "scene_chart"),
+    "revision": ("revision07", "revision_chart"),
+    "transfer": ("transfer_eval",),
+    "transfer-b": ("transfer_revision",),
+    "scale": ("scale07", "scale_chart"),
+    "scale-final": ("scale07", "scale_chart"),
+    "transfer-c": ("transfer_launch",),
+    "focus": ("focus07", "focus_chart"),
+}
+# Only published historical runs use --archive. The two launch checks must
+# still validate their original captures against the current runtime.
+HISTORICAL_SUMMARIES = {
+    "scene": "04332206c88889fa0e628b1ec99183d501794701087fb528d10b54bd31bd598e",
+    "revision": "2f736e1f7116e856d281127ec615d6cf3cd33338d51bcfcefa121bc4b24f39b9",
+    "transfer": "0c46b7ff30832b93bfe57e0f38a8acc6e2e2bb1cdebd311b51d46947acfa8e2d",
+    "transfer-b": "934608b30f5ce49b3d9a9b8bd412597f24b057026f8134fb32e5d80ab8493537",
+    "scale": "c2de57b8dabe6f53554d39c4435fa2396cb0fcc4c9d802405d3dfe9483ede53d",
+    "scale-final": "4036b0c881826dafe82de2f47481d06ff762741e25a5de626023216b9485470a",
+}
+STUDY_INPUTS = tuple(f"benchmarks/{panel}/" for turns, stops, _ in SCENE_PANELS.values()
+                     for panel in (turns, stops)) + tuple(f"benchmarks/{panel}/" for panel in TRANSFER_PANELS.values())
+STUDY_RESULTS = {name: f"benchmarks/results/2026-12-14-{name}/" for name in STUDY_CHECKS}
+OVERLAP_EVIDENCE = frozenset({"benchmarks/overlap07.py", "benchmarks/overlap07.json", "benchmarks/OVERLAP07.md"})
+WINDOWS07 = "benchmarks/results/2026-12-14-windows-07/"
+PLAYER_EVIDENCE = frozenset({"benchmarks/player07.py", WINDOWS07 + "summary.json"})
+SNAPSHOT_EVIDENCE = frozenset({"benchmarks/snapshot07.py", "docs/summary-07-en.svg", "docs/summary-07-zh.svg"})
 EVALUATION_FOLDERS = (ADAPTIVE_INPUTS, ADAPTIVE_RESULTS, REFINEMENT_INPUTS, REFINEMENT_RESULTS,
                       RESPONSIVE_INPUTS, RESPONSIVE_RESULTS, CADENCE_RESULTS, SCOPE_INPUTS, SCOPE_RESULTS,
-                      GROUNDED_INPUTS, INTERRUPT_INPUTS, GROUNDED_RESULTS)
+                      GROUNDED_INPUTS, INTERRUPT_INPUTS, GROUNDED_RESULTS,
+                      "benchmarks/drivers07/", WINDOWS07, *STUDY_INPUTS, *STUDY_RESULTS.values())
 
 
 def checked_files(root):
@@ -61,13 +97,11 @@ def checked_files(root):
 
 
 def package_unity(target):
+    # The UPM tarball and the native project overlay share one source allowlist.
+    files = package_unity_kit.source_files()
     with target.open("wb") as output, gzip.GzipFile(fileobj=output, mode="wb", mtime=0) as gz:
         with tarfile.open(fileobj=gz, mode="w", format=tarfile.USTAR_FORMAT) as archive:
-            examples = GODOT / "data/edge"
-            for path in [*checked_files(PACK), *checked_files(examples), GODOT / "data/side_dialogue.json"]:
-                relative = (path.relative_to(PACK).as_posix() if path.is_relative_to(PACK)
-                            else "Samples~/Harbor/" + path.name if path.parent == GODOT / "data"
-                            else "Samples~/Harbor/Edge/" + path.relative_to(examples).as_posix())
+            for relative, path in sorted(files.items()):
                 entry = tarfile.TarInfo("package/" + relative)
                 data = path.read_bytes()
                 entry.size = len(data)
@@ -77,6 +111,9 @@ def package_unity(target):
         for name in ("package.json", "Runtime/GameAIClient.cs", "Runtime/GameBundle.cs", "Samples~/Harbor/harbor.json",
                      "Runtime/ScopedTurns.cs", "Runtime/NativeBundleRuntime.cs", "Components/Dialogue.json",
                      "Runtime/GroundedTurns.cs", "Runtime/RoleData.cs", "Runtime/RoleSignals.cs",
+                     "Runtime/SceneData.cs", "Runtime/SceneIntent.cs",
+                     "Runtime/CommandLanguage.cs", "Runtime/LiveCommands.cs",
+                     "Documentation~/COMMANDS.md", "Documentation~/COMMANDS.zh-CN.md",
                      "Components/GameCueCompanion.cs", "Components/GameCuePlayground.cs", "Editor/GameCueStudio.cs",
                      "Components/LSM.GameAI.Unity.asmdef", "Editor/LSM.GameAI.Editor.asmdef",
                      "Runtime/SideDialogue.cs", "Runtime/InteractionSession.cs", "Runtime/Affordances.cs", "Samples~/Harbor/SceneAffordance.cs",
@@ -88,19 +125,21 @@ def package_unity(target):
 
 def godot_tests():
     tests = ("adaptive", "adaptive_field", "refined_session", "refinement", "cadence07", "review_repeats",
-             "scope07", "scope_guard", "grounded07", "grounded_guard", "interrupt07", "interruption", "studio",
+             "scope07", "scope_guard", "grounded07", "grounded_guard", "interrupt07", "interruption",
+             "scene_ui", "scene_guard", "first_scene_ui", "observation_alignment", "live_commands", "command_reader", "studio",
              "behavior", "capture", "check", "companions", "crowd", "cuepack", "edge", "field",
              "interactions", "memory_provider", "nav_approach_3d", "read_probe", "session", "simulate", "turns_probe")
     folder = package_fitted.checked(GODOT / "tests")
     files = {"tests/" + name + ".gd": package_fitted.checked(folder / (name + ".gd")) for name in tests}
-    uids = {name + ".uid": package_fitted.checked(GODOT / (name + ".uid")) for name in files
-            if (GODOT / (name + ".uid")).exists()}
+    uids = {name + ".uid": package_fitted.checked(GODOT / (name + ".uid")) for name in files}
+    for name in COMMAND_CASES:
+        files["tests/" + name] = package_fitted.checked(folder / name)
     return files | uids
 
 
 def godot_files(demo):
     # Use one reviewed runtime list for standalone, fitted and source distributions.
-    files = package_fitted.cuepack_files()
+    files = package_fitted.developer_files()
     for name, path in package_fitted.project_sources().items():
         # The demonstration owns this optional fitted head. A plugin install
         # must never inject a game's intent model into another project.
@@ -161,15 +200,20 @@ def package_godot(target, demo):
             raise RuntimeError("Godot archive failed its CRC check.")
         for name in ("adaptive.gd", "adaptive_review.gd", "refined.gd", "turn_model.gd",
                      "turn_guard.gd", "review_cache.gd", "scope.gd", "grounded.gd", "role_data.gd", "role_signals.gd",
+                     "scene_data.gd", "scene_turns.gd", "command_language.gd", "live_commands.gd",
                      "studio.gd", "studio_plugin.gd",
                      "actor_journal.gd", "behavior_heads.gd", "crowd.gd", "nav_approach_3d.gd", "cuepack.gd", "cuepack_schema.gd",
                      "side_dialogue.gd", "local_reader.gd", "spatial_choice.gd", "approach.gd", "smart_object.gd", "interaction.gd", "affordances.gd", "plugin.cfg", "client.gd", "rules.gd", "requests.gd", "control_checks.gd", "control_access.gd", "bundle.gd",
                      "frame_policy.gd", "specialists.gd", "motion_timeline.gd", "motion_clips.gd", "micro_motion.gd", "LICENSE.md", "NOTICE.md", "README.md"):
             archive.getinfo("addons/gamecue_ai/" + name)
+            if name.endswith(".gd"):
+                archive.getinfo("addons/gamecue_ai/" + name + ".uid")
         for name in ("ferry.en.json", "behavior.json", "phrasing.json"):
             archive.getinfo(("data/" if demo else "gamecue_examples/") + name)
         archive.getinfo("examples/cuepack/rain.cuepack")
         archive.getinfo("docs/CUEPACK.md")
+        for name in package_fitted.COMMAND_GUIDES:
+            archive.getinfo(name)
         for name in package_fitted.FIRST_FILES:
             archive.getinfo(package_fitted.FIRST_SCENE + name)
         for sample in ("control", "checks", "image", "video", "search", "gameplay"):
@@ -181,14 +225,17 @@ def package_godot(target, demo):
                 archive.getinfo("habits/" + name)
             for cabin in ("cabin.tscn", "cabin.gd", "cabin_world.gd", "cabin_art.gd", "delivery.gd", "room_turns.gd",
                           "adaptive_session.gd", "refined_session.gd", "responsive_session.gd", "scoped_session.gd",
-                          "grounded_session.gd", "companion_session.gd", "room_history.gd",
+                          "grounded_session.gd", "scene_session.gd", "companion_session.gd", "room_history.gd",
                           "crowd.tscn", "crowd.gd", "crowd_scenario.gd"):
                 archive.getinfo("demo/" + cabin)
             archive.getinfo("data/cabin.json")
             archive.getinfo("data/turn_model.json")
             archive.getinfo("tests/scope07.gd")
             archive.getinfo("tests/scope_guard.gd")
-            for test in ("grounded07", "grounded_guard", "interrupt07", "interruption"):
+            for name in COMMAND_CASES:
+                archive.getinfo("tests/" + name)
+            for test in ("grounded07", "grounded_guard", "interrupt07", "interruption", "scene_ui", "scene_guard",
+                         "first_scene_ui", "observation_alignment", "live_commands", "command_reader"):
                 archive.getinfo(f"tests/{test}.gd")
                 archive.getinfo(f"tests/{test}.gd.uid")
             archive.getinfo("data/relations.json")
@@ -215,7 +262,7 @@ def package_tools(target, work):
             write(path, path.relative_to(ROOT).as_posix())
         for name in ("LICENSE", "NOTICE", "AUTHORS.md", "docs/API.md", "docs/MODELS.md", "docs/INTEGRATION.md",
                      "docs/ON-DEVICE.md", "docs/CONTROL-MEDIA.md", "docs/COMMAND-CHECKS.md", "docs/VERIFICATION.md",
-                     "CONTRIBUTING.md", "docs/BUNDLING.md",
+                     "CONTRIBUTING.md", "docs/BUNDLING.md", *package_fitted.COMMAND_GUIDES,
                      "docs/openapi.json", "examples/godot/game_ai.gd", "examples/python/game_ai.py",
                      "examples/pocket/intent.json", "examples/pocket/lines.json",
                      "godot/data/ferry.json", "godot/data/ferry.en.json",
@@ -231,8 +278,12 @@ def package_tools(target, work):
             data = archive.read(path)
             if any(str(ROOT).encode(encoding) in data for encoding in ("utf-8", "utf-16le")):
                 raise RuntimeError("Local build path in " + path)
-        for name in ("cli/GameAI.Cli.dll", "bridge/LSM.GameAI.Bridge.dll", "sdk/netstandard2.1/LSM.GameAI.dll"):
+        for name in ("cli/GameAI.Cli.dll", "bridge/LSM.GameAI.Bridge.dll", *package_fitted.COMMAND_GUIDES):
             archive.getinfo(name)
+        sdk = archive.read("sdk/netstandard2.1/LSM.GameAI.dll")
+        for host in ("cli", "bridge"):
+            if archive.read(host + "/LSM.GameAI.dll") != sdk:
+                raise RuntimeError(f"{host} and the portable SDK contain different GameCue assemblies.")
         archive.extractall(work / "smoke")
     subprocess.run(["dotnet", "cli/GameAI.Cli.dll", "validate",
                     "packages/com.lsm.gameai/Samples~/Harbor/harbor.json"],
@@ -320,7 +371,7 @@ def training_files():
     names.update(f"skills/gamecue-{skill}/SKILL.md" for skill in SKILLS)
     names.update("godot/" + name for name in package_fitted.project_sources())
     names.update("godot/" + name for name in godot_tests())
-    names.update(package_fitted.cuepack_files())
+    names.update(package_fitted.developer_files())
     charts = ("room", "transfer", "latency", "field", "architecture", "cache", "budget")
     names.update(f"docs/figures/{chart}-{lang}.svg" for chart in charts
                  for lang in ("en", "zh"))
@@ -364,9 +415,13 @@ def check_replays(work):
     # Run against the extracted files so a missing dependency cannot be masked by the source checkout.
     subprocess.run([sys.executable, "tests/cuepack.py"], cwd=work, check=True)
     subprocess.run([sys.executable, "tests/turn_roles.py"], cwd=work, check=True)
+    subprocess.run([sys.executable, "tools/gamecue_fit/scene_intent.py", "--check"], cwd=work, check=True)
+    subprocess.run([sys.executable, "tools/gamecue_fit/command_grammar.py"], cwd=work, check=True)
+    subprocess.run([sys.executable, "tests/scene_intent.py"], cwd=work, check=True)
+    subprocess.run([sys.executable, "tests/command_language.py"], cwd=work, check=True)
     for script in ("tools/gamecue_fit/turn_roles.py", "tools/gamecue_fit/behavior.py",
-                   "benchmarks/crowd.py", "benchmarks/field.py",
-                   "benchmarks/field_audit.py", "benchmarks/field_chart.py", "benchmarks/overview.py",
+                   "benchmarks/crowd.py", "benchmarks/replay_room.py",
+                   "benchmarks/field_audit.py", "benchmarks/overview.py",
                    "benchmarks/runtime_figures.py", "docs/experiments/render.py"):
         subprocess.run([sys.executable, script, "--check"], cwd=work, check=True)
 
@@ -425,14 +480,14 @@ def scope_evidence_files():
 def grounded_evidence_files():
     names = {"benchmarks/grounded07.py", "benchmarks/unity07.py", "benchmarks/interruptions07.py",
              "benchmarks/grounded_chart.py",
-             "benchmarks/GROUNDED07.md", "tests/unity/RoleReplay.cs",
-             "packages/com.lsm.gameai/Components/GameCueCompanion.cs",
-             "packages/com.lsm.gameai/Components/Dialogue.json"}
-    # Complete the pinned Mono source set alongside the seven Runtime files in Fit.
-    names.update(f"packages/com.lsm.gameai/Runtime/{stem}.cs" for stem in (
-        "Control", "ControlChecks", "ControlPanel", "GameAIClient", "GameBundle", "GameCue",
-        "GroundedTurns", "IntentMatcher", "Media", "Model", "NativeBundleRuntime", "Prompts",
-        "RoleSignals", "ScopedTurns", "Search"))
+             "benchmarks/GROUNDED07.md", "tests/unity/RoleReplay.cs"}
+    names.add("benchmarks/replay07e.py")
+    names.update("benchmarks/pinned/grounded/" + name + ".txt" for name in
+                 ("ScopedTurns.cs", "GameCueCompanion.cs", "plugin.cfg", "studio.gd", "cabin.gd", "adaptive.gd",
+                  "adaptive_session.gd"))
+    names.add("benchmarks/pinned/grounded/previous.json")
+    # Live Unity sources and the two pinned Rain House scripts ship in both
+    # kits. replay07e stages only the recorded subset for the older policies.
     names.update(GROUNDED_INPUTS + name for name in
                  ("README.md", "build.py", "accepted.json", "groups.json", "zh.txt", "en.txt", "lock.json"))
     names.update(GROUNDED_INPUTS + "audit/" + name for name in
@@ -450,13 +505,101 @@ def grounded_evidence_files():
     return names
 
 
+def scene_evidence_files():
+    names = {"benchmarks/revision07-lock.json", "benchmarks/revision07-development.json",
+             "benchmarks/focus07-lock.json"}
+    for study, (turns, stops, baseline) in SCENE_PANELS.items():
+        names.update((f"benchmarks/{study.upper()}07.md", f"docs/{study}.svg"))
+        names.update(f"benchmarks/{script}.py" for script in STUDY_CHECKS[study])
+        names.update(f"benchmarks/{turns}/{name}" for name in
+                     ("README.md", "build.py", "accepted.json", "groups.json", "zh.txt", "en.txt", "lock.json"))
+        names.update(f"benchmarks/{stops}/{name}" for name in ("README.md", "build.py", "cases.json", "lock.json"))
+        base = STUDY_RESULTS[study]
+        names.update(base + name for name in ("metadata.json", "summary.json", "blind.json"))
+        names.update(f"{base}{panel}/{engine}-{policy}.json" for panel in ("turns", "interruptions")
+                     for engine in ("godot", "mono") for policy in (baseline, "scene"))
+    return names
+
+
+def transfer_evidence_files():
+    names = {"benchmarks/drivers07/TransferReplay.cs", "benchmarks/drivers07/transfer_replay.gd",
+             "benchmarks/transfer_chart.py", "benchmarks/transfer_revision_chart.py"}
+    for study, panel in TRANSFER_PANELS.items():
+        names.update((f"benchmarks/{panel.upper()}.md", f"docs/{study}.svg"))
+        names.update(f"benchmarks/{script}.py" for script in STUDY_CHECKS[study])
+        names.update(f"benchmarks/{panel}/{name}" for name in
+                     ("README.md", "build.py", "cases.json", "worlds.json", "lock.json"))
+        base = STUDY_RESULTS[study]
+        names.update(base + name for name in ("metadata.json", "summary.json", "input.json"))
+        arms = ("",) if study == "transfer" else ("baseline/", "candidate/")
+        if study != "transfer":
+            names.add(f"benchmarks/{panel}-protocol.json")
+        names.update(base + arm + host + ".json" for arm in arms for host in ("godot", "unity"))
+    return names
+
+
+def scale_evidence_files():
+    names = {"benchmarks/SCALE07.md", "docs/scale.svg", "docs/scale-final.svg",
+             "benchmarks/drivers07/ScaleReplay.cs", "benchmarks/drivers07/scale_replay.gd"}
+    names.update(f"benchmarks/{script}.py" for script in STUDY_CHECKS["scale"])
+    for study in ("scale", "scale-final"):
+        names.update(STUDY_RESULTS[study] + name for name in ("summary.json", "metadata.json", "godot.jsonl", "mono.jsonl"))
+    return names
+
+
 def independent_files():
     return (adaptive_evidence_files() | refinement_evidence_files() | responsive_evidence_files()
-            | scope_evidence_files() | grounded_evidence_files())
+            | scope_evidence_files() | grounded_evidence_files() | scene_evidence_files()
+            | transfer_evidence_files() | scale_evidence_files() | OVERLAP_EVIDENCE | SNAPSHOT_EVIDENCE
+            | PLAYER_EVIDENCE)
+
+
+def study_replays():
+    # Transfer verifies the generated chart in its own --check. No target
+    # thresholds here: an accurately reported miss is evidence worth publishing.
+    for name, scripts in STUDY_CHECKS.items():
+        archive = ("--archive", HISTORICAL_SUMMARIES[name]) if name in HISTORICAL_SUMMARIES else ()
+        for script in scripts:
+            if name == "scale-final":
+                folder = STUDY_RESULTS[name].rstrip("/")
+                if script == "scale_chart":
+                    yield ("-B", "benchmarks/scale_chart.py", "--check", "--evidence", folder,
+                           "--out", "docs/scale-final.svg", *archive)
+                else:
+                    yield ("benchmarks/scale07.py", "--check", "--out", folder, *archive)
+            else:
+                yield (f"benchmarks/{script}.py", "--check", *archive)
+    # Post-hoc text overlap is a separate audit of the sealed panels.
+    yield ("benchmarks/overlap07.py", "--check")
+    yield ("benchmarks/snapshot07.py", "--check")
+    yield ("benchmarks/player07.py", "--check")
+
+
+def scene_training_files():
+    """Public inputs and offline checks for the Scene profile and custom commands."""
+    names = {"tools/gamecue_fit/" + module + ".py" for module in (
+        "role_rules", "scene_checks", "scene_compile", "scene_focus", "scene_intent", "scene_phrases",
+        "scene_policy", "scene_prefilter", "scene_words", "command_grammar")}
+    names.update("tools/gamecue_fit/data/scene/" + name for name in ("README.md", "en.tsv", "zh.tsv"))
+    names.update({"tests/scene_intent.py", "tests/command_language.py", "tests/unity_compile.py",
+                  "tests/GameAI.Tests/LiveCommandSafety.cs", "tests/GameAI.Tests/CommandReaderTests.cs"})
+    names.update("tests/unity/" + name + ".cs" for name in (
+        "MonoSmoke", "ScopedSmoke", "Smoke", "SceneSafety", "SceneUiHost", "SceneUiSmoke", "ObservationAlignment"))
+    # Use checkout paths here. UPM remaps the guides and Harbor example data.
+    names.update(path.relative_to(ROOT).as_posix() for path in package_unity_kit.source_files().values())
+    return names
+
+
+def fit_files():
+    # Both kits include the v0.6 room recordings. Reuse the two original
+    # scripts already sealed for Grounded, without its independent panels.
+    room = {"benchmarks/replay_room.py", "benchmarks/pinned/grounded/smart_object.gd.txt",
+            "benchmarks/pinned/grounded/cabin_world.gd.txt"}
+    return training_files() | snapshot_files() | scene_training_files() | room
 
 
 def package_fit(target, work):
-    names = training_files() | snapshot_files()
+    names = fit_files()
     if (not names.isdisjoint(independent_files())
             or any(name.startswith(EVALUATION_FOLDERS) for name in names)):
         raise ValueError("Independent evaluation evidence cannot enter the training kit.")
@@ -479,7 +622,6 @@ def package_fit(target, work):
     subprocess.run([sys.executable, "tests/motion.py"], cwd=work, check=True)
     subprocess.run([sys.executable, "tests/drafts.py"], cwd=work, check=True)
     check_replays(work)
-    subprocess.run([sys.executable, "benchmarks/cabin.py", "--check"], cwd=work, check=True)
     subprocess.run([sys.executable, "benchmarks/run_locked.py", "--check"], cwd=work, check=True)
     subprocess.run([sys.executable, "tools/gamecue_fit/fit.py", "inspect", "--spec", "examples/fit/ferry.json"],
                    cwd=work, check=True, stdout=subprocess.DEVNULL)
@@ -493,12 +635,23 @@ def package_benchmarks(target, work):
         "godot/data/edge/checks.en.json", "godot/data/edge/control.json", "godot/data/edge/control.en.json",
     )}
     files["index.html"] = ROOT / "scripts/benchmark-index.html"
-    for name in snapshot_files() | training_files() | independent_files():
+    for name in fit_files() | independent_files():
         files[name] = ROOT / name
+    # Some legacy entries come from sealed manifests. Reject ambiguous names
+    # before writing or extracting, including collisions on Windows.
+    if len({name.casefold() for name in files}) != len(files):
+        raise ValueError("Case-insensitive duplicate in benchmark archive")
+    suffixes = {".asmdef", ".cfg", ".cpp", ".cs", ".csv", ".cuepack", ".gd", ".gdextension", ".gif",
+                ".godot", ".hpp", ".jpg", ".json", ".jsonl", ".md", ".meta", ".png", ".py", ".sha256",
+                ".svg", ".tscn", ".tsv", ".txt", ".uid", ".yaml"}
+    for name, path in files.items():
+        if (":" in name or "\\" in name
+                or any(not part or part.startswith(".") or part.endswith((" ", ".")) for part in name.split("/"))
+                or (name not in ("index.html", "LICENSE", "NOTICE") and path.suffix.lower() not in suffixes)
+                or not path.is_relative_to(ROOT) or path.resolve(strict=True) != path or not path.is_file()):
+            raise ValueError(f"Unexpected benchmark input: {name}")
     with zipfile.ZipFile(target, "w") as archive:
         for name, path in sorted(files.items()):
-            if path.is_symlink() or not path.resolve().is_relative_to(ROOT):
-                raise ValueError(f"Unexpected release input: {path}")
             entry = zipfile.ZipInfo(name)
             entry.external_attr = 0o100644 << 16
             archive.writestr(entry, path.read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
@@ -508,12 +661,11 @@ def package_benchmarks(target, work):
         archive.extractall(work)
     check_replays(work)
     subprocess.run([sys.executable, "benchmarks/holdout07e/audit/recompute.py"], cwd=work, check=True)
-    for check in ("adaptive", "adaptive_chart", "review07", "refinement", "refinement_report",
-                  "cadence07", "review_threads", "review_repeats", "paired07", "cadence_threads", "scope07",
-                  "holdout07e/build", "interrupt07/build", "grounded07", "unity07", "interruptions07",
+    for check in ("holdout07e/build", "interrupt07/build", "replay07e",
                   "grounded_chart"):
         subprocess.run([sys.executable, f"benchmarks/{check}.py", "--check"], cwd=work, check=True)
-    subprocess.run([sys.executable, "benchmarks/cabin.py", "--check"], cwd=work, check=True)
+    for args in study_replays():
+        subprocess.run([sys.executable, *args], cwd=work, check=True)
     subprocess.run([sys.executable, "benchmarks/turns.py", "--check"], cwd=work, check=True)
     subprocess.run([sys.executable, "benchmarks/render.py", "--check"], cwd=work, check=True)
     subprocess.run([sys.executable, "benchmarks/compare.py", "--check"], cwd=work, check=True)

@@ -122,11 +122,14 @@ class PackageTests(unittest.TestCase):
                              "demo/room_history.gd", "demo/scoped_session.gd", "data/behavior.json", "data/phrasing.json"):
                     self.assertEqual(files[name], (ROOT / "godot" / name).read_bytes())
                 for stem in ("demo/grounded_session", release.ADDON + "grounded",
-                             release.ADDON + "role_signals", release.ADDON + "role_data"):
+                             release.ADDON + "role_signals", release.ADDON + "role_data",
+                             "demo/scene_session", release.ADDON + "scene_turns", release.ADDON + "scene_data",
+                             release.ADDON + "command_language", release.ADDON + "live_commands"):
                     for suffix in (".gd", ".gd.uid"):
                         name = stem + suffix
                         self.assertEqual(files[name], (ROOT / "godot" / name).read_bytes())
-                for name in ("docs/CUEPACK.md", "examples/cuepack/rain.cuepack", "examples/cuepack/cabin.json",
+                for name in ("docs/COMMANDS.md", "docs/COMMANDS.zh-CN.md", "docs/CUEPACK.md",
+                             "examples/cuepack/rain.cuepack", "examples/cuepack/cabin.json",
                              "examples/cuepack/ferry.json"):
                     self.assertEqual(files[name], (ROOT / name).read_bytes())
                 self.assertFalse(any(n.startswith(("benchmarks/", "tests/", "tools/")) or

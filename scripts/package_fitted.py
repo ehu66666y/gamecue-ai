@@ -18,6 +18,7 @@ TRAINING = ROOT / "benchmarks/results/2026-12-13-specialists/training.json"
 ADDON = "addons/gamecue_ai/"
 FIRST_SCENE = ADDON + "examples/first_scene/"
 FIRST_FILES = ("first_scene.tscn", "first_scene.gd", "ferry_art.gd")
+COMMAND_GUIDES = ("docs/COMMANDS.md", "docs/COMMANDS.zh-CN.md")
 NATIVE = ADDON + "native/"
 DLLS = {"gamecue.dll", "llama.dll", "ggml.dll", "ggml-base.dll", "libomp.dll", "msvcp140.dll",
         "vcruntime140.dll", "vcruntime140_1.dll", "ggml-cpu-x64.dll"}
@@ -201,15 +202,17 @@ GameCue AI © 2026 LSM · [Apache-2.0](Licenses/LICENSE) · [NOTICE](Licenses/NO
 
 
 def demo_config(source):
-    # field.py verifies the original 0.6.0 project byte for byte. The shipped demo alone
-    # carries the distribution version. Never rewrite a source or benchmark fixture.
+    # A second export can start from an already versioned demo. Normalize only
+    # the version in memory, then authenticate the entire recorded project.
     config = source.read_bytes()
     original = b'config/version="0.6.0"'
-    if hashlib.sha256(config).hexdigest() != "9a64cf65e31de18c934957cd733bff45037ad42f818d189f417f58f72b78206d":
+    release = f'config/version="{VERSION}"'.encode("ascii")
+    recorded = config.replace(release, original, 1)
+    if hashlib.sha256(recorded).hexdigest() != "9a64cf65e31de18c934957cd733bff45037ad42f818d189f417f58f72b78206d":
         raise ValueError("Unexpected change in the recorded Rain House project")
-    if config.splitlines().count(original) != 1:
+    if recorded.splitlines().count(original) != 1:
         raise ValueError("Expected the recorded Rain House project version")
-    return config.replace(original, f'config/version="{VERSION}"'.encode("ascii"), 1)
+    return recorded.replace(original, release, 1)
 
 
 def project_sources():
@@ -217,7 +220,7 @@ def project_sources():
     godot = ROOT / "godot"
     names = {"demo/cabin.tscn", "demo/cabin.gd", "demo/cabin_art.gd", "demo/cabin_world.gd",
              "demo/adaptive_session.gd", "demo/refined_session.gd", "demo/responsive_session.gd",
-             "demo/scoped_session.gd", "demo/grounded_session.gd", "demo/companion_session.gd",
+             "demo/scoped_session.gd", "demo/grounded_session.gd", "demo/scene_session.gd", "demo/companion_session.gd",
              "demo/room_history.gd", "data/behavior.json", "data/phrasing.json", "data/turn_model.json",
              "demo/crowd.tscn", "demo/crowd.gd", "demo/crowd_scenario.gd",
              "demo/room_turns.gd", "demo/delivery.gd", "data/relations.json", "data/side_dialogue.json",
@@ -227,7 +230,8 @@ def project_sources():
     names.update(ADDON + name for name in ("interaction.gd", "smart_object.gd", "affordances.gd",
                                           "adaptive.gd", "adaptive_review.gd", "refined.gd", "turn_model.gd",
                                           "turn_guard.gd", "review_cache.gd", "scope.gd",
-                                          "grounded.gd", "role_signals.gd", "role_data.gd",
+                                          "grounded.gd", "role_signals.gd", "role_data.gd", "scene_turns.gd", "scene_data.gd",
+                                          "command_language.gd", "live_commands.gd",
                                           "studio.gd", "studio_plugin.gd",
                                           "actor_journal.gd", "behavior_heads.gd", "crowd.gd", "nav_approach_3d.gd",
                                           "cuepack.gd", "cuepack_schema.gd",
@@ -241,7 +245,7 @@ def project_sources():
     names.update(FIRST_SCENE + name for name in FIRST_FILES)
     for folder in (godot / ADDON / "examples", godot / FIRST_SCENE):
         checked(folder)
-    names.update([n + ".uid" for n in names if n.endswith(".gd") and (godot / (n + ".uid")).exists()])
+    names.update([n + ".uid" for n in names if n.endswith(".gd")])
     for folder in (godot, godot / "demo", godot / "addons", godot / ADDON, godot / "data", godot / "data/edge"):
         checked(folder)
     result = {name: checked(godot / name) for name in names}
@@ -258,8 +262,12 @@ def cuepack_files():
     return {name: checked(ROOT / name) for name in names}
 
 
+def developer_files():
+    return cuepack_files() | {name: checked(ROOT / name) for name in COMMAND_GUIDES}
+
+
 def project_files():
-    files = {**project_sources(), **cuepack_files(), "README.md": guide()}
+    files = {**project_sources(), **developer_files(), "README.md": guide()}
     files["project.godot"] = demo_config(files["project.godot"])
     return files
 

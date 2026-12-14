@@ -19,6 +19,7 @@ PACKAGE = "com.lsm.gameai"
 PACK = ROOT / "packages" / PACKAGE
 NATIVE = ROOT / ".artifacts/unity-native07d"
 DOCS = {"AUTHORS.md", "LICENSE", "NOTICE"}
+COMMAND_GUIDES = ("COMMANDS.md", "COMMANDS.zh-CN.md")
 CHECKSUMS = "SHA256SUMS.txt"
 MODELS = {
     "intent": "bge-small-zh-v1.5-q8_0.gguf",
@@ -38,9 +39,9 @@ ASSETS = ({"Assets/Plugins/x86_64/" + name + ".dll" for name in DLLS}
 
 # A new release input must be deliberate, even if it has a normally allowed
 # extension or somebody regenerated the native checksum file after adding it.
-RUNTIME = ("Affordances Control ControlChecks ControlPanel GameAIClient GameBundle GameCue GroundedTurns "
-           "IntentMatcher InteractionSession Media MicroMotion Model MotionClips MotionPersonality "
-           "NativeBundleRuntime Prompts RoleData RoleSignals ScopedTurns Search SideDialogue").split()
+RUNTIME = ("Affordances CommandLanguage Control ControlChecks ControlPanel GameAIClient GameBundle GameCue GroundedTurns "
+           "IntentMatcher InteractionSession LiveCommands Media MicroMotion Model MotionClips MotionPersonality "
+           "NativeBundleRuntime Prompts RoleData RoleSignals SceneData SceneIntent ScopedTurns Search SideDialogue").split()
 SOURCE = {"README.md", "LICENSE.md", "NOTICE.md", "package.json",
           "Runtime/LSM.GameAI.asmdef", *("Runtime/" + name + ".cs" for name in RUNTIME),
           "Components/GameCueCompanion.cs", "Components/GameCuePlayground.cs",
@@ -89,7 +90,11 @@ def inventory(base, required, optional=()):
 
 def source_files():
     metas = {name + ".meta" for name in SOURCE | {"Runtime", "Components", "Editor"}}
-    files = inventory(PACK, SOURCE, metas)
+    required = {name for name in metas if not name.startswith("Samples~/")}
+    required.update({"Samples~/Harbor/HarborMotion.cs.meta", "Samples~/Harbor/SceneAffordance.cs.meta"})
+    files = inventory(PACK, SOURCE | required, metas - required)
+    for guide in COMMAND_GUIDES:
+        files["Documentation~/" + guide] = plain(ROOT / "docs" / guide)
     data = ROOT / "godot/data"
     for name, path in inventory(data / "edge", EDGE).items():
         files["Samples~/Harbor/Edge/" + name] = path
