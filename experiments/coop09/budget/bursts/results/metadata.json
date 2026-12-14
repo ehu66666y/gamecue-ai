@@ -1,0 +1,49 @@
+{
+  "protocol": 1,
+  "ticks": 128,
+  "warm": 16,
+  "sources": {
+    "experiments/coop09/budget/bursts/PROTOCOL.md": "7d49e83063d3e52a1c0a16be8a50470e235d9df191ca55c82be97c56a4785025",
+    "experiments/coop09/budget/bursts/run.py": "7f39ca20a25f34f273b23173fe05a8889fbd4d48e9522451b63d94807e568e66",
+    "experiments/coop09/budget/bursts/wire.py": "57d1761371af137877e9c5d6a5a75fc1091e9c076552db7fd2fa17e163b62577",
+    "experiments/coop09/budget/bursts/BurstBudget.cs": "37a6855e1229d6254bc1136d2efea5089fe62ca28b8be16dd5a9af49c6d7fc36",
+    "experiments/coop09/budget/bursts/burst_budget.gd": "42c1a4139e9e5a1ffdd4b7ce4f5d5c548a175842c70e3d3606a5faaa0101cf2e",
+    "experiments/coop09/budget/study/run.py": "c2fb2dccc92f8dc7cac1d9a6ec4a93e2c1678d82a99989f15732ef40ec80c1d1",
+    "experiments/coop09/budget/study/Probe.cs": "c7b2d7b00418b7d4aa48a7181330e561eab5b4bc71454bf29b7003e0890cf693",
+    "experiments/coop09/budget/study/probe.gd": "9998753040ac53737f31e19e9c59ba28a75c70c5e85ef527ae11181643e4089c",
+    "experiments/coop09/budget/study/PROTOCOL.md": "c6b560ea67458c4a93e384eb51d10f975dec1c85a27351826538541969633051",
+    "packages/com.lsm.gameai/Runtime/GameCue.cs": "0e51f61973033cb5f8ebcf383717cec93e251e15af731451a1a52b2d86d5f441",
+    "packages/com.lsm.gameai/Runtime/InteractionSession.cs": "9e8c38fc4dd527729d48390f8788f46245f17e76473c2e1c4a79bbc6c26a51e0",
+    "packages/com.lsm.gameai/Runtime/Perception.cs": "a04e7d478d54ffaae45ec7194cf23a4bc040fad3658fc77a6dea961ddc8586fb",
+    "godot/addons/gamecue_ai/rules.gd": "cfd15c11c5e1a1b00665a6741cae528976c08c2f98fdb59919cce1ec9f7265fc",
+    "godot/addons/gamecue_ai/interaction.gd": "29efdefcf1543e05bd03dc8465f1efacc65b728b6ffb63eababa04aebcab87cb",
+    "godot/addons/gamecue_ai/perception.gd": "16d1e82f1cbe866b547d97700a8d509113cad15af05467175414fbebd428df99",
+    "generated/Probe.cs": "1c2f84a31d0f9d4fa1ecf30d55ea6b4886bc648783b72e09c8021ec6c96ac454",
+    "generated/probe.gd": "30c0a33e3b501d130e00080683401ad8e42187987c8f70c6f3285f3ab4f02de2"
+  },
+  "host": {
+    "system": "Windows",
+    "release": "10",
+    "arch": "AMD64",
+    "processor": "AMD Ryzen 9 9950X3D2 16-Core Processor",
+    "logical_cpus": 32,
+    "python": "3.11.9",
+    "sdk": "10.0.303"
+  },
+  "runtime": {
+    "dotnet": {
+      "started_utc": "2026-12-14T20:13:33+00:00",
+      "version": "10.0.16",
+      "timer_hz": 10000000
+    },
+    "godot": {
+      "started_utc": "2026-12-14T20:13:33+00:00",
+      "version": "4.8.0.stable.6b1d9928daae3867beddb1110a99468b4b09cf34",
+      "timer_hz": 1000000
+    }
+  },
+  "sha256": {
+    "dotnet.tsv": "21503ac2f26e810f30d3c711aeb9561abcae1afa2338b4cc109df1927cc5980f",
+    "godot.tsv": "bbaf2c4d65b5bdb78c30ee2b2da08fd6206c7c167026f4dd599d21a1e8b0c8a4"
+  }
+}

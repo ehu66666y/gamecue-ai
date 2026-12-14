@@ -1,0 +1,44 @@
+{
+  "protocol": 1,
+  "ticks": 128,
+  "warm": 16,
+  "sources": {
+    "experiments/coop09/budget/study/PROTOCOL.md": "c6b560ea67458c4a93e384eb51d10f975dec1c85a27351826538541969633051",
+    "experiments/coop09/budget/study/run.py": "c2fb2dccc92f8dc7cac1d9a6ec4a93e2c1678d82a99989f15732ef40ec80c1d1",
+    "experiments/coop09/budget/study/Probe.cs": "c7b2d7b00418b7d4aa48a7181330e561eab5b4bc71454bf29b7003e0890cf693",
+    "experiments/coop09/budget/ObservationBudget.cs": "fdfd1f3db79db299d66027643d2dcb2cd203a89215d92742745a1d79bd7ebb40",
+    "packages/com.lsm.gameai/Runtime/GameCue.cs": "0e51f61973033cb5f8ebcf383717cec93e251e15af731451a1a52b2d86d5f441",
+    "packages/com.lsm.gameai/Runtime/InteractionSession.cs": "9e8c38fc4dd527729d48390f8788f46245f17e76473c2e1c4a79bbc6c26a51e0",
+    "packages/com.lsm.gameai/Runtime/Perception.cs": "a04e7d478d54ffaae45ec7194cf23a4bc040fad3658fc77a6dea961ddc8586fb",
+    "experiments/coop09/budget/study/probe.gd": "9998753040ac53737f31e19e9c59ba28a75c70c5e85ef527ae11181643e4089c",
+    "experiments/coop09/budget/observation_budget.gd": "69427b6f7453f63a93f8da788ab7e2d9b9360aa54f8242f81c8b1c12b78f7a3b",
+    "godot/addons/gamecue_ai/rules.gd": "cfd15c11c5e1a1b00665a6741cae528976c08c2f98fdb59919cce1ec9f7265fc",
+    "godot/addons/gamecue_ai/interaction.gd": "29efdefcf1543e05bd03dc8465f1efacc65b728b6ffb63eababa04aebcab87cb",
+    "godot/addons/gamecue_ai/perception.gd": "16d1e82f1cbe866b547d97700a8d509113cad15af05467175414fbebd428df99"
+  },
+  "host": {
+    "system": "Windows",
+    "release": "10",
+    "arch": "AMD64",
+    "processor": "AMD Ryzen 9 9950X3D2 16-Core Processor",
+    "logical_cpus": 32,
+    "python": "3.11.9",
+    "sdk": "10.0.303"
+  },
+  "runtime": {
+    "dotnet": {
+      "started_utc": "2026-12-14T20:03:34+00:00",
+      "version": "10.0.16",
+      "timer_hz": 10000000
+    },
+    "godot": {
+      "started_utc": "2026-12-14T20:03:34+00:00",
+      "version": "4.8.0.stable.6b1d9928daae3867beddb1110a99468b4b09cf34",
+      "timer_hz": 1000000
+    }
+  },
+  "sha256": {
+    "dotnet.tsv": "a0e6774c0eedc3a221093f58ddf8d233366102f166da608e9cc8753132a3f2df",
+    "godot.tsv": "794facce186fe55b50e56eb15b795059070a260abf2bc380781daa7dca4e0471"
+  }
+}

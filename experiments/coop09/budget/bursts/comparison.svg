@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="568" viewBox="0 0 1360 568" role="img" aria-labelledby="title description" font-family="Segoe UI, Arial, sans-serif">
+<title id="title">Six ticks to refresh 256 actors</title>
+<desc id="description">Godot tick time, service before the deadline, wait and sample age. The adaptive policy spends more looks per tick to avoid expired work.</desc>
+<rect x="0.00" y="0" width="1360.00" height="568" fill="#fcfbf7"/>
+<text x="42.00" y="36" text-anchor="start" font-size="15" font-weight="700" fill="#127469">GAMECUE     /     GODOT 4.8 HEADLESS     /     128 TICKS PER POLICY</text>
+<text x="40.00" y="81" text-anchor="start" font-size="38" font-weight="700" fill="#162e36">Six ticks to refresh 256 actors</text>
+<text x="42.00" y="112" text-anchor="start" font-size="17" font-weight="400" fill="#455e65">Each policy received 2,048 requests. Coverage excludes 64 cancellations in each queued policy. Immediate updates finished before the stops.</text>
+<rect x="42.00" y="135" width="1276.00" height="1" fill="#162e36"/>
+<text x="42.00" y="171" text-anchor="start" font-size="22" font-weight="700" fill="#162e36">Tick time (ms)</text>
+<rect x="462.00" y="158" width="26.00" height="12" fill="#6b99ad"/>
+<text x="497.00" y="171" text-anchor="start" font-size="17" font-weight="700" fill="#162e36">P95</text>
+<rect x="572.00" y="158" width="26.00" height="12" fill="#23475d"/>
+<text x="607.00" y="171" text-anchor="start" font-size="17" font-weight="700" fill="#162e36">P99</text>
+<rect x="749.00" y="151" width="1.00" height="305" fill="#d4dcda"/>
+<text x="779.00" y="171" text-anchor="start" font-size="22" font-weight="700" fill="#162e36">Completed before deadline</text>
+<text x="1176.00" y="171" text-anchor="middle" font-size="17" font-weight="700" fill="#162e36">P95 wait</text>
+<text x="1176.00" y="203" text-anchor="middle" font-size="15" font-weight="400" fill="#455e65">ticks</text>
+<text x="1278.00" y="171" text-anchor="middle" font-size="17" font-weight="700" fill="#162e36">P95 age</text>
+<text x="1278.00" y="203" text-anchor="middle" font-size="15" font-weight="400" fill="#455e65">ticks</text>
+<rect x="232.00" y="213" width="1.00" height="243" fill="#d4dcda"/>
+<text x="232.00" y="203" text-anchor="middle" font-size="15" font-weight="400" fill="#455e65">0</text>
+<rect x="317.00" y="213" width="1.00" height="243" fill="#d4dcda"/>
+<text x="317.00" y="203" text-anchor="middle" font-size="15" font-weight="400" fill="#455e65">5</text>
+<rect x="402.00" y="213" width="1.00" height="243" fill="#d4dcda"/>
+<text x="402.00" y="203" text-anchor="middle" font-size="15" font-weight="400" fill="#455e65">10</text>
+<rect x="487.00" y="213" width="1.00" height="243" fill="#d4dcda"/>
+<text x="487.00" y="203" text-anchor="middle" font-size="15" font-weight="400" fill="#455e65">15</text>
+<rect x="572.00" y="213" width="1.00" height="243" fill="#d4dcda"/>
+<text x="572.00" y="203" text-anchor="middle" font-size="15" font-weight="400" fill="#455e65">20</text>
+<rect x="657.00" y="213" width="1.00" height="243" fill="#d4dcda"/>
+<text x="657.00" y="203" text-anchor="middle" font-size="15" font-weight="400" fill="#455e65">25</text>
+<line x1="515.33" y1="213" x2="515.33" y2="456" stroke="#8b5a24" stroke-width="2" stroke-dasharray="5 5"/>
+<text x="779.00" y="203" text-anchor="start" font-size="15" font-weight="400" fill="#455e65">0%</text>
+<text x="937.00" y="203" text-anchor="middle" font-size="15" font-weight="400" fill="#455e65">50%</text>
+<text x="1095.00" y="203" text-anchor="end" font-size="15" font-weight="400" fill="#455e65">100%</text>
+<text x="42.00" y="242" text-anchor="start" font-size="20" font-weight="700" fill="#162e36">Immediate</text>
+<text x="42.00" y="266" text-anchor="start" font-size="16" font-weight="400" fill="#455e65">Peak 256 looks</text>
+<rect x="232.00" y="227" width="35.94" height="13" fill="#6b99ad"/>
+<text x="276.94" y="239" text-anchor="start" font-size="16" font-weight="600" fill="#162e36">2.114</text>
+<rect x="232.00" y="251" width="422.08" height="13" fill="#23475d"/>
+<text x="663.08" y="263" text-anchor="start" font-size="16" font-weight="600" fill="#162e36">24.828</text>
+<text x="779.00" y="239" text-anchor="start" font-size="18" font-weight="600" fill="#162e36">2,048 / 2,048</text>
+<text x="1095.00" y="239" text-anchor="end" font-size="18" font-weight="700" fill="#162e36">100%</text>
+<rect x="779.00" y="248" width="316.00" height="24" fill="#127469"/>
+<text x="1176.00" y="256" text-anchor="middle" font-size="25" font-weight="700" fill="#162e36">0</text>
+<text x="1278.00" y="256" text-anchor="middle" font-size="25" font-weight="700" fill="#162e36">18</text>
+<rect x="42.00" y="290" width="1276.00" height="1" fill="#d4dcda"/>
+<text x="42.00" y="332" text-anchor="start" font-size="20" font-weight="700" fill="#162e36">Fixed ceiling</text>
+<text x="42.00" y="356" text-anchor="start" font-size="16" font-weight="400" fill="#455e65">Peak 8 looks</text>
+<rect x="232.00" y="317" width="20.86" height="13" fill="#6b99ad"/>
+<text x="261.86" y="329" text-anchor="start" font-size="16" font-weight="600" fill="#162e36">1.227</text>
+<rect x="232.00" y="341" width="21.73" height="13" fill="#23475d"/>
+<text x="262.73" y="353" text-anchor="start" font-size="16" font-weight="600" fill="#162e36">1.278</text>
+<text x="779.00" y="329" text-anchor="start" font-size="18" font-weight="600" fill="#162e36">864 / 1,984</text>
+<text x="1095.00" y="329" text-anchor="end" font-size="18" font-weight="700" fill="#162e36">43.5%</text>
+<rect x="779.00" y="338" width="137.61" height="24" fill="#127469"/>
+<rect x="916.61" y="338" width="178.39" height="24" fill="#ac392b"/>
+<text x="1005.81" y="355" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">1,120 expired</text>
+<text x="1176.00" y="346" text-anchor="middle" font-size="25" font-weight="700" fill="#162e36">5</text>
+<text x="1278.00" y="346" text-anchor="middle" font-size="25" font-weight="700" fill="#162e36">57</text>
+<rect x="42.00" y="380" width="1276.00" height="1" fill="#d4dcda"/>
+<text x="42.00" y="422" text-anchor="start" font-size="20" font-weight="700" fill="#162e36">Adaptive</text>
+<text x="42.00" y="446" text-anchor="start" font-size="16" font-weight="400" fill="#455e65">Target 8 · peak 43</text>
+<rect x="232.00" y="407" width="61.17" height="13" fill="#6b99ad"/>
+<text x="302.17" y="419" text-anchor="start" font-size="16" font-weight="600" fill="#162e36">3.598</text>
+<rect x="232.00" y="431" width="70.96" height="13" fill="#23475d"/>
+<text x="311.96" y="443" text-anchor="start" font-size="16" font-weight="600" fill="#162e36">4.174</text>
+<text x="779.00" y="419" text-anchor="start" font-size="18" font-weight="600" fill="#162e36">1,984 / 1,984</text>
+<text x="1095.00" y="419" text-anchor="end" font-size="18" font-weight="700" fill="#162e36">100%</text>
+<rect x="779.00" y="428" width="316.00" height="24" fill="#127469"/>
+<text x="1176.00" y="436" text-anchor="middle" font-size="25" font-weight="700" fill="#162e36">5</text>
+<text x="1278.00" y="436" text-anchor="middle" font-size="25" font-weight="700" fill="#162e36">20</text>
+<rect x="42.00" y="478" width="1276.00" height="1" fill="#162e36"/>
+<text x="42.00" y="510" text-anchor="start" font-size="18" font-weight="700" fill="#162e36">Adaptive exceeded 8 looks on 88 of 128 ticks.</text>
+<text x="42.00" y="537" text-anchor="start" font-size="16" font-weight="400" fill="#455e65">The dashed line marks the full 60 Hz frame interval (16.667 ms).</text>
+<text x="779.00" y="510" text-anchor="start" font-size="16" font-weight="600" fill="#162e36">Wait covers completed requests. Age covers known samples.</text>
+<text x="779.00" y="537" text-anchor="start" font-size="16" font-weight="400" fill="#455e65">Age excludes 0 / 7,072 / 861 actor-ticks respectively.</text>
+</svg>
