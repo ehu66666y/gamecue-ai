@@ -1,0 +1,7 @@
+## Supplement fixed before joining the answer key
+
+The strict spatial reader cast zero ballots. Its public diagnostics reported invalid input or vocabulary, unknown words and ambiguity. Using those aggregate counts, we added an exploratory **attribute evidence** arm. The original three captures and their primary comparisons stay intact. We made the change without inspecting individual S utterances, the key or any per-case error list. Their hashes were checked by script. A separate blinded author and rater already had access to the questions.
+
+[This extension](../attribute08/README.md) keeps complete public alias matches and interpretable relations. It tolerates unrecognized words. Ignoring an unknown qualifier can make an incorrect object look unique. Treat this as optional evidence to review. Both scene readers count as a single family. Use the agreement and conflict tests, and never treat a score of 10000 as a calibrated probability. A sole vote cannot satisfy the default quorum of two.
+
+The primary exploratory combination accepts an uncontested BGE or attribute proposal and returns to clarification on conflict. Time the two readers on the same scopes in both orders. Report wrong previews, abstentions and regressions along with exact outcomes on all 192 requests. All ten policies, 45 pairwise contrasts and the raw clocks remain available. These are related comparisons on one set of questions. They do not give 45 independent measurements.
