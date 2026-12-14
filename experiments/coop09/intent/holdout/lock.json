@@ -1,0 +1,34 @@
+{
+  "baseline": "ef9878fd50a2ba38947fd8a43bfc5f8f40c6ac46",
+  "bytes": 149022,
+  "created": "2026-12-14T21:02:33.799283+00:00",
+  "data": {
+    "README.md": "456dd40e14ea8d9c1294a1ebe2935aaedc854a9924d51bacc1d654a06b2012a0",
+    "SHA256SUMS": "12979b0484019f7373c7787dc8d387e0879e52550ae006da7af2e77887433bc5",
+    "audit.json": "19be67890198cf5987b90ae4f4eec4c092b8d4410feb89cf60a6e7c5cb72de29",
+    "cases.json": "ad52ae76d7e8683bd6635f2cb2b8b69a2d878853ccb3b2fa89283676591d4471",
+    "masked.json": "8c3f88906afd1863af872a2118257e8533ed3b8d707ae6bfc9a0229715a3375d",
+    "verify.py": "cb51e90254d8fe5c8cb9b32661a4ea30ed8a620d019a3a66d58aa7b2fb87782b",
+    "worlds.json": "49ef92102794652b66b39422924c1a8e15734cd1515cf81125160ad7aa0bebc3"
+  },
+  "fit": "A-G",
+  "format": "gamecue.transferI.1",
+  "gates": {
+    "actionRecallPct": 95,
+    "denominator": 256,
+    "expectedStops": 32,
+    "minimumExact": 244,
+    "noFalsePreviews": true,
+    "noWrongOrSubstitute": true,
+    "p95Micros": 1000
+  },
+  "judge": {
+    "Protocol.md": "abd43e211456426250e857aeec5017628f8e0592b44f80c488775fa3a3756010",
+    "SHA256SUMS": "eaa9508fd8004b55507603585602ddeec4e495dc91d3d6f10b792cf112400527",
+    "judgments.json": "3e955fd9d9a52906a246dd92d360c9881d86b3b3d02d80c0dd0eb55cd655bb66"
+  },
+  "modelDigest": "6d1a4f83398d41954428ab3c4410544a521dca09659c55b6f42516ec43c3025c",
+  "policyDevelopment": "A-H + constructed controls",
+  "protocolDigest": "3395685e02200b388b3781cc7bd5c2e7e60e363940a234182bd9bcba539ef8aa",
+  "sourceDigest": "14e1a9742a09e7384c5af70ae07bed0eecc8af3d1fa6a545b7d200c4ad5ff124"
+}
