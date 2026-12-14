@@ -1,0 +1,182 @@
+[
+  {
+    "id": "aster_hollow",
+    "kind": "bring",
+    "noun": {
+      "zh": "海报",
+      "en": "poster"
+    },
+    "items": [
+      {
+        "id": "tala",
+        "zh": "左上角，画有月面环形山的藏蓝色海报",
+        "en": "Upper left: navy poster showing craters on the moon"
+      },
+      {
+        "id": "vuno",
+        "zh": "右上角，标示北极星方位的紫色海报",
+        "en": "Upper right: plum poster for locating the North Star"
+      },
+      {
+        "id": "lith",
+        "zh": "左下角，展示月食各阶段的紫色海报",
+        "en": "Lower left: plum poster showing stages of a lunar eclipse"
+      },
+      {
+        "id": "dore",
+        "zh": "右下角，标出流星雨轨迹的藏蓝色海报",
+        "en": "Lower right: navy poster tracing meteor showers"
+      }
+    ]
+  },
+  {
+    "id": "bounce_rill",
+    "kind": "bring",
+    "noun": {
+      "zh": "球",
+      "en": "ball"
+    },
+    "items": [
+      {
+        "id": "obin",
+        "zh": "最左边，布满凹点的白色高尔夫球",
+        "en": "Leftmost: dimpled white ball for golf"
+      },
+      {
+        "id": "hessa",
+        "zh": "左起第二颗，棕色椭圆形美式橄榄球，球面有系带",
+        "en": "2nd from left: laced brown oval ball for American football"
+      },
+      {
+        "id": "keti",
+        "zh": "正中间，有红缝线的白色棒球",
+        "en": "Middle: white ball with red stitching for baseball"
+      },
+      {
+        "id": "muro",
+        "zh": "右起第二颗，橙色篮球，球面有黑色分割线",
+        "en": "2nd from right: orange ball with black seams for basketball"
+      },
+      {
+        "id": "ravn",
+        "zh": "最右边，有三个指孔的黑色保龄球",
+        "en": "Rightmost: black ball with three holes for bowling"
+      }
+    ]
+  },
+  {
+    "id": "rind_moon",
+    "kind": "bring",
+    "noun": {
+      "zh": "香料",
+      "en": "spice"
+    },
+    "items": [
+      {
+        "id": "siko",
+        "zh": "左端，红褐色的桂皮筒，煮热苹果酒用的香料",
+        "en": "Left end: russet cinnamon quills, a spice for hot cider"
+      },
+      {
+        "id": "bess",
+        "zh": "中间，红褐色的八角，卤猪肉用的香料",
+        "en": "Middle: russet star anise, a spice for braised pork"
+      },
+      {
+        "id": "eala",
+        "zh": "右端，绿色豆蔻荚，煮奶茶用的香料",
+        "en": "Right end: green cardamom pods, a spice for milky tea"
+      }
+    ]
+  },
+  {
+    "id": "whisper_reef",
+    "kind": "inspect",
+    "noun": {
+      "zh": "珊瑚",
+      "en": "coral"
+    },
+    "items": [
+      {
+        "id": "nimo",
+        "zh": "西北角，藏着小虾的绯红色扇形珊瑚",
+        "en": "Northwest: crimson fan coral sheltering shrimp"
+      },
+      {
+        "id": "vesi",
+        "zh": "东北角，爬着海螺的象牙白脑珊瑚",
+        "en": "Northeast: ivory brain coral dotted with snails"
+      },
+      {
+        "id": "adri",
+        "zh": "西南角，给幼鱼当藏身处的象牙白鹿角珊瑚",
+        "en": "Southwest: ivory staghorn coral sheltering young fish"
+      },
+      {
+        "id": "neva",
+        "zh": "东南角，海马缠着的绯红色管状珊瑚",
+        "en": "Southeast: crimson tube coral with a seahorse"
+      }
+    ]
+  },
+  {
+    "id": "rain_lyceum",
+    "kind": "inspect",
+    "noun": {
+      "zh": "窗",
+      "en": "window"
+    },
+    "items": [
+      {
+        "id": "thia",
+        "zh": "左上方，竖琴旁起雾的拱形窗",
+        "en": "Top left: arched window by a harp, foggy pane"
+      },
+      {
+        "id": "orra",
+        "zh": "右上方，棋盘正上方带裂纹的圆窗",
+        "en": "Top right: round window above a chessboard, cracked pane"
+      },
+      {
+        "id": "fenn",
+        "zh": "左下方，画架旁起雾的圆窗",
+        "en": "Bottom left: round window by an easel, foggy pane"
+      },
+      {
+        "id": "jory",
+        "zh": "右下方，地球仪正上方带裂纹的拱形窗",
+        "en": "Bottom right: arched window above a globe, cracked pane"
+      }
+    ]
+  },
+  {
+    "id": "feather_post",
+    "kind": "inspect",
+    "noun": {
+      "zh": "信",
+      "en": "letter"
+    },
+    "items": [
+      {
+        "id": "leni",
+        "zh": "左上，盖玫瑰印的淡紫色来信，邀人参加婚礼",
+        "en": "Upper left: lilac letter, rose seal, wedding invitation"
+      },
+      {
+        "id": "ulma",
+        "zh": "右上，盖飞蛾印的米白色来信，催还逾期的图书",
+        "en": "Upper right: cream letter, moth seal, overdue library book"
+      },
+      {
+        "id": "azra",
+        "zh": "左下，盖飞蛾印的淡紫色来信，邀人参加生日会",
+        "en": "Lower left: lilac letter, moth seal, birthday invitation"
+      },
+      {
+        "id": "poen",
+        "zh": "右下，盖玫瑰印的米白色来信，寻走失的小狗",
+        "en": "Lower right: cream letter, rose seal, missing puppy"
+      }
+    ]
+  }
+]

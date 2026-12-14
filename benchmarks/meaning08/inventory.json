@@ -1,0 +1,14 @@
+{
+  "S/README.md": "6fa01702012263277fc304f11d4a3ae3fcb60d16577b32406c328447d2c6e26f",
+  "S/build.py": "e9b71e6fe6c62c560f0d21aa89ec2c06cd3cd2709ce5b8ea1355127b9ac1b996",
+  "S/cases.json": "56d94b7c6914741af050ce3d75362a4150e50feb0e719d3aef7b814895f5e3aa",
+  "S/inventory.sha256": "763868cfddfc5cd75eab5cb3e484343d4c6f61dd3b168174348d6b756b72cf26",
+  "S/lock.json": "d2c4cd7252059f6b4b3bdd6f0a13a150f69418ddcff6571037a4f80ded428585",
+  "S/masked.json": "620423c987f7003e3550d01f22ffa6f6c5586c5586c9c4f40b0618909bb8bc04",
+  "S/worlds.json": "f7d44af9a1ae30b2a58a134241d763add0a4b397bb65c6dbb24b477c2a177c56",
+  "layout/layout.json": "5852e5eb2f55135e661d93f45d464dc5f7dfe459d4477ea5e9eea7559ab44a70",
+  "layout/notes.md": "66e6af6ef96bba10e0343f1d53861fb76eb2fb4bd0da7a07bfebf1a057c61fad",
+  "past.sha256": "ae0ab7c2250fdd2c3b68da5bff4db909461481e2a9ac7349f8d1e7851c9cb600",
+  "rating/notes.json": "7fd753aeb9dfc3a6fef89f00afd33b688e2191ff5e2c15fcddb7bf4cc45c5c49",
+  "rating/ratings.json": "def6b62a72663ebd623aa1fe9058e44e3ce68472652f83c7f7be04e03c0f5e2b"
+}

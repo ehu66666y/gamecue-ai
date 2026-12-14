@@ -1,0 +1,434 @@
+[
+  {
+    "id": "aster_hollow",
+    "items": [
+      {
+        "id": "tala",
+        "x": 0,
+        "y": 0,
+        "zh": [
+          ["藏蓝色", "藏蓝", "深蓝色", "深蓝", "蓝色", "蓝"],
+          ["月球", "月亮", "月"],
+          ["月面", "月表", "月球表面", "月球地表"],
+          ["环形山", "月坑", "陨石坑", "撞击坑", "陨坑", "月面环形山", "月球环形山"]
+        ],
+        "en": [
+          ["navy", "navy blue", "navy-blue", "dark blue", "dark-blue", "deep blue", "blue"],
+          ["moon", "lunar"],
+          ["lunar surface", "moon surface"],
+          ["craters", "crater", "impact craters", "impact crater", "lunar craters", "moon craters", "cratered"]
+        ]
+      },
+      {
+        "id": "vuno",
+        "x": 1,
+        "y": 0,
+        "zh": [
+          ["紫色", "紫", "梅紫色", "梅紫", "李子紫"],
+          ["北极星", "北辰"],
+          ["北极星方位", "北极星位置", "北极星定位", "星位", "星位图"]
+        ],
+        "en": [
+          ["plum", "purple", "plum purple", "plum-colored", "plum-coloured"],
+          ["North Star", "Polaris", "Pole Star", "Northstar"],
+          ["North Star locator", "Polaris locator", "star locator", "star finder", "location of Polaris"]
+        ]
+      },
+      {
+        "id": "lith",
+        "x": 0,
+        "y": 1,
+        "zh": [
+          ["紫色", "紫", "梅紫色", "梅紫", "李子紫"],
+          ["月球", "月亮", "月"],
+          ["月食", "月蚀"],
+          ["阶段", "各阶段", "过程", "变化过程", "阶段图", "月食过程", "不同阶段"]
+        ],
+        "en": [
+          ["plum", "purple", "plum purple", "plum-colored", "plum-coloured"],
+          ["moon", "lunar"],
+          ["lunar eclipse", "eclipse"],
+          ["stages", "phases", "sequence", "progression", "eclipse phases", "eclipse stages"]
+        ]
+      },
+      {
+        "id": "dore",
+        "x": 1,
+        "y": 1,
+        "zh": [
+          ["藏蓝色", "藏蓝", "深蓝色", "深蓝", "蓝色", "蓝"],
+          ["流星雨", "流星", "流星群"],
+          ["轨迹", "路径", "轨迹图", "流星轨迹", "流星雨轨迹"]
+        ],
+        "en": [
+          ["navy", "navy blue", "navy-blue", "dark blue", "dark-blue", "deep blue", "blue"],
+          ["meteor showers", "meteor shower", "meteors", "meteor", "shooting stars", "shooting star"],
+          ["trails", "paths", "tracks", "trajectories", "meteor trails", "meteor paths", "streaks", "trail"]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bounce_rill",
+    "items": [
+      {
+        "id": "obin",
+        "x": 0,
+        "y": 0,
+        "zh": [
+          ["白色", "白"],
+          ["凹点", "小凹点", "小坑", "凹坑", "小凹坑", "凹痕", "凹窝", "小凹窝"],
+          ["高尔夫", "高尔夫运动", "高尔夫用"]
+        ],
+        "en": [
+          ["white"],
+          ["dimpled", "dimples", "dimple", "small dimples", "little dimples", "pitted", "indentations", "small pits"],
+          ["golf", "golfing", "for golf"]
+        ]
+      },
+      {
+        "id": "hessa",
+        "x": 1,
+        "y": 0,
+        "zh": [
+          ["棕色", "棕", "褐色", "咖啡色"],
+          ["椭圆形", "椭圆", "卵形", "长椭圆形"],
+          ["系带", "绑带", "系绳"],
+          ["美式橄榄球", "橄榄球", "美式足球"]
+        ],
+        "en": [
+          ["brown"],
+          ["oval", "oval-shaped", "oval shaped", "elliptical", "oblong"],
+          ["laced", "laces", "lacing", "lace"],
+          ["American football", "football", "gridiron football", "gridiron", "for American football"]
+        ]
+      },
+      {
+        "id": "keti",
+        "x": 2,
+        "y": 0,
+        "zh": [
+          ["白色", "白"],
+          ["接缝", "缝线"],
+          ["红缝线", "红色缝线", "红线", "红色线", "红针脚", "红色针脚", "红色接缝"],
+          ["缝纫线", "针脚", "缝合线"],
+          ["棒球", "棒球运动", "棒球用"]
+        ],
+        "en": [
+          ["white"],
+          ["seam", "seams"],
+          ["red stitching", "red stitches", "red seams", "red seam", "red thread", "red-stitched", "red stitched", "red stitch"],
+          ["stitching", "stitches", "stitched"],
+          ["baseball", "for baseball"]
+        ]
+      },
+      {
+        "id": "muro",
+        "x": 3,
+        "y": 0,
+        "zh": [
+          ["橙色", "橙", "橘色", "橘"],
+          ["接缝", "缝线"],
+          ["黑色分割线", "黑分割线", "黑线", "黑色线", "黑色接缝", "黑色缝线", "黑色线条"],
+          ["分割线", "线条", "分隔线"],
+          ["篮球", "篮球运动", "篮球用"]
+        ],
+        "en": [
+          ["orange", "orange-colored", "orange-coloured"],
+          ["seam", "seams"],
+          ["black seams", "black seam", "black lines", "black dividing lines", "black line"],
+          ["dividing lines", "divider lines"],
+          ["basketball", "for basketball"]
+        ]
+      },
+      {
+        "id": "ravn",
+        "x": 4,
+        "y": 0,
+        "zh": [
+          ["黑色", "黑"],
+          ["指孔", "手指孔", "孔洞", "孔", "洞", "手指洞"],
+          ["三个指孔", "三指孔", "三个手指孔", "三个洞", "三个孔", "三孔", "三洞"],
+          ["保龄", "保龄球", "保龄球运动"]
+        ],
+        "en": [
+          ["black"],
+          ["finger holes", "finger hole", "holes", "fingerholes", "finger-holes"],
+          ["three holes", "three finger holes", "three-hole", "three-holed", "3 holes", "3 finger holes", "3-hole", "three fingerholes"],
+          ["bowling", "for bowling"]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rind_moon",
+    "items": [
+      {
+        "id": "siko",
+        "x": 0,
+        "y": 0,
+        "zh": [
+          ["红褐色", "红褐", "红棕色", "红棕", "棕红色", "棕红", "褐色", "棕色"],
+          ["桂皮", "肉桂", "肉桂皮"],
+          ["筒", "筒状", "卷", "卷状", "桂皮筒", "肉桂棒", "桂皮卷"],
+          ["热苹果酒", "苹果酒", "热苹果酒用"],
+          ["饮品", "饮料"]
+        ],
+        "en": [
+          ["russet", "russet brown", "reddish brown", "reddish-brown", "red brown", "red-brown", "brown"],
+          ["cinnamon", "cinnamon bark"],
+          ["quills", "quill", "sticks", "stick", "rolled bark", "rolled", "rolls", "cinnamon sticks"],
+          ["hot cider", "cider", "hot apple cider", "apple cider", "warm cider", "for hot cider", "for cider", "for hot apple cider"],
+          ["beverage", "drink"]
+        ]
+      },
+      {
+        "id": "bess",
+        "x": 1,
+        "y": 0,
+        "zh": [
+          ["红褐色", "红褐", "红棕色", "红棕", "棕红色", "棕红", "褐色", "棕色"],
+          ["八角", "大料", "八角茴香"],
+          ["星形", "星状", "星型", "八角星", "八角星形", "星星形"],
+          ["卤猪肉", "卤肉", "猪肉", "卤味", "卤菜", "卤猪肉用", "卤肉用"]
+        ],
+        "en": [
+          ["russet", "russet brown", "reddish brown", "reddish-brown", "red brown", "red-brown", "brown"],
+          ["star anise"],
+          ["star", "star-shaped", "star shaped", "star-like", "starlike"],
+          ["braised pork", "pork", "pork braise", "for braised pork", "for pork"]
+        ]
+      },
+      {
+        "id": "eala",
+        "x": 2,
+        "y": 0,
+        "zh": [
+          ["绿色", "绿"],
+          ["豆蔻", "小豆蔻", "绿豆蔻"],
+          ["荚", "果荚", "豆蔻荚"],
+          ["奶茶", "牛奶茶", "茶饮", "茶", "奶茶用"],
+          ["饮品", "饮料"]
+        ],
+        "en": [
+          ["green"],
+          ["cardamom", "cardamon", "green cardamom"],
+          ["pods", "pod", "cardamom pods", "cardamom pod"],
+          ["milky tea", "milk tea", "tea", "for milky tea", "for milk tea", "for tea"],
+          ["beverage", "drink"]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "whisper_reef",
+    "items": [
+      {
+        "id": "nimo",
+        "x": 0,
+        "y": 0,
+        "zh": [
+          ["绯红色", "绯红", "深红色", "深红", "红色", "红"],
+          ["扇形", "扇状", "扇型", "扇面", "海扇", "扇子形"],
+          ["小虾", "虾", "虾子", "海虾"],
+          ["藏身处", "藏身地", "藏身之处", "庇护所"]
+        ],
+        "en": [
+          ["crimson", "crimson red", "deep red", "red"],
+          ["fan", "fan-shaped", "fan shaped", "fanlike", "fan-like", "sea fan"],
+          ["shrimp", "shrimps", "small shrimp", "little shrimp"],
+          ["shelter", "refuge", "hiding place", "hideaway"]
+        ]
+      },
+      {
+        "id": "vesi",
+        "x": 1,
+        "y": 0,
+        "zh": [
+          ["象牙白", "象牙白色", "象牙色", "牙白", "白色", "白", "乳白色"],
+          ["脑", "大脑", "脑状", "脑形", "脑纹", "大脑形"],
+          ["海螺", "螺", "海蜗牛", "螺类"]
+        ],
+        "en": [
+          ["ivory", "ivory white", "ivory-white", "white", "off-white"],
+          ["brain", "brain-like", "brainlike", "brain-shaped", "brain shaped"],
+          ["snails", "snail", "sea snails", "sea snail", "marine snails", "marine snail"]
+        ]
+      },
+      {
+        "id": "adri",
+        "x": 0,
+        "y": 1,
+        "zh": [
+          ["象牙白", "象牙白色", "象牙色", "牙白", "白色", "白", "乳白色"],
+          ["鹿角", "鹿角形", "鹿角状", "枝状", "分枝状", "树枝状"],
+          ["幼鱼", "小鱼", "鱼苗", "小鱼苗"],
+          ["藏身处", "藏身地", "藏身之处", "庇护所"]
+        ],
+        "en": [
+          ["ivory", "ivory white", "ivory-white", "white", "off-white"],
+          ["staghorn", "stag horn", "antlers", "antler", "antler-shaped", "antler-like", "branched", "branching"],
+          ["young fish", "baby fish", "juvenile fish", "little fish", "small fish", "fry"],
+          ["shelter", "refuge", "hiding place", "hideaway"]
+        ]
+      },
+      {
+        "id": "neva",
+        "x": 1,
+        "y": 1,
+        "zh": [
+          ["绯红色", "绯红", "深红色", "深红", "红色", "红"],
+          ["管状", "管形", "管型", "圆管状", "筒状", "管子状"],
+          ["海马"]
+        ],
+        "en": [
+          ["crimson", "crimson red", "deep red", "red"],
+          ["tube", "tubes", "tubular", "tube-shaped", "tube shaped", "tube-like"],
+          ["seahorse", "sea horse"]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rain_lyceum",
+    "items": [
+      {
+        "id": "thia",
+        "x": 0,
+        "y": 0,
+        "zh": [
+          ["拱形", "拱型", "拱门形", "拱状", "拱顶", "拱"],
+          ["起雾", "起了雾", "雾气", "水雾", "雾蒙蒙", "雾", "蒙雾"],
+          ["竖琴", "弦乐器", "乐器"]
+        ],
+        "en": [
+          ["arched", "arch", "arch-shaped", "arch shaped"],
+          ["foggy", "fogged", "misty", "misted", "fog", "mist", "foggy pane", "fogged glass"],
+          ["harp", "stringed instrument", "musical instrument", "instrument"]
+        ]
+      },
+      {
+        "id": "orra",
+        "x": 1,
+        "y": 0,
+        "zh": [
+          ["圆", "圆形", "圆型", "圆状"],
+          ["裂纹", "裂缝", "裂痕", "开裂", "裂开"],
+          ["棋盘", "国际象棋盘", "国际象棋"]
+        ],
+        "en": [
+          ["round", "circular", "circle", "circle-shaped", "circle shaped"],
+          ["cracked", "cracks", "crack", "fractured", "cracked pane", "cracked glass", "fracture", "fissure"],
+          ["chessboard", "chess board", "chess", "game board"]
+        ]
+      },
+      {
+        "id": "fenn",
+        "x": 0,
+        "y": 1,
+        "zh": [
+          ["圆", "圆形", "圆型", "圆状"],
+          ["起雾", "起了雾", "雾气", "水雾", "雾蒙蒙", "雾", "蒙雾"],
+          ["画架", "画板架", "绘画架", "绘画支架"]
+        ],
+        "en": [
+          ["round", "circular", "circle", "circle-shaped", "circle shaped"],
+          ["foggy", "fogged", "misty", "misted", "fog", "mist", "foggy pane", "fogged glass"],
+          ["easel", "painting easel", "art easel", "artist easel", "painting stand"]
+        ]
+      },
+      {
+        "id": "jory",
+        "x": 1,
+        "y": 1,
+        "zh": [
+          ["拱形", "拱型", "拱门形", "拱状", "拱顶", "拱"],
+          ["裂纹", "裂缝", "裂痕", "开裂", "裂开"],
+          ["地球仪", "地球模型", "地球"]
+        ],
+        "en": [
+          ["arched", "arch", "arch-shaped", "arch shaped"],
+          ["cracked", "cracks", "crack", "fractured", "cracked pane", "cracked glass", "fracture", "fissure"],
+          ["globe", "terrestrial globe", "world globe", "earth globe", "model earth"]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "feather_post",
+    "items": [
+      {
+        "id": "leni",
+        "x": 0,
+        "y": 0,
+        "zh": [
+          ["淡紫色", "淡紫", "浅紫色", "浅紫", "丁香紫", "紫色", "紫", "丁香色"],
+          ["玫瑰印", "玫瑰", "玫瑰花", "玫瑰印章", "玫瑰花印", "玫瑰章", "玫瑰图案", "花印"],
+          ["婚礼", "结婚", "婚礼请柬", "结婚喜帖", "喜帖", "婚礼邀请"],
+          ["邀请", "请柬", "请帖", "邀请函", "邀约"]
+        ],
+        "en": [
+          ["lilac", "light purple", "pale purple", "lavender", "purple", "lilac-colored", "lilac-coloured"],
+          ["rose seal", "rose", "rose stamp", "rose emblem", "rose imprint", "rose design", "floral seal", "flower seal"],
+          ["wedding", "wedding invitation", "wedding invite", "marriage", "nuptials"],
+          ["invitation", "invite"]
+        ]
+      },
+      {
+        "id": "ulma",
+        "x": 1,
+        "y": 0,
+        "zh": [
+          ["米白色", "米白", "奶油色", "奶白色", "乳白色", "米色", "白色", "白"],
+          ["飞蛾印", "飞蛾", "蛾", "蛾子", "蛾印", "飞蛾印章", "飞蛾图案", "昆虫印"],
+          ["图书", "书", "书本", "书籍", "借书", "借阅书籍", "图书馆"],
+          ["逾期", "超期", "过期", "逾期未还", "超期未还"],
+          ["催还", "催还通知", "还书提醒", "还书通知", "催书", "催还图书"]
+        ],
+        "en": [
+          ["cream", "cream-colored", "cream-coloured", "creamy white", "off-white", "white"],
+          ["moth seal", "moth", "moth stamp", "moth emblem", "moth imprint", "moth design", "insect seal"],
+          ["library book", "book", "library", "borrowed book"],
+          ["overdue", "past due", "past-due", "late", "overdue book"],
+          ["return reminder", "library reminder", "overdue notice", "reminder", "book return", "return notice"]
+        ]
+      },
+      {
+        "id": "azra",
+        "x": 0,
+        "y": 1,
+        "zh": [
+          ["淡紫色", "淡紫", "浅紫色", "浅紫", "丁香紫", "紫色", "紫", "丁香色"],
+          ["飞蛾印", "飞蛾", "蛾", "蛾子", "蛾印", "飞蛾印章", "飞蛾图案", "昆虫印"],
+          ["生日会", "生日", "生日派对", "生日聚会", "生日邀请", "生日请柬"],
+          ["邀请", "请柬", "请帖", "邀请函", "邀约"]
+        ],
+        "en": [
+          ["lilac", "light purple", "pale purple", "lavender", "purple", "lilac-colored", "lilac-coloured"],
+          ["moth seal", "moth", "moth stamp", "moth emblem", "moth imprint", "moth design", "insect seal"],
+          ["birthday", "birthday party", "birthday celebration", "birthday invitation", "birthday invite", "party"],
+          ["invitation", "invite"]
+        ]
+      },
+      {
+        "id": "poen",
+        "x": 1,
+        "y": 1,
+        "zh": [
+          ["米白色", "米白", "奶油色", "奶白色", "乳白色", "米色", "白色", "白"],
+          ["玫瑰印", "玫瑰", "玫瑰花", "玫瑰印章", "玫瑰花印", "玫瑰章", "玫瑰图案", "花印"],
+          ["小狗", "狗", "狗狗", "幼犬", "小犬", "犬"],
+          ["走失", "走丢", "丢失", "失踪", "遗失", "丢了", "走丢了"],
+          ["寻狗启事", "寻犬启事", "寻狗", "寻犬"]
+        ],
+        "en": [
+          ["cream", "cream-colored", "cream-coloured", "creamy white", "off-white", "white"],
+          ["rose seal", "rose", "rose stamp", "rose emblem", "rose imprint", "rose design", "floral seal", "flower seal"],
+          ["puppy", "pup", "dog", "young dog", "little dog", "pet"],
+          ["missing", "lost"],
+          ["missing puppy notice", "missing dog notice", "lost dog notice"]
+        ]
+      }
+    ]
+  }
+]
