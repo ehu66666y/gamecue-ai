@@ -86,7 +86,7 @@ try
     var pack = GameJson.ReadPack(args[1]);
     if (bench)
         return await Benchmark.RunAsync(client, pack, settings, stop.Token);
-    int failures = 0;
+    var failures = new Dictionary<string, int>(StringComparer.Ordinal);
     foreach (var cue in pack.cues)
     {
         stop.Token.ThrowIfCancellationRequested();
@@ -94,13 +94,19 @@ try
         if (bake && cue.kind is GameTask.Choice or GameTask.Intent) continue;
         var reply = await client.RunAsync(cue, stop.Token);
         Console.WriteLine(JsonSerializer.Serialize(reply, json));
-        if ((model != null || embedder != null) && reply.Reason != ReplyReason.Ok) failures++;
+        if ((model != null || embedder != null) && reply.Reason != ReplyReason.Ok)
+        {
+            string reason = JsonNamingPolicy.CamelCase.ConvertName(reply.Reason.ToString());
+            failures[reason] = failures.GetValueOrDefault(reason) + 1;
+        }
         if (bake && reply.Reason == ReplyReason.Ok) cue.fallback = reply.Text;
     }
 
-    if (failures > 0)
+    if (failures.Count > 0)
     {
-        Console.Error.WriteLine($"{failures} cue(s) used fallback. No draft written.");
+        Console.Error.WriteLine($"{failures.Values.Sum()} cue(s) used fallback. No draft written.");
+        // Keep diagnostic output safe to share without cue IDs, text or backend payloads.
+        Console.Error.WriteLine($"Fallback reasons: {JsonSerializer.Serialize(failures)}");
         return 3;
     }
     if (bake)

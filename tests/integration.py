@@ -91,8 +91,24 @@ def bridge(*args, token=None):
 
 
 class Fixture(BaseHTTPRequestHandler):
+    # The CLI sends sequential calls through one HttpClient. Frame every response
+    # so the connection can stay open instead of racing a close after each cue.
+    protocol_version = "HTTP/1.1"
+
     def log_message(self, *_):
         pass
+
+    def handle_one_request(self):
+        # A terminated bridge can reset an idle keep-alive socket instead of
+        # sending EOF. Only treat that as normal between completed requests.
+        idle = not self.close_connection
+        self.raw_requestline = b""
+        try:
+            super().handle_one_request()
+        except ConnectionResetError:
+            if not idle or self.raw_requestline:
+                raise
+            self.close_connection = True
 
     def do_POST(self):
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
@@ -102,13 +118,17 @@ class Fixture(BaseHTTPRequestHandler):
         if mode == "redirect":
             self.send_response(307)
             self.send_header("Location", f"http://{HOST}:{self.server.server_port}/trap")
+            self.send_header("Content-Length", "0")
+            self.send_header("Connection", "close")
             self.end_headers()
             return
         if mode == "slow":
             self.server.entered.set()
             self.server.release.wait(timeout=5)
-        if mode == "error":
+        if mode in ("error", "error_once"):
             status = 503
+            if mode == "error_once":
+                self.server.mode = "ok"
         message = {"role": "assistant", "content": self.server.reply}
         if mode == "tools":
             message["tool_calls"] = [{"name": "unsupported"}]
@@ -139,6 +159,9 @@ class Fixture(BaseHTTPRequestHandler):
         self.send_response(status)
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(raw)))
+        if mode in ("slow", "large"):
+            # The client can abandon these responses before reading the body.
+            self.send_header("Connection", "close")
         self.end_headers()
         with contextlib.suppress(OSError):
             self.wfile.write(raw)
@@ -388,7 +411,8 @@ class EndToEnd(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             draft = Path(tmp) / "harbor.draft.json"
             run = cli("bake", PACK, draft, *self.args)
-            self.assertEqual(run.returncode, 0, run.stderr)
+            self.assertEqual(run.returncode, 0, f"{run.stderr}Fixture calls: {len(self.server.calls)}")
+            self.assertEqual([json.loads(line)["reason"] for line in run.stdout.splitlines()], ["ok"] * 5)
             result = json.loads(draft.read_text(encoding="utf-8"))["cues"]
             self.assertEqual(len(result), len(CUES))
             self.assertEqual(len(self.server.calls), 5)
@@ -403,10 +427,28 @@ class EndToEnd(unittest.TestCase):
             self.assertEqual(cli("bake", PACK, draft, *self.args).returncode, 2)
             self.assertEqual(draft.read_bytes(), saved)
             self.assertEqual(PACK.read_bytes(), original)
+            self.assertEqual(len(self.server.calls), 5)  # Existing drafts fail before generation.
             failed = Path(tmp) / "failed.draft.json"
             self.server.mode = "error"
-            self.assertEqual(cli("bake", PACK, failed, *self.args).returncode, 3)
+            rejected = cli("bake", PACK, failed, *self.args)
+            self.assertEqual(rejected.returncode, 3)
+            self.assertEqual(len(self.server.calls), 10)
+            self.assertEqual([json.loads(line)["reason"] for line in rejected.stdout.splitlines()],
+                             ["backendError"] * 5)
+            self.assertIn('{"backendError":5}', rejected.stderr)
+            for private in (LINE["id"], LINE["input"], LINE["fallback"], self.server.reply):
+                self.assertNotIn(private, rejected.stderr)
             self.assertFalse(failed.exists())
+            # A single failed cue must still block a partial draft, without retries.
+            self.server.mode = "error_once"
+            partial = cli("bake", PACK, failed, *self.args)
+            self.assertEqual(partial.returncode, 3)
+            self.assertEqual(len(self.server.calls), 15)
+            self.assertEqual([json.loads(line)["reason"] for line in partial.stdout.splitlines()],
+                             ["backendError"] + ["ok"] * 4)
+            self.assertIn('{"backendError":1}', partial.stderr)
+            self.assertFalse(failed.exists())
+            self.assertEqual(PACK.read_bytes(), original)
 
     def test_bench_measures_success_and_fallback_without_text(self):
         with tempfile.TemporaryDirectory() as tmp:
