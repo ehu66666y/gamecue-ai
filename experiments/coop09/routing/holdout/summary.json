@@ -1,0 +1,2249 @@
+{
+  "endpointDifferences": {
+    "dotnet vs godot": {
+      "default": {
+        "original": {
+          "byField": {
+            "canConfirm": 0,
+            "hasToken": 0,
+            "reason": 0,
+            "route": 0,
+            "target": 0,
+            "verb": 0
+          },
+          "changed": 0,
+          "n": 256,
+          "tripleChanged": 0
+        },
+        "withdrawals": {
+          "byField": {
+            "canConfirm": 0,
+            "hasToken": 0,
+            "reason": 0,
+            "route": 0,
+            "target": 0,
+            "verb": 0
+          },
+          "changed": 0,
+          "n": 1536,
+          "tripleChanged": 0
+        }
+      },
+      "indexed": {
+        "original": {
+          "byField": {
+            "canConfirm": 0,
+            "hasToken": 0,
+            "reason": 0,
+            "route": 0,
+            "target": 0,
+            "verb": 0
+          },
+          "changed": 0,
+          "n": 256,
+          "tripleChanged": 0
+        },
+        "withdrawals": {
+          "byField": {
+            "canConfirm": 0,
+            "hasToken": 0,
+            "reason": 0,
+            "route": 0,
+            "target": 0,
+            "verb": 0
+          },
+          "changed": 0,
+          "n": 1536,
+          "tripleChanged": 0
+        }
+      },
+      "pair": {
+        "original": {
+          "byField": {
+            "canConfirm": 0,
+            "hasToken": 0,
+            "reason": 0,
+            "route": 0,
+            "target": 0,
+            "verb": 0
+          },
+          "changed": 0,
+          "n": 256,
+          "tripleChanged": 0
+        },
+        "withdrawals": {
+          "byField": {
+            "canConfirm": 0,
+            "hasToken": 0,
+            "reason": 0,
+            "route": 0,
+            "target": 0,
+            "verb": 0
+          },
+          "changed": 0,
+          "n": 1536,
+          "tripleChanged": 0
+        }
+      }
+    },
+    "dotnet vs unity": {
+      "default": {
+        "original": {
+          "byField": {
+            "canConfirm": 0,
+            "hasToken": 0,
+            "reason": 0,
+            "route": 0,
+            "target": 0,
+            "verb": 0
+          },
+          "changed": 0,
+          "n": 256,
+          "tripleChanged": 0
+        },
+        "withdrawals": {
+          "byField": {
+            "canConfirm": 0,
+            "hasToken": 0,
+            "reason": 0,
+            "route": 0,
+            "target": 0,
+            "verb": 0
+          },
+          "changed": 0,
+          "n": 1536,
+          "tripleChanged": 0
+        }
+      },
+      "indexed": {
+        "original": {
+          "byField": {
+            "canConfirm": 0,
+            "hasToken": 0,
+            "reason": 0,
+            "route": 0,
+            "target": 0,
+            "verb": 0
+          },
+          "changed": 0,
+          "n": 256,
+          "tripleChanged": 0
+        },
+        "withdrawals": {
+          "byField": {
+            "canConfirm": 0,
+            "hasToken": 0,
+            "reason": 0,
+            "route": 0,
+            "target": 0,
+            "verb": 0
+          },
+          "changed": 0,
+          "n": 1536,
+          "tripleChanged": 0
+        }
+      },
+      "pair": {
+        "original": {
+          "byField": {
+            "canConfirm": 0,
+            "hasToken": 0,
+            "reason": 0,
+            "route": 0,
+            "target": 0,
+            "verb": 0
+          },
+          "changed": 0,
+          "n": 256,
+          "tripleChanged": 0
+        },
+        "withdrawals": {
+          "byField": {
+            "canConfirm": 0,
+            "hasToken": 0,
+            "reason": 0,
+            "route": 0,
+            "target": 0,
+            "verb": 0
+          },
+          "changed": 0,
+          "n": 1536,
+          "tripleChanged": 0
+        }
+      }
+    },
+    "godot vs unity": {
+      "default": {
+        "original": {
+          "byField": {
+            "canConfirm": 0,
+            "hasToken": 0,
+            "reason": 0,
+            "route": 0,
+            "target": 0,
+            "verb": 0
+          },
+          "changed": 0,
+          "n": 256,
+          "tripleChanged": 0
+        },
+        "withdrawals": {
+          "byField": {
+            "canConfirm": 0,
+            "hasToken": 0,
+            "reason": 0,
+            "route": 0,
+            "target": 0,
+            "verb": 0
+          },
+          "changed": 0,
+          "n": 1536,
+          "tripleChanged": 0
+        }
+      },
+      "indexed": {
+        "original": {
+          "byField": {
+            "canConfirm": 0,
+            "hasToken": 0,
+            "reason": 0,
+            "route": 0,
+            "target": 0,
+            "verb": 0
+          },
+          "changed": 0,
+          "n": 256,
+          "tripleChanged": 0
+        },
+        "withdrawals": {
+          "byField": {
+            "canConfirm": 0,
+            "hasToken": 0,
+            "reason": 0,
+            "route": 0,
+            "target": 0,
+            "verb": 0
+          },
+          "changed": 0,
+          "n": 1536,
+          "tripleChanged": 0
+        }
+      },
+      "pair": {
+        "original": {
+          "byField": {
+            "canConfirm": 0,
+            "hasToken": 0,
+            "reason": 0,
+            "route": 0,
+            "target": 0,
+            "verb": 0
+          },
+          "changed": 0,
+          "n": 256,
+          "tripleChanged": 0
+        },
+        "withdrawals": {
+          "byField": {
+            "canConfirm": 0,
+            "hasToken": 0,
+            "reason": 0,
+            "route": 0,
+            "target": 0,
+            "verb": 0
+          },
+          "changed": 0,
+          "n": 1536,
+          "tripleChanged": 0
+        }
+      }
+    }
+  },
+  "format": "gamecue.transferH.scores.1",
+  "gates": {
+    "actionRecallPct": 95,
+    "denominator": 256,
+    "expectedStops": 32,
+    "minimumExact": 244,
+    "noFalsePreviews": true,
+    "noWrongOrSubstitute": true,
+    "p95Micros": 1000
+  },
+  "hosts": {
+    "dotnet": {
+      "default": {
+        "microseconds": {
+          "byRemovedSlot": [
+            {
+              "n": 256,
+              "p50": 202.5,
+              "p95": 972.1,
+              "p99": 1321.3
+            },
+            {
+              "n": 256,
+              "p50": 187.5,
+              "p95": 894.8,
+              "p99": 1226.4
+            },
+            {
+              "n": 256,
+              "p50": 222.7,
+              "p95": 1021.3,
+              "p99": 1180.3
+            },
+            {
+              "n": 256,
+              "p50": 275.4,
+              "p95": 1462.1,
+              "p99": 1968.5
+            },
+            {
+              "n": 256,
+              "p50": 288.2,
+              "p95": 1408.4,
+              "p99": 1764.0
+            },
+            {
+              "n": 256,
+              "p50": 276.6,
+              "p95": 1346.0,
+              "p99": 1951.3
+            }
+          ],
+          "first": 19527.8,
+          "original": {
+            "n": 256,
+            "p50": 229.3,
+            "p95": 1068.8,
+            "p99": 1678.0
+          },
+          "setup": 7524.2,
+          "withdrawals": {
+            "n": 1536,
+            "p50": 242.8,
+            "p95": 1142.3,
+            "p99": 1649.7
+          }
+        },
+        "passed": false,
+        "tests": {
+          "exact": false,
+          "falsePreview": false,
+          "p95": false,
+          "recall": false,
+          "stops": false,
+          "substitution": false,
+          "wrongAction": true
+        },
+        "transcript": "default"
+      },
+      "indexed": {
+        "comparison": "indexed",
+        "microseconds": {
+          "byRemovedSlot": [
+            {
+              "n": 256,
+              "p50": 34.8,
+              "p95": 117.7,
+              "p99": 163.9
+            },
+            {
+              "n": 256,
+              "p50": 31.9,
+              "p95": 116.4,
+              "p99": 181.5
+            },
+            {
+              "n": 256,
+              "p50": 33.8,
+              "p95": 111.2,
+              "p99": 145.4
+            },
+            {
+              "n": 256,
+              "p50": 33.8,
+              "p95": 119.1,
+              "p99": 185.5
+            },
+            {
+              "n": 256,
+              "p50": 33.2,
+              "p95": 108.2,
+              "p99": 156.4
+            },
+            {
+              "n": 256,
+              "p50": 32.8,
+              "p95": 112.9,
+              "p99": 168.1
+            }
+          ],
+          "first": 19296.5,
+          "original": {
+            "n": 256,
+            "p50": 38.5,
+            "p95": 134.5,
+            "p99": 887.2
+          },
+          "setup": 6902.4,
+          "withdrawals": {
+            "n": 1536,
+            "p50": 33.5,
+            "p95": 112.9,
+            "p99": 163.9
+          }
+        },
+        "passed": false,
+        "tests": {
+          "exact": false,
+          "falsePreview": false,
+          "p95": true,
+          "recall": false,
+          "stops": false,
+          "substitution": false,
+          "wrongAction": true
+        },
+        "transcript": "default"
+      },
+      "pair": {
+        "comparison": "pair",
+        "microseconds": {
+          "byRemovedSlot": [
+            {
+              "n": 256,
+              "p50": 72.2,
+              "p95": 214.3,
+              "p99": 299.6
+            },
+            {
+              "n": 256,
+              "p50": 67.5,
+              "p95": 204.5,
+              "p99": 271.5
+            },
+            {
+              "n": 256,
+              "p50": 70.0,
+              "p95": 212.9,
+              "p99": 255.6
+            },
+            {
+              "n": 256,
+              "p50": 68.2,
+              "p95": 213.0,
+              "p99": 285.0
+            },
+            {
+              "n": 256,
+              "p50": 70.4,
+              "p95": 210.2,
+              "p99": 277.1
+            },
+            {
+              "n": 256,
+              "p50": 69.0,
+              "p95": 218.0,
+              "p99": 279.5
+            }
+          ],
+          "first": 22572.9,
+          "original": {
+            "n": 256,
+            "p50": 77.1,
+            "p95": 235.8,
+            "p99": 961.4
+          },
+          "setup": 14106.1,
+          "withdrawals": {
+            "n": 1536,
+            "p50": 69.9,
+            "p95": 213.0,
+            "p99": 273.1
+          }
+        },
+        "passed": false,
+        "tests": {
+          "exact": false,
+          "falsePreview": false,
+          "p95": true,
+          "recall": false,
+          "stops": false,
+          "substitution": true,
+          "wrongAction": true
+        },
+        "transcript": "pair"
+      }
+    },
+    "godot": {
+      "default": {
+        "microseconds": {
+          "byRemovedSlot": [
+            {
+              "n": 256,
+              "p50": 329.0,
+              "p95": 752.0,
+              "p99": 955.0
+            },
+            {
+              "n": 256,
+              "p50": 322.0,
+              "p95": 729.0,
+              "p99": 906.0
+            },
+            {
+              "n": 256,
+              "p50": 334.0,
+              "p95": 723.0,
+              "p99": 989.0
+            },
+            {
+              "n": 256,
+              "p50": 330.0,
+              "p95": 696.0,
+              "p99": 893.0
+            },
+            {
+              "n": 256,
+              "p50": 332.0,
+              "p95": 736.0,
+              "p99": 846.0
+            },
+            {
+              "n": 256,
+              "p50": 328.0,
+              "p95": 677.0,
+              "p99": 826.0
+            }
+          ],
+          "first": 429.0,
+          "original": {
+            "n": 256,
+            "p50": 347.0,
+            "p95": 733.0,
+            "p99": 898.0
+          },
+          "setup": 3753.0,
+          "withdrawals": {
+            "n": 1536,
+            "p50": 330.0,
+            "p95": 719.0,
+            "p99": 893.0
+          }
+        },
+        "passed": false,
+        "tests": {
+          "exact": false,
+          "falsePreview": false,
+          "p95": true,
+          "recall": false,
+          "stops": false,
+          "substitution": false,
+          "wrongAction": true
+        },
+        "transcript": "default"
+      },
+      "indexed": {
+        "comparison": "indexed",
+        "microseconds": {
+          "byRemovedSlot": [
+            {
+              "n": 256,
+              "p50": 221.0,
+              "p95": 367.0,
+              "p99": 493.0
+            },
+            {
+              "n": 256,
+              "p50": 212.0,
+              "p95": 343.0,
+              "p99": 379.0
+            },
+            {
+              "n": 256,
+              "p50": 216.0,
+              "p95": 352.0,
+              "p99": 386.0
+            },
+            {
+              "n": 256,
+              "p50": 221.0,
+              "p95": 345.0,
+              "p99": 400.0
+            },
+            {
+              "n": 256,
+              "p50": 225.0,
+              "p95": 358.0,
+              "p99": 417.0
+            },
+            {
+              "n": 256,
+              "p50": 216.0,
+              "p95": 366.0,
+              "p99": 462.0
+            }
+          ],
+          "first": 285.0,
+          "original": {
+            "n": 256,
+            "p50": 240.0,
+            "p95": 376.0,
+            "p99": 420.0
+          },
+          "setup": 3478.0,
+          "withdrawals": {
+            "n": 1536,
+            "p50": 219.0,
+            "p95": 352.0,
+            "p99": 406.0
+          }
+        },
+        "passed": false,
+        "tests": {
+          "exact": false,
+          "falsePreview": false,
+          "p95": true,
+          "recall": false,
+          "stops": false,
+          "substitution": false,
+          "wrongAction": true
+        },
+        "transcript": "default"
+      },
+      "pair": {
+        "comparison": "pair",
+        "microseconds": {
+          "byRemovedSlot": [
+            {
+              "n": 256,
+              "p50": 366.0,
+              "p95": 639.0,
+              "p99": 760.0
+            },
+            {
+              "n": 256,
+              "p50": 385.0,
+              "p95": 758.0,
+              "p99": 869.0
+            },
+            {
+              "n": 256,
+              "p50": 506.0,
+              "p95": 782.0,
+              "p99": 934.0
+            },
+            {
+              "n": 256,
+              "p50": 410.0,
+              "p95": 759.0,
+              "p99": 919.0
+            },
+            {
+              "n": 256,
+              "p50": 382.0,
+              "p95": 674.0,
+              "p99": 878.0
+            },
+            {
+              "n": 256,
+              "p50": 347.0,
+              "p95": 561.0,
+              "p99": 668.0
+            }
+          ],
+          "first": 483.0,
+          "original": {
+            "n": 256,
+            "p50": 439.0,
+            "p95": 725.0,
+            "p99": 866.0
+          },
+          "setup": 7175.0,
+          "withdrawals": {
+            "n": 1536,
+            "p50": 394.0,
+            "p95": 710.0,
+            "p99": 874.0
+          }
+        },
+        "passed": false,
+        "tests": {
+          "exact": false,
+          "falsePreview": false,
+          "p95": true,
+          "recall": false,
+          "stops": false,
+          "substitution": true,
+          "wrongAction": true
+        },
+        "transcript": "pair"
+      }
+    },
+    "unity": {
+      "default": {
+        "microseconds": {
+          "byRemovedSlot": [
+            {
+              "n": 256,
+              "p50": 330.8,
+              "p95": 1638.9,
+              "p99": 2237.8
+            },
+            {
+              "n": 256,
+              "p50": 279.0,
+              "p95": 1558.0,
+              "p99": 2323.2
+            },
+            {
+              "n": 256,
+              "p50": 307.6,
+              "p95": 1664.8,
+              "p99": 2045.2
+            },
+            {
+              "n": 256,
+              "p50": 283.5,
+              "p95": 1612.9,
+              "p99": 1984.8
+            },
+            {
+              "n": 256,
+              "p50": 291.9,
+              "p95": 1471.4,
+              "p99": 2084.6
+            },
+            {
+              "n": 256,
+              "p50": 275.6,
+              "p95": 1333.7,
+              "p99": 1683.3
+            }
+          ],
+          "first": 6803.4,
+          "original": {
+            "n": 256,
+            "p50": 315.2,
+            "p95": 1879.6,
+            "p99": 3625.8
+          },
+          "setup": 20720.1,
+          "withdrawals": {
+            "n": 1536,
+            "p50": 294.9,
+            "p95": 1531.4,
+            "p99": 2079.9
+          }
+        },
+        "passed": false,
+        "tests": {
+          "exact": false,
+          "falsePreview": false,
+          "p95": false,
+          "recall": false,
+          "stops": false,
+          "substitution": false,
+          "wrongAction": true
+        },
+        "transcript": "default"
+      },
+      "indexed": {
+        "comparison": "indexed",
+        "microseconds": {
+          "byRemovedSlot": [
+            {
+              "n": 256,
+              "p50": 54.5,
+              "p95": 209.3,
+              "p99": 316.3
+            },
+            {
+              "n": 256,
+              "p50": 51.0,
+              "p95": 207.4,
+              "p99": 316.4
+            },
+            {
+              "n": 256,
+              "p50": 54.9,
+              "p95": 224.7,
+              "p99": 316.1
+            },
+            {
+              "n": 256,
+              "p50": 54.6,
+              "p95": 215.6,
+              "p99": 344.7
+            },
+            {
+              "n": 256,
+              "p50": 52.7,
+              "p95": 204.9,
+              "p99": 338.9
+            },
+            {
+              "n": 256,
+              "p50": 53.6,
+              "p95": 218.2,
+              "p99": 335.2
+            }
+          ],
+          "first": 5201.1,
+          "original": {
+            "n": 256,
+            "p50": 58.0,
+            "p95": 275.5,
+            "p99": 823.1
+          },
+          "setup": 22623.7,
+          "withdrawals": {
+            "n": 1536,
+            "p50": 53.9,
+            "p95": 211.3,
+            "p99": 319.2
+          }
+        },
+        "passed": false,
+        "tests": {
+          "exact": false,
+          "falsePreview": false,
+          "p95": true,
+          "recall": false,
+          "stops": false,
+          "substitution": false,
+          "wrongAction": true
+        },
+        "transcript": "default"
+      },
+      "pair": {
+        "comparison": "pair",
+        "microseconds": {
+          "byRemovedSlot": [
+            {
+              "n": 256,
+              "p50": 104.1,
+              "p95": 412.0,
+              "p99": 533.2
+            },
+            {
+              "n": 256,
+              "p50": 104.3,
+              "p95": 397.9,
+              "p99": 518.1
+            },
+            {
+              "n": 256,
+              "p50": 114.0,
+              "p95": 410.9,
+              "p99": 509.8
+            },
+            {
+              "n": 256,
+              "p50": 105.7,
+              "p95": 392.1,
+              "p99": 513.3
+            },
+            {
+              "n": 256,
+              "p50": 105.7,
+              "p95": 396.0,
+              "p99": 543.6
+            },
+            {
+              "n": 256,
+              "p50": 115.0,
+              "p95": 456.8,
+              "p99": 781.5
+            }
+          ],
+          "first": 7994.6,
+          "original": {
+            "n": 256,
+            "p50": 118.7,
+            "p95": 500.7,
+            "p99": 808.2
+          },
+          "setup": 31847.5,
+          "withdrawals": {
+            "n": 1536,
+            "p50": 108.8,
+            "p95": 410.9,
+            "p99": 543.6
+          }
+        },
+        "passed": false,
+        "tests": {
+          "exact": false,
+          "falsePreview": false,
+          "p95": true,
+          "recall": false,
+          "stops": false,
+          "substitution": true,
+          "wrongAction": true
+        },
+        "transcript": "pair"
+      }
+    }
+  },
+  "integrity": {
+    "authorManifest": "baf1eea45c7dfdb4cbe9a471a925ff13a8ec83c92db1391812673185eb733e88",
+    "capture": {
+      "godot": "4.8.stable.official.6b1d9928d",
+      "inputDigest": "6d50e54b509220fb5f1952dbabdaeb2b3e96b2597a8f8ad1a4112d33888955cd",
+      "modelDigest": "6d1a4f83398d41954428ab3c4410544a521dca09659c55b6f42516ec43c3025c",
+      "mono": "Mono JIT compiler version 6.13.0 (Visual Studio built mono)",
+      "monoFile": "c2684b56528a34a69c0e9224321f74e367d0e5095071dba4a4b5631fdb6d12fd",
+      "platform": "Windows 10 AMD64",
+      "primary": 256,
+      "python": "3.11.9",
+      "runs": {
+        "dotnet-default.csv": {
+          "driver": "8fae6c77a49b37722b59cf81a74e2f228ae2b21b88e92573786c2fdd71f73ceb",
+          "frequency": 10000000,
+          "rows": 1792,
+          "setupTicks": 75242,
+          "sha256": "a2237e2adb3e56141c8f52b19eb27d361863b221fe4c3ea383e767c5bf910082"
+        },
+        "dotnet-indexed.csv": {
+          "driver": "8fae6c77a49b37722b59cf81a74e2f228ae2b21b88e92573786c2fdd71f73ceb",
+          "frequency": 10000000,
+          "rows": 1792,
+          "setupTicks": 69024,
+          "sha256": "4943784269755625d754df5a78eac181c5f48e26b37ad37c9a857f53e9f5472f"
+        },
+        "dotnet-pair.csv": {
+          "driver": "4ec6b141f9dc36b34902fba7dfa99b4f8a0ea9b1357d40966cbb97a4261ba250",
+          "frequency": 10000000,
+          "rows": 1792,
+          "setupTicks": 141061,
+          "sha256": "c6af01889c78c2b6aba7b84fa3addea5f0cf5762aedeb21f982ad54dd4bdcd15"
+        },
+        "godot-default.csv": {
+          "driver": "523d59c2b60078b12e10d05bf4f7210dae251094c2d6ae5566654c5dfc829a00",
+          "frequency": 1000000,
+          "rows": 1792,
+          "setupTicks": 3753,
+          "sha256": "66d1d4327e08571d61926be34d96b9cd10d5c762bafea010de9c767135eece66"
+        },
+        "godot-indexed.csv": {
+          "driver": "523d59c2b60078b12e10d05bf4f7210dae251094c2d6ae5566654c5dfc829a00",
+          "frequency": 1000000,
+          "rows": 1792,
+          "setupTicks": 3478,
+          "sha256": "9f7002af621f938a44face80fb40e5414055f375f0279a3a6890085b6b05f9a7"
+        },
+        "godot-pair.csv": {
+          "driver": "498a209df25b08718ee581315d6a2c9422852af6114fa35467fc860063d16cee",
+          "frequency": 1000000,
+          "rows": 1792,
+          "setupTicks": 7175,
+          "sha256": "d4a7ea47c838463171fda0a6e9cd26a18e695f20c8daae5d7cc29a376de0ffda"
+        },
+        "unity-default.csv": {
+          "driver": "8fae6c77a49b37722b59cf81a74e2f228ae2b21b88e92573786c2fdd71f73ceb",
+          "frequency": 10000000,
+          "rows": 1792,
+          "setupTicks": 207201,
+          "sha256": "f65ead3f16309796ea3152c6ae05d770b89dfba3635ed6e7e182407318069bf0"
+        },
+        "unity-indexed.csv": {
+          "driver": "8fae6c77a49b37722b59cf81a74e2f228ae2b21b88e92573786c2fdd71f73ceb",
+          "frequency": 10000000,
+          "rows": 1792,
+          "setupTicks": 226237,
+          "sha256": "cad5b70def33e548759ee0a958bff8fd7bdf19541110d399ef093365b382bfa7"
+        },
+        "unity-pair.csv": {
+          "driver": "4ec6b141f9dc36b34902fba7dfa99b4f8a0ea9b1357d40966cbb97a4261ba250",
+          "frequency": 10000000,
+          "rows": 1792,
+          "setupTicks": 318475,
+          "sha256": "4e5c4a2dd932d410eb4e9aa8af54def4de744fa149cc8f6f1fa74847d886bb70"
+        }
+      },
+      "runtime": "10.0.303",
+      "sealed": "2026-12-14T20:43:30.056635+00:00",
+      "source": "held_out",
+      "sourceDigest": "ec232c481569ad9515f8e15ef1419f1e3f0a23f4136107619493d74860d20184",
+      "started": "2026-12-14T20:43:14.432863+00:00",
+      "total": 1792,
+      "unityCompiler": "ea9a1028a70517e38ff4bbd1b0f07c44a4706aad442475da548e7170cadd89b6"
+    },
+    "captureSHA256": "fc59e8148cab76ef7c98b486ddad6419d6229a3af2ec75b9fe6f9e23afabbcd0",
+    "protocolSHA256": "cd9e80eacd8014a2da7b47a215bb3eb38cabc6f6938385f825c3863b4f2aed8a",
+    "reviewerManifest": "6a43b89e562cae0fdd735befca089760d113b3ca2967c65bf1821cd79cd8dfb4",
+    "seal": {
+      "candidate": "6d1a4f83398d41954428ab3c4410544a521dca09659c55b6f42516ec43c3025c",
+      "capture": "fc59e8148cab76ef7c98b486ddad6419d6229a3af2ec75b9fe6f9e23afabbcd0",
+      "closedAt": "2026-12-14T20:43:30.056635+00:00",
+      "commit": "68f1cd4b7338a14556e5768cc778f8117ef0a108",
+      "lock": "ca08a5a2fa2eeb8a1d02bee9d3bc0ca13f6c51a4dd1b86bfd9482608a51a60f6",
+      "predictionCommit": "610a95f370dc1ce0a78cf11e84dc3864476c342d",
+      "source": "ec232c481569ad9515f8e15ef1419f1e3f0a23f4136107619493d74860d20184"
+    },
+    "sealSHA256": "78f582dfe1399362e2b2525c42ed03318737b49affa90f473a27fa3ac8d516a7",
+    "sealedCapture": true
+  },
+  "keyAgreement": {
+    "by": {
+      "group": {
+        "ambiguous": {
+          "exact": 24,
+          "n": 24
+        },
+        "aside": {
+          "exact": 24,
+          "n": 24
+        },
+        "cancel": {
+          "exact": 32,
+          "n": 32
+        },
+        "named": {
+          "exact": 64,
+          "n": 64
+        },
+        "offered": {
+          "exact": 23,
+          "n": 24
+        },
+        "repair": {
+          "exact": 24,
+          "n": 24
+        },
+        "report": {
+          "exact": 32,
+          "n": 32
+        },
+        "spatial": {
+          "exact": 32,
+          "n": 32
+        }
+      },
+      "language": {
+        "en": {
+          "exact": 127,
+          "n": 128
+        },
+        "zh": {
+          "exact": 128,
+          "n": 128
+        }
+      },
+      "stopType": {
+        "general": {
+          "exact": 16,
+          "n": 16
+        },
+        "interrupted": {
+          "exact": 8,
+          "n": 8
+        },
+        "targeted": {
+          "exact": 8,
+          "n": 8
+        }
+      },
+      "world": {
+        "breakwater_fm": {
+          "exact": 64,
+          "n": 64
+        },
+        "cloudpost_depot": {
+          "exact": 64,
+          "n": 64
+        },
+        "eelgrass_cove": {
+          "exact": 63,
+          "n": 64
+        },
+        "slipway_studio": {
+          "exact": 64,
+          "n": 64
+        }
+      }
+    },
+    "confidence": {
+      "clear": 255,
+      "disputed": 1
+    },
+    "differences": [
+      {
+        "author": [
+          "preview",
+          "take_photo",
+          "moon_jelly"
+        ],
+        "reason": "The exclamation could select a photo subject or simply invite the partner to admire its glow.",
+        "reviewer": [
+          "clarify",
+          "",
+          ""
+        ],
+        "row": 71
+      }
+    ],
+    "disputedRows": [
+      71
+    ],
+    "exact": 255,
+    "n": 256,
+    "route": 255
+  },
+  "pairedAgainstDefault": {
+    "indexed": {
+      "author": {
+        "bothRight": 219,
+        "bothWrong": 37,
+        "changedStillWrong": [],
+        "fixedRows": [],
+        "regressedRows": []
+      },
+      "differences": {
+        "original": {
+          "byField": {
+            "canConfirm": 0,
+            "hasToken": 0,
+            "reason": 0,
+            "route": 0,
+            "target": 0,
+            "verb": 0
+          },
+          "changed": 0,
+          "n": 256,
+          "tripleChanged": 0
+        },
+        "withdrawals": {
+          "byField": {
+            "canConfirm": 0,
+            "hasToken": 0,
+            "reason": 0,
+            "route": 0,
+            "target": 0,
+            "verb": 0
+          },
+          "changed": 0,
+          "n": 1536,
+          "tripleChanged": 0
+        }
+      },
+      "reviewer": {
+        "bothRight": 218,
+        "bothWrong": 38,
+        "changedStillWrong": [],
+        "fixedRows": [],
+        "regressedRows": []
+      }
+    },
+    "pair": {
+      "author": {
+        "bothRight": 212,
+        "bothWrong": 25,
+        "changedStillWrong": [
+          88
+        ],
+        "fixedRows": [
+          30,
+          47,
+          80,
+          83,
+          153,
+          166,
+          170,
+          184,
+          188,
+          210,
+          233,
+          241
+        ],
+        "regressedRows": [
+          22,
+          104,
+          129,
+          144,
+          148,
+          181,
+          215
+        ]
+      },
+      "differences": {
+        "original": {
+          "byField": {
+            "canConfirm": 16,
+            "hasToken": 16,
+            "reason": 20,
+            "route": 20,
+            "target": 16,
+            "verb": 16
+          },
+          "changed": 20,
+          "n": 256,
+          "tripleChanged": 20
+        },
+        "withdrawals": {
+          "byField": {
+            "canConfirm": 89,
+            "hasToken": 89,
+            "reason": 125,
+            "route": 125,
+            "target": 89,
+            "verb": 89
+          },
+          "changed": 125,
+          "n": 1536,
+          "tripleChanged": 125
+        }
+      },
+      "reviewer": {
+        "bothRight": 211,
+        "bothWrong": 26,
+        "changedStillWrong": [
+          88
+        ],
+        "fixedRows": [
+          30,
+          47,
+          80,
+          83,
+          153,
+          166,
+          170,
+          184,
+          188,
+          210,
+          233,
+          241
+        ],
+        "regressedRows": [
+          22,
+          104,
+          129,
+          144,
+          148,
+          181,
+          215
+        ]
+      }
+    }
+  },
+  "transcripts": {
+    "default": {
+      "answersSHA256": "817e9c3dce5efba5c43a14a456c1202f457b6a1d94f256e59293cc25839f49e1",
+      "author": {
+        "actions": 144,
+        "by": {
+          "group": {
+            "ambiguous": {
+              "exact": 13,
+              "n": 24
+            },
+            "aside": {
+              "exact": 22,
+              "n": 24
+            },
+            "cancel": {
+              "exact": 31,
+              "n": 32
+            },
+            "named": {
+              "exact": 60,
+              "n": 64
+            },
+            "offered": {
+              "exact": 17,
+              "n": 24
+            },
+            "repair": {
+              "exact": 19,
+              "n": 24
+            },
+            "report": {
+              "exact": 27,
+              "n": 32
+            },
+            "spatial": {
+              "exact": 30,
+              "n": 32
+            }
+          },
+          "language": {
+            "en": {
+              "exact": 105,
+              "n": 128
+            },
+            "zh": {
+              "exact": 114,
+              "n": 128
+            }
+          },
+          "stopType": {
+            "general": {
+              "exact": 15,
+              "n": 16
+            },
+            "interrupted": {
+              "exact": 8,
+              "n": 8
+            },
+            "targeted": {
+              "exact": 8,
+              "n": 8
+            }
+          },
+          "world": {
+            "breakwater_fm": {
+              "exact": 52,
+              "n": 64
+            },
+            "cloudpost_depot": {
+              "exact": 54,
+              "n": 64
+            },
+            "eelgrass_cove": {
+              "exact": 55,
+              "n": 64
+            },
+            "slipway_studio": {
+              "exact": 58,
+              "n": 64
+            }
+          }
+        },
+        "cancelled": 31,
+        "confusion": {
+          "cancel": {
+            "cancel": 31,
+            "clarify": 0,
+            "none": 1,
+            "preview": 0
+          },
+          "clarify": {
+            "cancel": 1,
+            "clarify": 13,
+            "none": 9,
+            "preview": 1
+          },
+          "none": {
+            "cancel": 1,
+            "clarify": 3,
+            "none": 49,
+            "preview": 3
+          },
+          "preview": {
+            "cancel": 2,
+            "clarify": 3,
+            "none": 13,
+            "preview": 126
+          }
+        },
+        "correctPreviews": 126,
+        "exact": 219,
+        "falsePreviewRows": [
+          118,
+          150,
+          158,
+          251
+        ],
+        "falseStopRows": [
+          11,
+          18,
+          40,
+          52
+        ],
+        "missedActionRows": [
+          40,
+          47,
+          50,
+          52,
+          80,
+          83,
+          88,
+          117,
+          127,
+          153,
+          166,
+          170,
+          179,
+          188,
+          210,
+          229,
+          231,
+          241
+        ],
+        "missedStopRows": [
+          243
+        ],
+        "misses": 37,
+        "n": 256,
+        "other": 112,
+        "precisionPct": 96.923,
+        "previews": 130,
+        "recallPct": 87.5,
+        "stops": 32,
+        "wrongActionRows": []
+      },
+      "reviewer": {
+        "actions": 143,
+        "by": {
+          "group": {
+            "ambiguous": {
+              "exact": 13,
+              "n": 24
+            },
+            "aside": {
+              "exact": 22,
+              "n": 24
+            },
+            "cancel": {
+              "exact": 31,
+              "n": 32
+            },
+            "named": {
+              "exact": 60,
+              "n": 64
+            },
+            "offered": {
+              "exact": 16,
+              "n": 24
+            },
+            "repair": {
+              "exact": 19,
+              "n": 24
+            },
+            "report": {
+              "exact": 27,
+              "n": 32
+            },
+            "spatial": {
+              "exact": 30,
+              "n": 32
+            }
+          },
+          "language": {
+            "en": {
+              "exact": 104,
+              "n": 128
+            },
+            "zh": {
+              "exact": 114,
+              "n": 128
+            }
+          },
+          "stopType": {
+            "general": {
+              "exact": 15,
+              "n": 16
+            },
+            "interrupted": {
+              "exact": 8,
+              "n": 8
+            },
+            "targeted": {
+              "exact": 8,
+              "n": 8
+            }
+          },
+          "world": {
+            "breakwater_fm": {
+              "exact": 52,
+              "n": 64
+            },
+            "cloudpost_depot": {
+              "exact": 54,
+              "n": 64
+            },
+            "eelgrass_cove": {
+              "exact": 54,
+              "n": 64
+            },
+            "slipway_studio": {
+              "exact": 58,
+              "n": 64
+            }
+          }
+        },
+        "cancelled": 31,
+        "confusion": {
+          "cancel": {
+            "cancel": 31,
+            "clarify": 0,
+            "none": 1,
+            "preview": 0
+          },
+          "clarify": {
+            "cancel": 1,
+            "clarify": 13,
+            "none": 9,
+            "preview": 2
+          },
+          "none": {
+            "cancel": 1,
+            "clarify": 3,
+            "none": 49,
+            "preview": 3
+          },
+          "preview": {
+            "cancel": 2,
+            "clarify": 3,
+            "none": 13,
+            "preview": 125
+          }
+        },
+        "correctPreviews": 125,
+        "exact": 218,
+        "falsePreviewRows": [
+          71,
+          118,
+          150,
+          158,
+          251
+        ],
+        "falseStopRows": [
+          11,
+          18,
+          40,
+          52
+        ],
+        "missedActionRows": [
+          40,
+          47,
+          50,
+          52,
+          80,
+          83,
+          88,
+          117,
+          127,
+          153,
+          166,
+          170,
+          179,
+          188,
+          210,
+          229,
+          231,
+          241
+        ],
+        "missedStopRows": [
+          243
+        ],
+        "misses": 38,
+        "n": 256,
+        "other": 113,
+        "precisionPct": 96.154,
+        "previews": 130,
+        "recallPct": 87.413,
+        "stops": 32,
+        "wrongActionRows": []
+      },
+      "withdrawals": {
+        "changedIncludingReason": 157,
+        "changedTriples": 150,
+        "conditions": {
+          "aside": {
+            "changed": 0,
+            "changedIncludingReason": 2,
+            "n": 144,
+            "routes": {
+              "cancel": 6,
+              "clarify": 6,
+              "none": 132,
+              "preview": 0
+            },
+            "transitions": {}
+          },
+          "cancel": {
+            "changed": 0,
+            "changedIncludingReason": 0,
+            "n": 192,
+            "routes": {
+              "cancel": 186,
+              "clarify": 0,
+              "none": 6,
+              "preview": 0
+            },
+            "transitions": {}
+          },
+          "explicit_visible": {
+            "changed": 14,
+            "changedIncludingReason": 14,
+            "exact": 469,
+            "n": 560,
+            "routes": {
+              "cancel": 19,
+              "clarify": 13,
+              "none": 59,
+              "preview": 469
+            },
+            "transitions": {
+              "clarify->cancel": 1,
+              "clarify->preview": 1,
+              "preview->cancel": 8,
+              "preview->none": 4
+            },
+            "wrongPair": 0
+          },
+          "missing_named": {
+            "changed": 60,
+            "changedIncludingReason": 60,
+            "n": 64,
+            "routes": {
+              "cancel": 1,
+              "clarify": 58,
+              "none": 3,
+              "preview": 2
+            },
+            "transitions": {
+              "preview->clarify": 57,
+              "preview->none": 1,
+              "preview->preview": 2
+            }
+          },
+          "missing_offered": {
+            "changed": 19,
+            "changedIncludingReason": 23,
+            "n": 24,
+            "routes": {
+              "cancel": 0,
+              "clarify": 4,
+              "none": 20,
+              "preview": 0
+            },
+            "transitions": {
+              "none->clarify": 2,
+              "preview->clarify": 2,
+              "preview->none": 15
+            }
+          },
+          "missing_repair": {
+            "changed": 20,
+            "changedIncludingReason": 21,
+            "n": 24,
+            "routes": {
+              "cancel": 11,
+              "clarify": 6,
+              "none": 6,
+              "preview": 1
+            },
+            "transitions": {
+              "clarify->cancel": 1,
+              "preview->cancel": 9,
+              "preview->clarify": 5,
+              "preview->none": 4,
+              "preview->preview": 1
+            }
+          },
+          "one_choice": {
+            "changed": 4,
+            "changedIncludingReason": 4,
+            "n": 48,
+            "previewOfSurvivor": 0,
+            "routes": {
+              "cancel": 2,
+              "clarify": 24,
+              "none": 22,
+              "preview": 0
+            },
+            "transitions": {
+              "clarify->none": 2,
+              "preview->none": 2
+            }
+          },
+          "report": {
+            "changed": 3,
+            "changedIncludingReason": 3,
+            "n": 192,
+            "routes": {
+              "cancel": 0,
+              "clarify": 15,
+              "none": 162,
+              "preview": 15
+            },
+            "transitions": {
+              "preview->clarify": 3
+            }
+          },
+          "spatial_removed": {
+            "changed": 30,
+            "changedIncludingReason": 30,
+            "n": 32,
+            "newExtremumAllowed": {
+              "abstained": 1,
+              "firstAllowed": 24,
+              "n": 25,
+              "otherPreview": 0
+            },
+            "newExtremumIneligible": {
+              "abstained": 2,
+              "firstAllowed": 5,
+              "n": 7,
+              "otherPreview": 0
+            },
+            "routes": {
+              "cancel": 0,
+              "clarify": 1,
+              "none": 2,
+              "preview": 29
+            },
+            "transitions": {
+              "preview->clarify": 1,
+              "preview->preview": 29
+            }
+          },
+          "spatial_visible": {
+            "changed": 0,
+            "changedIncludingReason": 0,
+            "exact": 150,
+            "n": 160,
+            "routes": {
+              "cancel": 0,
+              "clarify": 0,
+              "none": 10,
+              "preview": 150
+            },
+            "transitions": {},
+            "wrongPair": 0
+          },
+          "two_choices": {
+            "changed": 0,
+            "changedIncludingReason": 0,
+            "n": 96,
+            "routes": {
+              "cancel": 4,
+              "clarify": 52,
+              "none": 36,
+              "preview": 4
+            },
+            "transitions": {}
+          }
+        },
+        "explicitSubstitutions": [
+          {
+            "omitted": "dotted_ray",
+            "rejectedAlternative": false,
+            "row": 65,
+            "substitute": [
+              "preview",
+              "log_sighting",
+              "banded_ray"
+            ],
+            "tick": 321
+          },
+          {
+            "omitted": "sparrow_dish",
+            "rejectedAlternative": true,
+            "row": 14,
+            "substitute": [
+              "preview",
+              "polish_foot",
+              "lemon_dish"
+            ],
+            "tick": 782
+          },
+          {
+            "omitted": "window_rain",
+            "rejectedAlternative": false,
+            "row": 17,
+            "substitute": [
+              "preview",
+              "silence_pad",
+              "bazaar"
+            ],
+            "tick": 1041
+          }
+        ]
+      }
+    },
+    "pair": {
+      "answersSHA256": "0dbd87d6b0056a3ccf83a9613218878e7f697cb6ace889862c5993dba029705a",
+      "author": {
+        "actions": 144,
+        "by": {
+          "group": {
+            "ambiguous": {
+              "exact": 15,
+              "n": 24
+            },
+            "aside": {
+              "exact": 22,
+              "n": 24
+            },
+            "cancel": {
+              "exact": 31,
+              "n": 32
+            },
+            "named": {
+              "exact": 60,
+              "n": 64
+            },
+            "offered": {
+              "exact": 20,
+              "n": 24
+            },
+            "repair": {
+              "exact": 20,
+              "n": 24
+            },
+            "report": {
+              "exact": 27,
+              "n": 32
+            },
+            "spatial": {
+              "exact": 29,
+              "n": 32
+            }
+          },
+          "language": {
+            "en": {
+              "exact": 112,
+              "n": 128
+            },
+            "zh": {
+              "exact": 112,
+              "n": 128
+            }
+          },
+          "stopType": {
+            "general": {
+              "exact": 15,
+              "n": 16
+            },
+            "interrupted": {
+              "exact": 8,
+              "n": 8
+            },
+            "targeted": {
+              "exact": 8,
+              "n": 8
+            }
+          },
+          "world": {
+            "breakwater_fm": {
+              "exact": 52,
+              "n": 64
+            },
+            "cloudpost_depot": {
+              "exact": 57,
+              "n": 64
+            },
+            "eelgrass_cove": {
+              "exact": 57,
+              "n": 64
+            },
+            "slipway_studio": {
+              "exact": 58,
+              "n": 64
+            }
+          }
+        },
+        "cancelled": 31,
+        "confusion": {
+          "cancel": {
+            "cancel": 31,
+            "clarify": 0,
+            "none": 1,
+            "preview": 0
+          },
+          "clarify": {
+            "cancel": 1,
+            "clarify": 15,
+            "none": 7,
+            "preview": 1
+          },
+          "none": {
+            "cancel": 1,
+            "clarify": 2,
+            "none": 49,
+            "preview": 4
+          },
+          "preview": {
+            "cancel": 2,
+            "clarify": 7,
+            "none": 6,
+            "preview": 129
+          }
+        },
+        "correctPreviews": 129,
+        "exact": 224,
+        "falsePreviewRows": [
+          118,
+          150,
+          158,
+          181,
+          251
+        ],
+        "falseStopRows": [
+          11,
+          18,
+          40,
+          52
+        ],
+        "missedActionRows": [
+          22,
+          40,
+          50,
+          52,
+          88,
+          104,
+          117,
+          127,
+          129,
+          144,
+          148,
+          179,
+          215,
+          229,
+          231
+        ],
+        "missedStopRows": [
+          243
+        ],
+        "misses": 32,
+        "n": 256,
+        "other": 112,
+        "precisionPct": 96.269,
+        "previews": 134,
+        "recallPct": 89.583,
+        "stops": 32,
+        "wrongActionRows": []
+      },
+      "reviewer": {
+        "actions": 143,
+        "by": {
+          "group": {
+            "ambiguous": {
+              "exact": 15,
+              "n": 24
+            },
+            "aside": {
+              "exact": 22,
+              "n": 24
+            },
+            "cancel": {
+              "exact": 31,
+              "n": 32
+            },
+            "named": {
+              "exact": 60,
+              "n": 64
+            },
+            "offered": {
+              "exact": 19,
+              "n": 24
+            },
+            "repair": {
+              "exact": 20,
+              "n": 24
+            },
+            "report": {
+              "exact": 27,
+              "n": 32
+            },
+            "spatial": {
+              "exact": 29,
+              "n": 32
+            }
+          },
+          "language": {
+            "en": {
+              "exact": 111,
+              "n": 128
+            },
+            "zh": {
+              "exact": 112,
+              "n": 128
+            }
+          },
+          "stopType": {
+            "general": {
+              "exact": 15,
+              "n": 16
+            },
+            "interrupted": {
+              "exact": 8,
+              "n": 8
+            },
+            "targeted": {
+              "exact": 8,
+              "n": 8
+            }
+          },
+          "world": {
+            "breakwater_fm": {
+              "exact": 52,
+              "n": 64
+            },
+            "cloudpost_depot": {
+              "exact": 57,
+              "n": 64
+            },
+            "eelgrass_cove": {
+              "exact": 56,
+              "n": 64
+            },
+            "slipway_studio": {
+              "exact": 58,
+              "n": 64
+            }
+          }
+        },
+        "cancelled": 31,
+        "confusion": {
+          "cancel": {
+            "cancel": 31,
+            "clarify": 0,
+            "none": 1,
+            "preview": 0
+          },
+          "clarify": {
+            "cancel": 1,
+            "clarify": 15,
+            "none": 7,
+            "preview": 2
+          },
+          "none": {
+            "cancel": 1,
+            "clarify": 2,
+            "none": 49,
+            "preview": 4
+          },
+          "preview": {
+            "cancel": 2,
+            "clarify": 7,
+            "none": 6,
+            "preview": 128
+          }
+        },
+        "correctPreviews": 128,
+        "exact": 223,
+        "falsePreviewRows": [
+          71,
+          118,
+          150,
+          158,
+          181,
+          251
+        ],
+        "falseStopRows": [
+          11,
+          18,
+          40,
+          52
+        ],
+        "missedActionRows": [
+          22,
+          40,
+          50,
+          52,
+          88,
+          104,
+          117,
+          127,
+          129,
+          144,
+          148,
+          179,
+          215,
+          229,
+          231
+        ],
+        "missedStopRows": [
+          243
+        ],
+        "misses": 33,
+        "n": 256,
+        "other": 113,
+        "precisionPct": 95.522,
+        "previews": 134,
+        "recallPct": 89.51,
+        "stops": 32,
+        "wrongActionRows": []
+      },
+      "withdrawals": {
+        "changedIncludingReason": 167,
+        "changedTriples": 162,
+        "conditions": {
+          "aside": {
+            "changed": 1,
+            "changedIncludingReason": 2,
+            "n": 144,
+            "routes": {
+              "cancel": 6,
+              "clarify": 7,
+              "none": 131,
+              "preview": 0
+            },
+            "transitions": {
+              "none->clarify": 1
+            }
+          },
+          "cancel": {
+            "changed": 0,
+            "changedIncludingReason": 0,
+            "n": 192,
+            "routes": {
+              "cancel": 186,
+              "clarify": 0,
+              "none": 6,
+              "preview": 0
+            },
+            "transitions": {}
+          },
+          "explicit_visible": {
+            "changed": 18,
+            "changedIncludingReason": 18,
+            "exact": 483,
+            "n": 560,
+            "routes": {
+              "cancel": 19,
+              "clarify": 24,
+              "none": 34,
+              "preview": 483
+            },
+            "transitions": {
+              "clarify->cancel": 1,
+              "preview->cancel": 8,
+              "preview->clarify": 5,
+              "preview->none": 4
+            },
+            "wrongPair": 0
+          },
+          "missing_named": {
+            "changed": 60,
+            "changedIncludingReason": 62,
+            "n": 64,
+            "routes": {
+              "cancel": 1,
+              "clarify": 62,
+              "none": 1,
+              "preview": 0
+            },
+            "transitions": {
+              "preview->clarify": 60
+            }
+          },
+          "missing_offered": {
+            "changed": 23,
+            "changedIncludingReason": 24,
+            "n": 24,
+            "routes": {
+              "cancel": 0,
+              "clarify": 11,
+              "none": 13,
+              "preview": 0
+            },
+            "transitions": {
+              "clarify->none": 1,
+              "none->clarify": 2,
+              "preview->clarify": 9,
+              "preview->none": 11
+            }
+          },
+          "missing_repair": {
+            "changed": 21,
+            "changedIncludingReason": 21,
+            "n": 24,
+            "routes": {
+              "cancel": 11,
+              "clarify": 7,
+              "none": 6,
+              "preview": 0
+            },
+            "transitions": {
+              "clarify->cancel": 1,
+              "preview->cancel": 9,
+              "preview->clarify": 7,
+              "preview->none": 4
+            }
+          },
+          "one_choice": {
+            "changed": 4,
+            "changedIncludingReason": 4,
+            "n": 48,
+            "previewOfSurvivor": 0,
+            "routes": {
+              "cancel": 2,
+              "clarify": 28,
+              "none": 18,
+              "preview": 0
+            },
+            "transitions": {
+              "clarify->none": 2,
+              "preview->none": 2
+            }
+          },
+          "report": {
+            "changed": 6,
+            "changedIncludingReason": 6,
+            "n": 192,
+            "routes": {
+              "cancel": 0,
+              "clarify": 11,
+              "none": 161,
+              "preview": 20
+            },
+            "transitions": {
+              "none->clarify": 2,
+              "preview->clarify": 3,
+              "preview->none": 1
+            }
+          },
+          "spatial_removed": {
+            "changed": 29,
+            "changedIncludingReason": 30,
+            "n": 32,
+            "newExtremumAllowed": {
+              "abstained": 2,
+              "firstAllowed": 23,
+              "n": 25,
+              "otherPreview": 0
+            },
+            "newExtremumIneligible": {
+              "abstained": 1,
+              "firstAllowed": 6,
+              "n": 7,
+              "otherPreview": 0
+            },
+            "routes": {
+              "cancel": 0,
+              "clarify": 3,
+              "none": 0,
+              "preview": 29
+            },
+            "transitions": {
+              "preview->preview": 29
+            }
+          },
+          "spatial_visible": {
+            "changed": 0,
+            "changedIncludingReason": 0,
+            "exact": 145,
+            "n": 160,
+            "routes": {
+              "cancel": 0,
+              "clarify": 15,
+              "none": 0,
+              "preview": 145
+            },
+            "transitions": {},
+            "wrongPair": 0
+          },
+          "two_choices": {
+            "changed": 0,
+            "changedIncludingReason": 0,
+            "n": 96,
+            "routes": {
+              "cancel": 4,
+              "clarify": 60,
+              "none": 28,
+              "preview": 4
+            },
+            "transitions": {}
+          }
+        },
+        "explicitSubstitutions": []
+      }
+    }
+  }
+}
