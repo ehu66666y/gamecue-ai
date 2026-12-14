@@ -1,0 +1,53 @@
+{
+  "platform": {
+    "architecture": "AMD64",
+    "cpu": "AMD Ryzen 9 9950X3D2 16-Core Processor",
+    "logicalCpus": 32,
+    "osVersion": "10.0.26200",
+    "processes": {
+      "godot": {
+        "bits": 64,
+        "runtime": "4.8.0",
+        "timerHz": 1000000
+      },
+      "mono": {
+        "bits": 32,
+        "runtime": "4.0.30319.42000",
+        "timerHz": 10000000
+      },
+      "net": {
+        "bits": 64,
+        "runtime": "10.0.16",
+        "timerHz": 10000000
+      }
+    },
+    "python": "3.11.9",
+    "release": "10",
+    "system": "Windows",
+    "toolchain": {
+      "godot": "4.8.stable.official.6b1d9928d",
+      "monoJit": "6.13.0",
+      "refPack": "10.0.11",
+      "sdk": "10.0.303",
+      "tools": {
+        "dotnet": "64a0b49be5cce1c90c1d980fc195eb851be503fc6c66a314df5ccfd06308b0cd",
+        "godot": "8c7728414c31641c0ce9411dc0e00f2f06915890d7fbf94e63b6592379ee491c",
+        "godotLauncher": "ed6b4ff9746751385a42427bc2000307002a220d3672a9aed9c0fea44669527e",
+        "mono": "c2684b56528a34a69c0e9224321f74e367d0e5095071dba4a4b5631fdb6d12fd",
+        "roslyn": "c2cc1908c15c2cf793ae51d84e73a07826855011233795af9f64b880abf29d9c",
+        "unityCompiler": "ea9a1028a70517e38ff4bbd1b0f07c44a4706aad442475da548e7170cadd89b6",
+        "unityHost": "d2607dbc6c95c252baaba299b659f156b388c6130ac846f79eb4c768f91a019f"
+      }
+    }
+  },
+  "protocolSha256": "a1c7d113bc7d31b29bd9416da7420bc6cea2dd6747d16fe505e683d4e2ec73b4",
+  "rawSha256": {
+    "godot.actors.tsv": "1693f8b25d17b11c2c21812c1bf7efcd001f23c8c538d583b530b49ab47e5671",
+    "godot.batches.tsv": "d1ecd9b2458fd2b65552e4d4e8f0f947f5713bbfa7715884c1b37aa98d328937",
+    "mono.actors.tsv": "1693f8b25d17b11c2c21812c1bf7efcd001f23c8c538d583b530b49ab47e5671",
+    "mono.batches.tsv": "ea68c970fcba3d1de8891eb513dea1276a4d129360d9b8af069813aaced47656",
+    "net.actors.tsv": "1693f8b25d17b11c2c21812c1bf7efcd001f23c8c538d583b530b49ab47e5671",
+    "net.batches.tsv": "2947e9e7349fd325b257d2c56b5ac84e439d023ced222ea43b9bf9aec7c2f987"
+  },
+  "startedUtc": "2026-12-14T15:43:52Z"
+}

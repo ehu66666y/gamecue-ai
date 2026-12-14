@@ -10,6 +10,77 @@ const MAX_CUES := 32
 const DIRECTIONS := ["unknown", "left", "right", "front"]
 const KINDS := ["sight", "sound", "proximity", "glimpse"]
 
+## Optional per-world cache of static public rows. Preparing a row grants no
+## permission. Always supply fresh evidence and an explicit live list.
+class Catalog:
+	# Keep the identity map inside the functions that enforce registration.
+	# Do not expose a mutable dictionary, including via Object.get().
+	var _owns: Callable:
+		set(value):
+			if _owns.is_null():
+				_owns = value
+	var _prepare: Callable
+	var _forget: Callable
+	var _clear: Callable
+
+	func _init(capacity := 1024) -> void:
+		if not _owns.is_null():
+			return
+		var rows := {}
+		_owns = func(item: Dictionary) -> bool:
+			var key: Variant = item.get("id")
+			return key is String and key.length() <= 64 and is_same(rows.get(key), item)
+		_prepare = func(source: Dictionary) -> Dictionary:
+			var row := _freeze(source)
+			if row.is_empty() or (rows.size() >= capacity and not rows.has(row.id)):
+				return {}
+			rows[row.id] = row
+			return row
+		_forget = func(snapshot: Dictionary) -> bool:
+			var key: Variant = snapshot.get("id")
+			return key is String and key.length() <= 64 and is_same(rows.get(key), snapshot) and rows.erase(key)
+		_clear = func() -> void: rows.clear()
+
+	## Rebuild after a generation, position or descriptor change.
+	func prepare(source: Dictionary) -> Dictionary:
+		return _prepare.call(source)
+
+	func forget(snapshot: Dictionary) -> bool:
+		return _forget.call(snapshot)
+
+	func clear() -> void:
+		_clear.call()
+
+	static func _freeze(item: Variant) -> Dictionary:
+		if not item is Dictionary or not item.get("label") is String or item.label.length() > 128:
+			return {}
+		if item.has("search") and (not item.search is String or item.search.length() > 128):
+			return {}
+		# Bound strings before the ledger measures their UTF-16 length.
+		if not item.get("names") is Array or item.names.size() > 16:
+			return {}
+		for term in item.names:
+			if not term is String or term.length() > 64:
+				return {}
+		if not Ledger._valid(item):
+			return {}
+		var result := {"id": item.id, "generation": item.generation, "label": item.label,
+			"search": item.get("search", item.label), "distance": item.distance, "alignment": item.alignment}
+		# Optional axes must come from the same authorized observation. Dropping
+		# either one would hide changes between preview and confirmation.
+		for field in ["player_distance", "horizontal"]:
+			if item.has(field):
+				var value: Variant = item[field]
+				if not (value is int or value is float) or not is_finite(value) or (field == "player_distance" and value < 0):
+					return {}
+				result[field] = value
+		for field in ["tags", "names", "verbs"]:
+			result[field] = item[field].duplicate()
+			result[field].make_read_only()
+		result.make_read_only()
+		return result
+
+
 var _actor := ""
 var _epoch := 0
 var _revision := -1
@@ -65,44 +136,21 @@ static func glimpse(direction := "unknown", strength := 50) -> Dictionary:
 	return _cue("glimpse", direction, strength)
 
 
-## Project public observation fields only. The game can retain its own private node and UI data.
-static func _project(item: Variant) -> Dictionary:
-	if not item is Dictionary or not item.get("label") is String or item.label.length() > 128:
-		return {}
-	if item.has("search") and (not item.search is String or item.search.length() > 128):
-		return {}
-	# Bound strings before the ledger measures their UTF-16 length.
-	if not item.get("names") is Array or item.names.size() > 16:
-		return {}
-	for term in item.names:
-		if not term is String or term.length() > 64:
-			return {}
-	if not Ledger._valid(item):
-		return {}
-	var result := {"id": item.id, "generation": item.generation, "label": item.label,
-		"search": item.get("search", item.label), "distance": item.distance, "alignment": item.alignment}
-	# Optional axes must come from the same authorized observation. Dropping
-	# either one would hide changes between preview and confirmation.
-	for field in ["player_distance", "horizontal"]:
-		if item.has(field):
-			var value: Variant = item[field]
-			if not (value is int or value is float) or not is_finite(value) or (field == "player_distance" and value < 0):
-				return {}
-			result[field] = value
-	for field in ["tags", "names", "verbs"]:
-		result[field] = item[field].duplicate()
-		result[field].make_read_only()
-	result.make_read_only()
-	return result
+## Only exact snapshots registered by this owner can skip projection. An ID,
+## read-only flag, foreign snapshot or retired row always goes through validation.
+static func _project(item: Variant, catalog: Catalog = null) -> Dictionary:
+	if catalog != null and item is Dictionary and catalog._owns.call(item):
+		return item
+	return Catalog._freeze(item)
 
 
-static func sight(item: Dictionary, strength := 100, direction := "unknown") -> Dictionary:
+static func sight(item: Dictionary, strength := 100, direction := "unknown", catalog: Catalog = null) -> Dictionary:
 	if strength < CLEAR:
 		return glimpse(direction, strength)
 	var pulse := _cue("sight", direction, strength)
 	if pulse.is_empty():
 		return {}
-	var projected := _project(item)
+	var projected := _project(item, catalog)
 	if projected.is_empty():
 		return {}
 	pulse.item = projected
@@ -139,7 +187,8 @@ static func for_signal(frame: Dictionary) -> Dictionary:
 
 ## The independent allowed list contains only currently observable, permitted, unblocked live items.
 ## A same-tick rescan needs a new sequence. A revision change clears previous room knowledge.
-func sample(actor: String, epoch: int, revision: int, tick: int, sequence: int, evidence: Array, allowed: Array) -> Dictionary:
+func sample(actor: String, epoch: int, revision: int, tick: int, sequence: int, evidence: Array,
+		allowed: Array, catalog: Catalog = null) -> Dictionary:
 	if _actor.is_empty() or actor != _actor or epoch != _epoch:
 		return _reject("scope")
 	if revision < 0 or tick < 0 or revision < _revision or tick < _tick or sequence <= _sequence:
@@ -157,7 +206,7 @@ func sample(actor: String, epoch: int, revision: int, tick: int, sequence: int, 
 		return _reject("invalid_batch")
 	var live := {}
 	for raw in allowed:
-		var item := _project(raw)
+		var item := _project(raw, catalog)
 		if item.is_empty() or live.has(item.id):
 			return _reject("invalid_live")
 		live[item.id] = item
@@ -190,7 +239,7 @@ func sample(actor: String, epoch: int, revision: int, tick: int, sequence: int, 
 				and live.has(observed.id) and observed == live[observed.id]:
 			item = live[observed.id]
 		else:
-			item = _project(observed)
+			item = _project(observed, catalog)
 		if item.is_empty():
 			return _reject("invalid_event")
 		if not live.has(item.id):

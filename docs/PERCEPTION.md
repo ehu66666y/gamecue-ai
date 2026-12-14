@@ -57,6 +57,35 @@ For a live room, attach `perception_sensor_2d.gd` to a Node2D at the eye. Rotate
 
 Pass only `frame.items` to `interaction.gd`'s `observe`. For Grounded, derive the public targets and actions from those same IDs. Keep aliases, distances and private nodes for hidden objects out of the context. Keep the original offer revision with its ticket. Check it again before confirmation and settlement.
 
+### Reusing static observations in Godot
+
+For a fixed viewpoint, `P.Catalog` can validate and copy a public row once. This example assumes a stationary shelf. Compute `clear_view` from the fresh sight test and `live_permission` independently from the current generation, reach, permissions and line of sight. Pass both each time.
+
+```gdscript
+extends RefCounted
+const P := preload("res://addons/gamecue_ai/perception.gd")
+var senses := P.new("mei", 1)
+var room := P.Catalog.new(32)
+var shelf := room.prepare({"id": "shelf", "generation": 1, "label": "Shelf",
+    "verbs": ["inspect"], "tags": ["furniture"], "names": [], "distance": 3, "alignment": 1})
+
+func scan(tick: int, seq: int, revision: int, clear_view: bool, live_permission: bool) -> Dictionary:
+    var live := []
+    var evidence := []
+    if not shelf.is_empty():
+        if live_permission:
+            live.append(shelf)
+        if clear_view:
+            evidence.append(P.sight(shelf, 90, "front", room))
+    return senses.sample("mei", 1, revision, tick, seq, evidence, live, room)
+```
+
+- Reuse only the exact returned snapshot with the same catalog. A raw row, copy, foreign snapshot or replaced row still goes through normal validation. `prepare` copies and freezes the public arrays. It returns an empty dictionary on invalid input or when a new ID would exceed capacity (default 1,024). Stop using the old row on failure.
+- Rebuild when **any** public field changes, including generation, distance or alignment. Use raw rows when the actor or target moves frequently. Never share viewpoint-dependent measurements between different views. The optional argument leaves existing sensor calls unchanged.
+- `room.forget(shelf)` releases that registration. Use `room.clear()` when unloading. Neither call revokes permission. Drop the item from the live list immediately, advance the revision on permission changes and recompute before confirmation. Supplying the same stale snapshot on both sides defeats freshness checks.
+
+Prepare only the active room during loading. In the [Godot comparison](../benchmarks/senses08/catalog/README.md), registering all 65,536 stationary rows at once took 782 ms.
+
 ## Reading a frame
 
 | Next | UI response | Eligible items |

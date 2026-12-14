@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 918" width="1100" height="918" role="img" aria-labelledby="t d" xml:lang="en">
+<title id="t">Eight actors on one thread · 8 个角色的单线程感知耗时</title>
+<desc id="d">Measured milliseconds per batch on a logarithmic scale. Dots show medians, diamonds show 95th percentiles.
+.NET 10 at 128 stations and 32 cues, P95 0.467 ms.
+Unity Mono at 128 stations and 32 cues, P95 0.670 ms.
+Godot 4.8 at 128 stations and 32 cues, P95 29.557 ms.
+Renderer, physics, language and startup are excluded.</desc>
+<style>
+        text{font-family:'Segoe UI','Noto Sans CJK SC','Microsoft YaHei',sans-serif;fill:#152e37;
+          font-size:15px;font-variant-numeric:tabular-nums}
+        .bg{fill:#fbfaf5}.sub{fill:#435967}.axis{stroke:#c5d2d0;stroke-width:1}
+        .guide{fill:#963623}.budget{stroke:#963623;stroke-dasharray:4 5;stroke-width:1.6}
+        .link{stroke:#007265;stroke-width:3}.dot{fill:#007265}
+        .end{stroke:#007265;stroke-width:2.4;fill:#fbfaf5}
+        .big{font-size:27px;font-weight:700}.head{font-size:16px;font-weight:700}
+        .small{font-size:14px}.num{text-anchor:end}.center{text-anchor:middle}
+        @media(prefers-color-scheme:dark){
+          text{fill:#f2f4ee}.bg{fill:#112531}.sub{fill:#c3d5dc}.axis{stroke:#3e5662}
+          .guide{fill:#ffae92}.budget{stroke:#ffae92}.link,.end{stroke:#64e1ba}
+          .dot{fill:#64e1ba}.end{fill:#112531}
+        }</style>
+<rect class="bg" width="1100" height="918"/>
+<text class="big" x="32" y="44">Eight actors on one thread   /   8 个角色的单线程感知耗时</text>
+<text class="sub" x="32" y="74">32 batches per row   ·   Elapsed ms, log scale   /   每行 32 批，毫秒，对数坐标</text>
+<circle class="dot" cx="898" cy="67" r="5"/><text x="911" y="73">P50</text>
+<path class="end" d="M992 61l6 6-6 6-6-6Z"/><text x="1006" y="73">P95</text>
+<text class="head" x="32" y="118">Runtime</text><text class="head num" x="198" y="118">Items</text>
+<text class="head num" x="958" y="118">P50 ms</text><text class="head num" x="1066" y="118">P95 ms</text>
+<path class="axis" d="M248.0 131V803"/>
+<text class="small center sub" x="248.0" y="118">0.001</text>
+<path class="axis" d="M367.2 131V803"/>
+<text class="small center sub" x="367.2" y="118">0.01</text>
+<path class="axis" d="M486.4 131V803"/>
+<text class="small center sub" x="486.4" y="118">0.1</text>
+<path class="axis" d="M605.6 131V803"/>
+<text class="small center sub" x="605.6" y="118">1</text>
+<path class="axis" d="M724.8 131V803"/>
+<text class="small center sub" x="724.8" y="118">10</text>
+<path class="axis" d="M844.0 131V803"/>
+<text class="small center sub" x="844.0" y="118">100</text>
+<path class="budget" d="M751.2 131V803"/>
+<path class="axis" d="M32 132H1068"/>
+<text class="head" x="32" y="163">.NET 10</text>
+<text class="num" x="198" y="163">0</text>
+<path class="link" d="M376.6 158H429.0"/>
+<path class="end" d="M429.0 152l6 6-6 6-6-6Z"/>
+<circle class="dot" cx="376.6" cy="158" r="4.6"/>
+<text class="num" x="958" y="163">0.012</text>
+<text class="num head" x="1066" y="163">0.033</text>
+<text class="num" x="198" y="197">1</text>
+<path class="link" d="M388.2 192H410.3"/>
+<path class="end" d="M410.3 186l6 6-6 6-6-6Z"/>
+<circle class="dot" cx="388.2" cy="192" r="4.6"/>
+<text class="num" x="958" y="197">0.015</text>
+<text class="num head" x="1066" y="197">0.023</text>
+<text class="num" x="198" y="231">8</text>
+<path class="link" d="M425.8 226H450.5"/>
+<path class="end" d="M450.5 220l6 6-6 6-6-6Z"/>
+<circle class="dot" cx="425.8" cy="226" r="4.6"/>
+<text class="num" x="958" y="231">0.031</text>
+<text class="num head" x="1066" y="231">0.050</text>
+<text class="num" x="198" y="265">32</text>
+<path class="link" d="M485.4 260H505.3"/>
+<path class="end" d="M505.3 254l6 6-6 6-6-6Z"/>
+<circle class="dot" cx="485.4" cy="260" r="4.6"/>
+<text class="num" x="958" y="265">0.098</text>
+<text class="num head" x="1066" y="265">0.144</text>
+<text class="num" x="198" y="299">128</text>
+<path class="link" d="M551.3 294H568.8"/>
+<path class="end" d="M568.8 288l6 6-6 6-6-6Z"/>
+<circle class="dot" cx="551.3" cy="294" r="4.6"/>
+<text class="num" x="958" y="299">0.350</text>
+<text class="num head" x="1066" y="299">0.491</text>
+<text class="num" x="198" y="333">128 + 32*</text>
+<path class="link" d="M546.3 328H566.2"/>
+<path class="end" d="M566.2 322l6 6-6 6-6-6Z"/>
+<circle class="dot" cx="546.3" cy="328" r="4.6"/>
+<text class="num" x="958" y="333">0.318</text>
+<text class="num head" x="1066" y="333">0.467</text>
+<path class="axis" d="M32 356H1068"/>
+<text class="head" x="32" y="387">Unity Mono</text>
+<text class="num" x="198" y="387">0</text>
+<path class="link" d="M331.3 382H361.7"/>
+<path class="end" d="M361.7 376l6 6-6 6-6-6Z"/>
+<circle class="dot" cx="331.3" cy="382" r="4.6"/>
+<text class="num" x="958" y="387">0.005</text>
+<text class="num head" x="1066" y="387">0.009</text>
+<text class="num" x="198" y="421">1</text>
+<path class="link" d="M361.7 416H372.1"/>
+<path class="end" d="M372.1 410l6 6-6 6-6-6Z"/>
+<circle class="dot" cx="361.7" cy="416" r="4.6"/>
+<text class="num" x="958" y="421">0.009</text>
+<text class="num head" x="1066" y="421">0.011</text>
+<text class="num" x="198" y="455">8</text>
+<path class="link" d="M430.6 450H441.5"/>
+<path class="end" d="M441.5 444l6 6-6 6-6-6Z"/>
+<circle class="dot" cx="430.6" cy="450" r="4.6"/>
+<text class="num" x="958" y="455">0.034</text>
+<text class="num head" x="1066" y="455">0.042</text>
+<text class="num" x="198" y="489">32</text>
+<path class="link" d="M504.2 484H509.8"/>
+<path class="end" d="M509.8 478l6 6-6 6-6-6Z"/>
+<circle class="dot" cx="504.2" cy="484" r="4.6"/>
+<text class="num" x="958" y="489">0.141</text>
+<text class="num head" x="1066" y="489">0.157</text>
+<text class="num" x="198" y="523">128</text>
+<path class="link" d="M576.1 518H586.5"/>
+<path class="end" d="M586.5 512l6 6-6 6-6-6Z"/>
+<circle class="dot" cx="576.1" cy="518" r="4.6"/>
+<text class="num" x="958" y="523">0.566</text>
+<text class="num head" x="1066" y="523">0.691</text>
+<text class="num" x="198" y="557">128 + 32*</text>
+<path class="link" d="M576.0 552H584.9"/>
+<path class="end" d="M584.9 546l6 6-6 6-6-6Z"/>
+<circle class="dot" cx="576.0" cy="552" r="4.6"/>
+<text class="num" x="958" y="557">0.564</text>
+<text class="num head" x="1066" y="557">0.670</text>
+<path class="axis" d="M32 580H1068"/>
+<text class="head" x="32" y="611">Godot 4.8</text>
+<text class="num" x="198" y="611">0</text>
+<path class="link" d="M562.6 606H585.3"/>
+<path class="end" d="M585.3 600l6 6-6 6-6-6Z"/>
+<circle class="dot" cx="562.6" cy="606" r="4.6"/>
+<text class="num" x="958" y="611">0.436</text>
+<text class="num head" x="1066" y="611">0.676</text>
+<text class="num" x="198" y="645">1</text>
+<path class="link" d="M575.1 640H598.2"/>
+<path class="end" d="M598.2 634l6 6-6 6-6-6Z"/>
+<circle class="dot" cx="575.1" cy="640" r="4.6"/>
+<text class="num" x="958" y="645">0.555</text>
+<text class="num head" x="1066" y="645">0.867</text>
+<text class="num" x="198" y="679">8</text>
+<path class="link" d="M633.4 674H657.2"/>
+<path class="end" d="M657.2 668l6 6-6 6-6-6Z"/>
+<circle class="dot" cx="633.4" cy="674" r="4.6"/>
+<text class="num" x="958" y="679">1.710</text>
+<text class="num head" x="1066" y="679">2.712</text>
+<text class="num" x="198" y="713">32</text>
+<path class="link" d="M695.6 708H718.6"/>
+<path class="end" d="M718.6 702l6 6-6 6-6-6Z"/>
+<circle class="dot" cx="695.6" cy="708" r="4.6"/>
+<text class="num" x="958" y="713">5.693</text>
+<text class="num head" x="1066" y="713">8.863</text>
+<text class="num" x="198" y="747">128</text>
+<path class="link" d="M766.1 742H784.5"/>
+<path class="end" d="M784.5 736l6 6-6 6-6-6Z"/>
+<circle class="dot" cx="766.1" cy="742" r="4.6"/>
+<text class="num" x="958" y="747">22.189</text>
+<text class="num head" x="1066" y="747">31.686</text>
+<text class="num" x="198" y="781">128 + 32*</text>
+<path class="link" d="M765.9 776H780.9"/>
+<path class="end" d="M780.9 770l6 6-6 6-6-6Z"/>
+<circle class="dot" cx="765.9" cy="776" r="4.6"/>
+<text class="num" x="958" y="781">22.118</text>
+<text class="num head" x="1066" y="781">29.557</text>
+<path class="axis" d="M32 803H1068"/>
+<text class="guide" x="32" y="835">Dashed line   /   虚线　16.67 ms per full frame at 60 Hz   ·   60 Hz 下的整帧时长</text>
+<text class="sub" x="32" y="864">* 128 visible stations + 32 anonymous cues per actor   /   每个角色可见 128 个物件，另有 32 条匿名线索</text>
+<text class="sub" x="32" y="892">Selection + evidence + perception. No rendering or physics.   /   仅计筛选、构造证据和感知，不含渲染或物理模拟。</text>
+</svg>

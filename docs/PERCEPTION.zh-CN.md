@@ -57,6 +57,35 @@ func observe_cupboard() -> Dictionary:
 
 向 `interaction.gd` 的 `observe` 只传 `frame.items`。构建 Grounded 上下文时，目标与可用动作也从这些物体中筛选。不要传入隐藏物体的别名、距离或节点。保存提议时的场景修订号，在确认和结算前重新核对。
 
+### Godot 固定视点下复用物件资料
+
+当视点和物件都固定时，可用 `P.Catalog` 一次校验并复制公开字段。下面的例子假定架子不会移动。每次采样都要重新检测视野，得到 `clear_view`。另行核对物件是否仍是同一代、是否在交互范围内、有无权限和遮挡，得到 `live_permission`。
+
+```gdscript
+extends RefCounted
+const P := preload("res://addons/gamecue_ai/perception.gd")
+var senses := P.new("mei", 1)
+var room := P.Catalog.new(32)
+var shelf := room.prepare({"id": "shelf", "generation": 1, "label": "架子",
+    "verbs": ["inspect"], "tags": ["furniture"], "names": [], "distance": 3, "alignment": 1})
+
+func scan(tick: int, seq: int, revision: int, clear_view: bool, live_permission: bool) -> Dictionary:
+    var live := []
+    var evidence := []
+    if not shelf.is_empty():
+        if live_permission:
+            live.append(shelf)
+        if clear_view:
+            evidence.append(P.sight(shelf, 90, "front", room))
+    return senses.sample("mei", 1, revision, tick, seq, evidence, live, room)
+```
+
+- 只有同一份登记表返回的原快照能复用。普通字典、副本、其他登记表的快照、已被替换的旧记录都照常校验。`prepare` 会复制并冻结公开数组。输入无效或新 ID 超出容量时返回空字典，此时停用旧快照。默认容量为 1,024。
+- 实例代次、距离、朝向等**任何公开字段**变化后，都要重新登记。角色或物体经常移动时，直接用普通字典。不同视角的距离、朝向不能共用。已有传感器调用保持不变。
+- 用 `room.forget(shelf)` 释放这一条登记，卸载房间时用 `room.clear()`。清理登记表不会撤销交互权限。撤权时立即从当前清单移除物件、递增修订号，确认前再核对。若目视和清单都传同一份过期快照，系统无法判断它已失效。
+
+建议只在加载当前房间时准备需要的物件。[Godot 对照测量](../benchmarks/senses08/catalog/README.zh-CN.md)中，一次登记全部 65,536 个静态物件用时 782 毫秒。
+
 ## 如何处理采样结果
 
 | Next | 界面建议 | 候选物体 |

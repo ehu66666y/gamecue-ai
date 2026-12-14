@@ -1,0 +1,46 @@
+{
+  "platform": {
+    "architecture": "AMD64",
+    "cpu": "AMD Ryzen 9 9950X3D2 16-Core Processor",
+    "godot": "4.8.stable.official.6b1d9928d",
+    "logicalCpus": 32,
+    "python": "3.11.9",
+    "system": "Windows",
+    "toolSha256": {
+      "engine": "8c7728414c31641c0ce9411dc0e00f2f06915890d7fbf94e63b6592379ee491c",
+      "launcher": "ed6b4ff9746751385a42427bc2000307002a220d3672a9aed9c0fea44669527e"
+    },
+    "version": "10.0.26200"
+  },
+  "processes": {
+    "catalog": {
+      "actorsSha256": "1693f8b25d17b11c2c21812c1bf7efcd001f23c8c538d583b530b49ab47e5671",
+      "batchesSha256": "dcb94152b112a249c75b7003a3fed49ae557fbbc9d7df16112fa77af802f9dcb",
+      "bits": 64,
+      "index_us": 156721,
+      "runtime": "4.8.0",
+      "setup": {
+        "before_prepare_bytes": 152835842,
+        "drop_sources_us": 76338,
+        "extra_with_raw_bytes": 88475268,
+        "extra_without_raw_bytes": 15861444,
+        "objects": 65536,
+        "peak_since_launch_bytes": 242884070,
+        "prepare_us": 782379
+      },
+      "startedUtc": "2026-12-14T15:56:49Z",
+      "timerHz": 1000000
+    },
+    "default": {
+      "actorsSha256": "1693f8b25d17b11c2c21812c1bf7efcd001f23c8c538d583b530b49ab47e5671",
+      "batchesSha256": "e6ef0b4550592659f76c4b81360799dc8e0aa5f9afbfbdd973a3d9f958ea97b3",
+      "bits": 64,
+      "index_us": 178842,
+      "runtime": "4.8.0",
+      "setup": {},
+      "startedUtc": "2026-12-14T15:56:44Z",
+      "timerHz": 1000000
+    }
+  },
+  "protocolSha256": "6c948ef4a8d58eb26097133844c8d26eb403bc0e16203e83c16949154ab38a63"
+}

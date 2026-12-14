@@ -1,0 +1,17 @@
+{
+  "baseline": "a1c7d113bc7d31b29bd9416da7420bc6cea2dd6747d16fe505e683d4e2ec73b4",
+  "group": 8,
+  "order": [
+    "default",
+    "catalog"
+  ],
+  "rows": 6144,
+  "seal": "62abf0c0aed4d543efbe1f19c301a308bdf77e9d442d49ac5c74203e2c11fc24",
+  "sources": {
+    "perception.gd.txt": "870d97d6f7eba1a2ac523c77bb28d0bd1461acff81273731b1d9b638fd93b822",
+    "probe.gd": "3ce7da737c083ee0d1de0dfefabba958907c5c31a68cdcb95fcd642e42ab4a73",
+    "replay.py": "192546412456184dcdb809ae3ecf9e213c7100cd58d0d74679f6d22a85e4c436",
+    "run_catalog.py": "4e76bc763720c2ed53fa63b695128dca2e5b1ff5d1f704f391d0971d0ac9c124"
+  },
+  "warmGroups": 4
+}
