@@ -1,0 +1,205 @@
+[colour red]
+Ooh can I borrow the red umbrella?
+Yep. Red for me, cheers Mei.
+I'd quite like the red one actually.
+Red please, it'll be easy to spot in the crowd.
+
+[colour blue]
+The blue one's calling my name. Can I have it?
+blue would be great thanks
+Yeah, if you could pass me the blue umbrella?
+I'll go with blue today, Mei.
+
+[redirect exit]
+Would you walk me out the door?
+Show me the way out of here would you
+Can you lead me outside, Mei? I'm all turned around.
+I'd like you to take me to the exit please.
+
+[redirect wood]
+Can you get a fire going in that stove for me?
+Mei, think you could light the stove?
+Start a fire for us, I'm soaked through.
+Any chance you could get those logs burning?
+
+[repair red]
+Blue, I guess? Nah, I keep coming back to the red. Let's do red.
+Change mine from blue to red please.
+I was gonna say blue but could you grab the red umbrella?
+Blue would be good. Oh wait, could I have red instead? Easier for my kid to spot me.
+I'll take blue. Shoot, I meant red. Sorry!
+Could I get the blue one... wait, red would match my coat. Red it is.
+
+[repair blue]
+I'll borrow the red umbrella. Can I switch that to blue actually?
+Red one. Brain's still asleep, I mean the blue one.
+You know what, scratch red, I'll go blue this time
+Actually, could you get me blue instead of the red one I asked for?
+Hand me the red would y— oh, there's a blue one! That one please.
+I had my heart set on red but let's take blue for a change.
+
+[exclude red]
+Anything except the blue umbrella is good with me.
+Save the blue one for the next person, I'll borrow the other.
+
+[exclude blue]
+The red one leaks on me. Could I get the other one?
+I'll take whichever one isn't red, thanks Mei.
+
+[space player]
+Mind coming over this way? It's further for you but I'd like the one next to me.
+Make it easy on me for once, the one I can reach from here please.
+Sorry for the extra steps, can I have the umbrella on the left?
+I'll pick the one on my side to save myself the walk.
+It's a bit more trouble for you, I know. Could you grab the one by my elbow?
+I don't wanna go far, so I'll have the closer one to me.
+Would you mind walking a little farther and getting me the one over here by me?
+I'd like the one down my end, even if the other's easier for you to get.
+The umbrella by my feet will do nicely.
+Yeah, the one farthest from you please.
+Over on the left there's one I'd like to borrow.
+I'll take the one I'm standing beside, sure.
+Can you pass us the left one, Mei?
+Mine's the one at this end, by me. Could I have that?
+Let's stick with the one on my side of the room.
+Left if that's okay with you
+
+[space mei]
+Whichever saves you a trip across the room, honestly.
+Sure, just grab me one that's handy so you don't have to trek over here.
+I'm easy, Mei. Whichever means less walking for you.
+Can I get whichever one's least hassle for you to fetch?
+I say go with the one that'll save your legs.
+Get me one, yeah, but don't go any farther than you need to.
+Which one's handy for you? I'll have that.
+I'll use the one you can get to in the fewest steps.
+Nothing fancy. Just grab me the one that's easiest on you.
+No need to go out of your way for a brolly. Get what's close to you.
+Pick the one that's less work for you, I'm happy with either colour.
+I'll take the one you've got a shorter walk to.
+Whichever takes the least effort on your part, if you don't mind.
+You've been on your feet all day. Reach for the nearest one for me.
+Sure thing Mei, grab me one with as little running around as possible.
+Go with what's most convenient for you to get to, thanks!
+
+[switch exit]
+I can sort out an umbrella later. Will you show me out?
+Forget about the umbrella for a sec and lead me to the door.
+Actually I've got a hood. Could you walk me outside instead?
+Neither of those. What I could use is a guide to the exit. Can you take me?
+Tell you what, leave the umbrellas here and take me out of this place.
+I'm fine getting wet, just lead the way out please
+Instead of fetching one, how about showing me the way out?
+Hold off on that. Help me get out the door first, would you?
+
+[switch wood]
+I'm staying in after all. How about getting a fire started?
+What I need more than an umbrella is some heat. Light the stove for me?
+Can we come back to that? Get a fire going first please.
+Let's worry about staying dry later. Could you light a fire now?
+Keep the umbrellas where they are, Mei, and try to get that damp wood burning.
+I'll grab my own on the way out. You mind starting the fire?
+Actually, change of plans, could you fire up the stove instead
+I've picked my umbrella already. Can you get the stove lit so I can dry these socks?
+
+[stop cancel]
+No, it's fine Mei, leave them there.
+nah im good without one
+I take it back, don't get me anything.
+Let's call off the umbrella thing.
+No thank you, really, I'm all set
+Don't pick one up for me after all.
+On second thought, neither please.
+Mei, you can forget I asked.
+Scratch that whole request, okay?
+Nope, leave both umbrellas alone.
+Ah wait, I don't want one anymore.
+I think I'll pass on the umbrella thanks
+Oh don't trouble yourself, no.
+Cancel the umbrella run please.
+You know what? Let's skip it.
+Actually don't go get one. Thanks though!
+
+[refuse cancel]
+Don't fetch one, I'd like to save you a walk.
+Even if it's easy for you, no thanks, I'm going to stay put.
+I know you wouldn't have to go far, but I'll pass. I've got a lift.
+Spare your legs, Mei. No umbrella for me.
+No need, I found my little folding one under my coat.
+I'm not heading out till the rain stops so forget the umbrella.
+Actually my hands are full. Don't bring me either of them.
+My brother's meeting me here with one so no thanks.
+I'm gonna make a run for it, won't need one!
+No, keep them here in case the kids need them.
+I always leave borrowed stuff on the bus. I'd better pass.
+Leave it, I've already got rain down my neck anyway.
+I can get my own, don't worry about it.
+I just remembered the whole path's covered. Never mind about the umbrella.
+Don't get me one, Mei, it'll blow inside out in this wind.
+I'm only going as far as the porch, so that's a no on the umbrella.
+
+[aside breakfast]
+By the way are we having eggs for breakfast?
+Mei, what did you have for breakfast this morning?
+Any chance there's breakfast left?
+What's your idea of a perfect breakfast?
+
+[aside forecast]
+Do you reckon it'll clear up by lunchtime?
+What's the weather supposed to do over the weekend?
+Any more rain in the forecast for tonight?
+Hey Mei how windy is it gonna get later
+
+[aside joke]
+Ooh, tell me a joke while I'm here.
+Heard any good jokes you could share?
+Go on, give me your worst dad joke
+How about a joke about a duck?
+
+[aside hello]
+Morning, Mei! Nice to see you again.
+Hey hey, there you are! Hi!
+Well hello there Mei
+Hi everyone, good to be back.
+
+[aside unknown]
+Do you know how old this place is?
+Why's the village called that, Mei?
+How much is a ticket to town these days?
+Have you seen my other glove anywhere?
+
+[memory none]
+Last time I borrowed the red one I left it on a train.
+That blue reminds me of the umbrella my gran used to carry.
+Once when I was little I tried to use an umbrella as a boat.
+I remember you walking me out that door on my first day here.
+Oh man, I used to spend hours trying to get wet logs to light.
+When we were kids we'd hide behind those umbrellas.
+I could swear I picked the one on the left yesterday.
+I still remember asking you for the blue umbrella on our way to the fair.
+
+[reported none]
+I heard the girl outside ask which one would be easier for you to get.
+Tom told me he'd said to grab the nearest one to save you the walk.
+She was telling her mum to take whichever umbrella was handiest for her.
+According to the innkeeper, you like the one on your side because it's less work.
+That boy just called out to his sister to bring him the red umbrella.
+Mei, the guy at the door said he didn't need an umbrella after all.
+The note on the stove says 'Light a fire before supper.'
+I heard someone tell the porter to show them out.
+
+[deictic clarify]
+Yeah! That one right there, Mei.
+Could you hand it over please?
+The one I'm looking at would be perfect.
+Oh, this one for sure
+You see the one I mean? I'll borrow that.
+I'll have the one over there if that's okay.
+
+[ambiguous clarify]
+I keep going back and forth between red and blue.
+Could you get the one with the better grip?
+Can I borrow your umbrella specifically?
+I'm torn. Should I take the left one or the right?
+I'll take the same one as last time, if you remember which.
+I need one. Haven't worked out which colour yet though.
