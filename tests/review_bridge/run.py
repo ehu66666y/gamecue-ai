@@ -84,7 +84,7 @@ def mono(work, editor):
 
 def godot(work, engine):
     # No editor scan, native plugin, model import, or writes to the checkout's Godot project.
-    for name in ("review_client", "review_wire", "review_coordinator", "perception", "interaction",
+    for name in ("review_client", "review_wire", "review_coordinator", "review_plan", "perception", "interaction",
                  "command_language", "live_commands", "rules"):
         copy(work, f"godot/addons/gamecue_ai/{name}.gd")
     copy(work, "godot/tests/review_bridge.gd")

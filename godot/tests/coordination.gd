@@ -4,6 +4,7 @@ extends SceneTree
 const Coordinator := preload("res://addons/gamecue_ai/review_coordinator.gd")
 const Perception := preload("res://addons/gamecue_ai/perception.gd")
 const Ledger := preload("res://addons/gamecue_ai/interaction.gd")
+const Plan := preload("res://addons/gamecue_ai/review_plan.gd")
 const Client := preload("res://addons/gamecue_ai/review_client.gd")
 const VERBS := {"scan": ["scan", "扫描"], "inspect": ["检查", "examine"]}
 const OPTIONS := [{"target": "vault.a", "label": "Window terminal"}, {"target": "vault.b", "label": "Door terminal"}]
@@ -194,10 +195,57 @@ func _failures() -> void:
 	client.queue_free()
 
 
+func _votes() -> void:
+	var q := start()
+	var scores := [-9000, 7001]
+	var language := Plan.vote(q, "zh", scores, 6800, 400)
+	scores[0] = 9999
+	var vector := Plan.cosines(q, "retrieval", [0.6, 0.8], [[0, 1], [3, 4]], 9500, 2000)
+	check(vector.scores == [8000, 10000], "fixed-point cosine")
+	var one := Plan.combine(q, [language])
+	check(one.next == "review" and one.reason == "quorum" and one.decisive == 1, "default two families")
+	check(Plan.combine(q, [language], 1).next == "preview", "single family explicit")
+	var plan := Plan.combine(q, [language, vector])
+	check(plan.next == "preview" and plan.decisive == 2 and plan.choice_id == "c2" and \
+			plan.request.choices[1].rank == 1 and q.choices[1].rank == 2, "matching families")
+	for bad in [Plan.vote(q, "zh", scores, 0, 1), null, Plan.vote(q, "UPPER", scores, 0, 1),
+			Plan.vote(q, "x", [10001, 0], 0, 1), Plan.vote(q, "x", [1], 0, 1), Plan.vote(q, "x", scores, 0, 0)]:
+		check(Plan.combine(q, [language, bad]).is_empty(), "reject incomplete or duplicate ballot")
+	for invalid in [[NAN], [INF], [0], [1, 2], ["x"]]:
+		check(Plan.cosines(q, "vector", [1], [invalid, invalid], 1, 1).is_empty(), "bad vector")
+	var tie := Plan.vote(q, "scene", [9700, 9700], 8100, 1)
+	var weak := Plan.combine(q, [language, tie, vector])
+	check(weak.next == "review" and weak.decisive == 2 and weak.reason == "uncertain", "weak vote veto")
+	var split := Plan.combine(q, [language, Plan.vote(q, "scene", [9700, 900], 8100, 500), vector])
+	check(split.next == "review" and split.disagreement and split.choice_id.is_empty(), "minority veto")
+	for n in range(2, 17):
+		var many := []
+		for i in n:
+			many.append(Plan.vote(q, "v%d" % i, [55, 500], 400, 100))
+		check(Plan.combine(q, many).next == "preview", "family count")
+	var reply := await stream.decide(q, [language, vector])
+	check(reply.source == "ensemble" and reply.is_read_only(), "consensus never shared")
+	var t := stream.finish(q, reply, sample())
+	check(t.can_confirm and t.reason == "consensus" and t.target == "vault.b", "consensus preview")
+	var fresh := start()
+	check(Plan.combine(fresh, [language]).is_empty() and (await stream.decide(fresh, [language])).reason == "invalid",
+			"stale vote")
+	var forged := pick(fresh)
+	forged.source = "ensemble"
+	check(stream.finish(fresh, forged, sample()).reason == "invalid_review", "provider cannot claim agreement")
+	fresh = start()
+	check((await stream.decide(fresh, [Plan.vote(fresh, "en", scores, 0, 20)])).reason == "unavailable",
+			"no client fallback")
+	var next := start()
+	reply = await stream.decide(next, [Plan.vote(next, "en", [1, 9], 2, 5), Plan.vote(next, "zh", [0, 0], 2, 5)])
+	check(reply.reason == "unavailable" and stream.finish(next, reply, sample()).route == "clarify", "missing client")
+
+
 func _run() -> void:
 	_local()
 	_bindings()
 	_stale()
+	await _votes()
 	await _failures()
 	check(effects == 1, "unexpected effect")
 	print("GAMECUE_COORDINATION checks=", checks, " failures=", failures)

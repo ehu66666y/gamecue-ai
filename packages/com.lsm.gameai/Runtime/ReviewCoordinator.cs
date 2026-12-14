@@ -26,6 +26,8 @@ namespace LSM.GameAI
         readonly CancellationTokenSource revoked = new CancellationTokenSource();
         readonly Stopwatch age = Stopwatch.StartNew();
         int sent;
+        ReviewReply consensus;
+        internal bool Agreed(ReviewReply reply) => reply != null && ReferenceEquals(reply, consensus);
         public ReviewRequest Request { get; }
         public CancellationToken Cancellation { get; }
         internal bool Expired => age.ElapsedMilliseconds >= Request.DeadlineMs;
@@ -48,12 +50,27 @@ namespace LSM.GameAI
         /// Cancellation bounds the wait even if the provider ignores its token.
         /// Return to the game's main thread before resampling and calling Finish.
         /// </summary>
-        public async Task<ReviewReply> QueryAsync(IReviewTransport transport)
+        public Task<ReviewReply> QueryAsync(IReviewTransport transport) => Decide(null, transport);
+
+        /// <summary>Use local agreement immediately. Only a valid disputed plan may reach the optional transport.</summary>
+        public Task<ReviewReply> DecideAsync(ReviewPlan plan, IReviewTransport transport = null)
+        {
+            if (plan == null || plan.Original != Request)
+                return Task.FromResult(Request.Abstain("invalid"));
+            return Decide(plan, transport);
+        }
+
+        async Task<ReviewReply> Decide(ReviewPlan plan, IReviewTransport transport)
         {
             if (Cancellation.IsCancellationRequested) return Request.Abstain("cancelled");
             if (Interlocked.Exchange(ref sent, 1) != 0) return Request.Abstain("replay");
-            if (transport == null) return Request.Abstain("unavailable");
             if (Expired) return Request.Abstain("timeout");
+            if (plan?.Next == "preview")
+            {
+                consensus = new ReviewReply(Request.Id, Request.Revision, "preview", plan.ChoiceId, "ensemble", "ok");
+                return consensus;
+            }
+            if (transport == null) return Request.Abstain("unavailable");
             using (var budget = CancellationTokenSource.CreateLinkedTokenSource(Cancellation))
             {
                 var token = budget.Token;
@@ -62,7 +79,7 @@ namespace LSM.GameAI
                     if (token.IsCancellationRequested || Expired) return Request.Abstain("timeout");
                     try
                     {
-                        return await transport.ReviewAsync(Request, token).ConfigureAwait(false)
+                        return await transport.ReviewAsync(plan?.Request ?? Request, token).ConfigureAwait(false)
                             ?? Request.Abstain("invalid");
                     }
                     catch (Exception) { return Request.Abstain("unavailable"); }
@@ -257,11 +274,12 @@ namespace LSM.GameAI
                 var context = Room(frame, playerDistances, horizontal);
                 if (!snapshot.Matches(context)) return stream.Pause("stale", "context_changed");
                 sequence = frame.Sequence;
-                string fallback = FallbackReason(job.Request, reply);
+                bool agreed = job.Agreed(reply);
+                string fallback = agreed ? "" : FallbackReason(job.Request, reply);
                 if (fallback != "") return stream.Pause("clarify", fallback);
                 if (interrupted || !Live(frame)) return stream.Pause("stale", "context_changed");
                 if (job.Expired) return stream.Pause("clarify", "timeout");
-                return stream.Issue(context, frame.Tick, verb, ids[reply.ChoiceId[1] - '1'], "reviewed");
+                return stream.Issue(context, frame.Tick, verb, ids[reply.ChoiceId[1] - '1'], agreed ? "consensus" : "reviewed");
             }
             finally { changing = false; }
         }

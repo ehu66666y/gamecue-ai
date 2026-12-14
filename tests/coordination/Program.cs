@@ -178,10 +178,12 @@ static class CoordinationTests
 
     sealed class Stub : IReviewTransport
     {
+        internal ReviewRequest Query;
         internal readonly TaskCompletionSource<bool> Started = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
         internal readonly TaskCompletionSource<ReviewReply> Reply = new TaskCompletionSource<ReviewReply>();
         public Task<ReviewReply> ReviewAsync(ReviewRequest request, CancellationToken token)
         {
+            Query = request;
             Started.TrySetResult(true);
             return Reply.Task; // Deliberately ignores cancellation.
         }
@@ -227,10 +229,71 @@ static class CoordinationTests
         Check(k.Finish(recursive, Pick(recursive), r.See()).Route == "stale", "reentrant cancellation");
     }
 
+    static async Task Votes()
+    {
+        var rig = new Rig();
+        var job = rig.Start();
+        var q = job.Request;
+        var k = rig.Kernel;
+        var scores = new[] { -9000, 7001 };
+        var language = new ReviewVote(q, "zh", scores, 6800, 400);
+        scores[0] = 9999; // A worker may reuse its output buffer.
+        var vectors = ReviewVote.Cosines(q, "retrieval", new float[] { 0.6f, 0.8f },
+            new[] { new float[] { 0, 1 }, new float[] { 3, 4 } }, 9500, 2000);
+        Check(vectors.Scores.SequenceEqual(new[] { 8000, 10000 }), "fixed-point cosine");
+        var one = ReviewPlan.Combine(q, new[] { language });
+        Check(one.Next == "review" && one.Reason == "quorum" && one.Decisive == 1, "default two families");
+        Check(ReviewPlan.Combine(q, new[] { language }, 1).Next == "preview", "single family explicit");
+        var yes = ReviewPlan.Combine(q, new[] { language, vectors });
+        Check(yes.Next == "preview" && yes.Decisive == 2 && yes.ChoiceId == "c2" &&
+            yes.Request.Choices[1].Rank == 1 && q.Choices[1].Rank == 2, "matching families");
+        foreach (var bad in new[] { new ReviewVote(q, "zh", scores, 0, 1), null,
+            new ReviewVote(q, "UPPER", scores, 0, 1), new ReviewVote(q, "x", new[] { 10001, 0 }, 0, 1),
+            new ReviewVote(q, "x", new[] { 1 }, 0, 1), new ReviewVote(q, "x", scores, 0, 0) })
+            Check(ReviewPlan.Combine(q, new[] { language, bad }) == null, "reject incomplete or duplicate ballot");
+        foreach (var row in new[] { new float[] { float.NaN }, new float[] { float.PositiveInfinity },
+                     new float[] { 0 }, new float[] { 1, 2 } })
+            Check(ReviewVote.Cosines(q, "vector", new float[] { 1 }, new[] { row, row }, 1, 1) == null,
+                "vector invalid");
+        var tie = new ReviewVote(q, "scene", new[] { 9700, 9700 }, 8100, 1);
+        var weak = ReviewPlan.Combine(q, new[] { language, tie, vectors });
+        Check(weak.Next == "review" && weak.Decisive == 2 && weak.Reason == "uncertain", "weak vote veto");
+        var disagree = new ReviewVote(q, "scene", new[] { 9700, 900 }, 8100, 500);
+        var split = ReviewPlan.Combine(q, new[] { language, disagree, vectors });
+        Check(split.Next == "review" && split.Disagreement && split.ChoiceId == null, "minority veto");
+        for (int n = 2; n <= 16; n++)
+        {
+            var many = Enumerable.Range(0, n).Select(i => new ReviewVote(q, "v" + i, new[] { 55, 500 }, 400, 100)).ToArray();
+            Check(ReviewPlan.Combine(q, many).Next == "preview", "family count");
+        }
+        var client = new Stub();
+        var reply = await job.DecideAsync(yes, client);
+        Check(reply.Source == "ensemble" && !client.Started.Task.IsCompleted, "consensus never shared");
+        var t = k.Finish(job, reply, rig.See());
+        Check(t.CanConfirm && t.Reason == "consensus" && t.TargetId == "vault.b", "local agreement preview only");
+        var other = rig.Start();
+        Check(ReviewPlan.Combine(other.Request, new[] { language }) == null &&
+              (await other.DecideAsync(yes, client)).Reason == "invalid", "stale vote");
+        Check(k.Finish(other, Pick(other, source: "ensemble"), rig.See()).Reason == "invalid_review",
+            "provider cannot claim agreement");
+        var fresh = rig.Start();
+        var abstain = ReviewPlan.Combine(fresh.Request, new[] { new ReviewVote(fresh.Request, "en", scores, 0, 20) });
+        Check((await fresh.DecideAsync(abstain)).Reason == "unavailable", "no provider fallback");
+        var final = rig.Start();
+        var ask = ReviewPlan.Combine(final.Request, new[] {
+            new ReviewVote(final.Request, "en", new[] { 1, 9 }, 2, 5),
+            new ReviewVote(final.Request, "zh", new[] { 0, 0 }, 2, 5) });
+        client.Reply.SetResult(Pick(final, "c1", "lan"));
+        reply = await final.DecideAsync(ask, client);
+        Check(client.Query == ask.Request && client.Query.Choices[1].Rank == 1 &&
+            k.Finish(final, reply, rig.See()).TargetId == "vault.a", "one escalation with rank hint");
+    }
+
     static void Main()
     {
         Local();
         Bindings();
+        Votes().GetAwaiter().GetResult();
         Stale();
         Failures().GetAwaiter().GetResult();
         Console.WriteLine("GAMECUE_COORDINATION checks=" + checks);

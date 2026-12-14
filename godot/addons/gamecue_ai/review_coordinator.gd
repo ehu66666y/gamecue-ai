@@ -6,6 +6,7 @@ const Live := preload("res://addons/gamecue_ai/live_commands.gd")
 const Ledger := preload("res://addons/gamecue_ai/interaction.gd")
 const Perception := preload("res://addons/gamecue_ai/perception.gd")
 const Client := preload("res://addons/gamecue_ai/review_client.gd")
+const Plan := preload("res://addons/gamecue_ai/review_plan.gd")
 const Wire := preload("res://addons/gamecue_ai/review_wire.gd")
 
 var _world: Ledger
@@ -25,6 +26,7 @@ var _ids: Array[String] = []
 var _action := ""
 var _deadline := 0
 var _sent := false
+var _consensus := {}
 var _client: Client
 var _changing := false
 var _interrupted := false
@@ -80,6 +82,7 @@ func _retire() -> void:
 	_ids = []
 	_action = ""
 	_sent = false
+	_consensus = {}
 	if is_instance_valid(client) and not request.is_empty():
 		client.cancel_request(request.id)
 
@@ -190,14 +193,38 @@ func begin_review(ticket: Dictionary, frame: Dictionary, public_text: String, la
 ## Optional nonblocking transport. The caller must re-sample and call finish
 ## on the game thread. Cancellation can resume this coroutine synchronously.
 func query(request: Dictionary, client: Client) -> Dictionary:
+	return await _send(request, client, {})
+
+
+## Two agreeing families can give an immediate preview. A weak or split
+## vote will ask the explicitly provided client. No client means abstain.
+func decide(request: Dictionary, votes: Array, client: Client = null, quorum := 2) -> Dictionary:
+	if not is_same(request, _request) or not awaiting_review() or _sent:
+		return {}
+	var plan := Plan.combine(request, votes, quorum)
+	if plan.is_empty():
+		return {"id": request.id, "revision": request.revision, "decision": "abstain",
+				"source": "local", "reason": "invalid"}
+	return await _send(request, client, plan)
+
+
+func _send(request: Dictionary, client: Client, plan: Dictionary) -> Dictionary:
 	if _changing or not awaiting_review() or not is_same(request, _request) or _sent:
 		return {}
 	_sent = true
-	if not is_instance_valid(client) or Time.get_ticks_usec() >= _deadline:
+	if Time.get_ticks_usec() >= _deadline:
 		return {"id": request.id, "revision": request.revision, "decision": "abstain",
-				"source": "local", "reason": "timeout" if is_instance_valid(client) else "unavailable"}
+				"source": "local", "reason": "timeout"}
+	if plan.get("next") == "preview":
+		_consensus = {"id": request.id, "revision": request.revision, "decision": "preview",
+				"choiceId": plan.choice_id, "source": "ensemble", "reason": "ok"}
+		_consensus.make_read_only()
+		return _consensus
+	if not is_instance_valid(client):
+		return {"id": request.id, "revision": request.revision, "decision": "abstain",
+				"source": "local", "reason": "unavailable"}
 	_client = client
-	var reply := await client.review(request)
+	var reply := await client.review(plan.get("request", request))
 	if not is_same(request, _request):
 		return {}
 	_client = null
@@ -230,6 +257,7 @@ func finish(request: Dictionary, reply: Dictionary, frame: Dictionary) -> Dictio
 		return {}
 	var ids := _ids
 	var action := _action
+	var agreed := not _consensus.is_empty() and is_same(reply, _consensus)
 	_changing = true
 	_interrupted = false
 	_retire()
@@ -240,12 +268,12 @@ func finish(request: Dictionary, reply: Dictionary, frame: Dictionary) -> Dictio
 	if view != _view:
 		return _pause("stale", "context_changed")
 	_sequence = frame.sequence
-	var reason := _fallback(request, reply)
+	var reason := "" if agreed else _fallback(request, reply)
 	if Time.get_ticks_usec() >= _deadline:
 		return _pause("clarify", "timeout")
 	if reason != "":
 		return _pause("clarify", reason)
-	var choice := {"verb": action, "target": ids[int(reply.choiceId[1]) - 1], "reason": "reviewed"}
+	var choice := {"verb": action, "target": ids[int(reply.choiceId[1]) - 1], "reason": "consensus" if agreed else "reviewed"}
 	_turn += 1
 	_stream._issue(choice, view, frame.tick)
 	return current()
