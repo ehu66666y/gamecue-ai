@@ -1,0 +1,15 @@
+{
+  "advice/SHA256SUMS.txt": "98daa9b42bcd7da109045e5f041c417f598b818bd09eeb7081bd25924e27560a",
+  "advice/predictions.json": "5fa2a4b980c4a3fc302a55f0249213f5189b58842417a25544f26bf863258ba7",
+  "attribute/policy.json": "6a43b937e48c2988a899fd4ee498856d7e90d5cc43493fe0d46dab390d386575",
+  "attribute/raw.json": "6e869cf8464fe63d513467801257ba6713dfff87af3ab71a068e6f6914f3a22e",
+  "attribute/seal.json": "0b6d264d90df19d02ff37e1a22696457b96c4f3a252721481bbe825c5a98b6b2",
+  "projected/masked.json": "a69b5c2758921f7f52ce58b37f64d2c8c774cb07603505b389586377bf81aa87",
+  "projected/projection.json": "b0545fb476c701052156882191303a23551eb9cfef4f45228388fa8560ccd0d2",
+  "projected/routes.json": "4e0deeaba2bb07e6b970297c3ac7a2ca0ca202a67060b8a178d5a1d2eee73c41",
+  "projected/worlds.json": "ba43094c849d0142fea12bbf901e5c7c8d3bea6318bec3ca331eee019f39f861",
+  "semantic/raw.json": "508bcd189fce5633f03ca4de2c36bed7b5affdd384224cb1fe1f6b895a9fd862",
+  "semantic/seal.json": "52472bd2d7f9a2ee911c68b8c274da930bd0b394984e5e9d963b2fa049118e3e",
+  "spatial/raw.json": "0e2f898e649702c5e204f20cd8b8cc20a7c9b2faa638726c7e406067d255f9e5",
+  "spatial/seal.json": "fdf23bc5b23f31727144d080147eb2e367e072b4d7ecf30df1882a966513d4cc"
+}
