@@ -2,6 +2,10 @@ GameCue AI · 雨夜小屋与北湾渡口
 作者 LSM，部分开发使用 AI 辅助。
 GameCue AI 原创部分采用 Apache-2.0 许可。许可、署名和第三方条款见 Licenses 文件夹。
 
+小屋与渡口是刻意简化的教学示例。用它们体验预览、改口和撤销。
+真实项目还需要用自己的地图、权限、玩家用语和目标设备单独验证。
+这里的响应速度和识别结果不能代表大型关卡或真实设备。
+
 解压整个目录，双击 GameCueAI.exe。请保留同目录的 DLL 和 Licenses 文件夹。
 可用右上角按钮切换中文或英文。
 在小屋试试“递给我一把伞”。点红伞，点红伞柜上锁，再点确认。试试让小梅走到门口，途中点过道放下木箱。
@@ -20,6 +24,10 @@ GameCue AI · Rain House and North Bay Ferry
 By LSM, developed with partial AI assistance.
 GameCue AI is licensed under Apache-2.0. See Licenses for the license, attribution
 and separate third-party terms.
+
+These small teaching scenes show how to preview, revise and cancel a request.
+Test your own maps, permissions, language and hardware separately. Results here
+do not establish accuracy or speed in a larger game or on a physical robot.
 
 Extract the whole folder and double-click GameCueAI.exe. Keep the DLLs and Licenses
 folder beside the game. Use the top-right button to switch between English and Chinese.
