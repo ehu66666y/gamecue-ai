@@ -1,4 +1,11 @@
-# GameCue AI · LSM
+# GameCue AI · Ehu Dynamics
+
+| Credit / 署名 | Name / 名称 |
+| --- | --- |
+| Product / 产品 | GameCue AI |
+| Publisher / 发布者 | Ehu Dynamics |
+| Author / 作者 | [LSM](https://github.com/ehu66666y) |
+| GitHub | [ehu66666y/gamecue-ai](https://github.com/ehu66666y/gamecue-ai) |
 
 [Release](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.6.1) · [Godot listing copy](../LAUNCH.md) · [English article](../experiments/110-turns.md) · [中文实验复盘](../experiments/110-turns.zh-CN.md)
 

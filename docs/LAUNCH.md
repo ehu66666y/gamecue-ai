@@ -1,6 +1,6 @@
 # GameCue AI 0.6.1 · Godot Asset Store
 
-**Submission draft / 上架材料草案** · LSM · 14 December 2026
+**Submission draft / 上架材料草案** · Ehu Dynamics · 14 December 2026
 
 ![Morning Rain, promotional illustration for GameCue AI](brand/store-en.jpg)
 
@@ -8,9 +8,11 @@
 
 | Field | Suggested entry |
 | --- | --- |
-| Publisher / 发布者 | LSM |
+| Publisher / 发布者 | Ehu Dynamics |
+| Author / 作者 | [LSM](https://github.com/ehu66666y) |
 | Asset name / 名称 | GameCue AI – Offline NPC Dialogue and Character Habits |
-| Publisher and asset slugs / 候选短名 | `lsm` and `gamecue-ai` if available |
+| Publisher URL slug / 发布者短名 | `ehu-dynamics` |
+| Asset URL slug / 资产短名 | `gamecue-ai` |
 | Type / 类型 | Addon |
 | Price / 价格 | Free |
 | License / 许可 | Apache-2.0 · Copyright 2026 LSM |
