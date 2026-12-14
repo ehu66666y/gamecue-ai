@@ -1,0 +1,3 @@
+original/** -text
+original/raw/* whitespace=cr-at-eol
+replay/** text eol=lf

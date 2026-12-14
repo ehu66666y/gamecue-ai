@@ -1,0 +1,52 @@
+"""Isolated Windows smoke run. All generated files stay under this directory."""
+from pathlib import Path
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+
+root = Path(__file__).resolve().parent
+engine, = (root.parent / "godot-4.8").glob("*console.exe")
+project = root / "music"
+addons = project / "addons" / "gamecue_ai"
+name = sys.argv[1]
+assert re.fullmatch(r"[a-z0-9_-]+", name)
+script = sys.argv[2] if len(sys.argv) > 2 else "main"
+assert re.fullmatch(r"[a-z0-9_-]+", script)
+target = root / "results" / name
+target.mkdir(exist_ok=False)
+cache = root / "home"
+env = os.environ.copy()
+for key in ("APPDATA", "LOCALAPPDATA", "USERPROFILE", "HOME", "TEMP", "TMP", "XDG_DATA_HOME",
+            "XDG_CONFIG_HOME", "XDG_CACHE_HOME"):
+    env[key] = str(cache)
+for path in (project / (script + ".gd"), project / "project.godot"):
+    (target / path.name).write_bytes(path.read_bytes())
+manifest = [{"script": f.name, "sha256": hashlib.sha256(f.read_bytes()).hexdigest().upper()}
+            for f in sorted(addons.glob("*.gd"))]
+(target / "plugin.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+program = [str(engine), "--headless", "--path", str(project), "--log-file", str(target / "godot.log"),
+           "--quit-after", "300", "--script", "res://" + script + ".gd"]
+proc = subprocess.run(program, env=env, cwd=project, stdout=subprocess.PIPE,
+                      stderr=subprocess.STDOUT, timeout=60)
+(target / "console.txt").write_bytes(proc.stdout)
+lines = proc.stdout.decode("utf-8", "replace").splitlines()
+cases = [json.loads(line[6:]) for line in lines if line.startswith("CHIME ")]
+summaries = [json.loads(line[12:]) for line in lines if line.startswith("CHIME_TOTAL ")]
+failed = [c for c in cases if not c["pass"]]
+errors = [line for line in lines if "ERROR:" in line or "WARNING:" in line]
+result = {"exit": proc.returncode, "checks": len(cases), "failed": len(failed),
+          "summary": summaries, "errors": errors}
+(target / "results.json").write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
+(target / "samples.jsonl").write_text("".join(json.dumps(c, ensure_ascii=False) + "\n" for c in cases),
+                                    encoding="utf-8")
+print("Result", {k: v for k, v in result.items() if k != "errors"}, "errors", len(errors))
+for line in [line for line in lines if not line.startswith("CHIME ")][:16]:
+    print(line)
+for c in failed[:10]:
+    print(c)
+if (proc.returncode or errors or failed or len(summaries) != 1 or not cases
+        or summaries[0].get("checked") != len(cases) or summaries[0].get("failed") != len(failed)):
+    raise SystemExit(1)

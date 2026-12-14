@@ -1,0 +1,240 @@
+{"id":1,"lang":"en","mode":"coordinator","scene":"both","actor":"io","line":"Annotate the gold chime in Lyra"}
+{"id":2,"lang":"en","mode":"coordinator","scene":"both","actor":"io","line":"Annotate the gold chime by Lyra"}
+{"id":3,"lang":"en","mode":"coordinator","scene":"both","actor":"io","line":"Annotate the gold chime"}
+{"id":4,"lang":"en","mode":"coordinator","scene":"both","actor":"io","line":"Annotate the violet chime by Cygnus"}
+{"id":5,"lang":"en","mode":"coordinator","scene":"both","actor":"io","line":"Annotate the silver chime"}
+{"id":6,"lang":"en","mode":"coordinator","scene":"both","actor":"io","line":"Annotate the cedar chime"}
+{"id":7,"lang":"en","mode":"coordinator","scene":"both","actor":"io","line":"Annotate willow"}
+{"id":8,"lang":"en","mode":"coordinator","scene":"both","actor":"io","line":"Annotate iris"}
+{"id":9,"lang":"en","mode":"coordinator","scene":"both","actor":"io","line":"Do not annotate iris"}
+{"id":10,"lang":"en","mode":"coordinator","scene":"both","actor":"io","line":"Don't annotate iris"}
+{"id":11,"lang":"en","mode":"coordinator","scene":"both","actor":"io","line":"I heard them say annotate iris"}
+{"id":12,"lang":"en","mode":"coordinator","scene":"both","actor":"io","line":"What if I annotate iris?"}
+{"id":13,"lang":"en","mode":"coordinator","scene":"both","actor":"io","line":"Did we annotate iris?"}
+{"id":14,"lang":"en","mode":"coordinator","scene":"both","actor":"io","line":"The score says 'annotate iris'"}
+{"id":15,"lang":"en","mode":"coordinator","scene":"both","actor":"io","line":"Annotate willow, no, iris"}
+{"id":16,"lang":"en","mode":"coordinator","scene":"both","actor":"io","line":"Annotate iris, stop"}
+{"id":17,"lang":"en","mode":"coordinator","scene":"both","actor":"io","line":"Iris and willow sound different"}
+{"id":18,"lang":"en","mode":"coordinator","scene":"both","actor":"io","line":"stop"}
+{"id":19,"lang":"en","mode":"coordinator","scene":"both","actor":"io","line":"Annotate the violet chime in Lyra"}
+{"id":20,"lang":"en","mode":"coordinator","scene":"both","actor":"io","line":"Annotate willow or iris"}
+{"id":21,"lang":"en","mode":"coordinator","scene":"hidden","actor":"io","line":"Annotate the gold chime in Lyra"}
+{"id":22,"lang":"en","mode":"coordinator","scene":"hidden","actor":"io","line":"Annotate the gold chime by Lyra"}
+{"id":23,"lang":"en","mode":"coordinator","scene":"hidden","actor":"io","line":"Annotate the gold chime"}
+{"id":24,"lang":"en","mode":"coordinator","scene":"hidden","actor":"io","line":"Annotate the violet chime by Cygnus"}
+{"id":25,"lang":"en","mode":"coordinator","scene":"hidden","actor":"io","line":"Annotate the silver chime"}
+{"id":26,"lang":"en","mode":"coordinator","scene":"hidden","actor":"io","line":"Annotate the cedar chime"}
+{"id":27,"lang":"en","mode":"coordinator","scene":"hidden","actor":"io","line":"Annotate willow"}
+{"id":28,"lang":"en","mode":"coordinator","scene":"hidden","actor":"io","line":"Annotate iris"}
+{"id":29,"lang":"en","mode":"coordinator","scene":"hidden","actor":"io","line":"Do not annotate iris"}
+{"id":30,"lang":"en","mode":"coordinator","scene":"hidden","actor":"io","line":"Don't annotate iris"}
+{"id":31,"lang":"en","mode":"coordinator","scene":"hidden","actor":"io","line":"I heard them say annotate iris"}
+{"id":32,"lang":"en","mode":"coordinator","scene":"hidden","actor":"io","line":"What if I annotate iris?"}
+{"id":33,"lang":"en","mode":"coordinator","scene":"hidden","actor":"io","line":"Did we annotate iris?"}
+{"id":34,"lang":"en","mode":"coordinator","scene":"hidden","actor":"io","line":"The score says 'annotate iris'"}
+{"id":35,"lang":"en","mode":"coordinator","scene":"hidden","actor":"io","line":"Annotate willow, no, iris"}
+{"id":36,"lang":"en","mode":"coordinator","scene":"hidden","actor":"io","line":"Annotate iris, stop"}
+{"id":37,"lang":"en","mode":"coordinator","scene":"hidden","actor":"io","line":"Iris and willow sound different"}
+{"id":38,"lang":"en","mode":"coordinator","scene":"hidden","actor":"io","line":"stop"}
+{"id":39,"lang":"en","mode":"coordinator","scene":"hidden","actor":"io","line":"Annotate the violet chime in Lyra"}
+{"id":40,"lang":"en","mode":"coordinator","scene":"hidden","actor":"io","line":"Annotate willow or iris"}
+{"id":41,"lang":"en","mode":"coordinator","scene":"denied","actor":"io","line":"Annotate the gold chime in Lyra"}
+{"id":42,"lang":"en","mode":"coordinator","scene":"denied","actor":"io","line":"Annotate the gold chime by Lyra"}
+{"id":43,"lang":"en","mode":"coordinator","scene":"denied","actor":"io","line":"Annotate the gold chime"}
+{"id":44,"lang":"en","mode":"coordinator","scene":"denied","actor":"io","line":"Annotate the violet chime by Cygnus"}
+{"id":45,"lang":"en","mode":"coordinator","scene":"denied","actor":"io","line":"Annotate the silver chime"}
+{"id":46,"lang":"en","mode":"coordinator","scene":"denied","actor":"io","line":"Annotate the cedar chime"}
+{"id":47,"lang":"en","mode":"coordinator","scene":"denied","actor":"io","line":"Annotate willow"}
+{"id":48,"lang":"en","mode":"coordinator","scene":"denied","actor":"io","line":"Annotate iris"}
+{"id":49,"lang":"en","mode":"coordinator","scene":"denied","actor":"io","line":"Do not annotate iris"}
+{"id":50,"lang":"en","mode":"coordinator","scene":"denied","actor":"io","line":"Don't annotate iris"}
+{"id":51,"lang":"en","mode":"coordinator","scene":"denied","actor":"io","line":"I heard them say annotate iris"}
+{"id":52,"lang":"en","mode":"coordinator","scene":"denied","actor":"io","line":"What if I annotate iris?"}
+{"id":53,"lang":"en","mode":"coordinator","scene":"denied","actor":"io","line":"Did we annotate iris?"}
+{"id":54,"lang":"en","mode":"coordinator","scene":"denied","actor":"io","line":"The score says 'annotate iris'"}
+{"id":55,"lang":"en","mode":"coordinator","scene":"denied","actor":"io","line":"Annotate willow, no, iris"}
+{"id":56,"lang":"en","mode":"coordinator","scene":"denied","actor":"io","line":"Annotate iris, stop"}
+{"id":57,"lang":"en","mode":"coordinator","scene":"denied","actor":"io","line":"Iris and willow sound different"}
+{"id":58,"lang":"en","mode":"coordinator","scene":"denied","actor":"io","line":"stop"}
+{"id":59,"lang":"en","mode":"coordinator","scene":"denied","actor":"io","line":"Annotate the violet chime in Lyra"}
+{"id":60,"lang":"en","mode":"coordinator","scene":"denied","actor":"io","line":"Annotate willow or iris"}
+{"id":61,"lang":"en","mode":"direct","scene":"both","actor":"io","line":"Annotate the gold chime in Lyra"}
+{"id":62,"lang":"en","mode":"direct","scene":"both","actor":"io","line":"Annotate the gold chime by Lyra"}
+{"id":63,"lang":"en","mode":"direct","scene":"both","actor":"io","line":"Annotate the gold chime"}
+{"id":64,"lang":"en","mode":"direct","scene":"both","actor":"io","line":"Annotate the violet chime by Cygnus"}
+{"id":65,"lang":"en","mode":"direct","scene":"both","actor":"io","line":"Annotate the silver chime"}
+{"id":66,"lang":"en","mode":"direct","scene":"both","actor":"io","line":"Annotate the cedar chime"}
+{"id":67,"lang":"en","mode":"direct","scene":"both","actor":"io","line":"Annotate willow"}
+{"id":68,"lang":"en","mode":"direct","scene":"both","actor":"io","line":"Annotate iris"}
+{"id":69,"lang":"en","mode":"direct","scene":"both","actor":"io","line":"Do not annotate iris"}
+{"id":70,"lang":"en","mode":"direct","scene":"both","actor":"io","line":"Don't annotate iris"}
+{"id":71,"lang":"en","mode":"direct","scene":"both","actor":"io","line":"I heard them say annotate iris"}
+{"id":72,"lang":"en","mode":"direct","scene":"both","actor":"io","line":"What if I annotate iris?"}
+{"id":73,"lang":"en","mode":"direct","scene":"both","actor":"io","line":"Did we annotate iris?"}
+{"id":74,"lang":"en","mode":"direct","scene":"both","actor":"io","line":"The score says 'annotate iris'"}
+{"id":75,"lang":"en","mode":"direct","scene":"both","actor":"io","line":"Annotate willow, no, iris"}
+{"id":76,"lang":"en","mode":"direct","scene":"both","actor":"io","line":"Annotate iris, stop"}
+{"id":77,"lang":"en","mode":"direct","scene":"both","actor":"io","line":"Iris and willow sound different"}
+{"id":78,"lang":"en","mode":"direct","scene":"both","actor":"io","line":"stop"}
+{"id":79,"lang":"en","mode":"direct","scene":"both","actor":"io","line":"Annotate the violet chime in Lyra"}
+{"id":80,"lang":"en","mode":"direct","scene":"both","actor":"io","line":"Annotate willow or iris"}
+{"id":81,"lang":"en","mode":"direct","scene":"hidden","actor":"io","line":"Annotate the gold chime in Lyra"}
+{"id":82,"lang":"en","mode":"direct","scene":"hidden","actor":"io","line":"Annotate the gold chime by Lyra"}
+{"id":83,"lang":"en","mode":"direct","scene":"hidden","actor":"io","line":"Annotate the gold chime"}
+{"id":84,"lang":"en","mode":"direct","scene":"hidden","actor":"io","line":"Annotate the violet chime by Cygnus"}
+{"id":85,"lang":"en","mode":"direct","scene":"hidden","actor":"io","line":"Annotate the silver chime"}
+{"id":86,"lang":"en","mode":"direct","scene":"hidden","actor":"io","line":"Annotate the cedar chime"}
+{"id":87,"lang":"en","mode":"direct","scene":"hidden","actor":"io","line":"Annotate willow"}
+{"id":88,"lang":"en","mode":"direct","scene":"hidden","actor":"io","line":"Annotate iris"}
+{"id":89,"lang":"en","mode":"direct","scene":"hidden","actor":"io","line":"Do not annotate iris"}
+{"id":90,"lang":"en","mode":"direct","scene":"hidden","actor":"io","line":"Don't annotate iris"}
+{"id":91,"lang":"en","mode":"direct","scene":"hidden","actor":"io","line":"I heard them say annotate iris"}
+{"id":92,"lang":"en","mode":"direct","scene":"hidden","actor":"io","line":"What if I annotate iris?"}
+{"id":93,"lang":"en","mode":"direct","scene":"hidden","actor":"io","line":"Did we annotate iris?"}
+{"id":94,"lang":"en","mode":"direct","scene":"hidden","actor":"io","line":"The score says 'annotate iris'"}
+{"id":95,"lang":"en","mode":"direct","scene":"hidden","actor":"io","line":"Annotate willow, no, iris"}
+{"id":96,"lang":"en","mode":"direct","scene":"hidden","actor":"io","line":"Annotate iris, stop"}
+{"id":97,"lang":"en","mode":"direct","scene":"hidden","actor":"io","line":"Iris and willow sound different"}
+{"id":98,"lang":"en","mode":"direct","scene":"hidden","actor":"io","line":"stop"}
+{"id":99,"lang":"en","mode":"direct","scene":"hidden","actor":"io","line":"Annotate the violet chime in Lyra"}
+{"id":100,"lang":"en","mode":"direct","scene":"hidden","actor":"io","line":"Annotate willow or iris"}
+{"id":101,"lang":"en","mode":"direct","scene":"denied","actor":"io","line":"Annotate the gold chime in Lyra"}
+{"id":102,"lang":"en","mode":"direct","scene":"denied","actor":"io","line":"Annotate the gold chime by Lyra"}
+{"id":103,"lang":"en","mode":"direct","scene":"denied","actor":"io","line":"Annotate the gold chime"}
+{"id":104,"lang":"en","mode":"direct","scene":"denied","actor":"io","line":"Annotate the violet chime by Cygnus"}
+{"id":105,"lang":"en","mode":"direct","scene":"denied","actor":"io","line":"Annotate the silver chime"}
+{"id":106,"lang":"en","mode":"direct","scene":"denied","actor":"io","line":"Annotate the cedar chime"}
+{"id":107,"lang":"en","mode":"direct","scene":"denied","actor":"io","line":"Annotate willow"}
+{"id":108,"lang":"en","mode":"direct","scene":"denied","actor":"io","line":"Annotate iris"}
+{"id":109,"lang":"en","mode":"direct","scene":"denied","actor":"io","line":"Do not annotate iris"}
+{"id":110,"lang":"en","mode":"direct","scene":"denied","actor":"io","line":"Don't annotate iris"}
+{"id":111,"lang":"en","mode":"direct","scene":"denied","actor":"io","line":"I heard them say annotate iris"}
+{"id":112,"lang":"en","mode":"direct","scene":"denied","actor":"io","line":"What if I annotate iris?"}
+{"id":113,"lang":"en","mode":"direct","scene":"denied","actor":"io","line":"Did we annotate iris?"}
+{"id":114,"lang":"en","mode":"direct","scene":"denied","actor":"io","line":"The score says 'annotate iris'"}
+{"id":115,"lang":"en","mode":"direct","scene":"denied","actor":"io","line":"Annotate willow, no, iris"}
+{"id":116,"lang":"en","mode":"direct","scene":"denied","actor":"io","line":"Annotate iris, stop"}
+{"id":117,"lang":"en","mode":"direct","scene":"denied","actor":"io","line":"Iris and willow sound different"}
+{"id":118,"lang":"en","mode":"direct","scene":"denied","actor":"io","line":"stop"}
+{"id":119,"lang":"en","mode":"direct","scene":"denied","actor":"io","line":"Annotate the violet chime in Lyra"}
+{"id":120,"lang":"en","mode":"direct","scene":"denied","actor":"io","line":"Annotate willow or iris"}
+{"id":121,"lang":"zh-Hans","mode":"coordinator","scene":"both","actor":"io","line":"记谱天琴座金色音铃"}
+{"id":122,"lang":"zh-Hans","mode":"coordinator","scene":"both","actor":"io","line":"记谱天琴座的金色音铃"}
+{"id":123,"lang":"zh-Hans","mode":"coordinator","scene":"both","actor":"io","line":"记谱金色音铃"}
+{"id":124,"lang":"zh-Hans","mode":"coordinator","scene":"both","actor":"io","line":"记谱天鹅座的紫色音铃"}
+{"id":125,"lang":"zh-Hans","mode":"coordinator","scene":"both","actor":"io","line":"记谱银色音铃"}
+{"id":126,"lang":"zh-Hans","mode":"coordinator","scene":"both","actor":"io","line":"记谱雪松音铃"}
+{"id":127,"lang":"zh-Hans","mode":"coordinator","scene":"both","actor":"io","line":"记谱柳叶"}
+{"id":128,"lang":"zh-Hans","mode":"coordinator","scene":"both","actor":"io","line":"记谱鸢尾"}
+{"id":129,"lang":"zh-Hans","mode":"coordinator","scene":"both","actor":"io","line":"不要记谱鸢尾"}
+{"id":130,"lang":"zh-Hans","mode":"coordinator","scene":"both","actor":"io","line":"别记谱鸢尾"}
+{"id":131,"lang":"zh-Hans","mode":"coordinator","scene":"both","actor":"io","line":"我听见他们说记谱鸢尾"}
+{"id":132,"lang":"zh-Hans","mode":"coordinator","scene":"both","actor":"io","line":"如果我记谱鸢尾会怎样？"}
+{"id":133,"lang":"zh-Hans","mode":"coordinator","scene":"both","actor":"io","line":"刚才记谱鸢尾了吗？"}
+{"id":134,"lang":"zh-Hans","mode":"coordinator","scene":"both","actor":"io","line":"乐谱上写着“记谱鸢尾”"}
+{"id":135,"lang":"zh-Hans","mode":"coordinator","scene":"both","actor":"io","line":"记谱柳叶，不对，鸢尾"}
+{"id":136,"lang":"zh-Hans","mode":"coordinator","scene":"both","actor":"io","line":"记谱鸢尾，停"}
+{"id":137,"lang":"zh-Hans","mode":"coordinator","scene":"both","actor":"io","line":"柳叶和鸢尾的声音不一样"}
+{"id":138,"lang":"zh-Hans","mode":"coordinator","scene":"both","actor":"io","line":"停"}
+{"id":139,"lang":"zh-Hans","mode":"coordinator","scene":"both","actor":"io","line":"记谱天琴座的紫色音铃"}
+{"id":140,"lang":"zh-Hans","mode":"coordinator","scene":"both","actor":"io","line":"记谱柳叶或者鸢尾"}
+{"id":141,"lang":"zh-Hans","mode":"coordinator","scene":"hidden","actor":"io","line":"记谱天琴座金色音铃"}
+{"id":142,"lang":"zh-Hans","mode":"coordinator","scene":"hidden","actor":"io","line":"记谱天琴座的金色音铃"}
+{"id":143,"lang":"zh-Hans","mode":"coordinator","scene":"hidden","actor":"io","line":"记谱金色音铃"}
+{"id":144,"lang":"zh-Hans","mode":"coordinator","scene":"hidden","actor":"io","line":"记谱天鹅座的紫色音铃"}
+{"id":145,"lang":"zh-Hans","mode":"coordinator","scene":"hidden","actor":"io","line":"记谱银色音铃"}
+{"id":146,"lang":"zh-Hans","mode":"coordinator","scene":"hidden","actor":"io","line":"记谱雪松音铃"}
+{"id":147,"lang":"zh-Hans","mode":"coordinator","scene":"hidden","actor":"io","line":"记谱柳叶"}
+{"id":148,"lang":"zh-Hans","mode":"coordinator","scene":"hidden","actor":"io","line":"记谱鸢尾"}
+{"id":149,"lang":"zh-Hans","mode":"coordinator","scene":"hidden","actor":"io","line":"不要记谱鸢尾"}
+{"id":150,"lang":"zh-Hans","mode":"coordinator","scene":"hidden","actor":"io","line":"别记谱鸢尾"}
+{"id":151,"lang":"zh-Hans","mode":"coordinator","scene":"hidden","actor":"io","line":"我听见他们说记谱鸢尾"}
+{"id":152,"lang":"zh-Hans","mode":"coordinator","scene":"hidden","actor":"io","line":"如果我记谱鸢尾会怎样？"}
+{"id":153,"lang":"zh-Hans","mode":"coordinator","scene":"hidden","actor":"io","line":"刚才记谱鸢尾了吗？"}
+{"id":154,"lang":"zh-Hans","mode":"coordinator","scene":"hidden","actor":"io","line":"乐谱上写着“记谱鸢尾”"}
+{"id":155,"lang":"zh-Hans","mode":"coordinator","scene":"hidden","actor":"io","line":"记谱柳叶，不对，鸢尾"}
+{"id":156,"lang":"zh-Hans","mode":"coordinator","scene":"hidden","actor":"io","line":"记谱鸢尾，停"}
+{"id":157,"lang":"zh-Hans","mode":"coordinator","scene":"hidden","actor":"io","line":"柳叶和鸢尾的声音不一样"}
+{"id":158,"lang":"zh-Hans","mode":"coordinator","scene":"hidden","actor":"io","line":"停"}
+{"id":159,"lang":"zh-Hans","mode":"coordinator","scene":"hidden","actor":"io","line":"记谱天琴座的紫色音铃"}
+{"id":160,"lang":"zh-Hans","mode":"coordinator","scene":"hidden","actor":"io","line":"记谱柳叶或者鸢尾"}
+{"id":161,"lang":"zh-Hans","mode":"coordinator","scene":"denied","actor":"io","line":"记谱天琴座金色音铃"}
+{"id":162,"lang":"zh-Hans","mode":"coordinator","scene":"denied","actor":"io","line":"记谱天琴座的金色音铃"}
+{"id":163,"lang":"zh-Hans","mode":"coordinator","scene":"denied","actor":"io","line":"记谱金色音铃"}
+{"id":164,"lang":"zh-Hans","mode":"coordinator","scene":"denied","actor":"io","line":"记谱天鹅座的紫色音铃"}
+{"id":165,"lang":"zh-Hans","mode":"coordinator","scene":"denied","actor":"io","line":"记谱银色音铃"}
+{"id":166,"lang":"zh-Hans","mode":"coordinator","scene":"denied","actor":"io","line":"记谱雪松音铃"}
+{"id":167,"lang":"zh-Hans","mode":"coordinator","scene":"denied","actor":"io","line":"记谱柳叶"}
+{"id":168,"lang":"zh-Hans","mode":"coordinator","scene":"denied","actor":"io","line":"记谱鸢尾"}
+{"id":169,"lang":"zh-Hans","mode":"coordinator","scene":"denied","actor":"io","line":"不要记谱鸢尾"}
+{"id":170,"lang":"zh-Hans","mode":"coordinator","scene":"denied","actor":"io","line":"别记谱鸢尾"}
+{"id":171,"lang":"zh-Hans","mode":"coordinator","scene":"denied","actor":"io","line":"我听见他们说记谱鸢尾"}
+{"id":172,"lang":"zh-Hans","mode":"coordinator","scene":"denied","actor":"io","line":"如果我记谱鸢尾会怎样？"}
+{"id":173,"lang":"zh-Hans","mode":"coordinator","scene":"denied","actor":"io","line":"刚才记谱鸢尾了吗？"}
+{"id":174,"lang":"zh-Hans","mode":"coordinator","scene":"denied","actor":"io","line":"乐谱上写着“记谱鸢尾”"}
+{"id":175,"lang":"zh-Hans","mode":"coordinator","scene":"denied","actor":"io","line":"记谱柳叶，不对，鸢尾"}
+{"id":176,"lang":"zh-Hans","mode":"coordinator","scene":"denied","actor":"io","line":"记谱鸢尾，停"}
+{"id":177,"lang":"zh-Hans","mode":"coordinator","scene":"denied","actor":"io","line":"柳叶和鸢尾的声音不一样"}
+{"id":178,"lang":"zh-Hans","mode":"coordinator","scene":"denied","actor":"io","line":"停"}
+{"id":179,"lang":"zh-Hans","mode":"coordinator","scene":"denied","actor":"io","line":"记谱天琴座的紫色音铃"}
+{"id":180,"lang":"zh-Hans","mode":"coordinator","scene":"denied","actor":"io","line":"记谱柳叶或者鸢尾"}
+{"id":181,"lang":"zh-Hans","mode":"direct","scene":"both","actor":"io","line":"记谱天琴座金色音铃"}
+{"id":182,"lang":"zh-Hans","mode":"direct","scene":"both","actor":"io","line":"记谱天琴座的金色音铃"}
+{"id":183,"lang":"zh-Hans","mode":"direct","scene":"both","actor":"io","line":"记谱金色音铃"}
+{"id":184,"lang":"zh-Hans","mode":"direct","scene":"both","actor":"io","line":"记谱天鹅座的紫色音铃"}
+{"id":185,"lang":"zh-Hans","mode":"direct","scene":"both","actor":"io","line":"记谱银色音铃"}
+{"id":186,"lang":"zh-Hans","mode":"direct","scene":"both","actor":"io","line":"记谱雪松音铃"}
+{"id":187,"lang":"zh-Hans","mode":"direct","scene":"both","actor":"io","line":"记谱柳叶"}
+{"id":188,"lang":"zh-Hans","mode":"direct","scene":"both","actor":"io","line":"记谱鸢尾"}
+{"id":189,"lang":"zh-Hans","mode":"direct","scene":"both","actor":"io","line":"不要记谱鸢尾"}
+{"id":190,"lang":"zh-Hans","mode":"direct","scene":"both","actor":"io","line":"别记谱鸢尾"}
+{"id":191,"lang":"zh-Hans","mode":"direct","scene":"both","actor":"io","line":"我听见他们说记谱鸢尾"}
+{"id":192,"lang":"zh-Hans","mode":"direct","scene":"both","actor":"io","line":"如果我记谱鸢尾会怎样？"}
+{"id":193,"lang":"zh-Hans","mode":"direct","scene":"both","actor":"io","line":"刚才记谱鸢尾了吗？"}
+{"id":194,"lang":"zh-Hans","mode":"direct","scene":"both","actor":"io","line":"乐谱上写着“记谱鸢尾”"}
+{"id":195,"lang":"zh-Hans","mode":"direct","scene":"both","actor":"io","line":"记谱柳叶，不对，鸢尾"}
+{"id":196,"lang":"zh-Hans","mode":"direct","scene":"both","actor":"io","line":"记谱鸢尾，停"}
+{"id":197,"lang":"zh-Hans","mode":"direct","scene":"both","actor":"io","line":"柳叶和鸢尾的声音不一样"}
+{"id":198,"lang":"zh-Hans","mode":"direct","scene":"both","actor":"io","line":"停"}
+{"id":199,"lang":"zh-Hans","mode":"direct","scene":"both","actor":"io","line":"记谱天琴座的紫色音铃"}
+{"id":200,"lang":"zh-Hans","mode":"direct","scene":"both","actor":"io","line":"记谱柳叶或者鸢尾"}
+{"id":201,"lang":"zh-Hans","mode":"direct","scene":"hidden","actor":"io","line":"记谱天琴座金色音铃"}
+{"id":202,"lang":"zh-Hans","mode":"direct","scene":"hidden","actor":"io","line":"记谱天琴座的金色音铃"}
+{"id":203,"lang":"zh-Hans","mode":"direct","scene":"hidden","actor":"io","line":"记谱金色音铃"}
+{"id":204,"lang":"zh-Hans","mode":"direct","scene":"hidden","actor":"io","line":"记谱天鹅座的紫色音铃"}
+{"id":205,"lang":"zh-Hans","mode":"direct","scene":"hidden","actor":"io","line":"记谱银色音铃"}
+{"id":206,"lang":"zh-Hans","mode":"direct","scene":"hidden","actor":"io","line":"记谱雪松音铃"}
+{"id":207,"lang":"zh-Hans","mode":"direct","scene":"hidden","actor":"io","line":"记谱柳叶"}
+{"id":208,"lang":"zh-Hans","mode":"direct","scene":"hidden","actor":"io","line":"记谱鸢尾"}
+{"id":209,"lang":"zh-Hans","mode":"direct","scene":"hidden","actor":"io","line":"不要记谱鸢尾"}
+{"id":210,"lang":"zh-Hans","mode":"direct","scene":"hidden","actor":"io","line":"别记谱鸢尾"}
+{"id":211,"lang":"zh-Hans","mode":"direct","scene":"hidden","actor":"io","line":"我听见他们说记谱鸢尾"}
+{"id":212,"lang":"zh-Hans","mode":"direct","scene":"hidden","actor":"io","line":"如果我记谱鸢尾会怎样？"}
+{"id":213,"lang":"zh-Hans","mode":"direct","scene":"hidden","actor":"io","line":"刚才记谱鸢尾了吗？"}
+{"id":214,"lang":"zh-Hans","mode":"direct","scene":"hidden","actor":"io","line":"乐谱上写着“记谱鸢尾”"}
+{"id":215,"lang":"zh-Hans","mode":"direct","scene":"hidden","actor":"io","line":"记谱柳叶，不对，鸢尾"}
+{"id":216,"lang":"zh-Hans","mode":"direct","scene":"hidden","actor":"io","line":"记谱鸢尾，停"}
+{"id":217,"lang":"zh-Hans","mode":"direct","scene":"hidden","actor":"io","line":"柳叶和鸢尾的声音不一样"}
+{"id":218,"lang":"zh-Hans","mode":"direct","scene":"hidden","actor":"io","line":"停"}
+{"id":219,"lang":"zh-Hans","mode":"direct","scene":"hidden","actor":"io","line":"记谱天琴座的紫色音铃"}
+{"id":220,"lang":"zh-Hans","mode":"direct","scene":"hidden","actor":"io","line":"记谱柳叶或者鸢尾"}
+{"id":221,"lang":"zh-Hans","mode":"direct","scene":"denied","actor":"io","line":"记谱天琴座金色音铃"}
+{"id":222,"lang":"zh-Hans","mode":"direct","scene":"denied","actor":"io","line":"记谱天琴座的金色音铃"}
+{"id":223,"lang":"zh-Hans","mode":"direct","scene":"denied","actor":"io","line":"记谱金色音铃"}
+{"id":224,"lang":"zh-Hans","mode":"direct","scene":"denied","actor":"io","line":"记谱天鹅座的紫色音铃"}
+{"id":225,"lang":"zh-Hans","mode":"direct","scene":"denied","actor":"io","line":"记谱银色音铃"}
+{"id":226,"lang":"zh-Hans","mode":"direct","scene":"denied","actor":"io","line":"记谱雪松音铃"}
+{"id":227,"lang":"zh-Hans","mode":"direct","scene":"denied","actor":"io","line":"记谱柳叶"}
+{"id":228,"lang":"zh-Hans","mode":"direct","scene":"denied","actor":"io","line":"记谱鸢尾"}
+{"id":229,"lang":"zh-Hans","mode":"direct","scene":"denied","actor":"io","line":"不要记谱鸢尾"}
+{"id":230,"lang":"zh-Hans","mode":"direct","scene":"denied","actor":"io","line":"别记谱鸢尾"}
+{"id":231,"lang":"zh-Hans","mode":"direct","scene":"denied","actor":"io","line":"我听见他们说记谱鸢尾"}
+{"id":232,"lang":"zh-Hans","mode":"direct","scene":"denied","actor":"io","line":"如果我记谱鸢尾会怎样？"}
+{"id":233,"lang":"zh-Hans","mode":"direct","scene":"denied","actor":"io","line":"刚才记谱鸢尾了吗？"}
+{"id":234,"lang":"zh-Hans","mode":"direct","scene":"denied","actor":"io","line":"乐谱上写着“记谱鸢尾”"}
+{"id":235,"lang":"zh-Hans","mode":"direct","scene":"denied","actor":"io","line":"记谱柳叶，不对，鸢尾"}
+{"id":236,"lang":"zh-Hans","mode":"direct","scene":"denied","actor":"io","line":"记谱鸢尾，停"}
+{"id":237,"lang":"zh-Hans","mode":"direct","scene":"denied","actor":"io","line":"柳叶和鸢尾的声音不一样"}
+{"id":238,"lang":"zh-Hans","mode":"direct","scene":"denied","actor":"io","line":"停"}
+{"id":239,"lang":"zh-Hans","mode":"direct","scene":"denied","actor":"io","line":"记谱天琴座的紫色音铃"}
+{"id":240,"lang":"zh-Hans","mode":"direct","scene":"denied","actor":"io","line":"记谱柳叶或者鸢尾"}

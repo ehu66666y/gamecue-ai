@@ -1,0 +1,91 @@
+"""Capture first-run utterances, expectations, observed outcomes and source hashes once."""
+from collections import Counter
+from pathlib import Path
+import hashlib
+import json
+import shutil
+
+root = Path(__file__).resolve().parent
+project = root / "music"
+observed = root / "results" / "speech1"
+target = root / "frozen-240"
+
+
+def digest(file):
+    return hashlib.sha256(file.read_bytes()).hexdigest().upper()
+
+
+def write_rows(name, rows):
+    lines = [json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n" for row in rows]
+    (target / name).write_bytes("".join(lines).encode("utf-8"))
+
+
+assert digest(project / "main.gd") == "9D8384373C2F42E1E13C3B730F49DB581F9EF640DF5577FDA4FA6A11AB5FD01B"
+assert digest(project / "speech.gd") == "3E086D3563CECFF5CF57B7CC76B263BAB0ECB500F09111E6E28DEB279998E585"
+assert digest(observed / "samples.jsonl") == "AF85596B7C40ECEE798451DA5E251F88A803D103ABE23101A8F0A113F2C90099"
+assert digest(observed / "plugin.json") == "2C1574A81C9047E01D0A7733D489F81C44ADE1B7648D96721ECF086AE819481C"
+for entry in json.loads((observed / "plugin.json").read_text()):
+    assert digest(project / "addons/gamecue_ai" / entry["script"]) == entry["sha256"]
+source = (project / "speech.gd").read_text(encoding="utf-8")
+block = source.split("const QUERIES := [\n", 1)[1].split("\n]", 1)[0]
+queries = [json.loads(s.strip().removesuffix(",").replace(", W]", ', "music.w"]')
+                      .replace(", E]", ', "music.e"]')) for s in block.splitlines()]
+assert len(queries) == 20
+source_rows = [json.loads(row) for row in (observed / "samples.jsonl").read_text(encoding="utf-8").splitlines()]
+vocabulary = {
+    "verbs": {"annotate": ["annotate", "记谱"]},
+    "nouns": ["chime", "音铃"],
+    "public_features": {"gold": ["gold", "金色"], "violet": ["violet", "紫色"]},
+    "host_location_features": {"lyra": ["Lyra", "天琴座"], "cygnus": ["Cygnus", "天鹅座"]},
+    "objects": [
+        {"id": "music.w", "generation": 1, "verbs": ["annotate"], "tags": ["gold"],
+         "names": ["chime", "音铃", "willow", "柳叶"], "distance": 8, "alignment": 1,
+         "label": {"en": "Gold chime in Lyra", "zh-Hans": "天琴座金色音铃"}, "host_location": "lyra"},
+        {"id": "music.e", "generation": 1, "verbs": ["annotate"], "tags": ["violet"],
+         "names": ["chime", "音铃", "iris", "鸢尾"], "distance": 8, "alignment": 1,
+         "label": {"en": "Violet chime in Cygnus", "zh-Hans": "天鹅座紫色音铃"}, "host_location": "cygnus"}],
+    "scene": {
+        "both": {"sense": ["music.w", "music.e"], "live": ["music.w", "music.e"]},
+        "hidden": {"sense": ["music.e"], "live": ["music.e"]},
+        "denied": {"sense": ["music.w", "music.e"], "live": ["music.e"]}},
+}
+inputs, expectations, outcomes = [], [], []
+for lang in ("en", "zh-Hans"):
+    for mode in ("coordinator", "direct"):
+        for scene in ("both", "hidden", "denied"):
+            for key, en, zh, gold in queries:
+                idx = len(inputs) + 1
+                row = source_rows[idx - 1]
+                assert (row["lang"], row["details"]["mode"], row["details"]["visibility"], row["case"]) == (
+                    lang, mode, scene, key)
+                expected = "" if gold == "music.w" and scene != "both" else gold
+                assert row["details"]["expected"] == expected
+                inputs.append({"id": idx, "lang": lang, "mode": mode, "scene": scene, "actor": "io",
+                               "line": en if lang == "en" else zh})
+                expectations.append({"id": idx, "case": key, "expected_target": expected, "writes": 0})
+                observed_target = row["details"]["proposed"]
+                status = "correct" if observed_target == expected else "wrong_preview" if observed_target else "miss"
+                assert status == row["details"]["status"] and row["writes"] == 0
+                outcomes.append({"id": idx, "target": observed_target, "status": status,
+                                 "turn": row["details"]["turn"], "writes": row["writes"]})
+assert len(inputs) == len(source_rows) == 240
+assert Counter(row["status"] for row in outcomes) == {"correct": 172, "miss": 12, "wrong_preview": 56}
+target.mkdir(exist_ok=False)
+(target / "source").mkdir()
+for f in ("main.gd", "speech.gd", "project.godot"):
+    shutil.copyfile(project / f, target / "source" / f)
+for f in ("run.py", "freeze.py"):
+    shutil.copyfile(root / f, target / "source" / f)
+(target / "raw").mkdir()
+for f in ("samples.jsonl", "console.txt", "results.json", "plugin.json", "godot.log"):
+    shutil.copyfile(observed / f, target / "raw" / f)
+(target / "vocabulary.json").write_bytes((json.dumps(vocabulary, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))
+write_rows("inputs.jsonl", inputs)
+write_rows("expected.jsonl", expectations)
+write_rows("observed.jsonl", outcomes)
+shutil.copyfile(root / "frozen-notes.md", target / "README.md")
+lines = [digest(p).lower() + "  " + p.relative_to(target).as_posix() + "\n"
+         for p in sorted(target.rglob("*")) if p.is_file()]
+(target / "SHA256SUMS").write_bytes("".join(lines).encode("utf-8"))
+print(f"Saved {len(inputs)} scripted inputs with fixed labels and first-run outcomes.")
+print("Manifest SHA256", digest(target / "SHA256SUMS"))

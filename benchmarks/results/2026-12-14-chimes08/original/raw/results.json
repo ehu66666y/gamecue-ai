@@ -1,0 +1,12 @@
+{
+  "exit": 1,
+  "checks": 240,
+  "failed": 56,
+  "summary": [
+    {
+      "checked": 240,
+      "failed": 56
+    }
+  ],
+  "errors": []
+}

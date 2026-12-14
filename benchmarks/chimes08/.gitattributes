@@ -1,0 +1,4 @@
+*.py text eol=lf
+host/*.gd text eol=lf
+host/project.godot -text whitespace=cr-at-eol
+fixtures/* text eol=lf

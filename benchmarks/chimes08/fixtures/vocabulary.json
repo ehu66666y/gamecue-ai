@@ -1,0 +1,109 @@
+{
+  "verbs": {
+    "annotate": [
+      "annotate",
+      "记谱"
+    ]
+  },
+  "nouns": [
+    "chime",
+    "音铃"
+  ],
+  "public_features": {
+    "gold": [
+      "gold",
+      "金色"
+    ],
+    "violet": [
+      "violet",
+      "紫色"
+    ]
+  },
+  "host_location_features": {
+    "lyra": [
+      "Lyra",
+      "天琴座"
+    ],
+    "cygnus": [
+      "Cygnus",
+      "天鹅座"
+    ]
+  },
+  "objects": [
+    {
+      "id": "music.w",
+      "generation": 1,
+      "verbs": [
+        "annotate"
+      ],
+      "tags": [
+        "gold"
+      ],
+      "names": [
+        "chime",
+        "音铃",
+        "willow",
+        "柳叶"
+      ],
+      "distance": 8,
+      "alignment": 1,
+      "label": {
+        "en": "Gold chime in Lyra",
+        "zh-Hans": "天琴座金色音铃"
+      },
+      "host_location": "lyra"
+    },
+    {
+      "id": "music.e",
+      "generation": 1,
+      "verbs": [
+        "annotate"
+      ],
+      "tags": [
+        "violet"
+      ],
+      "names": [
+        "chime",
+        "音铃",
+        "iris",
+        "鸢尾"
+      ],
+      "distance": 8,
+      "alignment": 1,
+      "label": {
+        "en": "Violet chime in Cygnus",
+        "zh-Hans": "天鹅座紫色音铃"
+      },
+      "host_location": "cygnus"
+    }
+  ],
+  "scene": {
+    "both": {
+      "sense": [
+        "music.w",
+        "music.e"
+      ],
+      "live": [
+        "music.w",
+        "music.e"
+      ]
+    },
+    "hidden": {
+      "sense": [
+        "music.e"
+      ],
+      "live": [
+        "music.e"
+      ]
+    },
+    "denied": {
+      "sense": [
+        "music.w",
+        "music.e"
+      ],
+      "live": [
+        "music.e"
+      ]
+    }
+  }
+}
