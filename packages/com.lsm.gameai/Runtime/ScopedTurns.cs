@@ -20,6 +20,7 @@ namespace LSM.GameAI
         // Optional horizontal coordinates in a shared room frame. +X is right.
         public IReadOnlyDictionary<string, float> Horizontal { get; }
         public bool EffortByDistance { get; }
+        readonly Dictionary<string, ObservedItem> byId;
 
         public TurnContext(string actor, long revision, ObservedItem[] items,
             IReadOnlyDictionary<string, float> playerDistances = null)
@@ -30,14 +31,21 @@ namespace LSM.GameAI
             bool effortByDistance = true)
         {
             Rules.Identifier(actor, 64, nameof(actor));
-            if (revision < 0 || items == null || items.Length > 128 || items.Any(i => i == null) ||
-                items.Select(i => i.Id).Distinct().Count() != items.Length)
+            if (revision < 0 || items == null || items.Length > 128)
                 throw new ArgumentException("Invalid context.");
+            // Validate membership once. Subsequent guards compare by immutable ID
+            // in linear time, even when the host returns a different sort order.
+            byId = new Dictionary<string, ObservedItem>(items.Length, StringComparer.Ordinal);
+            foreach (var item in items)
+            {
+                if (item == null || byId.ContainsKey(item.Id)) throw new ArgumentException("Invalid context.");
+                byId.Add(item.Id, item);
+            }
             var distances = new Dictionary<string, float>();
             if (playerDistances != null)
                 foreach (var pair in playerDistances)
                 {
-                    if (!items.Any(i => i.Id == pair.Key) || !(pair.Value >= 0 && pair.Value < float.PositiveInfinity))
+                    if (!byId.ContainsKey(pair.Key) || !(pair.Value >= 0 && pair.Value < float.PositiveInfinity))
                         throw new ArgumentException("Invalid player distance.");
                     distances.Add(pair.Key, pair.Value);
                 }
@@ -45,7 +53,7 @@ namespace LSM.GameAI
             if (horizontal != null)
                 foreach (var pair in horizontal)
                 {
-                    if (!items.Any(i => i.Id == pair.Key) || !(Math.Abs(pair.Value) < float.PositiveInfinity))
+                    if (!byId.ContainsKey(pair.Key) || !(Math.Abs(pair.Value) < float.PositiveInfinity))
                         throw new ArgumentException("Invalid horizontal coordinate.");
                     axis.Add(pair.Key, pair.Value);
                 }
@@ -66,8 +74,7 @@ namespace LSM.GameAI
                 return false;
             foreach (var item in Items)
             {
-                var live = other.Items.FirstOrDefault(o => o.Id == item.Id);
-                if (live == null || live.Generation != item.Generation || live.Distance != item.Distance ||
+                if (!other.byId.TryGetValue(item.Id, out var live) || live.Generation != item.Generation || live.Distance != item.Distance ||
                     live.Alignment != item.Alignment || live.Label != item.Label ||
                     !live.Verbs.SequenceEqual(item.Verbs) || !live.Tags.SequenceEqual(item.Tags) ||
                     !live.Names.SequenceEqual(item.Names)) return false;

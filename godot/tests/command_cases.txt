@@ -1,0 +1,276 @@
+# optional offered verb | expected route or verb/id | text
+-|scan/a|Scan mint.
+-|scan/a|Could you please scan the Mint box?
+-|scan/a|Nori, scan  the mint box, please.
+-|scan/b|Would you scan Amber for me?
+-|scan/b|Would you mind checking the amber box?
+-|scan/b|Scan the amber box now, thanks!
+-|scan/b|I need you to scan amber.
+-|scan/a|检查看看薄荷箱
+-|scan/b|你现在能不能帮我扫描琥珀箱？
+-|scan/a|诺里，麻烦把薄荷箱检查一下
+-|scan/a|薄荷箱，帮我扫描吧。
+-|scan/b|可以对琥珀箱做个扫描吗？
+-|scan/a|给薄荷箱做个扫描，劳驾
+-|scan/b|诺里你去帮我看看琥珀箱行不行
+-|paint/b|涂色，琥珀箱
+-|paint/b|Paint amber box.
+scan|scan/a|Mint, please
+scan|scan/b|Just the amber one
+scan|scan/b|I'd like the amber box
+scan|scan/a|I'll go with Mint
+scan|scan/a|就是薄荷箱了
+scan|scan/b|琥珀箱吧，谢啦
+scan|scan/b|选琥珀箱
+scan|paint/b|Actually, paint amber.
+-|scan/a|Scan the nearest box to you
+-|scan/b|Scan the box nearest to me, please.
+-|scan/b|Can you scan the one by me?
+-|scan/a|Scan the one closest to Nori.
+-|scan/a|Scan the farthest box from me.
+-|scan/b|Check the furthest one.
+-|scan/a|Scan the box on the left.
+-|scan/b|Give the right one a scan.
+-|scan/b|Scan the one I'm looking at.
+-|scan/a|把最左边的那个箱子扫描一下
+-|scan/b|能帮我扫描离我最近的那个吗
+-|scan/a|把你身边的箱子检查一下
+-|scan/b|给离你最远的做个扫描
+-|scan/a|扫描离诺里最近的
+-|scan/b|扫描我这边的
+scan|scan/b|the one on my side
+scan|scan/a|leftmost
+scan|scan/a|你选你附近的吧
+scan|scan/b|我跟前那个
+scan|scan/b|右手边那只
+scan|scan/b|Not mint, the amber one.
+scan|scan/b|Mint, no, make that amber
+scan|scan/b|Mint... wait, I mean amber
+scan|scan/a|Mint, not amber
+scan|scan/b|Anything but mint.
+scan|scan/a|别选琥珀箱，选薄荷箱
+scan|scan/b|琥珀箱，不是薄荷箱
+scan|scan/b|薄荷箱，诶不对，还是琥珀箱
+scan|scan/a|除了琥珀箱以外那只
+-|scan/a|Scan mint, not amber.
+-|scan/b|Don't scan mint. Scan amber instead.
+-|scan/a|扫描琥珀箱，改成薄荷箱
+-|paint/b|先扫描薄荷箱，不对，给琥珀箱涂色吧
+scan|cancel|Not now, thanks
+scan|cancel|Nope
+scan|cancel|Leave it alone
+scan|cancel|Cancel that last request.
+scan|cancel|Forget what I just said.
+scan|cancel|No thanks, I'll do it myself.
+scan|cancel|Take that request off the list
+scan|cancel|Hold on a second!
+scan|cancel|Nevermind.
+scan|cancel|Don't scan mint!
+scan|cancel|Wait!
+scan|cancel|Neither, thank you.
+scan|cancel|都别弄了
+scan|cancel|薄荷箱那个就算啦
+scan|cancel|我来吧
+scan|cancel|先别动
+scan|cancel|算了算了，不用啦
+scan|cancel|撤回刚才的指令
+scan|cancel|停一下
+scan|cancel|不选了，你忙吧
+scan|cancel|先别扫描薄荷箱了
+scan|cancel|刚才我说的作废
+-|cancel|stop
+-|cancel|停止
+-|none|I heard someone say scan mint.
+-|none|Could you tell me how to scan Amber?
+scan|none|Why scan mint?
+scan|none|If you scan amber, does it beep?
+scan|none|I like the way the mint box looks.
+scan|none|Who asked you to scan mint?
+scan|none|Did you scan the mint box?
+scan|none|What does "scan amber" mean?
+scan|none|He said to paint amber
+scan|none|Tomorrow we can scan the mint box.
+scan|none|Do you think we should scan amber?
+scan|none|How do I stop the scan?
+scan|none|她刚才说了一句扫描薄荷箱
+scan|none|你扫描过薄荷箱没？
+scan|none|扫描薄荷箱是什么意思？
+scan|none|假如你扫描了薄荷箱，接下来呢？
+scan|none|我昨天让你检查琥珀箱来着
+scan|none|我记得有人叫你扫描薄荷箱
+scan|none|待会儿再扫描琥珀箱
+scan|none|听别人说过“停”这个字
+scan|none|早餐有什么好吃的？
+scan|none|What time is it?
+scan|none|Pancakes!
+scan|none|How are you doing?
+-|none|I like mint boxes.
+-|none|rescan mint
+-|none|The mint box
+-|clarify|Scan a box please
+-|clarify|Scan peppermint
+-|clarify|Paint mint
+-|clarify|Scan the comet
+-|clarify|Scan mint or amber.
+-|clarify|Scan both.
+-|clarify|扫描箱子
+scan|clarify|Which one? Maybe mint.
+scan|clarify|琥珀箱还是薄荷箱呢
+scan|clarify|Mint and amber
+scan|clarify|Either one
+scan|clarify|都行，随便你
+scan|clarify|我也还拿不准，没想好
+scan|clarify|the box
+scan|clarify|Box
+scan|clarify|那一个
+scan|clarify|The one closest to me and you
+scan|clarify|closest and farthest
+scan|clarify|左边还是右边
+-|none|The scan of Mint is ready.
+-|none|When was the last scan of the amber box?
+-|none|Nori said she'd scan mint today.
+scan|none|Someone wrote scan mint on the board
+scan|none|We were going to scan amber.
+scan|none|I saw you scan mint.
+scan|none|I remember the first time I saw the amber box
+scan|none|I kept that mint box for years.
+scan|none|My neighbor owns the mint box.
+scan|none|The first scan of the amber box always fails
+scan|none|Don't you think mint looks nice?
+scan|none|Why don't we scan mint tomorrow?
+scan|none|昨天你帮我扫描琥珀箱的事谢谢啦
+scan|none|我同桌想扫描薄荷箱
+scan|none|她是负责扫描琥珀箱的
+scan|none|琥珀箱在隔壁
+scan|none|我好喜欢薄荷箱啊
+scan|none|之前一直都是我自己来扫描薄荷箱的
+scan|none|我想知道你是不是正在扫描琥珀箱
+scan|none|请问薄荷箱现在有人用吗
+scan|none|今天怎么又停雨了
+scan|none|Do you ever get tired of scanning things?
+-|cancel|No, please don't scan either box.
+scan|cancel|Take it back
+scan|cancel|Let's not do that
+scan|cancel|Scratch that plan
+scan|cancel|Back up, I changed my mind.
+scan|cancel|No need to do anything now
+scan|cancel|You know what, forget it
+scan|cancel|Undo what I just asked you to do
+scan|cancel|On second thought, leave everything where it is.
+scan|cancel|Drop the whole thing
+scan|cancel|Cancel both
+scan|cancel|Don't do it.
+scan|cancel|都不用了，谢啦
+scan|cancel|两边的箱子都不要动了
+scan|cancel|刚才那单麻烦撤了吧
+scan|cancel|别当真，我开玩笑的
+scan|cancel|这事先搁着，我再想想
+scan|cancel|等一等，什么都先别干
+scan|cancel|先不处理了
+scan|cancel|刚才那条就当我没说
+scan|cancel|别理刚才的话啦
+scan|cancel|我改主意了
+scan|cancel|先放一放
+scan|cancel|算了，当我没提
+scan|cancel|Let it be
+scan|cancel|Don't do that after all
+scan|cancel|Keep your hands off it
+scan|clarify|You decide.
+scan|clarify|Up to you.
+scan|clarify|Whichever one you like
+scan|clarify|你定吧
+scan|clarify|俩都差不多，你看着办
+scan|clarify|就那个
+scan|clarify|Either one is fine.
+scan|clarify|both of them
+scan|clarify|我没想好哎
+scan|clarify|我不知道选哪一个
+scan|clarify|That thing over there
+-|clarify|Scan that one.
+-|clarify|扫描那边那个
+scan|clarify|那边那一个
+scan|scan/a|Not amber, do mint instead
+scan|scan/b|The amber box would be good.
+scan|scan/a|Actually, the mint one sounds good
+scan|scan/a|I think I'll go for the mint box
+scan|scan/b|琥珀箱就行，麻烦啦
+scan|scan/b|先薄荷箱，哎说错了，要琥珀箱
+scan|scan/a|蓝色的算了，挑薄荷箱
+-|scan/b|请帮我检查一下琥珀箱，好吗
+-|scan/b|检查一下琥珀箱，行不行？
+-|scan/b|Nori，帮忙看看琥珀箱呗
+-|scan/a|能帮忙把薄荷箱扫描了么
+-|scan/a|Can I get you to check mint?
+-|scan/a|Would you be able to scan the mint box for me please?
+-|scan/b|I want you to check amber.
+-|scan/b|Do a scan on amber for me.
+-|scan/a|When you get a chance, scan mint.
+-|scan/b|Scan the one closer to me, not you.
+-|scan/a|Can you scan the one that's closest to where you're standing?
+scan|scan/a|Get the closest one, please
+scan|scan/b|你离哪个最远就哪个
+scan|scan/b|离我更近那个就好
+scan|scan/a|靠你那头的
+scan|scan/a|你那边最近的那个
+scan|scan/a|Nori旁边的
+scan|scan/a|Go with the one over by you.
+scan|scan/b|The one right next to me.
+scan|scan/b|Whichever one is closest to me
+scan|scan/a|Not the one by me, the one by you.
+scan|scan/b|不要离你近的，要离我近的
+scan|scan/b|右边那一个就好
+scan|scan/b|On the right, please.
+scan|scan/a|the left-hand one
+scan|scan/b|I want that right-hand one
+-|cancel|Scan mint, no, scan amber. Stop!
+-|cancel|Scan mint instead of amber, actually forget it.
+-|cancel|Scan mint, make it amber... no thanks.
+-|cancel|先扫薄荷箱，不对，扫描琥珀箱。算了。
+-|cancel|扫描薄荷箱，改琥珀箱，等等还是别动。
+-|cancel|琥珀箱不对，扫描薄荷箱，啊停一下
+-|cancel|别扫描薄荷箱，别扫描琥珀箱
+scan|cancel|刚才说选琥珀箱，作废
+scan|none|If I say stop, will you stop?
+scan|none|He said "wait", so I did.
+scan|none|如果我说取消会怎么样
+scan|none|她说先别动
+scan|none|有人说过不要扫描琥珀箱
+scan|none|Mum told me to scan the mint box
+scan|none|I will scan mint tomorrow
+scan|none|What's over on the right?
+scan|none|My train will be here in twenty minutes
+scan|none|What time are we leaving here?
+scan|none|昨天晚上有人看见薄荷箱吗
+scan|none|I put the amber box on the shelf
+scan|none|The amber box is heavy
+scan|none|Amber took forever to arrive
+scan|none|薄荷箱还在旁边吧
+scan|none|我不喜欢琥珀箱的颜色
+scan|none|薄荷箱好像有点破了
+scan|none|问问他喜欢哪个箱子
+scan|none|Do you know where I left my ticket?
+scan|none|Did he scan mint or paint amber?
+scan|none|Who can scan the mint box?
+scan|none|What if she wants to paint amber instead?
+scan|none|我刚刚看见别人扫描了薄荷箱
+scan|none|I saw a movie about a mint box
+scan|none|The kids always love the amber box
+scan|none|I wonder if it's going to rain
+scan|none|I left my keys somewhere
+scan|none|We left early
+scan|none|我觉得电影挺好看的呢
+scan|none|It's not a good day for a picnic.
+scan|none|为什么薄荷箱不能扫描？
+scan|none|早餐不吃了，中午吃什么
+scan|none|I'm hungry, not sleepy.
+scan|none|What do you want for dinner?
+scan|none|她想来一杯咖啡
+scan|none|最近学校怎么样？
+scan|none|现在天有点冷
+scan|none|明天吃面还是包子？
+scan|none|I met Nori last year, we live close to each other
+scan|none|It's getting pretty late right now
+scan|none|You had the right answer
+scan|none|That's right
+scan|none|这附近有便利店吗
+scan|none|I'm right here

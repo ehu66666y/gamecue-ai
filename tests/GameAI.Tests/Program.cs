@@ -68,6 +68,12 @@ var tests = new (string, Func<Task>)[]
         InteractionTests.Run();
         return Task.CompletedTask;
     }),
+    ("live game commands require fresh consent and verified effects", () =>
+    {
+        LiveCommandSafety.Run();
+        CommandReaderTests.Run();
+        return Task.CompletedTask;
+    }),
     ("motion clips preserve authored keyframes and interpolate custom channels", () =>
     {
         MotionClipTests.Run();

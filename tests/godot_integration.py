@@ -57,6 +57,12 @@ def verify(engine, project):
     alignment = run("--script", "res://tests/observation_alignment.gd", marker="GAMECUE_OBSERVATION_ALIGNMENT ")
     if not re.search(r"checks=[1-9]\d* failures=0\b", alignment):
         raise RuntimeError("Observation alignment failed: " + alignment)
+    reader = run("--script", "res://tests/command_reader.gd", marker="GAMECUE_COMMAND_READER ")
+    if "failures=0" not in reader:
+        raise RuntimeError("Literal command reader checks failed")
+    commands = run("--script", "res://tests/live_commands.gd", marker="GAMECUE_LIVE_COMMANDS ")
+    if not re.search(r"checks=[1-9]\d* failures=0\b", commands):
+        raise RuntimeError("Live command checks failed: " + commands)
     for language in ("--zh", "--en"):
         sample = run("--script", "res://tests/first_scene_ui.gd", "--", language, marker="GAMECUE_FIRST_SCENE_UI ")
         if not re.search(r"checks=[1-9]\d* failures=0\b", sample):
