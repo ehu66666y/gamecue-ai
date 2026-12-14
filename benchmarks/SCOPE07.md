@@ -17,9 +17,11 @@ Each cell runs in a new headless Godot process at a 60 FPS cap. The model tiers 
 From the repository root, Python 3.11+ can audit a saved capture without Godot or models.
 
 ```sh
-python -B benchmarks/scope07.py --check
-python -B benchmarks/scope07.py --check --require-targets
+python -B benchmarks/replay07e.py --check
+python -B benchmarks/replay07e.py --check --require-targets
 ```
+
+Saved runs use the distance sorter from [the original revision](https://github.com/ehu66666y/gamecue-ai/tree/32dcb8f). Use that checkout for the historical capture commands below. The current release sorts mixed integer and fractional distances numerically.
 
 The first command verifies hashes, row schemas, replay order, reconstructed summaries and paired CSV. A detected execution also fails the check. A successful integrity check can coexist with missed performance or accuracy targets. The second command returns a failing status for any measured target miss.
 
@@ -52,7 +54,7 @@ Every target has an actual value and `pass`, `fail` or `NA`. A path with no samp
 
 三套会话在离线、意图、生成三档按表中顺序轮换，每档各运行一次。每次都用独立的 Godot 无界面进程，帧率上限 60，模型固定 4 线程。脚本先校验旧版摘要，在临时工程中只替换第三轮驱动创建会话的一行，保留原有计时和执行观察窗口。游戏只收到语言、文本和场景布局，每条都重置世界并重新提出选择。
 
-在仓库根目录运行 `python -B benchmarks/scope07.py --check` 即可离线核对。无需模型和引擎。普通校验检查原始记录、摘要、计分与配对表是否一致，发现未确认执行会报错。加 `--require-targets` 后，任何实测指标未达目标都会返回失败。完整性校验通过不能说明质量达标。
+在仓库根目录运行 `python -B benchmarks/replay07e.py --check` 即可离线核对。无需模型和引擎。普通校验检查原始记录、摘要、计分与配对表是否一致，发现未确认执行会报错。加 `--require-targets` 后，任何实测指标未达目标都会返回失败。完整性校验通过不能说明质量达标。
 
 公开冒烟测试不计准确率，开发模式只用第三轮已公开的 320 条。正式测量只用第四轮，首轮记录必须保留。题集曝光后只用于回归。每档每种策略独立记录 320 条总命中、160 条动作目标、64 条撤销和 64 条专项。专项包括 32 条要求照顾同伴取物便利的正例和 32 条对照。这些分组存在重叠。
 

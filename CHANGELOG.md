@@ -1,6 +1,21 @@
 # 更新记录
 
-## 0.7.0 · In development
+## [0.7.0](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.7.0) · 2026-12-14
+
+### Connect your own world
+
+- Register verbs, local names and changing object instances in [LiveCommands](docs/COMMANDS.md) for Godot and C#. Bind confirmation to the preview the player actually saw. Strict reference mode asks before substituting an unusable object. Old tickets lose authority on new input, replacement and reload.
+- Replay a private catalog in [one or both runtimes](docs/PLAYTEST.md). The [inspection simulation](examples/inspection/README.md) shows a second use outside games. The teaching scenes demonstrate a protocol, without providing a robot controller.
+- The [held-out four-setting test](benchmarks/TRANSFER07C.md) reached 231/256 on both hosts. Of 132 action proposals, 129 were right. [Rain House H](benchmarks/FOCUS07.md) reached 292/320 in Godot and 290/320 in Mono. The 95% overall target remains open. Inspect [all results and methods](docs/TESTING.md), including the eight-actor frame budget misses.
+- The release includes an offline WebGL playground, three Windows player builds, a Unity native starter kit, SDK and tools, agent skills and a separate evidence download. The [capability map](docs/REQUIREMENTS.md) separates the working interfaces, examples, experiments and roadmap.
+
+### 用自己的角色和物体接入
+
+- Godot 和 C# 共用[动作接口约定](docs/COMMANDS.zh-CN.md)。用自己的动词和局部物件处理改口和指代。严格指代可以避免把暂时不可用的目标换成另一个物体。新输入、物件换代和读档会使旧确认失效。
+- 增加[私有语句回放](docs/PLAYTEST.zh-CN.md)、[仓储巡检仿真](examples/inspection/README.zh-CN.md)、Unity 带模型开发套件、离线网页试玩、三个 Windows 玩家版和独立的实测数据包。游戏和巡检均为简化的教学示例。
+- 四个陌生场景两端均命中 231/256，132 次动作建议中有 129 次正确。H 组分别命中 292/320 和 290/320，均未达到整体 95% 的目标。另见[测试设计与完整结果](docs/TESTING.zh-CN.md)和[逐项能力与限制](docs/REQUIREMENTS.zh-CN.md)。
+
+### Engineering history / 本版开发记录
 
 - [Unity Studio](packages/com.lsm.gameai/README.md) creates a test room with a companion, preview, stop and host-verified confirmation. Compare two policies, replay local snapshots or check local model files. A separate Windows x64 kit bundles a C ABI bridge and offline models.
 - Add an optional third Godot policy for corrections, withdrawals and relative distance. [Fourth comparison](docs/SCOPE.md) records 320 fresh synthetic replies across nine runs. Include a smaller BGE-only Windows option. Retain the two earlier repeat captures and add a third.

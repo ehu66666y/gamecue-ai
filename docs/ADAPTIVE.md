@@ -76,10 +76,10 @@ Run these read-only checks in the source tree or extracted benchmark archive wit
 
 ```sh
 python benchmarks/holdout07/build.py --check
-python benchmarks/adaptive.py --check
-python benchmarks/adaptive_chart.py --check
-python benchmarks/review07.py --check
+python benchmarks/replay07e.py --check
 ```
+
+Saved runs use the distance sorter from [the original revision](https://github.com/ehu66666y/gamecue-ai/tree/32dcb8f). Use that checkout for the historical capture commands below. The current release sorts mixed integer and fractional distances numerically.
 
 To repeat a capture on Windows, supply the exact engine and approved Review project matching [metadata](../benchmarks/results/2026-12-14-adaptive/metadata.json). Both commands require a new destination. The first checks the playable scene and eight public examples. The second replays the now-public cases. The archived checks verify internal consistency and file hashes. They do not constitute independent replication.
 

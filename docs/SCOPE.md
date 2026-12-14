@@ -55,8 +55,8 @@ A fresh offer and one of two mirrored layouts precede each reply. Each of three 
 ## Verify / 离线复算
 
 ```sh
-python -B benchmarks/scope07.py --check
-python -B benchmarks/scope07.py --check --require-targets
+python -B benchmarks/replay07e.py --check
+python -B benchmarks/replay07e.py --check --require-targets
 ```
 
 The first command checks the records. The second deliberately returns a failing status for missed targets. 第一条复算原始记录，第二条同时检查目标，本轮数据会返回未达标。

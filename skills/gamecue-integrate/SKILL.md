@@ -18,6 +18,12 @@ Continue here for the first playable scene. For a narrower request, open just th
 - [gamecue-optimize](../gamecue-optimize/SKILL.md) compares measured configurations under a game's latency, memory and error limits.
 - [gamecue-package](../gamecue-package/SKILL.md) builds and verifies a requested local archive or Windows player.
 
+## Start with the host's own objects
+
+For an action in a new scene, follow `docs/COMMANDS.md` or `docs/COMMANDS.zh-CN.md`. Start with one verb and two competing objects in the host's vocabulary. Use one LiveCommands stream per actor and a shared ledger per world. Bind confirmation to the exact displayed receipt. Prefer strict references for visible but unavailable targets. Re-observe and check permission before both start and completion. Test a rename, a replacement reusing an ID, lost visibility, a late callback, a duplicate confirm and Stop during execution.
+
+For a full checkout, use the private replay recipe in `docs/PLAYTEST.md`. Run `python scripts/check_commands.py examples/command-check.json --dotnet` or pass `--godot` with the editor path. The checked-in example is a wiring regression. Evaluate a separate set of game-specific prompts before recommending a policy. Keep player logs local. Never give model output direct access to host actions or hardware. For read-only simulation tasks, consult `docs/EMBODIED.md` and `examples/inspection`. The included rooms are intentionally small teaching examples.
+
 ## Establish the boundary
 
 - Identify the game root, engine, installed GameCue version, entry scene, input handler, UI and cancellation path. Use the matching addon or SDK. Paths below refer to the GameCue source checkout. An extracted Fit kit has `tools/gamecue_fit/fit.py` and only part of the repository. A standalone engine package works without the training tools.

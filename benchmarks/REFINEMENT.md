@@ -9,8 +9,10 @@ Compare the frozen 0.7 `adaptive` adapter with `refined`. Each tier runs the sam
 From the repository root or the extracted benchmark archive, use Python 3.11+.
 
 ```sh
-python benchmarks/refinement.py --check
+python benchmarks/replay07e.py --check
 ```
+
+Saved runs use the distance sorter from [the original revision](https://github.com/ehu66666y/gamecue-ai/tree/32dcb8f). Use that checkout for the historical capture commands below. The current release sorts mixed integer and fractional distances numerically.
 
 This reads the sealed 320-case dataset and result files for scoring. It verifies source, configuration, ordered probes and recording digests, recomputes every summary and rejects any unconfirmed execution. It starts no engine or model and writes no results. It checks consistency with the saved record. Confirming machine timings independently takes a separate controlled replay.
 

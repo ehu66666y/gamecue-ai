@@ -51,10 +51,10 @@ Grounded 拒绝了所有针对旧指令的确认。两端在两个阶段的撤�
 python benchmarks/holdout07e/build.py --check
 python benchmarks/holdout07e/audit/recompute.py
 python benchmarks/interrupt07/build.py --check
-python benchmarks/grounded07.py --check
-python benchmarks/unity07.py --check
-python benchmarks/interruptions07.py --check
+python benchmarks/replay07e.py --check
 python benchmarks/grounded_chart.py --check
 ```
 
-给 `grounded07.py` 或 `interruptions07.py` 的检查命令附加 `--require-targets`，这批记录会因上述目标未达到而返回失败。
+[历史复验脚本](../benchmarks/GROUNDED07.md#replay-the-saved-runs)会核对 SHA-256 摘要，在临时目录中还原当时的界面和 SDK 源码，再用原校验器复算前五轮结果，包括 Godot、Unity Mono、打断和重复请求。结果只代表当时的版本。
+
+运行 `python benchmarks/replay07e.py --check --require-targets` 还会检查原定目标。Grounded 和打断测试均有未达标项，因此这条命令会返回失败。

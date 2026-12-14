@@ -9,16 +9,14 @@ Compare the [second 0.7 session](REFINEMENT.md) at `2e3392c` with the responsive
 Run from the source root or the unpacked benchmark archive with Python 3.11+.
 
 ```sh
-python benchmarks/cadence07.py --check
-python benchmarks/paired07.py --check
-python benchmarks/review_threads.py --check
-python benchmarks/review_repeats.py --check
-python benchmarks/cadence_threads.py --check
+python benchmarks/replay07e.py --check
 ```
+
+Saved runs use the distance sorter from [the original revision](https://github.com/ehu66666y/gamecue-ai/tree/32dcb8f). Use that checkout for the historical capture commands below. The current release sorts mixed integer and fractional distances numerically.
 
 [Paired CSV](results/2026-12-14-responsive/paired.csv) · [Interpretation / 解读](../docs/RESPONSIVE.md) · [Thread retest / 线程复测](results/2026-12-14-cadence/long-turns.json)
 
-The adapter and labels were frozen at `c55950e`. The first measurements were recorded at `dc949c1`. The later repeat check uses the updated menu and Studio scripts. The two-phrase thread driver pins the earlier `8f25420` scene files for capture. The post-disclosure 320-turn thread driver can retrieve two frozen scene files from local Git history for capture. All five offline checks work without Git, Godot, weights or network access.
+The adapter and labels were frozen at `c55950e`. The first measurements were recorded at `dc949c1`. The latest repeat record used the Grounded menu and Studio scripts. [The archived replay](GROUNDED07.md#replay-the-saved-runs) checks that record with the original `review_repeats.py` and the exact source files from that run. Use a clean checkout of `32dcb8f` for fresh repeat timings. The two-phrase thread driver pins the earlier `8f25420` scene files for capture. The post-disclosure 320-turn thread driver can retrieve two frozen scene files from local Git history for capture. All five offline checks work without Git, Godot, weights or network access.
 
 实现与标签冻结在 `c55950e`，首轮记录保存在 `dc949c1`。更新游戏菜单和 Studio 后另做重复请求复测。两句短输入的线程测试在录制时使用 `8f25420` 的场景文件。新题揭晓后的 320 句线程复测在录制时可从本地 Git 历史读取两份冻结场景文件。上面五条离线复算命令均不需要 Git、引擎、模型或网络。
 

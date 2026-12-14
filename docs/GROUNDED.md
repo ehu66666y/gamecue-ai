@@ -51,10 +51,10 @@ Run from the repository or the extracted Benchmarks kit with Python 3.11+. Fit e
 python benchmarks/holdout07e/build.py --check
 python benchmarks/holdout07e/audit/recompute.py
 python benchmarks/interrupt07/build.py --check
-python benchmarks/grounded07.py --check
-python benchmarks/unity07.py --check
-python benchmarks/interruptions07.py --check
+python benchmarks/replay07e.py --check
 python benchmarks/grounded_chart.py --check
 ```
 
-Adding `--require-targets` to the Grounded or interruption check returns a failure for these recordings because the measured goals above were missed.
+The [archived replay](../benchmarks/GROUNDED07.md#replay-the-saved-runs) verifies the recorded SHA-256 hashes and runs the original Godot, Unity Mono, interruption and repeated-request checks in a temporary directory. It uses the measured versions of the UI and SDK. These results describe that historical build.
+
+Run `python benchmarks/replay07e.py --check --require-targets` to enforce the original goals. Grounded and the interruption study missed targets, so this stricter check fails.

@@ -53,6 +53,5 @@ Run from a source checkout or the extracted benchmark archive. The checks read t
 
 ```sh
 python benchmarks/holdout07b/build.py --check
-python benchmarks/refinement.py --check
-python benchmarks/refinement_report.py --check
+python benchmarks/replay07e.py --check
 ```

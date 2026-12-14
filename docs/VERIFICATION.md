@@ -1,5 +1,75 @@
 # Verification record / 验收记录
 
+[Recount the files](TESTING.md#audit) · [离线复算命令](TESTING.zh-CN.md#audit) · [Test a build](TESTING.md#lab) · [从源码验收](TESTING.zh-CN.md#lab)
+
+## 0.7 · Release packages / 发布包
+
+- **Windows x64.** [Recorded package checks](../benchmarks/results/2026-12-14-windows-07/summary.json) cover three separately extracted builds, five policies each, both languages and a clean, warm and repaired model cache. The tests ran the headless exported executables and mounted the game packs for 1,407 assertions on known inputs. These are regression checks. Windows model review was exercised separately from the Scene and Grounded paths. No decoder was used for those two policies.
+- **Offline browser.** The local WebGL ZIP ran in Edge with networking disabled. Four scenes in English and Chinese loaded without external requests. This path carries game rules and a small habit classifier.
+- **Engines.** The Godot 4.8 checks include actual UI inputs, the standalone project and the authenticated loopback bridge. The .NET 10 inspection example and the local command checker also run without an editor. The Unity package is checked with the Unity compiler and Mono. Editor Play, Unity player exports, IL2CPP, mobile hardware and physical robots are unverified.
+- **Windows 实测。** 三个版本分别解压，以无界面方式运行，每包各测五种策略和两种语言，另测首次加载、缓存复用与损坏重建。挂载资源后的 1,407 项断言使用预设输入。解码复核另测，Scene 与 Grounded 两种策略的测试没有调用解码器。
+- **离线网页与引擎。** Edge 在断网模式下加载四个网页场景的中英文版，无外部请求。Godot 4.8 验证了界面操作、独立项目与带认证的回环桥接。.NET 10 巡检示例和本地命令检查无需编辑器。Unity 的编译器和 Mono 路径有实测，尚未验证编辑器 Play、Unity 导出、IL2CPP、手机或实体机器人。
+
+Use `python benchmarks/player07.py --check` for the archived counts. To verify the three local player ZIPs, add `--downloads DIRECTORY`. To launch an extracted build, see [the player verifier](../tests/verify_player.py). [Text overlap](../benchmarks/OVERLAP07.md) and [source-tree tests](TESTING.md#lab) cover different checks.
+
+<a id="evidence-07"></a>
+
+## 0.7 · Evidence by experiment / 分实验核验 · 2026-12-14
+
+Use the table to find the protocol, recorded inputs and outcomes, and the corresponding figure. The lettered series use separate test sets. Compare two versions on the same rows within a host. A successful `--check` establishes that the evidence can be recounted. Use `--require-targets` on the study script to enforce its criteria. Preserve the study-specific `--archive` digest in the linked commands.
+
+按下表查实验方案、逐次记录和图表。雨夜小屋与跨游戏迁移分别编号。比较两个版本时固定宿主和题集。`--check` 通过说明能从记录复算，实验脚本加 `--require-targets` 才会按门槛判定。上方命令中标有 `--archive` 的实验要保留各自的摘要。
+
+| Study / 实验 | What it checks / 核验内容 | Evidence / 证据 | Figure / 图表 |
+| --- | --- | --- | --- |
+| [Rain House A](TESTING.md#adaptive) | First planner / 第一版规划器 | [Runs](../benchmarks/results/2026-12-14-adaptive/) | [A](adaptive-results.svg) |
+| [Rain House B](TESTING.md#refined) | Remove the learned profile / 移除分类器 | [Runs](../benchmarks/results/2026-12-14-refinement/) | [B](refinement.svg) |
+| [Rain House C](TESTING.md#responsive) | Worker wait, repeats and threads / 后台等待、复用与线程 | [Pairs](../benchmarks/results/2026-12-14-responsive/paired.csv) · [Retests](../benchmarks/results/2026-12-14-cadence/) | [C](responsive.svg) |
+| [Rain House D](TESTING.md#scope) | Cost of decoding / 解码代价 | [Pairs](../benchmarks/results/2026-12-14-scope/paired.csv) | [D](scope.svg) |
+| [Rain House E](TESTING.md#grounded) | Grounding and interrupted actions / 目标与打断 | [Runs](../benchmarks/results/2026-12-14-grounded/) | [E](grounded.svg) |
+| [Rain House F](../benchmarks/SCENE07.md) | Grounded versus Scene / 场景策略对照 | [Summary](../benchmarks/results/2026-12-14-scene/summary.json) | [F](scene.svg) |
+| [Rain House G](../benchmarks/REVISION07.md) | Revised Scene and interruption C / 修订前后与中断 C 组 | [Summary](../benchmarks/results/2026-12-14-revision/summary.json) | [G](revision.svg) |
+| [Rain House H](../benchmarks/FOCUS07.md) | Focus and interruption D / 发布候选与中断 D 组 | [Summary](../benchmarks/results/2026-12-14-focus/summary.json) | [H](focus.svg) |
+| [Transfer A](../benchmarks/TRANSFER07.md) | Catalog commands / 更换游戏词表 | [Summary](../benchmarks/results/2026-12-14-transfer/summary.json) | [A](transfer.svg) |
+| [Transfer B](../benchmarks/TRANSFER07B.md) | Reader changes on B / B 组新旧版逐句比较 | [Summary](../benchmarks/results/2026-12-14-transfer-b/summary.json) | [B](transfer-b.svg) |
+| [Transfer C](../benchmarks/TRANSFER07C.md) | Leave one world out / 每次去掉一个场景重算 | [Summary](../benchmarks/results/2026-12-14-transfer-c/summary.json) | [C](transfer-c.svg) |
+| [Scale · first](../benchmarks/SCALE07.md) | Shared claims and batch time / 争用与整批耗时，首轮 | [Summary](../benchmarks/results/2026-12-14-scale/summary.json) | [First](scale.svg) |
+| [Scale · final](../benchmarks/SCALE07.md) | Same workload on final sources / 最终版同负载复测 | [Summary](../benchmarks/results/2026-12-14-scale-final/summary.json) | [Final](scale-final.svg) |
+
+**First-pass decisions / 首轮判断**
+
+The launch candidates missed **95% exact** on both H and Transfer C. For H the gate was 304/320 per host. For Transfer C it was 244/256. A wrong preview is an error even if a later guard blocks execution.
+
+H 轮和迁移 C 组的候选版都未达到 **95% 完全正确**。每个宿主分别要求 H 轮至少答对 304/320，迁移 C 组至少答对 244/256。即使执行前能拦住，错误预览仍计错。
+
+| Comparison / 对照 | Godot 4.8 | Unity Mono | Per-host finding / 每端观察 |
+| --- | ---: | ---: | --- |
+| [Rain House G](TESTING.md#revision) · [中文](TESTING.zh-CN.md#revision) | 274 → 278 / 320 | 272 → 276 / 320 | 6 gained, 2 lost. Wrong previews 8 → 9 / 改对 6，改错 2，错误预览多 1 次 |
+| [Rain House H](TESTING.md#focus) · [中文](TESTING.zh-CN.md#focus) | 285 → 292 / 320 | 283 → 290 / 320 | 9 gained, 2 lost. Five wrong targets and three unsolicited previews / 改对 9，改错 2，选错目标 5 次，非动作误预览 3 次 |
+| [Transfer A](TESTING.md#transfer-a) · [中文](TESTING.zh-CN.md#transfer-a) | 212 / 256 | 212 / 256 | 114/144 actions found / 动作召回 114/144 |
+| [Transfer B](TESTING.md#transfer-b) · [中文](TESTING.zh-CN.md#transfer-b) | 197 → 217 / 256 | 197 → 217 / 256 | 4 false attempts on 112 non-actions / 112 条非动作输入误触发 4 次 |
+| [Transfer C](TESTING.md#transfer-c) · [中文](TESTING.zh-CN.md#transfer-c) | 223 → 231 / 256 | 223 → 231 / 256 | 9 gained, 1 lost. Two false previews, one wrong target / 改对 9，改错 1，非动作误预览 2 次，选错目标 1 次 |
+
+**Interruptions and effects / 打断与执行**
+
+- **H and interruption D.** On each host Focus executed 0/320 turns without confirmation. It recognized 62/64 first-turn withdrawals and 93/96 explicit cancellations at each of the pending and active stages, below the 95/96 interruption gate. In 272 interruption trials, zero old tickets were accepted and zero old effects occurred.
+- **H 轮与中断 D 组。** 每端 Focus 未确认执行 0/320，首轮撤销识别 62/64。待确认和执行中的明确撤销分别识别 93/96，都没达到每阶段 95/96 的目标。272 次中断试验中，旧凭据获准和旧动作生效均为 0 次。
+- **[Scale](TESTING.md#scale).** In both runs each host made exactly one write in each of 24 contested groups. At 128 objects per actor, eight-actor batch P95 changed from 14.605 to 19.525 ms on Godot and 1.343 to 2.317 ms on Unity Mono. Both final times exceed the 2 ms budget. These timings include authorization and simulated effects.
+- **[规模实验](TESTING.zh-CN.md#scale)。** 两轮每端的 24 组争用均只写入一次。每人 128 件候选时，八人整批 P95 在 Godot 从 14.605 变为 19.525 毫秒，在 Unity Mono 从 1.343 变为 2.317 毫秒。最终版两端这一档都超过 2 毫秒预算。计时包含权限检查和模拟效果。
+
+**Local replay / 本地回放**
+
+[Run your own file](TESTING.md#local-replay) with [check_commands.py](../scripts/check_commands.py) and its [test suite](../tests/check_commands.py). This uses .NET 10 or Godot 4.8. The two-world example has eleven teaching turns. [Regression tests](TESTING.md#command-tests) replay 275 standard and 192 strict-reference rows in both object orders. Replays add no new independent observations.
+
+[用自己的文件回放](TESTING.zh-CN.md#local-replay)可选择 .NET 10 或 Godot 4.8。两个场景、11 句输入只用于教学。[回归测试](TESTING.zh-CN.md#command-tests)把 275 条常规用例和 192 条严格指代用例各按物件原序、倒序回放，两种顺序不能重复计为独立样本。
+
+**Scope / 范围**
+
+Rain House F–H, Transfer and Scale use Godot 4.8 headless and the Unity 2022.3 managed Mono environment. Transfer ends at the preview decision. Scale checks effects through a counted callback. The [shared development tests](TESTING.md#command-tests) exercise known cases. The teaching examples cannot establish player behavior, rendered performance or reliability in an external project. Use [project-specific acceptance](TESTING.md#acceptance) before deployment. [Advisory simulation](TESTING.md#advisory) is a proposed evaluation.
+
+雨夜小屋 F 至 H 轮、迁移与规模实验使用 Godot 4.8 无界面模式和 Unity 2022.3 自带的 Mono 托管环境。迁移实验只测到预览，规模实验用回调计数核查效果，[共用开发用例](TESTING.zh-CN.md#command-tests)用于回归。教学示例无法推算外部应用的真人体验、渲染帧率和可靠性。接入前请做[项目验收](TESTING.zh-CN.md#acceptance)。[具身仿真建议评估](TESTING.zh-CN.md#advisory)属于后续方案。
+
+
 ## 0.7 development · Fourth build / 第四轮 · 2026-12-14
 
 - **Unity 2022.3.62f2c1 on Windows x64.** The Unity compiler built the SDK, scene components, editor panel, Harbor and editor test. Mono ran the managed checks and 71 scoped checks. In a separate host using Unity's 64-bit embedded Mono, 23 checks exercised the [native bridge](../native/unity_binding.cpp) with local BGE and Qwen, including cancellation, recovery and disposal. One final run took 3,208 ms to open, 9 ms to select the price intent and 180 ms for the generated ferry reply. These are single observations. The editor stopped before importing the test project because no valid license was available. Play, Player, IL2CPP and mobile remain unverified.
@@ -74,7 +144,7 @@ The Windows builds were exported and tested from fresh ZIP extractions. Both ref
 
 Windows 玩家版已从新解压的 ZIP 实测。两种默认 GGUF 都在游戏进程内运行，玩家验收没有启动独立推理服务。以下为本机一轮结果，时间从测试场景开始等待后台模型到就绪为止，未计入系统启动进程和创建游戏窗口的时间。开发机 CPU 为 AMD Ryzen 9 9950X3D2，实际结果随硬件和磁盘状态变化。
 
-## Windows player builds / 玩家包
+### Windows player builds / 玩家包
 
 | Package / 版本 | ZIP bytes / 字节 | First / 首次准备 | Cached / 再次准备 | Repair / 破坏缓存后 |
 | --- | ---: | ---: | ---: | --- |
@@ -90,7 +160,7 @@ Windows 玩家版已从新解压的 ZIP 实测。两种默认 GGUF 都在游戏�
 - 0.2.0 另测了同目录模式与图形进程，0.2.1 保留相同的推理实现。对同目录完整版的临时副本移除生成模型，自动转到 `intent`。两份权重均缺失时状态显示失败，仍可用 `offline` 回答。该模式不会复制权重到缓存。
 - 另外启动了非 headless 的 Windows 图形版，生成了两份缓存，采样时游戏进程拥有的 TCP 端点与子进程均为 0，正常退出码为 0。这是一次运行采样，未做全程网络抓包。README 的两张图片来自实际 Godot 示例场景。
 
-## Developer checks / 开发检查
+### Developer checks / 开发检查
 
 | Area / 项目 | What passed / 已验证 |
 | --- | --- |
@@ -102,8 +172,8 @@ Windows 玩家版已从新解压的 ZIP 实测。两种默认 GGUF 都在游戏�
 | Godot ZIP | 插件包在空工程自动注册并读取两份内容包。独立示例 ZIP 重新导入后 29 项本地检查通过 |
 | Unity 2022.3 | 使用配套 C# 编译器编译核心、Harbor 示例及编辑器检查代码。Mono 验证预写、调度、超时和意图匹配。未运行需要有效许可的 Unity Editor 场景或 LLMUnity 原生推理 |
 
-## Limits / 未验证范围
+### Limits / 未验证范围
 
-The repository includes a Godot Windows native implementation, a portable managed interface and a separate optional development bridge. Android, iOS, macOS and Linux player builds, Unity native inference, broad multilingual quality, long sessions, code signing and store distribution remain unverified. See [GitHub Actions](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml) for CI results.
+These limits describe **0.2.1**. Its Godot Windows player ran native inference. Mobile and other desktop players, Unity native inference, broader multilingual results, long-session power use, code signing and store distribution were unverified at that point. The later 0.7 fourth-build record above covers a separate native bridge in Unity's embedded Mono. Check [GitHub Actions](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml) for the results of a specific CI revision.
 
-尚未完成手机、其他桌面平台的原生玩家包与真机测试，Unity 端未提供同等的原生加载器。没有做大规模多语言准确率评估、长时功耗测试、代码签名或商店发布。GitHub Actions 已配置，本地验证不能替代远端矩阵运行。复测参见[构建步骤](../CONTRIBUTING.md)和[玩家包导出步骤](BUNDLING.md)。
+本节记录的是 **0.2.1 当时的范围**。Godot Windows 玩家包已运行原生推理。手机和其他桌面平台的玩家包、Unity 原生推理、大规模多语言评测、长时功耗、代码签名和商店发行在当时尚未验证。上方 0.7 第四轮另测了 Unity 内嵌 Mono 下的原生桥。本地复核与远端 CI 分开记录。复测参见[构建步骤](../CONTRIBUTING.md)和[玩家包导出步骤](BUNDLING.md)。
