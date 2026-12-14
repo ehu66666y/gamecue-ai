@@ -139,7 +139,7 @@ static func glimpse(direction := "unknown", strength := 50) -> Dictionary:
 ## Only exact snapshots registered by this owner can skip projection. An ID,
 ## read-only flag, foreign snapshot or retired row always goes through validation.
 static func _project(item: Variant, catalog: Catalog = null) -> Dictionary:
-	if catalog != null and item is Dictionary and catalog._owns.call(item):
+	if catalog != null and item is Dictionary and is_same(catalog.get_script(), Catalog) and catalog._owns.call(item):
 		return item
 	return Catalog._freeze(item)
 
@@ -277,7 +277,16 @@ func _resolve(frame: Dictionary, seen: Dictionary, live: Dictionary) -> void:
 		if frame.items.size() == 1:
 			frame.direction = pulse.direction
 			frame.confidence = pulse.strength
-		_remember(pulse)
+	# Each accepted ID appears once, in observation order. If the new
+	# sightings fill the bounded history, only its suffix can survive.
+	if _capacity > 0 and frame.items.size() >= _capacity:
+		_memory.clear()
+		for i in range(frame.items.size() - _capacity, frame.items.size()):
+			var pulse: Dictionary = seen[frame.items[i].id]
+			_memory.append({"id": pulse.item.id, "direction": pulse.direction, "strength": pulse.strength, "tick": _tick})
+	elif _capacity > 0:
+		for item in frame.items:
+			_remember(seen[item.id])
 	frame.memory_count = _memory.size()
 	if frame.items.size() == 1:
 		frame.next = "preview"

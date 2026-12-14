@@ -6,6 +6,27 @@ const Rules := preload("res://addons/gamecue_ai/rules.gd")
 const Language := preload("res://addons/gamecue_ai/command_language.gd")
 const ITEM_FIELDS := ["id", "generation", "label", "search", "verbs", "tags", "names",
 	"distance", "alignment", "player_distance", "horizontal"]
+const MAX_ITEMS := 128
+const EMPTY := {}
+
+# Keep only public descriptors. Never retain distances, available actions,
+# permissions or observations. Revalidate even assignments via Object.set().
+var _prepared: Dictionary = EMPTY:
+	set(source):
+		if source.size() > MAX_ITEMS:
+			_prepared = EMPTY
+			return
+		var checked := {}
+		for row in source.values():
+			if not _valid_row(row) or not _frozen(row) or checked.has(row.id):
+				checked.clear()
+				break
+			var info := {"generation": row.generation, "label": row.label,
+				"search": row.get("search", row.label), "names": row.names}
+			info.make_read_only()
+			checked[row.id] = info
+		checked.make_read_only()
+		_prepared = checked
 var _language: Language
 var _verbs := {}
 var _ledger: Ledger
@@ -15,6 +36,23 @@ var _epoch := 0
 var _ttl := 300
 var _in_callback := false
 var _revoked := false
+
+
+## Optional, after configure. Pass at most 128 deeply frozen public rows
+## (e.g. from Perception.Catalog.prepare). Reconfigure or prepare([]) to release.
+## No permissions are cached. Still pass a fresh, permitted list each time.
+func prepare(rows: Array) -> bool:
+	if _in_callback:
+		_revoked = true
+		return false
+	if rows.size() > MAX_ITEMS:
+		_prepared = EMPTY
+		return false
+	var source := {}
+	for i in rows.size():
+		source[i] = rows[i]
+	_prepared = source
+	return _prepared.size() == rows.size()
 
 
 ## Copy the offline vocabulary. For shared claims, pass one ledger initialized
@@ -28,6 +66,7 @@ func configure(verbs: Dictionary, addresses: Array = [], ttl: int = 300, world: 
 		return false
 	invalidate()
 	_language = null
+	_prepared = EMPTY
 	_verbs = {}
 	if ttl < 1 or ttl > 36000:
 		return false
@@ -100,45 +139,65 @@ static func _measured(value: Variant) -> bool:
 	return (value is float or value is int) and is_finite(value)
 
 
-static func _valid(item: Variant) -> bool:
-	if not item is Dictionary or not item.get("id") is String or item.id.length() > 64:
-		return false
+static func _description(item: Dictionary) -> bool:
 	if not item.id.is_valid_ascii_identifier() and not Rules.valid_id(item.id, 64):
 		return false
 	if not item.get("generation") is int or item.generation < 1 or not _plain(item.get("label"), 128):
 		return false
 	if item.has("search") and not _plain(item.search, 128):
 		return false
-	if not _ids(item.get("verbs")) or item.verbs.is_empty() or not _ids(item.get("tags")):
-		return false
 	if not item.get("names") is Array or item.names.size() > 16:
 		return false
 	for alias in item.names:
 		if not _plain(alias, 64):
 			return false
+	return true
+
+
+static func _valid(item: Variant, prepared: Dictionary = EMPTY) -> bool:
+	if not item is Dictionary or not item.get("id") is String or item.id.length() > 64:
+		return false
+	var info: Variant = prepared.get(item.id)
+	if info == null or not is_same(info.generation, item.get("generation")) or \
+			not is_same(info.label, item.get("label")) or not is_same(info.search, item.get("search", info.label)) or \
+			not is_same(info.names, item.get("names")):
+		if not _description(item):
+			return false
+	if not _ids(item.get("verbs")) or item.verbs.is_empty() or not _ids(item.get("tags")):
+		return false
 	return _measured(item.get("distance")) and item.distance >= 0 and \
 			_measured(item.get("alignment")) and absf(item.alignment) <= 1
 
 
+static func _frozen(item: Dictionary) -> bool:
+	return item.is_read_only() and item.verbs.is_read_only() and item.names.is_read_only() and item.tags.is_read_only()
+
+
+static func _valid_row(item: Variant, prepared: Dictionary = EMPTY) -> bool:
+	if not _valid(item, prepared):
+		return false
+	# _valid checked all eight required fields and search, if present.
+	var horizontal: bool = item.has("horizontal")
+	var distance: bool = item.has("player_distance")
+	if item.size() != ITEM_FIELDS.size() - 3 + int(item.has("search")) + int(horizontal) + int(distance):
+		return false
+	if horizontal and not _measured(item.horizontal):
+		return false
+	return not distance or (_measured(item.player_distance) and item.player_distance >= 0)
+
+
 # Compare by ID, independent of sensor iteration order. Keep integer generations
 # and revisions intact. A JSON or float round trip can lose identity bits.
-static func _view(frame: Dictionary) -> Dictionary:
+static func _view(frame: Dictionary, prepared: Dictionary = EMPTY) -> Dictionary:
 	if frame.size() != 3 or not Rules.valid_id(frame.get("actor"), 64):
 		return {}
 	if not frame.get("revision") is int or frame.revision < 0:
 		return {}
-	if not frame.get("items") is Array or frame.items.size() > 128:
+	if not frame.get("items") is Array or frame.items.size() > MAX_ITEMS:
 		return {}
 	var objects := {}
 	for item in frame.items:
-		if not _valid(item) or objects.has(item.id) or item.size() > ITEM_FIELDS.size():
-			return {}
-		for key in item:
-			if key not in ITEM_FIELDS:
-				return {}
-		if item.has("horizontal") and not _measured(item.horizontal):
-			return {}
-		if item.has("player_distance") and (not _measured(item.player_distance) or item.player_distance < 0):
+		if not _valid_row(item, prepared) or objects.has(item.id):
 			return {}
 		objects[item.id] = item
 	return {"actor": frame.actor, "revision": frame.revision, "items": objects}
@@ -169,7 +228,7 @@ func _read(text: String, frame: Dictionary, tick: int, offered_verb: String, sco
 	_ledger.advance(tick)
 	if Language._withdrawn(text):
 		return _reply("cancel", "withdrawn")
-	var view := _view(frame)
+	var view := _view(frame, _prepared)
 	if view.is_empty():
 		return _reply("stale", "invalid_context")
 	var choice := _language._read(text, frame.items, offered_verb, scope)
@@ -201,7 +260,7 @@ func _issue(choice: Dictionary, view: Dictionary, tick: int) -> Dictionary:
 	# names array still needs a deep copy.
 	for id in view.items:
 		var item: Dictionary = view.items[id]
-		if not (item.is_read_only() and item.verbs.is_read_only() and item.names.is_read_only() and item.tags.is_read_only()):
+		if not _frozen(item):
 			view.items[id] = item.duplicate(true)
 	_snapshot = view
 	return _reply("preview", choice.reason, receipt)
@@ -230,6 +289,18 @@ func _matches(frame: Dictionary) -> bool:
 		return false
 	if not frame.get("items") is Array or frame.items.size() != _snapshot.items.size():
 		return false
+	# Ordered scans often return the very same immutable rows. Compare every
+	# reference, including after the guard. New rows and permutations take
+	# the full by-ID path below. Mutable rows were copied at proposal time.
+	var ordered := true
+	var previous: Array = _snapshot.items.values()
+	var visible: Array = frame.items
+	for i in visible.size():
+		if not is_same(visible[i], previous[i]):
+			ordered = false
+			break
+	if ordered:
+		return true
 	var seen := {}
 	for item in frame.items:
 		if not item is Dictionary or not item.get("id") is String or not item.get("generation") is int:

@@ -9,6 +9,12 @@ var effects := 0
 var trace := PackedStringArray()
 
 
+class CustomCatalog extends P.Catalog:
+	func _init() -> void:
+		# A subclass can replace the initializer. It does not own the built-in index.
+		_owns = func(_row: Dictionary) -> bool: return true
+
+
 func _initialize() -> void:
 	run.call_deferred()
 
@@ -127,6 +133,38 @@ func boundaries() -> void:
 	var forgetful := P.new("mei", 1, 12, 0)
 	forgetful.sample("mei", 1, 0, 0, 0, sight, [a])
 	check(forgetful.sample("mei", 1, 0, 1, 1, [], []).next == "abstain", "Disabled memory")
+
+
+func catalog_and_memory() -> void:
+	var catalog := P.Catalog.new()
+	var native := catalog.prepare(item())
+	check(is_same(P.sight(native, 91, "left", catalog).item, native), "Registered immutable record reused")
+	var other := CustomCatalog.new()
+	check(P.sight({"id": "red"}, 91, "left", other).is_empty(), "Subclass bypassed validation")
+	var source := item()
+	source.private_key = "private"
+	var projected := P.sight(source, 91, "left", other)
+	check(projected.item.is_read_only() and not projected.item.has("private_key"), "Subclass projection")
+	var a := item("a")
+	var b := item("b")
+	var c := item("c")
+	var d := item("d")
+	var p := P.new("mei", 1, 4, 2)
+	p.sample("mei", 1, 0, 0, 0, [P.sight(native, 100, "front")], [native])
+	var evidence := [P.sight(a, 100, "front"), P.sight(b, 72, "left"), P.sight(c, 84, "right"),
+		P.sight(b, 92, "left"), P.sight(d, 100, "front")]
+	var fresh := p.sample("mei", 1, 0, 1, 1, evidence, [d, c, b, a])
+	check(fresh.memory_count == 2 and fresh.items.size() == 4 and fresh.items[1].id == "b",
+		"Duplicate sightings retain first position")
+	var limited := p.sample("mei", 1, 0, 2, 2, evidence, [c, b, a])
+	check(limited.items.size() == 3 and limited.memory_count == 2, "Only agreed sightings enter bounded history")
+	var recall := p.sample("mei", 1, 0, 3, 3, [], [])
+	check(recall.direction == "left" and recall.confidence == 69 and recall.items.is_empty(),
+		"Latest accepted suffix retains strongest duplicate without its target")
+	p.sample("mei", 1, 0, 4, 4, [P.sight(c, 71, "right")], [c])
+	var expired := p.sample("mei", 1, 0, 6, 5, [], [])
+	check(expired.direction == "right" and expired.memory_count == 1 and expired.confidence == 36,
+		"Partial refresh after full history preserves expiry")
 
 
 func physics() -> void:
@@ -256,6 +294,7 @@ func budget() -> void:
 func run() -> void:
 	walk()
 	boundaries()
+	catalog_and_memory()
 	await physics()
 	turns()
 	budget()

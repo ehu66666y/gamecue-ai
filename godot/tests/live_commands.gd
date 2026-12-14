@@ -170,6 +170,64 @@ func _validation() -> void:
 	_check(fresh.can_confirm and fresh.token != pending.token, "fresh private ledger")
 
 
+func _prepared_rows() -> void:
+	var commands := Commands.new()
+	_check(commands.configure(VERBS), "prepared session")
+	var room := _room()
+	room.items[1].generation = 9007199254740993
+	room.items[1].search = "Amber"
+	for row: Dictionary in room.items:
+		for field in ["names", "verbs", "tags"]:
+			row[field].make_read_only()
+		row.make_read_only()
+	_check(commands.prepare(room.items), "registered immutable public descriptions")
+	var info: Dictionary = commands._prepared["item.1"]
+	_check(commands._prepared.is_read_only() and info.is_read_only() and info.size() == 4 and
+		info.has_all(["generation", "label", "search", "names"]), "no cached permissions or measurements")
+	var token: String = commands.ask("scan mint", room, 0).token
+	_check(commands.confirm(token, room, 1, _allow), "ordered immutable rows")
+	var replacement: Dictionary = room.items[1].duplicate()
+	replacement.generation -= 1
+	var during_guard := func(_event):
+		room.items[1] = replacement
+		return ""
+	var original: Dictionary = room.items[1]
+	_check(not commands.settle(token, room, 2, during_guard, _unexpected), "other candidate changed inside guard")
+	room.items[1] = original
+	token = commands.ask("scan mint", room, 2).token
+	_check(commands.ask("stop", {}, 2).route == "cancel" and not commands.confirm(token, room, 2, _allow),
+		"withdrawal does not need a prepared frame")
+	var missing := room.duplicate()
+	missing.items = [original]
+	_check(not commands.ask("scan mint", missing, 2).can_confirm, "registration grants no visibility")
+	for field in ["id", "generation", "search", "names", "verbs", "tags", "alignment", "distance",
+			"horizontal", "player_distance", "unknown"]:
+		var malformed := original.duplicate()
+		malformed[field] = null
+		room.items[1] = malformed
+		_check(commands.ask("scan mint", room, 2).reason == "invalid_context", "unselected invalid " + field)
+	room.items[1] = original
+	var removed: Dictionary = room.items[0].duplicate()
+	removed.verbs = ["paint"]
+	room.items[0] = removed
+	_check(not commands.ask("scan mint", room, 2).can_confirm, "prepared item lost the verb")
+	for field in ["names", "tags", "verbs"]:
+		var shallow := original.duplicate()
+		shallow[field] = original[field].duplicate()
+		shallow.make_read_only()
+		_check(not commands.prepare([shallow]) and commands._prepared.is_empty(), "mutable " + field)
+	var oversized := []
+	oversized.resize(129)
+	_check(not commands.prepare(oversized) and not commands.prepare([original, original]), "bounded unique IDs")
+	var injected := original.duplicate()
+	injected.label = "<invalid>"
+	injected.make_read_only()
+	commands.set("_prepared", {"item.2": injected})
+	_check(commands._prepared.is_empty(), "direct assignment cannot register unchecked data")
+	_check(commands.prepare([original]) and commands.prepare([]) and commands._prepared.is_empty(), "release")
+	_check(commands.prepare([original]) and commands.configure(VERBS) and commands._prepared.is_empty(), "reconfigure")
+
+
 func _callbacks() -> void:
 	var commands := Commands.new()
 	commands.configure(VERBS)
@@ -227,6 +285,7 @@ func _run() -> void:
 	_delivery()
 	_lifetime()
 	_validation()
+	_prepared_rows()
 	_callbacks()
 	_world()
 	print("GAMECUE_LIVE_COMMANDS checks=", checks, " failures=", failures)
