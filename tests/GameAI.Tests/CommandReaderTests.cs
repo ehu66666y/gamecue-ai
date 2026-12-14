@@ -6,14 +6,14 @@ using LSM.GameAI;
 
 internal static class CommandReaderTests
 {
-    static readonly Dictionary<string, string[]> Verbs = new()
+    static readonly Dictionary<string, string[]> Verbs = new Dictionary<string, string[]>()
     {
         { "scan", new[] { "scan", "check", "checking", "检查", "扫描", "看看" } },
         { "paint", new[] { "paint", "涂色" } }
     };
 
     static ObservedItem Box(string id, string label, string[] names, float distance, params string[] verbs) =>
-        new(id, 1, label, verbs, Array.Empty<string>(), names, distance, distance - 1);
+        new ObservedItem(id, 1, label, verbs, Array.Empty<string>(), names, distance, distance - 1);
 
     public static void Run()
     {
@@ -29,6 +29,27 @@ internal static class CommandReaderTests
         foreach (var order in new[] { items, items.Reverse().ToArray() })
         {
             var room = new TurnContext("host", 1, order, player, axis);
+            var strict = new LiveCommands(new InteractionSession(1), Verbs, strictReference: true,
+                addresses: new[] { "Nori", "诺里" });
+            foreach (string input in new[] { "Paint the left box", "给左边的箱子涂色", "Paint the nearest box" })
+            {
+                var exact = strict.Ask(input, room, 0);
+                if (exact.Route != "clarify" || exact.CanConfirm || exact.Token != "")
+                    throw new Exception("Substituted a different object in strict mode.");
+            }
+            if (!strict.Ask("Paint the right box", room, 1).CanConfirm ||
+                language.Resolve("Paint the nearest box", room).TargetId != "b")
+                throw new Exception("The visible and eligible reference policies disagree with their contracts.");
+            foreach (string line in File.ReadLines("godot/tests/command_strict_cases.txt"))
+            {
+                if (line.StartsWith("#") || line.Length == 0) continue;
+                var cells = line.Split('|');
+                var choice = strict.Ask(cells[2], room, count + 2, cells[0] == "-" ? "" : cells[0]);
+                string actual = choice.Route == "preview" ? choice.Verb + "/" + choice.TargetId : choice.Route;
+                if (cells[1] != actual || choice.CanConfirm != (choice.Route == "preview"))
+                    throw new Exception($"Strict command {count + 1}: {actual}, expected {cells[1]}");
+                count++;
+            }
             foreach (string line in File.ReadLines("godot/tests/command_cases.txt"))
             {
                 if (line.StartsWith("#") || line.Length == 0) continue;
@@ -41,7 +62,7 @@ internal static class CommandReaderTests
                 count++;
             }
         }
-        if (count < 254) throw new Exception("Missing bilingual checks.");
+        if (count < 934) throw new Exception("Missing bilingual checks.");
 
         var incomplete = new TurnContext("host", 1, items, new Dictionary<string, float> { ["a"] = 2 });
         foreach (string text in new[] { "scan the rightmost", "scan the box nearest me", "scan box" })

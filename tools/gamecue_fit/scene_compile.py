@@ -13,13 +13,13 @@ if __package__:
     from .scene_policy import resolve
     from .scene_focus import focus
     from .scene_phrases import compose
-    from .scene_prefilter import build
+    from .scene_prefilter import build, gd_index, cs_index
     from .scene_checks import GUARDS, guard
 else:
     from scene_policy import resolve
     from scene_focus import focus
     from scene_phrases import compose
-    from scene_prefilter import build
+    from scene_prefilter import build, gd_index, cs_index
     from scene_checks import GUARDS, guard
 
 OPERATORS = {ast.Lt: "<", ast.Gt: ">", ast.Eq: "==", ast.NotEq: "!=", ast.LtE: "<=",
@@ -151,32 +151,9 @@ def godot_data(data, code, edit, veto, phase):
     lines.append("const CHECKS := {")
     for key, pattern, split in patterns():
         lines.append(f"\t{quote(key)}: [{quote(pattern)}, {split}],")
-    defaults, grams = data["index"]
-    lines.extend(["}", "const DEFAULTS := " + quote(defaults), "const GRAMS := {"])
-    lines.extend(f"\t{key}: {quote(indices)}," for key, indices in grams)
-    lines.extend(["}", "", "", """static func _mark(key: int, gate: PackedByteArray) -> void:
-\tif GRAMS.has(key):
-\t\tfor i: int in GRAMS[key]:
-\t\t\tgate[i] = 1
-
-
-static func candidates(text: String) -> PackedByteArray:
-\tvar gate := PackedByteArray(DEFAULTS)
-\tvar prev := 0
-\tvar pair := 0
-\tfor i in text.length():
-\t\tvar c := text.unicode_at(i) & 65535
-\t\t_mark(c, gate)
-\t\tif i > 0:
-\t\t\t_mark((prev << 16) | c, gate)
-\t\tif i > 1:
-\t\t\t_mark((pair << 16) | c, gate)
-\t\tpair = (prev << 16) | c
-\t\tprev = c
-\treturn gate
-
-
-static func _hit(i: int, key: String, gate: PackedByteArray, text: String, rules: Dictionary) -> bool:
+    lines.append("}")
+    lines.extend(gd_index(data["index"]))
+    lines.extend(["", "", """static func _hit(i: int, key: String, gate: PackedByteArray, text: String, rules: Dictionary) -> bool:
 \tif gate[i] == 1:
 \t\tgate[i] = 2 if rules[key].search(text) != null else 0
 \treturn gate[i] == 2"""])
@@ -219,46 +196,9 @@ def unity_data(data, code, edit, veto, phase):
                   "        {"])
     for key, pattern, split in patterns():
         lines.append(f"            ({quote(key)}, {quote(pattern)}, {split}),")
-    defaults, grams = data["index"]
-    values = [str(i) for key, ids in grams for i in (key, len(ids), *ids)]
-    lines.extend(["        };",
-                  "        static readonly byte[] Defaults = { " + ", ".join(map(str, defaults)) + " };",
-                  "        static readonly long[] Index =", "        {"])
-    lines.extend("            " + ", ".join(values[i:i + 24]) + "," for i in range(0, len(values), 24))
-    lines.extend(["        };", """        static readonly Dictionary<long, int> Grams = BuildGrams();
-
-        static Dictionary<long, int> BuildGrams()
-        {
-            var map = new Dictionary<long, int>();
-            for (int p = 0; p < Index.Length;)
-            {
-                map.Add(Index[p], p + 1);
-                p += (int)Index[p + 1] + 2;
-            }
-            return map;
-        }
-
-        static void Mark(long key, byte[] gate)
-        {
-            if (!Grams.TryGetValue(key, out int p)) return;
-            int end = p + (int)Index[p];
-            while (p < end) gate[(int)Index[++p]] = 1;
-        }
-
-        internal static byte[] Candidates(string text)
-        {
-            var gate = (byte[])Defaults.Clone();
-            for (int i = 0; i < text.Length; ++i)
-            {
-                long bits = text[i];
-                Mark(bits, gate);
-                if (i > 0) Mark(bits |= (long)text[i - 1] << 16, gate);
-                if (i > 1) Mark(bits | ((long)text[i - 2] << 32), gate);
-            }
-            return gate;
-        }
-
-        static bool Hit(int i, string key, byte[] gate, string text, Dictionary<string, Regex> rules)
+    lines.append("        };")
+    lines.extend(cs_index(data["index"]))
+    lines.extend(["", """        static bool Hit(int i, string key, byte[] gate, string text, Dictionary<string, Regex> rules)
         {
             if (gate[i] == 1)
                 gate[i] = rules[key].IsMatch(text) ? (byte)2 : (byte)0;

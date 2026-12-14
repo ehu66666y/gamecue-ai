@@ -26,12 +26,17 @@ namespace LSM.GameAI
         /// <summary>Freeze the verb vocabulary and set a deadline in simulation ticks, including execution.</summary>
         public LiveCommands(InteractionSession session, IDictionary<string, string[]> verbs,
             string[] addresses = null, int ttl = 300)
+            : this(session, verbs, false, addresses, ttl) { }
+
+        /// <summary>Enable strictReference to avoid silently substituting a different visible item.</summary>
+        public LiveCommands(InteractionSession session, IDictionary<string, string[]> verbs, bool strictReference,
+            string[] addresses = null, int ttl = 300)
         {
             ledger = session ?? throw new ArgumentNullException(nameof(session));
             if (verbs == null) throw new ArgumentNullException(nameof(verbs));
             if (ttl < 1 || ttl > 36000) throw new ArgumentOutOfRangeException(nameof(ttl));
             var schema = verbs.ToDictionary(pair => pair.Key, pair => pair.Value?.ToArray(), StringComparer.Ordinal);
-            language = new CommandLanguage(schema, addresses?.ToArray());
+            language = new CommandLanguage(schema, strictReference, addresses?.ToArray());
             declared = new HashSet<string>(schema.Keys, StringComparer.Ordinal);
             this.ttl = ttl;
         }

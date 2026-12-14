@@ -21,7 +21,8 @@ var _revoked := false
 ## with world.reset(1). Reset it with a higher epoch on load. Private ledgers
 ## get a fresh epoch on each configuration.
 ## Failed configuration also revokes the previous command.
-func configure(verbs: Dictionary, addresses: Array = [], ttl: int = 300, world: Ledger = null) -> bool:
+func configure(verbs: Dictionary, addresses: Array = [], ttl: int = 300, world: Ledger = null,
+		strict_reference: bool = false) -> bool:
 	if _in_callback:
 		_revoked = true
 		return false
@@ -36,7 +37,7 @@ func configure(verbs: Dictionary, addresses: Array = [], ttl: int = 300, world: 
 			return false
 		schema[verb] = verbs[verb].duplicate()
 	var language := Language.new()
-	if not language.configure(schema, addresses.duplicate()):
+	if not language.configure(schema, addresses.duplicate(), strict_reference):
 		return false
 	if world == null:
 		world = Ledger.new()

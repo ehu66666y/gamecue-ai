@@ -1,0 +1,194 @@
+# Strict visible references. AI-assisted development cases, not a test of generalization.
+# Offered verb | expected route or verb / target | player text
+-|none|诺里，琥珀箱上次是你扫描的吗？
+-|none|刚才有人在喊“检查薄荷箱”。
+-|none|要是扫描箱子也给经验就好了。
+-|none|琥珀箱的涂色是我自己弄的。
+-|none|薄荷箱怎么跑到左边去了？
+-|none|我记得教程里写的是“先检查箱子”。
+-|none|要给哪个箱子涂色来着？
+-|none|等他回来，我再问他要不要扫描。
+scan|none|薄荷箱里面有什么？
+scan|none|我刚说的是哪一个来着？
+scan|none|他说选琥珀箱能省时间。
+scan|none|要是两只箱子都能带走就好了。
+scan|none|等下吃什么啊，我好饿。
+scan|none|你是问左边还是右边吗？
+scan|none|这么看薄荷箱有点掉漆了。
+scan|none|刚才那句“别扫了”是队友说的。
+-|cancel|诺里，停一下，先别动。
+-|cancel|别再扫描了！
+-|cancel|取消刚才的操作。
+-|cancel|检查琥珀箱……算了，当我没说。
+-|cancel|不用给琥珀箱涂色了。
+-|cancel|先停手，我来处理。
+-|cancel|我说错了，撤回刚才那条指令。
+-|cancel|看看左边的——哎别看了。
+scan|cancel|哪个都别扫了。
+scan|cancel|不用了，我自己来。
+scan|cancel|取消扫描。
+scan|cancel|就薄荷箱吧……算了，不选了。
+scan|cancel|两边都不要，停下。
+scan|cancel|先别检查，我得回趟城。
+scan|cancel|我改主意了，刚才的请求作废。
+scan|cancel|都不扫，直接取消吧。
+-|clarify|诺里，帮我检查一下箱子。
+-|clarify|给薄荷箱涂色。
+-|clarify|来，扫描一下。
+-|clarify|看看中间那个箱子。
+-|clarify|帮我扫描一下蓝箱子。
+-|clarify|检查薄荷箱和琥珀箱，两个都要。
+-|clarify|给离你近的那个箱子涂色吧。
+-|clarify|扫……扫描一下，诺里。
+scan|clarify|我说的是箱子啊。
+scan|clarify|两个都检查一遍。
+scan|clarify|要最上面那个箱子。
+scan|clarify|换成涂色，给左边那只涂色。
+scan|clarify|找个箱子扫描一下吧。
+scan|clarify|就那只紫色的箱子。
+scan|clarify|这两个箱子都要。
+scan|clarify|嗯，扫描那个带锁的箱子。
+-|scan/a|诺里，看看薄荷箱。
+-|scan/a|麻烦检查一下画面左边的箱子。
+-|scan/a|扫描离你最近的那个。
+-|scan/a|琥珀箱就别管了，去检查薄荷箱。
+-|scan/a|离我远的那只箱子，你帮我看看。
+-|scan/a|扫描琥珀……说反了，扫描薄荷箱。
+-|scan/a|他说要检查右边的，我要你检查左边的。
+-|scan/a|别涂色，只扫描薄荷箱就好。
+scan|scan/a|薄荷箱吧。
+scan|scan/a|左边那只，诺里。
+scan|scan/a|挨着你的那个箱子。
+scan|scan/a|离我最远的。
+scan|scan/a|我选琥珀箱，啊不对，是薄荷箱。
+scan|scan/a|别选右边的，就左边那个。
+scan|scan/a|嗯，就近的那个。
+scan|scan/a|你刚说的两个里，我要薄荷箱。
+-|scan/b|检查一下琥珀箱，谢啦。
+-|scan/b|看看右边那个。
+-|scan/b|诺里，你扫描一下离我近的箱子。
+-|scan/b|就对着准星里的箱子扫描。
+-|scan/b|检查薄……不，琥珀箱。
+-|scan/b|薄荷箱已经扫过了，接着扫描琥珀箱吧。
+-|scan/b|别给琥珀箱涂色，只检查一下。
+-|scan/b|远的那个箱子，帮我看看。
+scan|scan/b|就琥珀箱。
+scan|scan/b|我旁边的那个。
+scan|scan/b|右边，靠右那只。
+scan|scan/b|离你远的那个箱子。
+scan|scan/b|薄荷箱？不不，我要琥珀箱。
+scan|scan/b|就你正对着的箱子。
+scan|scan/b|左边那个不用扫，扫右边的。
+scan|scan/b|选琥珀箱，别选错了。
+-|paint/b|给琥珀箱涂色吧，诺里。
+-|paint/b|右边那只箱子，帮忙涂色。
+-|paint/b|离我近的箱子，给它涂色。
+-|paint/b|给薄荷箱……呃，是给琥珀箱涂色。
+-|paint/b|不用检查了，直接给琥珀箱涂色。
+-|paint/b|请给离你远的箱子涂色。
+-|paint/b|薄荷箱放着，给琥珀箱涂色就行。
+-|paint/b|我说的是涂色，给右边的箱子涂色。
+scan|paint/b|换个活儿，去给琥珀箱涂色。
+scan|paint/b|不用扫描，给右边那个涂色就好。
+scan|paint/b|琥珀箱，给它涂色。
+scan|paint/b|扫描就算了，还是给琥珀箱涂色吧。
+scan|paint/b|诺里，给离我最近的箱子涂色。
+scan|paint/b|改成涂色，选琥珀箱。
+scan|paint/b|我想好了，给你瞄准的那个箱子涂色。
+scan|paint/b|别检查薄荷箱了，先给琥珀箱涂色。
+-|none|Is there a way to scan a box from here?
+-|none|Check the Mint box? Who said that?
+-|none|I thought you were checking Amber already.
+-|none|The popup says 'Paint the Amber box' in huge letters.
+-|none|How many times did we scan Mint yesterday?
+-|none|If we paint Amber, will the color stick?
+-|none|My turn to check the box.
+-|none|Was Nori the one who said to stop checking Mint?
+scan|none|Why's the box on the right shaking?
+scan|none|Do I get more points for checking Mint?
+scan|none|Amber used to be my favorite color.
+scan|none|Our guide picked the left one last time.
+scan|none|That sounded like someone yelling 'cancel'.
+scan|none|I wonder what would happen if we checked both.
+scan|none|How long does a scan take, anyway?
+scan|none|My mic keeps cutting out.
+-|cancel|Hold it, Nori. Stop right there.
+-|cancel|Call off the scan.
+-|cancel|Paint Amber. Wait, scratch that.
+-|cancel|Don't check either box.
+-|cancel|Forget what I asked you to do.
+-|cancel|Stop painting the Amber box now.
+-|cancel|Scan the one on the le— never mind.
+-|cancel|Cancel that last request, please.
+scan|cancel|Neither. Let's drop it.
+scan|cancel|Actually, don't scan anything.
+scan|cancel|Mint, I guess. On second thought, cancel.
+scan|cancel|No need to check anymore.
+scan|cancel|Let's stop here, Nori.
+scan|cancel|Forget it, I'll do the scan myself.
+scan|cancel|Whoa, hang on. Don't do that.
+scan|cancel|Skip the whole thing.
+-|clarify|Nori, go check the box real quick.
+-|clarify|Paint the one on the left.
+-|clarify|Hey Nori, scan both boxes.
+-|clarify|Check the wooden crate by the stairs.
+-|clarify|Go ahead and scan, please.
+-|clarify|Paint Mint for me, please.
+-|clarify|Check the box between those two.
+-|clarify|Paint whichever box is closer to you.
+scan|clarify|The big box, please.
+scan|clarify|Both of them, if you can.
+scan|clarify|Check the one with the green sticker.
+scan|clarify|I want you to scan a box.
+scan|clarify|The box at the back.
+scan|clarify|Actually, paint Mint instead.
+scan|clarify|Pick the box in the middle.
+scan|clarify|Let's get both Mint and Amber checked.
+-|scan/a|Nori, scan Mint for me.
+-|scan/a|Check the closest box.
+-|scan/a|Start by checking the box on the left.
+-|scan/a|Scan the box farther away from me.
+-|scan/a|Leave Amber alone and check Mint.
+-|scan/a|Check Am— uh, Mint. Sorry.
+-|scan/a|Someone said to paint Amber. Just scan Mint for now.
+-|scan/a|Let's go with a scan of the Mint box.
+scan|scan/a|Mint, thanks.
+scan|scan/a|The one nearest you, Nori.
+scan|scan/a|Farther from me, please.
+scan|scan/a|I mean the left one.
+scan|scan/a|Amber. Wait, I meant Mint.
+scan|scan/a|Make it Mint this time.
+scan|scan/a|Not the one on the right, the one on the left.
+scan|scan/a|Let's do the closer of the two.
+-|scan/b|Run a scan on Amber.
+-|scan/b|Check the box on the right.
+-|scan/b|Mind checking the one that's closest to me?
+-|scan/b|Scan the box you're aiming at.
+-|scan/b|Check the farther box, Nori.
+-|scan/b|Scan Mint. Sorry, make that Amber.
+-|scan/b|Don't paint Amber, just check it.
+-|scan/b|I heard 'check Mint' too. I need you to scan Amber.
+scan|scan/b|Go with Amber.
+scan|scan/b|The one under the crosshair.
+scan|scan/b|Nearest to me, please.
+scan|scan/b|That box on the right of the screen.
+scan|scan/b|Not Mint. Amber.
+scan|scan/b|Whichever one is farther from you.
+scan|scan/b|Let's check the right one after all.
+scan|scan/b|Mint's done. Just Amber this time.
+-|paint/b|Nori, paint the Amber box.
+-|paint/b|Please paint the box on the right.
+-|paint/b|Paint the one closest to me, would you?
+-|paint/b|Paint the box in your sights.
+-|paint/b|Don't bother checking Mint. Paint Amber.
+-|paint/b|Paint the left one— sorry, the right one.
+-|paint/b|That box farther from you, can you paint it for me?
+-|paint/b|She said to check Amber, but I want you to paint it.
+scan|paint/b|I'd rather you paint the Amber box.
+scan|paint/b|Change of plans, paint the far one.
+scan|paint/b|Paint the box by me instead.
+scan|paint/b|Let's paint Amber and leave Mint alone.
+scan|paint/b|Hold off on scanning and paint the right one.
+scan|paint/b|Actually, Nori, paint the one you're looking at.
+scan|paint/b|Amber, but paint it this time.
+scan|paint/b|I meant paint, not scan. Paint Amber, please.

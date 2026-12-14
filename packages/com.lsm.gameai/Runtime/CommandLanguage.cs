@@ -15,6 +15,7 @@ namespace LSM.GameAI
     {
         const char Verb = '\ue000', Noun = '\ue001', Address = '\ue002';
         readonly HashSet<string> actions = new HashSet<string>(StringComparer.Ordinal);
+        readonly bool strictReference;
         readonly List<(string Alias, char Kind, string Id)> vocabulary =
             new List<(string, char, string)>();
 
@@ -37,12 +38,12 @@ namespace LSM.GameAI
             new Regex("或者|还是.{0,6}[呢?]|二选一|都行|随[便意]|随你|任意|两[个只件台边]|俩|全部|统统|一起|分别|都\ue000|每一?[个只件台]|挨个|(?<![a-z])(?:or|both|either|any|each|whichever|whatever|all|every|everything|anything|something|some|random|other one|one of (?:them|these|those)|pick one|anyone)\\b", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // many
             new Regex("不确定|没想好|还没决定|我也不知道|我不知[道得]选|也许|说不定|弄不清|纠结|没搞清|选不出|(?<![a-z])(?:not sure|can't decide|haven't decided|i don't know|dunno|maybe|perhaps|possibly|not certain|not decided|unsure)\\b", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // uncertain
             new Regex("左[边側侧面手方端首起]|靠左|偏左|最左|左的|左[头前后]|(?<![a-z])(?:left(?:most| hand| side)?|furthest left|far left)\\b", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // left
-            new Regex("右[边側侧面手方端首起]|靠右|偏右|最右|右的|右[头前后]|(?<![a-z])(?:right(?:most| hand| side)?(?! (?:now|away|here|there|out|back|next|by|beside|in|over|under|at))|far right)\\b", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // right
+            new Regex("右[边側侧面手方端首起]|靠右|偏右|最右|右的|右[头前后]|(?<![a-z])(?<!all )(?<!you're )(?<!that's )(?<!quite )(?<!, )(?:right(?:most| hand| side)?(?! (?:now|away|here|there|out|back|next|by|beside|in|over|under|at))|far right)\\b", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // right
             new Regex("近|最靠|靠着|挨[着我你]|紧挨|旁[边側侧]|边上|身[边旁前]|手[边旁头]|这[边头侧]|你那[边头侧]|跟前|眼前|脚边|手边|不用走|顺手|(?<![a-z])(?:nearest|nearer|near|close(?:r|st)?|nearby|next to|beside|right by|by (?:me|you|\ue002)|(?:your|my) (?:end|side|feet|hand)|at hand|easiest|least (?:walking|steps|effort)|this side|over here|by (?:my|your))\\b", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // close
             new Regex("远|那头尽头|(?<![a-z])(?:far(?:ther|thest)?|furthest|further|most distant|more distant|other end|longest walk)\\b", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // far
             new Regex("(?:离|靠|挨|贴|距|从|在|对|比|跟|就|接近|就近|邻|近|到|向|绕|远离|落在)我|我(?:的)?(?:身|旁|面前|手|跟前|脚|这里|这儿|头|这|左|右|近|远|眼前|的位置|站)|(?:离|距).?玩家|这[边头侧]|(?<![a-z])(?:to me|from me|by me|near me|nearest me|closer me|beside me|on me|my (?:side|end|feet|spot|position|hand|left|right)|where i|this side|over here|(?:to|from|near|by|next to|beside) (?:the )?player)\\b", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // player
             new Regex("(?:离|靠|挨|贴|距|从|在|对|比|跟|就|接近|就近|邻|近|到|向|绕|远离|落在)(?:你|您|\ue002)|(?:你|您|\ue002)(?:的)?(?:身|旁|面前|手|跟前|脚|那里|那儿|那|左|右|近|远|眼前|的位置|站)|(?<![a-z])(?:to|from|by|near|nearest|beside|closest|for|on|me and) (?:you\\b|\ue002)|(?<![a-z])(?:your (?:side|end|feet|spot|position|hand|left|right)|where you|\ue002's (?:side|end|feet|position))\\b", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // actor
-            new Regex("我(?:正|在|正[在盯])?(?:看着|盯着|对着|指着)|我视线|(?<![a-z])i(?:'m| am) (?:looking|staring|pointing) at\\b", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // looking
+            new Regex("我(?:正|在|正[在盯])?(?:看着|盯着|对着|指着)|我视线|(?<![a-z])i(?:'m| am) (?:looking|staring|pointing) at\\b|(?:你|我|就|在|那个|正|[瞄指]着|对着).{0,4}(?:准星[里中内上]|正对着|对准的|瞄准的|瞄着的|视线中|盯着的|看着的)|(?<![a-z])(?:under|in|on|at) (?:the |your |my )?(?:crosshair|sights|reticle|cursor|centre of the screen)|(?:i am|i'm|you're|you are|we're|i'm currently|you're currently) (?:looking|aiming|pointing|staring) at\\b", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // looking
             new Regex("^when you (?:get a chance|have a moment|can)[, ]+(?:\ue002[, ]*)?(?:please )?\ue000", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // polite_when
             new Regex("之前|曾经|刚[刚才]|昨[天晚]|我记得|以前|上回|上次|once upon|used to|last time", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // history
             new Regex("(?:whichever|which one).{0,30}(?:nearest|closest|furthest|farthest|leftmost|rightmost)|哪.{0,8}最[近远]|最[近远].{0,10}就哪", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // whichever_near
@@ -73,61 +74,387 @@ namespace LSM.GameAI
             new Regex("^(?:\ue002[, ]*)?(?:请|把|就|先|给我|选|我要|我想|想用|用|挑|来|那个|那个在|最|靠|更)?(?:你|我|您|\ue002)?(?:最|的|手|偏|在|靠)?[左右](?:边|手|面|侧|的|方|头|那个|那一?[个件只台本]|$)|(?<![a-z])(?:the |on |your |my |to the |far |very |one |go |take |pick |choose |the one to (?:your|my) )?(?:left|right)(?:most|[ -]hand| side| one| please|[,!.?]|$)", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // cardinal_answer
             new Regex("你[做定选挑看]|这[些俩]|那[些俩]|哪[个件台只]|那一?[个把件处台只组套些]|这一?[个把件处台只组套些]|那个|这个|它|就[它这那]|这边|随便|任[意一]|哪[个台只]都|都行|其余|另[一外]|(?<![a-z])(?:that|this|the other|another|you decide|your call|i'll take|i'll go with|choose|i pick|i want|it(?: please)?$|either one|anything works|up to you)\\b", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // selection
             new Regex("谁知|这[句话]|[他说她]说|有[人些]说|他说|她说|说过|据说|说要|说别|说不|问我|问你|原话|刚才说|假如|如果|昨天|为什么|怎么|何时|[哪什]么|(?<![a-z])(?:if|suppose|said|says|heard|told|wrote|asked|quoting|repeat|yesterday|did|why|how|when|what|who|whether|example|word|phrase|mean[s]?)\\b", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // indirect
+            new Regex("(?:(?:发|听|看|收到|念|写|读)(?:过|见|到|着|出)?|那条|这一|这条|[一上]个|[上这]一?[关轮次场])[的那这条份个]*(?:提示|教程|指示|任务|说明|按钮|文字|文字提示|彩蛋|标记|台词|字条|指令|标语|公告|要求)(?:上|里|中)?(?:[是为让要叫说]|写着|显示)|(?:上[个一]?[关轮次场周局部回节步把章]|昨天|当时|方才|刚刚|原来|先前|之前|我曾经|上一次).{0,9}\ue000(?:过|完|的|[好着了]的)|[所讲提]的[是那这].{0,24}(?:\ue001|\ue000)|(?:说|告诉|问|表示|提到|觉得|猜|估计|打赌|说过|喊|记得)(?:他|她|我|咱|你|它|\ue002)(?:们)?(?:会|能|可以|该|应该|要|想|得|会不会|有|将|不能|不要|别)|(?:哥|姐|妈|爸|人|手|员|同学|老板|朋友|弟|妹|老师|玩家|队长|导游|路人|向导|老[王张李])(?:曾经|刚才|之前|刚|老是|一直|昨[天晚])?(?:说|叫|问|告诉|让|喊|提议|建议|要求)|(?:\ue000|\ue001).{0,5}是我(?:自己)?(?:弄|做|处理|办|选|看|买|带|找|送|放|装)|(?:开玩笑|我说着玩|不是真[让要的]|举[个例]|他会|她会|讨论|会不会|讲解|从前|转述|念一遍|复述|开个玩笑|你说过|我听说|听说过)|(?:记得|听到|想象|好奇|你知道|我以为)(?:你|她|他|我|\ue002)|(?<![a-z])(?:imagine|suppose|pretend|if i|if we|if they|i heard|i remember|you remember|you told|he said|she said|(?:my|your|the|a) [a-z]+ (?:said|asked|ordered|told|says|wants|wanted|used to)|the (?:text|message|instructions?|label|sign|guide|button|screen|quest|caption|tutorial) (?:says|means|reads|shows|wants)|(?:in|at|on|during|from) (?:a |the |my |our )?(?:last|previous|prior|past|earlier|first|next) [a-z]+|(?:asked|told|said|wants|wanted|tells|ordered) (?:me|you|them|us|him|her|\ue002) (?:to|could|would|can|will|should)|(?:he|she|they|the player|i|we) (?:used to|always|usually|normally|did|done|was|were) \ue000|(?:he|she|they|someone|somebody|the other|nobody) (?:can|could|would|should|wants|said|asked|does|will|is|was|did)|my turn to|it was me|earlier today|yesterday|last night|last time|an example|a joke|is a joke|i'm kidding|not a request|i'd never ask)\\b", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // framed
+            new Regex("(?:^|[,;.!?…—] *)(?:\ue002[, ]*)?(?:现在|你|你先|先|请|麻烦|算了|那|那个|这次|这回|咱们|我们|暂时|还是|都|两个|全都)?(?:撤[了单回销掉下]|别再|不要再|别接着|先别|先不|取消|打住|不用[了啦吧]|不必[了啦]|免了|算了|停[手下住止]|暂[停止]|够了|放弃|作废|别继续|别忙|回去吧|回来吧|不劳[烦驾]|不用麻烦|算啦|搁置|不[想要用必]再|不要[了啦]|都别|都不|都算|我自己[来弄搞]|别(?:\ue000|[^让#]{1,5}了)|不必\ue000|到此为止|到这[儿里]就|不用\ue000|不要\ue000)|(?:\ue000|这个|这一?步|这事|这一?项|这个事|刚才那[个句]|上个|刚刚的|刚才的|那[个件]|那一步).{0,7}(?:跳过|免了|取消|不算|不用了|算了|先放|就不|停了|别做|不要了|作废|回头再|之后再)|(?<![不没])(?:不必|不用|别再|不要|不要再|无需|别帮我|别给我|不用你|甭|先别).{0,6}(?:\ue000|做|弄|干|动|碰|管|继续).{0,3}(?:[啦了吧啊]|$|[,!.])|(?:^|[,.!?])[^,.!?#]{1,5}(?:就|先|还是|也)?(?:不用|不必|不要|别)(?:再|管它|管了|弄|做|了|\ue000|[一-龥]{1,4}了)|(?:^|[,;.!?…—] *)(?:\ue002[, ]*)?(?:(?:hey|now|please|yeah|no|on second thought|actually|just|nah|ok|well|fine|wait)[ ,]+){0,3}(?:cancel|abort|stop (?:it|that|there|the|\ue000|this|now|please|everything)|stand down|forget (?:it|that|about|the|this|my|doing|\ue000|what)|drop (?:it|that|the|this|\ue000|my)|scratch (?:that|it|the)|skip (?:\ue000|the|that|this|it)|leave (?:it|things|everything|those|them)|don't (?:do|go|bother|touch|\ue000|worry|change|start|finish|mess|continue|need|move|make)|do not (?:touch|\ue000|do|keep|go|move|mess|change|bother)|(?:no|never|don't|do not|nothing to) \ue000|back (?:off|up|out)|never ?mind|hold (?:up|on|it|off)|no need|no more|call (?:it|that|this|the|off)|leave (?:as|well|those|all|everything)|keep (?:it|them|that|things|everything|these|those) (?:as|where|unchanged|there|the way)|(?:that's|that is) (?:all|it|enough)|i(?:'ll| will) (?:do it|handle|take over|deal with)|i(?:'ve| have)? changed my mind)(?![a-z])", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // drop
+            new Regex("^(?:(?:\ue002|算了|我看|我想|那个|嗯|啊|不了|好)[, .]*)?(?:[不别没]用|不必|没必要|不要了|用不着|不用管|不需要|不了|不做了|没想让|这次不|不干了|不折腾|没事了)|^(?:\ue002[, ]*)?(?:no [a-z-]+(?: [a-z-]+){0,4}(?: (?:for|this|today|now|anymore|please|thanks|after all|yet|right now|just yet)\\b|[ ,.!]+(?:\ue002|please|thanks|thank you)|[!.]*$)|(?:i'm |we're )?(?:all )?(?:good|fine|done|sorted) (?:now|as is|without|for now|here)|leave (?:that|those|it|everything) |stay (?:where|as)|let(?:'s| us) (?:pass|not|skip|forget|drop|stop|leave)|(?:i|we) (?:don't|won't|do not|no longer) (?:need|want) (?:to|it|that|this|any|one|anything|you))", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // decline_offer
+            new Regex("怎么|咋[停取]|如何|为什么|为啥|能否[在把]|会不会|[吗么]\\?$|哪(?:个(?!都[别不])|里)|[讲说问写]过|办法|按钮|意思|代价|开关|[键幕]|快捷|要是|如果|怎样|真有|是不[是行]|(?<![a-z])(?:who|whose|when|why|what (?!i just|i asked|i said)|how|is there|should i|did|will it|button|sign|word|said|asked|saying|tutorial|does|if|is this)\\b", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // stop_question
+            new Regex("^(?:\ue002[, ]*)?(?:刚才|刚刚|哎呀|对了|等下|我说错了|说错了|那|抱歉|对不起|点错了|我点错了|误触了|手滑了)?[, .]*(?:请你?|麻烦你?)?(?:撤[回销掉下]|收回|取消|别执行|忘掉|忽略|别管|作废)(?:[我那刚最前上]一?|才|了|[这刚才个一上下]|前面|之前|刚刚){1,10}(?:条|句|次|步|个|请求|话|说|命令|指令)|^(?:\ue002[ ,]+)?(?:(?:please|can you|could you|just|sorry|no|ok|actually)[, ]+){0,2}(?:forget|undo|cancel|discard|drop|ignore|disregard|withdraw|take back|skip|scratch) (?:what i|the (?:last|previous|whole)|my (?:last|previous)|that (?:last|previous)|(?:that|my|the) (?:command|request|order|instruction))", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // undo_request
+            new Regex("(?:\ue001|\ue000).{0,30}(?:记[反岔错]|搞反|搞混|写[反错]|听[反岔错]|看[反错岔]|说[反错]|选错|挑错|点错|打错|口误|认错|弄[混错反]|想[岔错]|改[为用拿挑成选]|打住.{0,4}换|我的意思[是就]|我[改要]的是|重来|我是说|我的锅|不[对是][啊呀了,!.]|改口|其实是|反了|换个|误触|改主意|不对劲[, ]).{0,23}(?:\ue001|\ue000)|(?:\ue001|\ue000).{0,15}(?:[别不先暂]?(?:用不了|不用|不要|没用|算了|放着|别管了?|别选|先放|别动|不管|别拿|别碰|别弄)|[好干做弄过]了|已经.{0,6}了)[,!. ]{1,3}(?:那|我|还是|再|来|就|你|过去|去|先|只|重新|要|换|把|给|接着|轮到|直接|请|帮|改|现在).{0,10}(?:\ue000|\ue001)|(?:别|不用|不要|暂时不|不再|先别|先不|无需|跳过|取消|放弃|不必).{0,8}\ue000.{0,6}[,!. ]{1,3}(?:就|你|我|只|给|拿|去|再|要|换|直接|把|先|改|麻烦|请|帮|试试).{0,9}\ue000|(?:\ue001|\ue000).{0,60}(?:on second thought|i meant|i mean|my mistake|actually|i changed my mind|wait|i (?:meant to|was wrong)|wrong one|sorry|i mean to say|no,|rather|instead[, ]|correction|but (?:i'll|go with|i want|let's)|let's do|already.{0,16}done|(?:hold off|skip|forget|leave|drop|not|don't|ignore).{0,20} (?:and |just |then |instead )).{0,32}(?:\ue001|\ue000)|(?:don't|do not|skip|hold off|stop|forget|don't bother|leave|avoid|drop|ignore|abandon|no need).{0,16}(?:\ue000|\ue001).{0,12}(?:and |[,.;!] *)(?:just|only|let's|go|please|now|instead|rather|\ue000).{0,24}(?:\ue001|\ue000)|\ue001.{0,16}(?:done|finished|taken care of|can wait|is fine|is good)[,.! ]{1,4}(?:only|just|now|go|then|please|try|do).{0,14}\ue001|\ue001.{0,60}\ue001(?: this time| instead| rather| please instead)\\b", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // new_choice
+            new Regex("[,!.;](?:还是|那|那个|我看|你|我)?(?:取消|先别|算[啦了]|等等|[别不]再|先停|换个话题|先等等|暂时别|到此为止|还是算了|当我没说|不必了|先不用了|不要了|打住)(?:[^#\ue000\ue001]{0,84})$|(?:[,!.;] | and | but )(?:i(?:'ve| have)? changed my mind|hold (?:it|up|off|on)|forget it|stop|don't|never mind|no thanks|not now|cancel|neither|forget that|leave it|don't do it|undo|i'll do it)(?![a-z])[^#\ue000\ue001]{0,72}$", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // new_denial
+            new Regex("(?:听[说到]|[人他她]说|[他她]让|有[人些]|[他她]问).{0,30}(?:\ue000|\ue001).{0,8}[,.;!?](?:不过|但是|但|可是|其实|现在|那|那就)?(?:我(?:需要|想让|要|希望|想请|请)你|请你|你帮我|麻烦你|我要的是).{0,14}\ue000|(?:i heard|someone said|he said|she said|they said|told me|my friend asked|asked for).{0,40}(?:\ue001|\ue000).{0,23}[.!,] (?:and |but |now )?(?:i (?:want|need|would like) you to |please |just |would you |can you |could you |let's )\ue000", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // reported_request
+            new Regex("\ue001.{0,20}\ue001.{0,8}\ue001(?:[的我那这个件]*)(?:有了|有过|用过|[做弄完好过拿]了|已经|[别不]要|放回|放着|先不|算了|不要了|不需要|留着)|\ue001.{0,40}\ue001.{0,14}(?:not|we already have|i (?:have|have got|already have)|leave|skip|forget) (?:the )?\ue001", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // old_target
+            new Regex("(?:\ue000|\ue001).{0,8}(?:要是方便|要是有空|如果可以|如果方便|麻烦了|拜托[了你]|你看行吗|有空的话|没问题的话|可以的话)|(?:\ue000|\ue001).{0,26}(?:if (?:you don't mind|you can|you like|possible|it's (?:ok|fine|alright)|you've got time|there's time|you could|you would)|if that's (?:ok|okay|possible|fine|alright))\\b", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // polite_tail
+            new Regex("(?:\ue001|\ue000).{0,27}[,!.](?:你|也|不过|尽量|可|千万|请|注意|记得|小心)?(?:不要|别|不用|别让|别把|不要把|可别|别给)(?![^,.!\ue000\ue001]{0,12}[#\ue000\ue001])[^,.!]{0,9}(?:[错坏碎乱脏断裂摔弄压碰皱混漏湿伤破翻丢吵烫]|搞混|混淆|成别的|让它|让他)|(?:\ue000|\ue001).{0,16}(?:我[看去管在]|我来|你管|我会).{0,5}(?:别处|别的|另一|其他|其余)|(?:\ue001|\ue000).{0,35}(?:don't|do not|try not to|without) (?:let|break|crack|tear|bend|miss|forget|hurt|scratch|bump|damage|spill|touch anything else|ruin|disturb|mix up|mess up|drop)\\b", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // restrictive
+            new Regex("(?:\ue001.{0,8}[?.,;!]|[问看]看?.{0,12}\ue001.{0,12}[?.,;!]|[想知]知道.{0,9}\ue001.{0,10}[?.,;!])(?:那|那就|就|请|给|你|帮|去|来|试着|把|先|麻烦|要|接着|再|还是|直接).{0,8}\ue000(?:吧|呗|[下啊嘛呀]|一下|试试|看看|好[吗不]|给我|行吗|了?[吧呢]|[!.]|$)|(?:准备好|安排好|设置好|正合适|没问题|好了|搞定|可以了|可以开始|随时|没意见|轮到我|开始吧).{0,14}[,!.](?:现在|你|那|那就|快|把|就|来|先|请|帮|给)?[^\ue001,.!]{0,5}(?:\ue000.{0,5}\ue001|\ue001.{0,6}\ue000)|^(?:怎么|什么|想知道|问一下|还不清楚|测测|我不知道|我想知道|这)?.{0,6}\ue001.{0,12}[?;,.!](?:那|那就|麻烦|你来|你帮忙|你给|请你|帮我|给我).{0,6}\ue000|\ue001.{0,38}[!?.,;] (?:\ue002[, ]*)?(?:(?:then |so |anyway |well |still |just |ok |now |please )*(?:(?:can|will|would|could) you (?:please |just )?|i (?:need|want) you to )?\ue000 (?:it|that|this|the one)(?: for me| please| now| again| first| \ue002|[?,!.]|$))|^(?:\ue002[, ]*)?(?:let's |please |just |go ahead and |go |will you |can you |could you |then )?\ue000 (?:a |that |this |the |our |my )?\ue001.{0,31}(?: (?:so|so that|because|while) (?:we|i|you) |[,!.] (?:i'll|i will|we'll|we will|let's see|then i'll|then i can|i can|i want to|we can))|^(?:\ue002[ ,]*)?(?:probably best to|we'd better|why not|let's|let us|can we|how about we|just) (?:do|choose|pick|take|try|go with|\ue000) (?:the |a |that |this )?\ue001(?:\\b| |[,.!?]|$)", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // independent
+            new Regex("^(?:\ue002[, ]*)?(?:要|试试|选|用|就要|就|我选|给我|来|还是|那就)?\ue001(?:吧|呀|啊|啦|就[行好]|就它|就够了|好了|可以了|优先|先来|就这个)(?:[,!.]|$)(?:[我你它他她]|那|不[知晓]|就|好|行|先|挺|正|想|等会|$)|^\ue001[,. ]*(?:上[一回轮次]|之前|刚才|先前).{0,8}(?:不算|[弄错点选]错|作废|取消|当我没说|搞混)|^(?:\ue002[ ,]*)?(?:我|你|这个|那个|就|请|挑|选|找|靠|最|要|在|给我)?(?:画面|屏幕|准星|镜头|界面|视野|舞台|台面|画框)(?:中|上|里|的)?(?:最|靠|偏|正)?[左右](?:边|面|侧|端|手)?.{0,6}(?:那[个只件]|那个|就行|一点|吧|就好|就它|那一|[!.]|$)|(?:\ue000|\ue001).{0,14}(?:all the way|right over|over there|all the way over|way over) (?:on |to |at )?(?:your |my |the )?(?:left|right)\\b", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // qualify_choice
+            new Regex("^(?:\ue002[, ]*)?(?:我说的[才就]?是|我的意思是|我指的?是|我说错了[, ]*其实是|要的[就才]?是)(?:\ue000|\ue001)|^(?:\ue002[, ]*)?(?:i am asking (?:for|you to)|what i want is|i'm asking you to|i meant to say) (?:the )?(?:\ue000|\ue001)", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // current
+            new Regex("(?:你|我|就|在|那个|正|[瞄指]着|对着).{0,4}(?:准星[里中内上]|正对着|对准的|瞄准的|瞄着的|视线中|盯着的|看着的)|(?<![a-z])(?:under|in|on|at) (?:the |your |my )?(?:crosshair|sights|reticle|cursor|centre of the screen)|(?:i am|i'm|you're|you are|we're|i'm currently|you're currently) (?:looking|aiming|pointing|staring) at\\b", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // gaze_item
+            new Regex("(?<![a-z])(?:whichever|the one|whatever|which one|of (?:the )?(?:two|both)).{0,25}(?:closer|further|farther|nearer|nearest|furthest|closest|farthest)\\b", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // relative_order
+            new Regex("(?:我[要能想去就]?[来能]|我会|我自己|咱自己|我刚才?|我不能|我能不能|我[想在]学|我可以|我们可以|我[一自]个人|我[在要]考虑|他[要想]|她[要想]|我也要|我[本来原]*打算)(?:上去|先|去|让我|过来|给|把|要|会|想|允许|自己|亲自|负责|一个人|正|在|将|就|正在|可以|要不要|一下|来|学会){0,4}[^\ue000,!.]{0,12}\ue000|(?:我[在想]学|怎么学|本人|告诉我|能否|可以|顺便|帮我|请你|我想请你).{0,6}(?:翻译|解释|教我|说说|问问|转达|说明|分析)|(?:你确定|你觉[得着]|你[有能]没有|你不是已经|谁会|会不会|该不该|是不是|什么时[候间]|我怎么|我怎样|我[要想]学会).{0,18}\ue000|(?:[他她你我它](?:本来|原来|上一[次个回]|昨天|刚刚|刚才|自己|之前|刚)?(?:[希期]望|想让(?!\ue001)|想叫|心想|打算|打算让|认为|觉得|[想决]定要|说过|想要你|叫过你|不愿意|不想让)|告示|提示|指示牌|标语|传言|屏幕上写|有人说|[老路别人家]说要|[上前那]一[次关场局回].{0,6}(?:让你|叫你|要求你|你[在想]|[做说]过)|我正在|那是我|是我在|我已经|你刚刚?[才在]?|他正在|他[在曾]|她[在曾]|刚好[你我]|本来打算|刚才我)(?![，。,.!])[^,.!]{0,16}(?:\ue000|\ue001)|(?<![a-z])(?:he|she|they|we|i)'(?:ll|d) (?!like|choose|pick|go (?:with|for)|take|rather|prefer)(?:.{0,12} )?\ue000|(?<![a-z])(?:i|we|they|he|she) (?:need to|hope to|have to|ought to|am going to|are going to|want to|plan to|wanted to|intend to) (?:\ue000|.{1,13} \ue000)|(?<![a-z])(?:(?:he|she|they|we|i)'(?:ll|d) (?!go (?:with|for)|take|choose|have|like|pick|rather|prefer)[a-z]*.{0,8}\ue000|(?:it's|it is|that's|that is|it would be) (?:nice|cool|good|fun|easy|interesting|possible|hard|time for me) to|(?:you've|you|i|i've|we|they) (?:already|were going to|used to|promised|might|need to|intend to|have to|ought to|plan to|had to|will|am going to|should i|can i) (?!you |pick |take |choose |go (?:with|for) )|i(?:'m| am) (?:planning|going|thinking|supposed|trying|considering)|i (?:prefer to|want to|decided to|tried to|hope to|was planning to)|(?:going to|supposed to|my job to|i thought|i was about to|taught me to|we wanted to)|(?:is|would) it (?:be )?(?:possible|safe|ok|okay|hard|easy) (?:for me )?to)\\b", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // self_or_report
+            new Regex("(?:[没不]有?(?:叫你|允许你|让你|喊你|要你|说过|说要|请你|同意|要求你|打算让|想让|让他|让她)|别(?:给我|再帮我|替我)|你(?:没[有做]?|[不未]能|不[可准许该要必]|没有权限)|我[不没](?:需要|希望|想让)你|别擅自|禁止|不许|(?<!能)不能|千万[别不]|[别不]让(?:\ue002|他|她)|(?<!可)不可以|根本没|我从[不没]|谁准你|无权).{0,24}(?:\ue000|\ue001)|(?<![a-z])(?:(?:i|we) (?:didn't|don't|have not|did not|do not|never|haven't|wouldn't|won't) (?:even |actually |really )?(?:say|mean|want|let|intend|need|ask|tell|have|give|order|authorize|allow)|(?:nobody|no one) (?:said|asked|told|wants|would|should)|(?:you|we|they) (?:can't|cannot|may not|shouldn't|must not|mustn't|aren't allowed|are not allowed|aren't supposed to|are not supposed to|should not|have no right)|(?:without permission|not your turn|not supposed to|not allowed to|isn't up to you|never told|forbidden|i forbid|who told you|you have no permission))\\b", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // no_authority
+            new Regex("[左右].{0,18}(?:选错|记错|不对|口误|拿错|换成|说反|弄反|改成|改为|改选|改要|算了|不要|不用|别动|我要你|请你|我选|还是拿|而是).{0,14}[左右]|(?:不选|别选|不要|不是|不用|排除|别拿|别管).{0,8}[左右].{0,16}[左右]|(?<![a-z])(?:(?:not|forget|skip|ignore|leave|don't|instead of|rather than).{0,22}(?:left|right).{0,24}(?:right|left)|(?:left|right).{0,21}(?:no[,! ]|wait|sorry|rather|i meant|actually|instead[, ]|i mean|i need you|i want you|please|just|my bad|but do).{0,22}(?:left|right))\\b", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // final_side
+            new Regex("[左右].{0,14}(?:别选|不要|不是|不用(?![^,.]{0,10},)|别拿|别管|而非|别动|不选|排除)[^,.]{0,7}[左右]|(?<![a-z])(?:left|right).{0,20}(?:not|instead of|rather than|skip|don't|forget|leave).{0,16}(?:left|right)\\b", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // first_side
+            new Regex("左(?![^右]*左)[^左右]{0,48}右[^左右]*$|(?<![a-z])left\\b.{0,60}\\bright\\b(?!.*\\bleft\\b)", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // last_is_right
+            new Regex("\ue000.{0,13}(?:不是|不要|别用|改为|not|rather than|instead of).{0,9}\ue000.{0,16}\ue000", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // repeated_verb
+            new Regex("上次|下次|来年|为啥|为什么|谁[让教]|什么时候|怎么|(?<![a-z])(?:what if|how (?:can|would|should|do|does)|why|if i|did you|are you|who|example|does the|when did|can i ask|how come)\\b", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // contradict
+            new Regex("(?:\ue000|\ue001).{0,40}(?:[.!?] |, (?:but |then |actually |so )|, )(?:i'll |please |but |then |could you |can you |let's |i want you to |i mean |i would like |i'll just |go ahead and )?(?:go with |make it |choose |pick |\ue000 ).{0,13}\ue001|(?:\ue000|\ue001).{0,14}[,.!](?:我|你|那我|那|还是|改成|请你|就|先|帮我|给我|去)[^,.!?]{0,7}(?:\ue000|\ue001)", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // independent_switch
+            new Regex("^(?:\ue002[, ]*)?(?:先别|暂时别|现在别|不用|不必|取消|缓缓).{0,8}[,.!](?:那就|先|改|还|换|直接|去|来|给|帮|要|替|把|就|试试).{0,12}\ue000|^(?:\ue002,? )?(?:hold off|don't bother|skip|forget about|forget|stop|pause|never mind|no need|leave) [^,.!]{1,32}(?: and |[.!] |, )(?:just |now |then |please |instead |go |could you |will you )?\ue000", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // handoff
+            new Regex("\ue000.{0,10}[,.!].{0,4}(?:明[天晚]|以后|待会|后面|下[次回]|之后|回头).{0,14}\ue000|\ue000.{0,26}(?:[,.!] | and )(?:then |later |next |tomorrow |in a while ).{0,20}\ue000", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // multi_time
+            new Regex("^(?:\ue002[, ]*)?(?:[嗯那我你他她]?[可还]?[以能]?(?:帮我|请你|能不能|麻烦|可以|能|请|给我|要不)?(?:教[会下]?我|告诉[他她]|转告|跟[他她]说|讲[讲解]|提醒我)|我(?:需要|先|想|可以|能|会|要|决定|得|只好|只能|在|计划|准备|先去|先来)?(?:自己|去|学|也想学|亲自)|(?:已经|刚刚|我已经)?请(?:别人|人|他|她)|[他她]告诉|本来.{0,6}[让喊叫]|那时|要不要我|你有办法|这是要|我(?:也|还)?(?:会|能)(?!请|让|麻烦|找你|拜托)|你(?:从没|没能|没有|没有去|刚才|现[在正]在))[^,.!?]{0,32}(?:\ue001|\ue000)|^(?:\ue002[ ,]*)?(?:you (?:can (?!just |go ahead )|didn't |did not |never |often |usually |always )|(?:would|could|did) you ever |(?:i|we) (?:would never|wish|hate it when|like it when|love it when|wonder if|always|once|have to|managed to) |(?:ask|tell|show|teach|remind|help) (?:him|her|them|your|my|someone|\ue002) |what (?:does|is|did) |(?:that|this) (?:says|means|reads) |(?:how|why|when|where) (?:did|do|would|could|should) (?:you|he|they|she) (?!go about )|i (?:don't|didn't) (?:remember|recall|see|think|hear|know) |as an example|if you (?:ever |were |did |have to |need to |want to ))", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // non_directive
+            new Regex("(?:不是[要让叫]|没有人[让准叫]|不想麻烦|我没让|没[有]?让你|[别不]要你|我没叫你|我不(?:希望|想)你|我不需要你|不准|禁止|不许|能不能不要|可[以]?别|千万别|别想|别不用|不要不用|[不别]再不用|先不不用|不必不用|你别不用|别替我).{0,26}(?:\ue001|\ue000)|^(?:\ue002[ ,]*)?(?:please |just )?(?:never(?! ?mind)|don't ever|do not ever|i never asked|nobody|we would never|we didn't ask|no one told|you're forbidden|you aren't allowed|you can't|i didn't mean to|not asking|don't bother to actually|no need to actually)(?![a-z])", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // forbidden
+            new Regex("(?:(?:[两那这]个|两个|全部|俩|一个|[哪每一][个件只台]|什么)[一也]?(?:都|也)[先]?[别不](?:[用要去拿做选动碰]|\ue000)|俩都不|谁都别|[哪什]么都[不别]|一个[也都]别)|(?<![a-z])(?:neither|nothing at all|don't (?:do|\ue000) (?:anything|any)|both (?:off|out)|cancel (?:both|everything|all)|forget both|none of (?:them|those|these))\\b", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // cancel_all
+            new Regex("(?:[,.!;?…— ]|然后|现在|但|先|就|再|啊|算了|还?是|忽然|突然|我又|^)(?:不好意思|你|我|请|那个|那|这次|真|就|先|嗯|还是|暂时|今天|但是|不过|哎呀|刚刚|我看|那个)?(?:停[一]?下|打住|停手|别[碰动拿管弄做继续去了]|取消|撤销|撤回|收回|撤了|算[啦了吧]|当我没说|别[再要]做|等一下|等等|不用了|不用干了|免了|说着玩|开[个的]?玩笑|都[不别][干用碰动要管]|不想要了|不要了|够了|放着吧|换[个一]话题|作废|保持原样|别当真|我来就好|我[来自己]{1,3}[弄做搞来]|别执行|我反悔了|说错了算了)(?:刚才的|那句话|刚刚的|着|一下|就好|它|你|啊|了|吧|嘛|的|啦|哈|先|[,.!~… ]|而已){0,8}$|(?:^|[,.!?;—] *)(?:(?:no|wait|actually|sorry|um|uh|but|except|oh|oops|on second thought|nah|okay|please|just|well|now|hey|yeah)[ ,.!]+){0,4}(?:don't|do not|i take (?:it|that) back|i changed my mind|i've changed my mind|just kidding|kidding|i'm kidding|i was joking|cancel|cancel that|cancel it|stop|stop it|don't touch (?:anything|it|that)|forget it|scratch that|stand down|leave it|hold still|never ?mind|ignore that|i'll do it myself|i will do it myself|let it be|leave it alone|let's not|undo it|undo that|no thanks|no thank you|skip it|no more|wait|keep it as is|hold it|back off|not anymore|not now)(?: please| for now| after all| now|, please| thanks|[,.! ]){0,9}$", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // terminal_withdrawal
+            new Regex("(?:\ue000|\ue001)[^,.!?]{0,12}[,!.;](?:如果|要是|假如)(?:可以|方便|有空)(?:的话|就好|就行|就这么办)?[,!.?]*$|^(?:\ue002[ ,]*)?(?!.*(?:never|not |don't|can't|if i|want to|should i|who )).{0,32}\ue000.{0,40}(?:, (?:please, )?(?:no rush|that's all|that is all|if you can|nothing else|just that|no hurry)| before (?:i|we) (?:leave|go|get back|start))[, .!?]*$", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // manner
+            new Regex("(?:[别不]|不用再|不必|不要|先别).{0,3}(?:不用|先\ue000).{0,12}(?:\ue001|\ue000).{0,10}(?:然后|接着|再|\ue000).{0,12}(?:\ue001|\ue000)|(?:\ue000|\ue001).{0,6}(?:然后|接着|[，,]再).{0,8}(?:\ue000|\ue001)|(?:\ue000|\ue001|left|right).{0,20}(?: then |, and | followed by | at the same time as ).{0,18}(?:\ue000|\ue001|other one|the other)", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(40)), // stacked
         };
+        static readonly byte[] Defaults = { 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+        static readonly long[] Index =
+        {
+            32, 22, 1, 8, 21, 29, 33, 37, 38, 52, 54, 56, 57, 58, 59, 60, 62, 63, 65, 66, 68, 76, 77, 78,
+            33, 8, 35, 57, 58, 62, 63, 75, 76, 77, 34, 1, 1, 39, 2, 1, 68, 44, 9, 35, 38, 57, 58, 62,
+            63, 75, 76, 77, 46, 9, 35, 38, 57, 58, 62, 63, 75, 76, 77, 59, 3, 57, 58, 63, 63, 2, 63, 75,
+            105, 6, 3, 33, 53, 68, 69, 78, 8216, 1, 1, 8217, 1, 1, 8220, 1, 1, 8221, 1, 1, 12300, 1, 1, 12301,
+            1, 1, 12302, 1, 1, 12303, 1, 1, 19978, 2, 44, 64, 19981, 4, 27, 28, 30, 53, 20004, 1, 13, 20026, 1, 52,
+            20030, 1, 52, 20040, 1, 51, 20063, 1, 80, 20102, 1, 33, 20182, 2, 1, 52, 20219, 1, 50, 20320, 4, 20, 50, 52,
+            59, 20457, 1, 13, 20572, 3, 6, 53, 81, 20808, 1, 44, 20854, 1, 12, 20877, 1, 83, 20960, 1, 2, 21018, 3, 4,
+            23, 33, 21035, 5, 7, 30, 31, 53, 81, 21247, 1, 7, 21478, 2, 12, 50, 21483, 1, 52, 21491, 5, 16, 49, 64,
+            70, 71, 21543, 2, 3, 44, 21591, 1, 3, 21681, 1, 52, 21738, 5, 2, 4, 24, 25, 50, 21861, 2, 2, 4, 21898,
+            1, 52, 22312, 1, 29, 22905, 2, 1, 52, 23427, 3, 1, 50, 52, 23436, 1, 52, 23601, 2, 44, 50, 24038, 6, 15,
+            49, 64, 70, 71, 72, 24110, 1, 42, 24744, 1, 20, 25105, 6, 19, 21, 33, 52, 62, 81, 25163, 1, 17, 25384, 1,
+            17, 25442, 1, 12, 25764, 2, 53, 56, 26049, 1, 17, 26152, 1, 23, 26159, 2, 2, 52, 26242, 1, 53, 26377, 1, 51,
+            27599, 1, 13, 29992, 1, 54, 29997, 1, 53, 30340, 1, 52, 30475, 1, 29, 31163, 2, 46, 47, 31561, 3, 1, 6, 33,
+            31639, 4, 6, 26, 41, 81, 34892, 1, 3, 35201, 1, 52, 35753, 1, 52, 35828, 2, 51, 52, 35841, 3, 2, 4, 74,
+            36523, 1, 17, 36807, 2, 33, 52, 36817, 2, 17, 47, 36825, 5, 17, 19, 44, 50, 51, 36828, 2, 18, 46, 37027, 3,
+            12, 44, 50, 37117, 3, 48, 80, 81, 38382, 1, 52, 38500, 1, 12, 38543, 1, 13, 38750, 1, 12, 57344, 16, 2, 3,
+            5, 9, 31, 38, 44, 45, 57, 61, 63, 68, 69, 73, 78, 79, 57345, 20, 2, 3, 5, 9, 10, 11, 31, 37,
+            38, 39, 44, 45, 57, 60, 61, 64, 68, 69, 78, 79, 57346, 3, 1, 20, 52, 2154496, 2, 52, 53, 2883616, 2, 75,
+            82, 6881312, 6, 1, 4, 33, 42, 68, 78, 6881382, 2, 1, 51, 6881396, 1, 50, 7143545, 1, 17, 7209071, 3, 7, 30, 40,
+            7274610, 1, 13, 7798885, 3, 40, 69, 78, 1308642827, 1, 3, 1308642858, 1, 80, 1308643098, 1, 1, 1308659063, 1, 13, 1309101568, 1, 1, 1309299816,
+            1, 1, 1309300446, 2, 1, 23, 1309305633, 4, 1, 23, 33, 74, 1309371169, 2, 1, 74, 1309494918, 2, 30, 54, 1309495750, 1, 7, 1309495966,
+            1, 6, 1309495987, 1, 53, 1309499140, 1, 6, 1309499333, 6, 6, 7, 30, 40, 53, 54, 1309499635, 1, 7, 1309500446, 1, 6, 1309500975, 1,
+            12, 1309504425, 1, 6, 1309504808, 6, 7, 30, 31, 40, 53, 83, 1309506455, 2, 6, 53, 1309507837, 1, 7, 1309509708, 1, 30, 1309510017, 4,
+            7, 30, 31, 53, 1309510584, 1, 7, 1309511689, 1, 6, 1309532160, 1, 7, 1311599458, 1, 6, 1312445797, 3, 2, 4, 74, 1312706443, 1, 1,
+            1313378557, 1, 80, 1313559117, 4, 1, 23, 33, 64, 1313559566, 1, 4, 1314884536, 1, 14, 1317426240, 1, 4, 1317426506, 1, 4, 1317432481, 1, 33,
+            1321225800, 2, 2, 4, 1322144333, 1, 52, 1322667756, 1, 1, 1322667802, 1, 52, 1322683380, 1, 51, 1323651661, 3, 4, 23, 33, 1323652110, 1, 1,
+            1325097231, 1, 13, 1325109257, 1, 48, 1330602571, 1, 6, 1330996726, 1, 51, 1331453599, 4, 6, 53, 56, 81, 1331461986, 1, 6, 1331723169, 1, 62,
+            1331728547, 1, 17, 1340707069, 1, 48, 1343783653, 1, 1, 1346853250, 3, 1, 51, 82, 1346866110, 1, 1, 1347376115, 1, 16, 1347378662, 1, 15, 1348226571,
+            1, 41, 1348226694, 1, 53, 1348231755, 1, 81, 1363693069, 2, 6, 53, 1363694123, 2, 7, 53, 1363694157, 1, 64, 1363698689, 1, 6, 1363698852, 1,
+            6, 1363699006, 2, 6, 53, 1363705619, 1, 6, 1363730432, 1, 83, 1364020870, 4, 7, 26, 53, 81, 1365807336, 1, 13, 1366707926, 1, 12, 1366708057,
+            1, 50, 1369001606, 1, 1, 1369012032, 2, 1, 52, 1371956767, 2, 21, 66, 1373660662, 1, 4, 1376145963, 1, 13, 1376151440, 1, 68, 1377460813, 4,
+            1, 8, 33, 64, 1378569914, 1, 1, 1378570330, 3, 6, 40, 53, 1378570637, 3, 7, 41, 53, 1378570920, 1, 6, 1378571195, 1, 6, 1378573938,
+            1, 6, 1378574084, 1, 6, 1378574297, 3, 6, 40, 53, 1378574373, 1, 6, 1378580656, 1, 6, 1378581409, 2, 6, 56, 1378914265, 1, 53, 1380816738,
+            1, 8, 1387502206, 1, 42, 1402955621, 1, 33, 1402955831, 1, 6, 1402964957, 1, 51, 1405968532, 1, 6, 1406561672, 5, 6, 41, 53, 56, 81,
+            1407405796, 2, 1, 8, 1408192229, 1, 3, 1408193574, 1, 42, 1408273357, 1, 1, 1408464516, 1, 16, 1410092852, 1, 1, 1410099276, 1, 1, 1410226473, 1,
+            1, 1412190768, 2, 1, 52, 1412194754, 1, 2, 1412204993, 1, 1, 1412205556, 1, 1, 1412206535, 1, 33, 1414171593, 1, 52, 1417498340, 2, 1, 8,
+            1424641536, 1, 2, 1424642367, 1, 4, 1424652749, 1, 4, 1424658361, 1, 2, 1424658892, 2, 2, 4, 1436314402, 1, 5, 1494061040, 2, 1, 52, 1494896197,
+            1, 4, 1494899729, 1, 4, 1495223942, 2, 53, 81, 1501122330, 1, 52, 1501137908, 1, 51, 1501384326, 1, 9, 1501384911, 1, 4, 1501385751, 1, 3,
+            1501387079, 1, 52, 1501712213, 1, 2, 1501718428, 3, 1, 51, 82, 1535921798, 1, 33, 1546735117, 1, 53, 1546736874, 1, 24, 1575384708, 1, 15, 1576101733,
+            1, 6, 1576173263, 1, 4, 1593478062, 1, 52, 1594121100, 1, 33, 1602572058, 1, 1, 1608016777, 1, 56, 1610446181, 1, 56, 1611550280, 4, 2, 4,
+            51, 74, 1611556919, 1, 2, 1614505519, 1, 4, 1614510999, 1, 4, 1626573921, 1, 52, 1628397597, 2, 2, 4, 1645237271, 1, 3, 1645301530, 1, 62,
+            1645302715, 1, 4, 1645303592, 1, 4, 1645306631, 1, 65, 1645307749, 1, 62, 1645317108, 1, 8, 1645641733, 1, 13, 1649119161, 1, 17, 1649236985, 1, 9,
+            1649626959, 4, 6, 41, 53, 81, 1649632685, 1, 6, 1649634696, 1, 40, 1650952268, 1, 8, 1658610264, 1, 42, 1661423332, 2, 1, 8, 1663585834, 1,
+            13, 1668184560, 1, 1, 1668189172, 2, 1, 51, 1670551140, 1, 12, 1671788352, 1, 83, 1674611630, 1, 52, 1677819758, 2, 6, 53, 1688489606, 2, 6,
+            81, 1688490837, 1, 6, 1688491742, 2, 6, 81, 1688494985, 1, 6, 1688507648, 3, 6, 41, 81, 1698059998, 3, 6, 56, 81, 1698586371, 3, 6,
+            41, 53, 1700356625, 1, 68, 1707167418, 1, 1, 1709217536, 1, 53, 1709789512, 1, 1, 1709792305, 1, 33, 1712216361, 1, 1, 1713920297, 3, 1, 33,
+            51, 1713923674, 1, 1, 1714381329, 1, 52, 1715370298, 1, 52, 1717203129, 1, 1, 1727954639, 2, 1, 23, 1728074739, 1, 16, 1728077286, 1, 15, 1728092000,
+            1, 17, 1728663226, 1, 1, 1734696564, 1, 74, 1734702912, 1, 2, 1780567807, 1, 1, 1809078658, 1, 1, 1809081785, 1, 1, 1816285024, 1, 42, 1822518485,
+            1, 4, 1899385870, 1, 83, 1940478902, 1, 19, 1940486929, 1, 81, 1965915041, 1, 40, 2000441933, 1, 17, 2011533395, 2, 2, 4, 2042320106, 1, 25,
+            2047693838, 1, 1, 2047703881, 1, 6, 2068402736, 1, 1, 2068413257, 1, 81, 2073513606, 2, 40, 53, 2073515366, 2, 30, 53, 2099733288, 1, 17, 2124447443,
+            1, 14, 2127063906, 1, 6, 2127519288, 1, 4, 2128576223, 1, 13, 2131984147, 1, 6, 2147191761, 2, 2, 68, 2164100084, 1, 1, 2166001593, 1, 17,
+            2209057153, 1, 7, 2306958895, 2, 1, 82, 2306960450, 1, 52, 2306963076, 1, 65, 2313392586, 3, 2, 4, 68, 2339133826, 1, 1, 2343064460, 1, 5,
+            2343078842, 1, 52, 2343591831, 2, 1, 52, 2343733731, 1, 52, 2346555544, 1, 81, 2348043789, 1, 51, 2348044843, 1, 51, 2348049934, 1, 68, 2348059009, 1,
+            51, 2348059636, 1, 68, 2348060615, 1, 51, 2348240736, 2, 42, 59, 2348248130, 1, 8, 2348258798, 2, 2, 4, 2348906469, 1, 51, 2380223053, 1, 17,
+            2381549511, 1, 53, 2406256574, 1, 68, 2406256624, 2, 1, 52, 2411286026, 1, 17, 2412203654, 2, 4, 33, 2412203802, 1, 1, 2412211361, 1, 33, 2413317645,
+            1, 7, 2413323823, 1, 13, 2413383210, 1, 50, 2413384677, 1, 1, 2413399005, 1, 1, 2413399993, 1, 50, 2426621482, 1, 50, 2432519693, 2, 6, 53,
+            2432520747, 3, 6, 40, 53, 2432531351, 1, 53, 2432534604, 2, 13, 50, 2432557056, 1, 13, 2515423072, 1, 51, 2515427857, 1, 51, 2515441134, 2, 2,
+            68, 2518635467, 1, 1, 2518652287, 1, 1, 2525974368, 1, 13, 2525974463, 2, 12, 50, 2539672563, 1, 16, 2539675110, 1, 15, 2539681600, 1, 17, 2558157387,
+            1, 17, 2663084262, 1, 42, 3758096416, 1, 63, 3758116486, 1, 36, 3758133191, 1, 2, 137445310574, 2, 58, 77, 137445310580, 3, 21, 66, 83, 137445376101,
+            1, 82, 137445376117, 1, 58, 137445441640, 2, 40, 53, 137445638255, 1, 83, 137445703791, 1, 42, 137445834862, 1, 57, 137445834868, 1, 68, 137446031465, 1, 3,
+            137446096997, 1, 27, 137446293612, 1, 57, 137446424673, 1, 57, 137446490228, 1, 35, 137446555759, 1, 68, 137446752360, 1, 25, 137446883439, 3, 28, 33, 78, 188980658273,
+            1, 83, 416613924970, 1, 52, 416618250351, 4, 6, 40, 41, 53, 416618315892, 1, 4, 416618381421, 1, 5, 416618512500, 1, 1, 416618578031, 1, 1, 416618905708,
+            1, 13, 416618905711, 1, 39, 416618905714, 2, 2, 4, 416619036704, 1, 52, 416619036772, 1, 57, 416619036783, 1, 50, 416619036793, 5, 7, 12, 13, 48,
+            50, 416619298917, 3, 2, 5, 74, 416619364384, 3, 1, 6, 78, 416619364459, 2, 1, 51, 416619429920, 1, 17, 416619561071, 1, 7, 420913152099, 3, 6,
+            53, 81, 420913414246, 2, 1, 43, 420913414252, 1, 5, 420913414259, 2, 17, 19, 420914069620, 3, 13, 48, 80, 420914069621, 1, 5, 420914266223, 1, 5,
+            420914724896, 2, 17, 19, 425208119404, 2, 6, 53, 425208119406, 15, 2, 3, 6, 7, 8, 14, 39, 40, 41, 42, 53, 57, 74, 80,
+            81, 425208578145, 2, 6, 41, 425208578159, 1, 50, 425208840303, 3, 17, 19, 47, 425209036909, 1, 1, 425209036917, 3, 2, 3, 42, 425209430132, 1, 6,
+            429503610980, 6, 2, 4, 33, 45, 51, 74, 429503610995, 2, 6, 40, 429504004128, 11, 2, 3, 4, 7, 30, 31, 40, 45, 53, 79,
+            81, 429504004197, 3, 2, 4, 74, 429504004206, 9, 7, 30, 31, 40, 53, 57, 79, 80, 81, 429504200815, 2, 6, 53, 429504397422, 1, 14,
+            433793794150, 1, 4, 433793794159, 2, 50, 67, 433793794163, 1, 52, 433798053987, 1, 13, 433798054002, 2, 1, 52, 433798054003, 1, 17, 433798578292, 3, 13, 48,
+            50, 433799430245, 2, 1, 13, 433799561313, 3, 1, 51, 74, 433799561315, 2, 7, 12, 433799561328, 2, 2, 4, 438093021289, 1, 29, 438093021292, 1, 6,
+            438093021298, 4, 15, 16, 18, 46, 438093283429, 1, 5, 438093545582, 2, 2, 57, 438093938802, 8, 3, 6, 40, 41, 53, 69, 80, 81, 438093938805,
+            1, 5, 438094135397, 1, 6, 438094135407, 1, 19, 438094332018, 3, 15, 18, 46, 442387988598, 1, 5, 442388906016, 1, 3, 442388906089, 1, 68, 442388906094, 1,
+            33, 446682955884, 2, 6, 41, 446682955886, 1, 6, 446682955891, 2, 2, 29, 446682955894, 4, 2, 4, 14, 33, 446683218017, 2, 1, 51, 446683218030, 1,
+            83, 446683218041, 1, 69, 446683873388, 3, 6, 53, 81, 446683873399, 7, 2, 4, 42, 45, 51, 74, 78, 446684528752, 1, 1, 450973663329, 1, 4,
+            450973663331, 2, 42, 81, 450973663332, 2, 14, 79, 450973663334, 1, 69, 450973663336, 2, 4, 52, 450973663338, 1, 4, 450973663342, 2, 3, 79, 450973663344, 1,
+            50, 450973663346, 1, 52, 450973663348, 3, 8, 68, 81, 450973663349, 1, 33, 450973663351, 4, 3, 50, 68, 81, 450974122084, 1, 52, 450974122092, 4, 1,
+            40, 50, 81, 450974122093, 3, 6, 52, 81, 450974122102, 2, 4, 81, 450978250784, 6, 42, 43, 52, 61, 74, 78, 450978316398, 1, 81, 450978709601,
+            2, 1, 52, 450978775072, 2, 1, 33, 450978775155, 3, 1, 7, 9, 450979102752, 8, 2, 4, 5, 9, 29, 39, 52, 57, 450979102830, 2,
+            5, 69, 450979168288, 2, 42, 52, 455273807979, 1, 1, 455274201203, 1, 81, 459568119909, 4, 29, 40, 53, 81, 459568119920, 1, 5, 459568382052, 2, 1,
+            81, 459568709743, 1, 4, 463862825075, 5, 1, 23, 29, 33, 52, 463862825076, 1, 1, 463863087201, 7, 6, 7, 17, 39, 53, 54, 81, 463863087206,
+            6, 15, 49, 64, 70, 71, 72, 463863087220, 7, 6, 8, 30, 40, 42, 54, 81, 463863349355, 1, 5, 463863349358, 1, 1, 463863742574, 1,
+            18, 463863742575, 1, 5, 463863742579, 1, 5, 463863742582, 1, 5, 468157792377, 1, 14, 468158054497, 2, 1, 51, 468158316659, 1, 5, 468158709870, 1, 29, 468158709874,
+            2, 18, 46, 468158709875, 1, 18, 468159365152, 4, 5, 19, 52, 68, 468159365235, 1, 6, 472452759656, 1, 6, 472453021793, 3, 17, 19, 47, 472453021797,
+            1, 54, 472453021801, 3, 6, 48, 80, 472453021814, 9, 6, 7, 31, 40, 41, 53, 69, 79, 81, 472453021816, 2, 1, 17, 472453677088, 7,
+            6, 40, 53, 54, 69, 79, 81, 472453677154, 2, 69, 79, 472453677166, 1, 80, 472453677168, 1, 6, 472453677172, 13, 6, 7, 12, 14, 27,
+            28, 30, 48, 52, 69, 79, 80, 81, 472454135917, 1, 6, 476748054560, 1, 67, 476748054630, 1, 6, 476748447844, 1, 29, 476748578848, 3, 6, 8,
+            19, 476748578915, 2, 1, 23, 476748578917, 2, 13, 48, 476748840992, 1, 48, 476748841060, 1, 1, 476748972136, 3, 12, 13, 18, 476749103205, 2, 17, 19,
+            476749168750, 1, 5, 481042694261, 1, 6, 481042956402, 1, 14, 481043153010, 2, 1, 51, 481043218531, 1, 13, 481043415137, 2, 19, 33, 481043415141, 1, 3, 481043611763,
+            1, 14, 481043808357, 2, 1, 52, 481043808367, 1, 1, 481044004972, 1, 6, 485338972265, 1, 41, 485338972271, 2, 1, 51, 489632628846, 1, 13, 489632628852, 2,
+            7, 9, 489632890977, 1, 1, 489632890979, 1, 1, 489632890989, 2, 1, 5, 489632890992, 2, 1, 51, 489632890993, 1, 1, 489632890996, 1, 6, 489633153127, 7,
+            16, 17, 29, 49, 64, 70, 71, 493927596137, 2, 1, 51, 493927596151, 2, 1, 5, 493927596153, 2, 1, 51, 493927727218, 4, 6, 40, 53,
+            81, 493927858277, 1, 5, 493928054881, 1, 4, 493928054885, 1, 52, 493928054895, 4, 1, 2, 4, 7, 493928251497, 3, 6, 53, 81, 493928382565, 1, 5,
+            493928513644, 1, 5, 493928513645, 2, 1, 13, 493928513653, 1, 5, 493928841313, 5, 6, 39, 53, 54, 81, 493928841327, 6, 1, 6, 40, 41, 53,
+            81, 493928906855, 1, 1, 493928906864, 4, 1, 51, 52, 68, 498222563435, 2, 6, 57, 498222563445, 1, 68, 498222825580, 3, 2, 4, 45, 498222825592, 1,
+            1, 498223022177, 4, 29, 50, 53, 78, 498223022181, 1, 52, 498223022185, 5, 17, 19, 50, 57, 78, 498223022191, 1, 4, 498223480864, 1, 19, 498223480940,
+            2, 1, 51, 498223480941, 1, 1, 498223480942, 1, 1, 498223480943, 2, 5, 29, 498223677537, 1, 2, 498223874164, 1, 1, 502518382691, 1, 39, 502518382692, 3,
+            6, 8, 81, 502518382700, 1, 1, 502518382707, 1, 14, 502518513696, 1, 50, 502518644839, 1, 41, 502518710373, 4, 1, 5, 23, 29, 511107465321, 2, 6,
+            81, 511107465326, 2, 33, 54, 511107465331, 4, 2, 5, 29, 33, 511107727392, 3, 1, 68, 79, 511107727470, 1, 29, 511107727474, 4, 2, 5, 29,
+            33, 511107924065, 9, 2, 4, 13, 42, 45, 51, 67, 74, 78, 511107924069, 13, 1, 2, 4, 19, 20, 22, 25, 42, 43, 45,
+            51, 74, 78, 511107924073, 6, 2, 4, 13, 24, 43, 67, 511107924079, 6, 2, 4, 45, 51, 69, 74, 511107924089, 6, 2, 4, 45,
+            51, 74, 78, 511107989612, 2, 2, 3, 511107989620, 3, 6, 7, 69, 511108382830, 2, 4, 7, 511108382834, 3, 1, 2, 51, 511108382837, 5, 1,
+            2, 3, 7, 42, 511108579433, 1, 1, 511108579439, 2, 1, 51, 519697662060, 1, 1, 519697662067, 5, 1, 4, 29, 51, 52, 519698317429, 10, 1,
+            8, 17, 20, 33, 50, 52, 69, 78, 79, 85806165282346, 1, 8, 85819072996720, 1, 6, 85819089636998, 2, 6, 54, 85819129032934, 1, 40, 85819149733605, 1,
+            7, 85819326090886, 2, 6, 54, 85819335659142, 1, 41, 85819348344832, 1, 53, 85819368099462, 1, 40, 85819368114561, 1, 81, 85819395703166, 1, 54, 85819455928095, 1, 52, 85819707117190,
+            4, 6, 26, 53, 81, 85819707117408, 1, 53, 85819707117965, 1, 40, 85819707121266, 1, 81, 85819707128737, 2, 40, 54, 85819707133296, 1, 17, 85819707137723, 2, 40,
+            53, 85819707154432, 1, 53, 85819762039706, 1, 14, 85819870641901, 1, 6, 85820048494214, 6, 6, 26, 40, 53, 54, 81, 85820048494989, 2, 6, 53, 85820048531456, 1,
+            53, 85820274936193, 4, 6, 7, 40, 54, 85820404625638, 1, 6, 86012336295496, 4, 2, 4, 51, 74, 86085439738253, 2, 1, 53, 86365618916864, 1, 13, 86562309573620,
+            1, 1, 86587854048863, 1, 40, 86587854054902, 1, 74, 86974397239066, 2, 2, 52, 87275114036129, 1, 40, 87275315552785, 1, 59, 87275746988115, 1, 52, 87276083515335, 1, 52,
+            87276261433615, 1, 48, 87812267398047, 2, 40, 81, 87812267406256, 1, 6, 87864578493965, 1, 80, 89370988990554, 1, 40, 89370988994308, 1, 40, 89370989005185, 1, 40, 89371329122127, 2,
+            6, 40, 89371357312832, 1, 40, 89371378083134, 1, 6, 89371378087744, 2, 6, 40, 89371811479315, 1, 40, 89372092885047, 1, 6, 89509549592064, 1, 48, 90273000088141, 1, 33,
+            90273271876596, 1, 51, 90345985166982, 1, 41, 90346217169425, 1, 53, 90346236376863, 2, 8, 81, 90346239315467, 1, 8, 90346288023628, 2, 56, 81, 90346308859712, 1, 53, 90346765246993,
+            1, 53, 90346766171885, 3, 6, 41, 53, 90367913643578, 3, 40, 41, 53, 91548537016875, 1, 7, 91742856647116, 1, 33, 91944113364017, 1, 40, 92180425761673, 1, 6,
+            92287271785455, 1, 42, 92550303354823, 1, 52, 92679149543953, 1, 4, 95512887514151, 2, 6, 53, 95512979329421, 2, 1, 53, 95513217422375, 2, 6, 53, 100658498784902, 1, 4,
+            101126376945284, 2, 21, 66, 101221204906009, 1, 33, 101367936542775, 1, 40, 103845130111361, 1, 2, 104454916043689, 1, 52, 104455545125649, 2, 1, 52, 104472094010885, 1, 14, 104811732233377,
+            2, 6, 81, 104811909450740, 1, 6, 105507180286029, 1, 52, 107826463465715, 1, 40, 107826463471589, 1, 14, 107826468834829, 1, 14, 107826477616698, 1, 52, 107826525919495, 1, 33,
+            107826559934612, 1, 81, 107826566171636, 1, 52, 107826566172615, 1, 33, 107826616230131, 1, 1, 107826730139343, 1, 4, 107826803604375, 1, 33, 107826888660007, 1, 6, 107826888662065, 1, 81,
+            107826888695808, 1, 4, 107827142353167, 1, 65, 107827151212487, 1, 33, 107827333586417, 3, 4, 33, 53, 107827460929156, 1, 59, 107827465129927, 1, 33, 107827465453247, 1, 21, 107827496571410,
+            1, 33, 107827497557911, 1, 23, 107827502020228, 2, 1, 65, 107827502020416, 1, 52, 107827502026695, 1, 1, 107827502028057, 1, 65, 107827567283941, 1, 1, 111296800055567, 1, 6,
+            111318963082279, 1, 81, 112052720592374, 1, 33, 112710242422285, 1, 6, 113289673201448, 1, 1, 113289673214964, 1, 1, 113290174883593, 2, 2, 4, 118074489009984, 2, 21, 66, 119440063286918,
+            1, 54, 119440352315777, 3, 6, 40, 54, 119440372095357, 1, 14, 119440372108201, 1, 54, 119440425250309, 1, 14, 120171235986944, 1, 1, 124689196277749, 1, 1, 128815968646976, 2,
+            40, 54, 130770869974660, 2, 21, 66, 130891129058948, 2, 21, 66, 131410191349380, 2, 21, 66, 131410820101764, 2, 21, 66, 135554771471883, 1, 81, 135554771483465, 1, 8,
+            139446437498502, 1, 4, 139720889761555, 1, 6, 141825424589053, 2, 2, 42, 151485622996525, 2, 21, 66, 153881397779354, 1, 14, 153882088993705, 1, 81, 153882589744774, 1, 81, 153938355376683,
+            1, 80, 155166651441152, 1, 1, 158086169925173, 1, 1, 158159590085163, 1, 6, 158159590095767, 1, 40, 158159698219443, 1, 14, 158159698219568, 1, 1, 158160219299735, 1, 33, 158163968019981,
+            1, 54, 158369638601210, 1, 14, 159031250672701, 1, 18, 159031300804109, 1, 40, 159031464710169, 1, 33, 159417709317861, 1, 48, 164850743397899, 1, 2, 165221214807817, 1, 29, 165542262428906,
+            1, 48, 174527890214752, 1, 59, 246290606719087, 1, 5, 246299197112435, 1, 20,
+        };
+        static readonly Dictionary<long, int> Grams = BuildGrams();
 
-        static bool Topic(string text) => Patterns[37].IsMatch(text);
+        static Dictionary<long, int> BuildGrams()
+        {
+            var map = new Dictionary<long, int>();
+            for (int p = 0; p < Index.Length;)
+            {
+                map.Add(Index[p], p + 1);
+                p += (int)Index[p + 1] + 2;
+            }
+            return map;
+        }
 
-        static string Policy(string text, bool p_has_verb, bool p_has_item, bool p_many_verbs, bool p_many_items, bool p_offer)
+        static void Mark(long key, byte[] gate)
+        {
+            if (!Grams.TryGetValue(key, out int p)) return;
+            int end = p + (int)Index[p];
+            while (p < end) gate[(int)Index[++p]] = 1;
+        }
+
+        internal static byte[] Candidates(string text)
+        {
+            var gate = (byte[])Defaults.Clone();
+            for (int i = 0; i < text.Length; ++i)
+            {
+                long bits = text[i];
+                Mark(bits, gate);
+                if (i > 0) Mark(bits |= (long)text[i - 1] << 16, gate);
+                if (i > 1) Mark(bits | ((long)text[i - 2] << 32), gate);
+            }
+            return gate;
+        }
+
+        static bool Hit(int i, byte[] gate, string text)
+        {
+            if (gate[i] == 1) gate[i] = Patterns[i].IsMatch(text) ? (byte)2 : (byte)0;
+            return gate[i] == 2;
+        }
+
+        static bool Topic(string text, byte[] gate) => Hit(37, gate, text);
+
+        static bool OldTarget(string text, byte[] gate) => Hit(60, gate, text);
+
+        static bool RepeatedVerb(string text, byte[] gate) => Hit(73, gate, text);
+
+        static string Policy(string text, byte[] gate, bool p_has_verb, bool p_has_item, bool p_many_verbs, bool p_many_items, bool p_offer)
         {
             var p_multi = (p_many_items || p_many_verbs);
-            if ((Patterns[0].IsMatch(text) || Patterns[8].IsMatch(text)))
+            if ((Hit(0, gate, text) || Hit(8, gate, text)))
             {
                 return "cancel:withdrawn";
             }
-            if ((Patterns[34].IsMatch(text) || Patterns[32].IsMatch(text)))
+            if ((Hit(81, gate, text) && (!Hit(34, gate, text)) && (!Hit(52, gate, text)) && (!Hit(55, gate, text))))
+            {
+                return "cancel:withdrawn";
+            }
+            if ((Hit(56, gate, text) && (!p_many_items) && (!Hit(57, gate, text))))
+            {
+                return "cancel:withdrawn";
+            }
+            if ((Hit(74, gate, text) && (!Hit(63, gate, text)) && (!Hit(25, gate, text))))
+            {
+                return "none:question";
+            }
+            if (Hit(78, gate, text))
             {
                 return "none:reported";
             }
-            var p_change = (p_multi && Patterns[38].IsMatch(text));
-            if ((Patterns[33].IsMatch(text) && (!p_change) && (!Patterns[36].IsMatch(text))))
+            if ((Hit(79, gate, text) && (!Hit(59, gate, text))))
             {
-                if ((Patterns[41].IsMatch(text) && (!Patterns[51].IsMatch(text))))
+                if ((Hit(32, gate, text) || Hit(34, gate, text)))
+                {
+                    return "none:reported";
+                }
+                return "cancel:withdrawn";
+            }
+            if ((Hit(69, gate, text) && (!Hit(75, gate, text))))
+            {
+                if ((Hit(1, gate, text) || Hit(2, gate, text) || Hit(52, gate, text)))
+                {
+                    return "none:reported";
+                }
+                return "cancel:withdrawn";
+            }
+            if ((Hit(58, gate, text) && (!Hit(34, gate, text)) && (!Hit(32, gate, text)) && (!Hit(55, gate, text))))
+            {
+                return "cancel:withdrawn";
+            }
+            if ((Hit(80, gate, text) && (!Hit(34, gate, text)) && (!Hit(32, gate, text)) && (!Hit(52, gate, text))))
+            {
+                return "cancel:withdrawn";
+            }
+            if ((Hit(34, gate, text) || Hit(52, gate, text)))
+            {
+                if ((p_has_verb && Hit(59, gate, text) && (!Hit(31, gate, text)) && (!Hit(7, gate, text)) && (!Hit(6, gate, text))))
+                {
+                    return "last";
+                }
+                return "none:reported";
+            }
+            if ((Hit(68, gate, text) && (!Hit(75, gate, text)) && (!Hit(63, gate, text))))
+            {
+                if ((Hit(53, gate, text) || Hit(40, gate, text)))
+                {
+                    return "cancel:withdrawn";
+                }
+                return "none:reported";
+            }
+            if ((p_many_verbs && Hit(77, gate, text)))
+            {
+                return "clarify:multiple";
+            }
+            if ((Hit(73, gate, text) && (!Hit(31, gate, text)) && (!Hit(32, gate, text))))
+            {
+                return "last";
+            }
+            if ((p_has_verb && Hit(76, gate, text) && (!Hit(31, gate, text)) && (!Hit(32, gate, text)) && (!Hit(2, gate, text))))
+            {
+                return "last";
+            }
+            if ((Hit(83, gate, text) && (!Hit(9, gate, text)) && (!Hit(57, gate, text))))
+            {
+                return "clarify:multiple";
+            }
+            if ((p_has_verb && (!p_multi) && Hit(82, gate, text) && (!Hit(2, gate, text)) && (!Hit(23, gate, text)) && (!Hit(41, gate, text))))
+            {
+                return "single";
+            }
+            if ((Hit(65, gate, text) && (!Hit(7, gate, text)) && (!Hit(6, gate, text))))
+            {
+                if ((!p_multi))
+                {
+                    return "single";
+                }
+            }
+            if (((!p_many_items) && Hit(15, gate, text) && Hit(16, gate, text) && (Hit(71, gate, text) || Hit(70, gate, text)) && (!Hit(31, gate, text)) && (!Hit(32, gate, text)) && (!Hit(69, gate, text))))
+            {
+                return "last";
+            }
+            if ((p_multi && Hit(57, gate, text) && (!Hit(31, gate, text)) && (!Hit(32, gate, text)) && (!Hit(11, gate, text))))
+            {
+                return "last";
+            }
+            if ((p_multi && Hit(57, gate, text) && (!Hit(31, gate, text)) && (!Hit(32, gate, text)) && Hit(53, gate, text) && (!Hit(10, gate, text))))
+            {
+                return "last";
+            }
+            if (((!p_multi) && (p_has_item || p_has_verb || p_offer) && (!Hit(41, gate, text)) && (!Hit(31, gate, text)) && (!Hit(55, gate, text)) && Hit(62, gate, text) && (!Hit(12, gate, text))))
+            {
+                return "single";
+            }
+            if (((!p_many_items) && (!Hit(12, gate, text)) && (!Hit(9, gate, text)) && (!Hit(55, gate, text)) && (Hit(53, gate, text) || (p_offer && (!p_has_item) && (!p_has_verb) && Hit(54, gate, text)))))
+            {
+                return "cancel:withdrawn";
+            }
+            if (Hit(32, gate, text))
+            {
+                return "none:reported";
+            }
+            if (((!p_multi) && (!Hit(41, gate, text)) && (!Hit(31, gate, text))))
+            {
+                if (((p_has_item || p_offer) && (Hit(61, gate, text) || Hit(64, gate, text))))
+                {
+                    return "single";
+                }
+                if (((p_has_item || p_offer) && Hit(63, gate, text) && (!Hit(7, gate, text)) && (!Hit(6, gate, text))))
+                {
+                    return "single";
+                }
+                if ((Hit(66, gate, text) && (p_has_verb || p_offer) && (!Hit(7, gate, text)) && (!Hit(2, gate, text)) && (!Hit(1, gate, text))))
+                {
+                    return "single";
+                }
+                if ((Hit(67, gate, text) && (!Hit(7, gate, text)) && (!Hit(2, gate, text)) && (!Hit(1, gate, text))))
+                {
+                    return "single";
+                }
+            }
+            var p_change = (p_multi && Hit(38, gate, text));
+            if ((Hit(33, gate, text) && (!p_change) && (!Hit(36, gate, text))))
+            {
+                if ((Hit(41, gate, text) && (!Hit(51, gate, text))))
                 {
                     return "cancel:withdrawn";
                 }
                 return "none:past";
             }
-            if ((Patterns[40].IsMatch(text) && (!p_change) && (!Patterns[10].IsMatch(text)) && (!Patterns[51].IsMatch(text))))
+            if ((Hit(40, gate, text) && (!p_change) && (!Hit(10, gate, text)) && (!Hit(51, gate, text))))
             {
                 return "cancel:withdrawn";
             }
-            if ((Patterns[45].IsMatch(text) && (!Patterns[25].IsMatch(text))))
+            if ((Hit(45, gate, text) && (!Hit(25, gate, text))))
             {
                 return "none:question";
             }
-            if ((p_change && (!Patterns[31].IsMatch(text)) && (!Patterns[11].IsMatch(text)) && (!Patterns[41].IsMatch(text))))
+            if ((p_change && (!Hit(31, gate, text)) && (!Hit(11, gate, text)) && (!Hit(41, gate, text))))
             {
                 return "last";
             }
-            var p_polite = Patterns[42].IsMatch(text);
-            var p_clause = Patterns[44].IsMatch(text);
-            if ((Patterns[1].IsMatch(text) && (!Patterns[22].IsMatch(text)) && (!Patterns[43].IsMatch(text)) && (!(p_polite && (!Patterns[51].IsMatch(text))))))
+            var p_polite = Hit(42, gate, text);
+            var p_clause = Hit(44, gate, text);
+            if ((Hit(1, gate, text) && (!Hit(22, gate, text)) && (!Hit(43, gate, text)) && (!(p_polite && (!Hit(51, gate, text))))))
             {
-                if ((Patterns[6].IsMatch(text) && (!Patterns[51].IsMatch(text)) && (!Patterns[23].IsMatch(text)) && (!p_multi)))
+                if ((Hit(6, gate, text) && (!Hit(51, gate, text)) && (!Hit(23, gate, text)) && (!p_multi)))
                 {
                     return "cancel:withdrawn";
                 }
                 return "none:reported";
             }
-            if (((Patterns[31].IsMatch(text) && (!Patterns[35].IsMatch(text))) || Patterns[30].IsMatch(text)))
+            if (((Hit(31, gate, text) && (!Hit(35, gate, text))) || Hit(30, gate, text)))
             {
                 return "cancel:withdrawn";
             }
-            if ((Patterns[29].IsMatch(text) && ((!p_has_verb) || (!Patterns[3].IsMatch(text))) && (!Patterns[6].IsMatch(text))))
+            if ((Hit(29, gate, text) && ((!p_has_verb) || (!Hit(3, gate, text))) && (!Hit(6, gate, text))))
             {
                 return "none:background";
             }
-            if (Patterns[14].IsMatch(text))
+            if (Hit(14, gate, text))
             {
                 if ((p_has_verb || p_has_item || p_offer))
                 {
@@ -135,26 +462,26 @@ namespace LSM.GameAI
                 }
                 return "none:conversation";
             }
-            if ((Patterns[2].IsMatch(text) && (Patterns[4].IsMatch(text) || (!Patterns[3].IsMatch(text))) && (!Patterns[25].IsMatch(text)) && (!p_polite)))
+            if ((Hit(2, gate, text) && (Hit(4, gate, text) || (!Hit(3, gate, text))) && (!Hit(25, gate, text)) && (!p_polite)))
             {
                 return "none:question";
             }
-            if ((Patterns[5].IsMatch(text) && (!Patterns[3].IsMatch(text)) && (!p_polite) && (!p_clause)))
+            if ((Hit(5, gate, text) && (!Hit(3, gate, text)) && (!p_polite) && (!p_clause)))
             {
                 return "none:observation";
             }
             if (p_many_items)
             {
-                if ((Patterns[39].IsMatch(text) && (!Patterns[10].IsMatch(text))))
+                if ((Hit(39, gate, text) && (!Hit(10, gate, text))))
                 {
                     return "first";
                 }
-                if ((Patterns[13].IsMatch(text) && (!Patterns[12].IsMatch(text))))
+                if ((Hit(13, gate, text) && (!Hit(12, gate, text))))
                 {
                     return "clarify:multiple";
                 }
-                var p_first = Patterns[11].IsMatch(text);
-                var p_last = Patterns[10].IsMatch(text);
+                var p_first = Hit(11, gate, text);
+                var p_last = Hit(10, gate, text);
                 if ((p_first && p_last))
                 {
                     return "clarify:conflicting";
@@ -163,31 +490,31 @@ namespace LSM.GameAI
                 {
                     return "first";
                 }
-                if ((p_last || Patterns[9].IsMatch(text)))
+                if ((p_last || Hit(9, gate, text)))
                 {
                     return "last";
                 }
-                if ((Patterns[6].IsMatch(text) || Patterns[7].IsMatch(text)))
+                if ((Hit(6, gate, text) || Hit(7, gate, text)))
                 {
                     return "cancel:withdrawn";
                 }
                 return "clarify:multiple";
             }
-            if ((p_has_item && Patterns[12].IsMatch(text) && (!p_many_verbs)))
+            if ((p_has_item && Hit(12, gate, text) && (!p_many_verbs)))
             {
                 return "exclude";
             }
-            if ((p_many_verbs && Patterns[9].IsMatch(text)))
+            if ((p_many_verbs && Hit(9, gate, text)))
             {
                 return "last";
             }
-            if (((Patterns[27].IsMatch(text) || Patterns[28].IsMatch(text)) && (!Patterns[6].IsMatch(text)) && (!Patterns[18].IsMatch(text))))
+            if (((Hit(27, gate, text) || Hit(28, gate, text)) && (!Hit(6, gate, text)) && (!Hit(18, gate, text))))
             {
                 return "single";
             }
-            if (((Patterns[6].IsMatch(text) || (Patterns[7].IsMatch(text) && (p_has_item || p_has_verb))) && (!(p_has_verb && p_has_item && Patterns[35].IsMatch(text) && (!Patterns[41].IsMatch(text))))))
+            if (((Hit(6, gate, text) || (Hit(7, gate, text) && (p_has_item || p_has_verb))) && (!(p_has_verb && p_has_item && Hit(35, gate, text) && (!Hit(41, gate, text))))))
             {
-                if ((Patterns[26].IsMatch(text) && p_has_item && p_offer))
+                if ((Hit(26, gate, text) && p_has_item && p_offer))
                 {
                     return "single";
                 }
@@ -201,49 +528,68 @@ namespace LSM.GameAI
             {
                 return "none:no_action";
             }
-            if (((!p_has_verb) && (!p_has_item) && (!(Patterns[17].IsMatch(text) || Patterns[18].IsMatch(text) || Patterns[15].IsMatch(text) || Patterns[16].IsMatch(text) || Patterns[21].IsMatch(text)))))
+            if (((!p_has_verb) && (!p_has_item) && (!(Hit(17, gate, text) || Hit(18, gate, text) || Hit(15, gate, text) || Hit(16, gate, text) || Hit(21, gate, text)))))
             {
-                if ((Patterns[50].IsMatch(text) || Patterns[13].IsMatch(text)))
+                if ((Hit(50, gate, text) || Hit(13, gate, text)))
                 {
                     return "clarify:no_target";
                 }
                 return "none:conversation";
             }
-            if (((!p_has_item) && (!p_has_verb) && (Patterns[15].IsMatch(text) || Patterns[16].IsMatch(text)) && (!Patterns[49].IsMatch(text))))
+            if (((!p_has_item) && (!p_has_verb) && (Hit(15, gate, text) || Hit(16, gate, text)) && (!Hit(49, gate, text))))
             {
                 return "none:background";
             }
-            if ((Patterns[13].IsMatch(text) && (!Patterns[24].IsMatch(text)) && (((!p_clause) && (!p_polite)) || Patterns[48].IsMatch(text))))
+            if ((Hit(13, gate, text) && (!Hit(24, gate, text)) && (((!p_clause) && (!p_polite)) || Hit(48, gate, text))))
             {
                 return "clarify:multiple";
             }
             return "single";
         }
 
-        static string Axis(string text)
+        static string Axis(string text, byte[] gate)
         {
-            if ((Patterns[27].IsMatch(text) && (!Patterns[18].IsMatch(text))))
+            if ((Hit(27, gate, text) && (!Hit(18, gate, text))))
             {
                 return "player_near";
             }
-            if ((Patterns[28].IsMatch(text) && (!Patterns[18].IsMatch(text))))
+            if ((Hit(28, gate, text) && (!Hit(18, gate, text))))
             {
                 return "actor_near";
             }
-            var p_left = Patterns[15].IsMatch(text);
-            var p_right = Patterns[16].IsMatch(text);
-            var p_near = Patterns[17].IsMatch(text);
-            var p_far = Patterns[18].IsMatch(text);
-            var p_sight = Patterns[21].IsMatch(text);
+            var p_left = Hit(15, gate, text);
+            var p_right = Hit(16, gate, text);
+            var p_near = Hit(17, gate, text);
+            var p_far = Hit(18, gate, text);
+            var p_sight = Hit(21, gate, text);
             if ((p_near && p_far))
             {
-                if ((Patterns[46].IsMatch(text) && (!Patterns[47].IsMatch(text))))
+                if ((Hit(46, gate, text) && (!Hit(47, gate, text))))
                 {
                     p_near = (!p_far);
                 }
-                if ((Patterns[47].IsMatch(text) && (!Patterns[46].IsMatch(text))))
+                if ((Hit(47, gate, text) && (!Hit(46, gate, text))))
                 {
                     p_far = (!p_near);
+                }
+            }
+            if ((p_left && p_right && (!p_sight) && (!p_near) && (!p_far)))
+            {
+                if ((Hit(70, gate, text) && (!Hit(71, gate, text))))
+                {
+                    if (Hit(72, gate, text))
+                    {
+                        return "right";
+                    }
+                    return "left";
+                }
+                if ((Hit(71, gate, text) && (!Hit(70, gate, text))))
+                {
+                    if (Hit(72, gate, text))
+                    {
+                        return "left";
+                    }
+                    return "right";
                 }
             }
             if (((p_left && p_right) || (p_near && p_far) || (p_sight && (p_left || p_right || p_near || p_far))))
@@ -264,8 +610,8 @@ namespace LSM.GameAI
             }
             if ((p_near || p_far))
             {
-                var p_player = Patterns[19].IsMatch(text);
-                var p_actor = Patterns[20].IsMatch(text);
+                var p_player = Hit(19, gate, text);
+                var p_actor = Hit(20, gate, text);
                 if ((p_player && p_actor))
                 {
                     return "conflict";
@@ -289,7 +635,15 @@ namespace LSM.GameAI
         // END command_grammar.py
 
         public CommandLanguage(IDictionary<string, string[]> verbs, string[] addresses = null)
+            : this(verbs, false, addresses) { }
+
+        /// <summary>
+        /// With strictReference, resolve the referent over all supplied observations first.
+        /// If that item lacks the requested verb, ask again instead of choosing a substitute.
+        /// </summary>
+        public CommandLanguage(IDictionary<string, string[]> verbs, bool strictReference, string[] addresses = null)
         {
+            this.strictReference = strictReference;
             if (verbs == null || verbs.Count < 1 || verbs.Count > 128 || addresses?.Length > 16)
                 throw new ArgumentException("Expected 1 to 128 actions and up to 16 addresses.");
             foreach (var pair in verbs)
@@ -397,18 +751,26 @@ namespace LSM.GameAI
                 pos += match.Width;
             }
             string line = masked.ToString();
+            byte[] gate = Candidates(line);
             string pick, axis;
             try
             {
+                // A corrected request can refer back to the abandoned noun
+                // ("A, make that B, I already have A"). A repeated verb can
+                // instead restate the final choice. Collapse only equal IDs.
+                if (names.Count == 3 && names[0].Keys.SetEquals(names[2].Keys) && OldTarget(line, gate))
+                    names.RemoveAt(2);
+                if (verbs.Count == 3 && verbs[0].Keys.SetEquals(verbs[2].Keys) && RepeatedVerb(line, gate))
+                    verbs.RemoveRange(0, 2);
                 // "Of the boxes, the small one, not the large one."
                 // The opening group is a restriction, not a third choice.
-                if (names.Count >= 2 && names.Count <= 3 && names[0].Keys.Count > 1 && Topic(line) &&
+                if (names.Count >= 2 && names.Count <= 3 && names[0].Keys.Count > 1 && Topic(line, gate) &&
                     names.Skip(1).All(n => names[0].Keys.IsProperSupersetOf(n.Keys)))
                     names.RemoveAt(0);
-                pick = Policy(line, verbs.Count > 0, names.Count > 0, verbs.Count > 1, names.Count > 1, offeredVerb != "");
+                pick = Policy(line, gate, verbs.Count > 0, names.Count > 0, verbs.Count > 1, names.Count > 1, offeredVerb != "");
                 int cut = pick.IndexOf(':');
                 if (cut >= 0) return End(pick.Substring(0, cut), pick.Substring(cut + 1));
-                axis = Axis(line);
+                axis = Axis(line, gate);
             }
             catch (RegexMatchTimeoutException) { return End("none", "timeout"); }
             if (axis == "conflict" || verbs.Count > 2 || names.Count > 2)
@@ -428,11 +790,13 @@ namespace LSM.GameAI
             // Compute the first two scores in one pass. Missing reference data
             // must not silently change the origin or remove a competitor.
             string target = "";
+            bool available = false;
             double best = double.PositiveInfinity, next = best;
             foreach (var item in context.Items)
             {
                 if (name != null && name.Keys.Contains(item.Id) == exclude) continue;
-                if (!item.Verbs.Contains(verb)) continue;
+                bool supports = item.Verbs.Contains(verb);
+                if (!strictReference && !supports) continue;
                 double cost = 0;
                 switch (axis)
                 {
@@ -449,10 +813,10 @@ namespace LSM.GameAI
                         break;
                     case "gaze": cost = -item.Alignment; break;
                 }
-                if (cost < best) { next = best; best = cost; target = item.Id; }
+                if (cost < best) { next = best; best = cost; target = item.Id; available = supports; }
                 else if (cost < next) next = cost;
             }
-            if (target == "") return End("clarify", "unavailable");
+            if (!available) return End("clarify", "unavailable");
             if (next - best <= 0.001 || (axis == "gaze" && best > -0.9))
                 return End("clarify", "ambiguous");
             return ("preview", verb, target, exclude ? "exclude" : axis);
