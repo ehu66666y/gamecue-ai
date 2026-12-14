@@ -21,6 +21,8 @@ Expect stationary control, literal search (possibly empty) and fallback keys. Th
 
 ## Optional review / 可选复核
 
+[Qualify a reviewer on your own scenes](docs/REVIEW-QUALIFY.md) · [用自己的场景评测复核模型](docs/REVIEW-QUALIFY.zh-CN.md)
+
 For an agent, start with [the review Skill](skills/gamecue-review/SKILL.md). Keep the three files in `review-host/` together. Use the .NET 10 SDK or ASP.NET Core Runtime 10 on a trusted machine. The host defaults to disabled. Keep credentials out of players. See the [local GGUF setup](docs/LOCAL-REVIEW.md), [engine clients](docs/REVIEW-CLIENTS.md) and [six example outcomes](docs/COORDINATION.md).
 
 给智能体接入时可直接使用[复核 Skill](skills/gamecue-review/SKILL.md)。请保留 `review-host/` 里的三个文件，在可信主机上使用 .NET 10 SDK 或 ASP.NET Core Runtime 10。复核默认关闭，密钥不得打进玩家包。参见[本机 GGUF](docs/LOCAL-REVIEW.zh-CN.md)、[引擎客户端](docs/REVIEW-CLIENTS.zh-CN.md)和[六种结果示例](docs/COORDINATION.zh-CN.md)。

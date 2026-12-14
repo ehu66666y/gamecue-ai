@@ -40,6 +40,10 @@ If a Godot 4.8 console is available, run the first command again with `--godot <
 - Hosted review belongs on an operator-controlled server. Verify consent, endpoint, cost ceiling, timeout and language support before sending player text. Keep cloud secrets on that server. Do not print or commit secrets, conversation logs or saved observations. No silent provider fallback.
 - Consult [REVIEW-CLIENTS](../../docs/REVIEW-CLIENTS.md) or [客户端接入](../../docs/REVIEW-CLIENTS.zh-CN.md) for the trusted broker envelope. A raw judgment is untrusted until the broker validates it.
 
+## Qualify without enabling review
+
+Read [the offline procedure](../../docs/REVIEW-QUALIFY.md) or [中文评测步骤](../../docs/REVIEW-QUALIFY.zh-CN.md). Run `tools/gamecue_review/record.py` without `--allow-calls` to validate a synthetic panel without dispatch. Keep the key separate from recording. For a live run get explicit approval for the provider, data, attempt count and cost first. Never infer authorization from a sample command. Compare the first pass against a rotated one on the same public options with `tools/gamecue_review/qualify.py`. Treat rejection as a result to report. Never tune thresholds to rescue a failed held-out run. The strongest positive result is shadow observation only.
+
 ## Verify and hand back
 
 Test disagreement, equal alternatives, missing and hidden targets, mentions in a question, prompt text requesting an ID, a correction, a withdrawal while waiting, replacement under the same world ID, an expired callback, duplicate confirmation and an unavailable service. Check the side-effect count. A bad preview and a bad world write are different errors.
