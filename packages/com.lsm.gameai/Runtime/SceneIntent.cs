@@ -154,8 +154,10 @@ namespace LSM.GameAI
             try
             {
                 var rules = text.All(c => c <= 127) ? Ascii : text.Any(c => c >= 'a' && c <= 'z') ? Checks : NonLatin;
-                reference = SceneData.Focus(reference, role, diff, first, last, scores, text, rules);
-                return new SceneHint(role, diff, SceneData.Guard(reference, diff, text, rules));
+                byte[] gate = SceneData.Candidates(text);
+                reference = SceneData.Focus(reference, role, diff, first, last, scores, text, rules, gate);
+                reference = SceneData.Guard(reference, diff, text, rules, gate);
+                return new SceneHint(role, diff, SceneData.Compose(reference, role, diff, first, last, scores, text, rules, gate));
             }
             catch (RegexMatchTimeoutException)
             {

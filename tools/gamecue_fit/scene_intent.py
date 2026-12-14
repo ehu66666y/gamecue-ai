@@ -16,11 +16,13 @@ if __package__:
     from .scene_checks import GUARDS, guard
     from .scene_policy import resolve
     from .scene_focus import focus
+    from .scene_phrases import compose
 else:
     from scene_words import TOKEN, tokens, vocabulary
     from scene_checks import GUARDS, guard
     from scene_policy import resolve
     from scene_focus import focus
+    from scene_phrases import compose
 
 ROOT = Path(__file__).resolve().parents[2]
 DIRECTORY = Path(__file__).with_name("data") / "scene"
@@ -209,7 +211,7 @@ def inspect_line(text, weights):
                    lambda names: min((first[n] for n in names.split() if n in first), default=0),
                    lambda names: max(scores[n] for n in names.split()))
     key = focus(resolve(*features_at), *features_at, hit)
-    final = guard(key, gap, hit)
+    final = compose(guard(key, gap, hit), *features_at, hit)
     return label, gap, final
 
 
@@ -222,7 +224,7 @@ def compile_outputs():
     weights = fit(examples)
     print(f"{len(examples)} training rows, {len(WORDS)} terms, {len(weights)} features, "
           f"{len(weights) * (len(LABELS) + len(AUX))} int8 weights")
-    return zip((GD, CS), compile_data(weights, TOKEN, LABELS, AUX, WORDS, QUANTUM), strict=True)
+    return zip((GD, CS), compile_data(weights, TOKEN, LABELS, AUX, WORDS, QUANTUM, (t for _, t, _ in examples)), strict=True)
 
 
 if __name__ == "__main__":

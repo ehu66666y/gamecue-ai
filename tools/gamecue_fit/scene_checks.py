@@ -7,9 +7,11 @@ the matcher. Expressions ship as fixed source, never loaded from dialogue.
 if __package__:
     from .role_rules import RULES, pair
     from .scene_focus import FOCUS
+    from .scene_phrases import PHRASES
 else:
     from role_rules import RULES, pair
     from scene_focus import FOCUS
+    from scene_phrases import PHRASES
 
 # Keep the high-signal constraints shared with the opt-in Grounded policy.
 SHARED = ("prohibited", "guarded", "observer", "speaker_guard", "countermand",
@@ -18,6 +20,7 @@ SHARED = ("prohibited", "guarded", "observer", "speaker_guard", "countermand",
 GUARDS = {k: RULES[k] for k in SHARED}
 
 GUARDS.update(FOCUS)
+GUARDS.update(PHRASES)
 GUARDS.update({
     # A self-contained withdrawal may refer to an earlier quoted request.
     # Do not mistake a report of someone else's stop command for a new one.

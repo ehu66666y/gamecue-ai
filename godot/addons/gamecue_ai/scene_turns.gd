@@ -121,9 +121,11 @@ static func interpret(text: String) -> Dictionary:
 	var role: String = Model.MODEL_LABELS[winner]
 	var key := Model.resolve(role, gap, first, last, scores)
 	var checks := _ascii if line.to_utf8_buffer().size() == line.length() else (_checks if _latin.search(line) else _non_latin)
-	key = Model.focus(key, role, gap, first, last, scores, line, checks)
+	var gate := Model.candidates(line)
+	key = Model.focus(key, role, gap, first, last, scores, line, checks, gate)
+	key = Model.guard(key, gap, line, checks, gate)
 	return {"label": role, "margin": float(gap) / Model.MODEL_QUANTUM,
-		"reference": Model.guard(key, gap, line, checks)}
+		"reference": Model.compose(key, role, gap, first, last, scores, line, checks, gate)}
 
 
 static func _by_alias(label: String, items: Array) -> String:

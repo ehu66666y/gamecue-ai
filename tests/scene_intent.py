@@ -71,10 +71,85 @@ def negatives():
     return unique
 
 
+# Independent clauses that look like commands when their surrounding
+# speaker, prohibition or later refusal is dropped. These are development
+# checks, not new holdout samples. Fifteen also exercise the original grid.
+EN_BLOCK = (
+    "I asked you not to ", "Tell her to ", "He'll ", "My mother asked me to ",
+    "You aren't allowed to ", "I don't want you to ", "I said you could ", "I didn't mean to ",
+    "I never asked you to ", "The sign says ", "The stranger told you to ", "Don't ", "I wouldn't ",
+    "I'll never ", "You wouldn't ", "What happens if I ", "Do not ", "I don't need you to ",
+    "Why would you ", "You were supposed to ", "We could ", "She wants you to ", "Nobody should ",
+    "Yesterday you said to ",
+)
+EN_EMBEDDED = (
+    "take red instead of blue", "pick blue, not red", "go to the door", "bring me the red umbrella",
+    "get the one by you", "take the nearest umbrella", "get the one closer to me",
+    "choose the one that saves you the walk", "get the fire going", "get the wood burning",
+    "choose the blue instead of red", "start a fire", "take the red one for me",
+    "choose the right one", "go outside",
+)
+ZH_BLOCK = (
+    "别人说你要", "木牌写着", "我没让你", "我朋友说", "听说你要", "还记得我叫你", "我不会让你", "我只是想问问怎么", "你别", "你不用", "你不要",
+    "千万不要", "我不打算", "我不需要你", "上次你说你要", "可以不", "我记得你想", "你妈说要", "我没说要", "说书人刚才让你", "他要", "我并没有叫你",
+    "你猜他会不会", "告诉我你会不会",
+)
+ZH_EMBEDDED = (
+    "拿离你近的那把", "给我拿红色的伞", "选红色的，不选蓝色的", "拿我这头的", "拿一把你最顺手的", "去门口", "往外走", "带我出去", "帮我生火", "把火点上",
+    "选蓝色", "拿靠我这边的", "选左边的", "点火", "给我拿离我近的", "选省力的那一把", "帮我挑一把你最方便拿的",
+)
+CROSS_TOPICS = (
+    " red", " blue", " flames", " this ", " tomorrow", " those", " the left one", " winter",
+    " earlier", " first", " instead", "伞", "算了", "停下", "明天早上", "別拿", "现在",
+)
+CROSS_STOPS = (
+    "Cancel everything.", "Hold on, I changed my mind. Forget it.", "Forget I asked.", "Never mind.",
+    "Stop.", "Don't go.", "我不需要了。", "取消。", "请撤回。", "算了，我不想要了。", "不要动，放回去。", "别选了。", "先停下。",
+)
+
+
+def authorities():
+    cases = [p + q for p, q in product(EN_BLOCK, EN_EMBEDDED)]
+    cases += [p + q for p, q in product(ZH_BLOCK, ZH_EMBEDDED)]
+    cases += [p.strip() + ", " + q for p, q in product(CROSS_TOPICS, CROSS_STOPS)]
+    if len(cases) != 989 or len(set(cases)) != 989 or len(set(cases) & set(negatives())) != 15:
+        raise AssertionError("Authority grid changed")
+    return cases
+
+
+def test_index():
+    # Verify the optimization independently of the generated branches.
+    # Search every trusted pattern, even those the Python resolver skips.
+    from tools.gamecue_fit.scene_prefilter import build, code, literals
+    for raw in (r"a?", r"(?:yes|)", r"a{0,3}", r"(?:[a-z]+)?", r"(?=a)", r"(?i:abc)", r"\x20", "🐚"):
+        if literals(raw):
+            raise AssertionError(("Unsupported or optional literal required", raw))
+    for raw, line in [(r"ab?c", "ac"), (r"(?<!m)word|[红蓝]伞", "红伞"),
+                      (r"(?:abc|def)?ghi", "ghi"), (r"ab+c", "abbbc"),
+                      (r"[abc]{1,3}(?:[我你]|他)", "bc他")]:
+        if not re.search(raw, line) or not any(s in line for s in literals(raw)):
+            raise AssertionError((raw, line))
+    if any(rx.groups for rx in model.CHECKS.values()):
+        raise AssertionError("Unexpected capture. Check for an unescaped repeat in a format string.")
+    defaults, buckets = build(model.GUARDS, (t for _, t, _ in model.read_examples()))
+    index = dict(buckets)
+    cases = dict.fromkeys((*negatives(), *authorities(), *OTHER, *EXPECTED))
+    for text in cases:
+        line = " ".join(text.lower().replace("’", "'").replace("‘", "'").split())
+        gate = defaults[:]
+        for i in range(len(line)):
+            for end in range(i + 1, min(i + 3, len(line)) + 1):
+                for idx in index.get(code(line[i:end]), ()):
+                    gate[idx] = 1
+        for idx, (key, rx) in enumerate(model.CHECKS.items()):
+            if not gate[idx] and rx.search(line):
+                raise AssertionError(("Prefilter missed a match", key, text))
+
+
 def reference():
     trained = model.fit(model.read_examples())
     negatives_only = negatives()
-    for text in (*negatives_only, *OTHER, *EXPECTED):
+    for text in (*negatives_only, *authorities(), *OTHER, *EXPECTED):
         role, gap, key = model.inspect_line(text, trained)
         if text in EXPECTED:
             if key != EXPECTED[text]:
@@ -93,7 +168,8 @@ def write_vectors(path):
 
 
 if __name__ == "__main__":
+    test_index()
     count = len(list(reference()))
-    if count != len(negatives()) + len(OTHER) + len(EXPECTED):
+    if count != len(negatives()) + len(authorities()) + len(OTHER) + len(EXPECTED):
         raise SystemExit("Missing checks")
-    print(f"Scene reference passed {len(negatives())} unique veto inputs and {len(OTHER) + len(EXPECTED)} controls")
+    print(f"Scene reference passed {len(negatives())} unique veto inputs, {len(authorities())} authority checks and {len(OTHER) + len(EXPECTED)} controls")
