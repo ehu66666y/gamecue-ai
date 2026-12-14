@@ -2,6 +2,8 @@
 
 ## 0.7 · Unity companion quick start
 
+The room is an intentionally small teaching example. Its four fixed slots illustrate a control flow. For another game, supply your own verbs, live objects and permissions through [LiveCommands](https://github.com/ehu66666y/gamecue-ai/blob/v0.7.0/docs/COMMANDS.md) and measure your own workload.
+
 **Start with a new 3D project and an empty scene.** The reference setup uses Unity 2022.3, Windows x64. Pick one install path.
 
 | Package | Installation |
@@ -17,6 +19,8 @@
 The room uses primitive markers. It tests handoff, blocked interactions and a position change at the door. For pathfinding use the Harbor motor on a baked NavMesh. The native bridge and its dependencies are for Windows x64. The model integration has been exercised in Unity's embedded Mono runtime. Editor Play, an exported Unity Player, IL2CPP and physical phones remain unverified.
 
 ## 0.7 · 在 Unity 里试用同伴
+
+这间小屋是刻意简化的教学示例，四个固定槽位用来讲解接入流程。真实项目可通过 [LiveCommands](https://github.com/ehu66666y/gamecue-ai/blob/v0.7.0/docs/COMMANDS.zh-CN.md) 提供自己的动作、动态物体和权限，再按实际负载验收。
 
 建议用 **Unity 2022.3 的空白 3D 工程**。两种安装方式选一种即可。
 

@@ -2,6 +2,10 @@
 
 ## GameCue Studio · 0.7
 
+These deliberately small scenes teach one interaction at a time. Bring your own verbs, visible objects and permission checks to [LiveCommands](https://github.com/ehu66666y/gamecue-ai/blob/v0.7.0/docs/COMMANDS.md). Verify the results on your scenes and devices.
+
+这些场景是刻意简化的教学示例，一次只讲一种交互。通过 [LiveCommands](https://github.com/ehu66666y/gamecue-ai/blob/v0.7.0/docs/COMMANDS.zh-CN.md) 接入自己的动作、局部可见物件和权限，再用真实关卡和设备验收。
+
 Enable the plugin and open **GameCue Studio** at the bottom of the editor. Inspect “Red, wait, switch to blue”, then replay and compare the two paths. The panel runs offline. It cannot confirm game actions. The optional native worker needs a separate model bundle.
 
 启用插件后打开编辑器底部的 **GameCue Studio**。输入“先拿红的，等等，换成蓝的”，检查提议，再重放并对照每一步。面板可离线运行，无法确认游戏里的动作。可选的原生模型复核需要另备模型包。

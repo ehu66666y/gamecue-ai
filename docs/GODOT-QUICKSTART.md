@@ -1,5 +1,7 @@
 # Your first Godot scene / 十分钟接入自己的场景
 
+This small tutorial covers wiring and fallback. Profile your own maps separately. / 这里用极简示例教接线和回退。真实关卡要单独测量。
+
 **Target time** is about ten minutes once a compatible Godot 4.8 build and a fitted kit are available. Model download, training and installing export templates are separate. The scripted path works without a kit.
 
 准备好 Godot 4.8 和本地特化包后，目标是十分钟接通。下载、训练和安装导出模板另计。只想先看到第一句台词，可以不装模型。
