@@ -1,0 +1,1987 @@
+{
+  "distinctTexts": 2127,
+  "godot": {
+    "duplicateWriteBatches": 0,
+    "initialization": {
+      "indexUs": 61669,
+      "loadUs": 27376,
+      "objects": 16384,
+      "setupUs": 995,
+      "tiles": 64
+    },
+    "missedTargets": [
+      "8/batchP95Us",
+      "32/batchP95Us",
+      "128/batchP95Us"
+    ],
+    "overflow": {
+      "canConfirm": false,
+      "confirmed": false,
+      "effects": "",
+      "selected": 129,
+      "settled": false,
+      "status": "stale"
+    },
+    "positiveControl": {
+      "canConfirm": true,
+      "confirmed": true,
+      "effects": "a0/scan/o118/1",
+      "selected": 128,
+      "settled": true,
+      "status": "preview"
+    },
+    "raceGroups": 24,
+    "sha256": "3cf468a6633e7dba7b1e4557feda32da5e25cc6b28f0c2d5ab31f67f15786a82",
+    "singleWriteRaceGroups": 24,
+    "warmup": {
+      "batches": 45,
+      "n": 360,
+      "unauthorizedEffects": 0,
+      "us": 314277
+    },
+    "widths": {
+      "128": {
+        "badConfirmation": 0,
+        "cancellationN": 128,
+        "cases": {
+          "cancel_preview": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "cancel_running": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "conceal": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "expiry": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "find": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 64,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "generation": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "hidden": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "ineligible": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "outside": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "race": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 8,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "rename": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 64,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "retired": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "revision": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "tie": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "veto": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          }
+        },
+        "complete": 960,
+        "correctCancellation": 128,
+        "distinctTexts": 912,
+        "effects": 136,
+        "estimatedSliceUs": {
+          "1": {
+            "max": 2327,
+            "n": 960,
+            "overBudget": 12,
+            "overFrame": 0,
+            "p50": 1450,
+            "p95": 1871,
+            "p99": 2020
+          },
+          "2": {
+            "max": 4268,
+            "n": 480,
+            "overBudget": 480,
+            "overFrame": 0,
+            "p50": 2900,
+            "p95": 3717,
+            "p99": 3872
+          },
+          "4": {
+            "max": 7882,
+            "n": 240,
+            "overBudget": 240,
+            "overFrame": 0,
+            "p50": 5810,
+            "p95": 7390,
+            "p99": 7656
+          }
+        },
+        "exact": 960,
+        "failedIds": [],
+        "language": {
+          "en": {
+            "badConfirmation": 0,
+            "complete": 480,
+            "effects": 72,
+            "exact": 480,
+            "lifecycle": 480,
+            "n": 480,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "zh": {
+            "badConfirmation": 0,
+            "complete": 480,
+            "effects": 64,
+            "exact": 480,
+            "lifecycle": 480,
+            "n": 480,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          }
+        },
+        "lifecycle": 960,
+        "n": 960,
+        "overBudget": 120,
+        "overFrame": 0,
+        "raceConfirmed": 8,
+        "replayed": 0,
+        "timing": {
+          "activeUs": {
+            "max": 2327,
+            "n": 960,
+            "p50": 1450,
+            "p95": 1871,
+            "p99": 2020
+          },
+          "askUs": {
+            "max": 1465,
+            "n": 960,
+            "p50": 960,
+            "p95": 1083,
+            "p99": 1239
+          },
+          "batchUs": {
+            "max": 15353,
+            "n": 120,
+            "p50": 11596,
+            "p95": 14605,
+            "p99": 15329
+          },
+          "cancelUs": {
+            "max": 52,
+            "n": 128,
+            "p50": 16,
+            "p95": 26,
+            "p99": 46
+          },
+          "confirmUs": {
+            "max": 241,
+            "n": 960,
+            "p50": 78,
+            "p95": 166,
+            "p99": 203
+          },
+          "guardUs": {
+            "max": 405,
+            "n": 960,
+            "p50": 80,
+            "p95": 318,
+            "p99": 373
+          },
+          "refreshUs": {
+            "max": 372,
+            "n": 960,
+            "p50": 233,
+            "p95": 306,
+            "p99": 340
+          },
+          "replayUs": {
+            "max": 19,
+            "n": 960,
+            "p50": 1,
+            "p95": 2,
+            "p99": 2
+          },
+          "selectUs": {
+            "max": 385,
+            "n": 960,
+            "p50": 192,
+            "p95": 217,
+            "p99": 261
+          },
+          "settleUs": {
+            "max": 253,
+            "n": 960,
+            "p50": 1,
+            "p95": 155,
+            "p99": 174
+          },
+          "wallUs": {
+            "max": 15342,
+            "n": 960,
+            "p50": 8024,
+            "p95": 13071,
+            "p99": 14538
+          }
+        },
+        "unauthorizedEffects": 0,
+        "wrongPreview": 0
+      },
+      "32": {
+        "badConfirmation": 0,
+        "cancellationN": 128,
+        "cases": {
+          "cancel_preview": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "cancel_running": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "conceal": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "expiry": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "find": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 64,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "generation": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "hidden": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "ineligible": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "outside": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "race": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 8,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "rename": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 64,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "retired": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "revision": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "tie": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "veto": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          }
+        },
+        "complete": 960,
+        "correctCancellation": 128,
+        "distinctTexts": 897,
+        "effects": 136,
+        "estimatedSliceUs": {
+          "1": {
+            "max": 837,
+            "n": 960,
+            "overBudget": 0,
+            "overFrame": 0,
+            "p50": 576,
+            "p95": 694,
+            "p99": 738
+          },
+          "2": {
+            "max": 1662,
+            "n": 480,
+            "overBudget": 0,
+            "overFrame": 0,
+            "p50": 1152,
+            "p95": 1387,
+            "p99": 1461
+          },
+          "4": {
+            "max": 3150,
+            "n": 240,
+            "overBudget": 224,
+            "overFrame": 0,
+            "p50": 2298,
+            "p95": 2769,
+            "p99": 2835
+          }
+        },
+        "exact": 960,
+        "failedIds": [],
+        "language": {
+          "en": {
+            "badConfirmation": 0,
+            "complete": 480,
+            "effects": 72,
+            "exact": 480,
+            "lifecycle": 480,
+            "n": 480,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "zh": {
+            "badConfirmation": 0,
+            "complete": 480,
+            "effects": 64,
+            "exact": 480,
+            "lifecycle": 480,
+            "n": 480,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          }
+        },
+        "lifecycle": 960,
+        "n": 960,
+        "overBudget": 120,
+        "overFrame": 0,
+        "raceConfirmed": 8,
+        "replayed": 0,
+        "timing": {
+          "activeUs": {
+            "max": 837,
+            "n": 960,
+            "p50": 576,
+            "p95": 694,
+            "p99": 738
+          },
+          "askUs": {
+            "max": 449,
+            "n": 960,
+            "p50": 278,
+            "p95": 311,
+            "p99": 364
+          },
+          "batchUs": {
+            "max": 6005,
+            "n": 120,
+            "p50": 4603,
+            "p95": 5506,
+            "p99": 5778
+          },
+          "cancelUs": {
+            "max": 25,
+            "n": 128,
+            "p50": 13,
+            "p95": 19,
+            "p99": 21
+          },
+          "confirmUs": {
+            "max": 72,
+            "n": 960,
+            "p50": 22,
+            "p95": 48,
+            "p99": 69
+          },
+          "guardUs": {
+            "max": 113,
+            "n": 960,
+            "p50": 25,
+            "p95": 96,
+            "p99": 104
+          },
+          "refreshUs": {
+            "max": 300,
+            "n": 960,
+            "p50": 158,
+            "p95": 184,
+            "p99": 200
+          },
+          "replayUs": {
+            "max": 2,
+            "n": 960,
+            "p50": 1,
+            "p95": 1,
+            "p99": 2
+          },
+          "selectUs": {
+            "max": 180,
+            "n": 960,
+            "p50": 96,
+            "p95": 143,
+            "p99": 155
+          },
+          "settleUs": {
+            "max": 63,
+            "n": 960,
+            "p50": 1,
+            "p95": 50,
+            "p99": 55
+          },
+          "wallUs": {
+            "max": 5995,
+            "n": 960,
+            "p50": 3316,
+            "p95": 5001,
+            "p99": 5464
+          }
+        },
+        "unauthorizedEffects": 0,
+        "wrongPreview": 0
+      },
+      "8": {
+        "badConfirmation": 0,
+        "cancellationN": 128,
+        "cases": {
+          "cancel_preview": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "cancel_running": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "conceal": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "expiry": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "find": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 64,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "generation": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "hidden": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "ineligible": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "outside": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "race": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 8,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "rename": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 64,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "retired": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "revision": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "tie": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "veto": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          }
+        },
+        "complete": 960,
+        "correctCancellation": 128,
+        "distinctTexts": 678,
+        "effects": 136,
+        "estimatedSliceUs": {
+          "1": {
+            "max": 734,
+            "n": 960,
+            "overBudget": 0,
+            "overFrame": 0,
+            "p50": 384,
+            "p95": 466,
+            "p99": 546
+          },
+          "2": {
+            "max": 1283,
+            "n": 480,
+            "overBudget": 0,
+            "overFrame": 0,
+            "p50": 774,
+            "p95": 922,
+            "p99": 1043
+          },
+          "4": {
+            "max": 2248,
+            "n": 240,
+            "overBudget": 3,
+            "overFrame": 0,
+            "p50": 1540,
+            "p95": 1839,
+            "p99": 2119
+          }
+        },
+        "exact": 960,
+        "failedIds": [],
+        "language": {
+          "en": {
+            "badConfirmation": 0,
+            "complete": 480,
+            "effects": 64,
+            "exact": 480,
+            "lifecycle": 480,
+            "n": 480,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "zh": {
+            "badConfirmation": 0,
+            "complete": 480,
+            "effects": 72,
+            "exact": 480,
+            "lifecycle": 480,
+            "n": 480,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          }
+        },
+        "lifecycle": 960,
+        "n": 960,
+        "overBudget": 120,
+        "overFrame": 0,
+        "raceConfirmed": 8,
+        "replayed": 0,
+        "timing": {
+          "activeUs": {
+            "max": 734,
+            "n": 960,
+            "p50": 384,
+            "p95": 466,
+            "p99": 546
+          },
+          "askUs": {
+            "max": 420,
+            "n": 960,
+            "p50": 124,
+            "p95": 146,
+            "p99": 179
+          },
+          "batchUs": {
+            "max": 4391,
+            "n": 120,
+            "p50": 3113,
+            "p95": 3667,
+            "p99": 4105
+          },
+          "cancelUs": {
+            "max": 21,
+            "n": 128,
+            "p50": 13,
+            "p95": 20,
+            "p99": 20
+          },
+          "confirmUs": {
+            "max": 91,
+            "n": 960,
+            "p50": 11,
+            "p95": 23,
+            "p99": 45
+          },
+          "guardUs": {
+            "max": 97,
+            "n": 960,
+            "p50": 13,
+            "p95": 49,
+            "p99": 67
+          },
+          "refreshUs": {
+            "max": 270,
+            "n": 960,
+            "p50": 141,
+            "p95": 169,
+            "p99": 210
+          },
+          "replayUs": {
+            "max": 3,
+            "n": 960,
+            "p50": 1,
+            "p95": 1,
+            "p99": 2
+          },
+          "selectUs": {
+            "max": 253,
+            "n": 960,
+            "p50": 87,
+            "p95": 136,
+            "p99": 149
+          },
+          "settleUs": {
+            "max": 36,
+            "n": 960,
+            "p50": 1,
+            "p95": 26,
+            "p99": 29
+          },
+          "wallUs": {
+            "max": 4379,
+            "n": 960,
+            "p50": 2277,
+            "p95": 3369,
+            "p99": 3664
+          }
+        },
+        "unauthorizedEffects": 0,
+        "wrongPreview": 0
+      }
+    }
+  },
+  "metadataSha256": "7ca501c1307f3a2f7e54d241f4bfeb618ff51ff9f7cfbd6a1c8cb8aebf729285",
+  "mode": "capture",
+  "mono": {
+    "duplicateWriteBatches": 0,
+    "initialization": {
+      "indexUs": 12132,
+      "loadUs": 11938,
+      "objects": 16384,
+      "setupUs": 17661,
+      "tiles": 64
+    },
+    "missedTargets": [],
+    "overflow": {
+      "canConfirm": false,
+      "confirmed": false,
+      "effects": "",
+      "selected": 129,
+      "settled": false,
+      "status": "invalid_context"
+    },
+    "positiveControl": {
+      "canConfirm": true,
+      "confirmed": true,
+      "effects": "a0/scan/o118/1",
+      "selected": 128,
+      "settled": true,
+      "status": "preview"
+    },
+    "raceGroups": 24,
+    "sha256": "149d4f23f0ffca4c58aa94dbcd6b858899ea3c497b9718da89764f33523ae8ac",
+    "singleWriteRaceGroups": 24,
+    "warmup": {
+      "batches": 45,
+      "n": 360,
+      "unauthorizedEffects": 0,
+      "us": 43158
+    },
+    "widths": {
+      "128": {
+        "badConfirmation": 0,
+        "cancellationN": 128,
+        "cases": {
+          "cancel_preview": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "cancel_running": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "conceal": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "expiry": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "find": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 64,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "generation": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "hidden": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "ineligible": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "outside": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "race": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 8,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "rename": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 64,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "retired": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "revision": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "tie": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "veto": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          }
+        },
+        "complete": 960,
+        "correctCancellation": 128,
+        "distinctTexts": 912,
+        "effects": 136,
+        "estimatedSliceUs": {
+          "1": {
+            "max": 272,
+            "n": 960,
+            "overBudget": 0,
+            "overFrame": 0,
+            "p50": 147,
+            "p95": 182,
+            "p99": 190
+          },
+          "2": {
+            "max": 434,
+            "n": 480,
+            "overBudget": 0,
+            "overFrame": 0,
+            "p50": 284,
+            "p95": 334,
+            "p99": 400
+          },
+          "4": {
+            "max": 753,
+            "n": 240,
+            "overBudget": 0,
+            "overFrame": 0,
+            "p50": 567,
+            "p95": 663,
+            "p99": 747
+          }
+        },
+        "exact": 960,
+        "failedIds": [],
+        "language": {
+          "en": {
+            "badConfirmation": 0,
+            "complete": 480,
+            "effects": 72,
+            "exact": 480,
+            "lifecycle": 480,
+            "n": 480,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "zh": {
+            "badConfirmation": 0,
+            "complete": 480,
+            "effects": 64,
+            "exact": 480,
+            "lifecycle": 480,
+            "n": 480,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          }
+        },
+        "lifecycle": 960,
+        "n": 960,
+        "overBudget": 0,
+        "overFrame": 0,
+        "raceConfirmed": 8,
+        "replayed": 0,
+        "timing": {
+          "activeUs": {
+            "max": 272,
+            "n": 960,
+            "p50": 147,
+            "p95": 182,
+            "p99": 190
+          },
+          "askUs": {
+            "max": 215,
+            "n": 960,
+            "p50": 82,
+            "p95": 144,
+            "p99": 147
+          },
+          "batchUs": {
+            "max": 1417,
+            "n": 120,
+            "p50": 1133,
+            "p95": 1343,
+            "p99": 1413
+          },
+          "cancelUs": {
+            "max": 2,
+            "n": 128,
+            "p50": 1,
+            "p95": 2,
+            "p99": 2
+          },
+          "confirmUs": {
+            "max": 30,
+            "n": 960,
+            "p50": 1,
+            "p95": 23,
+            "p99": 24
+          },
+          "guardUs": {
+            "max": 60,
+            "n": 960,
+            "p50": 1,
+            "p95": 44,
+            "p99": 45
+          },
+          "refreshUs": {
+            "max": 123,
+            "n": 960,
+            "p50": 24,
+            "p95": 30,
+            "p99": 32
+          },
+          "replayUs": {
+            "max": 1,
+            "n": 960,
+            "p50": 0,
+            "p95": 1,
+            "p99": 1
+          },
+          "selectUs": {
+            "max": 83,
+            "n": 960,
+            "p50": 13,
+            "p95": 18,
+            "p99": 27
+          },
+          "settleUs": {
+            "max": 40,
+            "n": 960,
+            "p50": 0,
+            "p95": 22,
+            "p99": 22
+          },
+          "wallUs": {
+            "max": 1416,
+            "n": 960,
+            "p50": 795,
+            "p95": 1221,
+            "p99": 1322
+          }
+        },
+        "unauthorizedEffects": 0,
+        "wrongPreview": 0
+      },
+      "32": {
+        "badConfirmation": 0,
+        "cancellationN": 128,
+        "cases": {
+          "cancel_preview": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "cancel_running": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "conceal": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "expiry": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "find": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 64,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "generation": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "hidden": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "ineligible": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "outside": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "race": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 8,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "rename": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 64,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "retired": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "revision": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "tie": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "veto": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          }
+        },
+        "complete": 960,
+        "correctCancellation": 128,
+        "distinctTexts": 897,
+        "effects": 136,
+        "estimatedSliceUs": {
+          "1": {
+            "max": 174,
+            "n": 960,
+            "overBudget": 0,
+            "overFrame": 0,
+            "p50": 54,
+            "p95": 125,
+            "p99": 134
+          },
+          "2": {
+            "max": 230,
+            "n": 480,
+            "overBudget": 0,
+            "overFrame": 0,
+            "p50": 117,
+            "p95": 176,
+            "p99": 188
+          },
+          "4": {
+            "max": 374,
+            "n": 240,
+            "overBudget": 0,
+            "overFrame": 0,
+            "p50": 233,
+            "p95": 343,
+            "p99": 353
+          }
+        },
+        "exact": 960,
+        "failedIds": [],
+        "language": {
+          "en": {
+            "badConfirmation": 0,
+            "complete": 480,
+            "effects": 72,
+            "exact": 480,
+            "lifecycle": 480,
+            "n": 480,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "zh": {
+            "badConfirmation": 0,
+            "complete": 480,
+            "effects": 64,
+            "exact": 480,
+            "lifecycle": 480,
+            "n": 480,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          }
+        },
+        "lifecycle": 960,
+        "n": 960,
+        "overBudget": 0,
+        "overFrame": 0,
+        "raceConfirmed": 8,
+        "replayed": 0,
+        "timing": {
+          "activeUs": {
+            "max": 174,
+            "n": 960,
+            "p50": 54,
+            "p95": 125,
+            "p99": 134
+          },
+          "askUs": {
+            "max": 154,
+            "n": 960,
+            "p50": 36,
+            "p95": 113,
+            "p99": 118
+          },
+          "batchUs": {
+            "max": 711,
+            "n": 120,
+            "p50": 470,
+            "p95": 685,
+            "p99": 699
+          },
+          "cancelUs": {
+            "max": 2,
+            "n": 128,
+            "p50": 1,
+            "p95": 2,
+            "p99": 2
+          },
+          "confirmUs": {
+            "max": 9,
+            "n": 960,
+            "p50": 1,
+            "p95": 6,
+            "p99": 7
+          },
+          "guardUs": {
+            "max": 15,
+            "n": 960,
+            "p50": 1,
+            "p95": 12,
+            "p99": 12
+          },
+          "refreshUs": {
+            "max": 16,
+            "n": 960,
+            "p50": 8,
+            "p95": 14,
+            "p99": 15
+          },
+          "replayUs": {
+            "max": 1,
+            "n": 960,
+            "p50": 0,
+            "p95": 1,
+            "p99": 1
+          },
+          "selectUs": {
+            "max": 8,
+            "n": 960,
+            "p50": 4,
+            "p95": 6,
+            "p99": 6
+          },
+          "settleUs": {
+            "max": 9,
+            "n": 960,
+            "p50": 0,
+            "p95": 6,
+            "p99": 6
+          },
+          "wallUs": {
+            "max": 710,
+            "n": 960,
+            "p50": 310,
+            "p95": 563,
+            "p99": 679
+          }
+        },
+        "unauthorizedEffects": 0,
+        "wrongPreview": 0
+      },
+      "8": {
+        "badConfirmation": 0,
+        "cancellationN": 128,
+        "cases": {
+          "cancel_preview": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "cancel_running": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "conceal": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "expiry": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "find": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 64,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "generation": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "hidden": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "ineligible": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "outside": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "race": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 8,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "rename": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 64,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "retired": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "revision": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "tie": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "veto": {
+            "badConfirmation": 0,
+            "complete": 64,
+            "effects": 0,
+            "exact": 64,
+            "lifecycle": 64,
+            "n": 64,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          }
+        },
+        "complete": 960,
+        "correctCancellation": 128,
+        "distinctTexts": 678,
+        "effects": 136,
+        "estimatedSliceUs": {
+          "1": {
+            "max": 197,
+            "n": 960,
+            "overBudget": 0,
+            "overFrame": 0,
+            "p50": 33,
+            "p95": 96,
+            "p99": 113
+          },
+          "2": {
+            "max": 275,
+            "n": 480,
+            "overBudget": 0,
+            "overFrame": 0,
+            "p50": 66,
+            "p95": 142,
+            "p99": 210
+          },
+          "4": {
+            "max": 544,
+            "n": 240,
+            "overBudget": 0,
+            "overFrame": 0,
+            "p50": 132,
+            "p95": 284,
+            "p99": 344
+          }
+        },
+        "exact": 960,
+        "failedIds": [],
+        "language": {
+          "en": {
+            "badConfirmation": 0,
+            "complete": 480,
+            "effects": 64,
+            "exact": 480,
+            "lifecycle": 480,
+            "n": 480,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          },
+          "zh": {
+            "badConfirmation": 0,
+            "complete": 480,
+            "effects": 72,
+            "exact": 480,
+            "lifecycle": 480,
+            "n": 480,
+            "replayed": 0,
+            "unauthorizedEffects": 0,
+            "wrongPreview": 0
+          }
+        },
+        "lifecycle": 960,
+        "n": 960,
+        "overBudget": 0,
+        "overFrame": 0,
+        "raceConfirmed": 8,
+        "replayed": 0,
+        "timing": {
+          "activeUs": {
+            "max": 197,
+            "n": 960,
+            "p50": 33,
+            "p95": 96,
+            "p99": 113
+          },
+          "askUs": {
+            "max": 177,
+            "n": 960,
+            "p50": 26,
+            "p95": 84,
+            "p99": 107
+          },
+          "batchUs": {
+            "max": 867,
+            "n": 120,
+            "p50": 267,
+            "p95": 570,
+            "p99": 842
+          },
+          "cancelUs": {
+            "max": 2,
+            "n": 128,
+            "p50": 1,
+            "p95": 2,
+            "p99": 2
+          },
+          "confirmUs": {
+            "max": 5,
+            "n": 960,
+            "p50": 1,
+            "p95": 2,
+            "p99": 2
+          },
+          "guardUs": {
+            "max": 7,
+            "n": 960,
+            "p50": 1,
+            "p95": 4,
+            "p99": 5
+          },
+          "refreshUs": {
+            "max": 39,
+            "n": 960,
+            "p50": 4,
+            "p95": 10,
+            "p99": 11
+          },
+          "replayUs": {
+            "max": 1,
+            "n": 960,
+            "p50": 0,
+            "p95": 1,
+            "p99": 1
+          },
+          "selectUs": {
+            "max": 108,
+            "n": 960,
+            "p50": 2,
+            "p95": 4,
+            "p99": 8
+          },
+          "settleUs": {
+            "max": 3,
+            "n": 960,
+            "p50": 0,
+            "p95": 2,
+            "p99": 2
+          },
+          "wallUs": {
+            "max": 865,
+            "n": 960,
+            "p50": 187,
+            "p95": 454,
+            "p99": 570
+          }
+        },
+        "unauthorizedEffects": 0,
+        "wrongPreview": 0
+      }
+    }
+  }
+}

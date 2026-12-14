@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 876" width="1240" height="876" role="img" aria-labelledby="title desc">
+<title id="title">Eight actors on one game thread  ·  同一游戏线程上的八个角色</title>
+<desc id="desc">Synthetic CPU timings in milliseconds. Bars show the measured eight-actor P95. The shaded columns model smaller groups without timing a new schedule.</desc>
+<rect width="1240" height="876" fill="#faf9f3"/>
+<g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="40" y="48" fill="#143b3a" font-size="31" font-weight="650" text-anchor="start">Eight actors on one game thread  ·  同一游戏线程上的八个角色</text>
+<text x="1198" y="45" fill="#047160" font-size="17" font-weight="650" text-anchor="end">GAMECUE AI   /   0.7</text>
+<text x="42" y="80" fill="#455e60" font-size="17" font-weight="400" text-anchor="start">16,384 objects / 物件     64 actors / 角色     120 batches per host and width / 每端每档批次     ms / 毫秒</text>
+<line x1="40" y1="101" x2="1200" y2="101" stroke="#143b3a" stroke-dasharray="none"/>
+<text x="42" y="135" fill="#143b3a" font-size="22" font-weight="650" text-anchor="start">Measured batches   八人批次实测</text>
+<text x="1198" y="133" fill="#455e60" font-size="15" font-weight="400" text-anchor="end">2 ms script budget   脚本预算       16.667 ms frame reference   整帧参照</text>
+<text x="42" y="173" fill="#455e60" font-size="14" font-weight="650" text-anchor="start">Runtime 宿主</text>
+<text x="203" y="173" fill="#455e60" font-size="14" font-weight="650" text-anchor="end">Items 候选</text>
+<text x="332" y="173" fill="#455e60" font-size="14" font-weight="650" text-anchor="end">Passed 通过</text>
+<text x="443" y="173" fill="#455e60" font-size="14" font-weight="650" text-anchor="end">Unsafe 误执行</text>
+<text x="533" y="173" fill="#455e60" font-size="14" font-weight="650" text-anchor="end">P50</text>
+<text x="620" y="173" fill="#455e60" font-size="14" font-weight="650" text-anchor="end">P95</text>
+<text x="708" y="173" fill="#455e60" font-size="14" font-weight="650" text-anchor="end">P99</text>
+<text x="1093" y="173" fill="#455e60" font-size="14" font-weight="650" text-anchor="end">&gt; 2 ms</text>
+<text x="1195" y="173" fill="#455e60" font-size="14" font-weight="650" text-anchor="end">&gt; 16.667</text>
+<text x="739" y="173" fill="#455e60" font-size="14" font-weight="650" text-anchor="start">P95   0 – 20 ms</text>
+<text x="42" y="205" fill="#143b3a" font-size="16" font-weight="650" text-anchor="start">Godot 4.8</text>
+<text x="203" y="205" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">8</text>
+<text x="332" y="205" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">960/960</text>
+<text x="443" y="205" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0</text>
+<text x="533" y="205" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">3.113</text>
+<text x="620" y="205" fill="#143b3a" font-size="17" font-weight="650" text-anchor="end">3.667</text>
+<text x="708" y="205" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">4.105</text>
+<text x="1093" y="205" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">120</text>
+<text x="1195" y="205" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0</text>
+<rect x="739" y="192" width="266" height="13" fill="#e4e9e1"/>
+<rect x="739" y="192" width="48.77" height="13" fill="#047160"/>
+<text x="42" y="241" fill="#143b3a" font-size="16" font-weight="400" text-anchor="start">Godot 4.8</text>
+<text x="203" y="241" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">32</text>
+<text x="332" y="241" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">960/960</text>
+<text x="443" y="241" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0</text>
+<text x="533" y="241" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">4.603</text>
+<text x="620" y="241" fill="#143b3a" font-size="17" font-weight="650" text-anchor="end">5.506</text>
+<text x="708" y="241" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">5.778</text>
+<text x="1093" y="241" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">120</text>
+<text x="1195" y="241" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0</text>
+<rect x="739" y="228" width="266" height="13" fill="#e4e9e1"/>
+<rect x="739" y="228" width="73.23" height="13" fill="#047160"/>
+<text x="42" y="277" fill="#143b3a" font-size="16" font-weight="400" text-anchor="start">Godot 4.8</text>
+<text x="203" y="277" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">128</text>
+<text x="332" y="277" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">960/960</text>
+<text x="443" y="277" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0</text>
+<text x="533" y="277" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">11.596</text>
+<text x="620" y="277" fill="#143b3a" font-size="17" font-weight="650" text-anchor="end">14.605</text>
+<text x="708" y="277" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">15.329</text>
+<text x="1093" y="277" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">120</text>
+<text x="1195" y="277" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0</text>
+<rect x="739" y="264" width="266" height="13" fill="#e4e9e1"/>
+<rect x="739" y="264" width="194.25" height="13" fill="#047160"/>
+<line x1="40" y1="289" x2="1200" y2="289" stroke="#bccbc3" stroke-dasharray="none"/>
+<text x="42" y="313" fill="#143b3a" font-size="16" font-weight="650" text-anchor="start">Unity Mono</text>
+<text x="203" y="313" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">8</text>
+<text x="332" y="313" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">960/960</text>
+<text x="443" y="313" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0</text>
+<text x="533" y="313" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0.267</text>
+<text x="620" y="313" fill="#143b3a" font-size="17" font-weight="650" text-anchor="end">0.570</text>
+<text x="708" y="313" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0.842</text>
+<text x="1093" y="313" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0</text>
+<text x="1195" y="313" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0</text>
+<rect x="739" y="300" width="266" height="13" fill="#e4e9e1"/>
+<rect x="739" y="300" width="7.58" height="13" fill="#42648b"/>
+<text x="42" y="349" fill="#143b3a" font-size="16" font-weight="400" text-anchor="start">Unity Mono</text>
+<text x="203" y="349" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">32</text>
+<text x="332" y="349" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">960/960</text>
+<text x="443" y="349" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0</text>
+<text x="533" y="349" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0.470</text>
+<text x="620" y="349" fill="#143b3a" font-size="17" font-weight="650" text-anchor="end">0.685</text>
+<text x="708" y="349" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0.699</text>
+<text x="1093" y="349" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0</text>
+<text x="1195" y="349" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0</text>
+<rect x="739" y="336" width="266" height="13" fill="#e4e9e1"/>
+<rect x="739" y="336" width="9.11" height="13" fill="#42648b"/>
+<text x="42" y="385" fill="#143b3a" font-size="16" font-weight="400" text-anchor="start">Unity Mono</text>
+<text x="203" y="385" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">128</text>
+<text x="332" y="385" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">960/960</text>
+<text x="443" y="385" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0</text>
+<text x="533" y="385" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">1.133</text>
+<text x="620" y="385" fill="#143b3a" font-size="17" font-weight="650" text-anchor="end">1.343</text>
+<text x="708" y="385" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">1.413</text>
+<text x="1093" y="385" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0</text>
+<text x="1195" y="385" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0</text>
+<rect x="739" y="372" width="266" height="13" fill="#e4e9e1"/>
+<rect x="739" y="372" width="17.86" height="13" fill="#42648b"/>
+<line x1="765.6" y1="181" x2="765.6" y2="398" stroke="#9e4525" stroke-dasharray="none"/>
+<line x1="960.67" y1="181" x2="960.67" y2="398" stroke="#143b3a" stroke-dasharray="4 3"/>
+<text x="42" y="426" fill="#455e60" font-size="15" font-weight="400" text-anchor="start">Passed includes interpretation and effects. The two right columns count slow batches.   通过数同时要求判断和执行正确，右两列为超时长的批次数。</text>
+<line x1="40" y1="446" x2="1200" y2="446" stroke="#143b3a" stroke-dasharray="none"/>
+<rect x="810" y="458" width="398" height="307" fill="#eee9dc"/>
+<text x="42" y="486" fill="#143b3a" font-size="21" font-weight="650" text-anchor="start">Measured per request   单次实测 P95</text>
+<text x="831" y="486" fill="#9e4525" font-size="20" font-weight="650" text-anchor="start">Estimated CPU work   估算 P95</text>
+<text x="42" y="523" fill="#455e60" font-size="14" font-weight="650" text-anchor="start">Runtime 宿主</text>
+<text x="203" y="523" fill="#455e60" font-size="14" font-weight="650" text-anchor="end">Items 候选</text>
+<text x="310" y="523" fill="#455e60" font-size="14" font-weight="650" text-anchor="end">Select 选取</text>
+<text x="414" y="523" fill="#455e60" font-size="14" font-weight="650" text-anchor="end">Ask 命令</text>
+<text x="536" y="523" fill="#455e60" font-size="14" font-weight="650" text-anchor="end">Refresh 重取</text>
+<text x="652" y="523" fill="#455e60" font-size="14" font-weight="650" text-anchor="end">Guard 校验</text>
+<text x="779" y="523" fill="#455e60" font-size="14" font-weight="650" text-anchor="end">Cancel 撤销</text>
+<text x="919" y="523" fill="#455e60" font-size="14" font-weight="650" text-anchor="end">1 actor 一人</text>
+<text x="1055" y="523" fill="#455e60" font-size="14" font-weight="650" text-anchor="end">2 actors 两人</text>
+<text x="1195" y="523" fill="#455e60" font-size="14" font-weight="650" text-anchor="end">4 actors 四人</text>
+<text x="42" y="555" fill="#143b3a" font-size="16" font-weight="650" text-anchor="start">Godot 4.8</text>
+<text x="203" y="555" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">8</text>
+<text x="310" y="555" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0.136</text>
+<text x="414" y="555" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0.146</text>
+<text x="536" y="555" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0.169</text>
+<text x="652" y="555" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0.049</text>
+<text x="779" y="555" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0.020</text>
+<text x="919" y="555" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0.466</text>
+<text x="1055" y="555" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0.922</text>
+<text x="1195" y="555" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">1.839</text>
+<text x="42" y="591" fill="#143b3a" font-size="16" font-weight="400" text-anchor="start">Godot 4.8</text>
+<text x="203" y="591" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">32</text>
+<text x="310" y="591" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0.143</text>
+<text x="414" y="591" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0.311</text>
+<text x="536" y="591" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0.184</text>
+<text x="652" y="591" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0.096</text>
+<text x="779" y="591" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0.019</text>
+<text x="919" y="591" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0.694</text>
+<text x="1055" y="591" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">1.387</text>
+<text x="1195" y="591" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">2.769</text>
+<text x="42" y="627" fill="#143b3a" font-size="16" font-weight="400" text-anchor="start">Godot 4.8</text>
+<text x="203" y="627" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">128</text>
+<text x="310" y="627" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0.217</text>
+<text x="414" y="627" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">1.083</text>
+<text x="536" y="627" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0.306</text>
+<text x="652" y="627" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0.318</text>
+<text x="779" y="627" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0.026</text>
+<text x="919" y="627" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">1.871</text>
+<text x="1055" y="627" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">3.717</text>
+<text x="1195" y="627" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">7.390</text>
+<line x1="40" y1="639" x2="1200" y2="639" stroke="#bccbc3" stroke-dasharray="none"/>
+<text x="42" y="663" fill="#143b3a" font-size="16" font-weight="650" text-anchor="start">Unity Mono</text>
+<text x="203" y="663" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">8</text>
+<text x="310" y="663" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0.004</text>
+<text x="414" y="663" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0.084</text>
+<text x="536" y="663" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0.010</text>
+<text x="652" y="663" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0.004</text>
+<text x="779" y="663" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0.002</text>
+<text x="919" y="663" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0.096</text>
+<text x="1055" y="663" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0.142</text>
+<text x="1195" y="663" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0.284</text>
+<text x="42" y="699" fill="#143b3a" font-size="16" font-weight="400" text-anchor="start">Unity Mono</text>
+<text x="203" y="699" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">32</text>
+<text x="310" y="699" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0.006</text>
+<text x="414" y="699" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0.113</text>
+<text x="536" y="699" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0.014</text>
+<text x="652" y="699" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0.012</text>
+<text x="779" y="699" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0.002</text>
+<text x="919" y="699" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0.125</text>
+<text x="1055" y="699" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0.176</text>
+<text x="1195" y="699" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0.343</text>
+<text x="42" y="735" fill="#143b3a" font-size="16" font-weight="400" text-anchor="start">Unity Mono</text>
+<text x="203" y="735" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">128</text>
+<text x="310" y="735" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0.018</text>
+<text x="414" y="735" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0.144</text>
+<text x="536" y="735" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0.030</text>
+<text x="652" y="735" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0.044</text>
+<text x="779" y="735" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0.002</text>
+<text x="919" y="735" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0.182</text>
+<text x="1055" y="735" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0.334</text>
+<text x="1195" y="735" fill="#143b3a" font-size="17" font-weight="400" text-anchor="end">0.663</text>
+<line x1="40" y1="774" x2="1200" y2="774" stroke="#143b3a" stroke-dasharray="none"/>
+<text x="42" y="808" fill="#455e60" font-size="15" font-weight="400" text-anchor="start">Refresh includes two new views. Guard covers confirmation, settlement and replay.   重取含两次现场刷新，校验含确认、结算与重复结算。</text>
+<text x="42" y="840" fill="#455e60" font-size="15" font-weight="400" text-anchor="start">Estimates sum timed stages before taking P95. No rendering or player study.   估算先按人数汇总阶段耗时，再取分位数。未测渲染或真人玩家。</text>
+</g>
+</svg>
