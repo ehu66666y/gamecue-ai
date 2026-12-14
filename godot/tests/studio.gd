@@ -154,7 +154,15 @@ func _run() -> void:
 	_check(panel.stages.get_selected().get_metadata(0) == 0, "previous stage")
 	await _click("Replay")
 	_check(panel.comparison.cache_hit and not panel.original.cache_hit, "cold vs warm")
-	_check(panel.stages.get_root().get_child_count() == 3, "cache and parse rows kept")
+	var names := []
+	for stage in panel.stages.get_root().get_children():
+		names.append(stage.get_text(0).trim_prefix("Δ  "))
+	var expected := ["context", "parse", "cache", "context_check"]
+	if FileAccess.file_exists("res://data/turn_model.json"):
+		expected.append("speech")
+	names.sort()
+	expected.sort()
+	_check(names == expected, "cache, parse and context stages "+str(names))
 	await _click("ResetCache")
 	await _click("Replay")
 	_check(not panel.comparison.cache_hit, "reset")

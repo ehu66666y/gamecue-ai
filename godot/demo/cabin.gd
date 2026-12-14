@@ -20,7 +20,7 @@ var client: Node
 var ready_room := false
 var previous_threshold := 0.72
 var camp := preload("res://demo/delivery.gd").new()
-var turns := preload("res://demo/adaptive_session.gd").new()
+var turns := preload("res://demo/refined_session.gd").new()
 var menu: MenuButton
 var behavior := preload("res://addons/gamecue_ai/behavior_heads.gd").new()
 var use_hints := false

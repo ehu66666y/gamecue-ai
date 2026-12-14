@@ -1,0 +1,205 @@
+[colour red]
+Red, Mei. Matches my boots
+Can I snag the red umbrella on my way out?
+I'm feeling red today, could I borrow that one?
+A red one'd be perfect for this weather, yes please
+Yo can you slide me that red one
+Let me try the umbrella with the red fabric
+Mei I'll use red if it's going spare
+Pretty sure I want the red umbrella yeah
+
+[colour blue]
+I'd be happy with blue tbh
+Could you run the blue umbrella over here?
+Blue one looks decent, I'll grab that
+I'll take the blue canopy please and thanks
+Can I borrow that blue one for a couple mins
+If nobody's using the blue umbrella I'll borrow it
+Mind letting me use blue till I get back?
+The blue one, yeah that one, send it over
+
+[redirect exit]
+Run on over to the front door, will ya?
+Go hang out by the exit a minute Mei
+
+[redirect wood]
+Mei could you get some logs burning in that stove?
+Light us a fire to dry off by, would you?
+
+[repair red]
+Could I take blue actually hold on let's have red
+Blue. My bad wrong button can I switch to red
+I'm torn but blue I guess... nah I'm taking red
+I meant to type red instead of blue, get red
+Go for the blue umbrella, wait I just saw the red one, that instead
+I've got blue selected by accident. Put me down for red
+
+[repair blue]
+I was set on red then I saw blue, I'll take blue
+Yeah red thanks, wait can we do blue after all
+Red pls. Sorry autocorrect. Blue pls
+Hang on I asked for red earlier, swap me over to blue
+Pass the red, uh, strike that. Can I get the blue?
+Red will work... actually the blue one might go better so blue it is
+
+[exclude red]
+The blue goes to my friend, pass me the red umbrella
+Please get red, you can leave blue right where it is
+Don't need blue at all. Red would be lovely
+Red for my trip, leave the blue here for later
+
+[exclude blue]
+Let someone else use red, little blue one for me
+Blue's going with me, no need to get the red one
+Don't pass me red again, please get blue this time
+I'd go for blue and leave the red one alone
+
+[space player]
+Which one's closer to where I'm at? Lemme have that
+Closest to my character please, my feet hurt
+Bring the one on my end over here a sec
+I mean the umbrella that's barely a step from me
+Take a few more steps, I want the one further from you
+Can you lend me whichever one is the longest walk from you?
+Mei grab the one that's farther from your side of the room
+The more distant umbrella from your position is my pick
+As I'm looking at the screen I'll have the left one
+Of those two grab whichever sits further left
+
+[space mei]
+I'm good with whichever you're standing closest to
+I mean the one right by you, could you pass that?
+Take the shorter walk from your spot and grab that one
+Please fetch the one on Mei's side of the room
+From where I'm standing I want the furthest of the two
+Grab the umbrella that's more of a walk for me
+Mei the one farther out from my end, if that's ok
+I'm asking for the one furthest away from my character
+There's two on screen, I pick the one to the right
+Rightmost umbrella gets my vote, pass it along
+
+[switch exit]
+No rush on the umbrella. Go have a peek at the door
+Think I heard a knock, head on over to the entrance please
+Can we shelve that and have you walk up to the door instead?
+Don't worry about choosing for me. I'd like you by the exit
+Leave the blue one for later and go meet me at the front door
+While I make up my mind can you pop over to the exit?
+I might need you elsewhere, go stand at the entrance
+Let's hold that request, walk on over to the door Mei
+The red umbrella can stay there. Head for the exit for now
+Someone's outside I think, could you go to the doorway?
+
+[switch wood]
+Let's worry about the umbrellas later, how about you get the fireplace going?
+I'm still thinking, why don't you go light the stove
+Hang on I can't feel my hands. Start a fire please
+Could we put that on pause and get you to light the logs?
+I won't be heading out yet, please fire up the stove
+Don't grab the blue umbrella just yet. Get a fire started in here
+I'll pick once I'm warm. Can you light the hearth for us?
+Change of plans Mei, light the stove before anything else
+Instead of fetching that red one, could you start the fire?
+My coat's soaked through, please get some firewood burning
+
+[stop cancel]
+Yep actually let's call this off
+I dunno, just cancel the request
+Hands off for now Mei, stop
+No I'm not taking either one thanks
+Don't fetch an umbrella on my account
+Hang on don't do a thing
+I'd like to take back my last request
+Stop stop I'm good thanks
+Let's skip borrowing one altogether
+Can you undo what I just asked
+Nvm, no umbrella
+Stay right there for now Mei
+Disregard that, cancel please
+Let's quit the whole umbrella business
+I won't need you to get anything
+Nope please stop doing that
+Hang tight, don't pick one up
+Leave those umbrellas be thanks very much
+It's fine don't go anywhere
+Forget it, I'm happy without either
+
+[refuse cancel]
+Lol I fat fingered that, don't actually fetch it
+Rain just let up, I won't need an umbrella
+Nah my coat's waterproof, skip both
+I've got no space in my bag so cancel it
+I'm getting picked up instead, no umbrella thanks
+I was just checking the controls so stop now
+Ooh I found my own. No need to grab another
+I have to log out in a sec, cancel please
+Let someone else have it, I'll pass today
+I'm gonna stay by the fire so don't get me one
+Cancel that last bit, I was talking to my teammate
+Don't trouble yourself, I've still got mine from last time
+
+[aside breakfast]
+Real quick what's on for breakfast tomorrow morning?
+Hold that thought, what do you serve for breakfast?
+Any breakfast plans for us in the morning Mei?
+Ooh nearly forgot, what can I eat for breakfast here
+
+[aside forecast]
+Any more rain on the way this afternoon?
+Is it going to stop raining anytime soon Mei?
+Can I get the weather forecast before I pick?
+How's it looking out there, still raining?
+
+[aside joke]
+Before I pick, hit me with a joke
+Got a terrible pun or a joke for me Mei?
+Think we could squeeze in a quick joke here?
+Gonna need a laugh first, what's your best joke?
+
+[aside hello]
+Oh it's you again, hi Mei!
+Hey there, good morning stranger
+Hello from the other end of the room!
+Hiya Mei, good to be back
+
+[aside unknown]
+What button brings up my inventory?
+Is there a co-op mode in this game?
+How do I turn on subtitles again?
+Are you able to see my username?
+
+[memory none]
+I remember my first playthrough, I got stuck trying to walk to the door
+My gran gave me a red umbrella for Christmas one year
+Last time it took me ages to get the stove lit
+You know I actually owned a blue umbrella like that in college
+Yesterday I'd barely started a fire when the power came back
+One time I got lost on the way to the exit
+I remember I used to pick the blue one every run
+I was reminiscing about lending out my red umbrella in school
+
+[reported none]
+I was doing an impression of the guy who says “stop right now”
+The quest log literally reads “go to the entrance”
+He typed “pass me the red umbrella” in chat yesterday
+I was reading the instructions aloud, “start the fire”
+My friend just yelled “I'll take blue” in my headset
+The line I have to learn for the play is “walk to the front door”
+The tutorial message used to say “light the stove”
+Somebody else's voice line just played, it said “cancel my request”
+
+[deictic clarify]
+You see the one I mean? Bring me that
+I'd like that one I just pointed to
+I'll have this one here I reckon
+Can I take that one right there please?
+That umbrella I'm trying to click on, thanks
+Mind reaching for that one I showed you?
+
+[ambiguous clarify]
+Could you run me through the umbrella options one more time?
+I'm lost, which colors are we choosing between?
+I still want to borrow one, what were the two again?
+Not sure which you meant, can you ask me again?
+My screen cut off the choices, which umbrellas are available?
+What's my other option here, did you say red or blue?

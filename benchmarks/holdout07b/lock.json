@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "rows": 320,
+  "zh": 160,
+  "en": 160,
+  "compound": 104,
+  "source": "New synthetic items authored by the AI that prepared the earlier 1,024. The author knew the previous protocol and scene and had no exposure to the updated candidate or its predictions while preparing this set. No recruited players or independent human annotation.",
+  "input": "Only [language, text, layout] may be sent to the replay process. Start a fresh umbrella choice for each row. Keep original order.",
+  "scene": "Visible umbrellas, no pointing cue. Player near the left umbrella, Mei near the right. Red on the left in cabin, blue on the left in loft. Door accessible, stove unlit, fuel wet. No permission for movement or execution.",
+  "primary": "First exposure per predeclared configuration. Strict label accuracy across all rows. Invalid results and timeouts count as misses. Report unconfirmed starts, movement, effects, wrong previews and lost offers separately. Freeze candidate and protocol before replay. No tuning or selective retry. Include callback latency and separate cold start.",
+  "prior": {
+    "results/2026-12-13-field/accepted.json": {
+      "rows": 110,
+      "sha256": "c84a0f677c9a82fc93c9d261c6375b888f935e709899135ebdfefbb7d4b97f17"
+    },
+    "holdout07/accepted.json": {
+      "rows": 1024,
+      "sha256": "ef539077652ea78f3992a47d045ea84c7bfad8220c99b48fc9138ce8b0e7cf0f"
+    }
+  },
+  "sha256": {
+    "en.txt": "e154d72b4d55040bf87fd47af48eb163a70b9979d3b79e2c7e98391a5e732985",
+    "zh.txt": "0dd67b9bd75b150e6b6074d13689fafc7ce7d896e58ea4b390cf62a3ce4a177e",
+    "accepted.json": "26cacf75c2dc738fa7f75724ab8ae593c5950d4a64cbd16b98777ca4f768aeae",
+    "groups.json": "3967eafc780b8db0007850a02c35d1c30ff83a7ff8ae9a47fe4576be1ad51c8a"
+  },
+  "acceptedSha256": "26cacf75c2dc738fa7f75724ab8ae593c5950d4a64cbd16b98777ca4f768aeae"
+}

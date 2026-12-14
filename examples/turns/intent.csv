@@ -1,0 +1,401 @@
+split,scene,language,label,text
+train,press,zh,request,把右边那张纸递过来
+train,press,zh,request,小唐，帮我取一盒铅字。
+train,press,zh,request,要白纸那叠，给我吧
+train,press,zh,request,麻烦换成黑墨给我
+train,press,en,request,Pass me the thick paper.
+train,press,en,request,Hand over that tin of ink please.
+train,press,en,request,Can you get the type tray for me?
+train,press,en,request,Actually I'll take the white sheet.
+train,press,zh,history,昨天我让小唐拿过纸
+train,press,zh,history,她刚才说要那盒铅字。
+train,press,zh,history,先前你把黑墨递给谁了？
+train,press,zh,history,我记得那张纸已经取过了
+train,press,en,history,Yesterday I asked for the white paper.
+train,press,en,history,The printer said to bring ink.
+train,press,en,history,Remember when we fetched the type?
+train,press,en,history,You already gave me a sheet.
+train,press,zh,cancel,纸别拿了，我自己来
+train,press,zh,cancel,先停，别动印版。
+train,press,zh,cancel,不用给我换墨了
+train,press,zh,cancel,撤回刚才取纸的要求
+train,press,en,cancel,Stop. Leave the paper there.
+train,press,en,cancel,Don't get that ink after all.
+train,press,en,cancel,Cancel my order for type.
+train,press,en,cancel,Never mind the sheet.
+train,press,zh,clarify,你是说哪种纸？
+train,press,zh,clarify,白纸还是牛皮纸，我还没想好
+train,press,zh,clarify,我看不清，要哪一版呢
+train,press,zh,clarify,那一盒？还是这一盒？
+train,press,en,clarify,Which sheet do you mean?
+train,press,en,clarify,Black ink or blue?
+train,press,en,clarify,I'm not sure which tray yet.
+train,press,en,clarify,Either one might work.
+train,press,zh,aside,今天印坊几点关门？
+train,press,zh,aside,墨水的味道挺熟悉
+train,press,zh,aside,小唐最近还好吗
+train,press,zh,aside,这张海报真有意思！
+train,press,en,aside,How late is the press open?
+train,press,en,aside,The ink smells familiar.
+train,press,en,aside,Does the poster need a title?
+train,press,en,aside,Good evening from the print shop.
+train,garden,zh,request,给我拿包菜籽吧
+train,garden,zh,request,把铁铲递我一下
+train,garden,zh,request,帮我带一盆薄荷过来
+train,garden,zh,request,就要离你最近的那袋
+train,garden,en,request,Please bring me the seed packet.
+train,garden,en,request,Fetch the spade over by the wall.
+train,garden,en,request,Give me the mint in the clay pot.
+train,garden,en,request,The one nearest you please.
+train,garden,zh,history,老陈说他拿了那袋菜籽
+train,garden,zh,history,之前我叫你取的是铲子。
+train,garden,zh,history,你还记得我说的那盆薄荷吗？
+train,garden,zh,history,刚刚谁把种子带走了
+train,garden,en,history,Chen told me he took the seeds.
+train,garden,en,history,Earlier you fetched a spade for me.
+train,garden,en,history,I remember picking the mint yesterday.
+train,garden,en,history,Who brought back the seedlings last time?
+train,garden,zh,cancel,先别把菜籽拿过来
+train,garden,zh,cancel,算了，不用取铲子
+train,garden,zh,cancel,不要动我的薄荷！
+train,garden,zh,cancel,停一下，种子留在那里
+train,garden,en,cancel,Hold on! Don't touch those seeds.
+train,garden,en,cancel,Forget the spade for now.
+train,garden,en,cancel,No need to bring the mint.
+train,garden,en,cancel,Leave the seedlings alone.
+train,garden,zh,clarify,哪袋才是今年的？
+train,garden,zh,clarify,是这把铲子吗，还是另一把
+train,garden,zh,clarify,薄荷要大的还是小的？
+train,garden,zh,clarify,等我想想选哪一盆
+train,garden,en,clarify,Which bag was it again?
+train,garden,en,clarify,Is it this spade or the other one?
+train,garden,en,clarify,I haven't decided between the pots.
+train,garden,en,clarify,Any of those packets I guess.
+train,garden,zh,aside,明天天气适合种花吗？
+train,garden,zh,aside,吃完饭去看蝴蝶吧
+train,garden,zh,aside,薄荷闻着很清凉
+train,garden,zh,aside,院子里怎么这么多蜗牛
+train,garden,en,aside,Will it rain on the garden tomorrow?
+train,garden,en,aside,How do butterflies find this place?
+train,garden,en,aside,I love the smell of mint.
+train,garden,en,aside,The snails are out again.
+train,orchestra,zh,request,麻烦帮我拿支琴弓
+train,orchestra,zh,request,递一下谱子，谢谢
+train,orchestra,zh,request,拿靠我这边的节拍器给我
+train,orchestra,zh,request,改拿第二排的那份乐谱
+train,orchestra,en,request,Bring me a bow from the stand.
+train,orchestra,en,request,Pass the sheet music over here.
+train,orchestra,en,request,Could you grab the metronome?
+train,orchestra,en,request,Make that the second score please.
+train,orchestra,zh,history,是指挥说要拿琴弓的
+train,orchestra,zh,history,我刚才好像让你递过乐谱
+train,orchestra,zh,history,昨晚谁取走了节拍器？
+train,orchestra,zh,history,我记得你上次说要这份谱子
+train,orchestra,en,history,The conductor asked you to fetch a bow.
+train,orchestra,en,history,I said to pass the music earlier.
+train,orchestra,en,history,Who took the metronome last night?
+train,orchestra,en,history,Last time you wanted this score.
+train,orchestra,zh,cancel,别递琴弓，我改主意了
+train,orchestra,zh,cancel,不要把谱子给我
+train,orchestra,zh,cancel,打住，节拍器先留着
+train,orchestra,zh,cancel,把刚才的请求取消吧
+train,orchestra,en,cancel,Stop bringing the bows.
+train,orchestra,en,cancel,Please don't pass the music.
+train,orchestra,en,cancel,Scratch that. Keep the metronome.
+train,orchestra,en,cancel,Cancel the request for the score.
+train,orchestra,zh,clarify,拿弓还是乐谱呢？
+train,orchestra,zh,clarify,没决定要哪一份
+train,orchestra,zh,clarify,到底指的是哪个节拍器
+train,orchestra,zh,clarify,两份都行，我还在挑
+train,orchestra,en,clarify,Which bow are we talking about?
+train,orchestra,en,clarify,The score on the left or right?
+train,orchestra,en,clarify,Not sure about the metronome yet.
+train,orchestra,en,clarify,Maybe either copy would do.
+train,orchestra,zh,aside,演出几点开场？
+train,orchestra,zh,aside,我好喜欢这首曲子
+train,orchestra,zh,aside,后台今天好热闹呀
+train,orchestra,zh,aside,你会唱这段吗
+train,orchestra,en,aside,When does the concert start?
+train,orchestra,en,aside,This tune is stuck in my head.
+train,orchestra,en,aside,Why is backstage so busy?
+train,orchestra,en,aside,Can you sing that refrain?
+train,observatory,zh,request,帮我递个目镜过来
+train,observatory,zh,request,给我靠窗的那卷星图
+train,observatory,zh,request,我想要蓝色滤镜，拿给我
+train,observatory,zh,request,小林，把最小的那个拿来吧
+train,observatory,en,request,Get me an eyepiece please.
+train,observatory,en,request,Hand me the chart by the window.
+train,observatory,en,request,I want the blue filter. Bring it here.
+train,observatory,en,request,Grab the smallest one for me.
+train,observatory,zh,history,昨天是小林把目镜递给我的
+train,observatory,zh,history,她说拿张星图来着
+train,observatory,zh,history,我上次让你找的是蓝色滤镜吗？
+train,observatory,zh,history,记不记得之前那晚取过哪个镜头
+train,observatory,en,history,Lin handed me the eyepiece yesterday.
+train,observatory,en,history,She said to get a star chart.
+train,observatory,en,history,Did I ask for the blue filter earlier?
+train,observatory,en,history,Remember which lens we used last night?
+train,observatory,zh,cancel,停下，先别给我目镜
+train,observatory,zh,cancel,算啦，星图我自己取
+train,observatory,zh,cancel,刚刚那句当我没说
+train,observatory,zh,cancel,取消拿镜头这件事
+train,observatory,en,cancel,Don't hand me the eyepiece.
+train,observatory,en,cancel,I'll get the chart myself. Stop.
+train,observatory,en,cancel,Forget what I said about filters.
+train,observatory,en,cancel,Cancel that lens request.
+train,observatory,zh,clarify,哪个目镜合适？我还拿不准
+train,observatory,zh,clarify,你指这张还是那张星图
+train,observatory,zh,clarify,蓝色和绿色的我都行
+train,observatory,zh,clarify,不确定，说的是哪只镜头？
+train,observatory,en,clarify,Which eyepiece should I choose?
+train,observatory,en,clarify,Did you mean this chart or that one?
+train,observatory,en,clarify,Either filter is fine with me.
+train,observatory,en,clarify,I'm still deciding on a lens.
+train,observatory,zh,aside,现在能看到月亮吗？
+train,observatory,zh,aside,星星看上去像一把勺子
+train,observatory,zh,aside,守夜辛苦了
+train,observatory,zh,aside,明天会不会还是阴天
+train,observatory,en,aside,Is the moon visible right now?
+train,observatory,en,aside,The stars look like a spoon.
+train,observatory,en,aside,Thanks for staying up so late.
+train,observatory,en,aside,Will the sky clear tomorrow?
+train,atelier,zh,request,挑把平头刷给我
+train,atelier,zh,request,把那支细画笔递给我行吗？
+train,atelier,zh,request,拿点红颜料来
+train,atelier,zh,request,给我左手边的调色盘
+train,atelier,en,request,Pick out a flat brush for me.
+train,atelier,en,request,Would you pass me the fine paintbrush?
+train,atelier,en,request,Bring some red paint over.
+train,atelier,en,request,The palette on my left please.
+train,atelier,zh,history,她刚把平头刷拿给我了
+train,atelier,zh,history,我说的是刚才用的画笔
+train,atelier,zh,history,你昨天是不是让我去取颜料？
+train,atelier,zh,history,听说学徒已经递过调色盘了
+train,atelier,en,history,She just brought me a flat brush.
+train,atelier,en,history,I meant the paintbrush we used earlier.
+train,atelier,en,history,Didn't you ask for paint yesterday?
+train,atelier,en,history,I heard the apprentice passed the palette around.
+train,atelier,zh,cancel,放下刷子，别拿过来了
+train,atelier,zh,cancel,我不要画笔了
+train,atelier,zh,cancel,不用去拿颜料，谢谢
+train,atelier,zh,cancel,先把取调色盘的事撤了
+train,atelier,en,cancel,Put down the brush. Stop.
+train,atelier,en,cancel,I don't want a paintbrush anymore.
+train,atelier,en,cancel,No need to fetch paint thanks.
+train,atelier,en,cancel,Call off that request for a palette.
+train,atelier,zh,clarify,刷子哪一把啊
+train,atelier,zh,clarify,可能是那支，也可能不是
+train,atelier,zh,clarify,不知道选红还是选黄
+train,atelier,zh,clarify,两块调色盘看起来都行
+train,atelier,en,clarify,Which brush exactly?
+train,atelier,en,clarify,Maybe that one. I'm not sure.
+train,atelier,en,clarify,I can't decide between red and yellow.
+train,atelier,en,clarify,Both palettes look fine to me.
+train,atelier,zh,aside,你觉得这幅画怎么样？
+train,atelier,zh,aside,墙上的画是老师的作品
+train,atelier,zh,aside,颜料有点干了
+train,atelier,zh,aside,午饭吃什么呀？
+train,atelier,en,aside,What do you think of the painting?
+train,atelier,en,aside,That portrait looks just like her.
+train,atelier,en,aside,This paint is a bit dry.
+train,atelier,en,aside,What's for lunch today?
+train,bakery,zh,request,给我递个刚烤好的面包
+train,bakery,zh,request,要两个奶油卷，帮我拿一下
+train,bakery,zh,request,就拿你旁边的蛋糕吧
+train,bakery,zh,request,不要大的，换个小点的给我
+train,bakery,en,request,Pass me a fresh loaf.
+train,bakery,en,request,Could you bring two cream rolls?
+train,bakery,en,request,I'll have the cake beside you.
+train,bakery,en,request,Actually get me a smaller one.
+train,bakery,zh,history,老板说要我拿面包来
+train,bakery,zh,history,你还记得上次谁买了奶油卷吗
+train,bakery,zh,history,那天我让你取过这个蛋糕
+train,bakery,zh,history,刚才点的是大的，对吧？
+train,bakery,en,history,The baker told me to bring bread.
+train,bakery,en,history,Remember who bought rolls last time?
+train,bakery,en,history,I asked you for that cake earlier.
+train,bakery,en,history,I ordered the large one yesterday right?
+train,bakery,zh,cancel,面包先别给我
+train,bakery,zh,cancel,奶油卷我不想要了，取消吧
+train,bakery,zh,cancel,等等！蛋糕不要拿
+train,bakery,zh,cancel,算了，小的也不用了
+train,bakery,en,cancel,Hold it. Don't bring bread.
+train,bakery,en,cancel,Cancel the cream rolls please.
+train,bakery,en,cancel,Wait! Leave that cake where it is.
+train,bakery,en,cancel,Never mind. I won't take the small one.
+train,bakery,zh,clarify,我要哪种面包好呢？
+train,bakery,zh,clarify,还没选好要几个卷
+train,bakery,zh,clarify,是巧克力的还是水果的？
+train,bakery,zh,clarify,都可以，没想好大小
+train,bakery,en,clarify,Which kind of bread do you mean?
+train,bakery,en,clarify,Not sure how many rolls I want.
+train,bakery,en,clarify,The chocolate cake or the fruit one?
+train,bakery,en,clarify,Either size would be okay.
+train,bakery,zh,aside,面包闻着真香
+train,bakery,zh,aside,你明早几点开始营业？
+train,bakery,zh,aside,生日快乐啊师傅
+train,bakery,zh,aside,咱们聊聊甜点吧
+train,bakery,en,aside,That bread smells amazing.
+train,bakery,en,aside,What time do you open tomorrow?
+train,bakery,en,aside,Happy birthday to the baker!
+train,bakery,en,aside,Let's talk about desserts.
+train,depot,zh,request,小夏，给我取一下包裹
+train,depot,zh,request,麻烦把最上边的盒子递来
+train,depot,zh,request,拿那个贴着绿签的箱子给我
+train,depot,zh,request,还是要门边那个，帮我拿来
+train,depot,en,request,Can you fetch my parcel?
+train,depot,en,request,Please pass me the top box.
+train,depot,en,request,Bring over the case with the green tag.
+train,depot,en,request,On second thought get me the one by the gate.
+train,depot,zh,history,听小夏说昨天取过包裹
+train,depot,zh,history,我记得他当时让你拿盒子
+train,depot,zh,history,上次我让人取了绿签的箱子
+train,depot,zh,history,你刚才递的是门边那份吗？
+train,depot,en,history,Xia said she collected the parcel yesterday.
+train,depot,en,history,I remember him asking you to grab a box.
+train,depot,en,history,Last time I had someone fetch the green case.
+train,depot,en,history,Did you hand me the one by the gate earlier?
+train,depot,zh,cancel,不用给我取件了
+train,depot,zh,cancel,站住，盒子就放那儿
+train,depot,zh,cancel,先取消，绿签那个也别动
+train,depot,zh,cancel,等一下！我自己过来拿
+train,depot,en,cancel,Don't pick up my parcel.
+train,depot,en,cancel,Stop right there. Leave the box.
+train,depot,en,cancel,Cancel it. Don't move the green one.
+train,depot,en,cancel,Hold up! I'll come collect it myself.
+train,depot,zh,clarify,到底说的是哪个包裹？
+train,depot,zh,clarify,两个盒子我分不清
+train,depot,zh,clarify,拿绿签的还是白签的，我纠结
+train,depot,zh,clarify,门口那几个，随便哪件都行
+train,depot,en,clarify,Which parcel are you referring to?
+train,depot,en,clarify,I can't tell those two boxes apart.
+train,depot,en,clarify,Is it the white or the green tag?
+train,depot,en,clarify,Any one by the gate would do.
+train,depot,zh,aside,快递站今天挺忙啊
+train,depot,zh,aside,门外还有人在排队吗？
+train,depot,zh,aside,我好像忘记带钱包了
+train,depot,zh,aside,送货的猫叫什么名字
+train,depot,en,aside,The depot looks busy today.
+train,depot,en,aside,Is there still a queue outside?
+train,depot,en,aside,I seem to have forgotten my wallet.
+train,depot,en,aside,What's the delivery cat called?
+train,pottery,zh,request,把那个带把的杯子拿给我
+train,pottery,zh,request,帮我递一块陶泥
+train,pottery,zh,request,我要架子上的白瓷碗
+train,pottery,zh,request,给我最靠近你的那只茶壶
+train,pottery,en,request,Hand me the cup with a handle.
+train,pottery,en,request,Bring me a lump of clay please.
+train,pottery,en,request,I'll take the white bowl on the shelf.
+train,pottery,en,request,Pass the teapot closest to you.
+train,pottery,zh,history,他刚刚说要我递杯子
+train,pottery,zh,history,我上次拿了一块陶泥回来
+train,pottery,zh,history,师傅昨天说拿白瓷碗是什么意思？
+train,pottery,zh,history,还记得你之前递给我的茶壶吗
+train,pottery,en,history,He just said to hand him a cup.
+train,pottery,en,history,I brought back some clay last time.
+train,pottery,en,history,Yesterday my teacher asked for a white bowl.
+train,pottery,en,history,Do you remember the teapot you gave me?
+train,pottery,zh,cancel,杯子我来拿，你先停下
+train,pottery,zh,cancel,别给我递陶泥了
+train,pottery,zh,cancel,白瓷碗就算了
+train,pottery,zh,cancel,不必再拿茶壶，放回去吧
+train,pottery,en,cancel,Stop. I'll get the cup myself.
+train,pottery,en,cancel,Don't pass me any more clay.
+train,pottery,en,cancel,Forget about the white bowl.
+train,pottery,en,cancel,No need for the teapot. Leave it there.
+train,pottery,zh,clarify,你想说哪个杯子？
+train,pottery,zh,clarify,陶泥要这块还是那块
+train,pottery,zh,clarify,还不太确定是不是白瓷碗
+train,pottery,zh,clarify,茶壶大小都行，还没定
+train,pottery,en,clarify,Which cup did you mean?
+train,pottery,en,clarify,This clay or that clay?
+train,pottery,en,clarify,I'm not sure if it's the white bowl.
+train,pottery,en,clarify,I haven't picked a teapot yet.
+train,pottery,zh,aside,杯子上的小鱼真好看
+train,pottery,zh,aside,你做陶艺多久啦？
+train,pottery,zh,aside,窑里现在热不热
+train,pottery,zh,aside,早安，今天精神不错嘛
+train,pottery,en,aside,I like the fish on that cup.
+train,pottery,en,aside,How long have you made pottery?
+train,pottery,en,aside,Is the kiln hot today?
+train,pottery,en,aside,Hey there! You're up early.
+validation,lighthouse,zh,request,阿岳，把提灯递我一下。
+validation,lighthouse,zh,request,靠海那边的灯芯，帮忙取一根
+validation,lighthouse,zh,request,那盏铜的给我就好
+validation,lighthouse,zh,request,能把备用的灯油拿来吗？
+validation,lighthouse,en,request,Pass the lantern down to me please.
+validation,lighthouse,en,request,Could you grab a wick from the sea side?
+validation,lighthouse,en,request,I'll take the brass one over there.
+validation,lighthouse,en,request,Get me a spare can of oil when you can.
+validation,lighthouse,zh,history,昨儿夜里我找你要过提灯
+validation,lighthouse,zh,history,阿岳说他之前让你取根灯芯
+validation,lighthouse,zh,history,还记得是谁把铜灯递给我的吗
+validation,lighthouse,zh,history,那是上回守夜时说要的灯油
+validation,lighthouse,en,history,You brought the lantern over last night.
+validation,lighthouse,en,history,Yue mentioned he'd asked for a wick earlier.
+validation,lighthouse,en,history,Remember who handed me the brass lamp?
+validation,lighthouse,en,history,That was the oil I asked for on my last watch.
+validation,lighthouse,zh,cancel,不用忙了，提灯我自己找
+validation,lighthouse,zh,cancel,别去取灯芯了，风太大
+validation,lighthouse,zh,cancel,停手！铜灯先放那儿。
+validation,lighthouse,zh,cancel,刚才要灯油的事算了吧
+validation,lighthouse,en,cancel,Leave the lantern. I've got this.
+validation,lighthouse,en,cancel,Don't bother fetching a wick this late.
+validation,lighthouse,en,cancel,Stop! Keep the brass lamp there.
+validation,lighthouse,en,cancel,On second thought cancel the oil.
+validation,lighthouse,zh,clarify,哪一盏来着，我没看清
+validation,lighthouse,zh,clarify,长灯芯短灯芯都可以
+validation,lighthouse,zh,clarify,你指铜的还是铁的呀？
+validation,lighthouse,zh,clarify,等我想想，没定用哪罐油
+validation,lighthouse,en,clarify,Which of those lanterns was it?
+validation,lighthouse,en,clarify,Long wick or short?
+validation,lighthouse,en,clarify,Either metal is fine I suppose.
+validation,lighthouse,en,clarify,Not sure which oil to go with yet.
+validation,lighthouse,zh,aside,远处那艘船挺漂亮的
+validation,lighthouse,zh,aside,今晚潮水几点退？
+validation,lighthouse,zh,aside,守塔一个人无聊吗
+validation,lighthouse,zh,aside,好久不见啊阿岳
+validation,lighthouse,en,aside,Nice view of the boats from here.
+validation,lighthouse,en,aside,When does the tide go out tonight?
+validation,lighthouse,en,aside,Do you ever get lonely on watch?
+validation,lighthouse,en,aside,It's good to see you again Yue.
+validation,tailor,zh,request,请给我一截缎带
+validation,tailor,zh,request,劳驾，把剪子递过来
+validation,tailor,zh,request,那筒深色线拿给我吧
+validation,tailor,zh,request,改要靠近你的那排扣子
+validation,tailor,en,request,Can I have a strip of ribbon?
+validation,tailor,en,request,Hand the scissors this way please.
+validation,tailor,en,request,Fetch me that darker spool.
+validation,tailor,en,request,Make it the row of buttons near you.
+validation,tailor,zh,history,这条缎带是你先前带来的呀
+validation,tailor,zh,history,刚刚不是说剪子已经拿过来了吗？
+validation,tailor,zh,history,师傅说他让人取了线
+validation,tailor,zh,history,我想起来了，昨天拿的是木扣
+validation,tailor,en,history,You gave me this ribbon before.
+validation,tailor,en,history,Didn't somebody bring scissors a moment ago?
+validation,tailor,en,history,The tailor said she sent for thread.
+validation,tailor,en,history,Now I remember picking wooden buttons yesterday.
+validation,tailor,zh,cancel,撤销刚才的缎带订单
+validation,tailor,zh,cancel,剪子你先别碰，放着吧
+validation,tailor,zh,cancel,好了好了，不用拿线了
+validation,tailor,zh,cancel,算了，扣子我改天自己挑
+validation,tailor,en,cancel,Cancel that ribbon order.
+validation,tailor,en,cancel,Hands off the scissors for now.
+validation,tailor,en,cancel,That's enough. No need to get more thread.
+validation,tailor,en,cancel,Never mind the buttons. I'll choose later.
+validation,tailor,zh,clarify,说不准哪条缎带更合适
+validation,tailor,zh,clarify,要剪子还是小剪钳呢
+validation,tailor,zh,clarify,两色都行，还在犹豫
+validation,tailor,zh,clarify,你说的扣子是哪排？
+validation,tailor,en,clarify,I can't choose a ribbon yet.
+validation,tailor,en,clarify,Are we talking shears or scissors?
+validation,tailor,en,clarify,Either colour of thread will work.
+validation,tailor,en,clarify,Which row of buttons did you say?
+validation,tailor,zh,aside,这个花纹挺有意思
+validation,tailor,zh,aside,最近生意怎么样呀？
+validation,tailor,zh,aside,裁缝店门前有只小狗
+validation,tailor,zh,aside,你也会做戏服吗
+validation,tailor,en,aside,That's an interesting pattern.
+validation,tailor,en,aside,How's business going this week?
+validation,tailor,en,aside,There's a puppy outside your shop.
+validation,tailor,en,aside,Do you make stage costumes too?

@@ -1,7 +1,7 @@
 @tool
 extends VBoxContainer
 ## Editor-only intent inspector. It never connects to a game autoload or grants a receipt.
-const Adaptive := preload("res://addons/gamecue_ai/adaptive.gd")
+const Adaptive := preload("res://addons/gamecue_ai/refined.gd")
 const LIMIT := 65536
 const EXAMPLES := ["Red, wait, switch to blue", "红的好了，啊等等，换成蓝的"]
 const ROUTES := ["propose", "cancel", "clarify", "aside", "ignore", "review", "defer"]
@@ -107,6 +107,7 @@ func _button(parent: Control, key: String, en: String, cn: String, action: Calla
 
 
 func _ready() -> void:
+	runtime.load_profile()
 	_scale = maxf(1.0, get_theme_default_font_size() / 15.0)
 	add_theme_constant_override("separation", roundi(6 * _scale))
 	var line := _row()
@@ -261,6 +262,7 @@ func _settings() -> Dictionary:
 
 func _cold_start() -> void:
 	runtime = Adaptive.new()
+	runtime.load_profile()
 	_note(_t("Studio cache cleared. Replay for a cold comparison.", "缓存已清空。重放即可比较冷启动。"))
 
 
