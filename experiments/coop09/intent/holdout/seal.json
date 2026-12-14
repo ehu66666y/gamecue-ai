@@ -1,0 +1,8 @@
+{
+  "attempt": 1,
+  "capture": "89aca83eea6074750744367eaec887425d904af5d53dea5a950c0ee361ba9605",
+  "freeze": "2147318f732f44b57690318c36dbf62eb87e3afa",
+  "lock": "012c3655d759b49f3e7cc7ecbcaab929cd5f2b7b275be6168877f41c10da40b4",
+  "opened": "Only masked.json and worlds.json. Both reference keys remain unopened at this commit.",
+  "source": "dd2ab9a73e192196a8a22d57c2aee4f98e9c2af1567e7b773150d78e51fc35a6"
+}
