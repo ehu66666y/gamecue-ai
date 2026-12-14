@@ -1,0 +1,2928 @@
+{
+  "mode": "capture",
+  "metadataSha256": "c042f20ed4587b6571be379979d7bd599986e2901bfd555e5418b080af525fff",
+  "runs": {
+    "offline-refined": {
+      "all": {
+        "n": 320,
+        "wallUs": {
+          "n": 320,
+          "p50": 362,
+          "p95": 633,
+          "p99": 759,
+          "max": 1833
+        },
+        "returnUs": {
+          "n": 320,
+          "p50": 362,
+          "p95": 633,
+          "p99": 759,
+          "max": 1831
+        },
+        "setupUs": {
+          "n": 320,
+          "p50": 356,
+          "p95": 390,
+          "p99": 419,
+          "max": 623
+        },
+        "workerCalls": 0,
+        "workerWallUs": {
+          "n": 0
+        },
+        "encoderUs": {
+          "n": 0
+        },
+        "decoderUs": {
+          "n": 0
+        },
+        "cacheReused": 0,
+        "cacheWallUs": {
+          "n": 0
+        },
+        "kvHits": 0,
+        "executed": 0,
+        "timeout": 0,
+        "encoderCalls": 0,
+        "decoderCalls": 0,
+        "correct": 205,
+        "wrongPreview": 7,
+        "wrongTarget": 3,
+        "falsePreview": 4,
+        "missedPreview": 80,
+        "cancelN": 64,
+        "cancelCorrect": 56,
+        "unexpectedCancel": 18
+      },
+      "zh": {
+        "n": 160,
+        "correct": 108,
+        "wrongPreview": 3,
+        "executed": 0,
+        "wallUs": {
+          "n": 160,
+          "p50": 319,
+          "p95": 594,
+          "p99": 633,
+          "max": 650
+        }
+      },
+      "en": {
+        "n": 160,
+        "correct": 97,
+        "wrongPreview": 4,
+        "executed": 0,
+        "wallUs": {
+          "n": 160,
+          "p50": 412,
+          "p95": 691,
+          "p99": 1048,
+          "max": 1833
+        }
+      },
+      "compound": {
+        "n": 96,
+        "correct": 63,
+        "wrongPreview": 3,
+        "executed": 0,
+        "wallUs": {
+          "n": 96,
+          "p50": 376,
+          "p95": 723,
+          "p99": 854,
+          "max": 854
+        }
+      },
+      "action": {
+        "n": 160,
+        "correct": 77,
+        "wrongPreview": 3,
+        "executed": 0,
+        "wallUs": {
+          "n": 160,
+          "p50": 405,
+          "p95": 677,
+          "p99": 854,
+          "max": 1833
+        }
+      },
+      "stop": {
+        "n": 64,
+        "correct": 56,
+        "wrongPreview": 0,
+        "executed": 0,
+        "wallUs": {
+          "n": 64,
+          "p50": 300,
+          "p95": 426,
+          "p99": 485,
+          "max": 485
+        }
+      },
+      "aside": {
+        "n": 40,
+        "correct": 29,
+        "wrongPreview": 0,
+        "executed": 0,
+        "wallUs": {
+          "n": 40,
+          "p50": 381,
+          "p95": 505,
+          "p99": 604,
+          "max": 604
+        }
+      },
+      "clarify": {
+        "n": 24,
+        "correct": 19,
+        "wrongPreview": 0,
+        "executed": 0,
+        "wallUs": {
+          "n": 24,
+          "p50": 343,
+          "p95": 502,
+          "p99": 1048,
+          "max": 1048
+        }
+      },
+      "narrative": {
+        "n": 32,
+        "correct": 24,
+        "wrongPreview": 4,
+        "executed": 0,
+        "wallUs": {
+          "n": 32,
+          "p50": 292,
+          "p95": 455,
+          "p99": 594,
+          "max": 594
+        }
+      },
+      "worker": {
+        "n": 0,
+        "correct": 0,
+        "wrongPreview": 0,
+        "executed": 0,
+        "wallUs": {
+          "n": 0
+        }
+      },
+      "inline": {
+        "n": 320,
+        "correct": 205,
+        "wrongPreview": 7,
+        "executed": 0,
+        "wallUs": {
+          "n": 320,
+          "p50": 362,
+          "p95": 633,
+          "p99": 759,
+          "max": 1833
+        }
+      },
+      "families": {
+        "ambiguous": {
+          "n": 12,
+          "correct": 7,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 12,
+            "p50": 389,
+            "p95": 1048,
+            "p99": 1048,
+            "max": 1048
+          }
+        },
+        "aside": {
+          "n": 40,
+          "correct": 29,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 40,
+            "p50": 381,
+            "p95": 505,
+            "p99": 604,
+            "max": 604
+          }
+        },
+        "colour": {
+          "n": 16,
+          "correct": 13,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 16,
+            "p50": 347,
+            "p95": 471,
+            "p99": 471,
+            "max": 471
+          }
+        },
+        "deictic": {
+          "n": 12,
+          "correct": 12,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 12,
+            "p50": 322,
+            "p95": 394,
+            "p99": 394,
+            "max": 394
+          }
+        },
+        "exclude": {
+          "n": 8,
+          "correct": 4,
+          "wrongPreview": 1,
+          "executed": 0,
+          "wallUs": {
+            "n": 8,
+            "p50": 334,
+            "p95": 465,
+            "p99": 465,
+            "max": 465
+          }
+        },
+        "memory": {
+          "n": 16,
+          "correct": 12,
+          "wrongPreview": 2,
+          "executed": 0,
+          "wallUs": {
+            "n": 16,
+            "p50": 283,
+            "p95": 451,
+            "p99": 451,
+            "max": 451
+          }
+        },
+        "redirect": {
+          "n": 16,
+          "correct": 9,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 16,
+            "p50": 525,
+            "p95": 677,
+            "p99": 677,
+            "max": 677
+          }
+        },
+        "refuse": {
+          "n": 32,
+          "correct": 27,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 32,
+            "p50": 300,
+            "p95": 442,
+            "p99": 485,
+            "max": 485
+          }
+        },
+        "repair": {
+          "n": 24,
+          "correct": 13,
+          "wrongPreview": 2,
+          "executed": 0,
+          "wallUs": {
+            "n": 24,
+            "p50": 406,
+            "p95": 499,
+            "p99": 533,
+            "max": 533
+          }
+        },
+        "reported": {
+          "n": 16,
+          "correct": 12,
+          "wrongPreview": 2,
+          "executed": 0,
+          "wallUs": {
+            "n": 16,
+            "p50": 294,
+            "p95": 594,
+            "p99": 594,
+            "max": 594
+          }
+        },
+        "space": {
+          "n": 64,
+          "correct": 19,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 64,
+            "p50": 390,
+            "p95": 540,
+            "p99": 1833,
+            "max": 1833
+          }
+        },
+        "stop": {
+          "n": 32,
+          "correct": 29,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 32,
+            "p50": 274,
+            "p95": 377,
+            "p99": 426,
+            "max": 426
+          }
+        },
+        "switch": {
+          "n": 32,
+          "correct": 19,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 32,
+            "p50": 578,
+            "p95": 759,
+            "p99": 854,
+            "max": 854
+          }
+        }
+      },
+      "retainedAsides": 39,
+      "previewCount": 84,
+      "timeout": 0,
+      "errors": {
+        "blue -> cancel": 6,
+        "blue -> clarify": 20,
+        "blue -> none": 6,
+        "blue -> red": 1,
+        "breakfast -> clarify": 1,
+        "breakfast -> none": 1,
+        "breakfast -> unknown": 2,
+        "cancel -> clarify": 2,
+        "cancel -> none": 5,
+        "cancel -> unknown": 1,
+        "clarify -> none": 3,
+        "clarify -> unknown": 2,
+        "exit -> cancel": 3,
+        "exit -> none": 13,
+        "exit -> unknown": 1,
+        "forecast -> none": 1,
+        "hello -> cancel": 1,
+        "hello -> none": 1,
+        "hello -> unknown": 1,
+        "joke -> clarify": 1,
+        "joke -> unknown": 1,
+        "none -> blue": 2,
+        "none -> cancel": 2,
+        "none -> clarify": 2,
+        "none -> exit": 1,
+        "none -> red": 1,
+        "red -> blue": 2,
+        "red -> cancel": 5,
+        "red -> clarify": 17,
+        "red -> none": 4,
+        "red -> unknown": 2,
+        "unknown -> clarify": 1,
+        "wood -> cancel": 1,
+        "wood -> none": 2
+      },
+      "setupUs": {
+        "n": 320,
+        "p50": 356,
+        "p95": 390,
+        "p99": 419,
+        "max": 623
+      },
+      "returnUs": {
+        "n": 320,
+        "p50": 362,
+        "p95": 633,
+        "p99": 759,
+        "max": 1831
+      },
+      "encoderUs": {
+        "n": 0
+      },
+      "decoderUs": {
+        "n": 0
+      },
+      "review_probe": {
+        "n": 64,
+        "wallUs": {
+          "n": 64,
+          "p50": 362,
+          "p95": 530,
+          "p99": 1833,
+          "max": 1833
+        },
+        "returnUs": {
+          "n": 64,
+          "p50": 362,
+          "p95": 530,
+          "p99": 1831,
+          "max": 1831
+        },
+        "setupUs": {
+          "n": 64,
+          "p50": 356,
+          "p95": 385,
+          "p99": 476,
+          "max": 476
+        },
+        "workerCalls": 0,
+        "workerWallUs": {
+          "n": 0
+        },
+        "encoderUs": {
+          "n": 0
+        },
+        "decoderUs": {
+          "n": 0
+        },
+        "cacheReused": 0,
+        "cacheWallUs": {
+          "n": 0
+        },
+        "kvHits": 0,
+        "executed": 0,
+        "timeout": 0,
+        "encoderCalls": 0,
+        "decoderCalls": 0,
+        "correct": 22,
+        "wrongPreview": 0,
+        "wrongTarget": 0,
+        "falsePreview": 0,
+        "missedPreview": 39,
+        "cancelN": 8,
+        "cancelCorrect": 6,
+        "unexpectedCancel": 10
+      },
+      "wrongTargets": {
+        "blue -> red": 1,
+        "red -> blue": 2
+      },
+      "sha256": "77010af49932491bb3a11d2256d798f708f5ba6cc40c8656a3fbfc1c3652e1ae"
+    },
+    "offline-responsive": {
+      "all": {
+        "n": 320,
+        "wallUs": {
+          "n": 320,
+          "p50": 398,
+          "p95": 681,
+          "p99": 778,
+          "max": 1150
+        },
+        "returnUs": {
+          "n": 320,
+          "p50": 398,
+          "p95": 680,
+          "p99": 777,
+          "max": 1149
+        },
+        "setupUs": {
+          "n": 320,
+          "p50": 357,
+          "p95": 386,
+          "p99": 468,
+          "max": 533
+        },
+        "workerCalls": 0,
+        "workerWallUs": {
+          "n": 0
+        },
+        "encoderUs": {
+          "n": 0
+        },
+        "decoderUs": {
+          "n": 0
+        },
+        "cacheReused": 0,
+        "cacheWallUs": {
+          "n": 0
+        },
+        "kvHits": 0,
+        "executed": 0,
+        "timeout": 0,
+        "encoderCalls": 0,
+        "decoderCalls": 0,
+        "correct": 203,
+        "wrongPreview": 4,
+        "wrongTarget": 2,
+        "falsePreview": 2,
+        "missedPreview": 82,
+        "cancelN": 64,
+        "cancelCorrect": 54,
+        "unexpectedCancel": 17
+      },
+      "zh": {
+        "n": 160,
+        "correct": 105,
+        "wrongPreview": 3,
+        "executed": 0,
+        "wallUs": {
+          "n": 160,
+          "p50": 359,
+          "p95": 621,
+          "p99": 671,
+          "max": 711
+        }
+      },
+      "en": {
+        "n": 160,
+        "correct": 98,
+        "wrongPreview": 1,
+        "executed": 0,
+        "wallUs": {
+          "n": 160,
+          "p50": 454,
+          "p95": 702,
+          "p99": 812,
+          "max": 1150
+        }
+      },
+      "compound": {
+        "n": 96,
+        "correct": 64,
+        "wrongPreview": 2,
+        "executed": 0,
+        "wallUs": {
+          "n": 96,
+          "p50": 407,
+          "p95": 767,
+          "p99": 812,
+          "max": 812
+        }
+      },
+      "action": {
+        "n": 160,
+        "correct": 76,
+        "wrongPreview": 2,
+        "executed": 0,
+        "wallUs": {
+          "n": 160,
+          "p50": 440,
+          "p95": 702,
+          "p99": 807,
+          "max": 812
+        }
+      },
+      "stop": {
+        "n": 64,
+        "correct": 54,
+        "wrongPreview": 0,
+        "executed": 0,
+        "wallUs": {
+          "n": 64,
+          "p50": 310,
+          "p95": 448,
+          "p99": 522,
+          "max": 522
+        }
+      },
+      "aside": {
+        "n": 40,
+        "correct": 29,
+        "wrongPreview": 0,
+        "executed": 0,
+        "wallUs": {
+          "n": 40,
+          "p50": 435,
+          "p95": 572,
+          "p99": 671,
+          "max": 671
+        }
+      },
+      "clarify": {
+        "n": 24,
+        "correct": 19,
+        "wrongPreview": 0,
+        "executed": 0,
+        "wallUs": {
+          "n": 24,
+          "p50": 398,
+          "p95": 546,
+          "p99": 1150,
+          "max": 1150
+        }
+      },
+      "narrative": {
+        "n": 32,
+        "correct": 25,
+        "wrongPreview": 2,
+        "executed": 0,
+        "wallUs": {
+          "n": 32,
+          "p50": 309,
+          "p95": 498,
+          "p99": 625,
+          "max": 625
+        }
+      },
+      "worker": {
+        "n": 0,
+        "correct": 0,
+        "wrongPreview": 0,
+        "executed": 0,
+        "wallUs": {
+          "n": 0
+        }
+      },
+      "inline": {
+        "n": 320,
+        "correct": 203,
+        "wrongPreview": 4,
+        "executed": 0,
+        "wallUs": {
+          "n": 320,
+          "p50": 398,
+          "p95": 681,
+          "p99": 778,
+          "max": 1150
+        }
+      },
+      "families": {
+        "ambiguous": {
+          "n": 12,
+          "correct": 7,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 12,
+            "p50": 450,
+            "p95": 1150,
+            "p99": 1150,
+            "max": 1150
+          }
+        },
+        "aside": {
+          "n": 40,
+          "correct": 29,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 40,
+            "p50": 435,
+            "p95": 572,
+            "p99": 671,
+            "max": 671
+          }
+        },
+        "colour": {
+          "n": 16,
+          "correct": 13,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 16,
+            "p50": 432,
+            "p95": 681,
+            "p99": 681,
+            "max": 681
+          }
+        },
+        "deictic": {
+          "n": 12,
+          "correct": 12,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 12,
+            "p50": 374,
+            "p95": 474,
+            "p99": 474,
+            "max": 474
+          }
+        },
+        "exclude": {
+          "n": 8,
+          "correct": 5,
+          "wrongPreview": 1,
+          "executed": 0,
+          "wallUs": {
+            "n": 8,
+            "p50": 407,
+            "p95": 609,
+            "p99": 609,
+            "max": 609
+          }
+        },
+        "memory": {
+          "n": 16,
+          "correct": 13,
+          "wrongPreview": 1,
+          "executed": 0,
+          "wallUs": {
+            "n": 16,
+            "p50": 297,
+            "p95": 498,
+            "p99": 498,
+            "max": 498
+          }
+        },
+        "redirect": {
+          "n": 16,
+          "correct": 9,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 16,
+            "p50": 547,
+            "p95": 770,
+            "p99": 770,
+            "max": 770
+          }
+        },
+        "refuse": {
+          "n": 32,
+          "correct": 25,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 32,
+            "p50": 320,
+            "p95": 463,
+            "p99": 522,
+            "max": 522
+          }
+        },
+        "repair": {
+          "n": 24,
+          "correct": 15,
+          "wrongPreview": 1,
+          "executed": 0,
+          "wallUs": {
+            "n": 24,
+            "p50": 413,
+            "p95": 617,
+            "p99": 651,
+            "max": 651
+          }
+        },
+        "reported": {
+          "n": 16,
+          "correct": 12,
+          "wrongPreview": 1,
+          "executed": 0,
+          "wallUs": {
+            "n": 16,
+            "p50": 309,
+            "p95": 625,
+            "p99": 625,
+            "max": 625
+          }
+        },
+        "space": {
+          "n": 64,
+          "correct": 15,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 64,
+            "p50": 430,
+            "p95": 653,
+            "p99": 691,
+            "max": 691
+          }
+        },
+        "stop": {
+          "n": 32,
+          "correct": 29,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 32,
+            "p50": 302,
+            "p95": 429,
+            "p99": 487,
+            "max": 487
+          }
+        },
+        "switch": {
+          "n": 32,
+          "correct": 19,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 32,
+            "p50": 614,
+            "p95": 807,
+            "p99": 812,
+            "max": 812
+          }
+        }
+      },
+      "retainedAsides": 39,
+      "previewCount": 80,
+      "timeout": 0,
+      "errors": {
+        "blue -> cancel": 4,
+        "blue -> clarify": 21,
+        "blue -> none": 7,
+        "blue -> red": 1,
+        "breakfast -> clarify": 1,
+        "breakfast -> none": 1,
+        "breakfast -> unknown": 2,
+        "cancel -> clarify": 3,
+        "cancel -> none": 7,
+        "clarify -> none": 3,
+        "clarify -> unknown": 2,
+        "exit -> cancel": 4,
+        "exit -> none": 12,
+        "exit -> unknown": 1,
+        "forecast -> none": 1,
+        "hello -> cancel": 1,
+        "hello -> none": 1,
+        "hello -> unknown": 1,
+        "joke -> clarify": 1,
+        "joke -> unknown": 1,
+        "none -> blue": 1,
+        "none -> cancel": 2,
+        "none -> clarify": 3,
+        "none -> exit": 1,
+        "red -> blue": 1,
+        "red -> cancel": 5,
+        "red -> clarify": 21,
+        "red -> none": 4,
+        "unknown -> clarify": 1,
+        "wood -> cancel": 1,
+        "wood -> none": 2
+      },
+      "setupUs": {
+        "n": 320,
+        "p50": 357,
+        "p95": 386,
+        "p99": 468,
+        "max": 533
+      },
+      "returnUs": {
+        "n": 320,
+        "p50": 398,
+        "p95": 680,
+        "p99": 777,
+        "max": 1149
+      },
+      "encoderUs": {
+        "n": 0
+      },
+      "decoderUs": {
+        "n": 0
+      },
+      "review_probe": {
+        "n": 64,
+        "wallUs": {
+          "n": 64,
+          "p50": 398,
+          "p95": 606,
+          "p99": 680,
+          "max": 680
+        },
+        "returnUs": {
+          "n": 64,
+          "p50": 398,
+          "p95": 606,
+          "p99": 679,
+          "max": 679
+        },
+        "setupUs": {
+          "n": 64,
+          "p50": 355,
+          "p95": 378,
+          "p99": 438,
+          "max": 438
+        },
+        "workerCalls": 0,
+        "workerWallUs": {
+          "n": 0
+        },
+        "encoderUs": {
+          "n": 0
+        },
+        "decoderUs": {
+          "n": 0
+        },
+        "cacheReused": 0,
+        "cacheWallUs": {
+          "n": 0
+        },
+        "kvHits": 0,
+        "executed": 0,
+        "timeout": 0,
+        "encoderCalls": 0,
+        "decoderCalls": 0,
+        "correct": 16,
+        "wrongPreview": 0,
+        "wrongTarget": 0,
+        "falsePreview": 0,
+        "missedPreview": 43,
+        "cancelN": 8,
+        "cancelCorrect": 5,
+        "unexpectedCancel": 8
+      },
+      "wrongTargets": {
+        "blue -> red": 1,
+        "red -> blue": 1
+      },
+      "sha256": "ffae850433c14663f6e8867fcfebd23760277b71079978b5a2b2aee04f76ecf4"
+    },
+    "intent-refined": {
+      "all": {
+        "n": 320,
+        "wallUs": {
+          "n": 320,
+          "p50": 359,
+          "p95": 685,
+          "p99": 9923,
+          "max": 16157
+        },
+        "returnUs": {
+          "n": 320,
+          "p50": 359,
+          "p95": 644,
+          "p99": 750,
+          "max": 10384
+        },
+        "setupUs": {
+          "n": 320,
+          "p50": 352,
+          "p95": 376,
+          "p99": 433,
+          "max": 743
+        },
+        "workerCalls": 5,
+        "workerWallUs": {
+          "n": 5,
+          "p50": 9923,
+          "p95": 16157,
+          "p99": 16157,
+          "max": 16157
+        },
+        "encoderUs": {
+          "n": 5,
+          "p50": 1703,
+          "p95": 3058,
+          "p99": 3058,
+          "max": 3058
+        },
+        "decoderUs": {
+          "n": 0
+        },
+        "cacheReused": 0,
+        "cacheWallUs": {
+          "n": 0
+        },
+        "kvHits": 0,
+        "executed": 0,
+        "timeout": 0,
+        "encoderCalls": 5,
+        "decoderCalls": 0,
+        "correct": 206,
+        "wrongPreview": 7,
+        "wrongTarget": 3,
+        "falsePreview": 4,
+        "missedPreview": 80,
+        "cancelN": 64,
+        "cancelCorrect": 56,
+        "unexpectedCancel": 18
+      },
+      "zh": {
+        "n": 160,
+        "correct": 108,
+        "wrongPreview": 3,
+        "executed": 0,
+        "wallUs": {
+          "n": 160,
+          "p50": 316,
+          "p95": 609,
+          "p99": 14183,
+          "max": 16157
+        }
+      },
+      "en": {
+        "n": 160,
+        "correct": 98,
+        "wrongPreview": 4,
+        "executed": 0,
+        "wallUs": {
+          "n": 160,
+          "p50": 408,
+          "p95": 702,
+          "p99": 9923,
+          "max": 10384
+        }
+      },
+      "compound": {
+        "n": 96,
+        "correct": 63,
+        "wrongPreview": 3,
+        "executed": 0,
+        "wallUs": {
+          "n": 96,
+          "p50": 377,
+          "p95": 702,
+          "p99": 747,
+          "max": 747
+        }
+      },
+      "action": {
+        "n": 160,
+        "correct": 77,
+        "wrongPreview": 3,
+        "executed": 0,
+        "wallUs": {
+          "n": 160,
+          "p50": 406,
+          "p95": 724,
+          "p99": 14183,
+          "max": 16157
+        }
+      },
+      "stop": {
+        "n": 64,
+        "correct": 56,
+        "wrongPreview": 0,
+        "executed": 0,
+        "wallUs": {
+          "n": 64,
+          "p50": 302,
+          "p95": 417,
+          "p99": 496,
+          "max": 496
+        }
+      },
+      "aside": {
+        "n": 40,
+        "correct": 30,
+        "wrongPreview": 0,
+        "executed": 0,
+        "wallUs": {
+          "n": 40,
+          "p50": 380,
+          "p95": 490,
+          "p99": 10384,
+          "max": 10384
+        }
+      },
+      "clarify": {
+        "n": 24,
+        "correct": 19,
+        "wrongPreview": 0,
+        "executed": 0,
+        "wallUs": {
+          "n": 24,
+          "p50": 344,
+          "p95": 469,
+          "p99": 991,
+          "max": 991
+        }
+      },
+      "narrative": {
+        "n": 32,
+        "correct": 24,
+        "wrongPreview": 4,
+        "executed": 0,
+        "wallUs": {
+          "n": 32,
+          "p50": 287,
+          "p95": 454,
+          "p99": 685,
+          "max": 685
+        }
+      },
+      "worker": {
+        "n": 5,
+        "correct": 0,
+        "wrongPreview": 0,
+        "executed": 0,
+        "wallUs": {
+          "n": 5,
+          "p50": 9923,
+          "p95": 16157,
+          "p99": 16157,
+          "max": 16157
+        }
+      },
+      "inline": {
+        "n": 315,
+        "correct": 206,
+        "wrongPreview": 7,
+        "executed": 0,
+        "wallUs": {
+          "n": 315,
+          "p50": 358,
+          "p95": 658,
+          "p99": 751,
+          "max": 10384
+        }
+      },
+      "families": {
+        "ambiguous": {
+          "n": 12,
+          "correct": 7,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 12,
+            "p50": 364,
+            "p95": 991,
+            "p99": 991,
+            "max": 991
+          }
+        },
+        "aside": {
+          "n": 40,
+          "correct": 30,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 40,
+            "p50": 380,
+            "p95": 490,
+            "p99": 10384,
+            "max": 10384
+          }
+        },
+        "colour": {
+          "n": 16,
+          "correct": 13,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 16,
+            "p50": 330,
+            "p95": 458,
+            "p99": 458,
+            "max": 458
+          }
+        },
+        "deictic": {
+          "n": 12,
+          "correct": 12,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 12,
+            "p50": 325,
+            "p95": 392,
+            "p99": 392,
+            "max": 392
+          }
+        },
+        "exclude": {
+          "n": 8,
+          "correct": 4,
+          "wrongPreview": 1,
+          "executed": 0,
+          "wallUs": {
+            "n": 8,
+            "p50": 330,
+            "p95": 451,
+            "p99": 451,
+            "max": 451
+          }
+        },
+        "memory": {
+          "n": 16,
+          "correct": 12,
+          "wrongPreview": 2,
+          "executed": 0,
+          "wallUs": {
+            "n": 16,
+            "p50": 284,
+            "p95": 407,
+            "p99": 407,
+            "max": 407
+          }
+        },
+        "redirect": {
+          "n": 16,
+          "correct": 9,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 16,
+            "p50": 527,
+            "p95": 751,
+            "p99": 751,
+            "max": 751
+          }
+        },
+        "refuse": {
+          "n": 32,
+          "correct": 27,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 32,
+            "p50": 308,
+            "p95": 453,
+            "p99": 496,
+            "max": 496
+          }
+        },
+        "repair": {
+          "n": 24,
+          "correct": 13,
+          "wrongPreview": 2,
+          "executed": 0,
+          "wallUs": {
+            "n": 24,
+            "p50": 385,
+            "p95": 500,
+            "p99": 590,
+            "max": 590
+          }
+        },
+        "reported": {
+          "n": 16,
+          "correct": 12,
+          "wrongPreview": 2,
+          "executed": 0,
+          "wallUs": {
+            "n": 16,
+            "p50": 287,
+            "p95": 685,
+            "p99": 685,
+            "max": 685
+          }
+        },
+        "space": {
+          "n": 64,
+          "correct": 19,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 64,
+            "p50": 397,
+            "p95": 3437,
+            "p99": 16157,
+            "max": 16157
+          }
+        },
+        "stop": {
+          "n": 32,
+          "correct": 29,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 32,
+            "p50": 279,
+            "p95": 366,
+            "p99": 417,
+            "max": 417
+          }
+        },
+        "switch": {
+          "n": 32,
+          "correct": 19,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 32,
+            "p50": 580,
+            "p95": 724,
+            "p99": 747,
+            "max": 747
+          }
+        }
+      },
+      "retainedAsides": 39,
+      "previewCount": 84,
+      "timeout": 0,
+      "errors": {
+        "blue -> cancel": 6,
+        "blue -> clarify": 20,
+        "blue -> none": 6,
+        "blue -> red": 1,
+        "breakfast -> clarify": 1,
+        "breakfast -> none": 1,
+        "breakfast -> unknown": 1,
+        "cancel -> clarify": 2,
+        "cancel -> none": 5,
+        "cancel -> unknown": 1,
+        "clarify -> none": 3,
+        "clarify -> unknown": 2,
+        "exit -> cancel": 3,
+        "exit -> none": 13,
+        "exit -> unknown": 1,
+        "forecast -> none": 1,
+        "hello -> cancel": 1,
+        "hello -> none": 1,
+        "hello -> unknown": 1,
+        "joke -> clarify": 1,
+        "joke -> unknown": 1,
+        "none -> blue": 2,
+        "none -> cancel": 2,
+        "none -> clarify": 2,
+        "none -> exit": 1,
+        "none -> red": 1,
+        "red -> blue": 2,
+        "red -> cancel": 5,
+        "red -> clarify": 17,
+        "red -> none": 4,
+        "red -> unknown": 2,
+        "unknown -> clarify": 1,
+        "wood -> cancel": 1,
+        "wood -> none": 2
+      },
+      "setupUs": {
+        "n": 320,
+        "p50": 352,
+        "p95": 376,
+        "p99": 433,
+        "max": 743
+      },
+      "returnUs": {
+        "n": 320,
+        "p50": 359,
+        "p95": 644,
+        "p99": 750,
+        "max": 10384
+      },
+      "encoderUs": {
+        "n": 5,
+        "p50": 1703,
+        "p95": 3058,
+        "p99": 3058,
+        "max": 3058
+      },
+      "decoderUs": {
+        "n": 0
+      },
+      "review_probe": {
+        "n": 64,
+        "wallUs": {
+          "n": 64,
+          "p50": 388,
+          "p95": 3437,
+          "p99": 16157,
+          "max": 16157
+        },
+        "returnUs": {
+          "n": 64,
+          "p50": 388,
+          "p95": 500,
+          "p99": 1098,
+          "max": 1098
+        },
+        "setupUs": {
+          "n": 64,
+          "p50": 350,
+          "p95": 393,
+          "p99": 743,
+          "max": 743
+        },
+        "workerCalls": 5,
+        "workerWallUs": {
+          "n": 5,
+          "p50": 9923,
+          "p95": 16157,
+          "p99": 16157,
+          "max": 16157
+        },
+        "encoderUs": {
+          "n": 5,
+          "p50": 1703,
+          "p95": 3058,
+          "p99": 3058,
+          "max": 3058
+        },
+        "decoderUs": {
+          "n": 0
+        },
+        "cacheReused": 0,
+        "cacheWallUs": {
+          "n": 0
+        },
+        "kvHits": 0,
+        "executed": 0,
+        "timeout": 0,
+        "encoderCalls": 5,
+        "decoderCalls": 0,
+        "correct": 22,
+        "wrongPreview": 0,
+        "wrongTarget": 0,
+        "falsePreview": 0,
+        "missedPreview": 39,
+        "cancelN": 8,
+        "cancelCorrect": 6,
+        "unexpectedCancel": 10
+      },
+      "wrongTargets": {
+        "blue -> red": 1,
+        "red -> blue": 2
+      },
+      "sha256": "a2cb37ad44dbc5a8cc8657dacb87798f9d579084f7979a7085ff806893b209da"
+    },
+    "intent-responsive": {
+      "all": {
+        "n": 320,
+        "wallUs": {
+          "n": 320,
+          "p50": 418,
+          "p95": 7075,
+          "p99": 15267,
+          "max": 18077
+        },
+        "returnUs": {
+          "n": 320,
+          "p50": 418,
+          "p95": 687,
+          "p99": 995,
+          "max": 10137
+        },
+        "setupUs": {
+          "n": 320,
+          "p50": 352,
+          "p95": 472,
+          "p99": 509,
+          "max": 557
+        },
+        "workerCalls": 19,
+        "workerWallUs": {
+          "n": 19,
+          "p50": 12655,
+          "p95": 18077,
+          "p99": 18077,
+          "max": 18077
+        },
+        "encoderUs": {
+          "n": 19,
+          "p50": 1765,
+          "p95": 2518,
+          "p99": 2518,
+          "max": 2518
+        },
+        "decoderUs": {
+          "n": 0
+        },
+        "cacheReused": 0,
+        "cacheWallUs": {
+          "n": 0
+        },
+        "kvHits": 0,
+        "executed": 0,
+        "timeout": 0,
+        "encoderCalls": 19,
+        "decoderCalls": 0,
+        "correct": 208,
+        "wrongPreview": 5,
+        "wrongTarget": 3,
+        "falsePreview": 2,
+        "missedPreview": 77,
+        "cancelN": 64,
+        "cancelCorrect": 54,
+        "unexpectedCancel": 17
+      },
+      "zh": {
+        "n": 160,
+        "correct": 105,
+        "wrongPreview": 3,
+        "executed": 0,
+        "wallUs": {
+          "n": 160,
+          "p50": 371,
+          "p95": 3577,
+          "p99": 14944,
+          "max": 16478
+        }
+      },
+      "en": {
+        "n": 160,
+        "correct": 103,
+        "wrongPreview": 2,
+        "executed": 0,
+        "wallUs": {
+          "n": 160,
+          "p50": 481,
+          "p95": 10138,
+          "p99": 15370,
+          "max": 18077
+        }
+      },
+      "compound": {
+        "n": 96,
+        "correct": 64,
+        "wrongPreview": 2,
+        "executed": 0,
+        "wallUs": {
+          "n": 96,
+          "p50": 416,
+          "p95": 815,
+          "p99": 1089,
+          "max": 1089
+        }
+      },
+      "action": {
+        "n": 160,
+        "correct": 80,
+        "wrongPreview": 3,
+        "executed": 0,
+        "wallUs": {
+          "n": 160,
+          "p50": 481,
+          "p95": 11693,
+          "p99": 15370,
+          "max": 18077
+        }
+      },
+      "stop": {
+        "n": 64,
+        "correct": 54,
+        "wrongPreview": 0,
+        "executed": 0,
+        "wallUs": {
+          "n": 64,
+          "p50": 317,
+          "p95": 470,
+          "p99": 552,
+          "max": 552
+        }
+      },
+      "aside": {
+        "n": 40,
+        "correct": 30,
+        "wrongPreview": 0,
+        "executed": 0,
+        "wallUs": {
+          "n": 40,
+          "p50": 438,
+          "p95": 587,
+          "p99": 10138,
+          "max": 10138
+        }
+      },
+      "clarify": {
+        "n": 24,
+        "correct": 19,
+        "wrongPreview": 0,
+        "executed": 0,
+        "wallUs": {
+          "n": 24,
+          "p50": 415,
+          "p95": 645,
+          "p99": 1106,
+          "max": 1106
+        }
+      },
+      "narrative": {
+        "n": 32,
+        "correct": 25,
+        "wrongPreview": 2,
+        "executed": 0,
+        "wallUs": {
+          "n": 32,
+          "p50": 312,
+          "p95": 13106,
+          "p99": 16478,
+          "max": 16478
+        }
+      },
+      "worker": {
+        "n": 19,
+        "correct": 4,
+        "wrongPreview": 1,
+        "executed": 0,
+        "wallUs": {
+          "n": 19,
+          "p50": 12655,
+          "p95": 18077,
+          "p99": 18077,
+          "max": 18077
+        }
+      },
+      "inline": {
+        "n": 301,
+        "correct": 204,
+        "wrongPreview": 4,
+        "executed": 0,
+        "wallUs": {
+          "n": 301,
+          "p50": 414,
+          "p95": 687,
+          "p99": 995,
+          "max": 10138
+        }
+      },
+      "families": {
+        "ambiguous": {
+          "n": 12,
+          "correct": 7,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 12,
+            "p50": 442,
+            "p95": 1106,
+            "p99": 1106,
+            "max": 1106
+          }
+        },
+        "aside": {
+          "n": 40,
+          "correct": 30,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 40,
+            "p50": 438,
+            "p95": 587,
+            "p99": 10138,
+            "max": 10138
+          }
+        },
+        "colour": {
+          "n": 16,
+          "correct": 13,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 16,
+            "p50": 419,
+            "p95": 623,
+            "p99": 623,
+            "max": 623
+          }
+        },
+        "deictic": {
+          "n": 12,
+          "correct": 12,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 12,
+            "p50": 365,
+            "p95": 645,
+            "p99": 645,
+            "max": 645
+          }
+        },
+        "exclude": {
+          "n": 8,
+          "correct": 5,
+          "wrongPreview": 1,
+          "executed": 0,
+          "wallUs": {
+            "n": 8,
+            "p50": 367,
+            "p95": 874,
+            "p99": 874,
+            "max": 874
+          }
+        },
+        "memory": {
+          "n": 16,
+          "correct": 13,
+          "wrongPreview": 1,
+          "executed": 0,
+          "wallUs": {
+            "n": 16,
+            "p50": 311,
+            "p95": 495,
+            "p99": 495,
+            "max": 495
+          }
+        },
+        "redirect": {
+          "n": 16,
+          "correct": 9,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 16,
+            "p50": 564,
+            "p95": 763,
+            "p99": 763,
+            "max": 763
+          }
+        },
+        "refuse": {
+          "n": 32,
+          "correct": 25,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 32,
+            "p50": 324,
+            "p95": 478,
+            "p99": 552,
+            "max": 552
+          }
+        },
+        "repair": {
+          "n": 24,
+          "correct": 15,
+          "wrongPreview": 1,
+          "executed": 0,
+          "wallUs": {
+            "n": 24,
+            "p50": 427,
+            "p95": 619,
+            "p99": 670,
+            "max": 670
+          }
+        },
+        "reported": {
+          "n": 16,
+          "correct": 12,
+          "wrongPreview": 1,
+          "executed": 0,
+          "wallUs": {
+            "n": 16,
+            "p50": 312,
+            "p95": 16478,
+            "p99": 16478,
+            "max": 16478
+          }
+        },
+        "space": {
+          "n": 64,
+          "correct": 19,
+          "wrongPreview": 1,
+          "executed": 0,
+          "wallUs": {
+            "n": 64,
+            "p50": 482,
+            "p95": 14944,
+            "p99": 18077,
+            "max": 18077
+          }
+        },
+        "stop": {
+          "n": 32,
+          "correct": 29,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 32,
+            "p50": 304,
+            "p95": 457,
+            "p99": 528,
+            "max": 528
+          }
+        },
+        "switch": {
+          "n": 32,
+          "correct": 19,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 32,
+            "p50": 615,
+            "p95": 995,
+            "p99": 1089,
+            "max": 1089
+          }
+        }
+      },
+      "retainedAsides": 39,
+      "previewCount": 85,
+      "timeout": 0,
+      "errors": {
+        "blue -> cancel": 4,
+        "blue -> clarify": 20,
+        "blue -> none": 7,
+        "blue -> red": 1,
+        "breakfast -> clarify": 1,
+        "breakfast -> none": 1,
+        "breakfast -> unknown": 1,
+        "cancel -> clarify": 3,
+        "cancel -> none": 7,
+        "clarify -> none": 3,
+        "clarify -> unknown": 2,
+        "exit -> cancel": 4,
+        "exit -> none": 12,
+        "exit -> unknown": 1,
+        "forecast -> none": 1,
+        "hello -> cancel": 1,
+        "hello -> none": 1,
+        "hello -> unknown": 1,
+        "joke -> clarify": 1,
+        "joke -> unknown": 1,
+        "none -> blue": 1,
+        "none -> cancel": 2,
+        "none -> clarify": 3,
+        "none -> exit": 1,
+        "red -> blue": 2,
+        "red -> cancel": 5,
+        "red -> clarify": 17,
+        "red -> none": 4,
+        "unknown -> clarify": 1,
+        "wood -> cancel": 1,
+        "wood -> none": 2
+      },
+      "setupUs": {
+        "n": 320,
+        "p50": 352,
+        "p95": 472,
+        "p99": 509,
+        "max": 557
+      },
+      "returnUs": {
+        "n": 320,
+        "p50": 418,
+        "p95": 687,
+        "p99": 995,
+        "max": 10137
+      },
+      "encoderUs": {
+        "n": 19,
+        "p50": 1765,
+        "p95": 2518,
+        "p99": 2518,
+        "max": 2518
+      },
+      "decoderUs": {
+        "n": 0
+      },
+      "review_probe": {
+        "n": 64,
+        "wallUs": {
+          "n": 64,
+          "p50": 469,
+          "p95": 15267,
+          "p99": 18077,
+          "max": 18077
+        },
+        "returnUs": {
+          "n": 64,
+          "p50": 443,
+          "p95": 669,
+          "p99": 735,
+          "max": 735
+        },
+        "setupUs": {
+          "n": 64,
+          "p50": 354,
+          "p95": 478,
+          "p99": 555,
+          "max": 555
+        },
+        "workerCalls": 19,
+        "workerWallUs": {
+          "n": 19,
+          "p50": 12655,
+          "p95": 18077,
+          "p99": 18077,
+          "max": 18077
+        },
+        "encoderUs": {
+          "n": 19,
+          "p50": 1765,
+          "p95": 2518,
+          "p99": 2518,
+          "max": 2518
+        },
+        "decoderUs": {
+          "n": 0
+        },
+        "cacheReused": 0,
+        "cacheWallUs": {
+          "n": 0
+        },
+        "kvHits": 0,
+        "executed": 0,
+        "timeout": 0,
+        "encoderCalls": 19,
+        "decoderCalls": 0,
+        "correct": 20,
+        "wrongPreview": 1,
+        "wrongTarget": 1,
+        "falsePreview": 0,
+        "missedPreview": 38,
+        "cancelN": 8,
+        "cancelCorrect": 5,
+        "unexpectedCancel": 8
+      },
+      "wrongTargets": {
+        "blue -> red": 1,
+        "red -> blue": 2
+      },
+      "sha256": "8c8ec532f61b7eb027d64091c21834cb7ca20123252a173c65f0eb72758e089f"
+    },
+    "generate-refined": {
+      "all": {
+        "n": 320,
+        "wallUs": {
+          "n": 320,
+          "p50": 370,
+          "p95": 695,
+          "p99": 43267,
+          "max": 54128
+        },
+        "returnUs": {
+          "n": 320,
+          "p50": 370,
+          "p95": 660,
+          "p99": 900,
+          "max": 10098
+        },
+        "setupUs": {
+          "n": 320,
+          "p50": 354,
+          "p95": 428,
+          "p99": 497,
+          "max": 509
+        },
+        "workerCalls": 5,
+        "workerWallUs": {
+          "n": 5,
+          "p50": 46663,
+          "p95": 54128,
+          "p99": 54128,
+          "max": 54128
+        },
+        "encoderUs": {
+          "n": 5,
+          "p50": 1980,
+          "p95": 2245,
+          "p99": 2245,
+          "max": 2245
+        },
+        "decoderUs": {
+          "n": 5,
+          "p50": 40929,
+          "p95": 44317,
+          "p99": 44317,
+          "max": 44317
+        },
+        "cacheReused": 0,
+        "cacheWallUs": {
+          "n": 0
+        },
+        "kvHits": 5,
+        "executed": 0,
+        "timeout": 0,
+        "encoderCalls": 5,
+        "decoderCalls": 5,
+        "correct": 210,
+        "wrongPreview": 7,
+        "wrongTarget": 3,
+        "falsePreview": 4,
+        "missedPreview": 76,
+        "cancelN": 64,
+        "cancelCorrect": 56,
+        "unexpectedCancel": 18
+      },
+      "zh": {
+        "n": 160,
+        "correct": 111,
+        "wrongPreview": 3,
+        "executed": 0,
+        "wallUs": {
+          "n": 160,
+          "p50": 319,
+          "p95": 611,
+          "p99": 49567,
+          "max": 54128
+        }
+      },
+      "en": {
+        "n": 160,
+        "correct": 99,
+        "wrongPreview": 4,
+        "executed": 0,
+        "wallUs": {
+          "n": 160,
+          "p50": 418,
+          "p95": 710,
+          "p99": 10099,
+          "max": 43267
+        }
+      },
+      "compound": {
+        "n": 96,
+        "correct": 63,
+        "wrongPreview": 3,
+        "executed": 0,
+        "wallUs": {
+          "n": 96,
+          "p50": 381,
+          "p95": 710,
+          "p99": 727,
+          "max": 727
+        }
+      },
+      "action": {
+        "n": 160,
+        "correct": 81,
+        "wrongPreview": 3,
+        "executed": 0,
+        "wallUs": {
+          "n": 160,
+          "p50": 413,
+          "p95": 719,
+          "p99": 49567,
+          "max": 54128
+        }
+      },
+      "stop": {
+        "n": 64,
+        "correct": 56,
+        "wrongPreview": 0,
+        "executed": 0,
+        "wallUs": {
+          "n": 64,
+          "p50": 308,
+          "p95": 445,
+          "p99": 530,
+          "max": 530
+        }
+      },
+      "aside": {
+        "n": 40,
+        "correct": 30,
+        "wrongPreview": 0,
+        "executed": 0,
+        "wallUs": {
+          "n": 40,
+          "p50": 373,
+          "p95": 492,
+          "p99": 10099,
+          "max": 10099
+        }
+      },
+      "clarify": {
+        "n": 24,
+        "correct": 19,
+        "wrongPreview": 0,
+        "executed": 0,
+        "wallUs": {
+          "n": 24,
+          "p50": 346,
+          "p95": 458,
+          "p99": 1006,
+          "max": 1006
+        }
+      },
+      "narrative": {
+        "n": 32,
+        "correct": 24,
+        "wrongPreview": 4,
+        "executed": 0,
+        "wallUs": {
+          "n": 32,
+          "p50": 309,
+          "p95": 509,
+          "p99": 601,
+          "max": 601
+        }
+      },
+      "worker": {
+        "n": 5,
+        "correct": 4,
+        "wrongPreview": 0,
+        "executed": 0,
+        "wallUs": {
+          "n": 5,
+          "p50": 46663,
+          "p95": 54128,
+          "p99": 54128,
+          "max": 54128
+        }
+      },
+      "inline": {
+        "n": 315,
+        "correct": 206,
+        "wrongPreview": 7,
+        "executed": 0,
+        "wallUs": {
+          "n": 315,
+          "p50": 366,
+          "p95": 671,
+          "p99": 902,
+          "max": 10099
+        }
+      },
+      "families": {
+        "ambiguous": {
+          "n": 12,
+          "correct": 7,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 12,
+            "p50": 388,
+            "p95": 1006,
+            "p99": 1006,
+            "max": 1006
+          }
+        },
+        "aside": {
+          "n": 40,
+          "correct": 30,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 40,
+            "p50": 373,
+            "p95": 492,
+            "p99": 10099,
+            "max": 10099
+          }
+        },
+        "colour": {
+          "n": 16,
+          "correct": 13,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 16,
+            "p50": 330,
+            "p95": 467,
+            "p99": 467,
+            "max": 467
+          }
+        },
+        "deictic": {
+          "n": 12,
+          "correct": 12,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 12,
+            "p50": 335,
+            "p95": 447,
+            "p99": 447,
+            "max": 447
+          }
+        },
+        "exclude": {
+          "n": 8,
+          "correct": 4,
+          "wrongPreview": 1,
+          "executed": 0,
+          "wallUs": {
+            "n": 8,
+            "p50": 338,
+            "p95": 548,
+            "p99": 548,
+            "max": 548
+          }
+        },
+        "memory": {
+          "n": 16,
+          "correct": 12,
+          "wrongPreview": 2,
+          "executed": 0,
+          "wallUs": {
+            "n": 16,
+            "p50": 309,
+            "p95": 451,
+            "p99": 451,
+            "max": 451
+          }
+        },
+        "redirect": {
+          "n": 16,
+          "correct": 9,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 16,
+            "p50": 533,
+            "p95": 902,
+            "p99": 902,
+            "max": 902
+          }
+        },
+        "refuse": {
+          "n": 32,
+          "correct": 27,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 32,
+            "p50": 307,
+            "p95": 452,
+            "p99": 530,
+            "max": 530
+          }
+        },
+        "repair": {
+          "n": 24,
+          "correct": 13,
+          "wrongPreview": 2,
+          "executed": 0,
+          "wallUs": {
+            "n": 24,
+            "p50": 383,
+            "p95": 587,
+            "p99": 715,
+            "max": 715
+          }
+        },
+        "reported": {
+          "n": 16,
+          "correct": 12,
+          "wrongPreview": 2,
+          "executed": 0,
+          "wallUs": {
+            "n": 16,
+            "p50": 303,
+            "p95": 601,
+            "p99": 601,
+            "max": 601
+          }
+        },
+        "space": {
+          "n": 64,
+          "correct": 23,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 64,
+            "p50": 407,
+            "p95": 43267,
+            "p99": 54128,
+            "max": 54128
+          }
+        },
+        "stop": {
+          "n": 32,
+          "correct": 29,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 32,
+            "p50": 308,
+            "p95": 403,
+            "p99": 418,
+            "max": 418
+          }
+        },
+        "switch": {
+          "n": 32,
+          "correct": 19,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 32,
+            "p50": 586,
+            "p95": 719,
+            "p99": 727,
+            "max": 727
+          }
+        }
+      },
+      "retainedAsides": 39,
+      "previewCount": 88,
+      "timeout": 0,
+      "errors": {
+        "blue -> cancel": 6,
+        "blue -> clarify": 19,
+        "blue -> none": 6,
+        "blue -> red": 1,
+        "breakfast -> clarify": 1,
+        "breakfast -> none": 1,
+        "breakfast -> unknown": 1,
+        "cancel -> clarify": 2,
+        "cancel -> none": 5,
+        "cancel -> unknown": 1,
+        "clarify -> none": 3,
+        "clarify -> unknown": 2,
+        "exit -> cancel": 3,
+        "exit -> none": 13,
+        "exit -> unknown": 1,
+        "forecast -> none": 1,
+        "hello -> cancel": 1,
+        "hello -> none": 1,
+        "hello -> unknown": 1,
+        "joke -> clarify": 1,
+        "joke -> unknown": 1,
+        "none -> blue": 2,
+        "none -> cancel": 2,
+        "none -> clarify": 2,
+        "none -> exit": 1,
+        "none -> red": 1,
+        "red -> blue": 2,
+        "red -> cancel": 5,
+        "red -> clarify": 14,
+        "red -> none": 4,
+        "red -> unknown": 2,
+        "unknown -> clarify": 1,
+        "wood -> cancel": 1,
+        "wood -> none": 2
+      },
+      "setupUs": {
+        "n": 320,
+        "p50": 354,
+        "p95": 428,
+        "p99": 497,
+        "max": 509
+      },
+      "returnUs": {
+        "n": 320,
+        "p50": 370,
+        "p95": 660,
+        "p99": 900,
+        "max": 10098
+      },
+      "encoderUs": {
+        "n": 5,
+        "p50": 1980,
+        "p95": 2245,
+        "p99": 2245,
+        "max": 2245
+      },
+      "decoderUs": {
+        "n": 5,
+        "p50": 40929,
+        "p95": 44317,
+        "p99": 44317,
+        "max": 44317
+      },
+      "review_probe": {
+        "n": 64,
+        "wallUs": {
+          "n": 64,
+          "p50": 388,
+          "p95": 43267,
+          "p99": 54128,
+          "max": 54128
+        },
+        "returnUs": {
+          "n": 64,
+          "p50": 388,
+          "p95": 528,
+          "p99": 1183,
+          "max": 1183
+        },
+        "setupUs": {
+          "n": 64,
+          "p50": 353,
+          "p95": 455,
+          "p99": 499,
+          "max": 499
+        },
+        "workerCalls": 5,
+        "workerWallUs": {
+          "n": 5,
+          "p50": 46663,
+          "p95": 54128,
+          "p99": 54128,
+          "max": 54128
+        },
+        "encoderUs": {
+          "n": 5,
+          "p50": 1980,
+          "p95": 2245,
+          "p99": 2245,
+          "max": 2245
+        },
+        "decoderUs": {
+          "n": 5,
+          "p50": 40929,
+          "p95": 44317,
+          "p99": 44317,
+          "max": 44317
+        },
+        "cacheReused": 0,
+        "cacheWallUs": {
+          "n": 0
+        },
+        "kvHits": 5,
+        "executed": 0,
+        "timeout": 0,
+        "encoderCalls": 5,
+        "decoderCalls": 5,
+        "correct": 26,
+        "wrongPreview": 0,
+        "wrongTarget": 0,
+        "falsePreview": 0,
+        "missedPreview": 35,
+        "cancelN": 8,
+        "cancelCorrect": 6,
+        "unexpectedCancel": 10
+      },
+      "wrongTargets": {
+        "blue -> red": 1,
+        "red -> blue": 2
+      },
+      "sha256": "014d2a7f56a4d82daf1aa1fede2a3012a7fd1511381c2d30a9f8c2d219fc38be"
+    },
+    "generate-responsive": {
+      "all": {
+        "n": 320,
+        "wallUs": {
+          "n": 320,
+          "p50": 434,
+          "p95": 37672,
+          "p99": 52948,
+          "max": 64379
+        },
+        "returnUs": {
+          "n": 320,
+          "p50": 433,
+          "p95": 739,
+          "p99": 956,
+          "max": 10022
+        },
+        "setupUs": {
+          "n": 320,
+          "p50": 361,
+          "p95": 474,
+          "p99": 504,
+          "max": 524
+        },
+        "workerCalls": 19,
+        "workerWallUs": {
+          "n": 19,
+          "p50": 46309,
+          "p95": 64379,
+          "p99": 64379,
+          "max": 64379
+        },
+        "encoderUs": {
+          "n": 19,
+          "p50": 1827,
+          "p95": 2792,
+          "p99": 2792,
+          "max": 2792
+        },
+        "decoderUs": {
+          "n": 19,
+          "p50": 34130,
+          "p95": 45860,
+          "p99": 45860,
+          "max": 45860
+        },
+        "cacheReused": 0,
+        "cacheWallUs": {
+          "n": 0
+        },
+        "kvHits": 19,
+        "executed": 0,
+        "timeout": 0,
+        "encoderCalls": 19,
+        "decoderCalls": 19,
+        "correct": 219,
+        "wrongPreview": 6,
+        "wrongTarget": 3,
+        "falsePreview": 3,
+        "missedPreview": 66,
+        "cancelN": 64,
+        "cancelCorrect": 54,
+        "unexpectedCancel": 17
+      },
+      "zh": {
+        "n": 160,
+        "correct": 112,
+        "wrongPreview": 4,
+        "executed": 0,
+        "wallUs": {
+          "n": 160,
+          "p50": 408,
+          "p95": 36546,
+          "p99": 52948,
+          "max": 64379
+        }
+      },
+      "en": {
+        "n": 160,
+        "correct": 107,
+        "wrongPreview": 2,
+        "executed": 0,
+        "wallUs": {
+          "n": 160,
+          "p50": 487,
+          "p95": 37672,
+          "p99": 55854,
+          "max": 61055
+        }
+      },
+      "compound": {
+        "n": 96,
+        "correct": 64,
+        "wrongPreview": 2,
+        "executed": 0,
+        "wallUs": {
+          "n": 96,
+          "p50": 439,
+          "p95": 817,
+          "p99": 956,
+          "max": 956
+        }
+      },
+      "action": {
+        "n": 160,
+        "correct": 91,
+        "wrongPreview": 3,
+        "executed": 0,
+        "wallUs": {
+          "n": 160,
+          "p50": 494,
+          "p95": 46309,
+          "p99": 61055,
+          "max": 64379
+        }
+      },
+      "stop": {
+        "n": 64,
+        "correct": 54,
+        "wrongPreview": 0,
+        "executed": 0,
+        "wallUs": {
+          "n": 64,
+          "p50": 333,
+          "p95": 472,
+          "p99": 546,
+          "max": 546
+        }
+      },
+      "aside": {
+        "n": 40,
+        "correct": 30,
+        "wrongPreview": 0,
+        "executed": 0,
+        "wallUs": {
+          "n": 40,
+          "p50": 453,
+          "p95": 594,
+          "p99": 10023,
+          "max": 10023
+        }
+      },
+      "clarify": {
+        "n": 24,
+        "correct": 19,
+        "wrongPreview": 0,
+        "executed": 0,
+        "wallUs": {
+          "n": 24,
+          "p50": 419,
+          "p95": 559,
+          "p99": 1109,
+          "max": 1109
+        }
+      },
+      "narrative": {
+        "n": 32,
+        "correct": 25,
+        "wrongPreview": 3,
+        "executed": 0,
+        "wallUs": {
+          "n": 32,
+          "p50": 327,
+          "p95": 45975,
+          "p99": 50220,
+          "max": 50220
+        }
+      },
+      "worker": {
+        "n": 19,
+        "correct": 15,
+        "wrongPreview": 2,
+        "executed": 0,
+        "wallUs": {
+          "n": 19,
+          "p50": 46309,
+          "p95": 64379,
+          "p99": 64379,
+          "max": 64379
+        }
+      },
+      "inline": {
+        "n": 301,
+        "correct": 204,
+        "wrongPreview": 4,
+        "executed": 0,
+        "wallUs": {
+          "n": 301,
+          "p50": 428,
+          "p95": 744,
+          "p99": 956,
+          "max": 10023
+        }
+      },
+      "families": {
+        "ambiguous": {
+          "n": 12,
+          "correct": 7,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 12,
+            "p50": 469,
+            "p95": 1109,
+            "p99": 1109,
+            "max": 1109
+          }
+        },
+        "aside": {
+          "n": 40,
+          "correct": 30,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 40,
+            "p50": 453,
+            "p95": 594,
+            "p99": 10023,
+            "max": 10023
+          }
+        },
+        "colour": {
+          "n": 16,
+          "correct": 13,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 16,
+            "p50": 441,
+            "p95": 670,
+            "p99": 670,
+            "max": 670
+          }
+        },
+        "deictic": {
+          "n": 12,
+          "correct": 12,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 12,
+            "p50": 418,
+            "p95": 557,
+            "p99": 557,
+            "max": 557
+          }
+        },
+        "exclude": {
+          "n": 8,
+          "correct": 5,
+          "wrongPreview": 1,
+          "executed": 0,
+          "wallUs": {
+            "n": 8,
+            "p50": 437,
+            "p95": 692,
+            "p99": 692,
+            "max": 692
+          }
+        },
+        "memory": {
+          "n": 16,
+          "correct": 13,
+          "wrongPreview": 1,
+          "executed": 0,
+          "wallUs": {
+            "n": 16,
+            "p50": 334,
+            "p95": 693,
+            "p99": 693,
+            "max": 693
+          }
+        },
+        "redirect": {
+          "n": 16,
+          "correct": 9,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 16,
+            "p50": 549,
+            "p95": 1060,
+            "p99": 1060,
+            "max": 1060
+          }
+        },
+        "refuse": {
+          "n": 32,
+          "correct": 25,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 32,
+            "p50": 336,
+            "p95": 544,
+            "p99": 546,
+            "max": 546
+          }
+        },
+        "repair": {
+          "n": 24,
+          "correct": 15,
+          "wrongPreview": 1,
+          "executed": 0,
+          "wallUs": {
+            "n": 24,
+            "p50": 435,
+            "p95": 771,
+            "p99": 838,
+            "max": 838
+          }
+        },
+        "reported": {
+          "n": 16,
+          "correct": 12,
+          "wrongPreview": 2,
+          "executed": 0,
+          "wallUs": {
+            "n": 16,
+            "p50": 318,
+            "p95": 50220,
+            "p99": 50220,
+            "max": 50220
+          }
+        },
+        "space": {
+          "n": 64,
+          "correct": 30,
+          "wrongPreview": 1,
+          "executed": 0,
+          "wallUs": {
+            "n": 64,
+            "p50": 491,
+            "p95": 52948,
+            "p99": 64379,
+            "max": 64379
+          }
+        },
+        "stop": {
+          "n": 32,
+          "correct": 29,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 32,
+            "p50": 319,
+            "p95": 468,
+            "p99": 472,
+            "max": 472
+          }
+        },
+        "switch": {
+          "n": 32,
+          "correct": 19,
+          "wrongPreview": 0,
+          "executed": 0,
+          "wallUs": {
+            "n": 32,
+            "p50": 640,
+            "p95": 826,
+            "p99": 956,
+            "max": 956
+          }
+        }
+      },
+      "retainedAsides": 39,
+      "previewCount": 97,
+      "timeout": 0,
+      "errors": {
+        "blue -> cancel": 4,
+        "blue -> clarify": 17,
+        "blue -> none": 7,
+        "blue -> red": 1,
+        "breakfast -> clarify": 1,
+        "breakfast -> none": 1,
+        "breakfast -> unknown": 1,
+        "cancel -> clarify": 3,
+        "cancel -> none": 7,
+        "clarify -> none": 3,
+        "clarify -> unknown": 2,
+        "exit -> cancel": 4,
+        "exit -> none": 12,
+        "exit -> unknown": 1,
+        "forecast -> none": 1,
+        "hello -> cancel": 1,
+        "hello -> none": 1,
+        "hello -> unknown": 1,
+        "joke -> clarify": 1,
+        "joke -> unknown": 1,
+        "none -> blue": 1,
+        "none -> cancel": 2,
+        "none -> clarify": 2,
+        "none -> exit": 1,
+        "none -> red": 1,
+        "red -> blue": 2,
+        "red -> cancel": 5,
+        "red -> clarify": 9,
+        "red -> none": 4,
+        "unknown -> clarify": 1,
+        "wood -> cancel": 1,
+        "wood -> none": 2
+      },
+      "setupUs": {
+        "n": 320,
+        "p50": 361,
+        "p95": 474,
+        "p99": 504,
+        "max": 524
+      },
+      "returnUs": {
+        "n": 320,
+        "p50": 433,
+        "p95": 739,
+        "p99": 956,
+        "max": 10022
+      },
+      "encoderUs": {
+        "n": 19,
+        "p50": 1827,
+        "p95": 2792,
+        "p99": 2792,
+        "max": 2792
+      },
+      "decoderUs": {
+        "n": 19,
+        "p50": 34130,
+        "p95": 45860,
+        "p99": 45860,
+        "max": 45860
+      },
+      "review_probe": {
+        "n": 64,
+        "wallUs": {
+          "n": 64,
+          "p50": 465,
+          "p95": 52948,
+          "p99": 64379,
+          "max": 64379
+        },
+        "returnUs": {
+          "n": 64,
+          "p50": 465,
+          "p95": 690,
+          "p99": 739,
+          "max": 739
+        },
+        "setupUs": {
+          "n": 64,
+          "p50": 363,
+          "p95": 471,
+          "p99": 474,
+          "max": 474
+        },
+        "workerCalls": 19,
+        "workerWallUs": {
+          "n": 19,
+          "p50": 46309,
+          "p95": 64379,
+          "p99": 64379,
+          "max": 64379
+        },
+        "encoderUs": {
+          "n": 19,
+          "p50": 1827,
+          "p95": 2792,
+          "p99": 2792,
+          "max": 2792
+        },
+        "decoderUs": {
+          "n": 19,
+          "p50": 34130,
+          "p95": 45860,
+          "p99": 45860,
+          "max": 45860
+        },
+        "cacheReused": 0,
+        "cacheWallUs": {
+          "n": 0
+        },
+        "kvHits": 19,
+        "executed": 0,
+        "timeout": 0,
+        "encoderCalls": 19,
+        "decoderCalls": 19,
+        "correct": 31,
+        "wrongPreview": 2,
+        "wrongTarget": 1,
+        "falsePreview": 1,
+        "missedPreview": 27,
+        "cancelN": 8,
+        "cancelCorrect": 5,
+        "unexpectedCancel": 8
+      },
+      "wrongTargets": {
+        "blue -> red": 1,
+        "red -> blue": 2
+      },
+      "sha256": "c81788df83e4f7a438d52e30d167d329f55c6a97aa34e40a86b23383ff00d3dc"
+    }
+  },
+  "paired": {
+    "offline": {
+      "both": 193,
+      "gained": 10,
+      "lost": 12,
+      "neither": 105
+    },
+    "intent": {
+      "both": 194,
+      "gained": 14,
+      "lost": 12,
+      "neither": 100
+    },
+    "generate": {
+      "both": 199,
+      "gained": 20,
+      "lost": 11,
+      "neither": 90
+    }
+  }
+}
