@@ -1,0 +1,19 @@
+{
+  "adapterSha256": "124147104f5cd5bce55d0543b388d87af4ee8f840cdbc63b7d4c89b7dc5607e6",
+  "firstAttempt": {
+    "error": "System.ArgumentException: Invalid observation.",
+    "frozen": "184a6ec864f78fd9b9e3fbd3af21bb8194538671",
+    "predictions": 0,
+    "step": "Constructing first .NET default observation"
+  },
+  "initialLock": "27201110fb8687fb4ed5c3d1c00d699b381b36de91d92de902514d16102922b3",
+  "inputDigest": "6c5d717955c4b9b215895c2d29c5955a240eca9ac4ce84cb17af4d2ea7d1c8bb",
+  "observationAdapter": {
+    "duplicateLabelsRemoved": 2,
+    "emptyTags": 24,
+    "excessAliasesOmitted": 1,
+    "policy": "only overflow rows, drop exact label then keep first 16 others. Refuse if any discarded tail alias occurs in any input of that scene.",
+    "unchangedMarks": 256
+  },
+  "publicDigest": "e40f7827b8f712e5e0f878b8525a4b64d31449fa2ec42089d02bbf091a132b3f"
+}
