@@ -1,0 +1,10 @@
+{
+  "baseline/godot.json": "2f693c14236fb1d1b345c8c7c7426fd21bbe35b1b735b1b0ca10cdc98c9a0322",
+  "baseline/metadata.json": "fc113f42c141de2342fc988550cbb9dc62bddc3636fe3dec08c56c70054b9ca9",
+  "baseline/unity.json": "245d76e41b4c4b240bc70e3dbb1ee8b5e250cf340fe5cc4ba8c628930aa2d245",
+  "candidate/godot.json": "6b7b10106350f7ffc6b6c260c321f4581677fe800f6bc5cc5e24350b755d7c5c",
+  "candidate/metadata.json": "a1cbb29e5efbc793d063b0925bd2741593662d01aac115bd623b53f00442a99b",
+  "candidate/unity.json": "e6f72973d5bcbb95f221a8ad8a0c39095706519e7f60b2683fa03a4e00e67a14",
+  "input.json": "5de02acbff80b14d752b3af4e4c246e7f3eea0540b82aa200feafac5d0021487",
+  "protocol.json": "611b29d937b7b17710d4b0231ab1b272eaf786df6c4a3c9a487a0b21ba7c4f28"
+}

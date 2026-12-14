@@ -87,7 +87,7 @@ def identifier(value):
 
 
 def line(text, limit):
-    require(type(text) is str and text.strip() and len(text.encode("utf-16-le")) <= limit and
+    require(type(text) is str and text.strip() and len(text.encode("utf-16-le")) <= 2 * limit and
             not re.search(r"[\x00-\x1f\x7f-\x9f\u2028-\u202e\u2066-\u2069]", text), "invalid single line")
 
 

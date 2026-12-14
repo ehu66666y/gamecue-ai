@@ -1,0 +1,29 @@
+{
+  "api": "Ask",
+  "clock": "nearest-rank inclusive of first",
+  "confirmation": "never requested",
+  "epoch": 1,
+  "expectedRows": 256,
+  "hosts": [
+    "godot",
+    "unity"
+  ],
+  "independentTurns": true,
+  "language": {
+    "en": 128,
+    "zh": 128
+  },
+  "order": "file",
+  "passes": 1,
+  "revision": 1,
+  "settlement": "never requested",
+  "study": "GameCue Transfer D",
+  "ttl": 300,
+  "unit": "us",
+  "versions": [
+    "baseline",
+    "candidate"
+  ],
+  "warmup": 0,
+  "worlds": 4
+}

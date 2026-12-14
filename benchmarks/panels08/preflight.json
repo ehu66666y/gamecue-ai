@@ -1,0 +1,13 @@
+{
+  "correctedMethod": "68960e093d7454f7c4e6f34a9c90839c190d1ac9d2711518a9cd2ce4d2c6270c",
+  "correctedSha256": "f333c6637716b1f9f1f946ab443c9fa8a484fc4969d8e564ab562a9c5e5f486d",
+  "exception": "ValueError: invalid single line",
+  "file": "benchmarks/advice08/audit.py",
+  "original": "len(text.encode(\"utf-16-le\")) <= limit",
+  "originalMethod": "c4d04a05deada81a24849734f33948c8b17cc1d25c9a61ba25888beb0b8b2b45",
+  "originalSha256": "850f7da5d948834d69eeaaaa9b82bfdc9b6d363ddc7a3007141669448924559d",
+  "reason": "One public label occupies 61 UTF-16 code units. Python compared bytes to a code unit limit. Correct the offline validator to match the declared protocol and SDK.",
+  "replacement": "len(text.encode(\"utf-16-le\")) <= 2 * limit",
+  "status": "R aborted in inputs before building, before starting the host and before any prediction. D unchanged.",
+  "utc": "2026-12-14T16:14:06+00:00"
+}
