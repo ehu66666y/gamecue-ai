@@ -1,0 +1,788 @@
+[
+  {
+    "id": "facetarium",
+    "actor": "dovri",
+    "addresses": [
+      "小砾",
+      "Dovri"
+    ],
+    "verbs": {
+      "loupe": [
+        "magnify",
+        "放大",
+        "zoom in on",
+        "拉近",
+        "enlarge",
+        "放大看"
+      ],
+      "backlight": [
+        "backlight",
+        "打背光",
+        "illuminate",
+        "开背光",
+        "light up",
+        "打亮",
+        "加背光"
+      ],
+      "gem_slice": [
+        "slice",
+        "切开",
+        "section",
+        "剖开",
+        "show a cross section of",
+        "看剖面",
+        "切个剖面",
+        "看截面"
+      ],
+      "gem_spin": [
+        "spin",
+        "旋转",
+        "rotate",
+        "转动",
+        "转一下",
+        "转一转",
+        "转个圈"
+      ]
+    },
+    "items": [
+      {
+        "id": "gem_ruby",
+        "generation": 1,
+        "label": "朱弦晶",
+        "verbs": [
+          "loupe",
+          "backlight",
+          "gem_slice"
+        ],
+        "names": [
+          "朱弦晶",
+          "朱弦",
+          "Emberchord",
+          "Red Needle"
+        ],
+        "tags": [
+          "mineral",
+          "needle"
+        ],
+        "distance": 4.7,
+        "player_distance": 2.1,
+        "horizontal": 0.24,
+        "alignment": 0.94
+      },
+      {
+        "id": "gem_stag",
+        "generation": 1,
+        "label": "珊鹿石",
+        "verbs": [
+          "loupe",
+          "gem_slice",
+          "gem_spin"
+        ],
+        "names": [
+          "珊鹿石",
+          "珊鹿",
+          "Coralhart",
+          "Pink Antler"
+        ],
+        "tags": [
+          "mineral",
+          "branch"
+        ],
+        "distance": 2.3,
+        "player_distance": 5.7,
+        "horizontal": -0.47,
+        "alignment": 0.85
+      },
+      {
+        "id": "gem_fan",
+        "generation": 1,
+        "label": "白耳珀",
+        "verbs": [
+          "backlight",
+          "gem_slice",
+          "gem_spin"
+        ],
+        "names": [
+          "白耳珀",
+          "白耳",
+          "Pearlpin",
+          "Pale Fan"
+        ],
+        "tags": [
+          "mineral",
+          "fan"
+        ],
+        "distance": 6.6,
+        "player_distance": 2.9,
+        "horizontal": -0.85,
+        "alignment": 0.46
+      },
+      {
+        "id": "gem_wheel",
+        "generation": 1,
+        "label": "墨轮石",
+        "verbs": [
+          "loupe",
+          "backlight",
+          "gem_spin"
+        ],
+        "names": [
+          "墨轮石",
+          "墨轮",
+          "Inkwhorl",
+          "Black Pinwheel"
+        ],
+        "tags": [
+          "mineral",
+          "disk"
+        ],
+        "distance": 3.6,
+        "player_distance": 5.1,
+        "horizontal": 0.84,
+        "alignment": 0.49
+      },
+      {
+        "id": "gem_sail",
+        "generation": 1,
+        "label": "翠帆晶",
+        "verbs": [
+          "loupe",
+          "backlight",
+          "gem_slice",
+          "gem_spin"
+        ],
+        "names": [
+          "翠帆晶",
+          "翠帆",
+          "Viridfin",
+          "Green Sail"
+        ],
+        "tags": [
+          "mineral",
+          "sail"
+        ],
+        "distance": 5.5,
+        "player_distance": 3.7,
+        "horizontal": -0.08,
+        "alignment": 0.98
+      },
+      {
+        "id": "gem_pear",
+        "generation": 1,
+        "label": "蜜梨晶",
+        "verbs": [
+          "loupe",
+          "gem_spin"
+        ],
+        "names": [
+          "蜜梨晶",
+          "蜜梨",
+          "Honeybulb",
+          "Gold Pear"
+        ],
+        "tags": [
+          "mineral",
+          "nodule"
+        ],
+        "distance": 3.1,
+        "player_distance": 4.3,
+        "horizontal": 0.56,
+        "alignment": 0.79
+      }
+    ]
+  },
+  {
+    "id": "glowshoal",
+    "actor": "neral",
+    "addresses": [
+      "泡芙",
+      "Neral"
+    ],
+    "verbs": {
+      "critter_trail": [
+        "track",
+        "追踪",
+        "follow",
+        "跟踪",
+        "keep tabs on",
+        "跟着",
+        "跟上"
+      ],
+      "critter_scan": [
+        "scan",
+        "扫描",
+        "analyze",
+        "分析",
+        "inspect",
+        "扫一扫",
+        "扫一下",
+        "检查"
+      ],
+      "critter_photo": [
+        "photograph",
+        "拍照",
+        "snap",
+        "拍",
+        "take a picture of",
+        "拍张照",
+        "get a photo of",
+        "拍一张",
+        "take a photo of",
+        "get a picture of"
+      ],
+      "critter_tag": [
+        "tag",
+        "标记",
+        "mark",
+        "做标记",
+        "flag",
+        "打个标记",
+        "标一下",
+        "加个标记"
+      ]
+    },
+    "items": [
+      {
+        "id": "fauna_dot",
+        "generation": 1,
+        "label": "豆眼鳐",
+        "verbs": [
+          "critter_trail",
+          "critter_scan",
+          "critter_tag"
+        ],
+        "names": [
+          "豆眼鳐",
+          "豆豆",
+          "Beanwing",
+          "Dots"
+        ],
+        "tags": [
+          "critter",
+          "ray"
+        ],
+        "distance": 5.1,
+        "player_distance": 2.7,
+        "horizontal": -0.73,
+        "alignment": 0.65
+      },
+      {
+        "id": "fauna_drum",
+        "generation": 1,
+        "label": "小鼓螺",
+        "verbs": [
+          "critter_scan",
+          "critter_photo",
+          "critter_tag"
+        ],
+        "names": [
+          "小鼓螺",
+          "鼓鼓",
+          "Drumdrop",
+          "Bop"
+        ],
+        "tags": [
+          "critter",
+          "snail"
+        ],
+        "distance": 2.6,
+        "player_distance": 6.1,
+        "horizontal": 0.65,
+        "alignment": 0.73
+      },
+      {
+        "id": "fauna_pop",
+        "generation": 1,
+        "label": "伞灯水母",
+        "verbs": [
+          "critter_trail",
+          "critter_photo",
+          "critter_tag"
+        ],
+        "names": [
+          "伞灯水母",
+          "阿伞",
+          "Capbell",
+          "Poppy"
+        ],
+        "tags": [
+          "critter",
+          "jelly"
+        ],
+        "distance": 3.8,
+        "player_distance": 5.2,
+        "horizontal": 0.92,
+        "alignment": 0.36
+      },
+      {
+        "id": "fauna_whisk",
+        "generation": 1,
+        "label": "薄荷须鱼",
+        "verbs": [
+          "critter_trail",
+          "critter_scan",
+          "critter_photo",
+          "critter_tag"
+        ],
+        "names": [
+          "薄荷须鱼",
+          "胡子",
+          "Whiskermint",
+          "Minty"
+        ],
+        "tags": [
+          "critter",
+          "fish"
+        ],
+        "distance": 6.2,
+        "player_distance": 2.3,
+        "horizontal": -0.27,
+        "alignment": 0.95
+      },
+      {
+        "id": "fauna_wick",
+        "generation": 1,
+        "label": "烛尾虾",
+        "verbs": [
+          "critter_trail",
+          "critter_photo"
+        ],
+        "names": [
+          "烛尾虾",
+          "小烛",
+          "Candlekip",
+          "Wick"
+        ],
+        "tags": [
+          "critter",
+          "shrimp"
+        ],
+        "distance": 3.4,
+        "player_distance": 4.8,
+        "horizontal": -0.91,
+        "alignment": 0.4
+      },
+      {
+        "id": "fauna_duck",
+        "generation": 1,
+        "label": "蓝鳞鸭",
+        "verbs": [
+          "critter_scan",
+          "critter_photo",
+          "critter_tag"
+        ],
+        "names": [
+          "蓝鳞鸭",
+          "阿蓝",
+          "Scalebeak",
+          "Bluebill"
+        ],
+        "tags": [
+          "critter",
+          "duck"
+        ],
+        "distance": 4.7,
+        "player_distance": 3.9,
+        "horizontal": 0.11,
+        "alignment": 0.98
+      }
+    ]
+  },
+  {
+    "id": "inkstage",
+    "actor": "rufri",
+    "addresses": [
+      "小折",
+      "Rufri"
+    ],
+    "verbs": {
+      "panel_line": [
+        "outline",
+        "描边",
+        "trace the edges of",
+        "勾边",
+        "add an outline to",
+        "勾个边",
+        "描个边"
+      ],
+      "panel_negative": [
+        "invert",
+        "反色",
+        "reverse the colors on",
+        "颜色反转",
+        "make a negative of",
+        "转成负片",
+        "变成负片"
+      ],
+      "panel_mirror": [
+        "mirror",
+        "镜像",
+        "flip",
+        "水平翻转",
+        "reflect",
+        "左右翻转",
+        "左右对调"
+      ],
+      "panel_mono": [
+        "desaturate",
+        "去色",
+        "remove the color from",
+        "转黑白",
+        "grayscale",
+        "变黑白",
+        "改成灰度",
+        "转成黑白",
+        "改成黑白",
+        "black and white",
+        "monochrome",
+        "转成灰度"
+      ]
+    },
+    "items": [
+      {
+        "id": "scene_koi",
+        "generation": 1,
+        "label": "鲤王出游",
+        "verbs": [
+          "panel_line",
+          "panel_mirror",
+          "panel_mono"
+        ],
+        "names": [
+          "鲤王出游",
+          "鲤王",
+          "Koi Parade",
+          "Carp King"
+        ],
+        "tags": [
+          "panel",
+          "parade"
+        ],
+        "distance": 3.3,
+        "player_distance": 4.6,
+        "horizontal": 0.55,
+        "alignment": 0.78
+      },
+      {
+        "id": "scene_moon",
+        "generation": 1,
+        "label": "纸月马戏团",
+        "verbs": [
+          "panel_line",
+          "panel_negative",
+          "panel_mono"
+        ],
+        "names": [
+          "纸月马戏团",
+          "纸月",
+          "Paper Circus",
+          "Folded Moon"
+        ],
+        "tags": [
+          "panel",
+          "circus"
+        ],
+        "distance": 5.9,
+        "player_distance": 2.4,
+        "horizontal": -0.93,
+        "alignment": 0.32
+      },
+      {
+        "id": "scene_cat",
+        "generation": 1,
+        "label": "六脚猫戏院",
+        "verbs": [
+          "panel_negative",
+          "panel_mirror",
+          "panel_mono"
+        ],
+        "names": [
+          "六脚猫戏院",
+          "猫戏院",
+          "Sixpaw Show",
+          "Paw Play"
+        ],
+        "tags": [
+          "panel",
+          "stage"
+        ],
+        "distance": 4.1,
+        "player_distance": 3.5,
+        "horizontal": -0.38,
+        "alignment": 0.89
+      },
+      {
+        "id": "scene_peach",
+        "generation": 1,
+        "label": "山桃来信",
+        "verbs": [
+          "panel_line",
+          "panel_negative",
+          "panel_mirror"
+        ],
+        "names": [
+          "山桃来信",
+          "桃信",
+          "Peach Post",
+          "Petal Note"
+        ],
+        "tags": [
+          "panel",
+          "letter"
+        ],
+        "distance": 3.8,
+        "player_distance": 6.4,
+        "horizontal": 0.81,
+        "alignment": 0.52
+      },
+      {
+        "id": "scene_lotus",
+        "generation": 1,
+        "label": "荷塘棋局",
+        "verbs": [
+          "panel_negative",
+          "panel_mirror",
+          "panel_mono"
+        ],
+        "names": [
+          "荷塘棋局",
+          "荷棋",
+          "Lotus Gambit",
+          "Pond Game"
+        ],
+        "tags": [
+          "panel",
+          "game"
+        ],
+        "distance": 2.3,
+        "player_distance": 5.2,
+        "horizontal": -0.08,
+        "alignment": 0.99
+      },
+      {
+        "id": "scene_lantern",
+        "generation": 1,
+        "label": "樱灯集",
+        "verbs": [
+          "panel_line",
+          "panel_negative",
+          "panel_mirror",
+          "panel_mono"
+        ],
+        "names": [
+          "樱灯集",
+          "樱灯",
+          "Cherry Lanterns",
+          "Blossom Fair"
+        ],
+        "tags": [
+          "panel",
+          "fair"
+        ],
+        "distance": 6.8,
+        "player_distance": 2.9,
+        "horizontal": 0.32,
+        "alignment": 0.93
+      }
+    ]
+  },
+  {
+    "id": "rippleleague",
+    "actor": "veski",
+    "addresses": [
+      "糖豆",
+      "Veski"
+    ],
+    "verbs": {
+      "clip_loop": [
+        "loop",
+        "循环播放",
+        "repeat",
+        "循环",
+        "keep replaying",
+        "反复播",
+        "一直重播",
+        "反复放"
+      ],
+      "clip_slow": [
+        "slow",
+        "慢放",
+        "slow down",
+        "慢速播放",
+        "in slow motion",
+        "放慢",
+        "at half speed",
+        "半速播放",
+        "慢动作"
+      ],
+      "clip_reverse": [
+        "reverse",
+        "倒放",
+        "backwards",
+        "反向播放",
+        "backward",
+        "倒着播",
+        "in reverse",
+        "倒着放"
+      ],
+      "clip_arc": [
+        "trace",
+        "画轨迹",
+        "plot",
+        "看轨迹",
+        "show the path of",
+        "显示轨迹",
+        "draw the path of",
+        "叠加轨迹",
+        "画出轨迹",
+        "画条轨迹线"
+      ]
+    },
+    "items": [
+      {
+        "id": "trick_jelly",
+        "generation": 1,
+        "label": "糖珠三跳",
+        "verbs": [
+          "clip_loop",
+          "clip_slow",
+          "clip_reverse"
+        ],
+        "names": [
+          "糖珠三跳",
+          "三跳",
+          "Taffy Triple",
+          "Sugar Hops"
+        ],
+        "tags": [
+          "replay",
+          "bounce"
+        ],
+        "distance": 2.4,
+        "player_distance": 5.8,
+        "horizontal": 0.88,
+        "alignment": 0.44
+      },
+      {
+        "id": "trick_fizz",
+        "generation": 1,
+        "label": "苏打喷泉",
+        "verbs": [
+          "clip_slow",
+          "clip_reverse",
+          "clip_arc"
+        ],
+        "names": [
+          "苏打喷泉",
+          "汽水",
+          "Soda Spout",
+          "Fizz Jet"
+        ],
+        "tags": [
+          "replay",
+          "fountain"
+        ],
+        "distance": 5.8,
+        "player_distance": 2.2,
+        "horizontal": 0.62,
+        "alignment": 0.75
+      },
+      {
+        "id": "trick_ring",
+        "generation": 1,
+        "label": "穿过银圈",
+        "verbs": [
+          "clip_loop",
+          "clip_reverse",
+          "clip_arc"
+        ],
+        "names": [
+          "穿过银圈",
+          "银圈",
+          "Silver Hoop",
+          "Coin Toss"
+        ],
+        "tags": [
+          "replay",
+          "hoop"
+        ],
+        "distance": 3.6,
+        "player_distance": 4.9,
+        "horizontal": -0.87,
+        "alignment": 0.45
+      },
+      {
+        "id": "trick_spring",
+        "generation": 1,
+        "label": "弹簧花园",
+        "verbs": [
+          "clip_loop",
+          "clip_slow",
+          "clip_arc"
+        ],
+        "names": [
+          "弹簧花园",
+          "弹簧",
+          "Spring Grove",
+          "Coil Patch"
+        ],
+        "tags": [
+          "replay",
+          "spring"
+        ],
+        "distance": 6.4,
+        "player_distance": 3.1,
+        "horizontal": -0.04,
+        "alignment": 0.97
+      },
+      {
+        "id": "trick_drop",
+        "generation": 1,
+        "label": "滴水回旋",
+        "verbs": [
+          "clip_loop",
+          "clip_slow",
+          "clip_reverse",
+          "clip_arc"
+        ],
+        "names": [
+          "滴水回旋",
+          "水滴",
+          "Pearl Drop",
+          "Dew Curl"
+        ],
+        "tags": [
+          "replay",
+          "droplet"
+        ],
+        "distance": 4.3,
+        "player_distance": 3.8,
+        "horizontal": -0.32,
+        "alignment": 0.91
+      },
+      {
+        "id": "trick_amber",
+        "generation": 1,
+        "label": "琥珀螺旋",
+        "verbs": [
+          "clip_slow",
+          "clip_arc"
+        ],
+        "names": [
+          "琥珀螺旋",
+          "琥珀圈",
+          "Amber Helix",
+          "Toffee Twist"
+        ],
+        "tags": [
+          "replay",
+          "helix"
+        ],
+        "distance": 3.1,
+        "player_distance": 6.3,
+        "horizontal": 0.38,
+        "alignment": 0.9
+      }
+    ]
+  }
+]
