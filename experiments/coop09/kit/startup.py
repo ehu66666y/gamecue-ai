@@ -54,6 +54,7 @@ def analyze(raw):
         check(tuple(x["prewarm"] for x in rows)==ORDER,"incomplete or reordered trial")
         groups=defaultdict(list)
         for x in rows:
+            check(x["host"]==host, "runtime identity mismatch")
             hz=x["frequency"]
             check(type(hz) is int and hz>0 and x["setupTicks"]>0 and
                   (x["warmTicks"]>0 if x["prewarm"] else x["warmTicks"]==0),"clock")

@@ -133,7 +133,8 @@ def launch(host, payload, engine=None, editor=None, test="reader"):
             print(host,marker)
             return
         engine_run(command,game,"GAMECUE_TRANSFER07 ")
-        results=load(game/("godot.json" if host=="godot" else "unity.json"))
+        results=load(game/(host+".json"))
+        require(results.get("host")==host, "runtime identity mismatch")
         require(len(results["rows"])==len(payload["turns"]) and results["frequency"]>0,"incomplete run")
         permits = {w["id"]:{(verb,item["id"]) for item in w["items"] for verb in item["verbs"]}
                    for w in payload["worlds"]}

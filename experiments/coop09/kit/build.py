@@ -31,7 +31,16 @@ def content(p):
 def driver(cs):
     original = scope.driver("dotnet" if cs else "godot",True)
     if cs:
-        result = harden.once(original, "public World[] worlds", "public bool prewarm { get; set; }\n        public World[] worlds")
+        # Both runtimes compile the same source. The historical probe defaults
+        # to "unity" even under dotnet. Stamp the actual build into lab traces.
+        result = harden.once(original, '        public string host { get; set; } = "unity";',
+                             """#if UNITY_2022_3_OR_NEWER
+        public string host { get; set; } = "unity";
+#else
+        public string host { get; set; } = "dotnet";
+#endif""")
+        result = harden.once(result, 'new FileStream("unity.json",', 'new FileStream(result.host + ".json",')
+        result = harden.once(result, "public World[] worlds", "public bool prewarm { get; set; }\n        public World[] worlds")
         result = harden.once(result, "public long setupTicks", "public long warmTicks { get; set; }\n        public long setupTicks")
         return harden.once(result, "        int tick = 0;", """        if (data.prewarm)
         {
