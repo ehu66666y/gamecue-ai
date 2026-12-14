@@ -1,5 +1,5 @@
 extends SceneTree
-## Learning example. All text and labels in this room are public, authored fixtures.
+## Two public fixtures for learning the API. This tests no complex data or physical devices.
 
 const Ledger := preload("res://addons/gamecue_ai/interaction.gd")
 const Perception := preload("res://addons/gamecue_ai/perception.gd")
@@ -8,15 +8,16 @@ const Plan := preload("res://addons/gamecue_ai/review_plan.gd")
 const Scene := preload("res://addons/gamecue_ai/scene_reference.gd")
 const Attributes := preload("res://addons/gamecue_ai/attribute_evidence.gd")
 const Client := preload("res://addons/gamecue_ai/review_client.gd")
+const COLOR_NAMES := {"hue.blue": ["blue", "蓝色"], "hue.amber": ["amber", "琥珀色"]}
 
 var world := Ledger.new()
 var eyes := Perception.new("guide", 1)
 var turns := Coordinator.new()
 var visible := [
 	{"id": "bay.a", "generation": 1, "label": "Blue terminal at window", "verbs": ["scan"],
-		"tags": ["blue"], "names": ["terminal"], "distance": 2, "alignment": 0},
+		"tags": ["hue.blue"], "names": ["terminal", "终端"], "distance": 2, "alignment": 0},
 	{"id": "bay.b", "generation": 1, "label": "Amber terminal at door", "verbs": ["scan"],
-		"tags": ["amber"], "names": ["terminal"], "distance": 2, "alignment": 0},
+		"tags": ["hue.amber"], "names": ["terminal", "终端"], "distance": 2, "alignment": 0},
 ]
 var tick := 0
 var notes := []
@@ -25,8 +26,13 @@ var failed := false
 
 func observe() -> Dictionary:
 	tick += 1
+	# In a game, check permission independently of sight and advance sequence even within a tick.
 	var sights := visible.map(func(item): return Perception.sight(item))
-	return eyes.sample("guide", 1, 1, tick, tick, sights, visible)
+	var frame := eyes.sample("guide", 1, 1, tick, tick, sights, visible)
+	if not frame.valid:
+		turns.invalidate()
+		push_warning("Observation rejected (%s)" % frame.reason)
+	return frame
 
 
 func encode(text: String) -> Array:
@@ -46,9 +52,19 @@ func record(action: Dictionary) -> bool:
 	return notes.back() == action.target
 
 
-## Godot builds the turn context from frame.actor, frame.revision and frame.items.
+## One synonym group per public property. Look up only tags on this turn's offered item.
+func color_features(item: Dictionary) -> Array:
+	var groups := []
+	for tag in item.tags:
+		if COLOR_NAMES.has(tag):
+			groups.append(COLOR_NAMES[tag])
+	return groups
+
+
+## Pass the original Perception frame to the coordinator.
 ## An empty result belongs to an obsolete turn. Keep the latest UI intact.
-func propose(input: String, encoder: Callable, service: Client = null, approved_text := "") -> Dictionary:
+func propose(input: String, encoder: Callable, service: Client = null, approved_text := "",
+		language := "en") -> Dictionary:
 	var frame := observe()
 	var local := turns.ask(input, frame)
 	var ids := turns.candidate_ids()
@@ -58,17 +74,17 @@ func propose(input: String, encoder: Callable, service: Client = null, approved_
 	var options := offered.map(func(item): return {"target": item.id, "label": item.label})
 	if approved_text.strip_edges().is_empty():
 		service = null
-	var q := turns.begin_review(local, frame, approved_text if service else input, "en", options, 3000)
+	var q := turns.begin_review(local, frame, approved_text if service else input, language, options, 3000)
 	if q.is_empty():
 		return turns.current()
 
-	# Each fixture has one visible color tag. Preserve the original choice order.
+	# Preserve the original choice order.
 	var rows := []
 	var vectors := []
 	for choice in q.choices:
-		rows.append(Scene.publish(q, choice, [offered[choice.rank - 1].tags]))
+		rows.append(Scene.publish(q, choice, color_features(offered[choice.rank - 1])))
 		vectors.append(encoder.call(choice.label))
-	var color := Attributes.vote(q, rows, ["terminal"], ["scan"])
+	var color := Attributes.vote(q, rows, ["terminal", "终端"], ["scan", "扫描"])
 	var location := Plan.cosines(q, "location", encoder.call(q.text), vectors, 9000, 1000)
 	var pending_turn: int = turns.current().turn
 	var reply := await turns.decide(q, [color, location], service)
@@ -105,7 +121,7 @@ func _initialize() -> void:
 
 # Scripted UI events. In a game bind confirm to a fresh player press on the displayed preview.
 func run() -> void:
-	if not world.reset(1) or not turns.configure(world, eyes, {"scan": ["scan"]}, true):
+	if not world.reset(1) or not turns.configure(world, eyes, {"scan": ["scan", "扫描"]}, true):
 		quit(1)
 		return
 	var fake := ExampleReviewer.new()
@@ -114,15 +130,17 @@ func run() -> void:
 	var shown := await propose(full_line, encode, fake, full_line)
 	check(shown.can_confirm and shown.target == "bay.b" and shown.reason == "consensus" and fake.calls == 0,
 			"Local agreement -> amber preview, no service call")
+	# Text withdrawal with a valid frame. A separate Stop button calls turns.invalidate() immediately.
 	check(turns.ask("stop", observe()).route == "cancel" and not turns.confirm(shown.token, observe(), guard) \
 			and not turns.settle(shown.token, observe(), guard, record) and notes.is_empty(),
 			"Stop -> old receipt rejected")
 
 	var short_line := "Scan the amber terminal"
 	var missing := await propose(short_line, encode)
-	var private_turn := await propose(short_line, encode, fake)
+	var private_turn := await propose("扫描琥珀色终端", encode, fake, "", "zh")
 	check(missing.route == "clarify" and missing.reason == "unavailable" and not missing.can_confirm \
-			and private_turn.route == "clarify" and not private_turn.can_confirm and fake.calls == 0,
+			and private_turn.route == "clarify" and private_turn.reason == "unavailable" \
+			and not private_turn.can_confirm and fake.calls == 0,
 			"Missing service or permission -> clarify")
 	var reviewed := await propose(short_line, encode, fake, short_line)
 	check(reviewed.can_confirm and reviewed.target == "bay.b" and reviewed.reason == "reviewed" \

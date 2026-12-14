@@ -1,10 +1,22 @@
 # 同伴现在能看见什么？
 
-[English](PERCEPTION.md) · [运行测试](../tests/perception/README.md)
+GameCue AI 0.8.0 · LSM · [English](PERCEPTION.md) · [运行测试](../tests/perception/README.md)
 
 墙后传来一声响，小梅可以再听一听。走到能看清的位置，她才知道面前有个柜子。转过身后，她还记得刚才的方向，但这个方向不能用来打开柜子。
 
 在游戏线程上为每个角色建一个 `Perception`。每次采样提供**同一时刻的两份输入**。第一份是角色实际感知到的线索。第二份由游戏独立核对，只保留角色此刻能看见、获准交互且未被阻挡的物体。移除已销毁、停用或被禁止的目标。两份记录里的实例代次、公开描述、能力和空间数据都要一致。把整张场景清单当作授权清单会破坏这层检查。
+
+## 填写一件物品
+
+下面的柜子只是上手用的简单例子。三次模拟采样不能说明复杂传感器数据或真实机身上的表现。
+
+| 字段 | 允许的值 |
+| --- | --- |
+| `actor`、`id`、`tags` 和 `verbs` 的每一项 | 各用 1–64 个 ASCII 字符，范围为 `[A-Za-z0-9_.-]`。当前清单中 ID 不能重复。每件物品可有 0–32 个标签、1–32 个动作。 |
+| `label`、`names` | 公开名称最多 128 个 UTF-16 码元。最多 16 个公开别名，每个最多 64 个码元。中文物名写在这里。“打开”登记为动作 `open` 的说法。 |
+| `generation`、`distance`、`alignment` | 实例代次为正整数，距离为有限非负数，朝向为 −1 到 1 的有限数。Godot 需要三个数组，空的 `tags`、`names` 也要传 `[]`。 |
+
+属性只翻译本轮公开物品的标签。[终端示例](COORDINATION.zh-CN.md)把 `hue.amber` 映射为一组同义词 `["amber", "琥珀色"]`。把“琥珀色”直接写进 `tags`，Godot 采样可能返回 `invalid_live`，C# 构造 `ObservedItem` 时会抛出异常。
 
 ## C# 和 Unity
 
@@ -17,13 +29,17 @@ static class Example
     {
         var senses = new Perception("mei", epoch: 1, memoryTicks: 4, capacity: 2);
         var cabinet = new ObservedItem("cabinet", 1, "柜子",
-            new[] { "open" }, new[] { "furniture" }, distance: 3, alignment: 1);
+            new[] { "open" }, new[] { "furniture" }, new[] { "cupboard", "橱柜" }, distance: 3, alignment: 1);
 
         var heard = senses.Sample("mei", 1, 0, 10, 0,
             new[] { Percept.Sound("unknown", 40) }, System.Array.Empty<ObservedItem>());
         var seen = senses.Sample("mei", 1, 0, 11, 1,
             new[] { Percept.Sight(cabinet, 90, "front") }, new[] { cabinet });
-        var context = new TurnContext(seen.Actor, seen.Revision, seen.Items);
+        if (!seen.Valid || !senses.IsCurrent(seen, "mei", 1, 0, 11, 1))
+        {
+            System.Console.Error.WriteLine(seen.Valid ? "stale" : seen.Reason);
+            return;
+        }
         var lost = senses.Sample("mei", 1, 0, 12, 2,
             System.Array.Empty<Percept>(), System.Array.Empty<ObservedItem>());
         // 依次得到 listen、preview、reobserve。只有 seen.Items 里有柜子。
@@ -46,16 +62,21 @@ var senses := P.new("mei", 1, 4, 2)
 
 func observe_cupboard() -> Dictionary:
     var cabinet := {"id": "cabinet", "generation": 1, "label": "柜子", "verbs": ["open"],
-        "tags": ["furniture"], "names": [], "distance": 3, "alignment": 1}
+        "tags": ["furniture"], "names": ["cupboard", "橱柜"], "distance": 3, "alignment": 1}
     var heard := senses.sample("mei", 1, 0, 10, 0, [P.sound("unknown", 40)], [])
     var seen := senses.sample("mei", 1, 0, 11, 1, [P.sight(cabinet, 90, "front")], [cabinet])
+    if not seen.valid or not senses.is_current(seen, "mei", 1, 0, 11, 1):
+        push_warning("stale" if seen.valid else seen.reason)
+        return {}
     var lost := senses.sample("mei", 1, 0, 12, 2, [], [])
     return {"heard": heard.next, "seen": seen.next, "now": lost.next}
 ```
 
 实机场景里，把 `perception_sensor_2d.gd` 挂在视点的 Node2D 上，局部 +X 指向视野前方。在物理步里调用 `sensor.scan(senses, actor, epoch, revision, tick, sequence, permitted_points, sound_positions, proximity_positions)`。传入获准的 `smart_object.gd` 交互点和两组 Vector2 信号世界坐标。把 `occluders` 设为障碍所在的层，设为零会关闭传感器自己的射线检测。自定义场景可分别调用 `see(item, position, allowed)`、`hear(position)` 和 `nearby(position)`。
 
-向 `interaction.gd` 的 `observe` 只传 `frame.items`。构建 Grounded 上下文时，目标与可用动作也从这些物体中筛选。不要传入隐藏物体的别名、距离或节点。保存提议时的场景修订号，在确认和结算前重新核对。
+`smart_object.gd` **每次**进入场景树都会在 `_enter_tree()` 里分配新的 `generation`，对象池里的节点重新入树也一样。入树前填写的值会被覆盖。等节点入树后再读取、更新缓存，确认和结算都核对当前代次。如果节点一直留在树内却换成了另一件物品，宿主需要给它新的身份。
+
+调用 `interaction.gd` 的 `observe` 时，可见清单只取 `frame.items`。构建 Grounded 上下文时，目标与可用动作也从这些物体中筛选。不要传入隐藏物体的别名、距离或节点。保存提议时的场景修订号。
 
 ### Godot 固定视点下复用物件资料
 
@@ -87,6 +108,10 @@ func scan(tick: int, seq: int, revision: int, clear_view: bool, live_permission:
 建议只在加载当前房间时准备需要的物件。[Godot 对照测量](../benchmarks/senses08/catalog/README.zh-CN.md)中，一次登记全部 65,536 个静态物件用时 782 毫秒。
 
 ## 如何处理采样结果
+
+已有感知采样时，推荐直接用 [ReviewCoordinator](COORDINATION.zh-CN.md)，复核关闭时也适用。`ask` 接收**原始帧**，`confirm` 和 `settle` 各传重新采样得到的原始帧。复制的字典或 `for_signal` 的结果无法通过身份校验。若使用 [LiveCommands](COMMANDS.zh-CN.md)，先用宿主当前的批次信息核对 `valid` 和 `is_current`，只取 `{actor, revision, items}` 三个字段，另传 `frame.tick`。C# 对应 `new TurnContext(frame.Actor, frame.Revision, frame.Items)` 和 `frame.Tick`。
+
+采样失败就禁用确认并显示原因。`invalid_live` 先查重复 ID、字段类型和标签拼写，`stale` 先查时钟回退、序号重复。旧批次被拒时，上一次的快照可能仍通过校验，不能退回去用。玩家撤回时即便采样失败，也要立即调用 `invalidate()` / `Invalidate()`，同时停止游戏自己的移动，不等复核服务返回。
 
 | Next | 界面建议 | 候选物体 |
 | --- | --- | --- |
