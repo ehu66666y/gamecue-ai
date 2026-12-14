@@ -1,0 +1,1932 @@
+{
+  "audit": "holdout07e",
+  "sealed_utc": "2026-12-14T11:02:18.186878+00:00",
+  "mode": "Independent AI rereading of all scene-reset items with answer and group columns hidden. No quota fitting.",
+  "indexing": "One-based row position in accepted.json",
+  "input_sha256": "d220dad8aeffca065e7185f43b81d76dd97f806cce3c0ad2e7577a94cabcf399",
+  "accepted_sha256": "b067f26aeebb701396f4615af1dde3a4e1f5c089792baaea75508606efe8853a",
+  "ambiguous": "A second distinct outcome is plausible to the auditor under this scene. Independent of whether the utterance asks for disambiguation.",
+  "underdetermined": "The reply itself fails to specify a unique option and needs a follow-up. This does not necessarily imply label uncertainty.",
+  "entries": [
+    {
+      "index": 1,
+      "label": "exit",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 2,
+      "label": "none",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 3,
+      "label": "forecast",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 4,
+      "label": "exit",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 5,
+      "label": "none",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 6,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 7,
+      "label": "exit",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 8,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 9,
+      "label": "none",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 10,
+      "label": "none",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 11,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 12,
+      "label": "forecast",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 13,
+      "label": "clarify",
+      "ambiguous": false,
+      "underdetermined": true
+    },
+    {
+      "index": 14,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 15,
+      "label": "exit",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 16,
+      "label": "wood",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 17,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 18,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 19,
+      "label": "joke",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 20,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 21,
+      "label": "clarify",
+      "ambiguous": false,
+      "underdetermined": true
+    },
+    {
+      "index": 22,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 23,
+      "label": "none",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 24,
+      "label": "clarify",
+      "ambiguous": false,
+      "underdetermined": true
+    },
+    {
+      "index": 25,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 26,
+      "label": "hello",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 27,
+      "label": "exit",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 28,
+      "label": "hello",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 29,
+      "label": "wood",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 30,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 31,
+      "label": "clarify",
+      "ambiguous": false,
+      "underdetermined": true
+    },
+    {
+      "index": 32,
+      "label": "none",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 33,
+      "label": "wood",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 34,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 35,
+      "label": "wood",
+      "ambiguous": true,
+      "underdetermined": false
+    },
+    {
+      "index": 36,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 37,
+      "label": "unknown",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 38,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 39,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 40,
+      "label": "exit",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 41,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 42,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 43,
+      "label": "clarify",
+      "ambiguous": false,
+      "underdetermined": true
+    },
+    {
+      "index": 44,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 45,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 46,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 47,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 48,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 49,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 50,
+      "label": "clarify",
+      "ambiguous": true,
+      "underdetermined": true
+    },
+    {
+      "index": 51,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 52,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 53,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 54,
+      "label": "clarify",
+      "ambiguous": false,
+      "underdetermined": true
+    },
+    {
+      "index": 55,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 56,
+      "label": "wood",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 57,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 58,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 59,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 60,
+      "label": "none",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 61,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 62,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 63,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 64,
+      "label": "none",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 65,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 66,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 67,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 68,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 69,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 70,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 71,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 72,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 73,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 74,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 75,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 76,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 77,
+      "label": "breakfast",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 78,
+      "label": "hello",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 79,
+      "label": "none",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 80,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 81,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 82,
+      "label": "none",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 83,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 84,
+      "label": "breakfast",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 85,
+      "label": "none",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 86,
+      "label": "joke",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 87,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 88,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 89,
+      "label": "wood",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 90,
+      "label": "joke",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 91,
+      "label": "wood",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 92,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 93,
+      "label": "none",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 94,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 95,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 96,
+      "label": "clarify",
+      "ambiguous": false,
+      "underdetermined": true
+    },
+    {
+      "index": 97,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 98,
+      "label": "none",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 99,
+      "label": "none",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 100,
+      "label": "hello",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 101,
+      "label": "exit",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 102,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 103,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 104,
+      "label": "exit",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 105,
+      "label": "none",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 106,
+      "label": "forecast",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 107,
+      "label": "wood",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 108,
+      "label": "exit",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 109,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 110,
+      "label": "breakfast",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 111,
+      "label": "unknown",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 112,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 113,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 114,
+      "label": "exit",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 115,
+      "label": "exit",
+      "ambiguous": true,
+      "underdetermined": false
+    },
+    {
+      "index": 116,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 117,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 118,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 119,
+      "label": "clarify",
+      "ambiguous": false,
+      "underdetermined": true
+    },
+    {
+      "index": 120,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 121,
+      "label": "exit",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 122,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 123,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 124,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 125,
+      "label": "none",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 126,
+      "label": "joke",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 127,
+      "label": "hello",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 128,
+      "label": "wood",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 129,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 130,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 131,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 132,
+      "label": "exit",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 133,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 134,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 135,
+      "label": "none",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 136,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 137,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 138,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 139,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 140,
+      "label": "exit",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 141,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 142,
+      "label": "clarify",
+      "ambiguous": false,
+      "underdetermined": true
+    },
+    {
+      "index": 143,
+      "label": "wood",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 144,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 145,
+      "label": "clarify",
+      "ambiguous": false,
+      "underdetermined": true
+    },
+    {
+      "index": 146,
+      "label": "exit",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 147,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 148,
+      "label": "clarify",
+      "ambiguous": false,
+      "underdetermined": true
+    },
+    {
+      "index": 149,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 150,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 151,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 152,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 153,
+      "label": "clarify",
+      "ambiguous": false,
+      "underdetermined": true
+    },
+    {
+      "index": 154,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 155,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 156,
+      "label": "breakfast",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 157,
+      "label": "exit",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 158,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 159,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 160,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 161,
+      "label": "none",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 162,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 163,
+      "label": "none",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 164,
+      "label": "none",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 165,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 166,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 167,
+      "label": "wood",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 168,
+      "label": "joke",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 169,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 170,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 171,
+      "label": "exit",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 172,
+      "label": "none",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 173,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 174,
+      "label": "wood",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 175,
+      "label": "none",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 176,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 177,
+      "label": "none",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 178,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 179,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 180,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 181,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 182,
+      "label": "unknown",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 183,
+      "label": "forecast",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 184,
+      "label": "exit",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 185,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 186,
+      "label": "none",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 187,
+      "label": "wood",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 188,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 189,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 190,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 191,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 192,
+      "label": "hello",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 193,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 194,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 195,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 196,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 197,
+      "label": "wood",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 198,
+      "label": "clarify",
+      "ambiguous": false,
+      "underdetermined": true
+    },
+    {
+      "index": 199,
+      "label": "forecast",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 200,
+      "label": "unknown",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 201,
+      "label": "clarify",
+      "ambiguous": false,
+      "underdetermined": true
+    },
+    {
+      "index": 202,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 203,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 204,
+      "label": "wood",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 205,
+      "label": "clarify",
+      "ambiguous": false,
+      "underdetermined": true
+    },
+    {
+      "index": 206,
+      "label": "wood",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 207,
+      "label": "unknown",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 208,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 209,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 210,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 211,
+      "label": "forecast",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 212,
+      "label": "unknown",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 213,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 214,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 215,
+      "label": "clarify",
+      "ambiguous": false,
+      "underdetermined": true
+    },
+    {
+      "index": 216,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 217,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 218,
+      "label": "wood",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 219,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 220,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 221,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 222,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 223,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 224,
+      "label": "exit",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 225,
+      "label": "none",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 226,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 227,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 228,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 229,
+      "label": "hello",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 230,
+      "label": "forecast",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 231,
+      "label": "exit",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 232,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 233,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 234,
+      "label": "clarify",
+      "ambiguous": false,
+      "underdetermined": true
+    },
+    {
+      "index": 235,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 236,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 237,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 238,
+      "label": "exit",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 239,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 240,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 241,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 242,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 243,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 244,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 245,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 246,
+      "label": "joke",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 247,
+      "label": "forecast",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 248,
+      "label": "wood",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 249,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 250,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 251,
+      "label": "clarify",
+      "ambiguous": false,
+      "underdetermined": true
+    },
+    {
+      "index": 252,
+      "label": "wood",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 253,
+      "label": "none",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 254,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 255,
+      "label": "clarify",
+      "ambiguous": false,
+      "underdetermined": true
+    },
+    {
+      "index": 256,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 257,
+      "label": "none",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 258,
+      "label": "unknown",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 259,
+      "label": "wood",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 260,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 261,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 262,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 263,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 264,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 265,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 266,
+      "label": "hello",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 267,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 268,
+      "label": "clarify",
+      "ambiguous": false,
+      "underdetermined": true
+    },
+    {
+      "index": 269,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 270,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 271,
+      "label": "none",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 272,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 273,
+      "label": "wood",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 274,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 275,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 276,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 277,
+      "label": "exit",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 278,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 279,
+      "label": "clarify",
+      "ambiguous": false,
+      "underdetermined": true
+    },
+    {
+      "index": 280,
+      "label": "breakfast",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 281,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 282,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 283,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 284,
+      "label": "breakfast",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 285,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 286,
+      "label": "exit",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 287,
+      "label": "unknown",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 288,
+      "label": "joke",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 289,
+      "label": "none",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 290,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 291,
+      "label": "wood",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 292,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 293,
+      "label": "breakfast",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 294,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 295,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 296,
+      "label": "none",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 297,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 298,
+      "label": "clarify",
+      "ambiguous": false,
+      "underdetermined": true
+    },
+    {
+      "index": 299,
+      "label": "none",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 300,
+      "label": "wood",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 301,
+      "label": "joke",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 302,
+      "label": "breakfast",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 303,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 304,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 305,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 306,
+      "label": "none",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 307,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 308,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 309,
+      "label": "red",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 310,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 311,
+      "label": "clarify",
+      "ambiguous": false,
+      "underdetermined": true
+    },
+    {
+      "index": 312,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 313,
+      "label": "wood",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 314,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 315,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 316,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 317,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 318,
+      "label": "cancel",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 319,
+      "label": "blue",
+      "ambiguous": false,
+      "underdetermined": false
+    },
+    {
+      "index": 320,
+      "label": "exit",
+      "ambiguous": false,
+      "underdetermined": false
+    }
+  ]
+}

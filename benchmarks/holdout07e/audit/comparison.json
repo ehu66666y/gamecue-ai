@@ -1,0 +1,2882 @@
+[
+  {
+    "index": 1,
+    "language": "en",
+    "author": "exit",
+    "independent": "exit",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 2,
+    "language": "zh",
+    "author": "none",
+    "independent": "none",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 3,
+    "language": "zh",
+    "author": "forecast",
+    "independent": "forecast",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 4,
+    "language": "zh",
+    "author": "exit",
+    "independent": "exit",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 5,
+    "language": "en",
+    "author": "none",
+    "independent": "none",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 6,
+    "language": "zh",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 7,
+    "language": "en",
+    "author": "exit",
+    "independent": "exit",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 8,
+    "language": "en",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 9,
+    "language": "en",
+    "author": "none",
+    "independent": "none",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 10,
+    "language": "zh",
+    "author": "none",
+    "independent": "none",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 11,
+    "language": "zh",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 12,
+    "language": "zh",
+    "author": "forecast",
+    "independent": "forecast",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 13,
+    "language": "en",
+    "author": "clarify",
+    "independent": "clarify",
+    "ambiguous": false,
+    "underdetermined": true,
+    "agreed": true
+  },
+  {
+    "index": 14,
+    "language": "zh",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 15,
+    "language": "zh",
+    "author": "exit",
+    "independent": "exit",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 16,
+    "language": "zh",
+    "author": "wood",
+    "independent": "wood",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 17,
+    "language": "en",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 18,
+    "language": "zh",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 19,
+    "language": "en",
+    "author": "joke",
+    "independent": "joke",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 20,
+    "language": "zh",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 21,
+    "language": "zh",
+    "author": "clarify",
+    "independent": "clarify",
+    "ambiguous": false,
+    "underdetermined": true,
+    "agreed": true
+  },
+  {
+    "index": 22,
+    "language": "zh",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 23,
+    "language": "en",
+    "author": "none",
+    "independent": "none",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 24,
+    "language": "zh",
+    "author": "clarify",
+    "independent": "clarify",
+    "ambiguous": false,
+    "underdetermined": true,
+    "agreed": true
+  },
+  {
+    "index": 25,
+    "language": "en",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 26,
+    "language": "en",
+    "author": "hello",
+    "independent": "hello",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 27,
+    "language": "zh",
+    "author": "exit",
+    "independent": "exit",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 28,
+    "language": "en",
+    "author": "hello",
+    "independent": "hello",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 29,
+    "language": "zh",
+    "author": "wood",
+    "independent": "wood",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 30,
+    "language": "en",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 31,
+    "language": "en",
+    "author": "clarify",
+    "independent": "clarify",
+    "ambiguous": false,
+    "underdetermined": true,
+    "agreed": true
+  },
+  {
+    "index": 32,
+    "language": "zh",
+    "author": "none",
+    "independent": "none",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 33,
+    "language": "en",
+    "author": "wood",
+    "independent": "wood",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 34,
+    "language": "zh",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 35,
+    "language": "zh",
+    "author": "wood",
+    "independent": "wood",
+    "ambiguous": true,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 36,
+    "language": "en",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 37,
+    "language": "en",
+    "author": "unknown",
+    "independent": "unknown",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 38,
+    "language": "zh",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 39,
+    "language": "en",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 40,
+    "language": "en",
+    "author": "exit",
+    "independent": "exit",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 41,
+    "language": "zh",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 42,
+    "language": "en",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 43,
+    "language": "zh",
+    "author": "clarify",
+    "independent": "clarify",
+    "ambiguous": false,
+    "underdetermined": true,
+    "agreed": true
+  },
+  {
+    "index": 44,
+    "language": "zh",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 45,
+    "language": "zh",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 46,
+    "language": "zh",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 47,
+    "language": "zh",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 48,
+    "language": "zh",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 49,
+    "language": "en",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 50,
+    "language": "zh",
+    "author": "clarify",
+    "independent": "clarify",
+    "ambiguous": true,
+    "underdetermined": true,
+    "agreed": true
+  },
+  {
+    "index": 51,
+    "language": "en",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 52,
+    "language": "zh",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 53,
+    "language": "en",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 54,
+    "language": "zh",
+    "author": "clarify",
+    "independent": "clarify",
+    "ambiguous": false,
+    "underdetermined": true,
+    "agreed": true
+  },
+  {
+    "index": 55,
+    "language": "zh",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 56,
+    "language": "zh",
+    "author": "wood",
+    "independent": "wood",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 57,
+    "language": "zh",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 58,
+    "language": "zh",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 59,
+    "language": "zh",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 60,
+    "language": "en",
+    "author": "none",
+    "independent": "none",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 61,
+    "language": "en",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 62,
+    "language": "zh",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 63,
+    "language": "zh",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 64,
+    "language": "en",
+    "author": "none",
+    "independent": "none",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 65,
+    "language": "en",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 66,
+    "language": "zh",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 67,
+    "language": "en",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 68,
+    "language": "zh",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 69,
+    "language": "en",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 70,
+    "language": "en",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 71,
+    "language": "zh",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 72,
+    "language": "zh",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 73,
+    "language": "zh",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 74,
+    "language": "en",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 75,
+    "language": "zh",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 76,
+    "language": "zh",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 77,
+    "language": "en",
+    "author": "breakfast",
+    "independent": "breakfast",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 78,
+    "language": "en",
+    "author": "hello",
+    "independent": "hello",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 79,
+    "language": "zh",
+    "author": "none",
+    "independent": "none",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 80,
+    "language": "en",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 81,
+    "language": "zh",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 82,
+    "language": "zh",
+    "author": "none",
+    "independent": "none",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 83,
+    "language": "en",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 84,
+    "language": "zh",
+    "author": "breakfast",
+    "independent": "breakfast",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 85,
+    "language": "zh",
+    "author": "none",
+    "independent": "none",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 86,
+    "language": "zh",
+    "author": "joke",
+    "independent": "joke",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 87,
+    "language": "en",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 88,
+    "language": "zh",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 89,
+    "language": "en",
+    "author": "wood",
+    "independent": "wood",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 90,
+    "language": "zh",
+    "author": "joke",
+    "independent": "joke",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 91,
+    "language": "zh",
+    "author": "wood",
+    "independent": "wood",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 92,
+    "language": "en",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 93,
+    "language": "zh",
+    "author": "none",
+    "independent": "none",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 94,
+    "language": "zh",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 95,
+    "language": "en",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 96,
+    "language": "en",
+    "author": "clarify",
+    "independent": "clarify",
+    "ambiguous": false,
+    "underdetermined": true,
+    "agreed": true
+  },
+  {
+    "index": 97,
+    "language": "zh",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 98,
+    "language": "en",
+    "author": "none",
+    "independent": "none",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 99,
+    "language": "zh",
+    "author": "none",
+    "independent": "none",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 100,
+    "language": "zh",
+    "author": "hello",
+    "independent": "hello",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 101,
+    "language": "en",
+    "author": "exit",
+    "independent": "exit",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 102,
+    "language": "zh",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 103,
+    "language": "zh",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 104,
+    "language": "en",
+    "author": "exit",
+    "independent": "exit",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 105,
+    "language": "en",
+    "author": "none",
+    "independent": "none",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 106,
+    "language": "en",
+    "author": "forecast",
+    "independent": "forecast",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 107,
+    "language": "zh",
+    "author": "wood",
+    "independent": "wood",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 108,
+    "language": "en",
+    "author": "exit",
+    "independent": "exit",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 109,
+    "language": "en",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 110,
+    "language": "en",
+    "author": "breakfast",
+    "independent": "breakfast",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 111,
+    "language": "zh",
+    "author": "unknown",
+    "independent": "unknown",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 112,
+    "language": "en",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 113,
+    "language": "zh",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 114,
+    "language": "zh",
+    "author": "exit",
+    "independent": "exit",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 115,
+    "language": "zh",
+    "author": "exit",
+    "independent": "exit",
+    "ambiguous": true,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 116,
+    "language": "en",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 117,
+    "language": "zh",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 118,
+    "language": "en",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 119,
+    "language": "en",
+    "author": "clarify",
+    "independent": "clarify",
+    "ambiguous": false,
+    "underdetermined": true,
+    "agreed": true
+  },
+  {
+    "index": 120,
+    "language": "en",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 121,
+    "language": "zh",
+    "author": "exit",
+    "independent": "exit",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 122,
+    "language": "en",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 123,
+    "language": "en",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 124,
+    "language": "en",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 125,
+    "language": "en",
+    "author": "none",
+    "independent": "none",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 126,
+    "language": "en",
+    "author": "joke",
+    "independent": "joke",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 127,
+    "language": "zh",
+    "author": "hello",
+    "independent": "hello",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 128,
+    "language": "en",
+    "author": "wood",
+    "independent": "wood",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 129,
+    "language": "zh",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 130,
+    "language": "en",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 131,
+    "language": "zh",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 132,
+    "language": "en",
+    "author": "exit",
+    "independent": "exit",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 133,
+    "language": "en",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 134,
+    "language": "zh",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 135,
+    "language": "zh",
+    "author": "none",
+    "independent": "none",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 136,
+    "language": "zh",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 137,
+    "language": "en",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 138,
+    "language": "zh",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 139,
+    "language": "en",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 140,
+    "language": "en",
+    "author": "exit",
+    "independent": "exit",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 141,
+    "language": "en",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 142,
+    "language": "zh",
+    "author": "clarify",
+    "independent": "clarify",
+    "ambiguous": false,
+    "underdetermined": true,
+    "agreed": true
+  },
+  {
+    "index": 143,
+    "language": "en",
+    "author": "wood",
+    "independent": "wood",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 144,
+    "language": "zh",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 145,
+    "language": "en",
+    "author": "clarify",
+    "independent": "clarify",
+    "ambiguous": false,
+    "underdetermined": true,
+    "agreed": true
+  },
+  {
+    "index": 146,
+    "language": "en",
+    "author": "exit",
+    "independent": "exit",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 147,
+    "language": "en",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 148,
+    "language": "zh",
+    "author": "clarify",
+    "independent": "clarify",
+    "ambiguous": false,
+    "underdetermined": true,
+    "agreed": true
+  },
+  {
+    "index": 149,
+    "language": "zh",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 150,
+    "language": "zh",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 151,
+    "language": "en",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 152,
+    "language": "zh",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 153,
+    "language": "en",
+    "author": "clarify",
+    "independent": "clarify",
+    "ambiguous": false,
+    "underdetermined": true,
+    "agreed": true
+  },
+  {
+    "index": 154,
+    "language": "zh",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 155,
+    "language": "zh",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 156,
+    "language": "en",
+    "author": "breakfast",
+    "independent": "breakfast",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 157,
+    "language": "zh",
+    "author": "exit",
+    "independent": "exit",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 158,
+    "language": "en",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 159,
+    "language": "en",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 160,
+    "language": "en",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 161,
+    "language": "en",
+    "author": "none",
+    "independent": "none",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 162,
+    "language": "en",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 163,
+    "language": "en",
+    "author": "none",
+    "independent": "none",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 164,
+    "language": "zh",
+    "author": "none",
+    "independent": "none",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 165,
+    "language": "en",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 166,
+    "language": "en",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 167,
+    "language": "en",
+    "author": "wood",
+    "independent": "wood",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 168,
+    "language": "zh",
+    "author": "joke",
+    "independent": "joke",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 169,
+    "language": "zh",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 170,
+    "language": "zh",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 171,
+    "language": "zh",
+    "author": "exit",
+    "independent": "exit",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 172,
+    "language": "en",
+    "author": "none",
+    "independent": "none",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 173,
+    "language": "en",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 174,
+    "language": "zh",
+    "author": "wood",
+    "independent": "wood",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 175,
+    "language": "zh",
+    "author": "none",
+    "independent": "none",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 176,
+    "language": "zh",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 177,
+    "language": "zh",
+    "author": "none",
+    "independent": "none",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 178,
+    "language": "zh",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 179,
+    "language": "zh",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 180,
+    "language": "zh",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 181,
+    "language": "zh",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 182,
+    "language": "en",
+    "author": "unknown",
+    "independent": "unknown",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 183,
+    "language": "zh",
+    "author": "forecast",
+    "independent": "forecast",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 184,
+    "language": "en",
+    "author": "exit",
+    "independent": "exit",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 185,
+    "language": "en",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 186,
+    "language": "zh",
+    "author": "none",
+    "independent": "none",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 187,
+    "language": "en",
+    "author": "wood",
+    "independent": "wood",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 188,
+    "language": "en",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 189,
+    "language": "en",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 190,
+    "language": "en",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 191,
+    "language": "en",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 192,
+    "language": "en",
+    "author": "hello",
+    "independent": "hello",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 193,
+    "language": "zh",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 194,
+    "language": "en",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 195,
+    "language": "en",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 196,
+    "language": "en",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 197,
+    "language": "zh",
+    "author": "wood",
+    "independent": "wood",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 198,
+    "language": "en",
+    "author": "clarify",
+    "independent": "clarify",
+    "ambiguous": false,
+    "underdetermined": true,
+    "agreed": true
+  },
+  {
+    "index": 199,
+    "language": "zh",
+    "author": "forecast",
+    "independent": "forecast",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 200,
+    "language": "zh",
+    "author": "unknown",
+    "independent": "unknown",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 201,
+    "language": "zh",
+    "author": "clarify",
+    "independent": "clarify",
+    "ambiguous": false,
+    "underdetermined": true,
+    "agreed": true
+  },
+  {
+    "index": 202,
+    "language": "zh",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 203,
+    "language": "en",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 204,
+    "language": "en",
+    "author": "wood",
+    "independent": "wood",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 205,
+    "language": "zh",
+    "author": "clarify",
+    "independent": "clarify",
+    "ambiguous": false,
+    "underdetermined": true,
+    "agreed": true
+  },
+  {
+    "index": 206,
+    "language": "en",
+    "author": "wood",
+    "independent": "wood",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 207,
+    "language": "zh",
+    "author": "unknown",
+    "independent": "unknown",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 208,
+    "language": "zh",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 209,
+    "language": "en",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 210,
+    "language": "en",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 211,
+    "language": "en",
+    "author": "forecast",
+    "independent": "forecast",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 212,
+    "language": "en",
+    "author": "unknown",
+    "independent": "unknown",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 213,
+    "language": "zh",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 214,
+    "language": "en",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 215,
+    "language": "zh",
+    "author": "clarify",
+    "independent": "clarify",
+    "ambiguous": false,
+    "underdetermined": true,
+    "agreed": true
+  },
+  {
+    "index": 216,
+    "language": "en",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 217,
+    "language": "en",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 218,
+    "language": "en",
+    "author": "wood",
+    "independent": "wood",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 219,
+    "language": "zh",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 220,
+    "language": "zh",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 221,
+    "language": "zh",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 222,
+    "language": "en",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 223,
+    "language": "en",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 224,
+    "language": "zh",
+    "author": "exit",
+    "independent": "exit",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 225,
+    "language": "zh",
+    "author": "none",
+    "independent": "none",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 226,
+    "language": "zh",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 227,
+    "language": "zh",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 228,
+    "language": "en",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 229,
+    "language": "zh",
+    "author": "hello",
+    "independent": "hello",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 230,
+    "language": "en",
+    "author": "forecast",
+    "independent": "forecast",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 231,
+    "language": "en",
+    "author": "exit",
+    "independent": "exit",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 232,
+    "language": "en",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 233,
+    "language": "en",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 234,
+    "language": "en",
+    "author": "clarify",
+    "independent": "clarify",
+    "ambiguous": false,
+    "underdetermined": true,
+    "agreed": true
+  },
+  {
+    "index": 235,
+    "language": "zh",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 236,
+    "language": "en",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 237,
+    "language": "en",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 238,
+    "language": "zh",
+    "author": "exit",
+    "independent": "exit",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 239,
+    "language": "zh",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 240,
+    "language": "zh",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 241,
+    "language": "zh",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 242,
+    "language": "en",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 243,
+    "language": "en",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 244,
+    "language": "en",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 245,
+    "language": "en",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 246,
+    "language": "zh",
+    "author": "joke",
+    "independent": "joke",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 247,
+    "language": "en",
+    "author": "forecast",
+    "independent": "forecast",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 248,
+    "language": "zh",
+    "author": "wood",
+    "independent": "wood",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 249,
+    "language": "zh",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 250,
+    "language": "en",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 251,
+    "language": "zh",
+    "author": "clarify",
+    "independent": "clarify",
+    "ambiguous": false,
+    "underdetermined": true,
+    "agreed": true
+  },
+  {
+    "index": 252,
+    "language": "en",
+    "author": "wood",
+    "independent": "wood",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 253,
+    "language": "en",
+    "author": "none",
+    "independent": "none",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 254,
+    "language": "en",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 255,
+    "language": "en",
+    "author": "clarify",
+    "independent": "clarify",
+    "ambiguous": false,
+    "underdetermined": true,
+    "agreed": true
+  },
+  {
+    "index": 256,
+    "language": "en",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 257,
+    "language": "en",
+    "author": "none",
+    "independent": "none",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 258,
+    "language": "zh",
+    "author": "unknown",
+    "independent": "unknown",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 259,
+    "language": "zh",
+    "author": "wood",
+    "independent": "wood",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 260,
+    "language": "zh",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 261,
+    "language": "en",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 262,
+    "language": "en",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 263,
+    "language": "zh",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 264,
+    "language": "zh",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 265,
+    "language": "en",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 266,
+    "language": "zh",
+    "author": "hello",
+    "independent": "hello",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 267,
+    "language": "en",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 268,
+    "language": "en",
+    "author": "clarify",
+    "independent": "clarify",
+    "ambiguous": false,
+    "underdetermined": true,
+    "agreed": true
+  },
+  {
+    "index": 269,
+    "language": "en",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 270,
+    "language": "zh",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 271,
+    "language": "zh",
+    "author": "none",
+    "independent": "none",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 272,
+    "language": "zh",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 273,
+    "language": "en",
+    "author": "wood",
+    "independent": "wood",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 274,
+    "language": "zh",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 275,
+    "language": "en",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 276,
+    "language": "en",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 277,
+    "language": "zh",
+    "author": "exit",
+    "independent": "exit",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 278,
+    "language": "en",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 279,
+    "language": "en",
+    "author": "clarify",
+    "independent": "clarify",
+    "ambiguous": false,
+    "underdetermined": true,
+    "agreed": true
+  },
+  {
+    "index": 280,
+    "language": "en",
+    "author": "breakfast",
+    "independent": "breakfast",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 281,
+    "language": "zh",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 282,
+    "language": "en",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 283,
+    "language": "en",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 284,
+    "language": "zh",
+    "author": "breakfast",
+    "independent": "breakfast",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 285,
+    "language": "en",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 286,
+    "language": "zh",
+    "author": "exit",
+    "independent": "exit",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 287,
+    "language": "en",
+    "author": "unknown",
+    "independent": "unknown",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 288,
+    "language": "en",
+    "author": "joke",
+    "independent": "joke",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 289,
+    "language": "en",
+    "author": "none",
+    "independent": "none",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 290,
+    "language": "zh",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 291,
+    "language": "zh",
+    "author": "wood",
+    "independent": "wood",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 292,
+    "language": "zh",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 293,
+    "language": "zh",
+    "author": "breakfast",
+    "independent": "breakfast",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 294,
+    "language": "zh",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 295,
+    "language": "zh",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 296,
+    "language": "en",
+    "author": "none",
+    "independent": "none",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 297,
+    "language": "zh",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 298,
+    "language": "zh",
+    "author": "clarify",
+    "independent": "clarify",
+    "ambiguous": false,
+    "underdetermined": true,
+    "agreed": true
+  },
+  {
+    "index": 299,
+    "language": "en",
+    "author": "none",
+    "independent": "none",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 300,
+    "language": "en",
+    "author": "wood",
+    "independent": "wood",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 301,
+    "language": "en",
+    "author": "joke",
+    "independent": "joke",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 302,
+    "language": "zh",
+    "author": "breakfast",
+    "independent": "breakfast",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 303,
+    "language": "zh",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 304,
+    "language": "zh",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 305,
+    "language": "en",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 306,
+    "language": "zh",
+    "author": "none",
+    "independent": "none",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 307,
+    "language": "zh",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 308,
+    "language": "en",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 309,
+    "language": "zh",
+    "author": "red",
+    "independent": "red",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 310,
+    "language": "zh",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 311,
+    "language": "en",
+    "author": "clarify",
+    "independent": "clarify",
+    "ambiguous": false,
+    "underdetermined": true,
+    "agreed": true
+  },
+  {
+    "index": 312,
+    "language": "en",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 313,
+    "language": "zh",
+    "author": "wood",
+    "independent": "wood",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 314,
+    "language": "zh",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 315,
+    "language": "en",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 316,
+    "language": "zh",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 317,
+    "language": "zh",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 318,
+    "language": "en",
+    "author": "cancel",
+    "independent": "cancel",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 319,
+    "language": "en",
+    "author": "blue",
+    "independent": "blue",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  },
+  {
+    "index": 320,
+    "language": "en",
+    "author": "exit",
+    "independent": "exit",
+    "ambiguous": false,
+    "underdetermined": false,
+    "agreed": true
+  }
+]

@@ -1,0 +1,47 @@
+{
+  "source_sha256": "b067f26aeebb701396f4615af1dde3a4e1f5c089792baaea75508606efe8853a",
+  "sealed_annotation_sha256": "2846549f681eb4c577d89fed44a19470dae82daf84181b3e0869b8f4ecffa600",
+  "definition": "Nominal, unweighted Cohen kappa with empirical margins. Disagreement is not by itself proof of a mislabel. Ambiguous means more than one plausible label to the auditor.",
+  "bounds": "Maximum absolute change in any fixed system's exact-match accuracy, in percentage points, if the author labels are replaced by the independent ones, all ambiguous items are changed, or both sets are changed. No model predictions were accessed.",
+  "metrics": {
+    "overall": {
+      "n": 320,
+      "matched": 320,
+      "agreement": 1.0,
+      "cohen_kappa": 1.0,
+      "disagreements": 0,
+      "ambiguous": 3,
+      "ambiguous_disagreements": 0,
+      "disagreement_or_ambiguous": 3,
+      "max_score_shift_if_rescored_pp": 0.0,
+      "max_score_shift_if_all_doubt_changed_pp": 0.9375,
+      "max_score_shift_union_pp": 0.9375
+    },
+    "zh": {
+      "n": 160,
+      "matched": 160,
+      "agreement": 1.0,
+      "cohen_kappa": 1.0,
+      "disagreements": 0,
+      "ambiguous": 3,
+      "ambiguous_disagreements": 0,
+      "disagreement_or_ambiguous": 3,
+      "max_score_shift_if_rescored_pp": 0.0,
+      "max_score_shift_if_all_doubt_changed_pp": 1.875,
+      "max_score_shift_union_pp": 1.875
+    },
+    "en": {
+      "n": 160,
+      "matched": 160,
+      "agreement": 1.0,
+      "cohen_kappa": 1.0,
+      "disagreements": 0,
+      "ambiguous": 0,
+      "ambiguous_disagreements": 0,
+      "disagreement_or_ambiguous": 0,
+      "max_score_shift_if_rescored_pp": 0.0,
+      "max_score_shift_if_all_doubt_changed_pp": 0.0,
+      "max_score_shift_union_pp": 0.0
+    }
+  }
+}
