@@ -1,10 +1,10 @@
 # GameCue AI · Developer tools / 本地工具包
 
-## 0.4.0 preview · Try it without a model / 无模型试用
+## Try it without a model / 无模型试用
 
-This archive contains the .NET CLI, bridge and SDK. For scene training use the separate Fit archive. The Windows Full player runs without these developer tools.
+The CLI, bridge and SDK run independently of the optional [review host](docs/REVIEW.md). These examples are deliberately small teaching aids. Use [WorldCheck](docs/WORLDCHECK.md) from the Fit kit to measure your own scenes and cancellations before shipping. The Windows Full player runs without these developer tools.
 
-本包包含 .NET 命令行、桥接与 SDK。训练场景分类器使用单独的 Fit 开发包。Windows Full 玩家包无需安装这些工具。
+本包提供 .NET 命令行、桥接与 SDK。[复核服务](docs/REVIEW.zh-CN.md)按需启动。这里的小例子只帮助理解和接入。发版前请用 Fit 包里的 [WorldCheck](docs/WORLDCHECK.zh-CN.md) 验证自己的关卡、撤回和误选。Windows Full 玩家包无需安装这些工具。
 
 ```powershell
 dotnet cli/GameAI.Cli.dll control godot/data/edge/control.json
@@ -19,9 +19,15 @@ Expect stationary control, literal search (possibly empty) and fallback keys. Th
 
 默认停步、关键词查找和预置素材键。检索可能为空。最后一条验证无模型行为和停步词。[复测实际模型](docs/COMMAND-CHECKS.md) · [适配器约定](docs/CONTROL-MEDIA.md) · [72 项本地用途](docs/ON-DEVICE.md)
 
+## Optional review / 可选复核
+
+For an agent, start with [the review Skill](skills/gamecue-review/SKILL.md). Keep the three files in `review-host/` together. Use the .NET 10 SDK or ASP.NET Core Runtime 10 on a trusted machine. The host defaults to disabled. Keep credentials out of players. See the [local GGUF setup](docs/LOCAL-REVIEW.md), [engine clients](docs/REVIEW-CLIENTS.md) and [six example outcomes](docs/COORDINATION.md).
+
+给智能体接入时可直接使用[复核 Skill](skills/gamecue-review/SKILL.md)。请保留 `review-host/` 里的三个文件，在可信主机上使用 .NET 10 SDK 或 ASP.NET Core Runtime 10。复核默认关闭，密钥不得打进玩家包。参见[本机 GGUF](docs/LOCAL-REVIEW.zh-CN.md)、[引擎客户端](docs/REVIEW-CLIENTS.zh-CN.md)和[六种结果示例](docs/COORDINATION.zh-CN.md)。
+
 ## English
 
-By LSM, with partial AI assistance. Licensed under [Apache-2.0](LICENSE). See [NOTICE](NOTICE) for attribution. This developer archive includes a .NET Standard 2.1 SDK, CLI, loopback bridge and examples. Models and native runtimes are distributed separately. Install the .NET 10 SDK on a development machine or use the corresponding .NET and ASP.NET Core 10 runtimes.
+By LSM. AI assisted with refining the test workflow, illustrations and parts of the code. Licensed under [Apache-2.0](LICENSE). See [NOTICE](NOTICE) for attribution. This developer archive includes a .NET Standard 2.1 SDK, CLI, loopback bridge and examples. Models and native runtimes are distributed separately. Install the .NET 10 SDK on a development machine or use the corresponding .NET and ASP.NET Core 10 runtimes.
 
 ```powershell
 dotnet cli/GameAI.Cli.dll validate godot/data/ferry.en.json

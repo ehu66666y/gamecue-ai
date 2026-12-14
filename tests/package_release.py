@@ -60,6 +60,25 @@ class ReleaseTests(unittest.TestCase):
                 elif name.startswith(("package/Components/", "package/Editor/", "package/Runtime/")):
                     self.assertIn(name + ".meta", names)
 
+    def test_review_and_observation_distribution(self):
+        instructions = (ROOT / "src/LSM.GameAI.Review/reviewer.txt").read_bytes()
+        for kind in ("tools", "Fit", "benchmarks"):
+            with self.subTest(kind=kind), zipfile.ZipFile(asset(kind)) as archive:
+                for path in (*package.REVIEW_GUIDES, *package.REVIEW_SKILL):
+                    self.assertEqual(archive.read(path), (ROOT / path).read_bytes())
+                self.assertEqual(archive.read("skills/gamecue-review/references/reviewer.txt"), instructions)
+                servers = {path for path in archive.namelist() if path.startswith("review-host/")}
+                self.assertEqual(servers, set(package.REVIEW_HOST) if kind == "tools" else set())
+                if kind != "tools":
+                    for name in ("examples/coordination/run.py", "examples/worldcheck/recorder.gd",
+                                 "tests/scene_reference/run.py", "tools/gamecue_worldcheck/worldcheck.py"):
+                        self.assertIn(name, archive.namelist())
+        for kind in ("Godot", "Godot-demo", "Godot-Store"):
+            with self.subTest(kind=kind), zipfile.ZipFile(asset(kind)) as archive:
+                for module in ("perception", "perception_sensor_2d", "review_wire", "review_plan", "review_coordinator",
+                               "review_client", "attribute_evidence", "scene_reference"):
+                    self.assertIn(f"addons/gamecue_ai/{module}.gd", archive.namelist())
+
     def test_metadata_and_first_scene(self):
         store_addon.verify(asset("Godot-Store"))
         with tarfile.open(OUT / f"com.lsm.gameai-{VERSION}.tgz") as archive:

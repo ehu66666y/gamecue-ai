@@ -232,7 +232,7 @@ def project_sources():
                                           "adaptive.gd", "adaptive_review.gd", "refined.gd", "turn_model.gd",
                                           "turn_guard.gd", "review_cache.gd", "scope.gd",
                                           "grounded.gd", "role_signals.gd", "role_data.gd", "scene_turns.gd", "scene_data.gd",
-                                          "command_language.gd", "live_commands.gd",
+                                          "command_language.gd", "live_commands.gd", "scene_reference.gd", "attribute_evidence.gd",
                                           "perception.gd", "perception_sensor_2d.gd", "review_wire.gd",
                                           "review_client.gd", "review_coordinator.gd", "review_plan.gd",
                                           "studio.gd", "studio_plugin.gd",

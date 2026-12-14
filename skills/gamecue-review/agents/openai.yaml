@@ -1,0 +1,4 @@
+interface:
+  display_name: "GameCue AI Review"
+  short_description: "Connect local votes to a bounded advisory reviewer"
+  default_prompt: "Use $gamecue-review to wire one ambiguous interaction in my project. Keep external review disabled, verify interruption and stale replies offline, and show the measured results."

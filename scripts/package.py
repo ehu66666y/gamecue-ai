@@ -33,7 +33,14 @@ DEVELOPER_PACKAGES = (
 EXTRA_PACKAGES = tuple(f"GameCueAI-{kind}-{VERSION}.zip" for kind in ("Press", "Playground", "source"))
 HABITS_FILES = ("habits.tscn", "habits.gd", "harbour.gd")
 COMMAND_CASES = ("command_cases.txt", "command_strict_cases.txt", "command_discourse_cases.txt")
-SKILLS = ("integrate", "train", "debug", "benchmark", "character", "optimize", "package")
+SKILLS = ("integrate", "review", "train", "debug", "benchmark", "character", "optimize", "package")
+REVIEW_GUIDES = tuple(f"docs/{topic}{suffix}.md" for topic in (
+    "COORDINATION", "LOCAL-REVIEW", "REVIEW", "REVIEW-CLIENTS", "PERCEPTION", "SCENE-REFERENCE",
+    "WORLDCHECK", "LOOKOUT", "UNITY_RAIN_SHELTER", "TIMEOUTS", "NATIVE-REUSE") for suffix in ("", ".zh-CN"))
+REVIEW_SKILL = ("skills/gamecue-review/SKILL.md", "skills/gamecue-review/agents/openai.yaml",
+                "skills/gamecue-review/references/reviewer.txt")
+REVIEW_HOST = tuple("review-host/LSM.GameAI.Review" + suffix for suffix in
+                    (".dll", ".deps.json", ".runtimeconfig.json"))
 ADAPTIVE_INPUTS = "benchmarks/holdout07/"
 ADAPTIVE_RESULTS = "benchmarks/results/2026-12-14-adaptive/"
 REFINEMENT_INPUTS = "benchmarks/holdout07b/"
@@ -115,6 +122,7 @@ def package_unity(target):
                      "Runtime/GroundedTurns.cs", "Runtime/RoleData.cs", "Runtime/RoleSignals.cs",
                      "Runtime/SceneData.cs", "Runtime/SceneIntent.cs",
                      "Runtime/CommandLanguage.cs", "Runtime/LiveCommands.cs",
+                     "Runtime/SceneReference.cs", "Runtime/AttributeEvidence.cs",
                      "Runtime/ReviewCoordinator.cs", "Runtime/ReviewPlan.cs", "Runtime/ReviewTransport.cs", "Runtime/ReviewProtocol.cs",
                      "Runtime/Perception.cs", "Runtime/PerceptionCone.cs", "Components/GameCueSensor.cs",
                      "Components/RainShelterSession.cs", "Components/RainShelterStage.cs",
@@ -207,6 +215,8 @@ def package_godot(target, demo):
         for name in ("adaptive.gd", "adaptive_review.gd", "refined.gd", "turn_model.gd",
                      "turn_guard.gd", "review_cache.gd", "scope.gd", "grounded.gd", "role_data.gd", "role_signals.gd",
                      "scene_data.gd", "scene_turns.gd", "command_language.gd", "live_commands.gd",
+                     "scene_reference.gd", "attribute_evidence.gd", "perception.gd", "perception_sensor_2d.gd",
+                     "review_wire.gd", "review_client.gd", "review_coordinator.gd", "review_plan.gd",
                      "studio.gd", "studio_plugin.gd",
                      "actor_journal.gd", "behavior_heads.gd", "crowd.gd", "nav_approach_3d.gd", "cuepack.gd", "cuepack_schema.gd",
                      "side_dialogue.gd", "local_reader.gd", "spatial_choice.gd", "approach.gd", "smart_object.gd", "interaction.gd", "affordances.gd", "plugin.cfg", "client.gd", "rules.gd", "requests.gd", "control_checks.gd", "control_access.gd", "bundle.gd",
@@ -252,9 +262,10 @@ def package_godot(target, demo):
 
 
 def package_tools(target, work):
-    for project, folder in (("tools/GameAI.Cli", "cli"), ("src/LSM.GameAI.Bridge", "bridge")):
+    for project, folder in (("tools/GameAI.Cli", "cli"), ("src/LSM.GameAI.Bridge", "bridge"),
+                            ("src/LSM.GameAI.Review", "review-host")):
         subprocess.run(["dotnet", "publish", project, "--no-restore", "--nologo", "-c", "Release",
-                        "-p:UseAppHost=false", "-p:IsTransformWebConfigDisabled=true",
+                        "--no-self-contained", "-p:UseAppHost=false", "-p:IsTransformWebConfigDisabled=true",
                         "-o", work / folder], cwd=ROOT, check=True)
     with zipfile.ZipFile(target, "w", compression=zipfile.ZIP_DEFLATED) as archive:
         def write(path, name):
@@ -263,6 +274,10 @@ def package_tools(target, work):
             item.external_attr = 0o100644 << 16
             archive.writestr(item, path.read_bytes())
 
+        if {p.relative_to(work).as_posix() for p in checked_files(work / "review-host")} != set(REVIEW_HOST):
+            raise ValueError("Unexpected files in review host. Ship the framework-dependent host only.")
+        if (ROOT / REVIEW_SKILL[-1]).read_bytes() != (ROOT / "src/LSM.GameAI.Review/reviewer.txt").read_bytes():
+            raise ValueError("The agent instructions must match the embedded review contract.")
         for path in checked_files(work):
             write(path, path.relative_to(work).as_posix())
         for path in checked_files(GODOT / "data/edge"):
@@ -270,6 +285,7 @@ def package_tools(target, work):
         for name in ("LICENSE", "NOTICE", "AUTHORS.md", "docs/API.md", "docs/MODELS.md", "docs/INTEGRATION.md",
                      "docs/ON-DEVICE.md", "docs/CONTROL-MEDIA.md", "docs/COMMAND-CHECKS.md", "docs/VERIFICATION.md",
                      "CONTRIBUTING.md", "docs/BUNDLING.md", *package_fitted.COMMAND_GUIDES,
+                     *REVIEW_GUIDES, *REVIEW_SKILL,
                      "docs/openapi.json", "examples/godot/game_ai.gd", "examples/python/game_ai.py",
                      "examples/pocket/intent.json", "examples/pocket/lines.json",
                      "godot/data/ferry.json", "godot/data/ferry.en.json",
@@ -285,13 +301,16 @@ def package_tools(target, work):
             data = archive.read(path)
             if any(str(ROOT).encode(encoding) in data for encoding in ("utf-8", "utf-16le")):
                 raise RuntimeError("Local build path in " + path)
-        for name in ("cli/GameAI.Cli.dll", "bridge/LSM.GameAI.Bridge.dll", *package_fitted.COMMAND_GUIDES):
+        for name in ("cli/GameAI.Cli.dll", "bridge/LSM.GameAI.Bridge.dll", *REVIEW_HOST, *REVIEW_SKILL,
+                     *package_fitted.COMMAND_GUIDES):
             archive.getinfo(name)
         sdk = archive.read("sdk/netstandard2.1/LSM.GameAI.dll")
         for host in ("cli", "bridge"):
             if archive.read(host + "/LSM.GameAI.dll") != sdk:
                 raise RuntimeError(f"{host} and the portable SDK contain different GameCue assemblies.")
         archive.extractall(work / "smoke")
+    subprocess.run([sys.executable, "tests/GameAI.Review.Tests/published_host.py",
+                    work / "smoke/review-host"], cwd=ROOT, check=True)
     subprocess.run(["dotnet", "cli/GameAI.Cli.dll", "validate",
                     "packages/com.lsm.gameai/Samples~/Harbor/harbor.json"],
                    cwd=work / "smoke", check=True)
@@ -378,6 +397,16 @@ def training_files():
         "tests/verify_specialists.py", "tests/fit.py", "native/THIRD-PARTY.md", "native/PLAYER.txt",
         "native/export_presets.cfg", "godot/project.godot", "godot/README.md"}
     names.update(f"skills/gamecue-{skill}/SKILL.md" for skill in SKILLS)
+    names.update(REVIEW_GUIDES)
+    names.update(REVIEW_SKILL)
+    names.update({"NuGet.Config", "Directory.Build.props", "global.json", "src/LSM.GameAI/LSM.GameAI.csproj",
+                  "tests/worldcheck.py", "tools/gamecue_worldcheck/worldcheck.py"})
+    for folder, entries in (
+            ("tools/gamecue_worldcheck/teaching", "green.jsonl red.jsonl labels.jsonl policy.json"),
+            ("examples/coordination", "Coordination.csproj Program.cs main.gd run.py"),
+            ("examples/worldcheck", "Recorder.cs labels.jsonl policy.json recorder.gd run.py turns.tsv"),
+            ("tests/scene_reference", "Check.cs README.md Shelf.cs check.gd run.py shelf.gd")):
+        names.update(folder + "/" + item for item in entries.split())
     names.update("godot/" + name for name in package_fitted.project_sources())
     names.update("godot/" + name for name in godot_tests())
     names.update(package_fitted.developer_files())
@@ -659,7 +688,9 @@ def package_benchmarks(target, work):
     for name, path in files.items():
         if (":" in name or "\\" in name
                 or any(not part or part.startswith(".") or part.endswith((" ", ".")) for part in name.split("/"))
-                or (name not in ("index.html", "LICENSE", "NOTICE") and path.suffix.lower() not in suffixes)
+                or (name not in ("index.html", "LICENSE", "NOTICE", "NuGet.Config", "Directory.Build.props",
+                                 "src/LSM.GameAI/LSM.GameAI.csproj", "examples/coordination/Coordination.csproj")
+                    and path.suffix.lower() not in suffixes)
                 or not path.is_relative_to(ROOT) or path.resolve(strict=True) != path or not path.is_file()):
             raise ValueError(f"Unexpected benchmark input: {name}")
     with zipfile.ZipFile(target, "w") as archive:

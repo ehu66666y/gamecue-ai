@@ -3,7 +3,7 @@ name: gamecue-integrate
 description: "Connect GameCue AI to a game in Godot 4, Unity or C#. Use for a first offline NPC scene, cancellable dialogue and control previews, adapting game-authored cues or verifying integration with the GameCue harness. 适用于 GameCue AI 接入、首个离线场景与回放验收。"
 ---
 
-# GameCue AI 0.7 · First playable scene
+# GameCue AI 0.8 · First playable scene
 
 Start with one existing NPC, one player event and one visible result in the requested game. Use its language, controls and UI. If the user requests a particular integration or a review only, limit work to that scope.
 
@@ -11,6 +11,7 @@ Start with one existing NPC, one player event and one visible result in the requ
 
 Continue here for the first playable scene. For a narrower request, open just the matching skill in the GameCue checkout.
 
+- [gamecue-review](../gamecue-review/SKILL.md) connects revocable local evidence and an optional local, LAN or hosted second opinion.
 - [gamecue-train](../gamecue-train/SKILL.md) fits a small task head from reviewed examples and optional teacher scores.
 - [gamecue-debug](../gamecue-debug/SKILL.md) traces a missed cue, unexpected action or stale reply.
 - [gamecue-benchmark](../gamecue-benchmark/SKILL.md) checks saved measurements and explains the error and latency figures.
@@ -43,7 +44,7 @@ Choose the relevant engine. Create a game-owned copy of the cue using stable IDs
 
 ### Unity or C#
 
-For a 0.7 companion read `packages/com.lsm.gameai/README.md`. Choose either the managed UPM package or a verified Windows x64 kit in a fresh project. Never overwrite a game's existing Packages or Assets. In a scratch scene open **Tools → GameCue AI → Studio**, create the demo room and compare “Red, wait, switch to blue”. In Play, stop the preview, reject the old ticket, then verify a fresh confirmation. A locked red object or wet wood must block the effect. Bind `CanPerceive`, `Check` and a verified `Complete` callback before adapting to a real game.
+For a 0.8 companion read `packages/com.lsm.gameai/README.md`. Choose either the managed UPM package or a verified Windows x64 kit in a fresh project. Never overwrite a game's existing Packages or Assets. In a scratch scene open **Tools → GameCue AI → Studio**, create the demo room and compare “Red, wait, switch to blue”. In Play, stop the preview, reject the old ticket, then verify a fresh confirmation. A locked red object or wet wood must block the effect. Bind `CanPerceive`, `Check` and a verified `Complete` callback before adapting to a real game.
 
 For local inference check the model files in Studio. Keep the Unity DLL and its dependencies separate from Godot. Verify cancellation on disable, reload and stale results. Record compilation, Mono, Editor Play and a clean Player build as separate results. Do not infer Unity timings from Godot. For the older Harbor sample or a standalone .NET host follow these steps.
 

@@ -40,7 +40,7 @@ ASSETS = ({"Assets/Plugins/x86_64/" + name + ".dll" for name in DLLS}
 # extension or somebody regenerated the native checksum file after adding it.
 RUNTIME = ("Affordances CommandLanguage Control ControlChecks ControlPanel GameAIClient GameBundle GameCue GroundedTurns "
            "IntentMatcher InteractionSession LiveCommands Media MicroMotion Model MotionClips MotionPersonality "
-           "ReviewCoordinator ReviewPlan ReviewProtocol ReviewTransport Perception PerceptionCone "
+           "ReviewCoordinator ReviewPlan ReviewProtocol ReviewTransport Perception PerceptionCone SceneReference AttributeEvidence "
            "NativeBundleRuntime Prompts RoleData RoleSignals SceneData SceneIntent ScopedTurns Search SideDialogue").split()
 SOURCE = {"README.md", "LICENSE.md", "NOTICE.md", "package.json",
           "Runtime/LSM.GameAI.asmdef", *("Runtime/" + name + ".cs" for name in RUNTIME),

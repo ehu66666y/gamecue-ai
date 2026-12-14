@@ -249,7 +249,7 @@ class AssetTests(unittest.TestCase):
         # Check path names only. This test needs neither acceptance data nor inference.
         fit = package.fit_files()
         self.assertEqual({f"skills/gamecue-{name}/SKILL.md" for name in
-                          ("integrate", "train", "debug", "benchmark", "character", "optimize", "package")},
+                          ("integrate", "review", "train", "debug", "benchmark", "character", "optimize", "package")},
                          {name for name in fit if name.startswith("skills/") and name.endswith("/SKILL.md")})
         inputs = "benchmarks/holdout07/"
         results = "benchmarks/results/2026-12-14-adaptive/"
