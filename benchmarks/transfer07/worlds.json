@@ -1,0 +1,958 @@
+[
+  {
+    "id": "afterset",
+    "actor": "luma",
+    "addresses": [
+      "露玛",
+      "Luma"
+    ],
+    "verbs": {
+      "hush_lane": [
+        "mute",
+        "静音",
+        "cut",
+        "silence",
+        "消音",
+        "关掉",
+        "切掉",
+        "关掉声音"
+      ],
+      "solo_lane": [
+        "solo",
+        "独听",
+        "isolate",
+        "单听",
+        "独奏",
+        "单独听",
+        "单独放",
+        "单放",
+        "只放"
+      ],
+      "cycle_clip": [
+        "loop",
+        "循环",
+        "repeat",
+        "循环播放",
+        "循环放",
+        "开循环"
+      ],
+      "gain_up": [
+        "boost",
+        "调高",
+        "raise",
+        "turn up",
+        "bring up",
+        "push up",
+        "加大",
+        "开大",
+        "推高",
+        "调响",
+        "拉高"
+      ]
+    },
+    "items": [
+      {
+        "id": "beat_kick",
+        "generation": 1,
+        "label": "底鼓通道",
+        "verbs": [
+          "hush_lane",
+          "solo_lane",
+          "cycle_clip"
+        ],
+        "names": [
+          "kick",
+          "kick drum",
+          "bass drum",
+          "底鼓",
+          "大鼓",
+          "底鼓轨",
+          "鼓",
+          "鼓轨",
+          "drum",
+          "drum track",
+          "drums"
+        ],
+        "tags": [
+          "percussion",
+          "sample"
+        ],
+        "distance": 6.2,
+        "player_distance": 1.7,
+        "horizontal": -0.2,
+        "alignment": 0.69
+      },
+      {
+        "id": "beat_snare",
+        "generation": 1,
+        "label": "小军鼓通道",
+        "verbs": [
+          "hush_lane",
+          "solo_lane",
+          "cycle_clip"
+        ],
+        "names": [
+          "snare",
+          "snare drum",
+          "军鼓",
+          "小鼓",
+          "小军鼓",
+          "军鼓轨",
+          "鼓",
+          "鼓轨",
+          "drum",
+          "drum track",
+          "drums"
+        ],
+        "tags": [
+          "percussion",
+          "sample"
+        ],
+        "distance": 2.4,
+        "player_distance": 4.4,
+        "horizontal": 0.8,
+        "alignment": 0.53
+      },
+      {
+        "id": "front_voice",
+        "generation": 1,
+        "label": "主唱通道",
+        "verbs": [
+          "hush_lane",
+          "solo_lane",
+          "gain_up"
+        ],
+        "names": [
+          "lead vocal",
+          "lead",
+          "main vocal",
+          "主唱",
+          "主人声",
+          "领唱",
+          "vocal",
+          "vocal track",
+          "voice",
+          "人声",
+          "人声轨",
+          "主唱轨",
+          "lead mic",
+          "主麦",
+          "vocal mic",
+          "麦"
+        ],
+        "tags": [
+          "singer",
+          "live"
+        ],
+        "distance": 3.6,
+        "player_distance": 9.9,
+        "horizontal": -0.9,
+        "alignment": 0.76
+      },
+      {
+        "id": "back_voice",
+        "generation": 1,
+        "label": "和声通道",
+        "verbs": [
+          "hush_lane",
+          "solo_lane",
+          "gain_up"
+        ],
+        "names": [
+          "backing vocals",
+          "harmony",
+          "backing vocal",
+          "backup vocals",
+          "和声",
+          "伴唱",
+          "和声轨",
+          "vocal",
+          "vocal track",
+          "voice",
+          "人声",
+          "人声轨",
+          "harmony mic",
+          "和声麦",
+          "vocal mic",
+          "麦"
+        ],
+        "tags": [
+          "singer",
+          "live"
+        ],
+        "distance": 5.2,
+        "player_distance": 6.7,
+        "horizontal": 0.3,
+        "alignment": 0.89
+      },
+      {
+        "id": "low_riff",
+        "generation": 1,
+        "label": "电贝斯通道",
+        "verbs": [
+          "hush_lane",
+          "solo_lane",
+          "cycle_clip",
+          "gain_up"
+        ],
+        "names": [
+          "electric bass",
+          "bass",
+          "bass line",
+          "贝斯",
+          "电贝斯",
+          "贝司",
+          "贝斯轨",
+          "低音贝斯",
+          "bass track"
+        ],
+        "tags": [
+          "string",
+          "sample"
+        ],
+        "distance": 9.1,
+        "player_distance": 8.5,
+        "horizontal": -0.5,
+        "alignment": 0.97
+      },
+      {
+        "id": "delay_bus",
+        "generation": 1,
+        "label": "延时返回",
+        "verbs": [
+          "hush_lane",
+          "gain_up"
+        ],
+        "names": [
+          "delay",
+          "delay return",
+          "echo",
+          "echo return",
+          "delay channel",
+          "回声",
+          "延时",
+          "延迟",
+          "延迟效果",
+          "效果轨",
+          "延时轨",
+          "回声轨"
+        ],
+        "tags": [
+          "effect"
+        ],
+        "distance": 4.6,
+        "player_distance": 2.6,
+        "horizontal": 0.6,
+        "alignment": 0.43
+      }
+    ]
+  },
+  {
+    "id": "roofgarden",
+    "actor": "teo",
+    "addresses": [
+      "小陶",
+      "Teo"
+    ],
+    "verbs": {
+      "mist_leaf": [
+        "mist",
+        "喷雾",
+        "spritz",
+        "喷点水",
+        "喷水",
+        "喷些水",
+        "喷一喷水",
+        "喷一下水"
+      ],
+      "repot_root": [
+        "repot",
+        "换盆",
+        "transplant",
+        "replant",
+        "移盆",
+        "移栽",
+        "换个盆",
+        "换大盆",
+        "换个大盆"
+      ],
+      "trim_shoot": [
+        "prune",
+        "修剪",
+        "trim",
+        "cut back",
+        "剪枝",
+        "修枝",
+        "打顶",
+        "修一修"
+      ],
+      "pick_crop": [
+        "harvest",
+        "采收",
+        "pick",
+        "gather",
+        "pick from",
+        "collect",
+        "摘",
+        "采摘",
+        "收获",
+        "摘取",
+        "摘点",
+        "摘些",
+        "摘下来"
+      ]
+    },
+    "items": [
+      {
+        "id": "peppermint",
+        "generation": 1,
+        "label": "胡椒薄荷盆栽",
+        "verbs": [
+          "mist_leaf",
+          "repot_root",
+          "trim_shoot",
+          "pick_crop"
+        ],
+        "names": [
+          "mint",
+          "peppermint",
+          "mint plant",
+          "薄荷",
+          "胡椒薄荷",
+          "薄荷叶",
+          "herb",
+          "香草",
+          "herb pot",
+          "香草盆",
+          "potted plant",
+          "plant",
+          "植株",
+          "盆栽",
+          "薄荷盆"
+        ],
+        "tags": [
+          "aromatic",
+          "edible"
+        ],
+        "distance": 1.8,
+        "player_distance": 4.5,
+        "horizontal": 0.2,
+        "alignment": 0.51
+      },
+      {
+        "id": "sweet_basil",
+        "generation": 1,
+        "label": "罗勒盆栽",
+        "verbs": [
+          "mist_leaf",
+          "trim_shoot",
+          "pick_crop"
+        ],
+        "names": [
+          "basil",
+          "sweet basil",
+          "basil plant",
+          "罗勒",
+          "甜罗勒",
+          "九层塔",
+          "herb",
+          "香草",
+          "herb pot",
+          "香草盆",
+          "potted plant",
+          "plant",
+          "植株",
+          "盆栽",
+          "罗勒叶"
+        ],
+        "tags": [
+          "aromatic",
+          "edible"
+        ],
+        "distance": 6.6,
+        "player_distance": 1.3,
+        "horizontal": -0.77,
+        "alignment": 0.73
+      },
+      {
+        "id": "vine_tomato",
+        "generation": 1,
+        "label": "樱桃番茄藤",
+        "verbs": [
+          "trim_shoot",
+          "pick_crop"
+        ],
+        "names": [
+          "cherry tomatoes",
+          "cherry tomato",
+          "tomatoes",
+          "tomato plant",
+          "tomato",
+          "小番茄",
+          "圣女果",
+          "樱桃番茄",
+          "番茄",
+          "西红柿",
+          "tomato vine",
+          "potted plant",
+          "plant",
+          "植株",
+          "盆栽",
+          "番茄藤"
+        ],
+        "tags": [
+          "fruiting",
+          "edible"
+        ],
+        "distance": 4.3,
+        "player_distance": 7.1,
+        "horizontal": 0.75,
+        "alignment": 0.83
+      },
+      {
+        "id": "red_berry",
+        "generation": 1,
+        "label": "草莓盆栽",
+        "verbs": [
+          "repot_root",
+          "pick_crop"
+        ],
+        "names": [
+          "strawberries",
+          "strawberry",
+          "strawberry plant",
+          "草莓",
+          "草莓苗",
+          "草莓盆",
+          "potted plant",
+          "plant",
+          "植株",
+          "盆栽",
+          "strawberry pot"
+        ],
+        "tags": [
+          "fruiting",
+          "edible"
+        ],
+        "distance": 8.7,
+        "player_distance": 6.4,
+        "horizontal": -0.35,
+        "alignment": 0.95
+      },
+      {
+        "id": "lace_fern",
+        "generation": 1,
+        "label": "铁线蕨盆栽",
+        "verbs": [
+          "mist_leaf",
+          "trim_shoot",
+          "repot_root"
+        ],
+        "names": [
+          "fern",
+          "maidenhair",
+          "maidenhair fern",
+          "蕨",
+          "铁线蕨",
+          "蕨类",
+          "蕨盆",
+          "fern pot",
+          "potted plant",
+          "plant",
+          "植株",
+          "盆栽",
+          "蕨叶"
+        ],
+        "tags": [
+          "ornamental"
+        ],
+        "distance": 3.2,
+        "player_distance": 5.1,
+        "horizontal": 0.96,
+        "alignment": 0.24
+      }
+    ]
+  },
+  {
+    "id": "switchback",
+    "actor": "remy",
+    "addresses": [
+      "瑞米",
+      "Remy"
+    ],
+    "verbs": {
+      "inspect_part": [
+        "inspect",
+        "检查",
+        "check",
+        "look over",
+        "examine",
+        "check over",
+        "检测",
+        "查查",
+        "看一眼",
+        "查一下",
+        "查一查"
+      ],
+      "swap_part": [
+        "replace",
+        "更换",
+        "swap out",
+        "swap",
+        "change",
+        "换掉",
+        "换新",
+        "换下",
+        "换一下",
+        "换一个"
+      ],
+      "fill_tire": [
+        "inflate",
+        "充气",
+        "pump up",
+        "air up",
+        "top up",
+        "打气",
+        "补气",
+        "补点气",
+        "打点气",
+        "加气"
+      ],
+      "patch_tire": [
+        "patch",
+        "补胎",
+        "mend",
+        "seal",
+        "修补",
+        "补好",
+        "补洞",
+        "补一下"
+      ],
+      "clean_part": [
+        "clean",
+        "清理",
+        "wipe down",
+        "wash",
+        "rinse",
+        "scrub",
+        "清洗",
+        "擦干净",
+        "洗一下",
+        "擦擦",
+        "擦一下",
+        "冲洗"
+      ]
+    },
+    "items": [
+      {
+        "id": "scarlet_slick",
+        "generation": 1,
+        "label": "红标光头胎",
+        "verbs": [
+          "inspect_part",
+          "swap_part",
+          "fill_tire",
+          "patch_tire"
+        ],
+        "names": [
+          "red tire",
+          "red tyre",
+          "red slick",
+          "slick",
+          "red one",
+          "红胎",
+          "红色轮胎",
+          "红标胎",
+          "光头胎",
+          "红色的",
+          "红色那条",
+          "tire",
+          "tyre",
+          "轮胎",
+          "车胎",
+          "胎"
+        ],
+        "tags": [
+          "rubber",
+          "slicks"
+        ],
+        "distance": 2.7,
+        "player_distance": 5.6,
+        "horizontal": -0.92,
+        "alignment": 0.68
+      },
+      {
+        "id": "azure_wet",
+        "generation": 1,
+        "label": "蓝标雨胎",
+        "verbs": [
+          "inspect_part",
+          "swap_part",
+          "fill_tire"
+        ],
+        "names": [
+          "blue tire",
+          "blue tyre",
+          "blue wet",
+          "blue one",
+          "蓝胎",
+          "蓝色轮胎",
+          "蓝标胎",
+          "蓝色的",
+          "蓝色那条",
+          "wet tire",
+          "雨胎",
+          "tire",
+          "tyre",
+          "轮胎",
+          "车胎",
+          "胎"
+        ],
+        "tags": [
+          "rubber",
+          "wet"
+        ],
+        "distance": 7.6,
+        "player_distance": 3.7,
+        "horizontal": -0.14,
+        "alignment": 0.37
+      },
+      {
+        "id": "lime_wet",
+        "generation": 1,
+        "label": "绿标雨胎",
+        "verbs": [
+          "inspect_part",
+          "swap_part",
+          "fill_tire",
+          "patch_tire"
+        ],
+        "names": [
+          "green tire",
+          "green tyre",
+          "green wet",
+          "green one",
+          "绿胎",
+          "绿色轮胎",
+          "绿标胎",
+          "绿色的",
+          "绿色那条",
+          "wet tire",
+          "雨胎",
+          "tire",
+          "tyre",
+          "轮胎",
+          "车胎",
+          "胎"
+        ],
+        "tags": [
+          "rubber",
+          "wet"
+        ],
+        "distance": 4.4,
+        "player_distance": 1.4,
+        "horizontal": 0.35,
+        "alignment": 0.87
+      },
+      {
+        "id": "spare_black",
+        "generation": 1,
+        "label": "黑色备用轮胎",
+        "verbs": [
+          "inspect_part",
+          "fill_tire",
+          "patch_tire"
+        ],
+        "names": [
+          "spare",
+          "spare tire",
+          "spare tyre",
+          "black tire",
+          "black tyre",
+          "备胎",
+          "备用胎",
+          "黑胎",
+          "黑色轮胎",
+          "备用轮胎",
+          "tire",
+          "tyre",
+          "轮胎",
+          "车胎",
+          "胎"
+        ],
+        "tags": [
+          "rubber",
+          "reserve"
+        ],
+        "distance": 5.4,
+        "player_distance": 6.9,
+        "horizontal": 0.84,
+        "alignment": 0.12
+      },
+      {
+        "id": "glass_main",
+        "generation": 1,
+        "label": "前挡风玻璃",
+        "verbs": [
+          "inspect_part",
+          "clean_part"
+        ],
+        "names": [
+          "windshield",
+          "windscreen",
+          "front glass",
+          "glass",
+          "挡风玻璃",
+          "前挡",
+          "风挡",
+          "玻璃",
+          "前风挡"
+        ],
+        "tags": [
+          "glazing"
+        ],
+        "distance": 1.6,
+        "player_distance": 4.2,
+        "horizontal": 0.64,
+        "alignment": 0.76
+      },
+      {
+        "id": "mesh_air",
+        "generation": 1,
+        "label": "进气滤芯",
+        "verbs": [
+          "inspect_part",
+          "swap_part",
+          "clean_part"
+        ],
+        "names": [
+          "air filter",
+          "filter",
+          "intake filter",
+          "air cleaner",
+          "空滤",
+          "空气滤芯",
+          "空气滤清器",
+          "滤芯",
+          "过滤器"
+        ],
+        "tags": [
+          "intake"
+        ],
+        "distance": 3.3,
+        "player_distance": 2.9,
+        "horizontal": -0.59,
+        "alignment": 0.91
+      },
+      {
+        "id": "coach_cool",
+        "generation": 1,
+        "label": "冷却散热器",
+        "verbs": [
+          "inspect_part",
+          "swap_part",
+          "clean_part"
+        ],
+        "names": [
+          "radiator",
+          "rad",
+          "cooling radiator",
+          "水箱",
+          "散热器",
+          "冷排",
+          "散热水箱"
+        ],
+        "tags": [
+          "cooling"
+        ],
+        "distance": 7.9,
+        "player_distance": 8.7,
+        "horizontal": 0.11,
+        "alignment": 0.99
+      }
+    ]
+  },
+  {
+    "id": "clayroom",
+    "actor": "evie",
+    "addresses": [
+      "依依",
+      "Evie"
+    ],
+    "verbs": {
+      "coat_glaze": [
+        "glaze",
+        "上釉",
+        "apply glaze",
+        "dip",
+        "浸釉",
+        "施釉",
+        "刷釉",
+        "挂釉",
+        "涂釉",
+        "上个釉"
+      ],
+      "etch_lines": [
+        "engrave",
+        "刻花",
+        "carve",
+        "incise",
+        "刻纹",
+        "雕花",
+        "刻图案",
+        "刻上花纹",
+        "雕刻"
+      ],
+      "press_mark": [
+        "stamp",
+        "盖章",
+        "mark",
+        "imprint",
+        "press a seal on",
+        "盖印",
+        "落款",
+        "盖个章",
+        "打上印记",
+        "钤印"
+      ],
+      "polish_clay": [
+        "polish",
+        "打磨",
+        "smooth",
+        "burnish",
+        "buff",
+        "磨光",
+        "抛光",
+        "磨平",
+        "磨一磨"
+      ]
+    },
+    "items": [
+      {
+        "id": "moon_cup",
+        "generation": 1,
+        "label": "月白瓷杯",
+        "verbs": [
+          "coat_glaze",
+          "etch_lines",
+          "press_mark"
+        ],
+        "names": [
+          "white cup",
+          "ivory cup",
+          "白瓷杯",
+          "白杯",
+          "月光杯",
+          "moon cup",
+          "白色的杯子",
+          "cup",
+          "杯子",
+          "茶杯",
+          "teacup",
+          "白色杯子",
+          "white teacup",
+          "白茶杯"
+        ],
+        "tags": [
+          "porcelain",
+          "drinkware"
+        ],
+        "distance": 3.1,
+        "player_distance": 2.8,
+        "horizontal": 0.77,
+        "alignment": 0.8
+      },
+      {
+        "id": "lake_cup",
+        "generation": 1,
+        "label": "湖蓝茶杯",
+        "verbs": [
+          "coat_glaze",
+          "press_mark",
+          "polish_clay"
+        ],
+        "names": [
+          "blue cup",
+          "lake cup",
+          "青杯",
+          "蓝杯",
+          "湖蓝杯",
+          "蓝色杯子",
+          "blue teacup",
+          "cup",
+          "杯子",
+          "茶杯",
+          "teacup",
+          "蓝色的杯子",
+          "蓝茶杯"
+        ],
+        "tags": [
+          "stoneware",
+          "drinkware"
+        ],
+        "distance": 2.2,
+        "player_distance": 5.3,
+        "horizontal": -0.19,
+        "alignment": 0.96
+      },
+      {
+        "id": "reed_vase",
+        "generation": 1,
+        "label": "芦苇长颈瓶",
+        "verbs": [
+          "coat_glaze",
+          "etch_lines",
+          "polish_clay"
+        ],
+        "names": [
+          "reed vase",
+          "vase",
+          "tall vase",
+          "芦苇瓶",
+          "长颈瓶",
+          "花瓶",
+          "高瓶",
+          "花器",
+          "细颈瓶",
+          "flower vase"
+        ],
+        "tags": [
+          "stoneware",
+          "display"
+        ],
+        "distance": 7.8,
+        "player_distance": 6.2,
+        "horizontal": -0.86,
+        "alignment": 0.47
+      },
+      {
+        "id": "rice_bowl",
+        "generation": 1,
+        "label": "浅口饭碗",
+        "verbs": [
+          "press_mark",
+          "etch_lines",
+          "polish_clay"
+        ],
+        "names": [
+          "rice bowl",
+          "bowl",
+          "饭碗",
+          "碗",
+          "小碗",
+          "浅碗",
+          "shallow bowl",
+          "小饭碗"
+        ],
+        "tags": [
+          "porcelain",
+          "tableware"
+        ],
+        "distance": 4.6,
+        "player_distance": 1.1,
+        "horizontal": 0.45,
+        "alignment": 0.91
+      }
+    ]
+  }
+]
