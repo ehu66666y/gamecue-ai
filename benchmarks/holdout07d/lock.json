@@ -1,0 +1,32 @@
+{
+  "set": "holdout07d",
+  "rows": 320,
+  "compound": 96,
+  "review_probe": 64,
+  "acceptedSha256": "f34d6334e1e8ea18dbd01fa2f4fbbf7024ce316818c714ca186c3a00fc783e7b",
+  "sha256": {
+    "zh.txt": "ad96887b4ef7bd30e27230e97c9bdeb5e40323002c74a92e26b52bdcfb9ded07",
+    "en.txt": "2eb01fe31f0b6a83a3ae6fa2d3e443fc6efad8e6e723bcafe93b8fbbb5f84b1e",
+    "accepted.json": "f34d6334e1e8ea18dbd01fa2f4fbbf7024ce316818c714ca186c3a00fc783e7b",
+    "groups.json": "47cce8917c34584826d33364b70164a9f052403f345aadaaee1d864b51899b3d",
+    "README.md": "7f64e825097dc81548283b0e29f6f93a87958d74acc212cac91a543e2a508ee0"
+  },
+  "prior": {
+    "results/2026-12-13-field/accepted.json": {
+      "rows": 110,
+      "sha256": "c84a0f677c9a82fc93c9d261c6375b888f935e709899135ebdfefbb7d4b97f17"
+    },
+    "holdout07/accepted.json": {
+      "rows": 1024,
+      "sha256": "ef539077652ea78f3992a47d045ea84c7bfad8220c99b48fc9138ce8b0e7cf0f"
+    },
+    "holdout07b/accepted.json": {
+      "rows": 320,
+      "sha256": "26cacf75c2dc738fa7f75724ab8ae593c5950d4a64cbd16b98777ca4f768aeae"
+    },
+    "holdout07c/accepted.json": {
+      "rows": 320,
+      "sha256": "5611f4c38bc6821fd81437e98187548641eec202eb89d30b20e31125d7c78a79"
+    }
+  }
+}

@@ -6,7 +6,8 @@ const DT := 1.0 / 60.0
 
 var room := World.new()
 const Responsive := preload("res://demo/responsive_session.gd")
-var session: Session = Responsive.new() if "--responsive" in OS.get_cmdline_user_args() else Session.new()
+const Scoped := preload("res://demo/scoped_session.gd")
+var session: Session = Scoped.new() if "--scoped" in OS.get_cmdline_user_args() else Responsive.new() if "--responsive" in OS.get_cmdline_user_args() else Session.new()
 var checks := 0
 var failures := 0
 
