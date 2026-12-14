@@ -1,0 +1,56 @@
+{
+  "counts": {
+    "cases": 192,
+    "groups": {
+      "ambiguous": 24,
+      "aside": 24,
+      "attribute": 36,
+      "cancel": 12,
+      "location": 24,
+      "meaning": 36,
+      "missing": 12,
+      "repair": 24
+    },
+    "items": 24,
+    "languages": {
+      "en": 96,
+      "zh": 96
+    },
+    "prior_overlaps": 0,
+    "routes": {
+      "cancel": 12,
+      "clarify": 36,
+      "none": 24,
+      "preview": 120
+    },
+    "unique_fingerprints": 192,
+    "worlds": 6
+  },
+  "format": 1,
+  "inventory_prior_sha256": "f7d44af9a1ae30b2a58a134241d763add0a4b397bb65c6dbb24b477c2a177c56",
+  "quotas_per_world_per_language": {
+    "ambiguous": 2,
+    "aside": 2,
+    "attribute": 3,
+    "cancel": 1,
+    "location": 2,
+    "meaning": 3,
+    "missing": 1,
+    "repair": 2
+  },
+  "reference": {
+    "fingerprint": "NFKC -> casefold -> retain isalnum -> UTF-8 -> SHA-256",
+    "lines": 15016,
+    "path": "../past.sha256",
+    "sha256": "ae0ab7c2250fdd2c3b68da5bff4db909461481e2a9ac7349f8d1e7851c9cb600",
+    "unique": 15016
+  },
+  "sha256": {
+    "README.md": "6fa01702012263277fc304f11d4a3ae3fcb60d16577b32406c328447d2c6e26f",
+    "build.py": "e9b71e6fe6c62c560f0d21aa89ec2c06cd3cd2709ce5b8ea1355127b9ac1b996",
+    "cases.json": "56d94b7c6914741af050ce3d75362a4150e50feb0e719d3aef7b814895f5e3aa",
+    "inventory.sha256": "763868cfddfc5cd75eab5cb3e484343d4c6f61dd3b168174348d6b756b72cf26",
+    "masked.json": "620423c987f7003e3550d01f22ffa6f6c5586c5586c9c4f40b0618909bb8bc04",
+    "worlds.json": "f7d44af9a1ae30b2a58a134241d763add0a4b397bb65c6dbb24b477c2a177c56"
+  }
+}

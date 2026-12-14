@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="590" viewBox="0 0 1200 590" font-family="Segoe UI, Microsoft YaHei, sans-serif" role="img">
+<title>复核纠正了多少次判断？</title>
+<rect width="1200" height="590" fill="#faf9f4"/>
+<text x="46" y="48" font-size="15" fill="#537172" font-weight="600" text-anchor="start">GAMECUE AI    /    配对实测</text>
+<text x="46" y="104" font-size="32" fill="#1c383d" font-weight="650" text-anchor="start">复核纠正了多少次判断？</text>
+<text x="46" y="143" font-size="18" fill="#1c383d" font-weight="400" text-anchor="start">6 个场景，共 192 条中英文请求，其中 121 条符合复核条件</text>
+<rect x="262" y="188" width="13" height="13" fill="#167760"/>
+<text x="284" y="200" font-size="14" fill="#1c383d" font-weight="400" text-anchor="start">完全正确</text>
+<rect x="396" y="188" width="13" height="13" fill="#ba4c32"/>
+<text x="418" y="200" font-size="14" fill="#1c383d" font-weight="400" text-anchor="start">错误预览</text>
+<rect x="565" y="188" width="13" height="13" fill="#dbdcd3"/>
+<text x="587" y="200" font-size="14" fill="#1c383d" font-weight="400" text-anchor="start">其他错误</text>
+<text x="750" y="200" font-size="15" fill="#1c383d" font-weight="600" text-anchor="middle">正确</text>
+<text x="845" y="200" font-size="15" fill="#1c383d" font-weight="600" text-anchor="middle">错误预览</text>
+<text x="995" y="200" font-size="15" fill="#1c383d" font-weight="600" text-anchor="middle">纠正 / 误改</text>
+<text x="1130" y="200" font-size="15" fill="#1c383d" font-weight="600" text-anchor="middle">复核条数</text>
+<text x="46" y="249" font-size="18" fill="#1c383d" font-weight="600" text-anchor="start">本地语法</text>
+<rect x="262.000" y="230" width="147.344" height="24" fill="#167760"/>
+<rect x="409.344" y="230" width="0.000" height="24" fill="#ba4c32"/>
+<rect x="409.344" y="230" width="262.656" height="24" fill="#dbdcd3"/>
+<text x="750" y="249" font-size="18" fill="#1c383d" font-weight="400" text-anchor="middle">69/192</text>
+<text x="845" y="249" font-size="18" fill="#1c383d" font-weight="400" text-anchor="middle">0</text>
+<text x="995" y="249" font-size="18" fill="#1c383d" font-weight="400" text-anchor="middle">—</text>
+<text x="1130" y="249" font-size="18" fill="#1c383d" font-weight="400" text-anchor="middle">0</text>
+<text x="46" y="311" font-size="18" fill="#1c383d" font-weight="600" text-anchor="start">BGE 条件选择</text>
+<rect x="262.000" y="292" width="187.917" height="24" fill="#167760"/>
+<rect x="449.917" y="292" width="4.271" height="24" fill="#ba4c32"/>
+<rect x="454.187" y="292" width="217.812" height="24" fill="#dbdcd3"/>
+<text x="750" y="311" font-size="18" fill="#1c383d" font-weight="400" text-anchor="middle">88/192</text>
+<text x="845" y="311" font-size="18" fill="#1c383d" font-weight="400" text-anchor="middle">2</text>
+<text x="995" y="311" font-size="18" fill="#1c383d" font-weight="400" text-anchor="middle">21 / 2</text>
+<text x="1130" y="311" font-size="18" fill="#1c383d" font-weight="400" text-anchor="middle">0</text>
+<text x="46" y="373" font-size="18" fill="#1c383d" font-weight="600" text-anchor="start">存疑时复核</text>
+<rect x="262.000" y="354" width="192.188" height="24" fill="#167760"/>
+<rect x="454.188" y="354" width="4.271" height="24" fill="#ba4c32"/>
+<rect x="458.458" y="354" width="213.542" height="24" fill="#dbdcd3"/>
+<text x="750" y="373" font-size="18" fill="#1c383d" font-weight="400" text-anchor="middle">90/192</text>
+<text x="845" y="373" font-size="18" fill="#1c383d" font-weight="400" text-anchor="middle">2</text>
+<text x="995" y="373" font-size="18" fill="#1c383d" font-weight="400" text-anchor="middle">23 / 2</text>
+<text x="1130" y="373" font-size="18" fill="#1c383d" font-weight="400" text-anchor="middle">98</text>
+<text x="46" y="435" font-size="18" fill="#1c383d" font-weight="600" text-anchor="start">逐条复核</text>
+<rect x="262.000" y="416" width="162.292" height="24" fill="#167760"/>
+<rect x="424.292" y="416" width="0.000" height="24" fill="#ba4c32"/>
+<rect x="424.292" y="416" width="247.708" height="24" fill="#dbdcd3"/>
+<text x="750" y="435" font-size="18" fill="#1c383d" font-weight="400" text-anchor="middle">76/192</text>
+<text x="845" y="435" font-size="18" fill="#1c383d" font-weight="400" text-anchor="middle">0</text>
+<text x="995" y="435" font-size="18" fill="#1c383d" font-weight="400" text-anchor="middle">7 / 0</text>
+<text x="1130" y="435" font-size="18" fill="#1c383d" font-weight="400" text-anchor="middle">121</text>
+<path d="M46 479H1154" stroke="#c6cdc6"/>
+<text x="46" y="509" font-size="16" fill="#1c383d" font-weight="400" text-anchor="start">纠正和误改均以本地语法为基准。选错对象和本不该给出的预览都计入错误预览。</text>
+<text x="46" y="537" font-size="16" fill="#1c383d" font-weight="400" text-anchor="start">弃权也计入分母。两种复核策略共用每条合格请求的同一次实测答复。</text>
+<text x="46" y="567" font-size="13" fill="#537172" font-weight="400" text-anchor="start">SHA-256  3c1953e6e5b00d36bd3f2289f1d608ced314d371e2728207c1545708e905c98d</text>
+</svg>
