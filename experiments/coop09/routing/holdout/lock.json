@@ -1,0 +1,29 @@
+{
+  "Protocol.md": "66127fffe18e7b414190e98276a74a29d46d811ffedd9fe8807227ff0700bd4d",
+  "audit.json": "bf7ac41fd1808574ff0b71d9a23f3cc4a721f33289883b78a5afc7817abd3173",
+  "baseline": "ef9878fd50a2ba38947fd8a43bfc5f8f40c6ac46",
+  "bytes": 149022,
+  "cases.json": "c24aebf58d22507835867b07595dafde5d02a366f424e5982cd32e954820a1d3",
+  "commitment": "baf1eea45c7dfdb4cbe9a471a925ff13a8ec83c92db1391812673185eb733e88",
+  "created": "2026-12-14T20:02Z",
+  "format": "gamecue.coop.blind.1",
+  "gates": {
+    "actionRecallPct": 95,
+    "denominator": 256,
+    "expectedStops": 32,
+    "minimumExact": 244,
+    "noFalsePreviews": true,
+    "noWrongOrSubstitute": true,
+    "p95Micros": 1000
+  },
+  "judgments.json": "8ef8844ffb75983ed05e1e947954fda185b9a7fb341b0e223c95656276ca2446",
+  "keyCommitment": "6a43b89e562cae0fdd735befca089760d113b3ca2967c65bf1821cd79cd8dfb4",
+  "masked.json": "9f7c800ffe636ee4ec702dac576d33aba58e178b1c56aa678f8789c9020e5651",
+  "modelDigest": "6d1a4f83398d41954428ab3c4410544a521dca09659c55b6f42516ec43c3025c",
+  "protocolDigest": "cd9e80eacd8014a2da7b47a215bb3eb38cabc6f6938385f825c3863b4f2aed8a",
+  "source": "agent-authored, no candidate access",
+  "sourceDigest": "ec232c481569ad9515f8e15ef1419f1e3f0a23f4136107619493d74860d20184",
+  "trainingRows": 1792,
+  "trainingWithdrawals": 782,
+  "worlds.json": "9e38fb46784e6e00f8f8a00d08c469621d76e12084781bfa27caa84912330113"
+}
