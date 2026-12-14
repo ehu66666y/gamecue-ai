@@ -1,6 +1,8 @@
 @tool
 extends VBoxContainer
 ## Editor-only intent inspector. It never connects to a game autoload or grants a receipt.
+const Planner := preload("res://addons/gamecue_ai/adaptive.gd")
+const Grounded := preload("res://addons/gamecue_ai/grounded.gd")
 const Adaptive := preload("res://addons/gamecue_ai/refined.gd")
 const Scoped := preload("res://addons/gamecue_ai/scope.gd")
 const Experimental := preload("res://addons/gamecue_ai/turn_guard.gd")
@@ -56,7 +58,7 @@ class StageBars extends Control:
 					break
 
 
-var runtime := Adaptive.new()
+var runtime: Planner = Adaptive.new()
 var original := {}
 var comparison := {}
 var imported := false
@@ -69,6 +71,7 @@ var cache := CheckBox.new()
 var experts := CheckBox.new()
 var experimental := CheckBox.new()
 var scoped := CheckBox.new()
+var grounded := CheckBox.new()
 var reuse_votes := CheckBox.new()
 var floor_score := SpinBox.new()
 var vote_bar: Container
@@ -111,7 +114,7 @@ func _button(parent: Control, key: String, en: String, cn: String, action: Calla
 
 
 func _ready() -> void:
-	runtime.load_profile()
+	(runtime as Adaptive).load_profile()
 	_scale = maxf(1.0, get_theme_default_font_size() / 15.0)
 	add_theme_constant_override("separation", roundi(6 * _scale))
 	var line := _row()
@@ -140,10 +143,13 @@ func _ready() -> void:
 	_label(settings, experts, "Experts", "专家")
 	experimental.name = "Experimental"
 	_label(settings, experimental, "Experimental phrasing", "实验性语句理解")
-	experimental.toggled.connect(_policy_changed.bind(false))
+	experimental.toggled.connect(_policy_changed.bind(experimental))
 	scoped.name = "Scoped"
 	_label(settings, scoped, "Clause scope", "分句判断")
-	scoped.toggled.connect(_policy_changed.bind(true))
+	scoped.toggled.connect(_policy_changed.bind(scoped))
+	grounded.name = "Grounded"
+	_label(settings, grounded, "Grounded turns", "意图与现场")
+	grounded.toggled.connect(_policy_changed.bind(grounded))
 	_button(settings, "ResetCache", "Clear cache", "清空缓存", _cold_start)
 	settings.add_child(VSeparator.new())
 	_button(settings, "Open", "Open JSON", "打开记录", _open)
@@ -271,13 +277,16 @@ func _settings() -> Dictionary:
 
 
 func _policy() -> String:
+	if grounded.button_pressed:
+		return "grounded"
 	return "scoped" if scoped.button_pressed else ("responsive" if experimental.button_pressed else "refined")
 
 
-func _policy_changed(enabled: bool, scope_button: bool) -> void:
+func _policy_changed(enabled: bool, selected: CheckBox) -> void:
 	if enabled:
-		var other := experimental if scope_button else scoped
-		other.set_pressed_no_signal(false)
+		for other in [experimental,scoped,grounded]:
+			if other != selected:
+				other.set_pressed_no_signal(false)
 	_cold_start()
 	var policy := _policy()
 	reuse_votes.button_pressed = false
@@ -287,8 +296,11 @@ func _policy_changed(enabled: bool, scope_button: bool) -> void:
 
 
 func _cold_start() -> void:
-	runtime = Scoped.new() if scoped.button_pressed else (Experimental.new() if experimental.button_pressed else Adaptive.new())
-	runtime.load_profile()
+	if grounded.button_pressed:
+		runtime = Grounded.new()
+	else:
+		runtime = Scoped.new() if scoped.button_pressed else (Experimental.new() if experimental.button_pressed else Adaptive.new())
+		(runtime as Adaptive).load_profile()
 	_note(_t("Studio cache cleared. Replay for a cold comparison.", "缓存已清空。重放即可比较冷启动。"))
 
 
@@ -312,6 +324,7 @@ func _record(trace: Dictionary, from_file: bool) -> void:
 	if imported:
 		experimental.set_pressed_no_signal(original.get("policy") == "responsive")
 		scoped.set_pressed_no_signal(original.get("policy") == "scoped")
+		grounded.set_pressed_no_signal(original.get("policy") == "grounded")
 		_cold_start()
 		imported_context = original.context.duplicate(true)
 		keep_scene.visible = true
@@ -365,6 +378,8 @@ func _describe(trace: Dictionary) -> String:
 	var label := _t("Experimental · ", "实验 · ") if trace.get("policy") == "responsive" else _t("Standard · ", "标准 · ")
 	if trace.get("policy") == "scoped":
 		label = _t("Scoped · ", "分句 · ")
+	if trace.get("policy") == "grounded":
+		label = _t("Grounded · ", "现场 · ")
 	label += str(trace.decision)
 	if not trace.target.is_empty():
 		label += " → " + trace.target
@@ -583,7 +598,7 @@ static func _whole(value: Variant, cap := 2147483647) -> bool:
 static func _valid(data: Dictionary) -> bool:
 	if data.get("version") != 1 or not data.get("input") is String or not Adaptive.valid_input(data.input):
 		return false
-	if data.has("policy") and data.policy not in ["refined","responsive","scoped"]:
+	if data.has("policy") and data.policy not in ["refined","responsive","scoped","grounded"]:
 		return false
 	if data.get("decision") not in ROUTES or not _text(data.get("target")) or not _text(data.get("reason"), 512):
 		return false
@@ -593,6 +608,8 @@ static func _valid(data: Dictionary) -> bool:
 		return false
 	var cfg: Dictionary = data.options
 	if not _whole(cfg.get("budget_us"), 500000) or not cfg.get("cache") is bool or not cfg.get("experts") is bool:
+		return false
+	if data.get("policy") == "grounded" and not Grounded.valid_scene(data.context):
 		return false
 	if not Adaptive.valid_context(data.context) or not data.get("reused_votes", false) is bool:
 		return false

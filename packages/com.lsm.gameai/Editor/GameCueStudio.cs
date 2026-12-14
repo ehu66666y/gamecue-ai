@@ -17,9 +17,9 @@ namespace LSM.GameAI.Editor
             public string input;
             public string actor;
             public string[] ids;
-            public float[] distances, player;
-            public bool hasPlayer;
-            public string standard, scoped;
+            public float[] distances, player, horizontal;
+            public bool hasPlayer, hasHorizontal, effortBlocked;
+            public string standard, scoped, grounded;
 
             public static Snapshot From(GameCueCompanion c, string text)
             {
@@ -27,6 +27,9 @@ namespace LSM.GameAI.Editor
                 return new Snapshot {
                     actor = view.Actor, input = text, ids = view.Items.Select(x => x.Id).ToArray(),
                     distances = view.Items.Select(x => x.Distance).ToArray(),
+                    hasHorizontal = view.Horizontal.Count == view.Items.Count,
+                    effortBlocked = !view.EffortByDistance,
+                    horizontal = view.Items.Select(x => view.Horizontal.TryGetValue(x.Id, out float p) ? p : 0).ToArray(),
                     hasPlayer = view.PlayerDistances.Count > 0,
                     player = view.Items.Select(x => view.PlayerDistances.TryGetValue(x.Id, out float d) ? d : 0).ToArray()
                 };
@@ -35,16 +38,19 @@ namespace LSM.GameAI.Editor
             public void Compare()
             {
                 if (version != 1 || string.IsNullOrWhiteSpace(input) || input.Length > 256 ||
-                    ids == null || ids.Length > 4 || distances?.Length != ids.Length || player?.Length != ids.Length)
+                    ids == null || ids.Length > 4 || distances?.Length != ids.Length || player?.Length != ids.Length ||
+                    hasHorizontal && horizontal?.Length != ids.Length)
                     throw new InvalidDataException("Invalid snapshot.");
                 var items = new List<ObservedItem>();
                 var origin = new Dictionary<string, float>();
+                var axis = new Dictionary<string, float>();
                 for (int i = 0; i < ids.Length; i++)
                 {
                     items.Add(GameCueCompanion.Describe(ids[i], 1, distances[i]));
                     if (hasPlayer) origin.Add(ids[i], player[i]);
+                    if (hasHorizontal) axis.Add(ids[i], horizontal[i]);
                 }
-                var ctx = new TurnContext(actor, 1, items.ToArray(), origin);
+                var ctx = new TurnContext(actor, 1, items.ToArray(), origin, axis, !effortBlocked);
                 string[] candidates = items.Where(x => x.Verbs.Contains("bring")).Select(x => x.Id).ToArray();
                 string Test(TurnPolicy policy)
                 {
@@ -55,6 +61,7 @@ namespace LSM.GameAI.Editor
                 }
                 standard = Test(TurnPolicy.Standard);
                 scoped = Test(TurnPolicy.Scoped);
+                grounded = Test(TurnPolicy.Grounded);
             }
         }
 
@@ -161,20 +168,21 @@ namespace LSM.GameAI.Editor
                 if (GUILayout.Button(T("Create demo room in this scene", "在当前场景创建示例房间"))) actor = CreateDemo();
             EditorGUILayout.Space();
             line = EditorGUILayout.TextField(T("Player input", "玩家输入"), line);
-            EditorGUILayout.HelpBox(T("Offline comparison uses visible objects and distances only. No votes or game effects are replayed.",
-                "离线对照只读取可见物体和距离，不复用模型投票，不执行游戏动作。"), MessageType.Info);
+            EditorGUILayout.HelpBox(T("Offline comparison uses visible objects, distances and room X coordinates. No votes or game effects are replayed.",
+                "离线对照只读取可见物体、距离和房间横坐标，不复用模型投票，不执行游戏动作。"), MessageType.Info);
             using (new EditorGUI.DisabledScope(actor == null))
-                if (GUILayout.Button(T("Compare both policies", "对比两种判断"))) Try(() => Compare(Snapshot.From(actor, line)));
+                if (GUILayout.Button(T("Compare three policies", "对比三种判断"))) Try(() => Compare(Snapshot.From(actor, line)));
             if (trace != null)
             {
                 GUILayout.Label(trace.input, EditorStyles.wordWrappedLabel);
                 EditorGUILayout.LabelField(T("Standard", "标准"), trace.standard, EditorStyles.wordWrappedLabel);
                 EditorGUILayout.LabelField(T("Scoped", "分句"), trace.scoped, EditorStyles.wordWrappedLabel);
+                EditorGUILayout.LabelField(T("Grounded", "场景判断"), trace.grounded, EditorStyles.wordWrappedLabel);
             }
             EditorGUILayout.BeginHorizontal();
             if (GUILayout.Button(T("Open JSON", "导入 JSON"))) Try(LoadTrace);
             using (new EditorGUI.DisabledScope(trace == null))
-                if (GUILayout.Button(T("Save input + distances", "保存原句和距离"))) Try(SaveTrace);
+                if (GUILayout.Button(T("Save input + layout", "保存原句和布局"))) Try(SaveTrace);
             EditorGUILayout.EndHorizontal();
             if (!string.IsNullOrEmpty(warning)) EditorGUILayout.HelpBox(warning, MessageType.Warning);
             if (actor != null && Application.isPlaying)
@@ -183,7 +191,7 @@ namespace LSM.GameAI.Editor
                 EditorGUILayout.LabelField(T("Live room", "当前房间"), actor.Status);
                 if (GUILayout.Button(T("Ask in play mode", "在运行中提问"))) actor.Submit(line);
                 var t = actor.Current;
-                if (t != null) GUILayout.Label($"{t.Route}  {t.TargetId}   {t.Reason}   {t.ReturnMs:F2} / {t.ElapsedMs:F2} ms");
+                if (t != null) GUILayout.Label($"{t.Route}  {t.TargetId}   {t.Reason}   {t.ReturnMs:F2} / {t.ElapsedMs:F2} ms   {t.Text}", EditorStyles.wordWrappedLabel);
                 if (GUILayout.Button(T("Stop", "停下"))) actor.Stop();
             }
             EditorGUILayout.EndScrollView();

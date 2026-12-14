@@ -243,6 +243,156 @@ internal static class ScopedSmoke
         Check(busy.Poll(room, 1) == retry && !retry.CanConfirm, "Abandoned vote cannot authorize a retry");
     }
 
+    static void Grounded()
+    {
+        ScopedTurns.WarmupGrounded();
+        TurnContext Layout(bool swap = false, bool blocked = false, bool tied = false)
+        {
+            var source = Room(swap: swap);
+            var x = new Dictionary<string, float> { ["ruby"] = swap ? 2 : -2, ["ocean"] = swap || tied ? -2 : 2 };
+            var context = new TurnContext(source.Actor, source.Revision,
+                new List<ObservedItem>(source.Items).ToArray(), source.PlayerDistances, x, !blocked);
+            x.Clear();
+            return context;
+        }
+        var room = Layout();
+        var session = new InteractionSession(1);
+        var turns = new ScopedTurns(session, TurnPolicy.Grounded, Dialogue());
+        int effects = 0;
+        ScopedTurn Ask(string line)
+        {
+            turns.Begin(room, 1, "bring", Pair);
+            var result = turns.Ask(line, room, 1);
+            Check(!turns.Settle(result, room, 1, _ => "", _ => ++effects > 0) && effects == 0,
+                "No implicit effect for " + line);
+            return result;
+        }
+        void Preview(string line, string id, string verb = "bring")
+        {
+            var t = Ask(line);
+            Check(t.Route == "preview" && t.CanConfirm && t.TargetId == id && t.Verb == verb &&
+                !t.Dispatched, "Grounded preview for " + line + " got " + t.Route + "/" + t.Reason);
+        }
+        Preview("Red, wait, switch to blue", "ocean");
+        Preview("红色，不对，拿蓝色", "ocean");
+        Preview("不要红的，给我蓝的", "ocean");
+        Preview("拿红伞，不要蓝的", "ruby");
+        Preview("bring blue instead of red", "ocean");
+        Preview("anything but red", "ocean");
+        Preview("红伞别拿，另一把给我", "ocean");
+        Preview("bring the one closest to you", "ocean");
+        Preview("把离我近的递给我", "ruby");
+        Preview("farthest from me", "ocean");
+        Preview("Easiest to reach", "ocean");
+        Preview("the one on the left", "ruby");
+        Preview("右边那把", "ocean");
+        Preview("领我出去", "exit", "visit");
+        Preview("Walk to the door", "exit", "visit");
+        Preview("帮我点燃炉子", "hearth", "light");
+        Preview("帮我生火", "hearth", "light");
+        Preview("帮我取暖", "hearth", "light");
+        Preview("带我去门口", "exit", "visit");
+        Preview("我刚刚说错了，拿蓝色的", "ocean");
+        Preview("not red, bring the one on the right", "ocean");
+        Preview("not the one on the right, bring red", "ruby");
+        Preview("Light the stove", "hearth", "light");
+        foreach (string line in new[] {
+            "我可以自己生火", "This fire is warm", "我去门口", "Step away from the door!", "walk to the door and light the stove",
+            "open the door", "开门", "open the door, then go outside", "not blue", "not the one on the left",
+            "不是离我近的", "这把红色不是我想要的", "他说明天拿红伞", "昨天我选了红伞", "last time I picked blue",
+            "He said “stop”", "If I ask you to go outside", "Should I switch to blue?", "Can you see the blue umbrella?",
+            "The blue door is broken", "blue skies", "Bring a red shirt", "I like the blue umbrella", "blue or red",
+            "the one closest to you and to me", "that one", "both of them please", "red\nblue", "<red>", "",
+            "if I clap, go to the door", "我正在生火", "Get me some wood", "取点木柴", "拿点火柴",
+            "Does the red umbrella leak?", "The blue umbrella is broken", "Sell the red umbrella",
+            "Bring the third red umbrella", "拿离小张最近的红伞", "not red, bring the one on the left",
+            "not the one on the left, bring red", "别拿红的，拿离我最近的", "bring red and then light the stove",
+            "I was reading “cancel my order”", "give me the umbrella by the door", new string('x', 257)
+        })
+        {
+            var t = Ask(line);
+            Check(!t.CanConfirm && !t.Dispatched && t.TargetId == "", "Must abstain for " + line);
+        }
+        foreach (string line in new[] {
+            "等等", "别动", "停下", "别换成蓝的", "算了，我自己来", "先别拿蓝的，算了都不要了", "别拿红伞也别拿蓝伞",
+            "I don’t need red or blue", "Never mind, I'll manage.", "cancel", "red, wait", "don't light the stove",
+            "Do not continue", "我刚才说“拿蓝伞”，现在取消", "Cancel. I have a blue umbrella", "Not red, not blue",
+            "Undo what I just said", "请不要拿红伞和蓝伞", "I said stop"
+        })
+        {
+            var t = Ask(line);
+            Check(t.Route == "cancel" && !t.CanConfirm && t.Token == "", "Withdrawal for " + line);
+        }
+        room = Layout(swap: true);
+        Preview("左边", "ocean");
+        Preview("closest to you", "ruby");
+        Preview("not red, bring the one on the left", "ocean");
+        Preview("not the one on the left, bring red", "ruby");
+        room = Layout(tied: true);
+        Check(!Ask("left").CanConfirm, "Coincident horizontal coordinates");
+        room = Layout(blocked: true);
+        Check(Ask("Easiest to reach").Reason == "route_blocked", "Distance alone cannot prove accessibility");
+        room = Room(unknown: true);
+        Check(!Ask("left").CanConfirm && !Ask("closest to me").CanConfirm, "Unknown origin or axis");
+        room = Room(tie: true);
+        Check(!Ask("closest to you").CanConfirm, "Distance tie");
+        room = Layout();
+        var old = Ask("red");
+        var chat = turns.Ask("What's for breakfast?", room, 1);
+        Check(chat.Route == "aside" && chat.Fact == "meal" && chat.Text == "Porridge." && !old.CanConfirm &&
+              !turns.Confirm(old, room, 1, _ => ""), "Chat revoked the preview and used authored facts");
+        var next = turns.Ask("blue", room, 1);
+        Check(next.CanConfirm && next.TargetId == "ocean" && next.Token == chat.Token && next.Token != old.Token,
+              "Chat retained the allowed choices only");
+        turns.Ask(" ", room, 1);
+        Check(!next.CanConfirm && !turns.Confirm(next, room, 1, _ => ""), "Even invalid text revoked the preview");
+        var latest = turns.Ask("red", room, 1);
+        Check(!turns.Confirm(latest, Layout(tied: true), 1, _ => ""), "Horizontal movement invalidated a ticket");
+        turns.Begin(room, 1, "bring", new[] { "ruby" });
+        Check(!turns.Ask("anything but red", room, 1).CanConfirm, "Cannot infer an unauthorized alternative");
+        Check(turns.Ask("walk to the door", room, 1).TargetId == "exit" &&
+            !turns.Ask("bring blue", room, 1).CanConfirm, "Task switch cannot enlarge the original host offer");
+        var active = Ask("red");
+        Check(turns.Confirm(active, room, 1, _ => "") && !turns.Confirm(active, room, 1, _ => ""), "Confirm once");
+        Check(turns.Ask("He said stop", room, 1) == active && active.Route == "running", "Reports do not stop a live job");
+        Check(turns.Ask("Don't stop", room, 1) == active && turns.Ask("不要取消", room, 1) == active,
+            "A negated withdrawal cannot cancel an active job");
+        Check(turns.Ask("stop", room, 1).Route == "cancel" &&
+              !turns.Settle(active, room, 1, _ => "", _ => ++effects > 0) && effects == 0, "Withdraw a running job");
+        active = Ask("blue");
+        Check(turns.Confirm(active, room, 1, _ => "") && turns.Ask("我刚才说“拿蓝伞”，现在取消", room, 1).Route == "cancel" &&
+            !turns.Settle(active, room, 1, _ => "", _ => ++effects > 0), "Cancellation after a closing quote");
+        active = Ask("red");
+        Check(turns.Confirm(active, room, 1, _ => "") && turns.Ask("Do not continue", room, 1).Route == "cancel",
+            "Interrupt without a reviewer");
+        var walk = Ask("go to the door");
+        Check(turns.Ask("blue", room, 1).TargetId == "ocean" && !walk.CanConfirm &&
+            !turns.Confirm(walk, room, 1, _ => ""), "A new line restores the original offer after a task preview");
+        var press = new ConfirmationPress();
+        press.Begin(turns.Current);
+        var replacement = turns.Ask("blue", room, 1);
+        Check(replacement.CanConfirm && press.Release(replacement) == null,
+            "Pointer up cannot confirm a replacement even with the same target");
+        press.Begin(replacement);
+        turns.Ask("stop", room, 1);
+        Check(press.Release(turns.Current) == null, "Stop between pointer down and up");
+        var other = new ScopedTurns(new InteractionSession(1), TurnPolicy.Grounded);
+        other.Begin(room, 1, "bring", Pair);
+        var foreign = other.Ask("red", room, 1);
+        active = Ask("red");
+        press.Begin(active);
+        Check(press.Release(foreign) == null && press.Release(active) == null,
+            "Cross-session release consumes the press without confirming either turn");
+        press.Begin(active);
+        press.Cancel();
+        Check(press.Release(active) == null, "Lost focus disarms confirmation");
+        press.Begin(active);
+        Check(press.Release(active) == active && press.Release(active) == null, "One release for the displayed ticket");
+        Check(turns.Confirm(active, room, 1, _ => "") && turns.Settle(active, room, 1, _ => "",
+            t => t.Target.Id == "ruby" && ++effects == 1) && active.Route == "succeeded", "Host can claim again after a stop");
+        Check(!turns.Settle(active, room, 1, _ => "", _ => ++effects > 0) && effects == 1, "Settle once");
+    }
+
 #if !NET10_0_OR_GREATER
     static void Main() => Run();
 #endif
@@ -253,6 +403,7 @@ internal static class ScopedSmoke
         CompanionLifecycle();
         Receipts();
         Review();
+        Grounded();
         Console.WriteLine("Scoped turns: " + count + " managed checks passed.");
     }
 }

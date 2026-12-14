@@ -31,6 +31,7 @@ renderer/rendering_method="gl_compatibility"
 
 # Exercise actual GUI hit testing, the plugin's receipt ledger and the host inventory.
 DRIVER = r'''extends SceneTree
+const Grounded := preload("res://addons/gamecue_ai/grounded.gd")
 const Refined := preload("res://addons/gamecue_ai/refined.gd")
 const TurnModel := preload("res://addons/gamecue_ai/turn_model.gd")
 var scene
@@ -86,6 +87,13 @@ func run() -> void:
     check(preview.decision=="propose" and preview.target=="red" and preview.requires_confirmation,
         "authored choice remains a preview without a model")
     check(planner.decide("取消", context).decision=="cancel", "cancel without a model")
+    var grounded := Grounded.new()
+    var choice := grounded.decide("red", context)
+    check(choice.decision=="propose" and choice.target=="red" and choice.requires_confirmation,
+        "Grounded resolves a host choice without demo data")
+    var stop := grounded.decide("取消", context)
+    check(stop.decision=="cancel" and stop.target=="" and not stop.requires_confirmation,
+        "Grounded cancellation clears the target")
     scene = load("res://addons/gamecue_ai/examples/first_scene/first_scene.tscn").instantiate()
     root.add_child(scene)
     await process_frame
@@ -153,6 +161,10 @@ class StoreTests(unittest.TestCase):
                          "turn_model.gd", "turn_guard.gd", "review_cache.gd", "scope.gd",
                          "plugin.gd", "client.gd", "plugin.cfg", "README.md", "LICENSE.md", "NOTICE.md"]:
                 self.assertEqual(archive.read(store.PREFIX + name), (ROOT / "godot" / store.PREFIX / name).read_bytes())
+            for stem in ("grounded", "role_signals", "role_data"):
+                for suffix in (".gd", ".gd.uid"):
+                    name = store.PREFIX + stem + suffix
+                    self.assertEqual(archive.read(name), (ROOT / "godot" / name).read_bytes())
             svg = archive.read(store.PREFIX + "icon.svg")
             self.assertEqual(svg, (ROOT / "docs/brand/gamecue.svg").read_bytes())
             self.assertEqual(ElementTree.fromstring(svg).tag, "{http://www.w3.org/2000/svg}svg")

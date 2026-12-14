@@ -121,10 +121,16 @@ class PackageTests(unittest.TestCase):
                 for name in ("demo/crowd.tscn", "demo/crowd.gd", "demo/crowd_scenario.gd", "demo/companion_session.gd",
                              "demo/room_history.gd", "demo/scoped_session.gd", "data/behavior.json", "data/phrasing.json"):
                     self.assertEqual(files[name], (ROOT / "godot" / name).read_bytes())
+                for stem in ("demo/grounded_session", release.ADDON + "grounded",
+                             release.ADDON + "role_signals", release.ADDON + "role_data"):
+                    for suffix in (".gd", ".gd.uid"):
+                        name = stem + suffix
+                        self.assertEqual(files[name], (ROOT / "godot" / name).read_bytes())
                 for name in ("docs/CUEPACK.md", "examples/cuepack/rain.cuepack", "examples/cuepack/cabin.json",
                              "examples/cuepack/ferry.json"):
                     self.assertEqual(files[name], (ROOT / name).read_bytes())
-                self.assertFalse(any(n.startswith(("benchmarks/", "tests/")) for n in files))
+                self.assertFalse(any(n.startswith(("benchmarks/", "tests/", "tools/")) or
+                                     n.endswith((".tsv", ".jsonl")) for n in files))
                 self.assertEqual(files["gamecue/profile.json"], (self.models / "profile.json").read_bytes())
                 self.assertIn(b"extends Label", files["README.md"])
                 self.assertEqual({n for n in files if n.endswith(".gguf")}, {"gamecue/intent.gguf", "gamecue/peer1.gguf"})

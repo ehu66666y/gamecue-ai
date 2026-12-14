@@ -21,17 +21,24 @@ def exact(gains, losses):
 
 
 def audit_first_pass():
-    # Both recordings predate the optional scoped planner. Pin their bytes and
-    # original driver, then verify every shared runtime file against the checkout.
+    # Preserve the three earlier recordings across successive opt-in menu changes.
+    # Each one retains the same driver, measurements and source hashes it used.
     menu = REPEAT.with_name("repeats-menu.json")
     menu_sha = "f321cf679b3b74ca94fdfed49d1c5de0645d3981caad7a24618a9f418316efd1"
-    for archive, sha in ((REPEAT, FIRST_SHA), (menu, menu_sha)):
+    scoped = REPEAT.with_name("repeats-scope.json")
+    scoped_sha = "ec54f20b249be92e1903b82b7368cbe3acebe8865d26dfee9e3d430b2be3b92f"
+    for archive, sha in ((REPEAT, FIRST_SHA), (menu, menu_sha), (scoped, scoped_sha)):
         require(digest(archive) == sha, f"Changed evidence in {archive.name}")
         initial = read(archive)
         config = review_repeats.protocol()
-        config["scriptSha256"] = "8963a7908136cd7a0446008ec60c57aad12cd02c058a1c1cefb78541e2ab2aa9"
-        for path in ("addons/gamecue_ai/scope.gd", "demo/scoped_session.gd"):
+        for path in review_repeats.GROUNDED:
             del config["sources"][path]
+        if archive == scoped:
+            config["scriptSha256"] = "a6e48467dd0cad0efad58f207ae4dde982b8f50afc4707195746ec5b3f432ae2"
+        else:
+            config["scriptSha256"] = "8963a7908136cd7a0446008ec60c57aad12cd02c058a1c1cefb78541e2ab2aa9"
+            for path in ("addons/gamecue_ai/scope.gd", "demo/scoped_session.gd"):
+                del config["sources"][path]
         for path in ("demo/cabin.gd", "addons/gamecue_ai/studio.gd"):
             config["sources"][path] = initial["config"]["sources"][path]
         require(config == initial["config"], f"Configuration drift in {archive.name}")

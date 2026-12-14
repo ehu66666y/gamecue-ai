@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace LSM.GameAI
 {
-    public enum TurnPolicy { Standard, Scoped }
+    public enum TurnPolicy { Standard, Scoped, Grounded }
 
     // The host supplies only visible, authorized objects. Distances use the same unit.
     public sealed class TurnContext
@@ -17,9 +17,17 @@ namespace LSM.GameAI
         public long Revision { get; }
         public IReadOnlyList<ObservedItem> Items { get; }
         public IReadOnlyDictionary<string, float> PlayerDistances { get; }
+        // Optional horizontal coordinates in a shared room frame. +X is right.
+        public IReadOnlyDictionary<string, float> Horizontal { get; }
+        public bool EffortByDistance { get; }
 
         public TurnContext(string actor, long revision, ObservedItem[] items,
             IReadOnlyDictionary<string, float> playerDistances = null)
+            : this(actor, revision, items, playerDistances, null) { }
+
+        public TurnContext(string actor, long revision, ObservedItem[] items,
+            IReadOnlyDictionary<string, float> playerDistances, IReadOnlyDictionary<string, float> horizontal,
+            bool effortByDistance = true)
         {
             Rules.Identifier(actor, 64, nameof(actor));
             if (revision < 0 || items == null || items.Length > 128 || items.Any(i => i == null) ||
@@ -33,17 +41,28 @@ namespace LSM.GameAI
                         throw new ArgumentException("Invalid player distance.");
                     distances.Add(pair.Key, pair.Value);
                 }
+            var axis = new Dictionary<string, float>();
+            if (horizontal != null)
+                foreach (var pair in horizontal)
+                {
+                    if (!items.Any(i => i.Id == pair.Key) || !(Math.Abs(pair.Value) < float.PositiveInfinity))
+                        throw new ArgumentException("Invalid horizontal coordinate.");
+                    axis.Add(pair.Key, pair.Value);
+                }
             Actor = actor;
             Revision = revision;
             Items = Array.AsReadOnly(items.ToArray());
             PlayerDistances = new ReadOnlyDictionary<string, float>(distances);
+            Horizontal = new ReadOnlyDictionary<string, float>(axis);
+            EffortByDistance = effortByDistance;
         }
 
         internal bool Matches(TurnContext other)
         {
             if (ReferenceEquals(this, other)) return true;
             if (other == null || Actor != other.Actor || Revision != other.Revision ||
-                Items.Count != other.Items.Count || PlayerDistances.Count != other.PlayerDistances.Count)
+                Items.Count != other.Items.Count || PlayerDistances.Count != other.PlayerDistances.Count ||
+                Horizontal.Count != other.Horizontal.Count || EffortByDistance != other.EffortByDistance)
                 return false;
             foreach (var item in Items)
             {
@@ -53,7 +72,8 @@ namespace LSM.GameAI
                     !live.Verbs.SequenceEqual(item.Verbs) || !live.Tags.SequenceEqual(item.Tags) ||
                     !live.Names.SequenceEqual(item.Names)) return false;
             }
-            return PlayerDistances.All(p => other.PlayerDistances.TryGetValue(p.Key, out float d) && d == p.Value);
+            return PlayerDistances.All(p => other.PlayerDistances.TryGetValue(p.Key, out float d) && d == p.Value)
+                && Horizontal.All(p => other.Horizontal.TryGetValue(p.Key, out float x) && x == p.Value);
         }
     }
 
@@ -91,9 +111,26 @@ namespace LSM.GameAI
         public double ElapsedMs { get; internal set; }
     }
 
+    /// <summary>
+    /// Capture the exact preview displayed on pointer down. Releasing supplies
+    /// at most one ticket to the host, which must still call Confirm.
+    /// </summary>
+    public sealed class ConfirmationPress
+    {
+        ScopedTurn pressed;
+        public void Begin(ScopedTurn displayed) => pressed = displayed?.CanConfirm == true ? displayed : null;
+        public void Cancel() => pressed = null;
+        public ScopedTurn Release(ScopedTurn current)
+        {
+            var ticket = pressed;
+            pressed = null;
+            return ticket?.CanConfirm == true && ReferenceEquals(ticket, current) ? ticket : null;
+        }
+    }
+
     // One instance per character. The host drives every public call on the game thread.
     // Only the review delegate runs in the background and receives an immutable snapshot.
-    public sealed class ScopedTurns
+    public sealed partial class ScopedTurns
     {
         readonly InteractionSession ledger;
         readonly TurnPolicy policy;
@@ -117,7 +154,7 @@ namespace LSM.GameAI
             int budgetMs = 120, int ttl = 300)
         {
             ledger = session ?? throw new ArgumentNullException(nameof(session));
-            if (policy != TurnPolicy.Standard && policy != TurnPolicy.Scoped)
+            if (policy != TurnPolicy.Standard && policy != TurnPolicy.Scoped && policy != TurnPolicy.Grounded)
                 throw new ArgumentOutOfRangeException(nameof(policy));
             if (budgetMs < 1 || budgetMs > 3000) throw new ArgumentOutOfRangeException(nameof(budgetMs));
             if (ttl < 1 || ttl > 36000) throw new ArgumentOutOfRangeException(nameof(ttl));
@@ -168,6 +205,8 @@ namespace LSM.GameAI
         {
             Guard();
             Release();
+            offerVerb = null;
+            offerIds = null;
             Current = null;
             dialogue?.Invalidate();
         }
@@ -188,6 +227,8 @@ namespace LSM.GameAI
         ScopedTurn Stale()
         {
             Release();
+            offerVerb = null;
+            offerIds = null;
             return Reply("stale", "context_changed");
         }
 
@@ -216,7 +257,13 @@ namespace LSM.GameAI
             if (context == null) throw new ArgumentNullException(nameof(context));
             Rules.Identifier(verb, 64, nameof(verb));
             ledger.Advance(tick);
-            return Offer(context, tick, verb, optionIds) ? Reply("clarify", "offer") : Reply("stale", "unavailable");
+            bool offered = Offer(context, tick, verb, optionIds);
+            if (policy == TurnPolicy.Grounded)
+            {
+                offerVerb = receipt?.Verb;
+                offerIds = receipt?.Options;
+            }
+            return offered ? Reply("clarify", "offer") : Reply("stale", "unavailable");
         }
 
         ScopedTurn Choose(string id, string reason)
@@ -273,6 +320,7 @@ namespace LSM.GameAI
             watch.Restart();
             DropReview();
             if (context == null || (receipt != null && !Live(context, tick))) return Stale();
+            if (policy == TurnPolicy.Grounded) return AskGrounded(input, context, tick);
             if (receipt?.State == "running")
             {
                 if (Rules.PlainLine(input, 256))

@@ -38,9 +38,9 @@ ASSETS = ({"Assets/Plugins/x86_64/" + name + ".dll" for name in DLLS}
 
 # A new release input must be deliberate, even if it has a normally allowed
 # extension or somebody regenerated the native checksum file after adding it.
-RUNTIME = ("Affordances Control ControlChecks ControlPanel GameAIClient GameBundle GameCue "
+RUNTIME = ("Affordances Control ControlChecks ControlPanel GameAIClient GameBundle GameCue GroundedTurns "
            "IntentMatcher InteractionSession Media MicroMotion Model MotionClips MotionPersonality "
-           "NativeBundleRuntime Prompts ScopedTurns Search SideDialogue").split()
+           "NativeBundleRuntime Prompts RoleData RoleSignals ScopedTurns Search SideDialogue").split()
 SOURCE = {"README.md", "LICENSE.md", "NOTICE.md", "package.json",
           "Runtime/LSM.GameAI.asmdef", *("Runtime/" + name + ".cs" for name in RUNTIME),
           "Components/GameCueCompanion.cs", "Components/GameCuePlayground.cs",

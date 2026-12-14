@@ -1,4 +1,6 @@
 extends Control
+const Planner := preload("res://addons/gamecue_ai/adaptive.gd")
+const GroundedPlanner := preload("res://addons/gamecue_ai/grounded.gd")
 const StandardPlanner := preload("res://addons/gamecue_ai/refined.gd")
 const ScopedPlanner := preload("res://addons/gamecue_ai/scope.gd")
 const ExperimentalPlanner := preload("res://addons/gamecue_ai/turn_guard.gd")
@@ -23,7 +25,9 @@ var client: Node
 var ready_room := false
 var previous_threshold := 0.72
 var camp := preload("res://demo/delivery.gd").new()
-var turns := preload("res://demo/scoped_session.gd").new()
+var turns := preload("res://demo/grounded_session.gd").new()
+var grounded_turns := false
+var _pressed_ticket := ""
 var scoped_turns := false
 var experimental_turns := false
 var menu: MenuButton
@@ -59,7 +63,8 @@ func _ready() -> void:
 	font.font_names = PackedStringArray(["Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC","Segoe UI","sans-serif"])
 	w.en = en
 	add_child(w)
-	_set_policy("--experimental-turns" in OS.get_cmdline_user_args(), "--scoped-turns" in OS.get_cmdline_user_args())
+	var flags := OS.get_cmdline_user_args()
+	_set_policy("--experimental-turns" in flags, "--scoped-turns" in flags, "--grounded-turns" in flags)
 	turns.setup(w)
 	art.w = w
 	add_child(art)
@@ -101,6 +106,7 @@ func _ready() -> void:
 	add_child(input)
 	_button("ask",564,444,112,46,func(): _ask(input.text),true)
 	_button("go",686,444,165,46,_confirm,true)
+	controls.go.button_down.connect(_arm_confirmation)
 	_button("stop",861,444,107,46,_stop)
 	for i in 4:
 		_button("preset"+str(i),32+i*236,501,227,37,_preset.bind(i),false,16)
@@ -320,7 +326,12 @@ func _look_back(now: int) -> void:
 
 func _editing(_text: String) -> void:
 	_dismiss_hint()
-	turns.clear()
+	if grounded_turns and not _text.strip_edges().is_empty():
+		await turns.interrupt()
+		if camp.active():
+			camp.cancel()
+	else:
+		turns.clear()
 	if w.current.get("state") == "thinking":
 		w.cancel()
 	if camp.active() and camp.path.state != "boundary":
@@ -329,18 +340,23 @@ func _editing(_text: String) -> void:
 	_refresh()
 
 
-func _set_policy(enabled: bool, scoped := false) -> void:
+func _set_policy(enabled: bool, scoped := false, grounded := false) -> void:
 	# Keep room history, inventory and model loading independent of policy.
 	# Never transfer a pending command or an accepted vote across a switch.
-	scoped_turns = scoped
-	experimental_turns = enabled and not scoped
+	_pressed_ticket = ""
+	grounded_turns = grounded
+	scoped_turns = scoped and not grounded
+	experimental_turns = enabled and not (scoped or grounded)
 	turns.invalidate_reviews()
-	var current: StandardPlanner = StandardPlanner.new()
-	if scoped_turns:
+	var current: Planner = StandardPlanner.new()
+	if grounded_turns:
+		current = GroundedPlanner.new()
+	elif scoped_turns:
 		current = ScopedPlanner.new()
 	elif experimental_turns:
 		current = ExperimentalPlanner.new()
-	current.load_profile()
+	if current is StandardPlanner:
+		current.load_profile()
 	turns.planner = current
 
 
@@ -360,6 +376,8 @@ func _open_menu() -> void:
 	popup.set_item_checked(popup.get_item_index(6),experimental_turns)
 	popup.add_check_item(say("分句判断 · 测试","Clause scope · beta"),7)
 	popup.set_item_checked(popup.get_item_index(7),scoped_turns)
+	popup.add_check_item(say("意图与现场 · 测试","Grounded turns · beta"),8)
+	popup.set_item_checked(popup.get_item_index(8),grounded_turns)
 	popup.add_separator()
 	popup.add_item(say("百人避雨","Crowd in the rain"),3)
 
@@ -376,6 +394,8 @@ func _export_turn() -> void:
 	if file:
 		var record: Dictionary = turns.trace.duplicate(true)
 		record.policy = "scoped" if scoped_turns else ("responsive" if experimental_turns else "refined")
+		if grounded_turns:
+			record.policy = "grounded"
 		file.store_string(JSON.stringify(record,"",true,true))
 		file.flush()
 		saved = file.get_error()==OK
@@ -393,11 +413,15 @@ func _menu(id: int) -> void:
 		_stop()
 	turns.clear()
 	match id:
-		6, 7:
+		6, 7, 8:
 			_stop()
-			_set_policy(id == 6 and not experimental_turns, id == 7 and not scoped_turns)
+			_set_policy(id == 6 and not experimental_turns, id == 7 and not scoped_turns,
+				id == 8 and not grounded_turns)
 			turns.answer = say("已切换到实验模式。请重新说一遍，行动前仍要确认。","Experimental phrasing on. Ask again and confirm before I act.") if experimental_turns else say("已切回标准模式。请重新说一遍。","Standard phrasing on. Please ask again.")
-			if scoped_turns:
+			if grounded_turns:
+				turns.answer = say("已切到意图与现场。输入新指令会停止旧动作，改口后需重新确认。",
+					"Grounded turns on. New input stops the old action. Confirm the new choice before I act.")
+			elif scoped_turns:
 				turns.answer = say("已切到分句判断。请重新说一遍，行动前仍要确认。","Clause scope on. Ask again and confirm before I act.")
 			turns.source = "none"
 			_refresh()
@@ -444,6 +468,8 @@ func _ask(text: String) -> void:
 	_dismiss_hint()
 	input.text = text
 	var before := w.current.get("state","") as String
+	if camp.active() and grounded_turns:
+		camp.cancel()
 	if camp.active():
 		if turns.talk.is_stop(text) or text.strip_edges().to_lower() in ["不去","no","stay","不要","算了"]:
 			_stop()
@@ -468,13 +494,25 @@ func _preset(i: int) -> void:
 	_ask(controls["preset"+str(i)].text)
 
 
+func _arm_confirmation() -> void:
+	_pressed_ticket = ""
+	if camp.active() and camp.path.state == "boundary":
+		_pressed_ticket = camp.receipt.get("token","")
+	elif turns.can_confirm():
+		_pressed_ticket = w.current.token
+
+
 func _confirm() -> void:
+	var receipt := _pressed_ticket
+	_pressed_ticket = ""
 	if camp.active():
+		if grounded_turns and (receipt == "" or receipt != camp.receipt.get("token")):
+			return
 		if not turns.composing and camp.path.resume(w.epoch):
 			turns.clear()
 			_refresh()
 		return
-	if not turns.can_confirm():
+	if not turns.can_confirm() or (grounded_turns and not turns.can_confirm_token(receipt)):
 		return
 	turns.clear()
 	w.confirm()
@@ -590,6 +628,48 @@ func _capture() -> void:
 	get_tree().quit()
 
 
+func _check_grounded() -> void:
+	var ok := true
+	var stops := 0
+	var replaced := 0
+	var completed := 0
+	for english in [false,true]:
+		if en != english:
+			_language()
+		_reset()
+		await _ask(say("帮我拿把雨伞","Bring an umbrella"))
+		await _ask(say("拿你手边的那把","The one by your feet"))
+		ok = ok and turns.can_confirm() and w.current.get("target")=="cabin.blue"
+		controls.go.button_down.emit()
+		await _ask(say("改成红的吧","Make that red instead"))
+		controls.go.pressed.emit()
+		if w.current.get("state")=="preview" and w.current.get("target")=="cabin.red" and not w.moving:
+			replaced += 1
+		controls.go.button_down.emit()
+		controls.go.pressed.emit()
+		for i in 10:
+			w.step(1.0/60)
+		ok = ok and w.current.get("state")=="running"
+		await _ask(say("我刚才说“拿红伞”，现在取消。","I said bring the red umbrella, but cancel now."))
+		var where := w.body.position
+		for i in 240:
+			w.step(1.0/60)
+		if turns.trace.get("decision")=="cancel" and w.body.position==where and w.inventory.is_empty():
+			stops += 1
+		_reset()
+		await _ask(say("把红伞递给我","Bring the red umbrella"))
+		controls.go.button_down.emit()
+		controls.go.pressed.emit()
+		for i in 240:
+			w.step(1.0/60)
+		if w.inventory==["cabin.red"] and w.current.get("state")=="succeeded":
+			completed += 1
+	ok = ok and replaced==2 and stops==2 and completed==2
+	print("GAMECUE_GROUNDED ",JSON.stringify({"ok":ok,"languages":2,"old_click_blocked":replaced,
+		"running_cancelled":stops,"confirmed":completed,"tier":client.bundle_status.tier}))
+	get_tree().quit(0 if ok else 2)
+
+
 func _test() -> void:
 	var ok := true
 	var probes := []
@@ -601,6 +681,9 @@ func _test() -> void:
 		turns.prewarm(client)
 		while turns.warming and Time.get_ticks_msec() < deadline:
 			await get_tree().physics_frame
+	if grounded_turns:
+		await _check_grounded()
+		return
 	for english in [false,true]:
 		if en != english:
 			_language()

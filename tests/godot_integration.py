@@ -44,6 +44,9 @@ def verify(engine, project):
         raise RuntimeError("The addon must register its autoload in a fresh project.")
     run("--quit-after", "5", marker="")
     run("--", "--check-cabin", marker='GAMECUE_HOUSE {"languages":2,"model":[],"ok":true}')
+    grounded = run("--", "--check-cabin", "--grounded-turns", marker="GAMECUE_GROUNDED ")
+    if '"ok":true' not in grounded or '"running_cancelled":2' not in grounded or '"old_click_blocked":2' not in grounded:
+        raise RuntimeError("Grounded cabin confirmation failed: " + grounded)
     run("--script", "res://tests/companions.gd", marker="GAMECUE_COMPANIONS ")
     run("--script", "res://tests/session.gd", marker="GAMECUE_SESSION ")
     run("--script", "res://tests/adaptive.gd", "--", "--trace-export", marker="GAMECUE_ADAPTIVE_TEST ")
@@ -60,6 +63,10 @@ def verify(engine, project):
     guard = run("--script", "res://tests/scope_guard.gd", marker="GAMECUE_SCOPE_GUARD ")
     if not re.search(r"GAMECUE_SCOPE_GUARD checks=[1-9]\d* failures=0\s*$", guard):
         raise RuntimeError("Missing or failed scope guard checks: " + guard)
+    for test, tag in (("grounded_guard", "GROUNDED_GUARD"), ("interruption", "INTERRUPTION")):
+        report = run("--script", f"res://tests/{test}.gd", marker=f"GAMECUE_{tag} ")
+        if not re.search(r"checks=[1-9]\d* failures=0\b", report):
+            raise RuntimeError("Missing grounded coverage: " + report)
     run("--script", "res://tests/studio.gd", marker="GAMECUE_STUDIO ")
     run("--script", "res://tests/nav_approach_3d.gd", marker="GAMECUE_NAV ")
     run("--script", "res://tests/behavior.gd", "--", "--validation", marker="GAMECUE_BEHAVIOR ")

@@ -14,6 +14,19 @@ namespace LSM.GameAI.Unity
         public string actor = "mei";
         public Transform player, red, blue, door, stove;
         public bool experimental, autoLoadModels = true, chinese;
+        [Tooltip("Use grounded turns. Takes precedence over Experimental (Scoped).")]
+        public bool grounded;
+        public TurnPolicy Policy
+        {
+            get => grounded ? TurnPolicy.Grounded : experimental ? TurnPolicy.Scoped : TurnPolicy.Standard;
+            set
+            {
+                if (value != TurnPolicy.Grounded && value != TurnPolicy.Scoped && value != TurnPolicy.Standard)
+                    throw new ArgumentOutOfRangeException(nameof(value));
+                grounded = value == TurnPolicy.Grounded;
+                experimental = value == TurnPolicy.Scoped;
+            }
+        }
         [Range(10, 3000)] public int reviewBudgetMs = 150;
         public TextAsset dialogue;
         public bool redLocked, wetWood = true;
@@ -27,7 +40,8 @@ namespace LSM.GameAI.Unity
         public Func<Transform, bool> CanPerceive;
 
         ScopedTurns turns;
-        bool lease, policy, language;
+        bool lease, language;
+        TurnPolicy policy;
         long epoch, revision;
         readonly Transform[] prior = new Transform[6];
         readonly Vector3[] positions = new Vector3[6];
@@ -98,17 +112,19 @@ namespace LSM.GameAI.Unity
             revision++;
             var items = new List<ObservedItem>();
             var distances = new Dictionary<string, float>(StringComparer.Ordinal);
+            var horizontal = new Dictionary<string, float>(StringComparer.Ordinal);
             var available = new List<string>();
             for (int i = 0; i < Ids.Length; i++)
             {
                 if (!seen[i]) continue;
                 string id = Ids[i];
                 items.Add(Describe(id, revision, Vector3.Distance(positions[i], positions[5])));
+                horizontal.Add(id, positions[i].x);
                 if (seen[4]) distances.Add(id, Vector3.Distance(positions[i], positions[4]));
                 if (Verbs[i] == "bring") available.Add(id);
             }
             offer = available.ToArray();
-            return context = new TurnContext(actor, revision, items.ToArray(), distances);
+            return context = new TurnContext(actor, revision, items.ToArray(), distances, horizontal, !redLocked);
         }
 
         // A read-only snapshot for trusted tools. No model or ledger is mutated.
@@ -119,7 +135,7 @@ namespace LSM.GameAI.Unity
             turns?.Invalidate();
             context = null;
             LastInput = "";
-            policy = experimental;
+            policy = Policy;
             language = chinese;
             SideDialogue chat = null;
             if (dialogue != null)
@@ -127,19 +143,22 @@ namespace LSM.GameAI.Unity
             var review = Reviewer;
             if (review == null && lease) review = CompanionModels.Review;
             turns = new ScopedTurns(new InteractionSession(++epoch),
-                policy ? TurnPolicy.Scoped : TurnPolicy.Standard, chat, review, Mathf.Clamp(reviewBudgetMs, 10, 3000));
+                policy, chat, review, Mathf.Clamp(reviewBudgetMs, 10, 3000));
             var live = Observe();
             if (offer.Length != 0) turns.Begin(live, Time.frameCount, "bring", offer);
             Changed?.Invoke(Current);
         }
 
-        bool ModeChanged => policy != experimental || language != chinese;
+        bool ModeChanged => policy != Policy || language != chinese;
         public void Submit(string text)
         {
-            if (!isActiveAndEnabled || string.IsNullOrWhiteSpace(text)) return;
+            if (!isActiveAndEnabled || (!grounded && string.IsNullOrWhiteSpace(text))) return;
             if (turns == null || ModeChanged) Prepare();
             var previous = context;
             var live = Observe();
+            // Clarifications and chatter also have a deadline. Renew a spent offer
+            // before processing the next line so a pause does not swallow input.
+            if (grounded && previous == live && Current != null) turns.Poll(live, Time.frameCount);
             if (previous != live || Current == null || Current.Route == "stale" ||
                 Current.Route == "cancel" || Current.Route == "failed" || Current.Route == "succeeded" ||
                 Current.Route == "blocked")
@@ -147,7 +166,7 @@ namespace LSM.GameAI.Unity
                 turns.Invalidate();
                 if (offer.Length > 0) turns.Begin(live, Time.frameCount, "bring", offer);
             }
-            LastInput = text;
+            LastInput = text ?? "";
             turns.Ask(text, live, Time.frameCount);
             Changed?.Invoke(Current);
         }

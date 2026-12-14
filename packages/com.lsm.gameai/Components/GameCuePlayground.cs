@@ -12,6 +12,11 @@ namespace LSM.GameAI.Unity
         [HideInInspector] public Color[] colors;
         string line = "Red, wait, switch to blue";
         string message = "";
+        static readonly string[] English = { "Standard", "Scoped", "Grounded" };
+        static readonly string[] Chinese = { "标准", "分句判断", "场景判断" };
+        readonly ConfirmationPress confirmPress = new ConfirmationPress();
+        int confirmControl;
+        Vector2 scroll;
         Vector3 home, redStart, blueStart;
 
         void Start()
@@ -39,11 +44,13 @@ namespace LSM.GameAI.Unity
             home = companion.transform.position;
             redStart = companion.red.position;
             blueStart = companion.blue.position;
+            if (companion.chinese) line = "红色，等等，换成蓝的";
         }
 
         public void ResetRoom()
         {
             if (!Application.isPlaying || companion == null || companion.red == null || companion.blue == null) return;
+            confirmPress.Cancel();
             companion.Stop();
             companion.transform.position = home;
             companion.red.position = redStart;
@@ -79,18 +86,54 @@ namespace LSM.GameAI.Unity
             });
         }
 
+        void OnDisable() => confirmPress.Cancel();
+
+        void OnApplicationFocus(bool focused)
+        {
+            if (!focused) confirmPress.Cancel();
+        }
+
+        void ConfirmButton(ScopedTurn displayed, bool zh)
+        {
+            var caption = new GUIContent(zh ? "确认" : "Confirm");
+            var rect = GUILayoutUtility.GetRect(caption, GUI.skin.button, GUILayout.ExpandWidth(true));
+            var input = Event.current;
+            bool down = input.type == EventType.MouseDown && input.button == 0 && rect.Contains(input.mousePosition);
+            bool up = input.rawType == EventType.MouseUp && input.button == 0;
+            bool interrupted = input.rawType == EventType.Ignore;
+            bool wasEnabled = GUI.enabled;
+            bool canPress = wasEnabled && displayed?.CanConfirm == true;
+            bool clicked;
+            GUI.enabled = canPress;
+            try { clicked = GUI.Button(rect, caption); }
+            finally { GUI.enabled = wasEnabled; }
+            if (down && canPress && input.type == EventType.Used && GUIUtility.hotControl != 0)
+            {
+                confirmControl = GUIUtility.hotControl;
+                confirmPress.Begin(displayed);
+            }
+            if (!up && !interrupted) return;
+            // A cancellation may have disabled the button while it owned the mouse.
+            if (confirmControl != 0 && GUIUtility.hotControl == confirmControl) GUIUtility.hotControl = 0;
+            confirmControl = 0;
+            var original = confirmPress.Release(companion.Current);
+            if (up && clicked && canPress && original != null) Apply(original);
+        }
+
         void OnGUI()
         {
             if (companion == null) return;
             bool zh = companion.chinese;
             if (Event.current.type == EventType.KeyDown && Event.current.keyCode == KeyCode.Escape)
             {
+                confirmPress.Cancel();
                 companion.Stop();
                 message = zh ? "已停下" : "Stopped";
                 Event.current.Use();
             }
             float width = Mathf.Min(690, Screen.width - 20);
-            GUILayout.BeginArea(new Rect(10, 10, width, Mathf.Min(252, Screen.height - 20)), GUI.skin.box);
+            GUILayout.BeginArea(new Rect(10, 10, width, Mathf.Min(270, Screen.height - 20)), GUI.skin.box);
+            scroll = GUILayout.BeginScrollView(scroll);
             GUILayout.BeginHorizontal();
             GUILayout.Label("GAMECUE    /    " + companion.Status);
             if (GUILayout.Button(zh ? "重置" : "Reset")) ResetRoom();
@@ -98,18 +141,20 @@ namespace LSM.GameAI.Unity
             {
                 companion.chinese = !zh;
                 companion.Prepare();
+                message = "";
             }
             GUILayout.EndHorizontal();
             GUILayout.BeginHorizontal();
-            bool scoped = GUILayout.Toggle(companion.experimental, zh ? "分句判断" : "Scoped phrasing");
+            var policy = (TurnPolicy)GUILayout.Toolbar((int)companion.Policy, zh ? Chinese : English);
             bool wet = GUILayout.Toggle(companion.wetWood, zh ? "柴是湿的" : "Wet wood");
             bool locked = GUILayout.Toggle(companion.redLocked, zh ? "红伞锁住" : "Red locked");
-            if (scoped != companion.experimental || wet != companion.wetWood || locked != companion.redLocked)
+            if (policy != companion.Policy || wet != companion.wetWood || locked != companion.redLocked)
             {
-                companion.experimental = scoped;
+                companion.Policy = policy;
                 companion.wetWood = wet;
                 companion.redLocked = locked;
                 companion.Prepare();
+                message = "";
             }
             GUILayout.EndHorizontal();
             GUILayout.BeginHorizontal();
@@ -118,25 +163,64 @@ namespace LSM.GameAI.Unity
             Preset(zh ? "省力" : "Easiest", zh ? "拿最顺手的那把" : "Easiest to reach");
             Preset(zh ? "炉子" : "Stove", zh ? "生火" : "Light the stove");
             Preset(zh ? "门口" : "Door", zh ? "走到门口" : "Walk to the door");
+            Preset(zh ? "闲聊" : "Chat", zh ? "讲个笑话" : "Tell me a joke");
+            Preset(zh ? "撤回" : "Cancel", zh ? "算了，我自己来" : "Never mind, I'll manage.");
             GUILayout.EndHorizontal();
             GUILayout.BeginHorizontal();
-            line = GUILayout.TextField(line, 180, GUILayout.ExpandWidth(true));
+            var edited = GUILayout.TextField(line, 256, GUILayout.ExpandWidth(true));
+            if (line != edited && companion.grounded &&
+                (companion.Current?.CanConfirm == true || companion.Current?.Route == "pending"))
+            {
+                companion.Stop();
+                message = zh ? "已撤回上次预览。写好后再问我。" : "Preview cleared. Ask again when ready.";
+            }
+            line = edited;
             if (GUILayout.Button(zh ? "询问" : "Ask")) { message = ""; companion.Submit(line); }
             GUILayout.EndHorizontal();
             var turn = companion.Current;
-            GUILayout.Label(turn == null ? message : $"{turn.Route}   {turn.TargetId}   /   {turn.Reason}   {turn.Text}   {turn.ElapsedMs:F2} ms");
+            GUILayout.Label(turn == null ? message : Describe(turn, zh));
+            GUILayout.Label(turn == null ? "" : $"{turn.Route}   {turn.Verb}   {turn.TargetId}   /   {turn.Reason}   {turn.ElapsedMs:F2} ms");
             GUILayout.BeginHorizontal();
-            bool enabledBefore = GUI.enabled;
-            GUI.enabled = enabledBefore && turn != null && turn.CanConfirm;
-            if (GUILayout.Button(zh ? "确认" : "Confirm")) Apply(turn);
-            GUI.enabled = enabledBefore;
+            ConfirmButton(turn, zh);
             if (GUILayout.Button(zh ? "停下   Esc" : "Stop   Esc"))
             {
                 companion.Stop();
                 message = zh ? "已停下" : "Stopped";
             }
             GUILayout.EndHorizontal();
+            GUILayout.EndScrollView();
             GUILayout.EndArea();
+        }
+
+        static string Describe(ScopedTurn turn, bool zh)
+        {
+            if (!string.IsNullOrEmpty(turn.Text)) return turn.Text;
+            if (turn.CanConfirm)
+            {
+                switch (turn.TargetId)
+                {
+                    case "red": return zh ? "把红伞拿给你吗？" : "Bring you the red umbrella?";
+                    case "blue": return zh ? "把蓝伞拿给你吗？" : "Bring you the blue umbrella?";
+                    case "door": return zh ? "要我走到门口吗？" : "Walk over to the door?";
+                    case "stove": return zh ? "要我试着点炉子吗？" : "Try lighting the stove?";
+                }
+            }
+            switch (turn.Reason)
+            {
+                case "offer": return zh ? "要哪把伞？也可以聊几句。" : "Which umbrella? We can chat, too.";
+                case "locked": return zh ? "红伞锁住了。" : "The red umbrella is locked.";
+                case "wet": return zh ? "柴湿了，点不着。" : "The wood is too wet to light.";
+                case "unsupported_verb": return zh ? "这个动作我做不了。" : "I can't do that here.";
+            }
+            switch (turn.Route)
+            {
+                case "cancel": return zh ? "好，停下了。" : "Okay, I've stopped.";
+                case "succeeded": return zh ? "好了。" : "Done.";
+                case "pending": return zh ? "让我看看。" : "Let me check.";
+                case "stale": return zh ? "刚才的预览已失效，请再选一次。" : "That preview expired. Please choose again.";
+                case "none": return zh ? "嗯，我在听。" : "I'm listening.";
+                default: return zh ? "你想让我做什么？" : "What would you like me to do?";
+            }
         }
 
         void Preset(string label, string text)
@@ -144,7 +228,7 @@ namespace LSM.GameAI.Unity
             if (!GUILayout.Button(label)) return;
             line = text;
             message = "";
-            companion.Prepare();
+            if (!companion.grounded) companion.Prepare();
             companion.Submit(line);
         }
     }

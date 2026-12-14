@@ -76,6 +76,39 @@ public static class GameAISmoke
             if (!actor.Confirm() || actor.Confirm())
                 throw new Exception("A fresh preview must be confirmable exactly once.");
             actor.Stop();
+
+            actor.Policy = TurnPolicy.Grounded;
+            actor.Prepare();
+            actor.Submit("the one on the left");
+            ExpectPreview(actor, "red");
+            var obsolete = actor.Current;
+            actor.Submit("");
+            if (obsolete.CanConfirm || actor.Confirm(obsolete))
+                throw new Exception("Empty input retained a confirmation.");
+            actor.Submit("closest to you");
+            ExpectPreview(actor, "blue");
+            obsolete = actor.Current;
+            actor.Submit("Tell me a joke");
+            if (actor.Current.Route != "aside" || actor.Current.Fact != "joke" ||
+                string.IsNullOrWhiteSpace(actor.Current.Text) || actor.Confirm(obsolete))
+                throw new Exception("An aside must answer and retire the prior confirmation.");
+            actor.Submit("open the door");
+            if (actor.Current.CanConfirm || actor.Confirm())
+                throw new Exception("Opening is not a walk request.");
+            actor.Submit("light the stove");
+            ExpectPreview(actor, "stove");
+            if (actor.Confirm() || actor.Current.Reason != "wet")
+                throw new Exception("The live wood check did not block ignition.");
+            actor.Submit("带我去门口");
+            ExpectPreview(actor, "door");
+            obsolete = actor.Current;
+            if (!actor.Confirm(obsolete)) throw new Exception("Could not start a host-approved walk.");
+            actor.Submit("停下");
+            if (actor.Current.Route != "cancel" || actor.Complete(obsolete, _ => true))
+                throw new Exception("The stopped walk could still finish.");
+            if (actor.transform.position != start || actor.red.position != red || actor.blue.position != blue)
+                throw new Exception("Grounded interpretation moved an object without a verified host effect.");
+            actor.Stop();
         }
         finally
         {

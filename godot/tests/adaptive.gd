@@ -175,6 +175,36 @@ func trace_roundtrip() -> void:
 	check(scoped_traces == 1, "one scoped trace")
 	cabin._menu(6)
 	check(cabin.experimental_turns and not cabin.scoped_turns and not cabin.turns.can_confirm(), "switch revokes scoped offer")
+	cabin._menu(8)
+	await cabin._ask("Bring an umbrella")
+	await cabin._ask("拿你手边那一把")
+	check(cabin.grounded_turns and not cabin.experimental_turns and not cabin.scoped_turns, "one live policy")
+	check(cabin.turns.can_confirm() and cabin.w.current.target=="cabin.blue", "grounded live preview")
+	cabin._input(event)
+	var traces := 0
+	for name in DirAccess.get_files_at("user://"):
+		if name not in before and name.ends_with(".local.json"):
+			panel._read_file("user://"+name)
+			if panel.original.get("policy") == "grounded":
+				traces += 1
+				panel.replay()
+				check(panel.grounded.button_pressed and panel.comparison.policy=="grounded", "grounded round trip")
+				check(panel.comparison.target=="cabin.blue" and panel.comparison.requires_confirmation, "grounded replay")
+				panel.scoped.button_pressed = true
+				check(not panel.grounded.button_pressed and panel.comparison.policy=="scoped", "grounded deselected")
+	check(traces==1, "one grounded trace")
+	cabin.controls.go.button_down.emit()
+	cabin.input.text_changed.emit("Actually")
+	cabin.input.text_changed.emit("")
+	cabin.controls.go.pressed.emit()
+	check(not cabin.turns.can_confirm() and cabin.w.current.state=="clarify", "erase cannot restore consent")
+	await cabin._ask("Red")
+	cabin.controls.go.button_down.emit()
+	await cabin._ask("No, make it blue")
+	cabin.controls.go.pressed.emit()
+	check(cabin.turns.can_confirm() and cabin.w.current.get("target")=="cabin.blue", "old press after correction")
+	cabin._menu(8)
+	check(not cabin.grounded_turns and not cabin.turns.can_confirm(), "return to standard revokes grounded offer")
 	panel.queue_free()
 	cabin.queue_free()
 	await process_frame

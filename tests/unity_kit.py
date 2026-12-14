@@ -72,6 +72,13 @@ class UnityKitTests(unittest.TestCase):
             self.assertNotIn("Packages/manifest.json", names)
             self.assertTrue(kit.ASSETS <= names)
             self.assertEqual(archive.read("START-HERE.md"), archive.read("Packages/com.lsm.gameai/README.md"))
+            for stem in ("GroundedTurns", "RoleSignals", "RoleData"):
+                for suffix in (".cs", ".cs.meta"):
+                    name = "Runtime/" + stem + suffix
+                    self.assertEqual(archive.read("Packages/com.lsm.gameai/" + name), (kit.PACK / name).read_bytes())
+            self.assertFalse(any(name.endswith((".tsv", ".jsonl")) for name in names))
+            self.assertEqual({name for name in names if name.endswith(".gguf")},
+                             {kit.BUNDLE + "intent.gguf", kit.BUNDLE + "generate.gguf"})
             manifest = {name: hashlib.sha256(archive.read(name)).hexdigest()
                         for name in names if name != kit.CHECKSUMS}
             self.assertEqual(archive.read(kit.CHECKSUMS), kit.sums(manifest))
@@ -83,6 +90,8 @@ class UnityKitTests(unittest.TestCase):
             rows = [(m.name, archive.extractfile(m).read()) for m in archive]
         for name, kind in (("package/../private.txt", tarfile.REGTYPE),
                            ("package/Runtime/private.cs", tarfile.REGTYPE),
+                           ("package/Runtime/labels.tsv", tarfile.REGTYPE),
+                           ("package/Runtime/weights.gguf", tarfile.REGTYPE),
                            ("package/README.md", tarfile.SYMTYPE),
                            ("package/README.md", tarfile.LNKTYPE),
                            ("package/README.md", tarfile.REGTYPE)):
