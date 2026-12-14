@@ -108,7 +108,7 @@ class AssetTests(unittest.TestCase):
             for suffix in (".gd", ".gd.uid"):
                 self.assertIn(f"tests/{script}{suffix}", demo)
                 self.assertNotIn(f"tests/{script}{suffix}", addon)
-        for name, count in (("command_cases.txt", 275), ("command_strict_cases.txt", 192)):
+        for name, count in (("command_cases.txt", 275), ("command_strict_cases.txt", 192), ("command_discourse_cases.txt", 228)):
             key = "tests/" + name
             self.assertEqual(demo[key], package.GODOT / key)
             self.assertNotIn(key, addon)
@@ -426,14 +426,15 @@ class AssetTests(unittest.TestCase):
         pinned = {name for name in package.fit_files() if name.startswith("benchmarks/pinned/")}
         sources = ("godot/demo/cabin_world.gd", "godot/addons/gamecue_ai/smart_object.gd",
                    "godot/addons/gamecue_ai/client.gd", "godot/addons/gamecue_ai/bundle.gd",
-                   "godot/addons/gamecue_ai/specialists.gd", "godot/addons/gamecue_ai/frame_policy.gd")
+                   "godot/addons/gamecue_ai/interaction.gd", "godot/addons/gamecue_ai/specialists.gd",
+                   "godot/addons/gamecue_ai/frame_policy.gd")
         expected = {name: "benchmarks/pinned/grounded/" + Path(name).name + ".txt" for name in sources}
         self.assertEqual(pinned, set(expected.values()))
         for record, section in (("cabin/records.json", "sources"), ("field/environment.json", "files")):
             metadata = ROOT / "benchmarks/results" / ("2026-12-13-" + record)
             hashes = json.loads(metadata.read_bytes())[section]
             # Field also measures the specialist and frame-budget policies.
-            required = sources if record.startswith("field/") else sources[:4]
+            required = sources if record.startswith("field/") else sources[:5]
             self.assertEqual(set(hashes).intersection(sources), set(required))
             for name in required:
                 self.assertEqual(hashlib.sha256((ROOT / expected[name]).read_bytes()).hexdigest(), hashes[name], name)

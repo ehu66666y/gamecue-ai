@@ -103,7 +103,7 @@ class ReleaseTests(unittest.TestCase):
                                  "tests/grounded07.gd", "tests/grounded_guard.gd", "tests/scene_ui.gd", "demo/scene_session.gd",
                                  "tests/scene_guard.gd", "tests/first_scene_ui.gd", "tests/observation_alignment.gd",
                                  "tests/live_commands.gd", "tests/command_reader.gd", "tests/command_cases.txt",
-                                 "tests/command_strict_cases.txt",
+                                 "tests/command_strict_cases.txt", "tests/command_discourse_cases.txt",
                                  "tests/interrupt07.gd", "tests/interruption.gd"):
                         self.assertEqual(archive.read(name), (ROOT / "godot" / name).read_bytes(), name)
                         uid = ROOT / "godot" / (name + ".uid")
@@ -126,7 +126,7 @@ class ReleaseTests(unittest.TestCase):
                          "tests/scene_guard", "tests/scene_ui", "tests/first_scene_ui", "tests/observation_alignment",
                          "tests/live_commands", "tests/command_reader"):
                 names.update("godot/" + stem + suffix for suffix in (".gd", ".gd.uid"))
-            names.update(("godot/tests/command_cases.txt", "godot/tests/command_strict_cases.txt"))
+            names.update(("godot/tests/command_cases.txt", "godot/tests/command_strict_cases.txt", "godot/tests/command_discourse_cases.txt"))
             for name in sorted(names):
                 self.assertEqual(archive.read(name), (ROOT / name).read_bytes(), name)
 
@@ -161,7 +161,7 @@ class ReleaseTests(unittest.TestCase):
         shared.update(f"godot/tests/{test}.gd{suffix}" for suffix in ("", ".uid")
                       for test in ("grounded07", "grounded_guard", "interrupt07", "interruption"))
         shared.update(package.scene_training_files())
-        shared.update(("godot/tests/command_cases.txt", "godot/tests/command_strict_cases.txt"))
+        shared.update(("godot/tests/command_cases.txt", "godot/tests/command_strict_cases.txt", "godot/tests/command_discourse_cases.txt"))
         independent = package.independent_files()
         for kind in ("Fit", "benchmarks"):
             with self.subTest(kind=kind), zipfile.ZipFile(asset(kind)) as archive:

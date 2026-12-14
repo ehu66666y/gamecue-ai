@@ -2,14 +2,14 @@
 
 ## 0.7 · Unity companion quick start
 
-The room is an intentionally small teaching example. Its four fixed slots illustrate a control flow. For another game, supply your own verbs, live objects and permissions through [LiveCommands](https://github.com/ehu66666y/gamecue-ai/blob/v0.7.0/docs/COMMANDS.md) and measure your own workload.
+The room is an intentionally small teaching example. Its four fixed slots illustrate a control flow. For another game, supply your own verbs, live objects and permissions through [LiveCommands](https://github.com/ehu66666y/gamecue-ai/blob/v0.8.0/docs/COMMANDS.md) and measure your own workload.
 
 **Start with a new 3D project and an empty scene.** The reference setup uses Unity 2022.3, Windows x64. Pick one install path.
 
 | Package | Installation |
 | --- | --- |
-| Managed `com.lsm.gameai-0.7.0.tgz` | In Package Manager use **+ → Add package from tarball**. For a source checkout, **Add package from disk** and select this directory's `package.json`. The room runs on authored content with no model. |
-| `GameCueAI-Unity-Windows-x64-0.7.0.zip` | Extract outside the project. With Unity closed, copy `Packages/com.lsm.gameai` and the contents of `Assets` into the corresponding folders of a **fresh** project. Keep the project's manifest, settings and the included third-party notices. Stop on any collision. The embedded package replaces the need to install a tarball. |
+| Managed `com.lsm.gameai-0.8.0.tgz` | In Package Manager use **+ → Add package from tarball**. For a source checkout, **Add package from disk** and select this directory's `package.json`. The room runs on authored content with no model. |
+| `GameCueAI-Unity-Windows-x64-0.8.0.zip` | Extract outside the project. With Unity closed, copy `Packages/com.lsm.gameai` and the contents of `Assets` into the corresponding folders of a **fresh** project. Keep the project's manifest, settings and the included third-party notices. Stop on any collision. The embedded package replaces the need to install a tarball. |
 
 1. Open **Tools → GameCue AI → Studio**. Click **Create demo room in this scene** once. Select **Mei** to reconnect the panel. Save the scene. The red marker is closer to the player, the blue one closer to Mei.
 2. Click **Compare both policies** for “Red, wait, switch to blue”. The comparison runs on object IDs and distances. **Save input + distances** explicitly writes a local JSON file including player text. **Open JSON** recomputes this comparison without running a model or granting a confirmation. These files use the Unity room format.
@@ -20,11 +20,11 @@ The room uses primitive markers. It tests handoff, blocked interactions and a po
 
 ## 0.7 · 在 Unity 里试用同伴
 
-这间小屋是刻意简化的教学示例，四个固定槽位用来讲解接入流程。真实项目可通过 [LiveCommands](https://github.com/ehu66666y/gamecue-ai/blob/v0.7.0/docs/COMMANDS.zh-CN.md) 提供自己的动作、动态物体和权限，再按实际负载验收。
+这间小屋是刻意简化的教学示例，四个固定槽位用来讲解接入流程。真实项目可通过 [LiveCommands](https://github.com/ehu66666y/gamecue-ai/blob/v0.8.0/docs/COMMANDS.zh-CN.md) 提供自己的动作、动态物体和权限，再按实际负载验收。
 
 建议用 **Unity 2022.3 的空白 3D 工程**。两种安装方式选一种即可。
 
-- **轻量包**。在 Package Manager 点 **+ → Add package from tarball**，选 `com.lsm.gameai-0.7.0.tgz`。从源码接入可以用 **Add package from disk** 选本目录的 `package.json`。不装模型也能试改口、撤销和确认。
+- **轻量包**。在 Package Manager 点 **+ → Add package from tarball**，选 `com.lsm.gameai-0.8.0.tgz`。从源码接入可以用 **Add package from disk** 选本目录的 `package.json`。不装模型也能试改口、撤销和确认。
 - **Windows x64 完整包**。先把 ZIP 解压到工程外。关闭 Unity，把 `Packages/com.lsm.gameai` 和 `Assets` 下的内容按原目录放入新工程。保留工程自己的 manifest、ProjectSettings 和包内许可文件，遇到同名内容先停下。已经内嵌开发包，无需再装 tgz。
 
 1. 打开 **Tools → GameCue AI → Studio**，点右上角「中文」，点一次「在当前场景创建示例房间」，保存场景。重新选中 Mei 就能让面板跟回这个角色。红色标记离玩家近，蓝色标记离小梅近。

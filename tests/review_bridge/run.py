@@ -162,7 +162,7 @@ def main():
     parser.add_argument("--editor", type=Path, help="Locate the compiler and Mono beside Unity.exe, never start it")
     parser.add_argument("--godot", type=Path, help="Godot 4.8 console executable")
     parser.add_argument("--native", action="store_true", help="Also run the Win64 CPU Qwen test")
-    parser.add_argument("--native-dir", type=Path, default=ROOT / ".artifacts/unity-native-0.7.0/Assets/Plugins/x86_64")
+    parser.add_argument("--native-dir", type=Path, default=ROOT / ".artifacts/unity-native-0.8.0/Assets/Plugins/x86_64")
     parser.add_argument("--gguf", type=Path, default=ROOT / ".artifacts/vendor/qwen2.5-0.5b-instruct-q4_k_m.gguf")
     options = parser.parse_args()
     base = ROOT / ".artifacts/bridge08"

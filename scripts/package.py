@@ -32,7 +32,7 @@ DEVELOPER_PACKAGES = (
 )
 EXTRA_PACKAGES = tuple(f"GameCueAI-{kind}-{VERSION}.zip" for kind in ("Press", "Playground", "source"))
 HABITS_FILES = ("habits.tscn", "habits.gd", "harbour.gd")
-COMMAND_CASES = ("command_cases.txt", "command_strict_cases.txt")
+COMMAND_CASES = ("command_cases.txt", "command_strict_cases.txt", "command_discourse_cases.txt")
 SKILLS = ("integrate", "train", "debug", "benchmark", "character", "optimize", "package")
 ADAPTIVE_INPUTS = "benchmarks/holdout07/"
 ADAPTIVE_RESULTS = "benchmarks/results/2026-12-14-adaptive/"
@@ -130,7 +130,7 @@ def package_unity(target):
 
 
 def godot_tests():
-    tests = ("coordination", "perception", "lookout", "adaptive", "adaptive_field", "refined_session", "refinement", "cadence07", "review_repeats",
+    tests = ("catalog", "coordination", "perception", "lookout", "adaptive", "adaptive_field", "refined_session", "refinement", "cadence07", "review_repeats",
              "scope07", "scope_guard", "grounded07", "grounded_guard", "interrupt07", "interruption",
              "scene_ui", "scene_guard", "first_scene_ui", "observation_alignment", "live_commands", "command_reader", "studio",
              "behavior", "capture", "check", "companions", "crowd", "cuepack", "edge", "field",
@@ -602,11 +602,11 @@ def scene_training_files():
 
 
 def fit_files():
-    # Both kits include the v0.6 room recordings. These six scripts also
+    # Both kits include the v0.6 room recordings. These seven scripts also
     # support the older transfer, Field and Grounded replays.
     room = {"benchmarks/replay_room.py"}
     room.update("benchmarks/pinned/grounded/" + name + ".gd.txt" for name in
-                ("smart_object", "cabin_world", "client", "bundle", "frame_policy", "specialists"))
+                ("smart_object", "cabin_world", "client", "bundle", "interaction", "frame_policy", "specialists"))
     return training_files() | snapshot_files() | scene_training_files() | room
 
 

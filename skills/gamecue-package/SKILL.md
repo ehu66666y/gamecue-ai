@@ -15,7 +15,7 @@ For the lightweight editor install, match the filename to `Directory.Build.props
 
 ```sh
 python tests/store_addon.py
-python scripts/store_addon.py --output .artifacts/GameCueAI-Godot-Store-0.7.0.zip
+python scripts/store_addon.py --output .artifacts/GameCueAI-Godot-Store-0.8.0.zip
 ```
 
 With an authorized local Godot 4.8 console executable in `$engine`, run `python tests/store_addon.py --engine $engine` for the extra blank-project check. Distinguish static checks from an engine run.

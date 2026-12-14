@@ -12,7 +12,7 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.7.0"
+VERSION = "0.8.0"
 OUT = ROOT / "dist" / VERSION
 TRAINING = ROOT / "benchmarks/results/2026-12-13-specialists/training.json"
 ADDON = "addons/gamecue_ai/"

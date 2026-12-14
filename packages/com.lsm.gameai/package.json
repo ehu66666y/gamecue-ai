@@ -1,6 +1,6 @@
 {
   "name": "com.lsm.gameai",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "displayName": "GameCue AI",
   "description": "Offline dialogue, NPC perception, confirmable actions and optional local or hosted model review. AI assisted parts of the code, testing and graphics.",
   "unity": "2021.3",
