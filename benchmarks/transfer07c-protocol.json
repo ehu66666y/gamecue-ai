@@ -1,0 +1,8 @@
+{
+  "sha256": {
+    "build.py": "c6bed740501ccfa69c7351bca910817cb9961c4b656af1649d2d45c3a60605ca",
+    "godot/tests/command_cases.txt": "96c8f170be92af1a679047b6ba66205a728507ef86319b78edd6a60dd9d0e9aa",
+    "lock.json": "36f9f654aebeb1a69ea37fed065ede4dc0922288c40ac527d9b44619fcdddeb9"
+  },
+  "version": "0.7C"
+}

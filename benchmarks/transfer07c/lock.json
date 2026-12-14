@@ -1,0 +1,23 @@
+{
+  "version": "0.7",
+  "sha256": {
+    "worlds.json": "d27407c17d30c1dfd7f5deefe3f7317e3d9d150bbcd8c3198da042bcc4426fd7",
+    "cases.json": "51ed4c604ce4a911d87ee56984bdcabeb5b56950d54b4d5b7b7d4ec4e4ae88ee",
+    "README.md": "5e8b45b5416a34c69407eb12df9474246b831b5b1781101911ef3e2ff024eb4a",
+    "build.py": "c6bed740501ccfa69c7351bca910817cb9961c4b656af1649d2d45c3a60605ca"
+  },
+  "counts": {
+    "worlds": 4,
+    "verbs": 17,
+    "items": 24,
+    "cases": 256,
+    "distinct": 256,
+    "offers": 128,
+    "routes": {
+      "preview": 144,
+      "cancel": 32,
+      "none": 56,
+      "clarify": 24
+    }
+  }
+}
