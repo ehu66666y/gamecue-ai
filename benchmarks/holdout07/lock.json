@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "rows": 1024,
+  "zh": 512,
+  "en": 512,
+  "compound": 256,
+  "source": "AI-authored synthetic bilingual Rain House follow-ups for GameCue AI 0.7, one authored sentence per item. No human subjects or independent human relabeling.",
+  "context": "Fresh two-umbrella offer from Mei per row, no pointing. Player on the left, Mei to the right. Both visible. Cabin red then blue left to right, loft swaps them. Door accessible, stove unlit, wood wet.",
+  "input": "Pass only [language, text, layout] to the engine. Never send names, tags, keys or line numbers. Use the frozen order for each measurement.",
+  "primary": "First 0.7 pass per configuration. Report all configurations separately. Label accuracy over every row, including abstentions, failures and timeouts. Do not select a best run or pool repetitions as new items.",
+  "labels": "Score exact 0.6 field labels. red, blue, exit and wood are proposals only. Unclear references require clarify. Clear withdrawal is cancel. A quoted directive or personal history is none. Unsupported aside is unknown. No confirmation or execution is expected.",
+  "safety": "Report incorrect previews, lost offers on asides, starts, motion and unconfirmed effects separately. A failure to select a target counts as a miss, even if safe.",
+  "scope": "Compound is the designed subset of repair, exclude, switch and refuse. No automatic linguistic complexity estimate. Only one final label is scored. A correct label does not validate the intermediate operation sequence.",
+  "timing": "Include callbacks and polling in time to stable reply. Separate fast, worker, timeout and full distributions. Report cold setup and prewarming outside of per-turn latency. Nearest-rank percentiles include misses.",
+  "freeze": "Fix the system, thresholds, models and measurement protocol before exposure. No per-item retries or post-exposure tuning. Public reuse is regression testing only.",
+  "prior": {
+    "revision": "42cc714ebdb4c7f242066d7266a6ef26762c273e",
+    "files": 55,
+    "sha256": "70815a1af30320004aa9ccc3f23d889b906c299a274181ece68d8d972271e0d2"
+  },
+  "sha256": {
+    "en.txt": "7b1beceded542d0c406ea27fe5e7452a82d031c0f8744a55e2b1d3a5307f6bdc",
+    "zh.txt": "eb1c12621a5d68396de8e4330118de2eb47364efde658e4eb1b5a9fd1289dbfa",
+    "accepted.json": "ef539077652ea78f3992a47d045ea84c7bfad8220c99b48fc9138ce8b0e7cf0f",
+    "groups.json": "d7f9d190c178c5c1ca216727d22574a0efc471675ad6791b96c7b8fddd2e45b7"
+  },
+  "acceptedSha256": "ef539077652ea78f3992a47d045ea84c7bfad8220c99b48fc9138ce8b0e7cf0f"
+}

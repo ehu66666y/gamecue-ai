@@ -20,7 +20,7 @@ var client: Node
 var ready_room := false
 var previous_threshold := 0.72
 var camp := preload("res://demo/delivery.gd").new()
-var turns := preload("res://demo/companion_session.gd").new()
+var turns := preload("res://demo/adaptive_session.gd").new()
 var menu: MenuButton
 var behavior := preload("res://addons/gamecue_ai/behavior_heads.gd").new()
 var use_hints := false
@@ -331,13 +331,36 @@ func _open_menu() -> void:
 	popup.add_item(say("回忆最近的事","Recall last event"),0)
 	popup.add_item(say("保存小屋    F6","Save room    F6"),1)
 	popup.add_item(say("读取小屋    F9","Load room    F9"),2)
+	popup.add_item(say("导出本句和场景    F8","Export input + scene    F8"),5)
+	popup.set_item_disabled(popup.get_item_index(5),turns.trace.is_empty() or turns.review!="")
 	popup.add_check_item(say("点击小梅获取提示","Tap Mei for hints"),4)
 	popup.set_item_checked(popup.get_item_index(4),use_hints)
 	popup.add_separator()
 	popup.add_item(say("百人避雨","Crowd in the rain"),3)
 
 
+func _export_turn() -> void:
+	# Local only, on explicit request. Never write over a previous turn.
+	if turns.trace.get("context",{}).is_empty() or turns.review!="":
+		return
+	var path := "user://gamecue-%d-%d.local.json"%[int(Time.get_unix_time_from_system()),Time.get_ticks_usec()]
+	if FileAccess.file_exists(path):
+		return
+	var file := FileAccess.open(path,FileAccess.WRITE)
+	var saved := false
+	if file:
+		file.store_string(JSON.stringify(turns.trace,"",true,true))
+		file.flush()
+		saved = file.get_error()==OK
+		file.close()
+	turns.answer = say("已保存本句和场景到 ","Saved input + scene to ")+path if saved else say("导出失败。","Export failed.")
+	_refresh()
+
+
 func _menu(id: int) -> void:
+	if id==5:
+		_export_turn()
+		return
 	_dismiss_hint()
 	if camp.active() or w.current.get("state") in ["running","thinking"]:
 		_stop()
@@ -509,8 +532,8 @@ func _input(event: InputEvent) -> void:
 		var stick: bool = event is InputEventJoypadMotion and event.axis in [JOY_AXIS_LEFT_X,JOY_AXIS_LEFT_Y] and absf(event.axis_value)>0.2
 		if key_move or stick or event.is_action_pressed("ui_left") or event.is_action_pressed("ui_right"):
 			_stop()
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode in [KEY_F6,KEY_F9]:
-		_menu(1 if event.keycode==KEY_F6 else 2)
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode in [KEY_F6,KEY_F8,KEY_F9]:
+		_menu(5 if event.keycode==KEY_F8 else (1 if event.keycode==KEY_F6 else 2))
 		return
 	if event.is_action_pressed("ui_cancel"):
 		_stop()

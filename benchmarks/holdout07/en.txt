@@ -1,0 +1,557 @@
+[colour red]
+Pass us the red one, yeah?
+Red umbrella for me please
+Can you spare the red umbrella a minute?
+I'll go with red if that's okay
+Fetch me that red one on the rack
+One red umbrella to go, please
+The red one's the one I want
+Let me use the red one a sec
+Think I'll take the red umbrella after all
+Could I get that bright red one there?
+Gimme red, Mei
+Red would be my pick
+Could you bring the red one over here for me?
+I need a red umbrella for the walk home
+Pass me the one that's red on top
+Yeah, the red umbrella, that's it
+Please grab the red one for my trip
+Mei, mind if I borrow your red one?
+I pick the umbrella in red
+Can I have the red one while it's pouring?
+Toss me the red umbrella, would you?
+If you have red, that's what I'll take
+I'd like to borrow that red umbrella today
+Go get the red one for us, thanks
+Mei, make mine a red one
+The shiny red one please, I'm late
+I'll take red off your hands for a bit
+Red umbrella'll do, thanks
+Let's settle on the red one
+Hand over the red umbrella please
+It's the red one I'm after
+I'm choosing red this time around
+
+[colour blue]
+I'd love to use that blue one
+How about lending me the blue umbrella?
+Get the blue one over to me if you can
+Mind fetching the one with the blue canopy?
+Blue please, the blue umbrella
+I'm taking the blue one this round
+Grab blue for me real quick
+Mei can I get the blue one to keep dry
+I'm set on the blue umbrella
+That one in blue, will you pass it here?
+Can you lend me a blue one just until noon?
+This time let's pick blue
+Just bring blue, thanks a bunch
+I'd rather have a blue umbrella
+It'd be great if you could hand me the blue one
+Can I get the blue one is what I meant
+Pick out the blue umbrella for me
+Blue's my choice here
+I'll need that blue one on my way out
+Mind bringing me the umbrella with the blue top?
+A blue one please, I'll bring it back
+I'd take the blue one if I may
+Hey Mei let me have the blue umbrella
+I could use that blue one, please fetch it
+Anything blue, pass it here
+Could you pop that blue umbrella in my hands?
+Definitely the blue one, thanks Mei
+Mei, could I borrow the one that's blue?
+Please let me take the blue one for a spin
+Bring that blue umbrella my way would ya
+I'll go blue on this one
+Can you give me the blue one for a bit
+
+[space player]
+One nearest me, thank you
+Can you get the one by my side?
+I'd prefer the umbrella over here by me
+Choose the one closer to where I'm standing
+Bring me whichever is closest to me
+Lemme have the umbrella right beside me
+The one here at my end if you don't mind
+I'll take the one that's easier for me to reach
+Mind tossing me the one nearest to where I am?
+Please get me the umbrella on my side of the room
+Get the closer one to me, in terms of distance
+I'll borrow whichever one's right here next to me
+It's the one near my feet I meant
+Hand over the one that's closer to my end
+The umbrella sitting by me will do
+Whichever's a shorter walk from me, please
+The one further away from you sounds good
+Grab whichever umbrella is farthest from you
+I'm thinking the one at the far end from where you stand
+Take the one you'd have to walk farther for
+The one that's not as close to you, Mei
+Bring over the umbrella further from your spot
+Get the umbrella a longer walk away from you please
+Mei, the furthest one from you if possible
+Please get me the leftmost umbrella
+Give me the one on the left of the pair
+I'll go for the left one on screen
+The one further left, if that's cool
+Could you pass me the umbrella on the left side?
+Go for the left hand one
+Left one, on the rack there
+I'd like to borrow the one that's on the left
+
+[space mei]
+Could I get the one right next to you, Mei?
+I choose whichever is nearer you
+Pick the umbrella that's closest to your end
+I want the one on your side there
+Whichever one is easier for you to reach works
+Just pass over the one by you
+I'll take the one that's closer to where you are
+Please fetch the umbrella nearest your spot
+The one by your feet will do just fine
+Give me the one you could grab most easily
+The closest one to you is good enough for me
+I'll borrow the one at your end of the rack
+Can I take what's right beside you?
+The one a shorter walk for you, please
+You're near one of them, I'll take that one
+I'll use the umbrella closest to Mei
+Fetch whichever one is farther from me
+The one on the far end from where I stand
+Grab the one I'd have to walk farther to get
+Farthest from me works, cheers
+Choose the one more distant from my side
+I'd rather have the umbrella further away from my spot
+Bring me the far one as seen from here
+I'll take the one less close to me, thanks
+Mind choosing the one furthest right?
+Pass me the rightmost one if you can
+Go with the right hand one on screen
+I want that one farther to the right
+Could I borrow the one on the right side there?
+Right side of the pair for me, if you please
+The right one on the rack's my pick
+I'll use the one on the right end
+
+[repair red]
+Blue for me, er, scratch that, red
+Give me blue. Nope make that red please
+The blue umbrella... hang on, I've changed my mind, red
+I said blue but I meant the red one
+Go with blue, wait, swap to red
+I'll borrow the blue one, actually I'd prefer red
+I thought about blue. I'm going red
+Blue will do. On second thought pass the red one
+Pick blue, sorry, typo, pick red
+Hand me blue — no no, I need red
+The blue one was my first thought but I'll take red
+I was gonna say blue, let's go with red instead
+I changed my pick from blue to red
+Can I get blue? Hold up, can it be red instead?
+Blue umbrella please. Oops that's wrong, red umbrella
+Bring me the blue one, I mean the red one
+For a minute I wanted blue. The red one's my final choice
+I'd take blue... nah actually gimme red
+I was looking at blue but I want the red umbrella
+Blue, correction, red please
+
+[repair blue]
+I'd like the red one. Wait up, let's do blue
+Red, I mean blue, get me blue
+Grab red for me... oh, change that to blue
+I had red in mind but now I'll take blue
+I pick red. Can we switch it to blue actually?
+Red one. Sorry I got them mixed up, I want blue
+Pass me the red umbrella, uh, blue instead
+I'd planned on red, make mine blue now
+I want red hang on no I want blue
+Red umbrella for me. Actually the blue one please
+Bring the red one, never mind that, fetch blue
+Changed my mind about red, I'll use blue today
+Red, wait a sec, blue's the one I meant
+Go get red. Belay that, bring me the blue umbrella
+Could I have red? You know what, give me blue
+At first I'd have picked red, now I'm set on blue
+When I said red I should've said blue
+Lend me the red umbrella, oops, let's switch to blue
+I'm tempted by red but I'll go with the blue one
+I clicked red by mistake, please choose blue
+
+[exclude red]
+Blue can stay there, please bring red
+Keep the blue one for yourself, I'd like the red one
+I want red not the blue umbrella
+It's red I'm asking for, leave blue alone
+Hand over red and don't touch the blue one
+Skip the blue umbrella and fetch me red
+Not blue this time, make it the red one
+The blue one's for my brother, I'll take the red
+Red for me please, blue's yours
+I don't need the blue umbrella. Bring me the red one
+Anything but blue, let's go red
+Bring me the red umbrella, you can keep blue
+
+[exclude blue]
+Give me blue, leave red on the rack
+Red is all yours, blue is for me
+Don't grab red. I need the blue one
+I didn't say red, I asked for the blue umbrella
+I'd prefer blue over red thanks
+Leave that red one where it is and bring blue here
+The red one isn't for me, I'll use blue
+Please pass me blue without moving red
+Go blue, don't bother with the red one
+I'd like the blue umbrella, not a red one
+Hold on to red for someone else. I'll have blue
+No thanks to red, can you fetch me blue
+
+[redirect exit]
+Mei, head over to the front door
+Go check on the entrance for me
+Can you make your way to the exit?
+Walk up to the doorway real quick
+I'd like you to stand by the door
+Go to the front door and wait there please
+Could you pop over to the entrance?
+Please move toward the exit and stop there
+Can you go wait at the door for a bit?
+Mei go take a look at the door
+Get yourself over to the front entrance
+Mind going up to the exit for me?
+Please walk to the door and have a look around
+Head for the doorway if you would
+Move over by the front door please
+Hurry to the exit, Mei
+
+[switch exit]
+Leave the umbrellas a minute, go to the door
+Hold off on the red one and check the entrance
+I'll choose later. Can you head to the exit now?
+Pause that and go wait by the door for me
+Someone's knocking, go see at the front door
+I can sort out my own umbrella, please walk to the doorway
+Let's put the umbrella on hold, head to the entrance first
+Never mind the blue one, go to the exit
+We can pick later, you go stand at the door
+Don't bring anything yet, make your way to the entrance
+Mei, I heard a sound. Go over to the doorway
+Forget the umbrella for now. Walk to the exit please
+I haven't made up my mind, can you check the front door first?
+The umbrellas can wait, head over to the door
+Stop picking one and get to the entrance
+Change of plan, leave the umbrella and go to the exit
+
+[redirect wood]
+Could you get a fire going in here?
+Please light up the stove, Mei
+I'd like you to start a fire with that wood
+Can you get the fireplace lit for us?
+Light the logs so we can warm up
+Get a fire started in the stove
+Would you mind lighting the firewood?
+Mei could you fire up the stove please
+Go start us a nice warm fire
+Put a flame to those logs for me
+Please light a fire in the hearth
+I need you to get that stove burning
+Start up the fireplace, would ya
+Would you light the kindling here?
+Get the fire going before we freeze
+Mei please light the wood in the stove
+
+[switch wood]
+I'll decide later, go light the stove
+Skip the umbrella for now and start a fire
+I can wait on the blue one. Get the fire going first
+Let's get warm instead, please light the fireplace
+Give me a second to choose and go light the logs
+Please leave the umbrellas there, fire up the stove
+Look I'm freezing, can you start a fire for me?
+Never mind bringing one, light the wood for us
+Before you fetch anything, get a fire started
+Can we come back to that? I need you to light the stove
+I'll manage without an umbrella, let's have you light the fire
+It's getting chilly, please start the stove up
+Mei don't pick up the red one yet, go light the firewood
+Let's leave the door alone and light the fireplace instead
+Hold the umbrella thought. Would you get that stove lit?
+Actually forget the umbrellas and make a fire please
+
+[stop cancel]
+Call it off for now
+Nope, stop right there
+Don't pick up anything
+I'll pass on the umbrella
+Forget I ever asked you
+Can you cancel that last request?
+Let's just drop the whole thing
+Stop what you're doing, Mei
+Wait, I don't need one
+I'd like to withdraw that request
+No more, stop please
+Keep them both, thanks
+Don't go get one after all
+Cancel this please, right now
+I won't be borrowing either
+You can stop now
+Scratch what I just said
+Just stay put, don't do anything
+I don't want either umbrella
+Mei please ignore my last message
+No thanks, I'm good without one
+Abort the request
+Would you stop that please?
+Just forget the whole umbrella thing
+Leave both of them there, I'm fine
+Hold it, don't move a muscle
+I changed my mind, no umbrella
+Don't bring me anything today
+Cancel, cancel, cancel
+You know what, never mind all that
+Let's not do this
+Stop, don't fetch it
+I take that back, Mei
+No need to bother with an umbrella
+Please don't do anything I just asked
+End this task here
+Drop my request for an umbrella
+All right that's enough, stop
+Can we just cancel the whole thing
+Mei don't take either of those
+Scratch that request please
+Don't keep going, stop
+On second thought I don't need an umbrella
+Please leave it, no need to help
+Forget it Mei, I don't want anything
+No umbrellas for me today
+Mei, halt right where you are
+Stop this for a second
+
+[refuse cancel]
+Turns out I packed a raincoat, cancel that
+The rain's letting up, don't fetch me one
+No need, my friend's giving me a ride
+I'll just wait indoors so I won't need either
+Oops, wrong chat, ignore that request
+I found mine, never mind the umbrella
+No thanks, I'll take my chances with the rain
+I can grab it myself so please stop
+I'll stay here after all, don't bring one
+Sorry I'm logging off, cancel that
+I don't need the blue one or any umbrella now
+Actually I'll walk under the awning, keep them both
+Just remembered I've got one in the car, forget it
+Mei I'm all set, no umbrella needed
+Don't pick one for me, I brought my own
+Was going to take red, but I don't need one anymore
+It's not worth your time, don't go
+No need for either, I'm going to nap
+The clouds are clearing, let's call that off
+I've got a hood so forget about it
+My mistake, I meant to ask somebody else, cancel
+It's too windy for an umbrella, I'll pass
+I'm just messing around, don't fetch anything
+I'll come back tomorrow, drop that order
+Sorry to bother you, don't worry about getting one
+Scratch that, I forgot I'm staying in
+I think I'd lose it, no thanks to both
+Don't bother, I've got a spare here
+It's barely raining, I won't borrow one
+My ride's here, cancel the whole thing
+Never mind getting me one, I've got my coat
+I don't want to get yours wet, so no umbrella thanks
+
+[aside breakfast]
+What's on the breakfast menu here?
+By the way, what are we eating in the morning?
+Hey Mei, what's for breakfast tomorrow?
+Any idea what's being served for breakfast?
+What's cooking for breakfast today
+Before I decide, do we get porridge for breakfast?
+Anything good for breakfast in this place?
+What's my morning meal gonna be
+Is there breakfast here tomorrow morning?
+So what are we having for brekkie?
+Can I ask what you're making for breakfast?
+What's there to eat for breakfast, Mei
+What kind of breakfast do they serve here?
+Out of curiosity what's for our first meal tomorrow morning?
+Tell me about today's breakfast
+Anything to eat when we wake up tomorrow?
+
+[aside forecast]
+Will this rain be over soon?
+What's it like outside weather wise?
+Mei are we expecting rain tomorrow?
+Any chance it'll clear up before noon?
+Can you tell me today's forecast?
+How long's it gonna keep raining out there
+Quick question, is it still raining outside?
+Does it look like rain this evening?
+Is the weather gonna get any better?
+What's the forecast for later on?
+Do you reckon it'll rain in the morning?
+How's the weather looking right now
+Is it supposed to stay wet all day?
+Will we get any sunshine tomorrow?
+By the way when will the rain stop?
+Weather update please, Mei
+
+[aside joke]
+Mei, got any good jokes?
+Tell me a silly joke first
+Could really use a laugh, tell me a joke
+Let's hear your worst dad joke
+Can I get a quick joke out of you?
+Make me laugh with one of your jokes
+I'm bored, how about a joke
+Got time to tell me something funny?
+I'd like to hear your favorite joke
+Give us a joke while I think
+Know any jokes about rainy days?
+Mei let's hear a joke please
+Say something funny, a little joke maybe
+Mind telling me a joke today
+What about a knock knock joke?
+One more joke for the road?
+
+[aside hello]
+Oh hey there Mei
+Morning, good to see you
+Well hello again
+Hi Mei, how's it going
+Heya, long time no see
+Howdy, nice to meet you
+Good evening to you Mei
+Hi there, I'm back
+Hey hey, nice to see ya
+Good afternoon my friend
+Well hi, fancy seeing you here
+Hello hello Mei
+Just popping in to say hi
+Hey Mei, it's me again
+Greetings, good to see you here
+Hi! Nice meeting you
+
+[aside unknown]
+Does the cat upstairs have a name?
+Where do they sell maps around here?
+What kind of music are you into?
+How do I get to the nearest train station?
+Who's paying the rent on this place?
+Is there a market in town tonight?
+How old is this building anyway?
+Do you know where my gloves went?
+Can you play chess at all?
+Do you remember who built the bridge?
+What time does the boat get here?
+How far is it to the next village?
+Who's the mayor these days?
+Can fish sleep, do you know?
+Is that clock running fast again?
+Wondering how much a room costs here?
+Does anyone in town fix shoes?
+Mei, where did you grow up?
+What's the name of that mountain?
+Have you seen my dog around lately?
+How do they make the floor so shiny?
+What's on the other side of the river?
+Have you ever seen a shooting star?
+Could you tell me what day it is?
+
+[deictic clarify]
+Please pass me that one there
+This umbrella, can I have that?
+I want the one I'm thinking of
+Go get that one please Mei
+Well, this one obviously
+I'll take the one I'm looking at
+Hand me that umbrella right there
+Can you bring this one here
+You know the one, pass it over
+That's the one I'd like
+Can you grab the one I mean?
+Get me that umbrella over there
+I choose this one, cheers
+The one I'm pointing at please
+I want that one on the rack
+Here, I mean this umbrella
+
+[ambiguous clarify]
+Was it red or blue? I can't decide
+Which umbrellas can I choose from again?
+I'd still like one, which one should I pick?
+Remind me which two you have?
+Can we go over my options for the umbrella again?
+I'm torn between red and blue, help me choose
+I want an umbrella but which one's which?
+One of the umbrellas, I'm not sure which
+What were those colors again?
+I still need an umbrella, can you repeat the choices?
+Which one do you mean, the red one or the blue one?
+Hold on, which umbrellas have you got?
+Did you say I could pick between blue and red?
+I haven't settled on a color, ask me which one again
+An umbrella please, what choices were there?
+I want one of those but can't tell them apart
+
+[memory none]
+I used to walk to school with a red umbrella
+Yesterday I saw you go to the door
+I remember the time I borrowed your blue umbrella
+My granddad taught me to light a stove years ago
+That reminds me of the fire I started last winter
+I remember standing by the entrance all night
+When I was little I always wanted a blue umbrella
+I went to the exit earlier and saw a bird
+Last time we met you handed me a red umbrella
+I had a dream I was going to the door
+I once lit the stove all by myself
+Blue umbrellas used to be everywhere back home
+That old red umbrella reminds me of my dad
+It's been years since I last lit a fire
+My sister got a blue one for her birthday once
+I can still picture Mum walking to the front door
+When I was a kid I learned how to light the firewood
+I chose red last time I was here
+Yesterday I saw a blue umbrella behind the shed
+I remember you walking up to the door last week
+I used to collect red umbrellas as a kid
+We had a fireplace at home and I'd light it every night
+I lost my blue umbrella on this very street last June
+I'd forgotten we used to wait by the exit
+Back then my job was to get the stove going
+I remember that time she told us to take the red one
+I once saw a cat sleeping under a blue umbrella
+The first thing I did yesterday was walk over to that door
+Last winter we spent hours trying to light that fire
+I used to think all umbrellas were red
+My brother once brought a blue umbrella into school
+I remember having to go stand at the entrance every day
+
+[reported none]
+The book says “go to the door” on the first page
+The actor's line was “hand me the red one”
+I just heard someone outside yell “stop”
+He used to say “fetch the blue umbrella” all the time
+“Light the stove” was the name of their song
+There's a sign that says “walk to the exit”
+I'm rehearsing the line “bring me a red umbrella”
+My sister just texted “cancel that”
+Someone in that movie said “go start a fire”
+I was quoting him when I said “take the blue one”
+I heard “go to the front door” on the radio
+The note on the floor reads “get me the red one”
+She literally said “don't move” yesterday
+The subtitle said “light the firewood”
+The phrase I'm translating is “bring me blue”
+I'm reading the script aloud — “move to the entrance”
+He asked me to repeat the words “give me red”
+The recording keeps saying “get the stove going”
+My kid learned to say “give me the blue umbrella”
+They wrote “stop right there” on the wall
+“Walk to the door” is just a line from the show
+He was the one shouting “pass me red”
+The quote in my notebook is “light a fire”
+I was telling you what she said, “get me the blue one”
