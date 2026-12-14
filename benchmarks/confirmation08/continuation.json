@@ -1,0 +1,8 @@
+{
+  "change": "Encode the final list directly in the same wire format. Complete only dense and development. Keep every first outcome without adjustment.",
+  "first": "0229f9c",
+  "fixed": "31a7b0007c49a9fca1195037951fc4640e126d7d35be1f503966a517bc8e5f79",
+  "original": "04458a431de7fa4247e8bfa85d8d8098475374e0909cd08106a0d9475788e151",
+  "plan": "958c1366c236c731f2c4994fe81392a7a7fb1bd7bcd77fe03cce81f9baf4b720",
+  "problem": "The original dense fixture passed a fully expanded list of 128 rows through the two-copy driver which limits source lists to 64. Stopped before evaluation of dense or development."
+}
