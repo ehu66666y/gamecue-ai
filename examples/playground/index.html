@@ -26,7 +26,7 @@ small{letter-spacing:1px;color:#edbe83}
 <main>
 <header><section><img src="data:image/svg+xml;base64,@ICON@" alt=""><b>GameCue AI</b></section><nav></nav></header>
 <article><canvas id="canvas" width="1280" height="720" tabindex="0"></canvas><output role="status"></output></article>
-<footer><span></span><small>LSM &nbsp; / &nbsp; 0.6.1 &nbsp; / &nbsp; OFFLINE</small></footer>
+<footer><span></span><small>LSM &nbsp; / &nbsp; @VERSION@ &nbsp; / &nbsp; OFFLINE</small></footer>
 </main>
 <script>
 @ENGINE@
@@ -44,7 +44,7 @@ const zh=parts[0]==="zh" || (parts[0]!=="en" && navigator.language.startsWith("z
 const row=labels.find(x=>x[0]===parts[1])||labels[0];
 const lang=zh?"zh":"en", scene=row[0], wide=scene==="first";
 document.documentElement.lang=zh?"zh-CN":"en";
-document.querySelector("footer span").textContent=row[zh?4:3];
+document.querySelector("footer span").textContent=(zh?"教学示例 · ":"Teaching example · ")+row[zh?4:3];
 const canvas=document.querySelector("canvas"), statusLine=document.querySelector("output");
 if(!wide){canvas.width=1000;canvas.height=600;}
 document.querySelector("main").style.setProperty("--ratio",String(canvas.width/canvas.height));

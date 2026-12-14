@@ -17,6 +17,8 @@ def check(page, url, lang, scene):
     page.wait_for_timeout(650)
     page.locator("a[aria-current]").wait_for()
     assert page.locator("a[aria-current]").get_attribute("href") == "#" + lang + "/" + scene
+    assert page.locator("footer span").text_content().startswith("教学示例" if lang == "zh" else "Teaching example")
+    assert "@VERSION@" not in page.locator("footer small").text_content()
     box = page.locator("canvas").bounding_box()
     width = 1280 if scene == "first" else 1000
     scale = box["width"] / width

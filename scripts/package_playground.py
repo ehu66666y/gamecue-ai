@@ -98,7 +98,7 @@ def build(args):
         with (project / "project.godot").open("a", encoding="utf8") as config:
             config.write('\n[gui]\ntheme/custom_font="res://NotoSansSC.otf"\n')
         run(args.engine, project, "--export-pack", "Web", pack)
-        html = (WEB / "index.html").read_text("utf8")
+        html = (WEB / "index.html").read_text("utf8").replace("@VERSION@", VERSION)
         for name, data in (("ICON", (ROOT / "docs/brand/gamecue.svg").read_bytes()),
                            ("PACK", pack.read_bytes()), ("WASM", wasm)):
             html = html.replace("@" + name + "@", b64encode(data).decode("ascii"))
