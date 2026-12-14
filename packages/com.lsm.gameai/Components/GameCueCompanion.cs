@@ -16,17 +16,26 @@ namespace LSM.GameAI.Unity
         public bool experimental, autoLoadModels = true, chinese;
         [Tooltip("Use grounded turns. Takes precedence over Experimental (Scoped).")]
         public bool grounded;
+        [Tooltip("Opt in to Scene for requests and corrections involving visible room objects. " +
+            "New input stops the previous action. Confirm each new choice. Overrides Grounded and Experimental.")]
+        public bool sceneTurns;
         public TurnPolicy Policy
         {
-            get => grounded ? TurnPolicy.Grounded : experimental ? TurnPolicy.Scoped : TurnPolicy.Standard;
+            get => sceneTurns ? TurnPolicy.Scene : grounded ? TurnPolicy.Grounded :
+                experimental ? TurnPolicy.Scoped : TurnPolicy.Standard;
             set
             {
-                if (value != TurnPolicy.Grounded && value != TurnPolicy.Scoped && value != TurnPolicy.Standard)
+                if (value != TurnPolicy.Scene && value != TurnPolicy.Grounded &&
+                    value != TurnPolicy.Scoped && value != TurnPolicy.Standard)
                     throw new ArgumentOutOfRangeException(nameof(value));
+                // Revoke immediately, even when two switches happen before Update.
+                if (value != Policy) turns?.Invalidate();
+                sceneTurns = value == TurnPolicy.Scene;
                 grounded = value == TurnPolicy.Grounded;
                 experimental = value == TurnPolicy.Scoped;
             }
         }
+        internal bool RequiresFreshConfirmation => Policy == TurnPolicy.Grounded || Policy == TurnPolicy.Scene;
         [Range(10, 3000)] public int reviewBudgetMs = 150;
         public TextAsset dialogue;
         public bool redLocked, wetWood = true;
@@ -152,13 +161,13 @@ namespace LSM.GameAI.Unity
         bool ModeChanged => policy != Policy || language != chinese;
         public void Submit(string text)
         {
-            if (!isActiveAndEnabled || (!grounded && string.IsNullOrWhiteSpace(text))) return;
+            if (!isActiveAndEnabled || (!RequiresFreshConfirmation && string.IsNullOrWhiteSpace(text))) return;
             if (turns == null || ModeChanged) Prepare();
             var previous = context;
             var live = Observe();
             // Clarifications and chatter also have a deadline. Renew a spent offer
             // before processing the next line so a pause does not swallow input.
-            if (grounded && previous == live && Current != null) turns.Poll(live, Time.frameCount);
+            if (RequiresFreshConfirmation && previous == live && Current != null) turns.Poll(live, Time.frameCount);
             if (previous != live || Current == null || Current.Route == "stale" ||
                 Current.Route == "cancel" || Current.Route == "failed" || Current.Route == "succeeded" ||
                 Current.Route == "blocked")

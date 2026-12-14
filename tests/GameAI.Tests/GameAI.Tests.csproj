@@ -5,6 +5,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../unity/ScopedSmoke.cs" Link="ScopedSmoke.cs" />
+    <Compile Include="../unity/SceneSafety.cs" Link="SceneSafety.cs" />
     <ProjectReference Include="../../src/LSM.GameAI.Local/LSM.GameAI.Local.csproj" />
   </ItemGroup>
 </Project>

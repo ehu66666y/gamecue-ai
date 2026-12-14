@@ -19,7 +19,7 @@ namespace LSM.GameAI.Editor
             public string[] ids;
             public float[] distances, player, horizontal;
             public bool hasPlayer, hasHorizontal, effortBlocked;
-            public string standard, scoped, grounded;
+            public string standard, scoped, grounded, scene;
 
             public static Snapshot From(GameCueCompanion c, string text)
             {
@@ -62,6 +62,7 @@ namespace LSM.GameAI.Editor
                 standard = Test(TurnPolicy.Standard);
                 scoped = Test(TurnPolicy.Scoped);
                 grounded = Test(TurnPolicy.Grounded);
+                scene = Test(TurnPolicy.Scene);
             }
         }
 
@@ -168,16 +169,19 @@ namespace LSM.GameAI.Editor
                 if (GUILayout.Button(T("Create demo room in this scene", "在当前场景创建示例房间"))) actor = CreateDemo();
             EditorGUILayout.Space();
             line = EditorGUILayout.TextField(T("Player input", "玩家输入"), line);
-            EditorGUILayout.HelpBox(T("Offline comparison uses visible objects, distances and room X coordinates. No votes or game effects are replayed.",
-                "离线对照只读取可见物体、距离和房间横坐标，不复用模型投票，不执行游戏动作。"), MessageType.Info);
+            EditorGUILayout.HelpBox(T("Offline comparison uses visible objects, distances and room X coordinates. No votes or game effects are replayed. " +
+                "To try positional requests and corrections in Play mode, select Scene in the demo or enable Scene Turns on the companion.",
+                "离线对照只读取可见物体、距离和房间横坐标，不复用模型投票，不执行游戏动作。" +
+                "要在运行中试试按位置指物或中途改口，请在示例里选择「场景理解」，或勾选同伴组件的 Scene Turns。"), MessageType.Info);
             using (new EditorGUI.DisabledScope(actor == null))
-                if (GUILayout.Button(T("Compare three policies", "对比三种判断"))) Try(() => Compare(Snapshot.From(actor, line)));
+                if (GUILayout.Button(T("Compare four policies", "对比四种判断"))) Try(() => Compare(Snapshot.From(actor, line)));
             if (trace != null)
             {
                 GUILayout.Label(trace.input, EditorStyles.wordWrappedLabel);
                 EditorGUILayout.LabelField(T("Standard", "标准"), trace.standard, EditorStyles.wordWrappedLabel);
                 EditorGUILayout.LabelField(T("Scoped", "分句"), trace.scoped, EditorStyles.wordWrappedLabel);
-                EditorGUILayout.LabelField(T("Grounded", "场景判断"), trace.grounded, EditorStyles.wordWrappedLabel);
+                EditorGUILayout.LabelField(T("Grounded", "意图与现场"), trace.grounded, EditorStyles.wordWrappedLabel);
+                EditorGUILayout.LabelField(T("Scene", "场景理解"), trace.scene, EditorStyles.wordWrappedLabel);
             }
             EditorGUILayout.BeginHorizontal();
             if (GUILayout.Button(T("Open JSON", "导入 JSON"))) Try(LoadTrace);

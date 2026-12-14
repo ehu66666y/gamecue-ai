@@ -12,8 +12,8 @@ namespace LSM.GameAI.Unity
         [HideInInspector] public Color[] colors;
         string line = "Red, wait, switch to blue";
         string message = "";
-        static readonly string[] English = { "Standard", "Scoped", "Grounded" };
-        static readonly string[] Chinese = { "标准", "分句判断", "场景判断" };
+        static readonly string[] English = { "Standard", "Scoped", "Grounded", "Scene" };
+        static readonly string[] Chinese = { "标准", "分句判断", "意图与现场", "场景理解" };
         readonly ConfirmationPress confirmPress = new ConfirmationPress();
         int confirmControl;
         Vector2 scroll;
@@ -150,6 +150,7 @@ namespace LSM.GameAI.Unity
             bool locked = GUILayout.Toggle(companion.redLocked, zh ? "红伞锁住" : "Red locked");
             if (policy != companion.Policy || wet != companion.wetWood || locked != companion.redLocked)
             {
+                confirmPress.Cancel();
                 companion.Policy = policy;
                 companion.wetWood = wet;
                 companion.redLocked = locked;
@@ -168,11 +169,13 @@ namespace LSM.GameAI.Unity
             GUILayout.EndHorizontal();
             GUILayout.BeginHorizontal();
             var edited = GUILayout.TextField(line, 256, GUILayout.ExpandWidth(true));
-            if (line != edited && companion.grounded &&
-                (companion.Current?.CanConfirm == true || companion.Current?.Route == "pending"))
+            if (line != edited && companion.RequiresFreshConfirmation &&
+                (companion.Current?.CanConfirm == true || companion.Current?.Route == "pending" ||
+                 companion.Current?.Route == "running"))
             {
+                confirmPress.Cancel();
                 companion.Stop();
-                message = zh ? "已撤回上次预览。写好后再问我。" : "Preview cleared. Ask again when ready.";
+                message = zh ? "已停下。写好后再问我。" : "Stopped. Ask again when ready.";
             }
             line = edited;
             if (GUILayout.Button(zh ? "询问" : "Ask")) { message = ""; companion.Submit(line); }
@@ -228,7 +231,7 @@ namespace LSM.GameAI.Unity
             if (!GUILayout.Button(label)) return;
             line = text;
             message = "";
-            if (!companion.grounded) companion.Prepare();
+            if (!companion.RequiresFreshConfirmation) companion.Prepare();
             companion.Submit(line);
         }
     }

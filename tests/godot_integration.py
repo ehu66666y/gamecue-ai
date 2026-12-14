@@ -47,6 +47,21 @@ def verify(engine, project):
     grounded = run("--", "--check-cabin", "--grounded-turns", marker="GAMECUE_GROUNDED ")
     if '"ok":true' not in grounded or '"running_cancelled":2' not in grounded or '"old_click_blocked":2' not in grounded:
         raise RuntimeError("Grounded cabin confirmation failed: " + grounded)
+    scene = run("--", "--check-cabin", "--scene-turns", marker="GAMECUE_SCENE ")
+    if '"ok":true' not in scene or '"running_cancelled":2' not in scene or '"old_click_blocked":2' not in scene:
+        raise RuntimeError("Scene cabin confirmation failed: " + scene)
+    for flags in ((), ("--", "--scene-turns", "--grounded-turns", "--scoped-turns", "--experimental-turns")):
+        panel = run("--script", "res://tests/scene_ui.gd", *flags, marker="GAMECUE_SCENE_UI ")
+        if not re.search(r"checks=[1-9]\d* failures=0\b", panel):
+            raise RuntimeError("Scene UI checks failed: " + panel)
+    from scene_intent import write_vectors
+    vectors = home / "safety.tsv"
+    count = write_vectors(vectors)
+    env["GAMECUE_SCENE_VECTORS"] = str(vectors)
+    safety = run("--script", "res://tests/scene_guard.gd", marker=f"GAMECUE_SCENE_GUARD rows={count} ")
+    if "failures=0" not in safety:
+        raise RuntimeError("Scene reference checks failed")
+    del env["GAMECUE_SCENE_VECTORS"]
     run("--script", "res://tests/companions.gd", marker="GAMECUE_COMPANIONS ")
     run("--script", "res://tests/session.gd", marker="GAMECUE_SESSION ")
     run("--script", "res://tests/adaptive.gd", "--", "--trace-export", marker="GAMECUE_ADAPTIVE_TEST ")

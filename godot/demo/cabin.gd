@@ -1,6 +1,7 @@
 extends Control
 const Planner := preload("res://addons/gamecue_ai/adaptive.gd")
 const GroundedPlanner := preload("res://addons/gamecue_ai/grounded.gd")
+const SceneTurns := preload("res://addons/gamecue_ai/scene_turns.gd")
 const StandardPlanner := preload("res://addons/gamecue_ai/refined.gd")
 const ScopedPlanner := preload("res://addons/gamecue_ai/scope.gd")
 const ExperimentalPlanner := preload("res://addons/gamecue_ai/turn_guard.gd")
@@ -27,7 +28,9 @@ var previous_threshold := 0.72
 var camp := preload("res://demo/delivery.gd").new()
 var turns := preload("res://demo/grounded_session.gd").new()
 var grounded_turns := false
+var scene_turns := false
 var _pressed_ticket := ""
+var _press_revoked := false
 var scoped_turns := false
 var experimental_turns := false
 var menu: MenuButton
@@ -64,7 +67,8 @@ func _ready() -> void:
 	w.en = en
 	add_child(w)
 	var flags := OS.get_cmdline_user_args()
-	_set_policy("--experimental-turns" in flags, "--scoped-turns" in flags, "--grounded-turns" in flags)
+	_set_policy("--experimental-turns" in flags, "--scoped-turns" in flags,
+		"--grounded-turns" in flags, "--scene-turns" in flags)
 	turns.setup(w)
 	art.w = w
 	add_child(art)
@@ -326,7 +330,7 @@ func _look_back(now: int) -> void:
 
 func _editing(_text: String) -> void:
 	_dismiss_hint()
-	if grounded_turns and not _text.strip_edges().is_empty():
+	if scene_turns or (grounded_turns and not _text.strip_edges().is_empty()):
 		await turns.interrupt()
 		if camp.active():
 			camp.cancel()
@@ -340,16 +344,23 @@ func _editing(_text: String) -> void:
 	_refresh()
 
 
-func _set_policy(enabled: bool, scoped := false, grounded := false) -> void:
+func _set_policy(enabled: bool, scoped := false, grounded := false, scene := false) -> void:
 	# Keep room history, inventory and model loading independent of policy.
 	# Never transfer a pending command or an accepted vote across a switch.
+	if ready_room:
+		_stop()
+	if not _pressed_ticket.is_empty():
+		_press_revoked = true
 	_pressed_ticket = ""
-	grounded_turns = grounded
-	scoped_turns = scoped and not grounded
-	experimental_turns = enabled and not (scoped or grounded)
+	scene_turns = scene
+	grounded_turns = grounded and not scene
+	scoped_turns = scoped and not (grounded or scene)
+	experimental_turns = enabled and not (scoped or grounded or scene)
 	turns.invalidate_reviews()
 	var current: Planner = StandardPlanner.new()
-	if grounded_turns:
+	if scene_turns:
+		current = SceneTurns.new()
+	elif grounded_turns:
 		current = GroundedPlanner.new()
 	elif scoped_turns:
 		current = ScopedPlanner.new()
@@ -378,8 +389,23 @@ func _open_menu() -> void:
 	popup.set_item_checked(popup.get_item_index(7),scoped_turns)
 	popup.add_check_item(say("意图与现场 · 测试","Grounded turns · beta"),8)
 	popup.set_item_checked(popup.get_item_index(8),grounded_turns)
+	popup.add_check_item(say("场景理解 · 测试","Scene turns · beta"),9)
+	popup.set_item_checked(popup.get_item_index(9),scene_turns)
+	popup.set_item_tooltip(popup.get_item_index(9),say("试试用位置指物或中途改口。每次改口后都要重新确认。",
+		"Try directions and corrections using visible objects. Confirm each new choice."))
 	popup.add_separator()
 	popup.add_item(say("百人避雨","Crowd in the rain"),3)
+
+
+func _turn_record() -> Dictionary:
+	var record: Dictionary = turns.trace.duplicate(true)
+	if scene_turns:
+		record.policy = "scene"
+	elif grounded_turns:
+		record.policy = "grounded"
+	else:
+		record.policy = "scoped" if scoped_turns else ("responsive" if experimental_turns else "refined")
+	return record
 
 
 func _export_turn() -> void:
@@ -392,11 +418,7 @@ func _export_turn() -> void:
 	var file := FileAccess.open(path,FileAccess.WRITE)
 	var saved := false
 	if file:
-		var record: Dictionary = turns.trace.duplicate(true)
-		record.policy = "scoped" if scoped_turns else ("responsive" if experimental_turns else "refined")
-		if grounded_turns:
-			record.policy = "grounded"
-		file.store_string(JSON.stringify(record,"",true,true))
+		file.store_string(JSON.stringify(_turn_record(),"",true,true))
 		file.flush()
 		saved = file.get_error()==OK
 		file.close()
@@ -413,12 +435,14 @@ func _menu(id: int) -> void:
 		_stop()
 	turns.clear()
 	match id:
-		6, 7, 8:
-			_stop()
+		6, 7, 8, 9:
 			_set_policy(id == 6 and not experimental_turns, id == 7 and not scoped_turns,
-				id == 8 and not grounded_turns)
+				id == 8 and not grounded_turns, id == 9 and not scene_turns)
 			turns.answer = say("已切换到实验模式。请重新说一遍，行动前仍要确认。","Experimental phrasing on. Ask again and confirm before I act.") if experimental_turns else say("已切回标准模式。请重新说一遍。","Standard phrasing on. Please ask again.")
-			if grounded_turns:
+			if scene_turns:
+				turns.answer = say("已切到场景理解。改口会停下旧动作，选好后请重新确认。",
+					"Scene turns on. Editing stops the previous action. Confirm your new choice before I act.")
+			elif grounded_turns:
 				turns.answer = say("已切到意图与现场。输入新指令会停止旧动作，改口后需重新确认。",
 					"Grounded turns on. New input stops the old action. Confirm the new choice before I act.")
 			elif scoped_turns:
@@ -468,7 +492,7 @@ func _ask(text: String) -> void:
 	_dismiss_hint()
 	input.text = text
 	var before := w.current.get("state","") as String
-	if camp.active() and grounded_turns:
+	if camp.active() and (grounded_turns or scene_turns):
 		camp.cancel()
 	if camp.active():
 		if turns.talk.is_stop(text) or text.strip_edges().to_lower() in ["不去","no","stay","不要","算了"]:
@@ -495,6 +519,7 @@ func _preset(i: int) -> void:
 
 
 func _arm_confirmation() -> void:
+	_press_revoked = false
 	_pressed_ticket = ""
 	if camp.active() and camp.path.state == "boundary":
 		_pressed_ticket = camp.receipt.get("token","")
@@ -503,16 +528,20 @@ func _arm_confirmation() -> void:
 
 
 func _confirm() -> void:
+	# Releasing a press begun under another policy must not act on the new preview.
+	if _press_revoked:
+		return
 	var receipt := _pressed_ticket
 	_pressed_ticket = ""
+	var require_ticket := grounded_turns or scene_turns
 	if camp.active():
-		if grounded_turns and (receipt == "" or receipt != camp.receipt.get("token")):
+		if require_ticket and (receipt == "" or receipt != camp.receipt.get("token")):
 			return
 		if not turns.composing and camp.path.resume(w.epoch):
 			turns.clear()
 			_refresh()
 		return
-	if not turns.can_confirm() or (grounded_turns and not turns.can_confirm_token(receipt)):
+	if not turns.can_confirm() or (require_ticket and not turns.can_confirm_token(receipt)):
 		return
 	turns.clear()
 	w.confirm()
@@ -665,7 +694,7 @@ func _check_grounded() -> void:
 		if w.inventory==["cabin.red"] and w.current.get("state")=="succeeded":
 			completed += 1
 	ok = ok and replaced==2 and stops==2 and completed==2
-	print("GAMECUE_GROUNDED ",JSON.stringify({"ok":ok,"languages":2,"old_click_blocked":replaced,
+	print("GAMECUE_SCENE " if scene_turns else "GAMECUE_GROUNDED ",JSON.stringify({"ok":ok,"languages":2,"old_click_blocked":replaced,
 		"running_cancelled":stops,"confirmed":completed,"tier":client.bundle_status.tier}))
 	get_tree().quit(0 if ok else 2)
 
@@ -681,7 +710,7 @@ func _test() -> void:
 		turns.prewarm(client)
 		while turns.warming and Time.get_ticks_msec() < deadline:
 			await get_tree().physics_frame
-	if grounded_turns:
+	if grounded_turns or scene_turns:
 		await _check_grounded()
 		return
 	for english in [false,true]:

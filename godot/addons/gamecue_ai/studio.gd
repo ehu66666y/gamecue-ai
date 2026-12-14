@@ -3,6 +3,7 @@ extends VBoxContainer
 ## Editor-only intent inspector. It never connects to a game autoload or grants a receipt.
 const Planner := preload("res://addons/gamecue_ai/adaptive.gd")
 const Grounded := preload("res://addons/gamecue_ai/grounded.gd")
+const SceneTurns := preload("res://addons/gamecue_ai/scene_turns.gd")
 const Adaptive := preload("res://addons/gamecue_ai/refined.gd")
 const Scoped := preload("res://addons/gamecue_ai/scope.gd")
 const Experimental := preload("res://addons/gamecue_ai/turn_guard.gd")
@@ -72,6 +73,7 @@ var experts := CheckBox.new()
 var experimental := CheckBox.new()
 var scoped := CheckBox.new()
 var grounded := CheckBox.new()
+var scene_turns := CheckBox.new()
 var reuse_votes := CheckBox.new()
 var floor_score := SpinBox.new()
 var vote_bar: Container
@@ -150,6 +152,9 @@ func _ready() -> void:
 	grounded.name = "Grounded"
 	_label(settings, grounded, "Grounded turns", "意图与现场")
 	grounded.toggled.connect(_policy_changed.bind(grounded))
+	scene_turns.name = "Scene"
+	_label(settings, scene_turns, "Scene turns", "场景理解")
+	scene_turns.toggled.connect(_policy_changed.bind(scene_turns))
 	_button(settings, "ResetCache", "Clear cache", "清空缓存", _cold_start)
 	settings.add_child(VSeparator.new())
 	_button(settings, "Open", "Open JSON", "打开记录", _open)
@@ -242,6 +247,8 @@ func _translate() -> void:
 	prompt.placeholder_text = _t("Try a request in English or Chinese", "输入中英文口令")
 	budget.tooltip_text = _t("0–500000 microseconds. 0 skips expert review.", "0 至 500000 微秒，0 跳过专家复核。")
 	experts.tooltip_text = _t("Allow a review request. Studio does not load weights.", "允许提出复核请求。面板不会加载模型权重。")
+	scene_turns.tooltip_text = _t("Try Scene to compare spoken requests and corrections against the current room.",
+			"选择场景理解，检查口头请求和改口在当前房间里指向哪个对象。")
 	bars.tooltip_text = _t("Stage cost · first run above replay. Click a segment to inspect it.",
 			"阶段耗时。上面是原始记录，下面是重放。点击色块查看该阶段。")
 	prompt.tooltip_text = _t("Inspect uses the two-umbrella scene or an imported context. Replay uses the recorded scene.",
@@ -277,6 +284,8 @@ func _settings() -> Dictionary:
 
 
 func _policy() -> String:
+	if scene_turns.button_pressed:
+		return "scene"
 	if grounded.button_pressed:
 		return "grounded"
 	return "scoped" if scoped.button_pressed else ("responsive" if experimental.button_pressed else "refined")
@@ -284,7 +293,7 @@ func _policy() -> String:
 
 func _policy_changed(enabled: bool, selected: CheckBox) -> void:
 	if enabled:
-		for other in [experimental,scoped,grounded]:
+		for other in [experimental,scoped,grounded,scene_turns]:
 			if other != selected:
 				other.set_pressed_no_signal(false)
 	_cold_start()
@@ -296,7 +305,9 @@ func _policy_changed(enabled: bool, selected: CheckBox) -> void:
 
 
 func _cold_start() -> void:
-	if grounded.button_pressed:
+	if scene_turns.button_pressed:
+		runtime = SceneTurns.new()
+	elif grounded.button_pressed:
 		runtime = Grounded.new()
 	else:
 		runtime = Scoped.new() if scoped.button_pressed else (Experimental.new() if experimental.button_pressed else Adaptive.new())
@@ -325,6 +336,7 @@ func _record(trace: Dictionary, from_file: bool) -> void:
 		experimental.set_pressed_no_signal(original.get("policy") == "responsive")
 		scoped.set_pressed_no_signal(original.get("policy") == "scoped")
 		grounded.set_pressed_no_signal(original.get("policy") == "grounded")
+		scene_turns.set_pressed_no_signal(original.get("policy") == "scene")
 		_cold_start()
 		imported_context = original.context.duplicate(true)
 		keep_scene.visible = true
@@ -380,6 +392,8 @@ func _describe(trace: Dictionary) -> String:
 		label = _t("Scoped · ", "分句 · ")
 	if trace.get("policy") == "grounded":
 		label = _t("Grounded · ", "现场 · ")
+	if trace.get("policy") == "scene":
+		label = _t("Scene · ", "场景理解 · ")
 	label += str(trace.decision)
 	if not trace.target.is_empty():
 		label += " → " + trace.target
@@ -598,7 +612,7 @@ static func _whole(value: Variant, cap := 2147483647) -> bool:
 static func _valid(data: Dictionary) -> bool:
 	if data.get("version") != 1 or not data.get("input") is String or not Adaptive.valid_input(data.input):
 		return false
-	if data.has("policy") and data.policy not in ["refined","responsive","scoped","grounded"]:
+	if data.has("policy") and data.policy not in ["refined","responsive","scoped","grounded","scene"]:
 		return false
 	if data.get("decision") not in ROUTES or not _text(data.get("target")) or not _text(data.get("reason"), 512):
 		return false
@@ -609,7 +623,7 @@ static func _valid(data: Dictionary) -> bool:
 	var cfg: Dictionary = data.options
 	if not _whole(cfg.get("budget_us"), 500000) or not cfg.get("cache") is bool or not cfg.get("experts") is bool:
 		return false
-	if data.get("policy") == "grounded" and not Grounded.valid_scene(data.context):
+	if data.get("policy") in ["grounded","scene"] and not Grounded.valid_scene(data.context):
 		return false
 	if not Adaptive.valid_context(data.context) or not data.get("reused_votes", false) is bool:
 		return false

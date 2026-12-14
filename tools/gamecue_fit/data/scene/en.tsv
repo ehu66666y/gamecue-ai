@@ -1,0 +1,2253 @@
+actor_near	Whichever one's closest to you.
+actor_near	Just reach down by your feet.
+actor_near	Can you grab that pack next to you?
+actor_near	The umbrella at your end, please
+actor_near	Make it easy on yourself and take the short walk.
+actor_near	Go for the one within your reach.
+actor_near	Nearest you, thanks!
+actor_near	You're standing practically on top of one. That'll do.
+actor_near	Pick up the one by your boots.
+actor_near	If I were you I'd get the closer one. Save yourself some steps.
+actor_near	don't go trekking, get the one beside you
+actor_near	What about the mug sitting right by your elbow?
+actor_near	You can stay put and hand me the one there with you.
+actor_near	The bag you can get to first from where you are.
+actor_near	Can I have the nearer of the two, going by where you are?
+actor_near	Bring whichever one you barely have to move for.
+actor_near	The closest to where you're standing will be fine
+actor_near	Yeah. The one a step away from you.
+actor_near	I'd like the coat hanging next to you.
+actor_near	Spare your legs. Pick up the closest one to you.
+actor_near	Is there one you can reach without moving? That one.
+actor_near	If you've got an umbrella within arm's reach, grab it for me.
+actor_near	I want the one you've got less ground to cover for.
+actor_near	Doesn't matter what color. Which one's nearer you? Take that.
+actor_near	No need to come over here. I want the one right beside you.
+actor_near	Get the one near you, not the one near me.
+actor_near	If you're offering, go with the one at your feet.
+actor_near	Nearest your spot
+actor_near	Just pass over what's at your fingertips.
+actor_near	I was gonna say the far one, but nah, keep it close to you.
+actor_near	The bottle you're closest to works.
+actor_near	No need to cross the whole room. Grab one from right there by you.
+actor_near	You see the little box beside your shoe? I'll have that.
+actor_near	Go ahead and take the one on your end of the bench.
+actor_near	Could I have the one nearer to you of those two?
+actor_near	by ur feet pls
+actor_near	I don't care which looks better. Whichever saves you a few steps.
+actor_near	You're closer to one than the other, right? Get that one.
+actor_near	Right next to where you are, yeah.
+actor_near	How about fetching the one that you can get to quicker?
+actor_near	Let's have the one by you before someone trips over it.
+actor_near	The closer umbrella from your point of view
+actor_near	Pass me the thing right underneath your nose.
+actor_near	Whatever you don't have to walk as far to get.
+actor_near	Closest one to me. Wait, I mean closest to you.
+actor_near	No, skip the long walk. Just the one there by your leg.
+actor_near	Get the one you could almost touch from there.
+actor_near	As few steps for you as possible, okay?
+actor_near	Since you're already there, bring the one next to your foot.
+actor_near	Yep, I'll take what's sitting beside you.
+actor_near	Go for the scarf by your knee.
+actor_near	The one on my end can wait. Take the one on your end.
+actor_near	I reckon the one right there at your heels would do nicely.
+actor_near	Close to you is fine. Don't bother looking at the colors.
+actor_near	Whichever's a shorter trip for you to pick up
+actor_near	Hand over the nearest one to your position, would you?
+actor_near	If you can reach one from where you stand, let's do that.
+actor_near	I know I said by me before. Changed my mind, make it the one by you.
+actor_near	You're not walking far for this. Go for the one closest to where you are.
+actor_near	Right there next to ya
+actor_near	Pick the one that'd be easier for you to reach.
+actor_near	Save yourself the hike and bring what's beside you.
+actor_near	The package you're standing next to, pretty please.
+actor_near	No, the one closer to your feet than to mine.
+actor_near	Don't stop, go get the one by you.
+actor_far	Take the one farther away from you.
+actor_far	Up for a longer walk? Fetch the one that's farther for you.
+actor_far	The umbrella furthest from where you are, thanks.
+actor_far	Skip the one at your feet. Bring the other.
+actor_far	Get whichever one you can't reach from where you're standing.
+actor_far	That sack way across from you
+actor_far	Grab the one you'll have to walk a bit more for.
+actor_far	The far one, as seen from your spot.
+actor_far	Could you bring me the one out of your reach?
+actor_far	Pass on the one by your elbow and fetch its twin.
+actor_far	I need the bottle that's more of a hike for you.
+actor_far	Not what's sitting next to you. The other one please
+actor_far	Whichever is farthest from your boots will do.
+actor_far	Mind walking the extra few steps to fetch the one farther from you?
+actor_far	Leave the one at your end there and get the second one.
+actor_far	I know you'll have to go farther for it. That's the one I want.
+actor_far	Say you started walking now. I'd want the one you'd reach last.
+actor_far	Give me the tin you have to walk across the room to get.
+actor_far	It's the far one I want you to get. Far for you, I mean.
+actor_far	The one away from you!
+actor_far	You can leave what's in arm's reach and get me the other one.
+actor_far	Don't choose by color. Bring the one that's farther from you.
+actor_far	The one by you? No thanks, try the other.
+actor_far	Fetch whichever would take you longer to walk to.
+actor_far	Can I get the umbrella that's a ways off from you?
+actor_far	From where you stand, pick the more distant one.
+actor_far	Not the one tucked up next to you. I'd like the other one.
+actor_far	We can grab the one by your foot later. Get the other for now.
+actor_far	Let's have the one you'll have to go a little out of your way for.
+actor_far	Whichever's farthest from you, even if it's a pain to get.
+actor_far	Go past the one you're beside and get the next one.
+actor_far	For you it's the longer trip of the two. Bring me that one.
+actor_far	Whichever's nowhere near you.
+actor_far	Actually no, leave that bag you're standing over and get the other.
+actor_far	The pack that's further from your spot, if you're up for a walk
+actor_far	You see the one clear across the room from you? Yes please.
+actor_far	Anything but the one at your feet. That only leaves one.
+actor_far	I want the cup you can't just reach over and grab.
+actor_far	The one you'd have to take more steps to reach
+actor_far	Could you leave the nearby one alone and fetch the one away from you?
+actor_far	I was thinking closest to you. Make that farthest from you instead.
+actor_far	Get the more distant one, counting from where you are now.
+actor_far	Nah, let the one by your shoe be. Bring me the other one.
+actor_far	Save the easy one by you for me. Go grab the one that's a trek for you.
+actor_far	Further away from ya, please.
+actor_far	Got one just beyond your reach? Bring me that parcel.
+actor_far	If you look around from there it'll be the farther of the two.
+actor_far	Go get what's farthest from you, not from me.
+player_near	The one next to me, please.
+player_near	Can you get this one by my shoe?
+player_near	Nearest to where I'm standing
+player_near	I'll have whichever one I could reach from here.
+player_near	This umbrella at my feet, yeah.
+player_near	Pick the one that'd take me fewer steps to get to.
+player_near	Bring me the bag closest to my spot.
+player_near	How about what's right here beside me?
+player_near	I'd like the one under my nose.
+player_near	See the one I'm nearly tripping over? Grab it.
+player_near	Get the one I could almost touch.
+player_near	Not over by you. Over by me.
+player_near	Go with the shorter walk for me.
+player_near	The one nearest my boots will do, cheers.
+player_near	Close to me is good
+player_near	Whichever is closer to my end of the room.
+player_near	It's the bundle down by my ankle I want.
+player_near	I'd love it if you'd grab the umbrella hanging beside me.
+player_near	Can you reach down and get the one here at my foot?
+player_near	Let's have the one I can reach without budging.
+player_near	I meant near me, not near you.
+player_near	Go for the thing right by my hand
+player_near	Use how far I'd have to walk. Give me the closest.
+player_near	Any chance of getting this tin I've got just beside me?
+player_near	The one I'm standing over, thanks
+player_near	Closest to me of the pair, doesn't matter what color.
+player_near	One of those is practically touching my knee. Go for it.
+player_near	Pass me the scarf right here where I am.
+player_near	I can almost grab one from here. Bring that one.
+player_near	Do me a favor and get what's near me.
+player_near	You know the one at my end? That's the one.
+player_near	Nearest me pls
+player_near	Choose whichever one is only a step or so from here where I am.
+player_near	Let's start with the coat beside me.
+player_near	Can I have the one I wouldn't need to walk far for?
+player_near	No, scratch that, pick the one by my feet.
+player_near	Take the pack I'm next to.
+player_near	Just go by distance to me, closer is better.
+player_near	The cup I've got within arm's reach
+player_near	Next to my leg there's one. Would you mind?
+player_near	I want the thing that's sitting right here next to me.
+player_near	See how one's closer to me? That one, if you would.
+player_near	Don't worry about which one's yours. Get whichever's nearer to me.
+player_near	You'd be a lifesaver if you could grab this one beside my elbow.
+player_near	I'm closest to the one I want you to bring.
+player_near	The far one from me. Hang on, no, the near one.
+player_near	Only the one at my side, okay?
+player_near	The one on this side near me
+player_near	How about the one I could pick up without taking a step?
+player_near	The one I'm right up against. Get that for me.
+player_near	Bother, I said your end. I meant my end.
+player_near	Whichever I'd reach first from my spot.
+player_near	Here at my heels, please
+player_near	I'll go for the can that's a shorter walk from where I am.
+player_near	Make it the nearer one from my point of view.
+player_near	The one so close I can lean over and touch it.
+player_near	Could you fetch the one that's within my reach?
+player_near	Bring the one closest to my position, even if it's a hike for you.
+player_near	I could really use the umbrella that's near me.
+player_near	The one beside my foot, go on.
+player_near	It's gotta be the one nearer me.
+player_near	Actually keep going. Get this one here at my knee.
+player_near	If we're choosing by distance, I'll take the shortest walk from me.
+player_near	Go by me, not you. Nearest.
+player_near	Yeah grab the one that saves me a few steps.
+player_far	Farthest away from me, please.
+player_far	Go for the one that's out of my reach.
+player_far	Can you get the umbrella that's a longer walk from where I am?
+player_far	Skip this one by my feet and fetch the other one.
+player_far	I'll take whichever is farthest from my end.
+player_far	The box that's way over there away from me
+player_far	I want the one I can't get to easily from here.
+player_far	Not the one I'm standing next to. The other one.
+player_far	Let's have the one that'd cost me a few more steps.
+player_far	Far one from my spot, yeah.
+player_far	Mind getting whichever's farther from me?
+player_far	Get me the thing that isn't by my side.
+player_far	I'd like the one a fair distance from where I'm standing.
+player_far	This one here beside me can wait. Grab the other.
+player_far	I'll get the one I can reach myself, you fetch the one I can't.
+player_far	The one I'd have to go all the way over there for, thanks.
+player_far	Which one? Whichever's further away from my boots.
+player_far	Pass me that parcel well beyond my reach.
+player_far	Bring back the one that's the longer trip for me.
+player_far	Farther from me, not farther from you
+player_far	How about the bag I can't reach from here?
+player_far	Ignore the one by my elbow and bring its mate.
+player_far	I want the most distant one, looking from where I am.
+player_far	Don't go for the one right by me. Get the other instead.
+player_far	Go for the far one as I see it.
+player_far	That coat's a trek for me. Get me that one, would you?
+player_far	The one I'd have to walk the farthest to grab
+player_far	From here where I'm standing it's the one further off.
+player_far	Get whatever's nowhere near me.
+player_far	I said close to me, didn't I? Sorry, make it the one farther from me.
+player_far	Pick up the cup I'm too far away to reach.
+player_far	You can leave the one at my end. I'll have the other.
+player_far	Fetch the one that'd take me longer to get to on foot.
+player_far	The one way away from my position, if you can.
+player_far	Neither color matters. Go by which one's furthest from me.
+player_far	Could I get the one I can't just lean over and touch?
+player_far	If I walked over to each one, it'd be the longer walk. Get me that one.
+player_far	Please grab the umbrella I can't quite reach.
+player_far	I can get this one at my knee. You bring the other.
+player_far	Nah. Leave what's by my foot there and get the other one.
+player_far	Get the one that's a hike for me, however close it is to you.
+player_far	As far from my spot as it gets
+player_far	Not the one here where I'm standing. There's only one other, get it.
+player_far	Yep, the tin I'd have to take more steps for.
+player_far	Count from my feet. Pick the one farther out.
+player_far	I need you to grab whichever's further from where I'm at.
+player_far	Let's do the one beyond my fingertips.
+player_far	Nearest me? Go with the opposite.
+left	Left, thanks.
+left	Go grab the one on the left.
+left	How about the leftmost umbrella?
+left	Hand me the bottle on the left side, would you?
+left	If you're looking at both, it's the one to the left.
+left	Take the left-hand one
+left	I guess I'll go with the bag on the left.
+left	Not right, left!
+left	Get the one sitting off to the left there.
+left	Let's try the left one first.
+left	The one on my left please
+left	Could you fetch the box on your left?
+left	I'll take the left of the two.
+left	We can leave the one on the right here. Bring me the other.
+left	Left side sounds good.
+left	Y'know what, make that a left instead.
+left	As you're facing them, pick the one to your left.
+left	The left one's the one I'm after.
+left	Either is... actually, go left.
+left	On the left, if it's no trouble.
+left	Give me the leftmost of those two.
+left	Scratch the right one. Bring the one on the left.
+left	I'll have whichever's left of the other one.
+left	Right, let's do the pack on the left.
+left	Any chance you could get me that left-hand cup?
+left	The one to the left will do nicely
+left	No need to check how close they are. I want the left one.
+left	Leave the right one alone and go for the other.
+left	You see the one on the left? That's it.
+left	I can't decide. Oh, just get the left one.
+left	Left as I look at them
+left	Reach over and get me the thing on the left.
+left	Left please, not the right one.
+left	Let's rule out the one on the right. That leaves the other, go for it.
+left	Don't stop. Pick up the one over to the left.
+left	I'd quite like that left umbrella if you're offering.
+left	Go on then, left it is.
+left	Forget what I said about color, bring the one on the left.
+left	Off on the left side there's a mug. Could you get it?
+left	I'm going with left.
+right	Right-hand one, please.
+right	I'm after the umbrella on the right
+right	Fetch whichever one is rightmost.
+right	Over to your right, that one.
+right	Go with the one on the right side.
+right	Pick the right of the pair for me.
+right	Not the one on the left. Bring me the other.
+right	If you don't mind, the scarf on my right.
+right	I'd go right.
+right	The one all the way to the right will be fine.
+right	Uh, the left... sorry, the right.
+right	Try the one on the right for a change.
+right	See those two bags? I'll have the one on the right.
+right	We can skip the left one. Go get its mate.
+right	From here it's the one to my right, thanks.
+right	Grab the parcel that's right of the other one.
+right	Yeah, right side.
+right	I'd settle for the right-hand one.
+right	I said left earlier. Can I change to right?
+right	The mug to the right there.
+right	If it's between those two then I want the one on the right.
+right	Rightmost, no question
+right	On the right as you look at them.
+right	Do you think you could get me the bottle over on the right?
+right	Oh, just take the one on the right hand side.
+right	The one on the right, regardless of how far it is.
+right	I don't want the one on the left, so go for the other.
+right	Let's have the right one this time.
+right	Which side? Right.
+right	Pass me the little box to your right, cheers.
+right	The left doesn't appeal, I'll take the one on the right.
+right	No wait, I meant right all along.
+right	Could you bring back the one off to the right?
+right	It's that right-hand umbrella I want you to get.
+right	Of the two, the one on the right wins.
+right	Keep going, I'm picking the one to the right.
+right	Forget left. Gimme the other one.
+right	Let's see what we get on the right side.
+right	How's the one on your right sound?
+right	Any color will do as long as it's the one on the right.
+red	Red.
+red	The red umbrella, please
+red	Gimme that red one!
+red	I'll go for red.
+red	How about you grab the red bag?
+red	Yeah, let's do the red.
+red	Can I have the one in red?
+red	If it's a choice between those two, I'll have red.
+red	I'll take the red bottle off your hands.
+red	Whichever one's red, thanks
+red	Bring me the red one, would ya?
+red	Blue might be nice... nah, red.
+red	Any chance of fetching that red box for me?
+red	I'd quite like the red one if that's okay.
+red	Of the two, get the one that isn't blue.
+red	Please pass me the red cup.
+red	Red's my pick
+red	Go on, grab me that red umbrella.
+red	Not blue, I want red.
+red	That's settled then. Get red.
+red	Try the one that's red all over.
+red	Let's stick with red.
+red	You know what, change that to red.
+red	It's the red pack I'm after.
+red	Make mine a red one please.
+red	Snag the red for me
+red	Keep the blue one there and bring me the other.
+red	Oh, the one with the red fabric would be lovely.
+red	I like blue just fine, but give me red today.
+red	Could you go get the red parcel instead?
+red	The color? I'd prefer red if you can manage it.
+red	I've got my eye on the red one. Can you get it?
+red	What about the red scarf over there?
+red	I don't mind the walk, just get the red one.
+red	The bright red one for me, cheers.
+red	Since you're going, bring back the red tin.
+red	If you mean the color, red
+red	I'll have whichever of the two isn't blue.
+red	I'm torn. Okay, red it is.
+red	Would it be too much trouble to pick up the red one?
+red	Grab blue. Hold up, I meant red.
+red	The red one, and leave the blue one alone.
+red	Definitely red this time.
+red	Mind handing me the red mug?
+red	Take the one that's the color of a ripe red apple.
+red	Pick up the red coat while you're at it.
+red	Umm maybe red?
+red	Bring the other one. Anything but blue out of those two.
+red	Just the red, no need for both
+red	Don't stop, go for the red umbrella.
+red	Would you be a pal and get me the red one?
+red	Red sounds good to me.
+red	I know I said blue before. I've decided I'd rather have red.
+red	I'm voting for red.
+red	Blue's out. That leaves red, let's take it.
+red	Don't worry which side. Red please.
+red	I was thinking the red one if you could.
+red	Make that the red instead of the blue, okay?
+red	Go fetch the thing painted red.
+red	Could use the red one over here.
+red	No blue for me, I'll have the other.
+red	Yeah, that one. The red one.
+red	Bring me whichever umbrella is red, even if it's farther.
+red	Actually, scratch that and get me red.
+blue	Blue!
+blue	I'll have the blue one, cheers.
+blue	Pass over the blue umbrella would you?
+blue	Bring back whichever one's blue.
+blue	Let's give blue a shot
+blue	How about fetching the little blue bag?
+blue	Get blue for me.
+blue	Can you grab the one that's not red?
+blue	Just the blue bottle, thank you.
+blue	The blue one looks good. Let's go with that.
+blue	It's got to be blue.
+blue	If you're offering I'd love the one in blue.
+blue	I fancy the blue one
+blue	Get the blue cup over here, please.
+blue	Actually, I think I'd prefer blue.
+blue	I'm gonna say... blue.
+blue	The blue pack, no contest.
+blue	Of those two umbrellas bring me the one that isn't red.
+blue	Yeah, pick up the blue one on your way.
+blue	Could I get that blue scarf?
+blue	Red, I guess. No, on second thought go blue.
+blue	Blue would be great!
+blue	Any chance you could bring that blue box?
+blue	The one painted blue is the one I want.
+blue	The red one's nice but I'll take blue.
+blue	Go find me the blue one, mate.
+blue	Not the red, the blue
+blue	Let's leave red there and take the other one.
+blue	I think the blue umbrella will do just fine.
+blue	Please get the blue one even if it's a bit of a walk.
+blue	I'm picking blue this time.
+blue	Whichever one has that blue color, yeah?
+blue	Go on then. Gimme blue.
+blue	Never mind what I said about red, can we do blue?
+blue	I'll take a blue one if you've got it.
+blue	Hand me that blue mug, please and thanks.
+blue	I changed my mind. The one I want is blue.
+blue	Anything except red, and there's only two.
+blue	May as well grab the blue parcel.
+blue	Oh I'd like the blue one brought over, please.
+blue	Take blue and skip red.
+blue	How about that one there, the blue one?
+blue	Make mine blue
+blue	I want a blue umbrella. Get me that one.
+blue	Doesn't matter which is closer, I'll have blue either way.
+blue	Don't quit on me now. Fetch the blue one.
+blue	Get me the tin in blue, if you can.
+blue	I was gonna go red till I saw the blue one. Let's have blue.
+blue	We settled on blue, right? Bring it over.
+blue	Blue, and just the one
+blue	Course. I'll go for the blue one.
+blue	Could you do me a favor and snag the blue coat?
+blue	Out of red and blue? Blue for sure.
+blue	That blue thing, it's what I'm after.
+blue	No, leave the red one alone and grab the other.
+blue	I've made up my mind, go with blue.
+blue	I'll take the one the color of a clear blue sky.
+blue	Don't bring red when there's blue. Get blue.
+blue	I could really go for that blue one.
+blue	Yes to blue.
+blue	Red's not for me, grab the other one.
+blue	The blue umbrella's my choice.
+blue	Let's forget about distance. I want the blue one.
+blue	Sorry, said the wrong color. Blue please.
+exit	Can you take me to the exit?
+exit	Just head for the door.
+exit	Show me the way out, please
+exit	Forget the umbrellas. Lead me out of here.
+exit	Let's go outside.
+exit	Go to the door for me, will you?
+exit	Could you walk me to the exit instead?
+exit	Get us outta here!
+exit	Can you go stand by the way out?
+exit	Skip that, I need you at the door.
+exit	Let's head out together.
+exit	You go ahead to the exit. I'll be right behind.
+exit	Lead the way to the door, thanks.
+exit	No thanks, take me outside.
+exit	How about showing me out?
+exit	Meet me at the exit.
+exit	I need a guide to the way out. You up for it?
+exit	Make for the door
+exit	Take us straight to the exit, no detours.
+exit	I'm done here. Can you show me to the door?
+exit	Go over to the doorway and wait for me there.
+exit	Would you mind leading me outside?
+exit	Neither. Could we leave this place?
+exit	You know the way out? Take me there.
+exit	Leave the bag where it is and come to the door.
+exit	Let's get going, exit's our next stop.
+exit	Come on, walk me out.
+exit	I can't find the exit. Lead me to it?
+exit	Get to the door, hurry!
+exit	Could you head over to the exit while I catch up?
+exit	I'll follow you out. Go ahead.
+exit	Forget fetching anything for now and show me out.
+exit	I'm ready to go. Show me out, would you?
+exit	Can you get me through that door?
+exit	Out we go. You lead.
+exit	Take me as far as the doorway.
+exit	A trip to the exit instead, please.
+exit	Make your way over to the door.
+exit	Let's leave. Can you lead?
+exit	I want out of this room. Show me how to get there.
+exit	No more shopping. Get us to the exit.
+exit	Don't stop, keep heading for the door.
+exit	Mind taking me to the way out?
+exit	Show me where to get out of here.
+exit	Go on ahead and meet me by the door.
+exit	Can we head for the exit now?
+exit	Give me a hand finding my way out. Take the lead.
+exit	I'd rather you walked me over to the door.
+exit	Outside please, you first
+exit	Set off for the exit.
+exit	How about we ditch the whole thing and head out?
+exit	We can get those later. Walk me to the exit.
+exit	Come with me to the door.
+exit	Could you guide me out of this place?
+exit	I was gonna say get the red one. Actually, take me to the exit.
+exit	Hustle over to the door, I'm coming too.
+exit	Lead us back outside.
+exit	Put that on hold and go straight to the doorway.
+exit	I'm lost. Get me to an exit, please!
+exit	Don't fetch either, just show me where the door is and take me there.
+exit	Let's get out of here before it gets dark.
+exit	Can you escort me to the door?
+exit	Get moving towards the exit, yeah?
+exit	Forget the fire. Let's go out.
+exit	Instead of picking one, why don't you lead the way out?
+exit	Run to the door.
+exit	Leave 'em both. I'd like a guide to the exit.
+exit	Off to the door with you.
+exit	I wanna get out. Mind showing me the way?
+exit	Wait for me at the exit, okay?
+exit	Okay, change of plan. Head outside with me.
+exit	Will you go to the door and stay there a sec?
+exit	We should go. Take me out of here.
+exit	You can help by leading me to the exit.
+exit	Can I get you to go wait by the exit?
+exit	Get us to that door right away.
+exit	Exit, please. I'll follow your lead.
+exit	Let's make our way out now.
+exit	Never mind which one, I'd rather you got to the door.
+exit	I'll catch up. You get to the exit first.
+exit	C'mon, show us the way outside.
+exit	Take the lead and get us through the doorway.
+exit	Actually don't wait around, head for the exit.
+exit	Point me to the way out and lead me there.
+wood	Could you light the stove?
+wood	Forget that, start a campfire.
+wood	Get a fire going for me, please
+wood	Let's warm this place up. Light the fire.
+wood	Neither. How about getting the stove going?
+wood	Any chance you could make a fire?
+wood	Will you get the campfire lit?
+wood	Go put some wood in the stove and fire it up.
+wood	I'd rather have a nice warm fire. Can you start one?
+wood	We need some heat. Get the stove on.
+wood	Mind lighting the campfire instead?
+wood	Make us a little fire, yeah?
+wood	Would you light that cold stove for me?
+wood	Fire up the stove, I'm freezing.
+wood	Skip the bags and get us a fire.
+wood	Let's get some flames in that hearth.
+wood	I need you to start the fire.
+wood	Can you go get the stove hot?
+wood	A campfire would be great if you could get one going.
+wood	Give me a hand lighting the stove, would you?
+wood	How about you build us a fire first?
+wood	It's chilly in here. Could you get a fire started?
+wood	Put the kettle aside and light the stove.
+wood	Let's get the campfire going.
+wood	Can you set the kindling alight in the fireplace?
+wood	Warm up the stove for me.
+wood	Go ahead and light a fire.
+wood	Leave those alone. I'd like a bit of heat from that stove.
+wood	Would you mind starting up the wood stove?
+wood	Don't stop now, get that fire lit.
+wood	Could you turn that pile of logs into a campfire?
+wood	I could use a fire. Think you can make one?
+wood	Go light up the hearth.
+wood	Too cold to pick. Get us warmed up with a fire.
+wood	Kindle a fire for us, please.
+wood	I'm shivering. Can you start up the stove instead?
+wood	Let's have a fire before we do anything else.
+wood	Take care of lighting the campfire.
+wood	What about warming this room up with the stove?
+wood	Get that wood burning in the fireplace, thanks.
+wood	Please get a blaze going in the stove.
+wood	I don't need an umbrella. I need you to light the fire.
+wood	Will you start a fire so I can warm my hands?
+wood	C'mon, let's build a campfire.
+wood	Could we have the stove on?
+wood	Light the logs on the hearth for me
+wood	Actually can you make the fire instead of grabbing either?
+wood	We can decide later. Light up that stove.
+wood	Can you get us some heat around here? Start with the campfire.
+wood	Go make a fire out of that wood.
+wood	I was going to ask for blue, but I'd rather you started the stove.
+wood	Will you do me a favor and get the fire going?
+wood	Fire in the fireplace please, it's cold.
+wood	Bring some warmth in here, get the stove burning.
+wood	Let's light a campfire and sit down for a minute.
+wood	Help me out with a fire, would ya? Get one started.
+wood	Start the stove so I can cook.
+wood	It'd be lovely if you lit the fire.
+wood	Let's warm our toes. Get that campfire started.
+wood	Get the woodstove fired up, quick.
+wood	No need to go out. Just light a fire here.
+wood	See that cold stove? Fire it up.
+wood	Any chance of a campfire? Light one for us.
+wood	Light up the fireplace, please and thank you.
+wood	Hear me out. We leave both there and you get the stove going.
+wood	I'll take a warm fire over either one. Can you light it?
+wood	I'd like you to make camp and start a fire.
+wood	Use the wood to heat up the stove.
+wood	Time for a campfire. You light it?
+wood	How 'bout a fire to dry us off?
+wood	I meant for you to light the stove, sorry.
+wood	Just set a fire going on the hearth.
+wood	Leave the door for now and build us a nice fire.
+wood	Could you start burning those logs in the stove?
+wood	Get some heat coming out of the fireplace.
+wood	What I really want is for you to get the campfire lit.
+wood	Put a match to the kindling in the stove, will you?
+wood	Keep going, get the fire started.
+wood	We could use that stove right now. Mind lighting it?
+wood	I'll handle the food, you get us a fire.
+wood	Won't you light the campfire?
+wood	Make it warm in here, get that wood stove running.
+wood	Get the chill off with a fire, please.
+wood	First things first, let's light that stove.
+cancel	Stop.
+cancel	Cancel that
+cancel	Never mind.
+cancel	No thanks, I'm good.
+cancel	Leave them both there.
+cancel	Don't fetch anything.
+cancel	Hang on, don't move.
+cancel	Forget I asked.
+cancel	Nah, neither.
+cancel	Just stay put for now.
+cancel	I changed my mind, leave it.
+cancel	Scratch the whole thing.
+cancel	No, you don't need to grab one.
+cancel	Let's call it off.
+cancel	Actually don't.
+cancel	Quit it.
+cancel	I'll get it myself, thanks.
+cancel	Please don't bring either one.
+cancel	Nothing, it's fine.
+cancel	Drop what you're doing.
+cancel	Can you stop for a sec?
+cancel	We can skip it.
+cancel	No need to get up.
+cancel	Leave the umbrellas alone, would you?
+cancel	Hold off on that, please.
+cancel	Nah I'm all set
+cancel	Nope. Stay right where you are.
+cancel	Disregard my last request.
+cancel	Let's leave it at that.
+cancel	Back up a second, I take it back.
+cancel	Don't bother.
+cancel	I've gone off the idea.
+cancel	Leave everything where it is
+cancel	Thanks, but I'll pass.
+cancel	Don't pick either of them up.
+cancel	Stop right there!
+cancel	On second thought I don't want one.
+cancel	No need, really.
+cancel	Can we put this on hold?
+cancel	Stop fetching stuff.
+cancel	Don't worry about it, I've got it.
+cancel	We'll do it some other time.
+cancel	Changed my mind. No umbrella.
+cancel	Give it a rest, okay?
+cancel	Actually just forget the whole thing.
+cancel	It's okay, don't go anywhere.
+cancel	Nvm
+cancel	I don't need your help with this anymore.
+cancel	Hold it!
+cancel	You can cancel the errand now.
+cancel	Put that idea on ice.
+cancel	No, leave it alone.
+cancel	I said stop, please.
+cancel	Neither of those, let's drop it.
+cancel	Forget about the bags.
+cancel	On second thoughts, stay here.
+cancel	Could you quit trying to get one?
+cancel	I'd rather you didn't.
+cancel	No rush, just stop for now.
+cancel	Leave 'em be
+cancel	I can do without, cheers.
+cancel	Whatever I just asked for, cancel it.
+cancel	Not anymore.
+cancel	That's enough, thank you.
+cancel	Don't go getting anything on my account.
+cancel	Nah don't, I'll manage.
+cancel	Would you mind leaving those right there?
+cancel	Pause for a bit. Those can wait.
+cancel	Call that off for me.
+cancel	I don't want either one after all.
+cancel	Just let it be.
+cancel	Don't get me anything, okay?
+cancel	I'll take care of it. You stay put.
+cancel	Scratch that last bit, no need to go.
+cancel	Nothing for me today
+cancel	No, never mind about the red one.
+cancel	Blue. Actually no, don't bring me anything.
+cancel	I thought I wanted the nearer one. Forget it.
+cancel	Leave the one by me and the one by you where they are.
+cancel	I know I said left but let's just cancel.
+cancel	Hold on, that was a mistake. Don't get it.
+cancel	No fire. Stop what you're doing.
+cancel	Forget the stove, don't light it.
+cancel	Don't lead me out. I'm staying.
+cancel	Cancel the trip to the door.
+cancel	Skip the campfire for now.
+cancel	Stop going towards the exit.
+cancel	No, no, no, don't start the stove.
+cancel	Changed my mind about going out. Stay here.
+cancel	Don't pick up the red one or the blue one.
+cancel	I was about to say right. Actually, leave both alone.
+cancel	Stop! I don't want the umbrella now.
+cancel	Thanks for offering but please don't.
+cancel	Put a pin in that.
+cancel	No more, you can stop now.
+cancel	I take it all back.
+cancel	Oh hang on, scratch that.
+cancel	Time out, don't do anything yet.
+cancel	No need for either, mate.
+cancel	Can we just forget about it?
+cancel	Whatever you do, don't touch those.
+cancel	Back off, I've got this.
+cancel	Forget fetching me stuff.
+cancel	Let's give it a miss.
+cancel	Stop there, that's far enough.
+cancel	Leave the pair of them alone.
+cancel	I'm fine without one.
+cancel	Let's not bother choosing one.
+cancel	Cancel please, wrong call.
+cancel	I won't need it after all.
+cancel	Actually I can grab my own, no need to bother.
+cancel	Stop for a moment, would ya?
+cancel	Don't do that!
+cancel	You know what, let's just leave them here.
+cancel	Pass. No fetching today.
+cancel	I think we're done. You can quit.
+cancel	Stay put, I don't want anything.
+cancel	Don't start, I was mistaken.
+cancel	No help needed.
+cancel	Hold your horses. I'm calling it off.
+cancel	The one by my feet. Wait! Never mind.
+cancel	Leave the blue one. Actually, leave them both.
+cancel	I said bring it over but now I'm saying stop.
+cancel	No, don't get the other one either.
+cancel	There's no point anymore, just cancel it.
+cancel	I was kidding. Don't go.
+cancel	Skip it altogether, you're fine where you are.
+none	I heard someone say "grab the red one" downstairs.
+none	The sign says to head for the exit.
+none	Yesterday I walked to the door all by myself.
+none	She told me to bring her the blue umbrella.
+none	If it were raining, I'd probably need one.
+none	I'm going to light the stove later.
+none	He said "stop" three times in a row.
+none	I was just thinking about that fire we had last night.
+none	My brother always picks the left one.
+none	They wanted us to wait by the door, remember?
+none	The one at your feet looks a little dusty.
+none	I dreamt I couldn't find the way out.
+none	Someone's been moving the blue bag around.
+none	She'll ask for the one next to her, I bet.
+none	We went out through here on the way back.
+none	He called out, "Take me to the exit!"
+none	Apparently you can start a fire with those sticks.
+none	Those two umbrellas used to be mine.
+none	I told him not to fetch anything.
+none	The right-hand one wasn't there last time.
+none	I keep wondering if it's warmer by the stove.
+none	When I was a kid I'd always go for red.
+none	There's a note here that reads "leave them alone."
+none	I saw you standing by the exit earlier.
+none	I'm practicing the line "could you light the fire?"
+none	She thought blue was the better choice.
+none	I might head outside once the rain lets up.
+none	At some point I'll have to get that stove going.
+none	You know, this reminds me of the time I got lost looking for the door.
+none	I never said "pick the one by me."
+none	That one on the left squeaks whenever you open it.
+none	My friend wanted the cup closest to you.
+none	I think he might have meant the one out of my reach.
+none	In the story the little girl says, "Bring me the red scarf."
+none	Last time I had to carry both of those myself.
+none	They went on ahead to the exit.
+none	I'll probably grab the one near me on my way home tomorrow.
+none	Bet the one by you is the older of the two.
+none	I was told to get the fire going before dark.
+none	I wonder how long it'd take to walk to the door.
+none	The blue one rolled away earlier.
+none	We used to warm our hands by a campfire just like that.
+none	I was reading "cancel that" out loud, that's all.
+none	They'll all be waiting by the door later.
+none	He asked me which one was closer to my feet.
+none	I used to be able to reach that shelf without a stool.
+none	If I said "stop" you'd probably freeze on the spot.
+none	I reckon they forgot to light the stove again.
+none	When she gets here she'll want to leave right away.
+none	I watched someone take the right one and put it back.
+none	I almost asked you to get the blue one.
+none	It says "go left at the door" in the guide.
+none	The red umbrella I had as a kid looked like that.
+none	I told them I'd meet them at the exit after lunch.
+none	The last person who tried to make a fire got soaked.
+none	I can imagine him saying "go get the far one."
+none	There's a blue mark on the floor by your feet.
+none	I was wondering what would happen if we took both.
+none	Might be nice to sit by the fire someday.
+none	He'd never choose the one that meant a longer walk.
+none	The lady at the desk asked, "Can you walk me out?"
+none	I had a dream about a red door.
+none	We're planning to leave early tomorrow.
+none	I think the stove's cold.
+none	I remember saying "don't stop" when we were racing.
+none	It'd be funny if the one nearest you was actually mine.
+none	On the way in somebody tried to hand me that coat.
+none	We might need to make a fire when winter comes.
+none	The one at my end seems to be a little newer.
+none	I said "get out" in the play. That was my only line.
+none	I already took the long way to get here.
+none	My dad says "blue please" even when the answer's obvious.
+none	I thought you were going to the exit a minute ago.
+none	She always used to tell us to stay put.
+none	For a second I thought the red bag was missing.
+none	He pointed at the one by his boots and asked me to pick it up.
+none	The plan was to start the stove after we got back.
+none	Looks like the exit is open again.
+none	I counted six steps from here to that umbrella.
+none	"Can you fetch the red one?" That's what the kid asked me.
+none	I bet if we had wood we could get a good fire going.
+none	The left one's my sister's favorite.
+none	She asked if I could bring her whichever was nearer.
+none	I can't believe they left both packs here last night.
+none	I'm thinking of repainting the door blue.
+none	Someone keeps yelling "stop right there" outside.
+none	When I said "leave it" I was quoting a movie.
+none	He thinks we're going out after dinner.
+none	We had to go all the way across the room for the far one.
+none	All I remember is a voice saying, "Light the stove."
+none	If it'd been up to me back then I'd have chosen the right one.
+none	Maybe one day I'll learn how to start a campfire.
+none	That red one by the wall reminds me of home.
+none	I'm sure she told us to go to the door last week.
+none	The umbrella near me has a broken handle.
+none	It looked like you were about to pick one up.
+none	I keep a spare key close to the exit.
+none	There's a scene where they fetch whichever is farthest away.
+none	Funny, the last time he said "never mind" he meant the opposite.
+none	Back then she wanted me to take her outside.
+none	I could've sworn the blue one was closer before.
+none	They say the old stove still works.
+none	I thought the directions said to turn right.
+none	If I ever come back I'm bringing my own umbrella.
+none	He'll probably make his own fire.
+none	"Go for the one you can reach" was her advice.
+none	Earlier I heard someone ask you to bring both of them.
+none	I had to stop halfway to the door to catch my breath.
+none	The instruction on the card was to pick red.
+none	I'm trying to remember who took the one beside you.
+none	My plan for tomorrow is to head out at dawn.
+none	There was no need to light a fire yesterday.
+none	They were talking about putting the stove by the exit.
+none	I didn't know you could get the blue one from here.
+none	The line goes "leave them where they are."
+none	I would've asked for the one closest to me if I'd known.
+none	Guess the right one belongs to somebody else.
+none	That sounds like the time I told you to go find the way out.
+none	He keeps talking about how to light the fire.
+none	Nobody told me that door was the exit.
+none	I was afraid you'd say "I quit."
+none	There used to be a campfire over here.
+none	We once got stuck in a room full of red and blue umbrellas.
+none	I was just repeating what you said about getting the one within reach.
+none	I suppose it could get cold enough for a fire tonight.
+none	She'd be upset if somebody took the one at her end.
+none	I know what "show me out" means now.
+none	My next chore after lunch is fetching the bag from the doorway.
+clarify	That one.
+clarify	Can you grab mine?
+clarify	Bring me the other one.
+clarify	How about both?
+clarify	The umbrella, please
+clarify	Yours will do.
+clarify	You see the one I'm pointing at?
+clarify	Take whichever.
+clarify	I'd love one, thanks.
+clarify	Go fetch it for me.
+clarify	The one I mean, you know.
+clarify	I'll take the red and the blue.
+clarify	The usual one.
+clarify	Oh, just get something.
+clarify	My bag, if you don't mind.
+clarify	This one right here.
+clarify	Yes please, bring one over.
+clarify	The bigger one of the two.
+clarify	Get the one we talked about.
+clarify	I'll have what you're having.
+clarify	Got a favorite? Pick it.
+clarify	Not that one. The other.
+clarify	The umbrella I used last time
+clarify	Why don't you just take them both?
+clarify	Hand me yours, will you?
+clarify	Whatever matches my coat.
+clarify	Over there, look where I'm pointing.
+clarify	Get me a good one.
+clarify	Pick the same one as before.
+clarify	Just one of those, cheers.
+clarify	Grab the one that belongs to me.
+clarify	Bring me the left one and the right one.
+clarify	The one you're thinking of.
+clarify	There's one I like better. Get me that.
+clarify	I'll take either color.
+clarify	Pass me that thing.
+clarify	Make it a surprise.
+clarify	The one that's yours, not mine.
+clarify	Could you get the nicer looking one?
+clarify	Fetch the first one.
+clarify	I want the red one. Or blue. I can't decide.
+clarify	Either works for me.
+clarify	Go for the one with my name on it.
+clarify	You know which umbrella I mean.
+clarify	Can I get two?
+clarify	Get whichever you reckon is best.
+clarify	Mine, obviously.
+clarify	I said that one, look at my hand!
+clarify	Pick one at random for me.
+clarify	Something I can use, please.
+clarify	I want the one my friend had.
+clarify	The good one, yeah?
+clarify	Would you bring both back here?
+clarify	The one we always grab.
+clarify	You choose. I really don't mind.
+clarify	Just bring my own umbrella back.
+clarify	I'll take one from each side.
+clarify	How about yours instead of mine?
+clarify	Get one for each of us.
+clarify	That thing over there'll do.
+clarify	Whichever looks less worn out.
+clarify	Go on then, fetch me an umbrella.
+clarify	This. No, wait, that.
+clarify	Find me the one I lost.
+clarify	Bring the same color as yesterday.
+clarify	Take the one that isn't broken.
+clarify	Could you grab the pair of them?
+clarify	Go with your gut.
+clarify	The second one, please.
+clarify	Just pick any one you like.
+clarify	Bring me the one I'm looking at.
+clarify	No thanks to mine, I'd like yours.
+clarify	Pick the red one or the blue one, I don't care.
+clarify	We should have one. Can you go get it?
+clarify	It's the one I showed you earlier.
+clarify	Which one? Yeah, that one.
+clarify	Stick to my usual choice.
+clarify	The one on that side.
+clarify	I'll take a bag, why not.
+clarify	Grab the one you brought with you.
+clarify	If you get one, get the matching one too.
+clarify	I want both umbrellas this time.
+clarify	Go for whichever goes with my shoes.
+clarify	The blue one, or maybe red? Hmm.
+clarify	Give me whichever one you didn't take before.
+clarify	Just get the thing I asked for.
+clarify	The one that's in better shape.
+clarify	My favorite, please.
+clarify	Pick one as long as it's not the wrong one.
+clarify	The one I was telling you about, remember?
+clarify	I'll have the one you like least.
+clarify	Whichever belongs to you.
+clarify	I mean this one, see?
+clarify	I guess so. Grab one.
+clarify	Go ahead and take both, there's room.
+clarify	Can you get me the one that's on sale?
+clarify	Not yours, mine!
+clarify	Pick the one I don't already own.
+clarify	One of them for now.
+clarify	Bring the one I usually carry.
+clarify	The one with the nice handle, thanks.
+clarify	Can you take that and this too?
+clarify	Do what you think is best, just get me one.
+clarify	The one my sister gave me.
+clarify	I'm stuck between left and right. Pick for me?
+clarify	Grab the one that feels lighter.
+clarify	Whichever. Don't stop, go get one.
+clarify	The one I'm waving at over there.
+breakfast	What's for breakfast?
+breakfast	Got any breakfast ideas?
+breakfast	What do you usually eat in the morning?
+breakfast	Let's talk about breakfast for a bit.
+breakfast	I'm starving. What should I have for breakfast?
+breakfast	Any favorite breakfast foods?
+breakfast	Have you had breakfast yet?
+breakfast	How do you like your eggs in the morning?
+breakfast	Breakfast plans?
+breakfast	What sounds good for a morning meal?
+breakfast	Should I have toast or cereal for breakfast?
+breakfast	Tell me about your ideal breakfast.
+breakfast	Do you ever skip breakfast?
+breakfast	Any good ideas for a grab-and-go breakfast?
+breakfast	Can we chat about what to eat tomorrow morning?
+breakfast	What would you make for breakfast on a cold day?
+breakfast	So, pancakes for breakfast or what?
+breakfast	What did you have for breakfast today?
+breakfast	I need a quick breakfast idea before we head out.
+breakfast	Think I could get away with cake for breakfast?
+breakfast	What's on the breakfast menu?
+breakfast	How about some breakfast talk instead?
+breakfast	Recommend me something warm to eat first thing in the morning.
+breakfast	Do you like a big breakfast?
+breakfast	I can't decide what to eat for breakfast. Any tips?
+breakfast	Are you a bacon and eggs kind of person at breakfast?
+breakfast	What's your go-to morning snack?
+breakfast	Could you suggest a breakfast that doesn't need a stove?
+breakfast	Breakfast time! What's good?
+breakfast	Tell me what you'd eat for your first meal of the day.
+breakfast	Got a recipe for a simple breakfast?
+breakfast	I wonder what we should have for breakfast. Any thoughts?
+forecast	What's the weather forecast?
+forecast	Will it rain today?
+forecast	Do I need an umbrella this afternoon?
+forecast	How's the weather looking tomorrow?
+forecast	Think the sky'll clear up soon?
+forecast	Tell me if there's a storm coming.
+forecast	Are we in for snow tonight?
+forecast	Any idea how cold it'll get this evening?
+forecast	Should I expect sunshine this weekend?
+forecast	What's the chance of rain?
+forecast	Can you check the forecast for me?
+forecast	Think it's going to pour on the way home?
+forecast	What's it supposed to be like outside later, weather-wise?
+forecast	Will the wind pick up by morning?
+forecast	Weather outlook, please
+forecast	How warm's it gonna get today?
+forecast	Is it meant to rain tomorrow or can I leave my umbrella at home?
+forecast	When's the rain supposed to stop?
+forecast	Got a weather report for the next few hours?
+forecast	Any thunderstorms on the way?
+forecast	Does the forecast say we'll get a break in the clouds?
+forecast	What's the high for today?
+forecast	Will we see any sun this afternoon?
+forecast	I'm going out later. Is it going to be cold?
+forecast	What's tomorrow morning's weather looking like?
+forecast	Will the fog lift before noon?
+forecast	Could you give me the weekend forecast?
+forecast	Rain or shine today?
+forecast	Is it supposed to get windy out there?
+forecast	Should I bring a coat tonight or will it stay warm?
+forecast	How's the weather shaping up for our walk?
+forecast	Any rain in the forecast for tonight?
+joke	Tell me a joke.
+joke	Got any good jokes?
+joke	Make me laugh, will ya?
+joke	I could use a funny story. Got one?
+joke	Give me your best one-liner.
+joke	How about a joke instead?
+joke	Know any good puns?
+joke	Hit me with a dad joke.
+joke	Tell us something funny!
+joke	I need a laugh. Let's hear your best joke.
+joke	Could you crack a joke for me?
+joke	Knock knock jokes, got any?
+joke	Can you think of a joke about umbrellas?
+joke	I'm bored. Say something that'll make me laugh.
+joke	What's the funniest joke you know?
+joke	Give me a terrible pun, please.
+joke	Let's hear a joke for a change.
+joke	Got anything funny to tell me?
+joke	Tell me one of those silly jokes of yours.
+joke	Come on, try to make me laugh.
+joke	Have you got a short joke?
+joke	Cheer me up with a joke.
+joke	I wanna hear something hilarious.
+joke	Do you know any campfire jokes?
+joke	Try a joke on me.
+joke	Instead of that, how about a little comedy?
+joke	Gimme a joke about the weather.
+joke	Can I get a corny joke?
+joke	I bet you can't make me laugh. Go on, tell me a joke.
+joke	What about a funny one-liner?
+joke	Say something amusing, please.
+joke	Forget the bag, I want to hear a joke.
+hello	Hello!
+hello	Hey there.
+hello	Good morning.
+hello	Hi, how are you?
+hello	Howdy partner!
+hello	Yo, what's up?
+hello	Evening, friend.
+hello	Hey buddy, how's it going?
+hello	Hiya!
+hello	Nice to meet you.
+hello	Morning! Sleep well?
+hello	Hello hello, anyone home?
+hello	Hey, good to see you.
+hello	How do you do?
+hello	Ahoy there!
+hello	Hi pal.
+hello	Good afternoon, how've you been?
+hello	Oh hey, it's you!
+hello	Long time no see. How are things?
+hello	Greetings, traveler.
+hello	Heya, good morning to you.
+hello	Hi again, stranger.
+hello	What's up, my friend?
+hello	G'day mate!
+hello	Hello, you alright?
+hello	Pleased to meet ya.
+hello	Hey good evening!
+hello	Yo, how's life?
+hello	Hi, it's nice to see you again.
+hello	Morning sunshine!
+hello	Hey hey, how are we doing today?
+unknown	What time is it?
+unknown	How old are you?
+unknown	Can you hear me okay?
+unknown	How many coins have we got left?
+unknown	What's your name?
+unknown	Why is the sky blue?
+unknown	Do you know any songs?
+unknown	Where did you get that hat?
+unknown	Can we talk about something else?
+unknown	How do I save my game?
+unknown	Who's that outside?
+unknown	Is the door locked?
+unknown	What's on the other side of that door?
+unknown	Are there any windows in here?
+unknown	Does wood float?
+unknown	What makes a fire turn blue?
+unknown	Why do they call it a campfire?
+unknown	Do you know how a wood stove works?
+unknown	How much do those umbrellas cost?
+unknown	Does this bag come in green?
+unknown	What's your favorite color?
+unknown	Which of these belongs to you?
+unknown	How far is it to town?
+unknown	Can you swim?
+unknown	Tell me a bedtime story.
+unknown	I could use a little company.
+unknown	What should we have for dinner?
+unknown	Do you like afternoon tea?
+unknown	Know any good places for lunch?
+unknown	Why does thunder come after lightning?
+unknown	What's the difference between weather and climate?
+unknown	What does the word breakfast mean in French?
+unknown	How do umbrellas open?
+unknown	Why are stop signs red?
+unknown	What does the pause button do?
+unknown	Can you turn the music down?
+unknown	What's the trick to remembering directions?
+unknown	Is this a good place to rest?
+unknown	Can you help me find my keys?
+unknown	Can I ask you something?
+unknown	Is there anyone else around?
+unknown	Do you ever get tired?
+unknown	Could you repeat the question?
+unknown	Say that again?
+unknown	Huh?
+unknown	Umm...
+unknown	What was that noise?
+unknown	I've lost my train of thought.
+unknown	Where was I?
+unknown	How's that supposed to work?
+unknown	Sorry, I missed that.
+unknown	What are you looking at?
+unknown	Hmm, let me think.
+unknown	I got distracted for a second.
+unknown	Well, anyway.
+unknown	Can we change the subject?
+unknown	Is the red one waterproof?
+unknown	Does that blue umbrella fold up?
+unknown	Why's the one by me so heavy?
+unknown	Is the one near you bigger?
+unknown	Are you left-handed?
+unknown	How do you tell left from right in the dark?
+unknown	Which season do you like best?
+unknown	Can you explain the rules again?
+unknown	Do we have a map?
+unknown	Are we late?
+unknown	Why would anyone live here?
+unknown	How do I open my inventory?
+unknown	Can you sing something for me?
+unknown	You're funny, you know that?
+unknown	What's so funny about that?
+unknown	Is this some kind of joke?
+unknown	How long have we known each other?
+unknown	Would you rather be able to fly or breathe underwater?
+unknown	Do you know any riddles?
+unknown	What are you doing after this?
+unknown	Can you see in the dark?
+unknown	What do you think of my coat?
+unknown	Who made this table?
+unknown	Is there a bakery nearby?
+unknown	Does it always get this quiet?
+unknown	What's your favorite thing about mornings?
+unknown	How much fuel does a stove use?
+unknown	Is the exit sign supposed to blink?
+unknown	Did I hear a door slam?
+unknown	What's the opposite of stop?
+unknown	Can you say that a little slower?
+unknown	Is that your real voice?
+unknown	Which way's north?
+unknown	Do you play chess?
+unknown	I'm curious, what does that symbol mean?
+unknown	Who put those two things there?
+unknown	How do you like the room?
+unknown	Can we talk about music for a minute?
+unknown	Got a minute to chat?
+unknown	Why does my shadow look like that?
+unknown	I need a drink of water.
+unknown	I can't remember what I was about to ask.
+unknown	What were we talking about again?
+unknown	Does the rain ever bother you?
+unknown	Can you do the math for me?
+unknown	How do I fix a torn umbrella?
+unknown	What's with all the questions?
+unknown	I like talking to you.
+unknown	Are we still on for tomorrow?
+cancel	Nah.
+cancel	Hard pass.
+cancel	Actually, no.
+cancel	Scratch that
+cancel	I'm good, thanks.
+cancel	Nope, not today.
+cancel	Let's not.
+cancel	Belay that.
+cancel	Cut it out.
+cancel	On second thought, neither.
+cancel	I take it back.
+cancel	Wait, don't.
+cancel	No need!
+cancel	Cancel, cancel.
+cancel	That's a no from me
+cancel	Leave it be.
+cancel	You can skip that.
+cancel	Don't go getting anything.
+cancel	False alarm
+cancel	Just let it go.
+cancel	Not now, cheers.
+cancel	No thanks, pal.
+cancel	Nuh-uh. Hands off.
+cancel	Whoa whoa whoa, hold up.
+cancel	Drop the whole thing.
+cancel	I changed my mind.
+cancel	All set here.
+cancel	Eh, maybe some other time.
+cancel	I won't be needing either.
+cancel	Don't even start.
+cancel	I'm gonna pass on that one.
+cancel	Keep 'em where they are.
+cancel	No, seriously, stop.
+cancel	I've had second thoughts
+cancel	Cancel the last bit.
+cancel	I withdraw the request.
+cancel	Don't do it after all.
+cancel	We're done here, no more.
+cancel	Nah you're alright mate
+cancel	No more of that, please.
+cancel	Yeah, no, forget it.
+cancel	I can manage.
+cancel	I'll handle it myself.
+cancel	Save your legs, I've got this.
+cancel	You don't have to do that for me.
+cancel	I'm standing right next to them, I can get one.
+cancel	I'll pick one up on my way out.
+cancel	I can reach from here, thanks.
+cancel	I've got my own.
+cancel	All sorted, found mine.
+cancel	I've got a spare tucked away.
+cancel	One in the pack already, cheers.
+cancel	Don't trouble yourself on my account.
+cancel	I'm wearing a raincoat. I'm fine.
+cancel	My hood'll do just fine.
+cancel	It's three steps, I can dash across.
+cancel	I'm taking the covered path, I won't need one.
+cancel	I've got a perfectly good one on my belt.
+cancel	Thanks anyway, I brought my own gear.
+cancel	One's plenty and I've got one here.
+cancel	Not short of those, trust me.
+cancel	I'm sharing with the kid, so no.
+cancel	We can squeeze under mine. No need for another.
+cancel	I'm waterproof enough, don't worry about it.
+cancel	I'm not made of sugar. I'll live without.
+cancel	I can take a little rain, keep both.
+cancel	Don't go to any trouble, I'll grab my own.
+cancel	You needn't lift a finger. I'm on it.
+cancel	My hands still work, I can fetch it.
+cancel	It's easier if I just do it myself.
+cancel	I'll see to that, thanks all the same.
+cancel	The porter beat you to it, I'm set.
+cancel	Someone already handed me one.
+cancel	My sister brought one along for me, so I'm good.
+cancel	Turns out I had one the whole time. Sorry!
+cancel	Found it under the bench. Stand down.
+cancel	Just checked my bag, we're covered.
+cancel	I'm fine as I am, honest.
+cancel	You're sweet, but I can cope.
+cancel	I have what I need now.
+cancel	I've already taken care of that.
+cancel	Don't waste a trip, I got it sorted.
+cancel	No room for it in my pack.
+cancel	My hands are full, I'll have to pass.
+cancel	Can't carry another thing, thanks.
+cancel	I'm traveling light. No extras.
+cancel	Both too heavy for me. I'll go without.
+cancel	I'd rather have both hands free.
+cancel	Nope, one more thing for me to lose.
+cancel	I couldn't afford to replace it. Best leave it.
+cancel	Nah, I hate borrowing stuff.
+cancel	I'm not going out after all.
+cancel	Trip's off.
+cancel	Decided I'm staying in.
+cancel	I reckon I'll spend the night here instead.
+cancel	We're not leaving the cabin today.
+cancel	I'm through with this hike, no need.
+cancel	No point, the ferry left without us.
+cancel	I'm calling off the climb.
+cancel	I won't be heading into town now.
+cancel	We're snowed in. Forget about those.
+cancel	I'm staying put till morning.
+cancel	Not stepping outside in that, thanks.
+cancel	I've decided against crossing the river.
+cancel	On second thought I'll wait for the next coach.
+cancel	I've put off the whole journey, don't bother.
+cancel	I'm gonna sit this one out.
+cancel	We're camping here tonight, no gear needed.
+cancel	Don't worry about it, change of plans.
+cancel	No outing for me, I've got work here.
+cancel	Guess I'm not going anywhere after all.
+cancel	I've lost my nerve. I'm staying right here.
+cancel	I'm not even leaving the room now.
+cancel	The trail's washed out, so much for that idea.
+cancel	I'm not making the trip just for a parcel. Forget it.
+cancel	Nah, I'll wait for a break in the rain.
+cancel	By the time I leave it'll be dry. No thanks.
+cancel	I'd sooner stay indoors.
+cancel	It's decided, I'm spending the day here.
+cancel	Forget the whole outing.
+cancel	My ride bailed, I'm not going.
+cancel	I'll skip the market this week. Thanks though.
+cancel	We're not setting off tonight after all.
+cancel	I think I'll stay and read instead.
+cancel	So much for the picnic, I'm staying home.
+cancel	I've backed out of the race, those can stay.
+cancel	Best leave those alone.
+cancel	Don't touch either of them.
+cancel	Right where they are is perfect, thanks.
+cancel	Please don't take them off the hook.
+cancel	Leave both for the next lot.
+cancel	Somebody else might need them. I'll pass.
+cancel	They belong to the innkeeper, hands off.
+cancel	Those aren't ours to take.
+cancel	I'd rather we didn't move anything.
+cancel	Don't so much as nudge that rack.
+cancel	I'd feel bad taking one. Leave them.
+cancel	Too fragile, don't risk it.
+cancel	Look at those holes. I'll do without.
+cancel	The red one leaks and the blue one's stuck. Neither, then.
+cancel	Both soaked through, not worth it.
+cancel	On second thought those can stay on the shelf.
+cancel	They're both busted. Scratch that.
+cancel	Leave the umbrellas hanging up, please.
+cancel	I don't want either color now.
+cancel	Blue or red, it's still a no.
+cancel	Even the one nearest me can stay put.
+cancel	Don't grab that one by you either.
+cancel	We can do without both.
+cancel	I'm not borrowing an umbrella from this place.
+cancel	No, I want everything left as it is.
+cancel	Just browsing, thank you.
+cancel	I was only checking the price, don't fetch it.
+cancel	It was just a thought, don't act on it.
+cancel	I was kidding about getting me the blue one.
+cancel	When I said go get it I was messing with you.
+cancel	I didn't actually mean for you to get up.
+cancel	Don't take that literally, okay? I don't want one.
+cancel	I was thinking aloud. No need to move.
+cancel	Wasn't asking you to do it, I'm fine.
+cancel	I was only asking if you could. Please don't.
+cancel	That bit about getting the red one? I take it back.
+cancel	I meant it as a joke. Stay put.
+cancel	The last thing I said doesn't count. Cancel it.
+cancel	I know I asked a minute ago, but forget it.
+cancel	I was gonna say the red, but nah.
+cancel	The blue one, please. Hang on, no, I'm fine.
+cancel	I'll take the one by you... on second thought I'll pass.
+cancel	Get me both. Wait, scratch that entirely.
+cancel	Maybe the red umbrella? Actually I won't need it.
+cancel	I did want the blue. Don't need it anymore.
+cancel	I almost asked you for one. Never mind.
+cancel	Could you get me the— no, don't worry.
+cancel	Forget what I said about the door.
+cancel	I don't need a guide anymore, thanks.
+cancel	Don't bother with the fire either.
+cancel	No fire, no umbrella, I'm all right.
+cancel	Cancel everything I just asked for.
+cancel	You can stop looking, I found it.
+cancel	Hold off until I make up my mind.
+cancel	Nothing for me just yet.
+cancel	We're putting this on ice for now.
+cancel	No rush, in fact forget the whole thing.
+cancel	Quit fussing, I'll be fine.
+cancel	You'd only slip. Don't go over there.
+cancel	Hey! I said stop!
+cancel	Hang on a second, I'm cancelling that.
+cancel	Not a chance, leave those there.
+cancel	That's kind of you, but there's really no need.
+cancel	Let's just forget this ever came up.
+cancel	Nah I'm sorted thx
+none	I took the blue one yesterday.
+none	We picked red the first time around.
+none	You brought me one of those last winter.
+none	I remember handing you the one by the door.
+none	My aunt had an umbrella just like that.
+none	Last time I asked for blue and got red.
+none	I used to carry two of these on my rounds.
+none	We both reached for the same one once.
+none	As a kid I thought the red ones made you faster.
+none	I saw you grab one on the way in.
+none	You took me to the wrong door that day.
+none	That was the night you taught me how to start a fire.
+none	I burned my sleeve getting that stove going once.
+none	I remember when we had to go out for wood.
+none	My first job was fetching coal for the kitchen.
+none	I could light a fire with one match back then.
+none	We'd leave a log on the doorstep every night.
+none	I kept the blue one in my room for years.
+none	I used the red one as a walking stick once.
+none	It was me who brought both of those inside.
+none	That door was already open when I arrived.
+none	The stove went out around midnight.
+none	Those logs smell of pine.
+none	There's a dent in the handle of the red one.
+none	The blue umbrella has a bent rib.
+none	The one beside you is missing a button.
+none	Someone patched the one nearest me.
+none	The one at my feet has my initials on it.
+none	I can see a bit of red sticking out of your bag.
+none	There's a puddle under both of them.
+none	The red looks almost brown in this light.
+none	Blue really stands out against the wood.
+none	That latch goes up when you pull the cord.
+none	The door sticks in the summer.
+none	Looks like somebody tried to pry it open.
+none	There's soot all over the stove door.
+none	Two of those logs are still damp.
+none	The ashes were warm when I got here.
+none	The chimney whistles when the fire gets going.
+none	That blue one's a lot heavier than it looks.
+none	I can hear the hinges creaking from here.
+none	That sign points toward the exit.
+none	The road leads all the way to the old fort.
+none	I saw footprints leading away from the door.
+none	Looks like someone carried a wet umbrella through here.
+none	The little one in red just ran past us.
+none	A man came in carrying a blue parcel.
+none	Someone took a jacket off that peg earlier.
+none	She picked up the nearest one and just left.
+none	The guide walked them both to the gate.
+none	I saw a kid trying to open that umbrella indoors.
+none	The boy in blue handed her a note.
+none	The porter went to fetch a cart.
+none	Our host went to light the fire upstairs.
+none	Somebody put a log on the kitchen fire.
+none	The woodcutter just dropped off another load.
+none	They're giving out free umbrellas in town.
+none	Word is the bridge is open again.
+none	A runner brought news from the coast.
+none	The paper says they're closing the east entrance.
+none	I heard a shop down the road sells those in red.
+none	Apparently the inn's started charging for firewood.
+none	There's a new rule about borrowing gear.
+none	They found the missing blue umbrella at the docks.
+none	There's a notice saying to leave wet things outside.
+none	The letter says, "Bring me the red one."
+none	That's the third time I've heard someone yell "Stop!"
+none	He told the porter to get him the blue one.
+none	She was saying "take the one near you" to her brother.
+none	The guy outside keeps shouting for somebody to open up.
+none	The cook said she'd rather light the stove herself.
+none	I distinctly heard him say he didn't need it.
+none	Her exact words were "leave it where it is."
+none	You said "let's go" in your sleep.
+none	The kid asked me to show him the way out.
+none	The guard told us to stay away from the door last night.
+none	One fellow yelled "get the red!" and everyone ran.
+none	He kept asking her for an umbrella.
+none	The clerk told that man to pick either one.
+none	She told me she wanted both colors.
+none	Our captain called off the search an hour ago.
+none	My dad used to say, "Never leave home without a light."
+none	"Give me a hand" was all the note said.
+none	The announcement said to go to the nearest exit.
+none	I thought he said "don't touch it" but I misheard.
+none	The message on the wall reads "follow me."
+none	The innkeeper was telling a guest to fetch some wood.
+none	The last line of the song goes "walk me to the door."
+none	It's a play about a man who can't decide which one to take.
+none	In the story she takes the red umbrella and flies away.
+none	I dreamed you gave me the blue one.
+none	I had a dream where I couldn't get the door to open.
+none	That reminds me of the tale about the boy who stole fire.
+none	My gran used to tell a story about two red boxes.
+none	The book opens with someone asking for directions.
+none	I named my boat The Blue Umbrella.
+none	There's a tavern back home called the Red Door.
+none	I wrote a song about a girl who sells matches.
+none	The chorus starts with "light a fire for me."
+none	I was rehearsing the line "take me outside."
+none	My part in the show was to carry the red bag.
+none	The actor forgot to say "bring the blue one here."
+none	The punch line was that he went and took them both.
+none	The painting shows a woman holding a red umbrella.
+none	I drew that doorway from memory.
+none	Someone wrote "not now" in the margin.
+none	He signed the letter in blue ink.
+none	There was a little sketch of a fire on the map.
+none	The password used to be "take the nearest one."
+none	Our team's motto is "leave no one behind."
+none	He's always saying he can do it himself.
+none	They're arguing about whether to go or stay.
+none	She changed her mind about going out again.
+none	He doesn't want the red after all, apparently.
+none	I heard her turn down his offer to help.
+none	The little girl keeps saying "no thank you" to everyone.
+none	You sound just like my mother when she offers to help.
+none	You asked the very same thing last week.
+none	The last person who offered me one was a stranger.
+none	I once spent an hour picking between two shades of blue.
+none	She calls every umbrella a rain stick.
+none	My cousin collects old handles like those.
+none	I can tell those two apart by their weight.
+none	That's the first time I've seen both in the same place.
+none	There's a label on this one saying "pull to open."
+none	You can fit a whole family under that thing.
+none	The red one squeaks when it opens.
+none	When I press this bit the whole thing pops up.
+none	It takes two hands to get that door shut.
+none	We passed three doors on the way here.
+none	The floor by the entrance has just been swept.
+none	The fire downstairs is burning low.
+none	I'm getting the smell of wood smoke again.
+none	I heard the bell just as you came through the door.
+none	The man who led us here wore a blue coat.
+none	They gave her a red ribbon for finding the way back.
+none	That was a close call when the wind took my umbrella.
+none	The last time I said "get me one" he brought a dozen.
+none	It was the neighbor who said to cancel the delivery.
+none	The guest book says someone left a blue one here in May.
+clarify	That one, please.
+clarify	This one here.
+clarify	I'll have it.
+clarify	Yeah, go on.
+clarify	Grab one for me?
+clarify	Pass it over.
+clarify	Can you bring it here?
+clarify	An umbrella would be nice.
+clarify	One, thanks.
+clarify	I'll take one of those.
+clarify	That thing, yeah.
+clarify	Get me one, would you?
+clarify	Mind handing me that?
+clarify	I could use one.
+clarify	Sure, that'd help.
+clarify	I'd love to borrow one.
+clarify	Let's go with that one.
+clarify	Just the umbrella, thanks.
+clarify	Can I get one too?
+clarify	Yep, toss it here.
+clarify	I'll leave the choice to you.
+clarify	Either one works.
+clarify	Pick for me.
+clarify	Surprise me, I like 'em both.
+clarify	Whichever, I'm easy.
+clarify	One of the two, your call.
+clarify	Just give me something.
+clarify	You choose, I'm in a hurry.
+clarify	Don't care which, as long as I get one.
+clarify	Any will do.
+clarify	I don't have a preference. Grab one.
+clarify	Could you make the call for me?
+clarify	I'll take whichever you'd take.
+clarify	Go ahead and pick the one you like.
+clarify	Choose at random, I'm terrible at this.
+clarify	Whichever is easier, if you don't mind.
+clarify	You decide which one to bring.
+clarify	Flip a coin and get me one.
+clarify	I'd like either, really.
+clarify	Just one, please, doesn't matter which.
+clarify	A good sturdy one, if you've got it.
+clarify	The one that won't leak.
+clarify	Hand me the nicer one.
+clarify	I'll take the lightest of the two.
+clarify	Can I get the newer one?
+clarify	I'd prefer the one in better shape.
+clarify	Find me one that actually opens.
+clarify	One big enough for two, please.
+clarify	Get me the dry one.
+clarify	Any chance of one with a decent grip?
+clarify	Something that fits in my bag.
+clarify	Which one's less likely to break? I'll have that.
+clarify	I need one I can carry with one hand.
+clarify	Whichever packs down smaller, thanks.
+clarify	Can you get me the cheap one?
+clarify	I want the one that still works.
+clarify	Pick the prettiest one out for me.
+clarify	The best you can find, please.
+clarify	Bring me one I can rely on.
+clarify	Give me the bright one.
+clarify	Go for whichever matches my coat.
+clarify	The one that looks less worn out, please.
+clarify	I want one that won't blow inside out.
+clarify	Something I can run with, if possible.
+clarify	Give me one, I don't really care which kind.
+clarify	Get me the one I mean.
+clarify	I'll take the... uh... the thing.
+clarify	Yeah, fetch that whatsit.
+clarify	You know which one. Pass it here.
+clarify	Can you bring me that one we were talking about?
+clarify	The red or the blue. Either.
+clarify	Blue, I think. Or red? You pick.
+clarify	Get me a red one or a blue one, I don't mind.
+clarify	I'm torn between blue and red. Choose one for me.
+clarify	I'll take the red, unless you'd rather give me blue.
+clarify	Could you grab blue or maybe red?
+clarify	Red would work, blue would too. Just bring one.
+clarify	I'll have the blue. Or the red. Uh...
+clarify	I like the red and I like the blue. Deal me one.
+clarify	Hand over one of them, red, blue, whatever.
+clarify	Give me the blue one, but make sure it isn't blue.
+clarify	I want red and I don't want red. Help me out.
+clarify	The red one, the one that's all blue.
+clarify	Bring me the blue one with no blue on it.
+clarify	I want red and blue in the same umbrella.
+clarify	I'd like the red and blue striped one.
+clarify	Can I get one in both colors at once?
+clarify	Get me one, just not the red or the blue.
+clarify	I need an umbrella but neither color will do.
+clarify	Pick both, but give me only one of them.
+clarify	I want them both and I can only take one. Pick.
+clarify	The one by you or the one by me, whichever.
+clarify	Doesn't matter whose side it's on. Fetch one.
+clarify	Pass the closest one. To which of us? I dunno.
+clarify	The one next to me, but not the one by my side.
+clarify	Uh, that one or the other one. Doesn't matter.
+clarify	I can't remember the color. Bring me one anyway.
+clarify	Let's just have an umbrella before I get drenched.
+clarify	I need it now, can you hurry?
+clarify	Please, any one of those will do.
+unknown	What's your favorite song?
+unknown	You ever play chess?
+unknown	How long do turtles live?
+unknown	Is it Tuesday already?
+unknown	Who runs this town?
+unknown	Where did you grow up?
+unknown	Is there a doctor in the village?
+unknown	How much is a night at the inn?
+unknown	Do fish sleep?
+unknown	What time's high tide?
+unknown	Are you any good at cards?
+unknown	Who's that guy with the beard?
+unknown	Can cats see in the dark?
+unknown	Have you ever been to sea?
+unknown	How many coins have I got?
+unknown	What level am I now?
+unknown	Is there a way to rename my horse?
+unknown	Does this game save automatically?
+unknown	How many people can join our party?
+unknown	Is that little icon my stamina?
+unknown	What's the baker's name again?
+unknown	Do you believe in ghosts?
+unknown	How old is this castle?
+unknown	Who built the bell tower?
+unknown	Is there a festival this week?
+unknown	What are the odds of winning that race?
+unknown	Do I still owe you money?
+unknown	Where do the musicians practice?
+unknown	How do you say cheese in your language?
+unknown	When does the library close?
+unknown	Any idea who painted this portrait?
+unknown	Why does the moon look so big?
+unknown	Is the river deep enough to swim in?
+unknown	Who's the fastest runner on our team?
+unknown	How far did I run today?
+unknown	Can you read ancient script?
+unknown	What's a decent price for a saddle?
+unknown	How many floors are in the mine?
+unknown	Who's got the record for this course?
+unknown	Does that clock ever work?
+unknown	Have you met my sister?
+unknown	Is the mayor married?
+unknown	Was that a wolf I heard?
+unknown	Do you think the dog likes me?
+unknown	Who taught you to whistle?
+unknown	Any idea what's for dinner?
+unknown	What's your favorite card game?
+unknown	Are pearls worth much here?
+unknown	Can you make sugar out of beets?
+unknown	How does a compass work?
+unknown	Are there real dragons up in the hills?
+unknown	Where did the river get its name?
+unknown	Was I talking in my sleep?
+unknown	Is this seat taken?
+unknown	How come the cat won't eat fish?
+unknown	Is that a real diamond?
+unknown	Have you read any good books lately?
+unknown	Who won the tournament last year?
+unknown	What's the reward for finishing the quest?
+red	I was going to pass, but I'll have the red one.
+red	Leave the blue alone. Pass me the red.
+red	"Get the blue" was his line. Red for me, please.
+red	Hold on, scratch the blue. Make it red.
+red	I don't need an escort, just bring the red umbrella.
+red	I said neither before. I've changed my mind, red please.
+red	I'd hate to put you out, but could you grab the red?
+red	Forget what she said about blue, I want red.
+red	I can walk on my own. Hand me the red one though.
+red	It's a bit loud for my taste but I'll take the red.
+red	No need to come outside. Just pass me the red one here.
+red	I know I said I'd wait. Can I get the red umbrella now?
+red	When I said stop, I meant stop looking. Grab that red one.
+red	Never mind all that, let's go with red.
+blue	On second thought, don't leave yet. Get me the blue one.
+blue	Cancel the red and bring me the blue.
+blue	I did say no, but the blue would come in handy.
+blue	"No blue" was the kid talking. I'll have blue.
+blue	I don't want to be a pain. Could you fetch the blue umbrella?
+blue	Skip the fire for now, hand me the blue.
+blue	I thought I had my own. Better give me the blue one.
+blue	I won't be going far, but I'll borrow the blue.
+blue	Never mind the one by me. I need the blue one.
+blue	She asked for red. Would you bring me blue?
+blue	I hate carrying these. Fine, give me the blue one.
+blue	No, I said don't get the red. Blue please.
+blue	That whole thing about me staying in? Forget it, pass me the blue.
+blue	You've done enough walking, but could you just grab the blue for me?
+actor_near	Don't go far. Give me the one right by you.
+actor_near	Forget the color, just grab the one closest to you.
+actor_near	I was about to say no. Actually, pass me the one at your feet.
+actor_near	Leave the one next to me alone and get the one beside you.
+actor_near	She wants the one by me. I want the one by you.
+actor_near	No need to hunt around, the one at your elbow will do.
+actor_near	I won't make you cross the room. Pass me the one nearest you.
+actor_near	Stop, I said beside you, not beside me. Get the one on your side.
+actor_near	I don't mind the wear, hand me the one you're standing next to.
+actor_near	I'd fetch it myself, but could you pass the one next to you?
+actor_near	When I said red I was guessing. Bring me whichever is closest to you.
+actor_near	Don't worry about which is better. Get the one closest to where you stand.
+actor_near	I was kidding about taking both. Just the one by your side.
+actor_near	Cancel that last choice. I'll have the one right there next to you.
+player_near	Never mind the blue. I want the one next to me.
+player_near	I hate asking, but could you pick up the one by my feet?
+player_near	Leave the one on your side. Get me the one on mine.
+player_near	I didn't mean "nearest you." Bring me the one nearest me.
+player_near	I can almost reach it. No, I can't. Hand me the one by me.
+player_near	Forget the far one, I'll take the one right here beside me.
+player_near	I know I said leave them. Could you give me the one at my elbow?
+player_near	No need to look for a particular color. Get the closest one to me.
+player_near	It sounds silly, but would you pass the one I'm standing next to?
+player_near	She said take the one by you. I'd prefer the one by me.
+player_near	I'm not heading out yet, but can you grab the one at my side?
+player_near	Don't bother checking them, just hand me whichever is nearest to me.
+player_near	I changed my mind about doing it myself. Grab the one next to me.
+player_near	Scratch my first pick. I'll have the one on my side.
+exit	Forget the umbrellas, lead me to the door.
+exit	I'm done picking. Take me to the exit, please.
+exit	He said to stay put, but I'd like you to walk me to the door.
+exit	I won't need a hand carrying things. Show me the way out.
+exit	Never mind getting a fire going, go to the door.
+exit	I'm not sure I want to leave, but walk me to the exit.
+exit	I changed my mind about staying. Lead me to the door.
+exit	No gear, thanks. Just head over to the doorway.
+exit	I was kidding about fetching both. Can you take me to the door?
+exit	I said I knew the way. I don't. Guide me to the exit.
+exit	Don't take me all the way home. Just walk me to the door.
+exit	That "stop" was for the dog. You go on over to the door.
+exit	Let's skip that. Could you lead me out to the entrance?
+exit	I'm not asking you to open it, just go stand by the door.
+wood	Neither, thanks. Could you get the fire going?
+wood	Forget the trip. Light the stove for me.
+wood	He said "leave it cold" but I'm freezing. Please start a fire.
+wood	I'm not going anywhere. Get that wood burning.
+wood	No need to fetch anything. Just light the fire.
+wood	I was gonna do it myself, but can you get the stove lit?
+wood	I hate to ask again. Could you start us a fire?
+wood	Scratch the blue one, put a match to those logs instead.
+wood	I said I was warm enough. I lied. Light the stove, will you?
+wood	Don't bother with the door now. Get a fire started.
+wood	Cancel the walk. Let's have a fire in here.
+wood	I'm passing on the umbrella. Can you light the wood in the stove?
+wood	I don't need a blanket, I'd like you to build a fire.
+wood	Never mind what I said about waiting. Get the stove going now.
+actor_near	Get the umbrella by your feet, please.
+actor_near	Just lean over and grab the one beside you.
+actor_near	Go for the shorter walk from your spot.
+actor_near	How about the one practically touching your boot?
+actor_near	I like that one within arm's reach of you.
+actor_near	Don't hike across the room, use the one right there by you.
+actor_near	Can you reach the nearer of the two from where you're standing?
+actor_near	Pick the crate that takes you fewer steps.
+actor_near	Do the easy run from your end.
+actor_near	You'll save stamina if you go for the one on your doorstep.
+actor_near	Go with the one you can scoop up without moving much.
+actor_near	Save your legs and bring the closer bag.
+actor_near	The one you could trip over standing there.
+actor_near	You see that one just under your nose? That one.
+actor_near	No reason for you to run a marathon. Grab the handiest one.
+actor_near	I'd take the one right where you're standing.
+actor_near	What's closest to your current spot? I'll have that.
+actor_near	Use the point with the shortest route from you.
+actor_near	Grab whatever puts the least strain on your stamina bar.
+actor_near	Let's give your sprint key a break. Pick the closer lantern.
+actor_near	The near one, and I mean near you.
+actor_near	Actually, forget the long walk and get the one closest to you.
+actor_near	I meant your side when I said close.
+actor_near	The far one? Nah, stick with what's next to you.
+actor_near	Leave the one way out from you for later.
+actor_near	Skip the chest you'd have to cross the map for.
+actor_near	Take the short route, measured from your end.
+actor_near	Whichever marker needs the least walking on your part.
+actor_near	Go for the one you're almost standing on.
+actor_near	You don't have to come all the way over here. Use the one by you.
+actor_near	How fast can you snag the one next to you?
+actor_near	Could you hit the pad nearest your character?
+actor_near	If you're fetching it, make it the one that's easy for you to get to.
+actor_near	Start with what's right at your elbow.
+actor_near	The little guy keeping your boots company.
+actor_near	That pot a hop away from you will do.
+actor_near	I want the one you could grab with a tiny sidestep.
+actor_near	Take the short trip from where you are now.
+actor_near	Use whichever you can walk to fastest.
+actor_near	Make it the one that saves you the most time getting there.
+actor_near	Try the station your avatar's parked beside.
+actor_near	From where you're at, the less distant one.
+actor_near	Pick your local one, the one right next to you.
+actor_near	Spend as little of your movement as you can getting to it.
+actor_near	Use your nearest checkpoint for this.
+actor_near	Which can you get to first on foot? Go there.
+actor_near	I'll take the parcel you barely have to move for.
+actor_near	Let's not burn your last bit of energy on travel. Closest to you, please.
+actor_near	Go with the one on your end of the floor.
+actor_near	Get that thing nestled up against you.
+actor_near	You could probably touch one from there. I'll take that one.
+actor_near	The one right by your shadow.
+actor_near	For once let's spare you the scenic route. The short walk, please.
+actor_near	You'd have to go out of your way for one. Take the other.
+actor_near	Of the two rides, pick the one with the shorter walk for you.
+actor_near	Grab the umbrella you've practically got a foot on.
+actor_near	Whichever is less of a trek for you.
+actor_near	The one nearest where you're waiting is fine.
+actor_near	That item in your immediate vicinity, thanks.
+actor_near	Don't spend all day getting there. Pick the quick one from your side.
+actor_near	Go touch the switch that takes you the least time to reach.
+actor_near	I'd rather you got the nearby one, nearby to you that is.
+actor_near	You're in charge of pickup. Minimize your travel distance.
+actor_near	Whichever you can get to with less of a stamina hit.
+actor_near	Take the one closest to your little dot on the map.
+actor_near	Fetch the one that doesn't send you halfway across the field.
+actor_near	The thing next door to you, if you would.
+actor_near	See the one hugging your character? Yeah.
+actor_near	Your first stop should be the one nearest you.
+actor_near	Please use the lift where you are instead of walking to the distant one.
+actor_near	We can save a few ticks if you use the closer one at your end.
+actor_near	Hang on, I meant the one least far from you.
+actor_near	Grab the one a sneeze away from where you're standing.
+actor_near	No bonus for mileage here. Choose the shorter run for yourself.
+actor_near	Select the button with the smallest gap between it and you.
+actor_near	Of course I want you to hike for hours. Kidding, get what's by your feet.
+actor_near	You need your energy for the next room. Do the shorter pickup.
+actor_near	Open the one you can reach from your spot with the fewest moves.
+actor_near	That one within easy reach of your hand, cheers.
+player_near	Mine's the one right here by me.
+player_near	Can you get the umbrella at my feet?
+player_near	Mark the spot closest to where I'm standing.
+player_near	That one I can almost touch.
+player_near	I'll go with the one on my end.
+player_near	Pick up the pack sitting next to me, would you?
+player_near	I'm leaning toward the one within my reach.
+player_near	The one practically in my lap, please.
+player_near	There's one right under my nose. Get it.
+player_near	Use the terminal I'm standing beside.
+player_near	Whatever would cost me less stamina to walk to.
+player_near	Pick the one that saves me a hike.
+player_near	I need to get there fast, so the closer one to me.
+player_near	My legs are shot. I'd like the shortest walk I can get.
+player_near	Which one can I reach in fewer steps? That's my pick.
+player_near	The one that'd take me less time to get to.
+player_near	I'd like to keep my sprint bar full. Give me the short walk.
+player_near	Whichever one's a quick hop from my current position.
+player_near	Go for the path with less walking for me.
+player_near	My movement's limited. The one I can reach soonest will do.
+player_near	When I said close, I meant close to me.
+player_near	Hold up, I meant the one nearer my character.
+player_near	On second thought, skip the trek from my end. Pick the closer one.
+player_near	Don't use the one way off in the distance from me.
+player_near	Scratch that. Get the one right by my boots.
+player_near	No, the one I barely have to move to reach.
+player_near	Leave the far one alone, I want the one beside me.
+player_near	I said near as in near where I am now.
+player_near	Get the nearer one if you're measuring from me.
+player_near	Oops, I got that backwards. Whichever's less far from me.
+player_near	Take a look at my map icon. Pick the one next to it.
+player_near	I'm all but standing on one of them. That one.
+player_near	Take the one keeping me company over here.
+player_near	The tent I'm camped right up against.
+player_near	See how my shadow falls on that one at my feet? Use it.
+player_near	Go with the one that's crowding me.
+player_near	This one tucked against my ankle.
+player_near	You see the one here at my elbow? That's the one.
+player_near	The one that would hit me if it fell over.
+player_near	That crate's about to become my footrest. Open it.
+player_near	Help me out with this one here by my side.
+player_near	Set the one closest to my avatar as the destination.
+player_near	I'm picking the pad right where I am.
+player_near	Can we use the exit with the shortest walk from here where I stand?
+player_near	The pickup by my toes, thank you.
+player_near	One's almost close enough for me to sit on. I want it.
+player_near	Push the switch nearer to my spot on the floor.
+player_near	The one an arm's length away from me looks good.
+player_near	I'd vote for what's in easy reach of my hand.
+player_near	Kind of hard to miss the one pressed up against me. Get that one.
+player_near	Yeah, I'd love a long walk on one HP. Get the one beside me.
+player_near	Make it easy on my knees. Shortest distance from me.
+player_near	Why would I want to run all that way? Pick the nearby one on my side.
+player_near	Give me the one I won't waste half my energy walking to.
+player_near	Use the one that doesn't send me on a detour across the field.
+player_near	My turn next, so pick whichever I can walk to first.
+player_near	Minimize how many tiles I'd have to move to reach it.
+player_near	Enough cardio for me today. I want the one right here by me.
+player_near	Pick the one I'd spend fewer seconds running to.
+player_near	The less ground I have to cover to reach it, the better.
+player_near	Get the one nearest me even if the other looks better.
+player_near	Standing here, I'd take the one just a step away from me.
+player_near	Send a ping to the one snug against my marker.
+player_near	I'm too tired for a trek. Give me the easy walk from my side.
+player_near	Bring that thing my character's about to trip over.
+player_near	How about my next-door neighbor here, the one up close?
+player_near	The one by my feet, color doesn't matter.
+player_near	Which one could I grab without leaving my spot? I'll take it.
+player_near	I want the closer one relative to my position.
+player_near	Use the station nearest my end of the room.
+player_near	I'd have to go miles for one, so give me the other.
+player_near	Let's stick with what's right here beside me for now.
+player_near	My boots are brushing against one. That's your target.
+player_near	The one I'm closer to, whichever color that is.
+player_near	Open the gate a couple of steps from where I am.
+player_near	Go for the one that's almost sharing my tile.
+player_near	I could get to one a lot quicker than the other. Choose the quicker one for me.
+player_near	Take the one close enough for me to reach out and touch.
+player_near	I can just bend down for that one here. That's my choice.
+player_near	Get this umbrella I'm standing right next to.
+actor_far	Bring the umbrella farther from you.
+actor_far	Take whichever one's a longer walk from your spot.
+actor_far	The one way out there from where you are.
+actor_far	Use the pad at the opposite end from you.
+actor_far	Grab the other one, the one you can't reach from there.
+actor_far	I want the pack that's less handy for you to get to.
+actor_far	Cross over and get the one well away from you.
+actor_far	The one at a distance from your character, please.
+actor_far	What's farthest from you right now? Try that.
+actor_far	Get the one you'd have to run a bit for.
+actor_far	Leave the one beside you where it is.
+actor_far	Skip whatever's closest to your feet.
+actor_far	Don't pick the one you can just reach down and grab.
+actor_far	Anything but the one you're practically standing on.
+actor_far	Rule out the one right next to you.
+actor_far	Ignore your nearest marker and use the other one.
+actor_far	Don't touch that chest under your nose. Open the other.
+actor_far	Let the one at your elbow be. I want its twin.
+actor_far	Pass on the one within your reach.
+actor_far	Keep the one on your side for later and take the other.
+actor_far	Actually, I want the more distant one, measured from you.
+actor_far	When I said far I meant far from where you are.
+actor_far	Did I say the one by you? Sorry, the other one.
+actor_far	No, no, the one that's a hike for you.
+actor_far	Forget the quick pickup. Take the one farther off from your spot.
+actor_far	Hang on, reverse that. Whichever's farthest from you.
+actor_far	I changed my mind. Give your legs a workout and take the longer walk.
+actor_far	The near one was a bad call. Go to the far one from your end.
+actor_far	Farther away from you, to be clear.
+actor_far	I meant the one you have to go out of your way to fetch.
+actor_far	Turn this into a stamina run. Pick the longer route from where you stand.
+actor_far	Go for the one that'll take you more steps to reach.
+actor_far	Spend a few extra seconds walking and get the farther one from you.
+actor_far	Which would cost you more energy to get to? Grab that.
+actor_far	The longer trip for you is worth it.
+actor_far	I can wait. Pick the one you need more time to walk to.
+actor_far	Take the one that burns more of your sprint bar getting there.
+actor_far	Use the point that'll cost you more movement.
+actor_far	Your longest run to a switch, please.
+actor_far	Pick whichever would keep you on the road longer.
+actor_far	The one you'd need a field trip to reach from there.
+actor_far	Pick the one that might as well be on another planet from you.
+actor_far	Go for your distant neighbor across the way.
+actor_far	See that marker way off from your dot on the map? Choose it.
+actor_far	The one about a mile from your boots.
+actor_far	Target the post on the other side of the yard from you.
+actor_far	Pick the one outside your little bubble over there.
+actor_far	Fetch the one that'd get you your steps for the day.
+actor_far	The far end of the hall from where you're waiting, that one.
+actor_far	Go for the one that's a proper trek for you.
+actor_far	Sure, because the one by you is so hard to get. Try the farther one.
+actor_far	Afraid of a little exercise? Do the longer run from your end.
+actor_far	I know it's a pain to get to from there. I still want the far one.
+actor_far	You can skip the easy one and take the long walk.
+actor_far	Yeah, give your boots some use. Go to the more distant spot.
+actor_far	Your doorstep's too close for this. Get the other one.
+actor_far	I'm sending you on the scenic route. Take the one that's farther from you.
+actor_far	Who needs your stamina anyway? Fetch the one way out from you.
+actor_far	Much as I'd love to save you the hike, we need the far one.
+actor_far	There's no rush. Take the station that's less convenient to walk to from your end.
+actor_far	Choose the one with the bigger gap between you and it.
+actor_far	Measure from your tile and pick the greater distance.
+actor_far	Get the loot that's farther out relative to your avatar.
+actor_far	The lift farther away from your current location.
+actor_far	Please tag the one that has you cross more squares to get there.
+actor_far	Of the two, pick the one more remote from your position.
+actor_far	Check the distance from your icon. Bigger number wins.
+actor_far	Ping the one you aren't next to.
+actor_far	I vote for the one on the far side from you.
+actor_far	Whichever is less close to where you're standing.
+actor_far	I'd rather have the umbrella that's a trek from your side.
+actor_far	Take the one that needs a detour from where you are.
+actor_far	Could you go all the way across from your spot to get the far one?
+actor_far	Keep walking past the one right by you. I need the other.
+actor_far	No quick grab for you this time. Fetch the distant one.
+actor_far	Use the fountain that's farther to walk to from your end.
+actor_far	I'd like the one beyond arm's reach for you.
+actor_far	Leave your neighbor there alone and take the one across from you.
+actor_far	The one you'd have to travel farther to reach on foot.
+actor_far	Make it whichever's more of a journey for you.
+player_far	I'd like the one farther away from me.
+player_far	That umbrella way over there from where I stand.
+player_far	Head for the marker farthest from my character.
+player_far	Get the one I can't reach from here.
+player_far	Take the one across the room from me.
+player_far	I want the more distant one if you start at my feet.
+player_far	Find whichever is a long way from my spot.
+player_far	Go to the one further out from my end.
+player_far	The one well beyond my reach, thanks.
+player_far	My pick's the one way off from where I'm waiting.
+player_far	Leave this one next to me alone and get the other.
+player_far	Don't go with the one near my feet.
+player_far	Pass over the one I could pick up myself from here.
+player_far	I can handle this one beside me. You take the other one.
+player_far	Anything except the one that's closest to me.
+player_far	Skip the switch here at my elbow.
+player_far	Leave my nearest one until last. Start with the other.
+player_far	Cross off the one in easy reach of my hand.
+player_far	Forget the one I'm standing on. Take the other.
+player_far	I don't want the umbrella by my side.
+player_far	Did I say near me? I meant far.
+player_far	Actually I want whichever is more of a walk for me.
+player_far	No, use my position to tell which one's farthest.
+player_far	I got that mixed up. Leave this one at my feet and grab the other.
+player_far	I was going to stay local, but let's go for the one far from me.
+player_far	Wait a second, I'd rather have the farther one from here where I am.
+player_far	Let me rephrase. I mean the one I have to walk farther to get to.
+player_far	I meant the other end of the field from me.
+player_far	On second thought, take the one that's miles from my spot.
+player_far	Far from me is what I was trying to say.
+player_far	Let's get some steps in. I'll take the longer walk from here.
+player_far	Pick the one that's going to cost me more stamina to reach.
+player_far	Which one takes me longer to run to? That's the one I want.
+player_far	Choose the one that makes me walk more.
+player_far	I could use the exercise. Get me the one that's a hike from my end.
+player_far	Time to test my sprint. Mark the one I have to run farther to.
+player_far	I'm in no hurry. Pick the longer trip from my side.
+player_far	The one I'd lose more energy walking to.
+player_far	I want the one that would take up more of my move points to reach.
+player_far	I'd rather spend a few extra seconds walking. Mark the one farther from me.
+player_far	I'm way over here. Go for the one way over there from me.
+player_far	Pick the one that's a world away from my little dot.
+player_far	That other one over the horizon from where I'm standing.
+player_far	I want the one that feels like a road trip from my side.
+player_far	The thing a good few postal codes away from me.
+player_far	I can practically smell one of them from here. I want the other one.
+player_far	Go for my long-distance friend over there, the one far away.
+player_far	There's a whole lot of floor between me and one of them. Pick that one.
+player_far	My boots could use a proper outing. Pick the far one for me to walk to.
+player_far	Whichever one's in the next county as far as my legs are concerned.
+player_far	The one next to me would be much too easy. Choose the other.
+player_far	Oh great, more walking for me. Fine, I'll take the distant one.
+player_far	You think I'm scared of a long walk? Use the one far from me.
+player_far	Why spare my poor feet now? I'll take the longer route from here.
+player_far	Gotta love running across the map. Go with the one across from me, far away.
+player_far	Apparently I need more cardio. Mark the longer run for me.
+player_far	The one within my reach is too obvious. Try the other.
+player_far	Sure, let's spend my last scrap of stamina. I want the one farthest from me.
+player_far	What's another mile for me? Pick the more distant one from my spot.
+player_far	I'd just hate to save my legs. The one all the way across from me, please.
+player_far	Pick the one most distant from my avatar.
+player_far	Go by the numbers on my map. Greater distance from me wins.
+player_far	Take the camp that's farther from my current tile.
+player_far	Choose the route with more squares for me to cover.
+player_far	The farther of the two, using my location as zero.
+player_far	Use whichever is separated from my marker by a bigger gap.
+player_far	Ping the spot I'm less close to.
+player_far	Look at the distance to me and pick the larger one.
+player_far	The one that's farthest from this spot I'm on right now.
+player_far	Which one am I farther from? Let's use it.
+player_far	Mind going for the one I'd have to go out of my way to pick up?
+player_far	I can't be bothered to hike over there. Get the one far away from me.
+player_far	The gate I'd have to cross the whole court to reach from here.
+player_far	Use the bench that's nowhere near me.
+player_far	Get the one outside my arm span, if you can.
+player_far	I'd like the one I have to take the long way to from my side.
+player_far	That one on the far side of the clearing from me will do.
+player_far	Any chance you could open the chest that's a long walk from my end?
+player_far	The one that'd be more of a detour for me to collect.
+player_far	You can leave what's under my nose. I'm after the other one.
+red	Blue, please. Wait, red.
+red	Actually, put the blue one aside and get the red one.
+red	Forget what I said about blue. Red it is.
+red	I want whichever umbrella isn't blue.
+red	Take red even if blue is closer to you.
+red	Red was my pick. Blue was my second choice.
+red	Don't worry about left or right. I'm looking for red.
+red	Skip the blue crate this round.
+red	I almost said blue again. Red, please.
+red	Give me red and leave blue for later.
+red	Even if it's all the way on the left, fetch the red one.
+red	I'd sooner walk twice as far than take the blue one. Red it is.
+red	Blue's a nice color and all, but I'm going with red.
+red	Did I tell you blue? Make that red.
+red	Red's the one to open. Leave the blue lid shut.
+red	Grab the one in red, whichever side it's on.
+red	Anything except blue this time.
+red	I need the red pad. You can ignore the blue one here.
+red	Left if it's red, right otherwise.
+red	Who said I wanted blue? Get the red one.
+red	I said skip blue. That leaves red.
+red	I'll have the red umbrella, near or far.
+red	Leave blue by itself and bring me its partner.
+red	The one I want is red. The one I don't want is blue.
+red	Red gets my vote over blue.
+red	Maybe blue's on the right. Doesn't matter, I want red.
+red	I'm done with blue. Let's try red.
+red	Pass on the blue lantern and light the other one.
+red	Go straight for red even if you walk past blue.
+red	For me, red. Save blue for the next round.
+red	I keep mixing up left and right. Just go by the red color.
+red	You heard blue because I said anything but blue.
+blue	Go with blue. Red won't do.
+blue	I know I asked for red, but I'll take blue now.
+blue	Keep the red one out of this.
+blue	Hit the blue switch and stay off the red one.
+blue	I'd like the one that isn't red, please.
+blue	Blue's worth the extra walk if the red one is closer.
+blue	Right or left, get the blue one.
+blue	Hold up, change red to blue.
+blue	Choose blue this time, we used red last round.
+blue	Let the red chest sit. Open the other.
+blue	What I said was no red.
+blue	Is blue on the left? Pick blue either way.
+blue	My eyes say red and my gut says blue. I'm going with my gut.
+blue	I can do without red. Blue, thanks.
+blue	Leave the red umbrella for someone else and bring me the other one.
+blue	The blue one, even if that means passing the red one.
+blue	Red's tempting. I'll stick to blue.
+blue	If the one on the right is red, take the left. I want blue.
+blue	Could we swap my pick from red to blue?
+blue	I don't care about the shorter route. Find me the blue marker.
+blue	Red? No thanks, the other color.
+blue	Sure I like red. I still want you to get blue.
+blue	No need to touch the red one when there's a blue one. Pick blue.
+blue	Go for blue regardless of how far it is from me.
+blue	Of those two, rule out red.
+blue	Forget left. All I know for sure is it's blue.
+blue	I changed my mind about the red lantern. Light the blue one.
+blue	Blue is for now. Red can wait.
+blue	Don't mistake the red one for the blue one I asked for.
+blue	Not red like last time. Blue.
+blue	You can walk right past red to get to blue.
+blue	Take blue in preference to red.
+left	Right. Sorry, left.
+left	I want the one on the left even if it's red.
+left	Keep off the right pad. Go for the left.
+left	Whichever crate isn't on the right.
+left	I said to leave the right one alone.
+left	If blue's on the left I'll take blue. Otherwise red.
+left	Go left, and forget my earlier call for right.
+left	I like the color on the right better but I need the left one.
+left	Left wins. Right can wait its turn.
+left	Touch the left one only, the right one's off limits for now.
+left	The left umbrella, whatever color you see.
+left	Change my choice from right to left.
+left	Scratch blue. Get the one on the left.
+left	I'm ruling out the right one.
+left	Take the one to the left of the other.
+left	Right would've been easy. Let's pick left.
+left	Choose left even if the right one is right next to you.
+left	Nope, you've got it backwards. Left, please.
+left	Who's asking for the one on the right? I said left.
+left	Give me the left one. I don't mind if it's a longer trip.
+left	The left switch first and leave the right switch untouched.
+left	I was about to say right. Glad I checked. Go left.
+left	The other one, not the one on the right.
+left	Red or blue makes no difference if it's the one on the left.
+left	I'd take left over right any day.
+left	You can ignore the closer one if it's on the right. Just get left.
+left	Save the right gate for another run.
+left	I know red's your favorite. Pick the left one regardless.
+left	Let's go with the left marker this time instead of the right.
+left	I meant to say left when I said right.
+left	Go ahead and skip the one on the right.
+left	All that matters is that it's on the left, even if it's blue.
+right	Left sounded good a second ago. Now I want right.
+right	Grab the right-hand one. Leave the left behind.
+right	Don't use the one on the left.
+right	Red, blue, who cares? Give me the one on the right.
+right	Hold on, I pointed left by mistake. I meant right.
+right	The left one's pretty close to me but I need the one on the right.
+right	Take whichever one is to the right of the other.
+right	Left is the one to avoid. Go right.
+right	We're saving the umbrella on the left. Get the other one.
+right	I changed my mind. Right over left.
+right	Use the right gate even if you prefer the red one.
+right	I don't want the left chest, thanks.
+right	Don't go by blue after all. Pick the one on the right.
+right	Either color works as long as it's the one on the right.
+right	Left? You mean right. Pick right.
+right	Do me a favor and pass up the one on the left.
+right	I'll take blue if it's on the right and red if it isn't.
+right	The one I said to skip was the left one.
+right	I'm after the one on the right, however far you have to go.
+right	Scratch left from the list and take what's left.
+right	Left looks easier. Let's do right anyway.
+right	You thought I said left? Go to the right.
+right	Use the one on the right even if the other's closer.
+right	I voted left last time. I'm voting right now.
+right	Can't tell if it's red from here. Get the right-hand one.
+right	Lock in right before I change my mind back to left.
+right	Keep left in reserve. Right goes first.
+right	My pick is just to the right of the one on the left.
+right	I'll pass on left. Let's try the right side.
+right	I meant right as in the opposite of left.
+right	Open the right one, even if it's the same color as my bag.
+right	Go right this round. Left will have to wait.
+clarify	The one closer to the campfire, if you could.
+clarify	Get the one next to the tree.
+clarify	I want the umbrella near the entrance.
+clarify	Whichever one takes less walking, I guess.
+clarify	Pick the one we can both reach quickest.
+clarify	That one over there, you know the one.
+clarify	Use the blue one on the left, only if it's actually there.
+clarify	Find the one farther away from the gate.
+clarify	Is it your near one or mine I'm thinking of?
+clarify	Fetch the one midway between us.
+clarify	I can't decide between the one next to you and the one next to me.
+clarify	Get the one I was near before I moved.
+cancel	Get the one by your feet. Wait, never mind.
+cancel	Don't bother running over here after all. I got it.
+cancel	Stop, leave both the near one and the far one alone.
+cancel	I said red earlier, but I don't need either anymore.
+cancel	Forget the trip to the distant marker. Stay put.
+cancel	Hang on, don't grab anything on either side.
+cancel	I changed my mind about the one next to me. Call the whole thing off.
+cancel	No more fetching, even if it's right next to you.
+cancel	Leave it. I don't need you to go all that way now.
+cancel	Back off the blue switch, cancel that.
+cancel	Don't go to the nearer one or the farther one. Stop there.
+none	Last round I took the one by my feet.
+none	She told me she liked the far one better.
+none	I remember you saying the left gate was closer to you.
+none	We used to race for that umbrella across the room.
+none	My brother always picked the blue one, even if it was a hike.
+none	Yesterday you saved a lot of stamina by staying on your side.
+none	The guide said to use the nearest pad. That was in the old level.
+none	I was just quoting him when I said to get the far one.
+none	Funny how I thought the red chest was on the right back then.
+none	I dreamed I was standing right next to both of them.
+none	The replay shows me walking past the one closest to me.
+none	He said he'd taken the right one because it was near his spawn.

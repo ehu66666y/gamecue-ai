@@ -59,7 +59,7 @@ def build(editor):
     studio = compile_package("Editor", "LSM.GameAI.Editor", editor_modules, editor_only=True)
     harbor = compile_library("Harbor", sorted((PACK / "Samples~/Harbor").rglob("*.cs")),
                              [runtime, components, *modules])
-    compile_library("Editor.Smoke", [ROOT / "tests/unity/Smoke.cs"],
+    compile_library("Editor.Smoke", [ROOT / "tests/unity/Smoke.cs", ROOT / "tests/unity/SceneUiSmoke.cs"],
                     [runtime, components, studio, harbor, *editor_modules], editor_only=True)
     mono = data / "MonoBleedingEdge/bin/mono.exe"
     for name in ("MonoSmoke", "ScopedSmoke"):
@@ -67,6 +67,24 @@ def build(editor):
         subprocess.run([*common, "-target:exe", "-out:" + str(probe), "-r:" + str(runtime),
                         ROOT / "tests/unity" / (name + ".cs")], check=True, cwd=ROOT, timeout=60)
         subprocess.run([mono, probe], cwd=out, check=True, timeout=15)
+    from scene_intent import write_vectors
+    probe = out / "SceneSafety.exe"
+    vectors = out / "safety.tsv"
+    count = write_vectors(vectors)
+    subprocess.run([*common, "-target:exe", "-out:" + str(probe), "-r:" + str(runtime),
+                    ROOT / "tests/unity/SceneSafety.cs"], check=True, cwd=ROOT, timeout=60)
+    result = subprocess.run([mono, probe, vectors], cwd=out, check=True, timeout=30, stdout=subprocess.PIPE)
+    if f"GAMECUE_SCENE_GUARD rows={count} ".encode() not in result.stdout:
+        raise RuntimeError("Incomplete managed safety checks")
+    print(result.stdout.decode("utf-8-sig").strip())
+    # Compile the real component a second time with a minimal Transform/Time
+    # host for Mono. Only the compile above uses actual UnityEngine modules.
+    probe = out / "SceneUiSmoke.exe"
+    subprocess.run([*common, "-target:exe", "-define:GAMECUE_UI_HOST", "-out:" + str(probe),
+                    "-r:" + str(runtime), PACK / "Components/GameCueCompanion.cs",
+                    ROOT / "tests/unity/SceneUiHost.cs", ROOT / "tests/unity/SceneUiSmoke.cs"],
+                   check=True, cwd=ROOT, timeout=60)
+    subprocess.run([mono, probe], cwd=out, check=True, timeout=15)
 
 
 if __name__ == "__main__":

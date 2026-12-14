@@ -116,7 +116,9 @@ static func _indices(rows: Array) -> Dictionary:
 			if not row.has(pair[0]):
 				sorted.clear()
 				break
-			sorted.append([row[pair[0]], row.id])
+			# Array comparison orders mixed Variant types before comparing values.
+			# Coerce first so a 0.5 m sample sorts ahead of an integer 2 m.
+			sorted.append([float(row[pair[0]]), row.id])
 		if sorted.is_empty():
 			continue
 		sorted.sort()

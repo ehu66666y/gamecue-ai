@@ -1,0 +1,7 @@
+[plugin]
+
+name="GameCue AI"
+description="Offline dialogue, character control, semantic search and local image/video adapters. Portions developed with AI assistance."
+author="LSM"
+version="0.7.0"
+script="studio_plugin.gd"

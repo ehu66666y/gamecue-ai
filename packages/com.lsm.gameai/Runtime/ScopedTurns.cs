@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace LSM.GameAI
 {
-    public enum TurnPolicy { Standard, Scoped, Grounded }
+    public enum TurnPolicy { Standard, Scoped, Grounded, Scene }
 
     // The host supplies only visible, authorized objects. Distances use the same unit.
     public sealed class TurnContext
@@ -154,7 +154,7 @@ namespace LSM.GameAI
             int budgetMs = 120, int ttl = 300)
         {
             ledger = session ?? throw new ArgumentNullException(nameof(session));
-            if (policy != TurnPolicy.Standard && policy != TurnPolicy.Scoped && policy != TurnPolicy.Grounded)
+            if (policy != TurnPolicy.Standard && policy != TurnPolicy.Scoped && policy != TurnPolicy.Grounded && policy != TurnPolicy.Scene)
                 throw new ArgumentOutOfRangeException(nameof(policy));
             if (budgetMs < 1 || budgetMs > 3000) throw new ArgumentOutOfRangeException(nameof(budgetMs));
             if (ttl < 1 || ttl > 36000) throw new ArgumentOutOfRangeException(nameof(ttl));
@@ -258,7 +258,7 @@ namespace LSM.GameAI
             Rules.Identifier(verb, 64, nameof(verb));
             ledger.Advance(tick);
             bool offered = Offer(context, tick, verb, optionIds);
-            if (policy == TurnPolicy.Grounded)
+            if (policy == TurnPolicy.Grounded || policy == TurnPolicy.Scene)
             {
                 offerVerb = receipt?.Verb;
                 offerIds = receipt?.Options;
@@ -320,6 +320,7 @@ namespace LSM.GameAI
             watch.Restart();
             DropReview();
             if (context == null || (receipt != null && !Live(context, tick))) return Stale();
+            if (policy == TurnPolicy.Scene) return AskScene(input, context, tick);
             if (policy == TurnPolicy.Grounded) return AskGrounded(input, context, tick);
             if (receipt?.State == "running")
             {

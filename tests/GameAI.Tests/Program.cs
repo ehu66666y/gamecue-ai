@@ -55,6 +55,7 @@ var tests = new (string, Func<Task>)[]
     ("Unity companion routing, cancellation, live validation and receipts", () =>
     {
         ScopedSmoke.Run();
+        SceneSafety.Run();
         return Task.CompletedTask;
     }),
     ("unrelated speech, stale replies and anchored distance", () =>
