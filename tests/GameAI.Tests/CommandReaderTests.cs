@@ -102,7 +102,7 @@ internal static class CommandReaderTests
                 count++;
             }
         }
-        if (count < 1390) throw new Exception("Missing bilingual checks.");
+        if (count < 1494) throw new Exception("Missing bilingual checks.");
 
         var incomplete = new TurnContext("host", 1, items, new Dictionary<string, float> { ["a"] = 2 });
         foreach (string text in new[] { "scan the rightmost", "scan the box nearest me", "scan box" })

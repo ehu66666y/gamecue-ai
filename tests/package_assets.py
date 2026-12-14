@@ -108,7 +108,7 @@ class AssetTests(unittest.TestCase):
             for suffix in (".gd", ".gd.uid"):
                 self.assertIn(f"tests/{script}{suffix}", demo)
                 self.assertNotIn(f"tests/{script}{suffix}", addon)
-        for name, count in (("command_cases.txt", 275), ("command_strict_cases.txt", 192), ("command_discourse_cases.txt", 228)):
+        for name, count in (("command_cases.txt", 275), ("command_strict_cases.txt", 192), ("command_discourse_cases.txt", 280)):
             key = "tests/" + name
             self.assertEqual(demo[key], package.GODOT / key)
             self.assertNotIn(key, addon)

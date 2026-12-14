@@ -236,3 +236,56 @@ scan|none|Mint box looks just like you
 scan|none|I think I can't check the amber box
 scan|none|Are you checking the mint box?
 scan|none|I've already checked the amber box for you
+# Clause boundaries, context, incomplete references and final vetoes
+scan|cancel|还是先别检查了。
+scan|cancel|检查就免了。
+-|cancel|等一下，先别检查，我要再想一想。
+scan|cancel|能不能先别扫描了？
+scan|cancel|这次不挑了，多谢。
+-|cancel|检查琥珀箱……别做了。
+scan|cancel|Shall we drop the whole thing?
+scan|cancel|Please skip that one for now.
+scan|cancel|Okay, let's ditch the plan.
+scan|cancel|Can we call off the request?
+scan|cancel|Let's forget about doing anything.
+-|cancel|Scan the amber box, actually, just stop for now.
+scan|none|教程上说给琥珀箱涂色很简单。
+-|none|前两周你帮我把薄荷箱扫描过了。
+scan|none|我上回把琥珀箱涂色，连边角都没漏。
+scan|none|论坛上有人提到检查薄荷箱挺麻烦的。
+scan|none|薄荷箱，你觉得选它好吗？
+scan|none|琥珀箱是你选的吗？
+scan|none|I can't remember which is the mint box.
+scan|none|The mint box is the one I'm curious about.
+scan|none|Does the amber box work if it's wet?
+scan|none|I think the mint box would look nice.
+scan|none|Did she ask you to scan the amber box again?
+scan|none|Does it make sense to check the amber box?
+-|scan/a|给薄荷箱扫描一下，免得我下次又忘了。
+-|scan/b|把琥珀箱检查好，方便我明早开工。
+-|paint/b|麻烦把琥珀箱涂色，省得我记混。
+-|scan/a|薄荷箱有多大？检查一下吧。
+-|scan/a|诺里，我还想检查薄荷箱。
+-|scan/b|我想检查，琥珀箱那个。
+-|scan/b|Could you check the amber box? I've never tried that.
+-|scan/a|Scan the mint box and see whether it still works.
+-|scan/a|Please check the mint box, so we can leave.
+-|scan/b|Can I scan the amber box, Nori?
+-|scan/a|Can you check the mint box so I can compare them?
+-|paint/b|Let's paint the amber box and see if that looks right.
+scan|scan/a|这次我就挑薄荷箱吧。
+scan|scan/b|当然选琥珀箱呀。
+scan|scan/a|那就用薄荷箱，辛苦了。
+scan|scan/a|The mint box would do just fine.
+scan|scan/b|The amber box is what I want.
+scan|scan/b|The amber box, if it's possible.
+scan|scan/a|Mint box, without any doubt.
+scan|scan/a|I'll take the one nearest you.
+-|clarify|帮我扫描一件，名字想不起来。
+-|clarify|我想检查，可是还没决定选哪个。
+-|clarify|Could you check one of those for me?
+scan|clarify|Either mint or amber, I haven't decided which.
+-|paint/b|把薄荷箱检查一下，啊说反了，帮我把琥珀箱涂色。
+-|scan/a|Scan the amber box. Oops, sorry, check the mint box.
+scan|cancel|给薄荷箱扫描一下，免得我下次又忘了。算啦。
+-|cancel|Could you check the amber box? I've never tried that. Don't do it.

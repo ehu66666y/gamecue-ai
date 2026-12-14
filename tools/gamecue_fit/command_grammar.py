@@ -86,7 +86,7 @@ PATTERNS = {
         r"(?<![a-z])(?:anything but|except|other than|excluding|not (?:the )?#N#.{0,12}(?:the )?other|(?:the )?other.{0,18}not (?:the )?#N#)"
     ),
     "many": (
-        r"或者|还是.{0,6}[呢?]|二选一|都行|随[便意]|随你|任意|两[个只件台边]|俩|全部|统统|一起|分别|都#V#|每一?[个只件台]|挨个|"
+        r"或者|还是.{0,6}[呢?]|二选一|都行|随[便意]|随你|任意|两[个只件台边]|(?<![我咱你他她它们])俩|全部|统统|一起|分别|都#V#|每一?[个只件台]|挨个|"
         r"(?<![a-z])(?:or|both|either|any|each|whichever|whatever|all|every|everything|anything|something|some|random|other one|one of (?:them|these|those)|pick one|anyone)\b"
     ),
     "uncertain": (
@@ -734,6 +734,112 @@ PATTERNS.update({
 })
 
 
+# Scope a small set of common speech acts to complete clauses. A bare
+# mention, report, denial or hypothetical must not inherit a pending verb.
+# In particular, "never" in a justification and "never" in the request
+# have different subjects. Unclear scope never upgrades an action here.
+ZH_TAIL = r"(?:一下|一遍|一回|一次|下|看看|试试|给我看|给我看看|让我看看|好了|了|吧|哈|啊|呀|呗|啦|嘛){0,5}"
+ZH_DO = r"(?:把|给|帮我把|请把|麻烦把|请给|帮我给|先把|替我把|替我给|麻烦你把|请你把|将)#N#(?:也|先|再|给|顺便|帮忙|给我)?#V#"
+ZH_PICK = r"(?:那|就|先|现在|得|要|想|也|顺便|再|帮忙|帮我|替我|给我|能不能|请你|麻烦|请){0,5}#V#"
+EN_REQUEST = r"(?:(?:(?:can|will|would|could) you(?: please)?|please|let's|let us|i'd like you to|would you mind) )?"
+EN_TARGET = r"(?:the |that |this |my |a )?#N#"
+_EN_FORCE = r"(?:just |now |quickly )?#V# " + EN_TARGET + r"(?: (?:again|for me|for us|please|first|now|right away))?"
+_EN_DEIXIS = r"(?:nearest|closest|furthest|farthest)(?: to| from)? (?:me|you)"
+PATTERNS.update({
+    "transit": r" (?:this|the next|next|the last|our next|our last) stop" + END,
+    "spoken_veto": (
+        r"(?:^|[,;.!?…— ]+)(?:(?:wait|nope|oh|actually|never mind|nah|no|okay|um|please|really|just)[, ]+){0,3}"
+        r"(?:i (?:didn't|did not|don't|do not) mean (?:it|that|that request)|i(?:'ll| will) (?:do (?:that|it)|handle (?:that|it)|take (?:that|it) from here)(?: myself)?"
+        r"|let(?:'s| us) not(?: do (?:that|it))?|(?:just |only |i(?:'m| am| was) (?:just |only )?)?(?:kidding|joking|messing (?:about|around)|teasing)"
+        r"|(?:don't|dont|do not)(?: (?:touch|do|move|try|take|change|start|continue|make)(?: (?:that|it|this|a thing|anything))?)?"
+        r"|(?:wait|hang on|hold on)(?: (?:a |one )?(?:sec|second|moment|minute))?|stop|no more|no thanks|never ?mind|scrap (?:it|that))"
+        r"(?:[ ,]+(?:again|please|now|yet|for now|anymore|thanks|thank you|#A#|though|really|actually|after all|okay|fine|right now)){0,3}" + END +
+        r"|(?:^|[#V##N##A# ,!?;.…—])(?:(?:等等|不|不用|算了|算啦|先|那|暂时|还是|别|就|请|哎|哎呀|都|现在|你|这次)[, ]*){0,4}"
+        r"(?:(?:我|我只|我就是|我是|我只是)?(?:说错了|开玩笑|开个玩笑|说着玩|说说而已|闹着玩|逗你玩|逗你呢|没说要你[做弄拿动管碰]|没让你[做弄拿动管碰])"
+        r"|住手|打住|停手|停|别|别忙|不要|不用|不必(?:麻烦)?|不要[动管碰弄做]|搁着|放着|不要再[动管碰弄做]|别再[动管碰弄做])"
+        r"(?:着|玩|就好|就行|而已|的|呢|啦|哈|啊|吧|呀|嘛|了){0,4}(?:[, ]*(?:谢谢|麻烦了|#A#))?" + END
+    ),
+    "speech_source": (
+        START + r"(?:(?:[一-龥]{1,5}|#A#)(?:刚|刚才|刚刚|上次|刚刚还|之前|当时)?(?:问了?我|对[我你他她]说|说过吗|说[你我他她]?要|建议|表示|曾说|以为|提议|告诉我|(?<!没)说(?!的)[, :]*|让你|叫你)"
+        r"|(?:我说过吗|假如|如果|是否|我不希望你|是不是你说|你是不是说|千万不要|他要|她要|我听说))[^#A#]{0,48}(?:#N#|#V#)"
+        r"|" + START + r"(?:did (?:you|she|he|they|we|i) (?:ever |really |just )?(?:say|tell|give|ask)|"
+        r"(?:she|he|they|we|you|(?:my|the) [a-z]{1,18}) (?:suggests?|suggested|insists?|insisted|ordered|asked|believes?|wanted|mentioned|claims?|claimed|says?|said|thought|thinks?)"
+        r"|i (?:never|didn't|did not) (?:say|said|ask|asked|tell|told)|i (?:asked|wanted|told|need) (?:her|him|them|somebody|someone) to|do not(?: |,)(?=#N#|#V#))(?= |#N#|#V#)"
+    ),
+    "withdraw_turn": (
+        START + r"(?:let's |let us |(?:can|could|shall|should) we (?:just )?|please |i(?:'d like| want) to )?"
+        r"(?:scrap|scrub|cancel|call off|forget|drop|abandon|scratch|ditch|skip|retract|withdraw|put off|pass on) "
+        r"(?:it|that|this|everything|the whole thing|(?:that |the |my )?(?:last |previous |whole |entire )?(?:idea|thing|plan|request|order|command|choice|one|job|task|lot)"
+        r"|about (?:that |this |it |it all |doing |#V# |[a-z]+ing )?(?:any(?:thing)?|every(?:thing)?|it|that|this|the whole thing))"
+        r"(?:[, ]+(?:altogether|after all|for now|for today|please|thanks|okay|ok|#A#)){0,3}" + END +
+        r"|" + START + r"(?:(?:等一下|等一等|等会儿?|等下|等等|停一下|等我一下|慢着|先等等|停|停停)[ ,.!…]*)?"
+        r"(?:先|暂时|现在|这回|今天|这次|暂且)?(?:别|甭|不要|不用|不必|不)(?:急着|再|去|忙着|急于|给我|替我|帮我|把#N#)?#V#(?:#N#)?[了啦哈啊吧]*"
+        r"(?:[,! .…]+(?:我|让我|等我|先让我)(?:还|先|再|自己|想|要|得|来){0,3}(?:想|看|问|弄|听|查|比较|弄清楚|决定|考虑|试)[^#V##N#]{0,42})?" + END +
+        r"|" + START + r"(?:(?:这个|那个|这次|这回|#N#)?(?:#V#|这一步|这件事|这个|那件事|那一步)(?:就|还是|暂时|先|这次){0,3}"
+        r"(?:免|免掉|不必|省|算|别做|略过|跳过|不用|省掉|不需要|不做|不弄|不干)(?:了|啦|吧|哈|啊|咯|喽|呀){0,3}"
+        r"|(?:这次|今天|现在|这回|先|暂时)?不(?:要|用|必)?(?:#V#|[一-龥]{1,4})[了啦])"
+        r"(?:[,! .…]+(?:先这样|谢谢|谢谢你|多谢|麻烦了|不用了|谢谢啦|谢了|#A#)){1,2}" + END +
+        r"|" + START + r"(?:#N#)?#V#(?:就|还是|暂时|先|这次){0,3}(?:免|免掉|不必|省|略过|跳过|省掉|不用|不需要)(?:了|啦|吧|哈|啊|咯|喽|呀){1,3}" + END
+    ),
+    "recorded": (
+        r"(?:上(?:一|两|几|个)(?:次|回|趟|天|星期|月|周)|前(?:几|一|两|段|些|些个)(?:天|年|次|回|阵|周|日|晚|个月|时间)|上周|上个月|那一天|那天我|当时我|我当初)"
+        r"[^,?.!;]{0,30}#V#|(?:[帖贴]子|[视短]频|留言|记录|新闻|传闻|攻略|教程|说明|日记|书上|报纸|聊天里|记录里|视频里|评论区|评论里|论坛上)(?:上|里|中)?"
+        r"(?:有(?:人|个)?|他|她|就|还|又|也|明明)?(?:提到|说|写|提过|讲|表示|建议|告诉|教|演示|说过)[^?.!;]{0,36}#V#"
+    ),
+    "unresolved": (
+        r"(?:忘了|记不得|不记得|没记住|搞不清|分不清|想不起|不确定|想不起来|不知道|没决定|没想好|没选好|没挑好|没看清|还没选|看不出来)"
+        r"(?:它|了|是|到底|该|要|究竟|应该|选|挑|#V#){0,4}(?:哪|谁|什么|啥)|(?:名[字称]|叫啥|叫[什么谁]).{0,8}(?:忘了|没想起|想不起|不记得|记不[得起])"
+        r"|(?:选|挑)(?:这|那)[张只把本块件个条台副].{0,22}(?:我指|我手指|我指着).{0,10}哪"
+        r"|\b(?:i (?:haven't|have not|can't|cannot|don't|do not|can't yet) (?:decided|decide|pick|tell|choose|know|remember)"
+        r"|(?:don't|not|still not) (?:really |quite )?sure|i(?:'d| would) need [^.!?]{1,35}to (?:know|decide|see|tell)|can i (?:pick|choose)) (?:on )?(?:which|what|who)\b"
+        r"|\b(?:could|would|can|will) you (?:please )?#V# (?:one|any) of (?:them|these|those)(?: for me)?" + END
+    ),
+    "explicit_preference": (
+        START + r"(?:(?:那|这回|这次|现在|今天|肯定|当然|还是|那就|首先|直接|就|一定|得|我|咱们|想|要|应该|麻烦|请){0,6}"
+        r"(?:用|选|挑|拿|选中|选择|要|决定选|请给|给我)(?:个|那个|这个|这只|那只|那张|这张)?[《【]?#N#[》】]?)"
+        r"(?:那个|这个|这只|那只|那个吧|那张|这张|呀|吧|啦|哈|啊|嘛|呗|了|最好){0,3}(?:[,! ]+(?:谢谢|麻烦|辛苦|谢啦|拜托)[了你啦哈啊]*|[,! ]+#A#)?" + END +
+        r"|" + START + EN_TARGET + r"(?: (?!is |was |not |never |nothing |or |no |if |nor |only )[a-z][a-z-]{0,15})?"
+        r"(?: (?:will|would|should) (?:work|do|be (?:good|fine|great|ideal|perfect|nice))(?: (?:fine|nicely|perfectly|well|great|for me|just fine|this time))?"
+        r"|(?: is|'s) (?:(?:the (?:one|item) )?(?:that )?|what )i(?:'m interested in| am interested in| want| wanted|(?:'d| would) like| mean| meant| choose| pick| asked for)"
+        r"|[, ]+(?:without (?:a|any) doubt|no (?:doubt|question)|if (?:that's|that is|it's|it is) (?:possible|an option|available|allowed)|for sure|definitely|please|thanks))"
+        r"(?:[, ]+(?:please|thanks|then|#A#))?" + END
+    ),
+    "plain_spatial": (
+        START + r"(?:(?:i'll|i will|we'll|we will) (?:have|take|go for|choose)|i (?:choose|want|pick)|give me|please|i'd like) "
+        r"(?:the |whichever )?(?:(?:one|thing|item) )?" + _EN_DEIXIS + r"(?:[, ]+(?:please|thanks|#A#))?" + END +
+        r"|" + START + r"as far (?:over )?to the (?:right|left) as (?:it|you|we|i)(?:'ll| will| can)(?: let (?:me|us|you))?(?:[, ]+(?:please|thanks|#A#))?" + END +
+        r"|" + START + r"(?:can|could|may) i (?:see|try|have|get|use|take|choose|watch) (?:the |that )?[a-z-]{1,16} " + _EN_DEIXIS + r" #V#(?:[, ]+(?:please|thanks|#A#))?" + END
+    ),
+    "restart": (
+        r"[,!?.;…— ]+(?:[啊哎唉呃噢哦]?说(?:岔|错|反|拧|串|漏|混)了|(?:我|让[我咱])?(?:重新|重|再)(?:说|讲|来)(?:一次|一遍|下|过))"
+        r"[,!?.;…— ]+(?:我|想|要|请|麻烦|你|先|给|帮我|把|替我|就|直接){0,5}(?:#N#(?:做|给|来|先|再)?#V#|#V##N#)" + ZH_TAIL + END +
+        r"|[,!?.;…— ]+(?:oops|actually|no|wait|nope|scratch that|that was wrong|hang on)"
+        r"(?:[,!?.;…— ]+(?:sorry|wait|no|oops|i (?:was |just )?(?:read|reading|looking at|saw) (?:the )?wrong [a-z]+)){0,2}"
+        r"[,!?.;…— ]+(?:" + EN_REQUEST + _EN_FORCE + r"|(?:it's |it is )?" + EN_TARGET + r" (?:that )?i (?:want|meant|meant you|need) to #V#)" + END
+    ),
+    "reason_clause": (
+        START + r"(?:" + ZH_DO + r"|#N#(?:做个|也|再|来个|先|给我)?#V#)" + ZH_TAIL +
+        r"[,!.…]+(?:免得|省[得的]|这样[我你]|这样就|以免|看看?|瞧瞧?|好让|让我看|方便[我你]|我[好想要]|我没|要不然|不然|会不会)[^#N##V#]{1,58}" + END +
+        r"|" + START + EN_REQUEST + _EN_FORCE +
+        r"(?:[.?! ,]+(?:i've|i have|we've|we have) (?:never|always|only) (?:seen|heard|noticed|wanted|wondered|used|known|tried|tested)"
+        r"|(?: and |[.?! ,]+(?:so |then |and )?)(?:see if|let's see|let me see|check if|find out if|see whether|we can see|we'll see|i can see)"
+        r"|[,!?. ]+(?:so (?:that )?(?:i|we) can|in order to|because (?:we|i))) [^#N##V#]{1,58}" + END
+    ),
+    "direct_close": (
+        r"#N#[^#N##V#.!?]{0,40}[,?!…;.]+(?:咱们?|我|你)?(?:也|再|来|先|请|麻烦|不如|给我|顺便|帮我|你给|就|能不能|能否|可不可以|能|可以|直接|请你){0,4}#V#"
+        r"(?:一下|下|试试|看看|一遍|一回|一次|给我看看|让我看看|一下试试|一回看看)(?:(?:让我|给我)?(?:比较|比较一下|对比|对比一下|对比对比|比对|比比|看看|试试))?[吧呀啊呗哈嘛]?" + END +
+        r"|" + START + r"(?:can|may|could) i (?:just )?#V# " + EN_TARGET + r"(?:[, ]+(?:#A#|please|now|again|next|this time))?" + END +
+        r"|" + START + r"(?:i(?:'m| am| was)|we(?:'re| are| were)) (?:looking for|going for|trying for|aiming for|trying to (?:get|make|create|find)) "
+        r"[^#N##V#.?!]{1,42}[.!?,]+ (?:make " + EN_TARGET + r" #V#|" + EN_REQUEST + _EN_FORCE + r")" + END
+    ),
+    "short_direct": (
+        START + r"(?:给|帮|麻烦|请)?(?:我|咱们?|我们)(?:都|还|也|就|现在|先|再|正好|特别|只)?(?:想|想要|需要|要|希望)" +
+        ZH_PICK + r"[, .…]*(?:就|还是|用|选|是|看|那个|这个)?#N#(?:那|这)?(?:[只台本段张件条个把种对盆块盒批幅组款盏场节次回]|的|吧|呀|呗|好|啦|啊|哈){0,4}" + END +
+        r"|" + START + r"#N#(?:我|咱们?|我们)(?:都|还|也|就|现在|先|再|正好|特别|只)?(?:想|想要|需要|要|希望)" + ZH_PICK + ZH_TAIL + END
+    ),
+})
+
+
 def rank_reader(cs):
     tag = list(PATTERNS).index("counted")
     if cs:
@@ -791,6 +897,23 @@ def policy(has_verb, has_item, many_verbs, many_items, offer, hit):
     multi = many_items or many_verbs
     if hit("halt") or hit("revoke"):
         return "cancel:withdrawn"
+    if hit("withdraw_turn"):
+        return "cancel:withdrawn"
+    if hit("recorded") and not hit("independent_switch"):
+        return "none:reported"
+    if (hit("spoken_veto") and not hit("quoted_event") and not hit("framed") and not hit("history")
+            and not (hit("transit") and hit("qualifier") and not hit("reason_clause"))):
+        return "cancel:withdrawn"
+    if (hit("speech_source") and not hit("independent") and not hit("revoke_choice") and
+            not hit("reported_request") and not hit("withdraw_now")):
+        return "none:reported"
+    if ((has_verb or (offer and (many_items or not has_item))) and hit("unresolved") and not hit("quoted_event") and
+            not hit("framed") and not hit("terminal") and not hit("stop") and not hit("no_authority")):
+        return "clarify:undecided"
+    if (has_verb and many_items and hit("restart") and not hit("quoted_event")
+            and not hit("framed") and not hit("terminal") and not hit("real_stop")
+            and not hit("no_authority") and not hit("remote_clause")):
+        return "last"
     if (hit("head_disclaimer") or hit("reported_predicate")) and not hit("independent_switch"):
         return "none:reported"
     if hit("independent_withdrawal") and not hit("quoted_event") and not hit("framed"):
@@ -813,6 +936,20 @@ def policy(has_verb, has_item, many_verbs, many_items, offer, hit):
             not hit("quoted_event") and not hit("terminal") and not hit("stop_question") and
             not hit("real_stop") and not hit("remote_clause")):
         return "last"
+    if not multi and not hit("terminal") and not hit("no_authority") and not hit("real_stop"):
+        if not hit("quoted_event") and not hit("framed"):
+            if offer and has_item and not has_verb and hit("explicit_preference") and not hit("forbidden"):
+                return "single"
+            if (has_verb or offer) and not has_item and hit("plain_spatial") and not hit("negative"):
+                return "single"
+        if has_item and has_verb and not hit("forbidden") and not hit("stop"):
+            if hit("short_direct"):
+                return "single"
+            if hit("reason_clause") and not hit("spoken_veto") and not hit("quoted_event") and not hit("drop") and not hit("strong_no"):
+                return "single"
+            if (hit("direct_close") and not hit("framed") and not hit("history") and not hit("remote_clause")
+                    and not hit("quoted_event") and not hit("drop") and not hit("non_directive")):
+                return "single"
     if offer and has_item and not has_verb and not multi and hit("noun_topic") and not hit("real_stop"):
         return "none:topic"
     if (offer and has_item and not has_verb and not multi and hit("answer_head") and

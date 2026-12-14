@@ -112,4 +112,4 @@ func _init() -> void:
 	if reader.resolve("stop", frame, "scan").route != "cancel":
 		failures += 1
 	print("GAMECUE_COMMAND_READER checks=%d failures=%d" % [count, failures])
-	quit(1 if failures or count < 1390 else 0)
+	quit(1 if failures or count < 1494 else 0)

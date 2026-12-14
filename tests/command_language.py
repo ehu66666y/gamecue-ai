@@ -109,6 +109,47 @@ def check_boundaries(patterns):
     return seen
 
 
+def check_clause_boundaries(patterns):
+    # Add a final veto to each supported shape of an otherwise valid request.
+    # Some of the results are reports, some are withdrawals. Neither is an
+    # authorization, even if the text includes a correction and an active menu.
+    english = ("could you #V# the #N#? i've never seen this", "let's #V# #N# and see if it works",
+               "please #V# #N#, so i can go back", "i want #N#", "the #N# will do nicely",
+               "#N#, if that's an option", "the #N# is what i want", "can i #V# the #N#",
+               "#N#, sorry, #V# #N#")
+    chinese = ("帮我把#N##V#", "我想#V##N#", "那我就选#N#", "给#N##V#,也许还有需要",
+               "给#N##V#,免得下次忘了", "#N#是什么来着?#V#一下吧", "#N#,我说错了,再#V##N#")
+    cases = (
+        (english, (", ", ". ", " "),
+         ("don't", "don't do it", "don't please", "cancel", "please don't", "just kidding", "i didn't mean it",
+          "scrap that", "no more", "i take it back", "hang on", "wait a sec", "don't touch it", "no thanks",
+          "let's not", "stop", "i'll do it", "not now", "scratch it", "only joking", "never mind", "leave it",
+          "i changed my mind"),
+         ("someone said ", "someone asked if ", "she says ", "she asked ", "she insists ", "she suggested ",
+          "i heard ", "i wonder if ", "if ", "did you really say ", "never ", "i never said ", "they said ",
+          "i asked them to ", "do not ")),
+        (chinese, (",", ".", " "),
+         ("我没说要你弄", "撤了", "我自己来", "算了", "取消", "你别做", "住手", "先别", "还是别了",
+          "开玩笑的", "打住", "闹着玩呢", "我反悔了", "我是说着玩的", "等等", "别", "先搁着吧", "停",
+          "不要了", "算啦", "不必了", "不必麻烦了", "没事了"),
+         ("小明说", "假如", "有人说", "我说过吗", "千万不要", "他问", "你是不是说", "是否",
+          "我不希望你", "如果", "他要", "他叫我", "我听说")),
+    )
+    count = 0
+    for bodies, gaps, endings, leads in cases:
+        phrases = [x + y + z for x, y, z in product(bodies, gaps, endings)]
+        phrases += [lead + body for lead, body in product(leads, bodies)]
+        for line in phrases:
+            masked = grammar.expand(line)
+            hit = lambda key: bool(patterns[key].search(masked))
+            verbs, items = line.count("#V#"), line.count("#N#")
+            for offered in (True, False):
+                plan = grammar.policy(verbs > 0, items > 0, verbs > 1, items > 1, offered, hit)
+                require(plan.split(":")[0] in {"none", "clarify", "cancel"}, "Leaked instruction " + line)
+                count += 1
+    return count
+
+
 def main():
     # The test always verifies. Invoking this file cannot rewrite engine code.
     for path in (grammar.CS, grammar.GD):
@@ -129,11 +170,11 @@ def main():
     require({label for _, label, _ in extra} == {label for _, label, _ in rows}, "Missing strict route")
     discourse = (ROOT / "godot/tests/command_discourse_cases.txt").read_text("utf-8").splitlines()
     variants = [s.split("|") for s in discourse if s and not s.startswith("#")]
-    require(len(variants) == 228 and all(len(row) == 3 for row in variants), "Missing discourse cases")
+    require(len(variants) == 280 and all(len(row) == 3 for row in variants), "Missing discourse cases")
     require(len({(o, t) for o, _, t in variants}) == len(variants), "Duplicate discourse case")
     patterns = {k: re.compile(grammar.expand(v)) for k, v in grammar.PATTERNS.items()}
     require(next(iter(patterns)) == "halt", "Standalone stop must be the first pattern")
-    count = check_boundaries(patterns)
+    count = check_boundaries(patterns) + check_clause_boundaries(patterns)
     for stem, prefix, tail in product(
         ("#V# #N#", "#N#", "#V# #N#, #V# #N#", "#V# the nearest #N#"),
         ("he said ", "假设你", "someone asked ", "next time ", "有人说", "why would you ", "怎么", "要是", "if "),
