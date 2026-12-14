@@ -1,0 +1,917 @@
+[
+  {
+    "id": "b_field",
+    "actor": "b_field_guide",
+    "addresses": [
+      "栗子",
+      "Pip"
+    ],
+    "verbs": {
+      "b_field_photo": [
+        "photograph",
+        "拍照",
+        "snap",
+        "take a photo of",
+        "拍",
+        "拍张照",
+        "拍一张",
+        "take a picture of",
+        "get a shot of",
+        "get a photo of",
+        "拍个照",
+        "拍下来",
+        "照一张",
+        "take a shot of"
+      ],
+      "b_field_track": [
+        "track",
+        "追踪",
+        "follow",
+        "跟踪",
+        "跟着",
+        "盯着",
+        "keep tabs on",
+        "keep an eye on",
+        "盯住",
+        "跟住"
+      ],
+      "b_field_mark": [
+        "mark",
+        "标记",
+        "tag",
+        "pin",
+        "标一下",
+        "做个标记",
+        "标出来",
+        "标上",
+        "加个标记",
+        "打个标记",
+        "put a marker on",
+        "drop a pin on"
+      ],
+      "b_field_scan": [
+        "scan",
+        "扫描",
+        "扫一下",
+        "扫一遍",
+        "扫扫",
+        "扫下",
+        "扫一扫",
+        "run a scan on"
+      ]
+    },
+    "items": [
+      {
+        "id": "b_field_russet",
+        "generation": 1,
+        "label": "red fox",
+        "verbs": [
+          "b_field_photo",
+          "b_field_track",
+          "b_field_scan"
+        ],
+        "names": [
+          "red fox",
+          "赤狐",
+          "红狐狸",
+          "红狐",
+          "fox",
+          "狐狸",
+          "animal",
+          "动物"
+        ],
+        "tags": [
+          "animal",
+          "fox"
+        ],
+        "distance": 5.0,
+        "player_distance": 3.1623,
+        "horizontal": 0.6,
+        "alignment": 0.8
+      },
+      {
+        "id": "b_field_snow",
+        "generation": 1,
+        "label": "snowy owl",
+        "verbs": [
+          "b_field_photo",
+          "b_field_track",
+          "b_field_mark"
+        ],
+        "names": [
+          "snowy owl",
+          "雪鸮",
+          "白猫头鹰",
+          "owl",
+          "猫头鹰",
+          "animal",
+          "动物"
+        ],
+        "tags": [
+          "animal",
+          "owl"
+        ],
+        "distance": 11.3137,
+        "player_distance": 14.3178,
+        "horizontal": -0.7071,
+        "alignment": 0.7071
+      },
+      {
+        "id": "b_field_bandit",
+        "generation": 1,
+        "label": "raccoon",
+        "verbs": [
+          "b_field_track",
+          "b_field_mark",
+          "b_field_scan"
+        ],
+        "names": [
+          "raccoon",
+          "浣熊",
+          "小浣熊",
+          "animal",
+          "动物"
+        ],
+        "tags": [
+          "animal",
+          "mammal"
+        ],
+        "distance": 10.0,
+        "player_distance": 2.2361,
+        "horizontal": 0.8,
+        "alignment": 0.6
+      },
+      {
+        "id": "b_field_spines",
+        "generation": 1,
+        "label": "hedgehog",
+        "verbs": [
+          "b_field_photo",
+          "b_field_mark"
+        ],
+        "names": [
+          "hedgehog",
+          "刺猬",
+          "小刺猬",
+          "animal",
+          "动物"
+        ],
+        "tags": [
+          "animal",
+          "mammal"
+        ],
+        "distance": 3.1623,
+        "player_distance": 9.8489,
+        "horizontal": -0.9487,
+        "alignment": 0.3162
+      },
+      {
+        "id": "b_field_polar",
+        "generation": 1,
+        "label": "arctic fox",
+        "verbs": [
+          "b_field_photo",
+          "b_field_mark",
+          "b_field_scan"
+        ],
+        "names": [
+          "arctic fox",
+          "北极狐",
+          "polar fox",
+          "白狐",
+          "白狐狸",
+          "fox",
+          "狐狸",
+          "animal",
+          "动物"
+        ],
+        "tags": [
+          "animal",
+          "fox"
+        ],
+        "distance": 8.0623,
+        "player_distance": 5.831,
+        "horizontal": 0.124,
+        "alignment": 0.9923
+      },
+      {
+        "id": "b_field_barn",
+        "generation": 1,
+        "label": "barn owl",
+        "verbs": [
+          "b_field_photo",
+          "b_field_track",
+          "b_field_scan"
+        ],
+        "names": [
+          "barn owl",
+          "仓鸮",
+          "谷仓猫头鹰",
+          "owl",
+          "猫头鹰",
+          "animal",
+          "动物"
+        ],
+        "tags": [
+          "animal",
+          "owl"
+        ],
+        "distance": 6.4031,
+        "player_distance": 10.0,
+        "horizontal": -0.6247,
+        "alignment": 0.7809
+      }
+    ]
+  },
+  {
+    "id": "b_hall",
+    "actor": "b_hall_guide",
+    "addresses": [
+      "小满",
+      "Kit"
+    ],
+    "verbs": {
+      "b_hall_start": [
+        "start",
+        "启动",
+        "switch on",
+        "开启",
+        "打开",
+        "turn on",
+        "fire up",
+        "开一下",
+        "开动",
+        "run",
+        "开起来",
+        "开下"
+      ],
+      "b_hall_pause": [
+        "pause",
+        "暂停",
+        "freeze",
+        "定格",
+        "停一下",
+        "停一停",
+        "暂停一下"
+      ],
+      "b_hall_reset": [
+        "reset",
+        "重置",
+        "复位",
+        "归位",
+        "恢复初始状态",
+        "还原"
+      ],
+      "b_hall_inspect": [
+        "inspect",
+        "检查",
+        "check",
+        "examine",
+        "take a look at",
+        "看看",
+        "看一下",
+        "查一下",
+        "查看",
+        "看一眼",
+        "check out",
+        "inspect closely",
+        "检查一下"
+      ]
+    },
+    "items": [
+      {
+        "id": "b_hall_tide",
+        "generation": 1,
+        "label": "tide tank",
+        "verbs": [
+          "b_hall_start",
+          "b_hall_reset",
+          "b_hall_inspect"
+        ],
+        "names": [
+          "tide tank",
+          "潮汐水槽",
+          "tidal tank",
+          "潮汐槽",
+          "tank",
+          "水槽",
+          "exhibit",
+          "展品"
+        ],
+        "tags": [
+          "exhibit",
+          "water"
+        ],
+        "distance": 8.9443,
+        "player_distance": 3.1623,
+        "horizontal": -0.8944,
+        "alignment": 0.4472
+      },
+      {
+        "id": "b_hall_gyro",
+        "generation": 1,
+        "label": "gyroscope",
+        "verbs": [
+          "b_hall_pause",
+          "b_hall_inspect"
+        ],
+        "names": [
+          "gyroscope",
+          "陀螺仪",
+          "gyro",
+          "exhibit",
+          "展品"
+        ],
+        "tags": [
+          "exhibit",
+          "dynamics"
+        ],
+        "distance": 8.0623,
+        "player_distance": 9.8489,
+        "horizontal": 0.4961,
+        "alignment": 0.8682
+      },
+      {
+        "id": "b_hall_double",
+        "generation": 1,
+        "label": "double pendulum",
+        "verbs": [
+          "b_hall_start",
+          "b_hall_inspect"
+        ],
+        "names": [
+          "double pendulum",
+          "双摆",
+          "pendulum",
+          "摆",
+          "exhibit",
+          "展品"
+        ],
+        "tags": [
+          "exhibit",
+          "pendulum"
+        ],
+        "distance": 9.2195,
+        "player_distance": 6.7082,
+        "horizontal": -0.2169,
+        "alignment": 0.9762
+      },
+      {
+        "id": "b_hall_ripple",
+        "generation": 1,
+        "label": "ripple tank",
+        "verbs": [
+          "b_hall_start",
+          "b_hall_reset",
+          "b_hall_inspect"
+        ],
+        "names": [
+          "ripple tank",
+          "涟漪水槽",
+          "波纹水槽",
+          "波纹槽",
+          "tank",
+          "水槽",
+          "exhibit",
+          "展品"
+        ],
+        "tags": [
+          "exhibit",
+          "water"
+        ],
+        "distance": 10.2956,
+        "player_distance": 14.1421,
+        "horizontal": 0.8742,
+        "alignment": 0.4856
+      },
+      {
+        "id": "b_hall_globe",
+        "generation": 1,
+        "label": "plasma globe",
+        "verbs": [
+          "b_hall_pause",
+          "b_hall_reset",
+          "b_hall_inspect"
+        ],
+        "names": [
+          "plasma globe",
+          "等离子球",
+          "plasma ball",
+          "电浆球",
+          "exhibit",
+          "展品"
+        ],
+        "tags": [
+          "exhibit",
+          "electric"
+        ],
+        "distance": 4.2426,
+        "player_distance": 8.0,
+        "horizontal": 0.7071,
+        "alignment": 0.7071
+      },
+      {
+        "id": "b_hall_foucault",
+        "generation": 1,
+        "label": "Foucault pendulum",
+        "verbs": [
+          "b_hall_pause",
+          "b_hall_reset"
+        ],
+        "names": [
+          "Foucault pendulum",
+          "傅科摆",
+          "Foucault’s pendulum",
+          "Foucault's pendulum",
+          "傅科单摆",
+          "pendulum",
+          "摆",
+          "exhibit",
+          "展品"
+        ],
+        "tags": [
+          "exhibit",
+          "pendulum"
+        ],
+        "distance": 5.099,
+        "player_distance": 2.0,
+        "horizontal": -0.9806,
+        "alignment": 0.1961
+      }
+    ]
+  },
+  {
+    "id": "b_parcel",
+    "actor": "b_parcel_guide",
+    "addresses": [
+      "沐沐",
+      "Tess"
+    ],
+    "verbs": {
+      "b_parcel_pack": [
+        "pack",
+        "装箱",
+        "box up",
+        "放进箱子",
+        "放进箱里",
+        "装进箱子",
+        "装进箱里",
+        "收进箱里",
+        "pack up",
+        "put in the box",
+        "放到箱子里",
+        "装到箱子里",
+        "装箱子里",
+        "装进箱"
+      ],
+      "b_parcel_weigh": [
+        "weigh",
+        "称重",
+        "称一下",
+        "称称",
+        "过秤",
+        "上秤",
+        "称一称",
+        "get the weight of",
+        "check the weight of",
+        "称下",
+        "称个重"
+      ],
+      "b_parcel_label": [
+        "label",
+        "贴标签",
+        "put a label on",
+        "贴个标签",
+        "贴上标签",
+        "贴好标签",
+        "贴签",
+        "贴个签",
+        "stick a label on",
+        "贴张标签"
+      ],
+      "b_parcel_turn": [
+        "rotate",
+        "旋转",
+        "turn",
+        "转一下",
+        "转一转",
+        "转个向",
+        "转个方向",
+        "转个角度",
+        "转转",
+        "转向",
+        "转过来"
+      ]
+    },
+    "items": [
+      {
+        "id": "b_parcel_cobalt",
+        "generation": 1,
+        "label": "blue mug",
+        "verbs": [
+          "b_parcel_pack",
+          "b_parcel_weigh"
+        ],
+        "names": [
+          "blue mug",
+          "蓝马克杯",
+          "blue cup",
+          "蓝杯子",
+          "蓝杯",
+          "蓝色马克杯",
+          "mug",
+          "cup",
+          "马克杯",
+          "杯子",
+          "item",
+          "物品"
+        ],
+        "tags": [
+          "piece",
+          "mug"
+        ],
+        "distance": 5.099,
+        "player_distance": 6.3246,
+        "horizontal": 0.9806,
+        "alignment": 0.1961
+      },
+      {
+        "id": "b_parcel_tea",
+        "generation": 1,
+        "label": "tea tin",
+        "verbs": [
+          "b_parcel_pack",
+          "b_parcel_turn",
+          "b_parcel_label"
+        ],
+        "names": [
+          "tea tin",
+          "茶叶罐",
+          "tea canister",
+          "茶罐",
+          "item",
+          "物品"
+        ],
+        "tags": [
+          "piece",
+          "tin"
+        ],
+        "distance": 5.3852,
+        "player_distance": 5.3852,
+        "horizontal": -0.3714,
+        "alignment": 0.9285
+      },
+      {
+        "id": "b_parcel_mini",
+        "generation": 1,
+        "label": "toy train",
+        "verbs": [
+          "b_parcel_turn",
+          "b_parcel_label",
+          "b_parcel_weigh"
+        ],
+        "names": [
+          "toy train",
+          "玩具火车",
+          "model train",
+          "小火车",
+          "火车模型",
+          "train",
+          "item",
+          "物品"
+        ],
+        "tags": [
+          "piece",
+          "toy"
+        ],
+        "distance": 3.6056,
+        "player_distance": 4.1231,
+        "horizontal": 0.5547,
+        "alignment": 0.8321
+      },
+      {
+        "id": "b_parcel_bars",
+        "generation": 1,
+        "label": "striped scarf",
+        "verbs": [
+          "b_parcel_pack",
+          "b_parcel_label",
+          "b_parcel_weigh"
+        ],
+        "names": [
+          "striped scarf",
+          "条纹围巾",
+          "stripy scarf",
+          "条纹围脖",
+          "scarf",
+          "围巾",
+          "围脖",
+          "item",
+          "物品"
+        ],
+        "tags": [
+          "piece",
+          "scarf"
+        ],
+        "distance": 9.8995,
+        "player_distance": 4.0,
+        "horizontal": 0.7071,
+        "alignment": 0.7071
+      },
+      {
+        "id": "b_parcel_ruby",
+        "generation": 1,
+        "label": "red mug",
+        "verbs": [
+          "b_parcel_pack",
+          "b_parcel_turn",
+          "b_parcel_weigh"
+        ],
+        "names": [
+          "red mug",
+          "红马克杯",
+          "red cup",
+          "红杯子",
+          "红杯",
+          "红色马克杯",
+          "mug",
+          "cup",
+          "马克杯",
+          "杯子",
+          "item",
+          "物品"
+        ],
+        "tags": [
+          "piece",
+          "mug"
+        ],
+        "distance": 6.0828,
+        "player_distance": 10.8167,
+        "horizontal": -0.9864,
+        "alignment": 0.1644
+      },
+      {
+        "id": "b_parcel_sky",
+        "generation": 1,
+        "label": "blue scarf",
+        "verbs": [
+          "b_parcel_pack",
+          "b_parcel_turn",
+          "b_parcel_label"
+        ],
+        "names": [
+          "blue scarf",
+          "蓝围巾",
+          "蓝色围巾",
+          "蓝围脖",
+          "scarf",
+          "围巾",
+          "围脖",
+          "item",
+          "物品"
+        ],
+        "tags": [
+          "piece",
+          "scarf"
+        ],
+        "distance": 10.0,
+        "player_distance": 9.0554,
+        "horizontal": -0.6,
+        "alignment": 0.8
+      }
+    ]
+  },
+  {
+    "id": "b_studio",
+    "actor": "b_studio_guide",
+    "addresses": [
+      "小梨",
+      "Jo"
+    ],
+    "verbs": {
+      "b_studio_wear": [
+        "wear",
+        "穿上",
+        "put on",
+        "equip",
+        "戴上",
+        "换上",
+        "穿",
+        "戴",
+        "穿起来",
+        "戴起来"
+      ],
+      "b_studio_mend": [
+        "mend",
+        "修补",
+        "repair",
+        "patch",
+        "fix",
+        "补好",
+        "缝补",
+        "补一补",
+        "补一下",
+        "补补",
+        "缝一下",
+        "patch up",
+        "缝好",
+        "补上"
+      ],
+      "b_studio_dye": [
+        "dye",
+        "染色",
+        "recolor",
+        "recolour",
+        "染",
+        "重染",
+        "染个色",
+        "改个颜色",
+        "换个颜色",
+        "change the color of",
+        "change the colour of"
+      ],
+      "b_studio_hang": [
+        "hang",
+        "挂起来",
+        "hang up",
+        "挂回去",
+        "挂好",
+        "挂上",
+        "挂一下",
+        "挂回衣架",
+        "挂"
+      ]
+    },
+    "items": [
+      {
+        "id": "b_studio_velvet",
+        "generation": 1,
+        "label": "velvet cape",
+        "verbs": [
+          "b_studio_wear",
+          "b_studio_dye",
+          "b_studio_hang"
+        ],
+        "names": [
+          "velvet cape",
+          "天鹅绒披风",
+          "velvet cloak",
+          "丝绒披风",
+          "绒披风",
+          "cape",
+          "cloak",
+          "披风",
+          "garment",
+          "服装"
+        ],
+        "tags": [
+          "costume",
+          "cape"
+        ],
+        "distance": 9.0554,
+        "player_distance": 5.831,
+        "horizontal": 0.1104,
+        "alignment": 0.9939
+      },
+      {
+        "id": "b_studio_straw",
+        "generation": 1,
+        "label": "straw hat",
+        "verbs": [
+          "b_studio_wear",
+          "b_studio_mend"
+        ],
+        "names": [
+          "straw hat",
+          "草帽",
+          "草编帽",
+          "hat",
+          "帽子",
+          "garment",
+          "服装"
+        ],
+        "tags": [
+          "costume",
+          "hat"
+        ],
+        "distance": 3.6056,
+        "player_distance": 4.1231,
+        "horizontal": -0.8321,
+        "alignment": 0.5547
+      },
+      {
+        "id": "b_studio_jeans",
+        "generation": 1,
+        "label": "denim vest",
+        "verbs": [
+          "b_studio_mend",
+          "b_studio_dye",
+          "b_studio_hang"
+        ],
+        "names": [
+          "denim vest",
+          "牛仔马甲",
+          "denim waistcoat",
+          "牛仔背心",
+          "vest",
+          "马甲",
+          "背心",
+          "garment",
+          "服装"
+        ],
+        "tags": [
+          "costume",
+          "vest"
+        ],
+        "distance": 8.4853,
+        "player_distance": 10.0,
+        "horizontal": 0.7071,
+        "alignment": 0.7071
+      },
+      {
+        "id": "b_studio_rain",
+        "generation": 1,
+        "label": "rain cape",
+        "verbs": [
+          "b_studio_wear",
+          "b_studio_mend",
+          "b_studio_hang"
+        ],
+        "names": [
+          "rain cape",
+          "防雨披风",
+          "rain cloak",
+          "雨披",
+          "cape",
+          "cloak",
+          "披风",
+          "garment",
+          "服装"
+        ],
+        "tags": [
+          "costume",
+          "cape"
+        ],
+        "distance": 8.0623,
+        "player_distance": 3.6056,
+        "horizontal": -0.8682,
+        "alignment": 0.4961
+      },
+      {
+        "id": "b_studio_silhouette",
+        "generation": 1,
+        "label": "top hat",
+        "verbs": [
+          "b_studio_wear",
+          "b_studio_hang"
+        ],
+        "names": [
+          "top hat",
+          "高礼帽",
+          "高顶礼帽",
+          "礼帽",
+          "hat",
+          "帽子",
+          "garment",
+          "服装"
+        ],
+        "tags": [
+          "costume",
+          "hat"
+        ],
+        "distance": 3.1623,
+        "player_distance": 8.6023,
+        "horizontal": 0.9487,
+        "alignment": 0.3162
+      },
+      {
+        "id": "b_studio_silk",
+        "generation": 1,
+        "label": "silk robe",
+        "verbs": [
+          "b_studio_wear",
+          "b_studio_dye",
+          "b_studio_mend"
+        ],
+        "names": [
+          "silk robe",
+          "绸袍",
+          "丝绸长袍",
+          "绸子长袍",
+          "长袍",
+          "robe",
+          "garment",
+          "服装"
+        ],
+        "tags": [
+          "costume",
+          "robe"
+        ],
+        "distance": 8.9443,
+        "player_distance": 2.0,
+        "horizontal": -0.4472,
+        "alignment": 0.8944
+      }
+    ]
+  }
+]
