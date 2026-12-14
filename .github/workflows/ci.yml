@@ -41,6 +41,8 @@ jobs:
       - run: python tests/fit.py
       - run: python tests/adaptive_fit.py
       - run: python tests/turn_model.py
+      - run: python tests/turn_roles.py
+      - run: python tools/gamecue_fit/turn_roles.py --check
       - run: python benchmarks/holdout07/build.py --check
       - run: python benchmarks/adaptive.py --check
       - run: python benchmarks/adaptive_chart.py --check
@@ -53,6 +55,13 @@ jobs:
       - run: python benchmarks/paired07.py --check
       - run: python benchmarks/cadence_threads.py --check
       - run: python benchmarks/scope07.py --check
+      - run: python benchmarks/holdout07e/build.py --check
+      - run: python benchmarks/holdout07e/audit/recompute.py
+      - run: python benchmarks/interrupt07/build.py --check
+      - run: python benchmarks/grounded07.py --check
+      - run: python benchmarks/unity07.py --check
+      - run: python benchmarks/interruptions07.py --check
+      - run: python benchmarks/grounded_chart.py --check
       - run: python tests/motion.py
       - run: python tests/drafts.py
       - run: python tests/behavior.py

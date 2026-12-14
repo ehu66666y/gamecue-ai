@@ -33,7 +33,29 @@ small {color:#405d59;line-height:1.45;display:block}
 <main>
 <header>
 <p>GAMECUE AI &nbsp; / &nbsp; 0.7.0 &nbsp; / &nbsp; 2026.12.14</p>
-<h1>One request, three policies · 同一句话，三种判断</h1>
+<h1>Grounded · 改口后，旧指令还会执行吗？</h1>
+<p>Study five used 320 AI-written requests in English and Chinese. Offline, Grounded matched 213 in Godot and 210 in Unity’s Mono runtime. Each produced 11 wrong previews and executed zero unconfirmed actions. Both missed the 90% accuracy and zero wrong preview targets.<br>
+<span lang="zh">第五轮用 AI 编写的 320 条中英文请求做离线测试。Grounded 在 Godot 中答对 213 条，在 Unity 的 Mono 运行时中答对 210 条。两端各有 11 次错误预览，未经确认就执行的次数均为零。两端都没达到正确率 90% 和零错误预览的目标。</span></p>
+<figure><img src="docs/grounded.svg" alt="Fifth study, offline decisions and interruptions / 第五轮离线决策与打断测试"></figure>
+<nav aria-label="Fifth study / 第五轮">
+<a href="docs/GROUNDED.md">Findings</a>
+<a href="docs/GROUNDED.zh-CN.md" lang="zh">结果解读</a>
+<a href="benchmarks/GROUNDED07.md">Method / 测试方法</a>
+<a href="benchmarks/holdout07e/README.md">Inputs / 题集说明</a>
+<a href="benchmarks/holdout07e/audit/summary.json">Label audit / 标注复核</a>
+<a href="benchmarks/results/2026-12-14-grounded/paired.csv">Paired counts / 配对统计</a>
+<a href="benchmarks/results/2026-12-14-grounded/summary.json">Godot results / Godot 汇总</a>
+<a href="benchmarks/results/2026-12-14-grounded/metadata.json">Environment / 运行环境</a>
+<a href="benchmarks/results/2026-12-14-grounded/unity/summary.json">Mono results / Mono 汇总</a>
+<a href="benchmarks/results/2026-12-14-grounded/unity/comparison.json">Across runtimes / 跨端对照</a>
+</nav>
+<p>In a separate test, 176 AI-written interruptions produced 272 trials per runtime. Grounded accepted no stale confirmations and no superseded action took effect. At the preview stage both runtimes identified 87 of 96 cancellations, below the 98% target.<br>
+<span lang="zh">另一组测试用 AI 编写的 176 条打断请求，在每端各跑了 272 次。Grounded 没有接受过期的确认，旧指令也没有生效。但在预览阶段，两端都只识别出 96 次撤销中的 87 次，低于 98% 的目标。</span></p>
+<nav aria-label="Interruption test / 打断测试">
+<a href="benchmarks/interrupt07/README.md">Interruption cases / 打断题集</a>
+<a href="benchmarks/results/2026-12-14-grounded/interruptions/summary.json">Results by stage / 分阶段结果</a>
+</nav>
+<h2>One request, three policies · 同一句话，三种判断</h2>
 <p>In study four, compare the same inputs across three policies and three model configurations. Open the paired counts to see where the policies disagree. The third study below used different inputs.<br>
 <span lang="zh">第四轮用同一组口语，对照三种策略在三个部署档位下的表现。打开配对统计，可以看到各策略在哪些判断上出现了分歧。第三轮使用另一组题目，两轮的正确数不能直接相减。</span></p>
 <figure><img src="docs/scope.svg" alt="Fourth study, three policies across the same inputs / 第四轮三种策略同题对照"></figure>
@@ -53,6 +75,7 @@ small {color:#405d59;line-height:1.45;display:block}
 <h2>Repeat requests and CPU threads · 重复请求与线程数</h2>
 <nav aria-label="Latency records / 延迟记录">
 <a href="benchmarks/results/2026-12-14-cadence/repeats.json">Current run / 当前复测</a>
+<a href="benchmarks/results/2026-12-14-cadence/repeats-scope.json">Scoped build / 第四轮复测</a>
 <a href="benchmarks/results/2026-12-14-cadence/repeats-menu.json">Menu build / 菜单版复测</a>
 <a href="benchmarks/results/2026-12-14-cadence/repeats-first.json">First run / 首次记录</a>
 <a href="benchmarks/results/2026-12-14-cadence/threads.json">Two prompts / 两句复核</a>
@@ -195,6 +218,13 @@ small {color:#405d59;line-height:1.45;display:block}
 </section>
 <footer>
 <p>Verify the charts offline from this folder using Python 3.11+ / <span lang="zh">在解压目录用 Python 3.11 或更新版本离线校验图表</span><br>
+<code>python benchmarks/holdout07e/build.py --check</code><br>
+<code>python benchmarks/holdout07e/audit/recompute.py</code><br>
+<code>python benchmarks/interrupt07/build.py --check</code><br>
+<code>python benchmarks/grounded07.py --check</code><br>
+<code>python benchmarks/unity07.py --check</code><br>
+<code>python benchmarks/interruptions07.py --check</code><br>
+<code>python benchmarks/grounded_chart.py --check</code><br>
 <code>python benchmarks/scope07.py --check</code><br>
 <code>python benchmarks/cadence07.py --check</code><br>
 <code>python benchmarks/review_repeats.py --check</code><br>

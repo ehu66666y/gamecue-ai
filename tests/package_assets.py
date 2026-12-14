@@ -93,7 +93,8 @@ class AssetTests(unittest.TestCase):
                     self.assertIn(link, sources, name)
         for script in ("session", "crowd", "behavior", "cuepack", "nav_approach_3d",
                        "adaptive", "adaptive_field", "refined_session", "refinement",
-                       "cadence07", "review_repeats", "scope07", "scope_guard", "studio"):
+                       "cadence07", "review_repeats", "scope07", "scope_guard", "studio",
+                       "grounded07", "grounded_guard", "interrupt07", "interruption"):
             self.assertIn(f"tests/{script}.gd", demo)
             self.assertNotIn(f"tests/{script}.gd", addon)
         habits = {"habits/habits.tscn", "habits/habits.gd", "habits/harbour.gd"}
@@ -134,22 +135,28 @@ class AssetTests(unittest.TestCase):
             "godot/tests": ("field.gd", "crowd.gd", "behavior.gd", "cuepack.gd", "session.gd",
                             "adaptive.gd", "adaptive_field.gd", "refined_session.gd", "refinement.gd", "studio.gd",
                             "cadence07.gd", "review_repeats.gd", "scope07.gd", "scope_guard.gd"),
-            "godot/demo": ("responsive_session.gd", "scoped_session.gd"),
-            "godot/addons/gamecue_ai": ("turn_guard.gd", "review_cache.gd", "scope.gd"),
+            "godot/demo": ("responsive_session.gd", "scoped_session.gd", "grounded_session.gd"),
+            "godot/addons/gamecue_ai": ("turn_guard.gd", "review_cache.gd", "scope.gd",
+                                        "grounded.gd", "role_signals.gd", "role_data.gd"),
             "tools/gamecue_fit": ("cuepack.py", "behavior.py", "distill.py", "optimize.py", "adaptive_probe.gd",
-                                  "turn_model.py"),
+                                  "turn_model.py", "turn_roles.py", "role_rules.py"),
+            "tools/gamecue_fit/data/turn_roles": ("README.md", "en.tsv", "zh.tsv"),
+            "packages/com.lsm.gameai/Runtime": ("RoleData.cs",),
             "docs": ("CUEPACK.md", "SESSION.md", "CROWD.md", "NAVIGATION.md", "BEHAVIOR.md",
                      "ADAPTIVE.md", "ADAPTIVE-FIT.md", "STUDIO.md", "adaptive-results.svg",
                      "TURN-MODEL.md", "REFINEMENT.md", "refinement.svg", "RESPONSIVE.md", "responsive.svg",
-                     "SCOPE.md", "scope.svg"),
+                     "SCOPE.md", "scope.svg", "GROUNDED.md", "GROUNDED.zh-CN.md", "grounded.svg"),
             "examples/behavior": ("events.csv", "phrases.csv"),
             "examples/adaptive": ("measurements.json", "recommendation.json"),
             "examples/turns": ("intent.csv",),
-            "tests": ("adaptive_fit.py", "turn_model.py"),
+            "tests": ("adaptive_fit.py", "turn_model.py", "turn_roles.py"),
         }.items():
             for name in names:
                 self.assertIn(f"{folder}/{name}", files)
         self.assertIn("README.zh-CN.md", files)
+        for test in ("grounded07", "grounded_guard", "interrupt07", "interruption"):
+            self.assertIn(f"godot/tests/{test}.gd", files)
+            self.assertIn(f"godot/tests/{test}.gd.uid", files)
         self.assertIn("tests/cuepack.py", files)
         for name in ("scripts/store_addon.py", "tests/store_addon.py", "docs/experiments/render.py",
                      "docs/brand/gamecue.svg", "docs/brand/cover-en.jpg", "docs/brand/cover-zh.jpg"):
@@ -216,7 +223,7 @@ class AssetTests(unittest.TestCase):
         expected = {"benchmarks/cadence07.py", "benchmarks/CADENCE07.md",
                     "benchmarks/review_threads.py", "benchmarks/review_repeats.py",
                     "benchmarks/paired07.py", results + "paired.csv", cadence + "repeats-first.json",
-                    cadence + "repeats-menu.json",
+                    cadence + "repeats-menu.json", cadence + "repeats-scope.json",
                     "benchmarks/cadence_threads.py", cadence + "long-turns.json",
                     cadence + "threads.json", cadence + "repeats.json",
                     results + "metadata.json", results + "summary.json"}
@@ -242,10 +249,52 @@ class AssetTests(unittest.TestCase):
                     | package.responsive_evidence_files())
         self.assertEqual(package.scope_evidence_files(), expected)
         self.assertTrue(previous.isdisjoint(expected))
-        self.assertEqual(package.independent_files(), previous | expected)
+        self.assertEqual(package.independent_files(), previous | expected | package.grounded_evidence_files())
         self.assertTrue({inputs, results} <= set(package.EVALUATION_FOLDERS))
         self.assertTrue(fit.isdisjoint(expected))
         self.assertFalse(any(name.startswith((inputs, results)) for name in fit))
+
+    def test_grounded_evaluation_is_separate_and_has_pinned_replay_sources(self):
+        fit = package.training_files() | package.snapshot_files()
+        inputs = "benchmarks/holdout07e/"
+        interruptions = "benchmarks/interrupt07/"
+        results = "benchmarks/results/2026-12-14-grounded/"
+        expected = {"benchmarks/GROUNDED07.md", "benchmarks/grounded07.py", "benchmarks/unity07.py",
+                    "benchmarks/interruptions07.py", "benchmarks/grounded_chart.py", "tests/unity/RoleReplay.cs",
+                    "packages/com.lsm.gameai/Components/Dialogue.json",
+                    "packages/com.lsm.gameai/Components/GameCueCompanion.cs",
+                    results + "paired.csv", results + "unity/comparison.json"}
+        expected.update(inputs + name for name in
+                        ("README.md", "build.py", "accepted.json", "groups.json", "zh.txt", "en.txt", "lock.json",
+                         "audit/recompute.py", "audit/independent.json", "audit/independent.sha256",
+                         "audit/comparison.json", "audit/summary.json"))
+        expected.update(interruptions + name for name in ("build.py", "README.md", "cases.json", "lock.json"))
+        expected.update(results + f"{tier}-{policy}.json" for policy in ("scoped", "rules", "grounded")
+                        for tier in ("offline", "intent", "generate"))
+        expected.update(results + f"unity/{policy}-{n}.json" for n in (1, 2, 3)
+                        for policy in ("scoped", "grounded"))
+        expected.update(results + f"interruptions/{engine}-{policy}.json" for policy in ("scoped", "grounded")
+                        for engine in ("godot", "mono"))
+        recorded = set()
+        for folder in ("", "unity/", "interruptions/"):
+            metadata = results + folder + "metadata.json"
+            expected.update((metadata, results + folder + "summary.json"))
+            recorded.update(json.loads((ROOT / metadata).read_bytes())["files"])
+        runtime = {name for name in recorded if name.startswith("packages/com.lsm.gameai/Runtime/")}
+        self.assertEqual(len(runtime), 22)
+        self.assertEqual({Path(name).stem for name in runtime & fit},
+                         {"Affordances", "InteractionSession", "MicroMotion", "MotionClips",
+                          "MotionPersonality", "RoleData", "SideDialogue"})
+        expected.update(runtime - fit)
+        previous = (package.adaptive_evidence_files() | package.refinement_evidence_files()
+                    | package.responsive_evidence_files() | package.scope_evidence_files())
+        self.assertEqual(package.grounded_evidence_files(), expected)
+        self.assertTrue(previous.isdisjoint(expected))
+        self.assertEqual(package.independent_files(), previous | expected)
+        self.assertFalse(recorded - (fit | package.independent_files()))
+        self.assertTrue({inputs, interruptions, results} <= set(package.EVALUATION_FOLDERS))
+        self.assertTrue(fit.isdisjoint(expected))
+        self.assertFalse(any(name.startswith((inputs, interruptions, results)) for name in fit))
 
 
 if __name__ == "__main__":

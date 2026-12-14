@@ -41,8 +41,12 @@ RESPONSIVE_RESULTS = "benchmarks/results/2026-12-14-responsive/"
 CADENCE_RESULTS = "benchmarks/results/2026-12-14-cadence/"
 SCOPE_INPUTS = "benchmarks/holdout07d/"
 SCOPE_RESULTS = "benchmarks/results/2026-12-14-scope/"
+GROUNDED_INPUTS = "benchmarks/holdout07e/"
+INTERRUPT_INPUTS = "benchmarks/interrupt07/"
+GROUNDED_RESULTS = "benchmarks/results/2026-12-14-grounded/"
 EVALUATION_FOLDERS = (ADAPTIVE_INPUTS, ADAPTIVE_RESULTS, REFINEMENT_INPUTS, REFINEMENT_RESULTS,
-                      RESPONSIVE_INPUTS, RESPONSIVE_RESULTS, CADENCE_RESULTS, SCOPE_INPUTS, SCOPE_RESULTS)
+                      RESPONSIVE_INPUTS, RESPONSIVE_RESULTS, CADENCE_RESULTS, SCOPE_INPUTS, SCOPE_RESULTS,
+                      GROUNDED_INPUTS, INTERRUPT_INPUTS, GROUNDED_RESULTS)
 
 
 def checked_files(root):
@@ -72,6 +76,7 @@ def package_unity(target):
     with tarfile.open(target) as archive:
         for name in ("package.json", "Runtime/GameAIClient.cs", "Runtime/GameBundle.cs", "Samples~/Harbor/harbor.json",
                      "Runtime/ScopedTurns.cs", "Runtime/NativeBundleRuntime.cs", "Components/Dialogue.json",
+                     "Runtime/GroundedTurns.cs", "Runtime/RoleData.cs", "Runtime/RoleSignals.cs",
                      "Components/GameCueCompanion.cs", "Components/GameCuePlayground.cs", "Editor/GameCueStudio.cs",
                      "Components/LSM.GameAI.Unity.asmdef", "Editor/LSM.GameAI.Editor.asmdef",
                      "Runtime/SideDialogue.cs", "Runtime/InteractionSession.cs", "Runtime/Affordances.cs", "Samples~/Harbor/SceneAffordance.cs",
@@ -83,7 +88,7 @@ def package_unity(target):
 
 def godot_tests():
     tests = ("adaptive", "adaptive_field", "refined_session", "refinement", "cadence07", "review_repeats",
-             "scope07", "scope_guard", "studio",
+             "scope07", "scope_guard", "grounded07", "grounded_guard", "interrupt07", "interruption", "studio",
              "behavior", "capture", "check", "companions", "crowd", "cuepack", "edge", "field",
              "interactions", "memory_provider", "nav_approach_3d", "read_probe", "session", "simulate", "turns_probe")
     folder = package_fitted.checked(GODOT / "tests")
@@ -155,7 +160,7 @@ def package_godot(target, demo):
         if archive.testzip() is not None:
             raise RuntimeError("Godot archive failed its CRC check.")
         for name in ("adaptive.gd", "adaptive_review.gd", "refined.gd", "turn_model.gd",
-                     "turn_guard.gd", "review_cache.gd", "scope.gd",
+                     "turn_guard.gd", "review_cache.gd", "scope.gd", "grounded.gd", "role_data.gd", "role_signals.gd",
                      "studio.gd", "studio_plugin.gd",
                      "actor_journal.gd", "behavior_heads.gd", "crowd.gd", "nav_approach_3d.gd", "cuepack.gd", "cuepack_schema.gd",
                      "side_dialogue.gd", "local_reader.gd", "spatial_choice.gd", "approach.gd", "smart_object.gd", "interaction.gd", "affordances.gd", "plugin.cfg", "client.gd", "rules.gd", "requests.gd", "control_checks.gd", "control_access.gd", "bundle.gd",
@@ -176,12 +181,16 @@ def package_godot(target, demo):
                 archive.getinfo("habits/" + name)
             for cabin in ("cabin.tscn", "cabin.gd", "cabin_world.gd", "cabin_art.gd", "delivery.gd", "room_turns.gd",
                           "adaptive_session.gd", "refined_session.gd", "responsive_session.gd", "scoped_session.gd",
-                          "companion_session.gd", "room_history.gd", "crowd.tscn", "crowd.gd", "crowd_scenario.gd"):
+                          "grounded_session.gd", "companion_session.gd", "room_history.gd",
+                          "crowd.tscn", "crowd.gd", "crowd_scenario.gd"):
                 archive.getinfo("demo/" + cabin)
             archive.getinfo("data/cabin.json")
             archive.getinfo("data/turn_model.json")
             archive.getinfo("tests/scope07.gd")
             archive.getinfo("tests/scope_guard.gd")
+            for test in ("grounded07", "grounded_guard", "interrupt07", "interruption"):
+                archive.getinfo(f"tests/{test}.gd")
+                archive.getinfo(f"tests/{test}.gd.uid")
             archive.getinfo("data/relations.json")
             archive.getinfo("data/side_dialogue.json")
             archive.getinfo("demo/ferry.tscn")
@@ -286,8 +295,12 @@ def training_files():
         "tools/gamecue_fit/adaptive_probe.gd", "tools/gamecue_fit/distill.py", "tools/gamecue_fit/optimize.py",
         "tests/adaptive_fit.py", "docs/ADAPTIVE.md", "docs/ADAPTIVE-FIT.md", "docs/STUDIO.md",
         "tools/gamecue_fit/turn_model.py", "tests/turn_model.py", "examples/turns/intent.csv",
+        "tools/gamecue_fit/turn_roles.py", "tools/gamecue_fit/role_rules.py", "tests/turn_roles.py",
+        "tools/gamecue_fit/data/turn_roles/README.md", "tools/gamecue_fit/data/turn_roles/en.tsv",
+        "tools/gamecue_fit/data/turn_roles/zh.tsv", "packages/com.lsm.gameai/Runtime/RoleData.cs",
         "docs/TURN-MODEL.md", "docs/REFINEMENT.md", "docs/refinement.svg",
         "docs/RESPONSIVE.md", "docs/responsive.svg", "docs/SCOPE.md", "docs/scope.svg",
+        "docs/GROUNDED.md", "docs/GROUNDED.zh-CN.md", "docs/grounded.svg",
         "docs/adaptive-results.svg",
         "skills/gamecue-integrate/agents/openai.yaml", "benchmarks/transfer.lock.json",
         "benchmarks/SPECIALISTS.md", "benchmarks/compare.py", "benchmarks/access.gd", "benchmarks/holdout.json",
@@ -350,7 +363,9 @@ def snapshot_files():
 def check_replays(work):
     # Run against the extracted files so a missing dependency cannot be masked by the source checkout.
     subprocess.run([sys.executable, "tests/cuepack.py"], cwd=work, check=True)
-    for script in ("tools/gamecue_fit/behavior.py", "benchmarks/crowd.py", "benchmarks/field.py",
+    subprocess.run([sys.executable, "tests/turn_roles.py"], cwd=work, check=True)
+    for script in ("tools/gamecue_fit/turn_roles.py", "tools/gamecue_fit/behavior.py",
+                   "benchmarks/crowd.py", "benchmarks/field.py",
                    "benchmarks/field_audit.py", "benchmarks/field_chart.py", "benchmarks/overview.py",
                    "benchmarks/runtime_figures.py", "docs/experiments/render.py"):
         subprocess.run([sys.executable, script, "--check"], cwd=work, check=True)
@@ -386,7 +401,8 @@ def responsive_evidence_files():
              "benchmarks/paired07.py", RESPONSIVE_RESULTS + "paired.csv",
              "benchmarks/cadence_threads.py", CADENCE_RESULTS + "long-turns.json",
              CADENCE_RESULTS + "repeats-first.json", CADENCE_RESULTS + "repeats-menu.json",
-             CADENCE_RESULTS + "threads.json", CADENCE_RESULTS + "repeats.json"}
+             CADENCE_RESULTS + "repeats-scope.json", CADENCE_RESULTS + "threads.json",
+             CADENCE_RESULTS + "repeats.json"}
     names.update(RESPONSIVE_INPUTS + name for name in
                  ("README.md", "build.py", "accepted.json", "groups.json", "zh.txt", "en.txt", "lock.json"))
     names.update(RESPONSIVE_RESULTS + name for name in ("metadata.json", "summary.json"))
@@ -406,9 +422,37 @@ def scope_evidence_files():
     return names
 
 
+def grounded_evidence_files():
+    names = {"benchmarks/grounded07.py", "benchmarks/unity07.py", "benchmarks/interruptions07.py",
+             "benchmarks/grounded_chart.py",
+             "benchmarks/GROUNDED07.md", "tests/unity/RoleReplay.cs",
+             "packages/com.lsm.gameai/Components/GameCueCompanion.cs",
+             "packages/com.lsm.gameai/Components/Dialogue.json"}
+    # Complete the pinned Mono source set alongside the seven Runtime files in Fit.
+    names.update(f"packages/com.lsm.gameai/Runtime/{stem}.cs" for stem in (
+        "Control", "ControlChecks", "ControlPanel", "GameAIClient", "GameBundle", "GameCue",
+        "GroundedTurns", "IntentMatcher", "Media", "Model", "NativeBundleRuntime", "Prompts",
+        "RoleSignals", "ScopedTurns", "Search"))
+    names.update(GROUNDED_INPUTS + name for name in
+                 ("README.md", "build.py", "accepted.json", "groups.json", "zh.txt", "en.txt", "lock.json"))
+    names.update(GROUNDED_INPUTS + "audit/" + name for name in
+                 ("recompute.py", "independent.json", "independent.sha256", "comparison.json", "summary.json"))
+    names.update(INTERRUPT_INPUTS + name for name in ("README.md", "build.py", "cases.json", "lock.json"))
+    names.update(GROUNDED_RESULTS + name for name in ("paired.csv", "unity/comparison.json"))
+    names.update(GROUNDED_RESULTS + folder + name for folder in ("", "unity/", "interruptions/")
+                 for name in ("summary.json", "metadata.json"))
+    names.update(f"{GROUNDED_RESULTS}{tier}-{policy}.json" for tier in ("offline", "intent", "generate")
+                 for policy in ("scoped", "rules", "grounded"))
+    names.update(f"{GROUNDED_RESULTS}unity/{policy}-{trial}.json" for policy in ("scoped", "grounded")
+                 for trial in (1, 2, 3))
+    names.update(f"{GROUNDED_RESULTS}interruptions/{engine}-{policy}.json" for engine in ("godot", "mono")
+                 for policy in ("scoped", "grounded"))
+    return names
+
+
 def independent_files():
     return (adaptive_evidence_files() | refinement_evidence_files() | responsive_evidence_files()
-            | scope_evidence_files())
+            | scope_evidence_files() | grounded_evidence_files())
 
 
 def package_fit(target, work):
@@ -463,8 +507,11 @@ def package_benchmarks(target, work):
             raise RuntimeError("Benchmark archive failed its CRC check.")
         archive.extractall(work)
     check_replays(work)
+    subprocess.run([sys.executable, "benchmarks/holdout07e/audit/recompute.py"], cwd=work, check=True)
     for check in ("adaptive", "adaptive_chart", "review07", "refinement", "refinement_report",
-                  "cadence07", "review_threads", "review_repeats", "paired07", "cadence_threads", "scope07"):
+                  "cadence07", "review_threads", "review_repeats", "paired07", "cadence_threads", "scope07",
+                  "holdout07e/build", "interrupt07/build", "grounded07", "unity07", "interruptions07",
+                  "grounded_chart"):
         subprocess.run([sys.executable, f"benchmarks/{check}.py", "--check"], cwd=work, check=True)
     subprocess.run([sys.executable, "benchmarks/cabin.py", "--check"], cwd=work, check=True)
     subprocess.run([sys.executable, "benchmarks/turns.py", "--check"], cwd=work, check=True)

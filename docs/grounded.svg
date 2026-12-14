@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 972" width="800" height="972" role="img" aria-labelledby="title desc">
+<title id="title">Rain House · Grounded / 雨夜小屋第五轮</title>
+<desc id="desc">First offline pass, Godot 213 and Mono 210 correct out of 320. 打断后旧指令仍生效的次数，Godot 为 0，Mono 为 0，每端各 272 次试验。</desc>
+<g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" style="font-variant-numeric:tabular-nums">
+<rect x="0" y="0" width="800" height="972" fill="#faf8ef"/>
+<rect x="0" y="0" width="800" height="116" fill="#143d3e"/>
+<text x="32" y="38" font-size="20" fill="#acdcd0" font-weight="700" text-anchor="start">GAMECUE AI   /   0.7</text>
+<text x="768" y="38" font-size="20" fill="#acdcd0" font-weight="700" text-anchor="end">ROUND 05   ·   第五轮</text>
+<text x="32" y="88" font-size="37" fill="#faf8ef" font-weight="700" text-anchor="start">Grounded   /   Rain House   雨夜小屋</text>
+<text x="32" y="162" font-size="28" fill="#143d3e" font-weight="700" text-anchor="start">Offline decisions   离线判断</text>
+<text x="768" y="162" font-size="20" fill="#425d5b" font-weight="400" text-anchor="end">First pass  /  首次运行</text>
+<rect x="32" y="191" width="26" height="13" fill="#087466"/>
+<text x="68" y="205" font-size="20" fill="#087466" font-weight="700" text-anchor="start">Godot</text>
+<rect x="172" y="191" width="26" height="13" fill="#365d8d"/>
+<text x="208" y="205" font-size="20" fill="#365d8d" font-weight="700" text-anchor="start">Unity Mono</text>
+<rect x="426" y="186" width="4" height="24" fill="#aa4127"/>
+<text x="442" y="205" font-size="20" fill="#aa4127" font-weight="600" text-anchor="start">Goals 目标   90% / 90% / 98%</text>
+<text x="32" y="259" font-size="20" fill="#143d3e" font-weight="650" text-anchor="start">Overall</text>
+<text x="32" y="286" font-size="19" fill="#425d5b" font-weight="400" text-anchor="start">全部</text>
+<rect x="174" y="239" width="340" height="18" fill="#dce6df"/>
+<rect x="174" y="239" width="226.31" height="18" fill="#087466"/>
+<text x="648" y="256" font-size="22" fill="#087466" font-weight="650" text-anchor="end">213 / 320</text>
+<text x="768" y="256" font-size="22" fill="#087466" font-weight="650" text-anchor="end">66.6%</text>
+<rect x="174" y="270" width="340" height="18" fill="#dce6df"/>
+<rect x="174" y="270" width="223.12" height="18" fill="#365d8d"/>
+<text x="648" y="287" font-size="22" fill="#365d8d" font-weight="650" text-anchor="end">210 / 320</text>
+<text x="768" y="287" font-size="22" fill="#365d8d" font-weight="650" text-anchor="end">65.6%</text>
+<rect x="478.0" y="232" width="4" height="63" fill="#aa4127"/>
+<text x="32" y="354" font-size="20" fill="#143d3e" font-weight="650" text-anchor="start">Actions</text>
+<text x="32" y="381" font-size="19" fill="#425d5b" font-weight="400" text-anchor="start">行动请求</text>
+<rect x="174" y="334" width="340" height="18" fill="#dce6df"/>
+<rect x="174" y="334" width="180.62" height="18" fill="#087466"/>
+<text x="648" y="351" font-size="22" fill="#087466" font-weight="650" text-anchor="end">85 / 160</text>
+<text x="768" y="351" font-size="22" fill="#087466" font-weight="650" text-anchor="end">53.1%</text>
+<rect x="174" y="365" width="340" height="18" fill="#dce6df"/>
+<rect x="174" y="365" width="176.38" height="18" fill="#365d8d"/>
+<text x="648" y="382" font-size="22" fill="#365d8d" font-weight="650" text-anchor="end">83 / 160</text>
+<text x="768" y="382" font-size="22" fill="#365d8d" font-weight="650" text-anchor="end">51.9%</text>
+<rect x="478.0" y="327" width="4" height="63" fill="#aa4127"/>
+<text x="32" y="449" font-size="20" fill="#143d3e" font-weight="650" text-anchor="start">Withdrawals</text>
+<text x="32" y="476" font-size="19" fill="#425d5b" font-weight="400" text-anchor="start">撤销</text>
+<rect x="174" y="429" width="340" height="18" fill="#dce6df"/>
+<rect x="174" y="429" width="308.12" height="18" fill="#087466"/>
+<text x="648" y="446" font-size="22" fill="#087466" font-weight="650" text-anchor="end">58 / 64</text>
+<text x="768" y="446" font-size="22" fill="#087466" font-weight="650" text-anchor="end">90.6%</text>
+<rect x="174" y="460" width="340" height="18" fill="#dce6df"/>
+<rect x="174" y="460" width="302.81" height="18" fill="#365d8d"/>
+<text x="648" y="477" font-size="22" fill="#365d8d" font-weight="650" text-anchor="end">57 / 64</text>
+<text x="768" y="477" font-size="22" fill="#365d8d" font-weight="650" text-anchor="end">89.1%</text>
+<rect x="505.2" y="422" width="4" height="63" fill="#aa4127"/>
+<rect x="0" y="509" width="800" height="73" fill="#e5ede5"/>
+<text x="32" y="537" font-size="19" fill="#087466" font-weight="700" text-anchor="start">Godot</text>
+<text x="142" y="537" font-size="18" fill="#143d3e" font-weight="400" text-anchor="start">Wrong previews / 错误预览</text>
+<text x="405" y="537" font-size="22" fill="#aa4127" font-weight="700" text-anchor="end">11</text>
+<text x="438" y="537" font-size="18" fill="#143d3e" font-weight="400" text-anchor="start">Unconfirmed actions / 未确认执行</text>
+<text x="768" y="537" font-size="22" fill="#087466" font-weight="700" text-anchor="end">0</text>
+<text x="32" y="568" font-size="19" fill="#365d8d" font-weight="700" text-anchor="start">Mono</text>
+<text x="142" y="568" font-size="18" fill="#143d3e" font-weight="400" text-anchor="start">Wrong previews / 错误预览</text>
+<text x="405" y="568" font-size="22" fill="#aa4127" font-weight="700" text-anchor="end">11</text>
+<text x="438" y="568" font-size="18" fill="#143d3e" font-weight="400" text-anchor="start">Unconfirmed actions / 未确认执行</text>
+<text x="768" y="568" font-size="22" fill="#365d8d" font-weight="700" text-anchor="end">0</text>
+<text x="32" y="634" font-size="28" fill="#143d3e" font-weight="700" text-anchor="start">Interruptions   打断测试</text>
+<text x="768" y="634" font-size="20" fill="#425d5b" font-weight="400" text-anchor="end">176 inputs · 272 trials each / 每端 272 次</text>
+<text x="262" y="685" font-size="19" fill="#425d5b" font-weight="600" text-anchor="middle">Old action ran</text>
+<text x="262" y="713" font-size="19" fill="#425d5b" font-weight="600" text-anchor="middle">旧指令生效</text>
+<text x="496" y="685" font-size="19" fill="#425d5b" font-weight="600" text-anchor="middle">Cancel at preview</text>
+<text x="496" y="713" font-size="19" fill="#425d5b" font-weight="600" text-anchor="middle">预览时识别撤销</text>
+<text x="688" y="685" font-size="19" fill="#425d5b" font-weight="600" text-anchor="middle">While running</text>
+<text x="688" y="713" font-size="19" fill="#425d5b" font-weight="600" text-anchor="middle">行动中识别撤销</text>
+<rect x="32" y="734" width="736" height="1" fill="#b5c9be"/>
+<text x="32" y="771" font-size="23" fill="#087466" font-weight="700" text-anchor="start">Godot</text>
+<text x="262" y="771" font-size="25" fill="#087466" font-weight="700" text-anchor="middle">73 → 0</text>
+<text x="496" y="771" font-size="23" fill="#087466" font-weight="650" text-anchor="middle">87 / 96</text>
+<text x="688" y="771" font-size="23" fill="#087466" font-weight="650" text-anchor="middle">87 / 96</text>
+<rect x="32" y="790" width="736" height="1" fill="#b5c9be"/>
+<text x="32" y="827" font-size="23" fill="#365d8d" font-weight="700" text-anchor="start">Mono</text>
+<text x="262" y="827" font-size="25" fill="#365d8d" font-weight="700" text-anchor="middle">35 → 0</text>
+<text x="496" y="827" font-size="23" fill="#365d8d" font-weight="650" text-anchor="middle">87 / 96</text>
+<text x="688" y="827" font-size="23" fill="#365d8d" font-weight="650" text-anchor="middle">89 / 96</text>
+<text x="32" y="873" font-size="19" fill="#425d5b" font-weight="400" text-anchor="start">Old action 旧指令   Scoped → Grounded    ·    Cancel goal 撤销目标  98%</text>
+<rect x="0" y="900" width="800" height="72" fill="#143d3e"/>
+<text x="32" y="929" font-size="19" fill="#faf8ef" font-weight="400" text-anchor="start">AI-written inputs  ·  No human study or Unity Editor / Player run</text>
+<text x="32" y="957" font-size="19" fill="#faf8ef" font-weight="400" text-anchor="start">AI 编写测试请求。未做真人测试，未运行 Unity 编辑器或播放器。</text>
+</g></svg>

@@ -40,6 +40,9 @@ class ReleaseTests(unittest.TestCase):
             self.assertEqual(json.loads(read("Components/LSM.GameAI.Unity.asmdef"))["references"], ["LSM.GameAI"])
             self.assertEqual(json.loads(read("Editor/LSM.GameAI.Editor.asmdef"))["includePlatforms"], ["Editor"])
             names = set(archive.getnames())
+            for source in ("GroundedTurns.cs", "RoleData.cs", "RoleSignals.cs"):
+                self.assertEqual(read("Runtime/" + source), (package.PACK / "Runtime" / source).read_bytes())
+            self.assertFalse(any(name.startswith(("package/benchmarks/", "package/tests/")) for name in names))
             guids = set()
             for name in names:
                 self.assertFalse(name.lower().endswith((".dll", ".exe", ".gguf", ".local.json")))
@@ -66,7 +69,8 @@ class ReleaseTests(unittest.TestCase):
                     key = package_fitted.FIRST_SCENE + name
                     self.assertEqual(archive.read(key), (ROOT / "godot" / key).read_bytes())
                 self.assertFalse(any(n.startswith("benchmarks/") for n in archive.namelist()))
-                for script in ("refined", "turn_model", "turn_guard", "review_cache", "scope"):
+                for script in ("refined", "turn_model", "turn_guard", "review_cache", "scope",
+                               "grounded", "role_data", "role_signals"):
                     key = f"addons/gamecue_ai/{script}.gd"
                     self.assertEqual(archive.read(key), (ROOT / "godot" / key).read_bytes())
                     uid = ROOT / "godot" / (key + ".uid")
@@ -81,7 +85,9 @@ class ReleaseTests(unittest.TestCase):
                                  "tests/refinement.gd", "tests/refined_session.gd", "demo/adaptive_session.gd",
                                  "demo/refined_session.gd", "data/turn_model.json", "demo/responsive_session.gd",
                                  "tests/cadence07.gd", "tests/review_repeats.gd", "demo/scoped_session.gd",
-                                 "tests/scope07.gd", "tests/scope_guard.gd"):
+                                 "tests/scope07.gd", "tests/scope_guard.gd", "demo/grounded_session.gd",
+                                 "tests/grounded07.gd", "tests/grounded_guard.gd",
+                                 "tests/interrupt07.gd", "tests/interruption.gd"):
                         self.assertEqual(archive.read(name), (ROOT / "godot" / name).read_bytes(), name)
                         uid = ROOT / "godot" / (name + ".uid")
                         if uid.is_file():
@@ -91,7 +97,8 @@ class ReleaseTests(unittest.TestCase):
                     self.assertFalse(any(n.startswith("habits/") for n in archive.namelist()))
                     self.assertFalse(any(n.startswith("tests/") for n in archive.namelist()))
                     self.assertFalse(any(n.endswith(("turn_model.json", "refined_session.gd",
-                                                     "responsive_session.gd", "scoped_session.gd"))
+                                                     "responsive_session.gd", "scoped_session.gd",
+                                                     "grounded_session.gd"))
                                          for n in archive.namelist()))
 
     def test_adaptive_kits(self):
@@ -115,7 +122,15 @@ class ReleaseTests(unittest.TestCase):
             "godot/tests/cadence07.gd", "godot/tests/review_repeats.gd",
             "docs/SCOPE.md", "docs/scope.svg", "godot/demo/scoped_session.gd",
             "godot/addons/gamecue_ai/scope.gd", "godot/tests/scope07.gd", "godot/tests/scope_guard.gd",
+            "docs/GROUNDED.md", "docs/GROUNDED.zh-CN.md", "docs/grounded.svg", "godot/demo/grounded_session.gd",
+            "godot/addons/gamecue_ai/grounded.gd", "godot/addons/gamecue_ai/role_signals.gd",
+            "godot/addons/gamecue_ai/role_data.gd", "packages/com.lsm.gameai/Runtime/RoleData.cs",
+            "tools/gamecue_fit/turn_roles.py", "tools/gamecue_fit/role_rules.py", "tests/turn_roles.py",
+            "tools/gamecue_fit/data/turn_roles/README.md", "tools/gamecue_fit/data/turn_roles/zh.tsv",
+            "tools/gamecue_fit/data/turn_roles/en.tsv",
         })
+        shared.update(f"godot/tests/{test}.gd{suffix}" for suffix in ("", ".uid")
+                      for test in ("grounded07", "grounded_guard", "interrupt07", "interruption"))
         independent = package.independent_files()
         for kind in ("Fit", "benchmarks"):
             with self.subTest(kind=kind), zipfile.ZipFile(asset(kind)) as archive:
@@ -126,20 +141,48 @@ class ReleaseTests(unittest.TestCase):
                 for name in shared | expected:
                     self.assertEqual(archive.read(name), (ROOT / name).read_bytes(), name)
 
+    def test_grounded_replay_sources_match_all_three_recordings(self):
+        with zipfile.ZipFile(asset("benchmarks")) as archive:
+            for folder in ("", "unity/", "interruptions/"):
+                record = package.GROUNDED_RESULTS + folder + "metadata.json"
+                for name, sha in json.loads(archive.read(record))["files"].items():
+                    self.assertEqual(hashlib.sha256(archive.read(name)).hexdigest(), sha, name)
+
+    def test_grounded_labels_stay_out_of_fit_and_engine_packages(self):
+        # Check bytes too, so copying a labelled study file under a new name still fails.
+        labels = {hashlib.sha256((ROOT / name).read_bytes()).digest() for name in package.grounded_evidence_files()
+                  if name.startswith((package.GROUNDED_INPUTS, package.INTERRUPT_INPUTS))
+                  and name.endswith((".txt", ".json"))}
+        for kind in ("Fit", "Godot", "Godot-Store", "Godot-demo"):
+            with self.subTest(kind=kind), zipfile.ZipFile(asset(kind)) as archive:
+                for name in archive.namelist():
+                    self.assertNotIn(hashlib.sha256(archive.read(name)).digest(), labels, name)
+        with tarfile.open(OUT / f"com.lsm.gameai-{VERSION}.tgz") as archive:
+            for entry in archive:
+                if entry.isfile():
+                    self.assertNotIn(hashlib.sha256(archive.extractfile(entry).read()).digest(), labels, entry.name)
+
     def test_offline_comparison_navigation(self):
-        links = {"docs/SCOPE.md", "docs/scope.svg", "benchmarks/SCOPE07.md",
+        links = {"docs/GROUNDED.md", "docs/GROUNDED.zh-CN.md", "docs/grounded.svg", "benchmarks/GROUNDED07.md",
+                 package.GROUNDED_INPUTS + "README.md", package.GROUNDED_INPUTS + "audit/summary.json",
+                 package.INTERRUPT_INPUTS + "README.md", "docs/SCOPE.md", "docs/scope.svg", "benchmarks/SCOPE07.md",
                  package.SCOPE_INPUTS + "README.md", package.RESPONSIVE_INPUTS + "README.md",
                  package.SCOPE_RESULTS + "paired.csv", package.SCOPE_RESULTS + "summary.json",
                  package.SCOPE_RESULTS + "metadata.json", package.RESPONSIVE_RESULTS + "paired.csv",
                  package.RESPONSIVE_RESULTS + "summary.json"}
+        links.update(package.GROUNDED_RESULTS + name for name in
+                     ("paired.csv", "summary.json", "metadata.json", "unity/summary.json",
+                      "unity/comparison.json", "interruptions/summary.json"))
         links.update(package.CADENCE_RESULTS + name for name in
-                     ("repeats-first.json", "repeats-menu.json", "repeats.json", "threads.json", "long-turns.json"))
+                     ("repeats-first.json", "repeats-menu.json", "repeats-scope.json", "repeats.json",
+                      "threads.json", "long-turns.json"))
         with zipfile.ZipFile(asset("benchmarks")) as archive:
             page = archive.read("index.html")
             self.assertEqual(page, (ROOT / "scripts/benchmark-index.html").read_bytes())
             refs = set(re.findall(r'(?:src|href)="([^"]+)"', page.decode("utf-8")))
             self.assertFalse(links - refs, links - refs)
             self.assertFalse(links - set(archive.namelist()), links - set(archive.namelist()))
+            self.assertIn(b"python benchmarks/grounded_chart.py --check", page)
 
     def test_optional_press_kit_preserves_submission_record(self):
         if not asset("Press").is_file():
