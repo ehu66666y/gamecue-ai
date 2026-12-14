@@ -1,0 +1,38 @@
+{
+  "dotnet-default": {
+    "errors": 415,
+    "hostDifferences": 0
+  },
+  "dotnet-intent": {
+    "errors": 0,
+    "hostDifferences": 0
+  },
+  "dotnet-pair": {
+    "errors": 72,
+    "hostDifferences": 0
+  },
+  "godot-default": {
+    "errors": 408,
+    "hostDifferences": 7
+  },
+  "godot-intent": {
+    "errors": 0,
+    "hostDifferences": 0
+  },
+  "godot-pair": {
+    "errors": 72,
+    "hostDifferences": 0
+  },
+  "unity-default": {
+    "errors": 415,
+    "hostDifferences": 0
+  },
+  "unity-intent": {
+    "errors": 0,
+    "hostDifferences": 0
+  },
+  "unity-pair": {
+    "errors": 72,
+    "hostDifferences": 0
+  }
+}
