@@ -1,0 +1,871 @@
+[
+  {
+    "id": "w8p",
+    "actor": "p63",
+    "addresses": [
+      "小满",
+      "Pip"
+    ],
+    "verbs": {
+      "v3f": [
+        "photograph",
+        "拍照",
+        "snap",
+        "get a shot of",
+        "take a picture of",
+        "take a photo of",
+        "grab a photo of",
+        "get a photo of",
+        "拍",
+        "拍张照",
+        "照张相",
+        "拍一张"
+      ],
+      "v8j": [
+        "follow",
+        "跟随",
+        "trail",
+        "track",
+        "stay with",
+        "keep up with",
+        "跟上",
+        "跟着",
+        "跟住",
+        "追踪",
+        "尾随"
+      ],
+      "v6q": [
+        "listen to",
+        "听听",
+        "listen",
+        "listen for",
+        "tune in to",
+        "听",
+        "听一下",
+        "听一听"
+      ],
+      "v5c": [
+        "tag",
+        "标记",
+        "mark",
+        "pin",
+        "flag",
+        "做个记号",
+        "标",
+        "打个标记",
+        "标上",
+        "做记号"
+      ]
+    },
+    "items": [
+      {
+        "id": "m13",
+        "generation": 1,
+        "label": "tufted puffin",
+        "verbs": [
+          "v3f",
+          "v8j",
+          "v6q"
+        ],
+        "names": [
+          "tufted puffin",
+          "簇绒海鹦",
+          "puffin",
+          "海鹦",
+          "海鹦鹉"
+        ],
+        "tags": [
+          "bird",
+          "cliff"
+        ],
+        "distance": 7.2111026,
+        "player_distance": 10.7703296,
+        "horizontal": -0.8320503,
+        "alignment": 0.5547002
+      },
+      {
+        "id": "m58",
+        "generation": 1,
+        "label": "sea otter",
+        "verbs": [
+          "v3f",
+          "v8j",
+          "v5c"
+        ],
+        "names": [
+          "sea otter",
+          "海獭",
+          "otter",
+          "小海獭"
+        ],
+        "tags": [
+          "mammal",
+          "kelp"
+        ],
+        "distance": 2.0880613,
+        "player_distance": 3.9446166,
+        "horizontal": 0.2873479,
+        "alignment": 0.9578263
+      },
+      {
+        "id": "m26",
+        "generation": 1,
+        "label": "grey heron",
+        "verbs": [
+          "v3f",
+          "v6q",
+          "v5c"
+        ],
+        "names": [
+          "grey heron",
+          "苍鹭",
+          "heron",
+          "灰鹭",
+          "gray heron"
+        ],
+        "tags": [
+          "bird",
+          "shallows"
+        ],
+        "distance": 9.2195445,
+        "player_distance": 9.2195445,
+        "horizontal": 0.2169305,
+        "alignment": 0.9761871
+      },
+      {
+        "id": "m84",
+        "generation": 1,
+        "label": "spotted seal",
+        "verbs": [
+          "v3f",
+          "v8j",
+          "v5c"
+        ],
+        "names": [
+          "spotted seal",
+          "斑海豹",
+          "seal",
+          "海豹"
+        ],
+        "tags": [
+          "mammal",
+          "rocks"
+        ],
+        "distance": 4.472136,
+        "player_distance": 2.0,
+        "horizontal": 0.8944272,
+        "alignment": 0.4472136
+      },
+      {
+        "id": "m79",
+        "generation": 1,
+        "label": "arctic tern",
+        "verbs": [
+          "v3f",
+          "v8j",
+          "v6q"
+        ],
+        "names": [
+          "arctic tern",
+          "北极燕鸥",
+          "tern",
+          "燕鸥"
+        ],
+        "tags": [
+          "bird",
+          "sky"
+        ],
+        "distance": 12.3693169,
+        "player_distance": 13.892444,
+        "horizontal": -0.2425356,
+        "alignment": 0.9701425
+      },
+      {
+        "id": "m47",
+        "generation": 1,
+        "label": "great cormorant",
+        "verbs": [
+          "v3f",
+          "v6q",
+          "v5c"
+        ],
+        "names": [
+          "great cormorant",
+          "普通鸬鹚",
+          "cormorant",
+          "鸬鹚"
+        ],
+        "tags": [
+          "bird",
+          "jetty"
+        ],
+        "distance": 4.6518813,
+        "player_distance": 7.3239334,
+        "horizontal": -0.4299336,
+        "alignment": 0.9028605
+      }
+    ]
+  },
+  {
+    "id": "w3t",
+    "actor": "p94",
+    "addresses": [
+      "阿梨",
+      "Ginger"
+    ],
+    "verbs": {
+      "v4n": [
+        "serve",
+        "上菜",
+        "serve up",
+        "bring out",
+        "send out",
+        "take over",
+        "run out",
+        "端上桌",
+        "上桌",
+        "端出去",
+        "上",
+        "送出去",
+        "端上去",
+        "出餐"
+      ],
+      "v9b": [
+        "reheat",
+        "加热",
+        "warm up",
+        "heat up",
+        "warm",
+        "heat",
+        "rewarm",
+        "热一下",
+        "热热",
+        "热一热",
+        "再热",
+        "热",
+        "回温"
+      ],
+      "v7m": [
+        "garnish",
+        "点缀",
+        "dress up",
+        "decorate",
+        "add garnish to",
+        "装饰",
+        "装点",
+        "摆个花",
+        "加个装饰"
+      ],
+      "v2s": [
+        "pack",
+        "打包",
+        "box",
+        "box up",
+        "wrap up",
+        "pack up",
+        "bag up",
+        "装盒",
+        "装进盒子",
+        "装袋",
+        "打个包"
+      ]
+    },
+    "items": [
+      {
+        "id": "m05",
+        "generation": 1,
+        "label": "teriyaki chicken bowl",
+        "verbs": [
+          "v4n",
+          "v9b",
+          "v2s"
+        ],
+        "names": [
+          "teriyaki chicken bowl",
+          "照烧鸡饭",
+          "chicken bowl",
+          "鸡肉饭",
+          "鸡饭",
+          "teriyaki bowl"
+        ],
+        "tags": [
+          "main",
+          "rice"
+        ],
+        "distance": 1.25,
+        "player_distance": 1.0307764,
+        "horizontal": 0.6,
+        "alignment": 0.8
+      },
+      {
+        "id": "m34",
+        "generation": 1,
+        "label": "cream of mushroom soup",
+        "verbs": [
+          "v4n",
+          "v9b",
+          "v7m"
+        ],
+        "names": [
+          "cream of mushroom soup",
+          "奶油蘑菇汤",
+          "mushroom soup",
+          "蘑菇汤",
+          "奶油汤",
+          "soup"
+        ],
+        "tags": [
+          "soup",
+          "hot"
+        ],
+        "distance": 1.6324828,
+        "player_distance": 2.2726636,
+        "horizontal": -0.4594229,
+        "alignment": 0.8882176
+      },
+      {
+        "id": "m67",
+        "generation": 1,
+        "label": "apple pie",
+        "verbs": [
+          "v4n",
+          "v9b",
+          "v2s"
+        ],
+        "names": [
+          "apple pie",
+          "苹果派",
+          "pie",
+          "苹果馅饼"
+        ],
+        "tags": [
+          "dessert",
+          "baked"
+        ],
+        "distance": 0.559017,
+        "player_distance": 0.9013878,
+        "horizontal": 0.4472136,
+        "alignment": 0.8944272
+      },
+      {
+        "id": "m91",
+        "generation": 1,
+        "label": "strawberry crepe",
+        "verbs": [
+          "v4n",
+          "v7m",
+          "v2s"
+        ],
+        "names": [
+          "strawberry crepe",
+          "草莓可丽饼",
+          "crepe",
+          "可丽饼",
+          "strawberry crêpe",
+          "crêpe"
+        ],
+        "tags": [
+          "dessert",
+          "fruit"
+        ],
+        "distance": 1.677051,
+        "player_distance": 2.6100766,
+        "horizontal": -0.8944272,
+        "alignment": 0.4472136
+      },
+      {
+        "id": "m45",
+        "generation": 1,
+        "label": "mango pudding",
+        "verbs": [
+          "v4n",
+          "v7m",
+          "v2s"
+        ],
+        "names": [
+          "mango pudding",
+          "芒果布丁",
+          "pudding",
+          "布丁"
+        ],
+        "tags": [
+          "dessert",
+          "chilled"
+        ],
+        "distance": 1.5811388,
+        "player_distance": 0.7071068,
+        "horizontal": 0.9486833,
+        "alignment": 0.3162278
+      },
+      {
+        "id": "m72",
+        "generation": 1,
+        "label": "pan-seared cod",
+        "verbs": [
+          "v4n",
+          "v9b",
+          "v7m"
+        ],
+        "names": [
+          "pan-seared cod",
+          "香煎鳕鱼",
+          "cod",
+          "鳕鱼",
+          "鱼排",
+          "cod fillet"
+        ],
+        "tags": [
+          "main",
+          "fish"
+        ],
+        "distance": 2.2638463,
+        "player_distance": 2.5739075,
+        "horizontal": -0.1104315,
+        "alignment": 0.9938837
+      }
+    ]
+  },
+  {
+    "id": "w5g",
+    "actor": "p12",
+    "addresses": [
+      "阿栎",
+      "Moss"
+    ],
+    "verbs": {
+      "v6k": [
+        "inspect",
+        "检查",
+        "examine",
+        "look at",
+        "look over",
+        "take a look at",
+        "check out",
+        "check",
+        "查看",
+        "看看",
+        "查一下",
+        "细看",
+        "瞧瞧",
+        "看一眼",
+        "看一下"
+      ],
+      "v1r": [
+        "rotate",
+        "转动",
+        "turn",
+        "spin",
+        "twist",
+        "旋转",
+        "转",
+        "拧"
+      ],
+      "v7u": [
+        "freeze",
+        "冰冻",
+        "ice over",
+        "freeze solid",
+        "冻住",
+        "冰封",
+        "冻",
+        "封冻"
+      ],
+      "v8v": [
+        "break",
+        "打碎",
+        "smash",
+        "shatter",
+        "砸碎",
+        "敲碎",
+        "击碎",
+        "砸",
+        "破坏",
+        "打破"
+      ]
+    },
+    "items": [
+      {
+        "id": "m61",
+        "generation": 1,
+        "label": "old waterwheel",
+        "verbs": [
+          "v6k",
+          "v1r",
+          "v7u"
+        ],
+        "names": [
+          "old waterwheel",
+          "老水车",
+          "waterwheel",
+          "水车",
+          "mill wheel"
+        ],
+        "tags": [
+          "wood",
+          "mechanism"
+        ],
+        "distance": 9.2195445,
+        "player_distance": 9.2195445,
+        "horizontal": -0.2169305,
+        "alignment": 0.9761871
+      },
+      {
+        "id": "m43",
+        "generation": 1,
+        "label": "bronze owl",
+        "verbs": [
+          "v6k",
+          "v1r",
+          "v7u"
+        ],
+        "names": [
+          "bronze owl",
+          "青铜猫头鹰",
+          "owl",
+          "铜枭",
+          "猫头鹰",
+          "铜猫头鹰"
+        ],
+        "tags": [
+          "bronze",
+          "mechanism"
+        ],
+        "distance": 5.3851648,
+        "player_distance": 2.236068,
+        "horizontal": -0.9284767,
+        "alignment": 0.3713907
+      },
+      {
+        "id": "m17",
+        "generation": 1,
+        "label": "crystal orb",
+        "verbs": [
+          "v6k",
+          "v7u",
+          "v8v"
+        ],
+        "names": [
+          "crystal orb",
+          "水晶球",
+          "orb",
+          "晶球",
+          "crystal ball"
+        ],
+        "tags": [
+          "crystal",
+          "focus"
+        ],
+        "distance": 6.4031242,
+        "player_distance": 9.4339811,
+        "horizontal": 0.624695,
+        "alignment": 0.7808688
+      },
+      {
+        "id": "m88",
+        "generation": 1,
+        "label": "stone idol",
+        "verbs": [
+          "v6k",
+          "v1r",
+          "v8v"
+        ],
+        "names": [
+          "stone idol",
+          "石像",
+          "idol",
+          "神像",
+          "石雕"
+        ],
+        "tags": [
+          "stone",
+          "statue"
+        ],
+        "distance": 3.1622777,
+        "player_distance": 5.8309519,
+        "horizontal": 0.3162278,
+        "alignment": 0.9486833
+      },
+      {
+        "id": "m56",
+        "generation": 1,
+        "label": "brass mirror",
+        "verbs": [
+          "v6k",
+          "v1r",
+          "v8v"
+        ],
+        "names": [
+          "brass mirror",
+          "黄铜镜",
+          "mirror",
+          "铜镜",
+          "镜子"
+        ],
+        "tags": [
+          "brass",
+          "reflector"
+        ],
+        "distance": 8.3522452,
+        "player_distance": 4.6647615,
+        "horizontal": -0.9578263,
+        "alignment": 0.2873479
+      },
+      {
+        "id": "m39",
+        "generation": 1,
+        "label": "porcelain chime",
+        "verbs": [
+          "v6k",
+          "v7u",
+          "v8v"
+        ],
+        "names": [
+          "porcelain chime",
+          "青瓷风铃",
+          "chime",
+          "风铃",
+          "瓷铃",
+          "wind chime"
+        ],
+        "tags": [
+          "ceramic",
+          "sound"
+        ],
+        "distance": 8.0622577,
+        "player_distance": 11.7046999,
+        "horizontal": 0.8682431,
+        "alignment": 0.4961389
+      }
+    ]
+  },
+  {
+    "id": "w2x",
+    "actor": "p47",
+    "addresses": [
+      "豆包",
+      "Beck"
+    ],
+    "verbs": {
+      "v5t": [
+        "pass to",
+        "传给",
+        "pass",
+        "feed",
+        "play it to",
+        "send it to",
+        "pass the ball to",
+        "传球",
+        "传",
+        "分给",
+        "喂给",
+        "把球给"
+      ],
+      "v3z": [
+        "swap positions with",
+        "换位",
+        "switch places with",
+        "swap with",
+        "switch with",
+        "swap spots with",
+        "trade places with",
+        "swap positions",
+        "交换位置",
+        "换个位置",
+        "换一下位置",
+        "调换位置",
+        "换一下位",
+        "换个站位"
+      ],
+      "v9h": [
+        "mark",
+        "盯防",
+        "cover",
+        "guard",
+        "pick up",
+        "stay on",
+        "stick with",
+        "盯住",
+        "看住",
+        "贴住",
+        "盯",
+        "看死"
+      ],
+      "v2d": [
+        "press",
+        "逼抢",
+        "close down",
+        "put pressure on",
+        "pressure",
+        "上抢",
+        "逼上去",
+        "上去抢",
+        "逼",
+        "压上去"
+      ]
+    },
+    "items": [
+      {
+        "id": "m76",
+        "generation": 1,
+        "label": "Jo",
+        "verbs": [
+          "v5t",
+          "v3z"
+        ],
+        "names": [
+          "Jo",
+          "小乔",
+          "number seven",
+          "7号",
+          "七号",
+          "No. 7",
+          "number 7",
+          "seven"
+        ],
+        "tags": [
+          "teammate",
+          "blue"
+        ],
+        "distance": 9.8488578,
+        "player_distance": 13.6014705,
+        "horizontal": -0.9138115,
+        "alignment": 0.4061385
+      },
+      {
+        "id": "m21",
+        "generation": 1,
+        "label": "Ken",
+        "verbs": [
+          "v5t",
+          "v3z"
+        ],
+        "names": [
+          "Ken",
+          "阿坤",
+          "number eleven",
+          "11号",
+          "十一号",
+          "No. 11",
+          "number 11",
+          "eleven"
+        ],
+        "tags": [
+          "teammate",
+          "blue"
+        ],
+        "distance": 5.0990195,
+        "player_distance": 5.8309519,
+        "horizontal": 0.1961161,
+        "alignment": 0.9805807
+      },
+      {
+        "id": "m62",
+        "generation": 1,
+        "label": "Dodo",
+        "verbs": [
+          "v5t",
+          "v3z"
+        ],
+        "names": [
+          "Dodo",
+          "多多",
+          "number six",
+          "6号",
+          "六号",
+          "No. 6",
+          "number 6",
+          "six"
+        ],
+        "tags": [
+          "teammate",
+          "blue"
+        ],
+        "distance": 8.0622577,
+        "player_distance": 5.0,
+        "horizontal": 0.8682431,
+        "alignment": 0.4961389
+      },
+      {
+        "id": "m33",
+        "generation": 1,
+        "label": "Ray",
+        "verbs": [
+          "v9h",
+          "v2d"
+        ],
+        "names": [
+          "Ray",
+          "雷子",
+          "number nine",
+          "9号",
+          "九号",
+          "No. 9",
+          "number 9",
+          "nine"
+        ],
+        "tags": [
+          "opponent",
+          "red"
+        ],
+        "distance": 4.472136,
+        "player_distance": 2.0,
+        "horizontal": 0.8944272,
+        "alignment": 0.4472136
+      },
+      {
+        "id": "m50",
+        "generation": 1,
+        "label": "Finn",
+        "verbs": [
+          "v9h",
+          "v2d"
+        ],
+        "names": [
+          "Finn",
+          "阿飞",
+          "number eight",
+          "8号",
+          "八号",
+          "No. 8",
+          "number 8",
+          "eight"
+        ],
+        "tags": [
+          "opponent",
+          "red"
+        ],
+        "distance": 7.8102497,
+        "player_distance": 10.8166538,
+        "horizontal": -0.6401844,
+        "alignment": 0.7682213
+      },
+      {
+        "id": "m18",
+        "generation": 1,
+        "label": "Kim",
+        "verbs": [
+          "v9h",
+          "v2d"
+        ],
+        "names": [
+          "Kim",
+          "老金",
+          "number four",
+          "4号",
+          "四号",
+          "No. 4",
+          "number 4",
+          "four"
+        ],
+        "tags": [
+          "opponent",
+          "red"
+        ],
+        "distance": 11.045361,
+        "player_distance": 12.083046,
+        "horizontal": -0.0905357,
+        "alignment": 0.9958932
+      }
+    ]
+  }
+]
