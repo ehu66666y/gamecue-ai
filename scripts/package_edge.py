@@ -47,6 +47,7 @@ CHECKS = (
     "providers08/check.py --check",
     "providers08/chart.py --check",
     "order08/check.py --check",
+    "windows08/check.py",
     "digest08/render.py --check",
 )
 

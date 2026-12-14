@@ -1,0 +1,363 @@
+{
+  "version": "0.8.0",
+  "commit": "ac481929aa51c57da97e2b4579115b8f5d550718",
+  "source_file_count": 277,
+  "source_archive_sha256": "c38a31977479b288593e07d3664259d32468831e76514a794c6c26963a037186",
+  "source_unchanged": true,
+  "input_audit_sha256": "74d13c8512636182255491ea4d128ae97429e813ba6be29a16380388e520310c",
+  "godot": "4.8.stable.official.6b1d9928d",
+  "test_scope": [
+    "Windows x64 Godot 4.8 headless release EXEs launched from fresh ZIP extractions",
+    "In-process BGE and, in Review editions, Qwen; no model server needed",
+    "Mounted PCK navigation, interaction, bilingual layout and perception with the offline client",
+    "Optional packed review client with a synthetic HTTP fixture on temporary IPv4 loopback"
+  ],
+  "limits": [
+    "Teaching scenes only. No claim of production accuracy or latency.",
+    "No visual, audible, installer, external-network or other-hardware verification.",
+    "The optional loopback test does not use a real external provider."
+  ],
+  "script_hashes": {
+    "audit_release.py": "86166729c093adebcd936c2cfbfaa750f9b32f1c4d5bd2186979774cc3811635",
+    "build_release.py": "20a0f87a3f83e6fa508edab1a531211859d64a1702c1714e9cd41bb75a537a0a",
+    "inputs.py": "42047f20bb730b28439d13ac0e28c840ade3f9e397a253854da660ae2c3a9c9e",
+    "local_peer.py": "050999ef8651542d016d138dc5c1b8eb926c1f9049cd2088ebcf76a83c0ace36",
+    "lookout/boot.gd": "55f18c23f7ae80dd95d8711062c53d0d042688622367d476e98cd60a85da17bb",
+    "lookout/project.godot": "043f857df44009e513449fb6b10a1ff1a52ca28ec6a7595f74a28a545120c0c9",
+    "lookout/suite.gd": "fc07bb6d9c7ad1829605feaab83c2c9abafcd9124915c5e0769a80b30ebb6626",
+    "probe/probe.gd": "c236c8a1eb01c9e74f6c244826e1e116acba3b1d816ec016f73048d11f1a94e7",
+    "probe/project.godot": "043f857df44009e513449fb6b10a1ff1a52ca28ec6a7595f74a28a545120c0c9",
+    "transport/boot.gd": "bdc948d5a880cf89f8af3c85fe6d72e0722fc11cf5d96d259f01d3472ed91f53",
+    "transport/project.godot": "043f857df44009e513449fb6b10a1ff1a52ca28ec6a7595f74a28a545120c0c9",
+    "verify_package.py": "a6993332ec989aacdf90e940c09b0d99b44cf1ff89bddb07d26965fa8f1d87bf"
+  },
+  "players": {
+    "Intent": {
+      "zip": "GameCueAI-Windows-Intent-0.8.0.zip",
+      "bytes": 74754337,
+      "sha256": "8801f3a966dfd3190bf0faa9aec3bb114b9d2ee687e3dfced97b0f9760c4df23",
+      "tier": "intent",
+      "threads": 4,
+      "files": 35,
+      "embedded_pack_bytes": 27867704,
+      "manifest": {
+        "version": 1,
+        "runtime": "llama.cpp",
+        "storage": "packed",
+        "threads": 4,
+        "intent": {
+          "file": "intent.gguf",
+          "sha256": "5a88d266870fbd27c6f329df60de80e2d4cf3bbd5e6f080bd5c1b2e5abb12039",
+          "bytes": 26472640
+        }
+      },
+      "cache_tests": [
+        "first",
+        "repeat",
+        "repair"
+      ],
+      "checks": {
+        "standard": {
+          "bilingual_room_passes": 2,
+          "mounted_pack_assertions": 105,
+          "commands": {
+            "passed": 16,
+            "wrongActions": 0,
+            "halted": 8
+          },
+          "decoder_review": false
+        },
+        "experimental": {
+          "bilingual_room_passes": 2,
+          "mounted_pack_assertions": 105,
+          "commands": {
+            "passed": 16,
+            "wrongActions": 0,
+            "halted": 8
+          },
+          "decoder_review": false
+        },
+        "scoped": {
+          "bilingual_room_passes": 2,
+          "mounted_pack_assertions": 107,
+          "commands": {
+            "passed": 16,
+            "wrongActions": 0,
+            "halted": 8
+          },
+          "decoder_review": false
+        },
+        "grounded": {
+          "bilingual_room_passes": 2,
+          "mounted_pack_assertions": 75,
+          "commands": {
+            "passed": 16,
+            "wrongActions": 0,
+            "halted": 8
+          },
+          "decoder_review": false,
+          "old_click_blocked": 2,
+          "running_cancelled": 2,
+          "confirmed": 2
+        },
+        "scene": {
+          "bilingual_room_passes": 2,
+          "mounted_pack_assertions": 77,
+          "commands": {
+            "passed": 16,
+            "wrongActions": 0,
+            "halted": 8
+          },
+          "decoder_review": false,
+          "old_click_blocked": 2,
+          "running_cancelled": 2,
+          "confirmed": 2
+        }
+      },
+      "resources": 180,
+      "rain_shelter": {
+        "blocked_sound": 31,
+        "checks": 363,
+        "effects": 1,
+        "failures": 0,
+        "interruptions": [
+          "lost",
+          "lost",
+          "replaced",
+          "permission",
+          "expired",
+          "cancelled",
+          "reset"
+        ],
+        "sight": 73
+      },
+      "loopback": {
+        "checks": 15,
+        "failures": 0
+      },
+      "mounted_pack_assertions": 847
+    },
+    "Review": {
+      "zip": "GameCueAI-Windows-Review-0.8.0.zip",
+      "bytes": 552344990,
+      "sha256": "37be61050e02d0d4cc16489c3f3118bc85b79be8aaa416e8f7ff3def2ae5a766",
+      "tier": "generate",
+      "threads": 4,
+      "files": 36,
+      "embedded_pack_bytes": 519267960,
+      "manifest": {
+        "version": 1,
+        "runtime": "llama.cpp",
+        "storage": "packed",
+        "threads": 4,
+        "intent": {
+          "file": "intent.gguf",
+          "sha256": "5a88d266870fbd27c6f329df60de80e2d4cf3bbd5e6f080bd5c1b2e5abb12039",
+          "bytes": 26472640
+        },
+        "generate": {
+          "file": "generate.gguf",
+          "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+          "bytes": 491400032
+        }
+      },
+      "cache_tests": [
+        "first",
+        "repeat",
+        "repair"
+      ],
+      "checks": {
+        "standard": {
+          "bilingual_room_passes": 2,
+          "mounted_pack_assertions": 105,
+          "commands": {
+            "passed": 16,
+            "wrongActions": 0,
+            "halted": 8
+          },
+          "decoder_review": true
+        },
+        "experimental": {
+          "bilingual_room_passes": 2,
+          "mounted_pack_assertions": 105,
+          "commands": {
+            "passed": 16,
+            "wrongActions": 0,
+            "halted": 8
+          },
+          "decoder_review": true
+        },
+        "scoped": {
+          "bilingual_room_passes": 2,
+          "mounted_pack_assertions": 107,
+          "commands": {
+            "passed": 16,
+            "wrongActions": 0,
+            "halted": 8
+          },
+          "decoder_review": true
+        },
+        "grounded": {
+          "bilingual_room_passes": 2,
+          "mounted_pack_assertions": 75,
+          "commands": {
+            "passed": 16,
+            "wrongActions": 0,
+            "halted": 8
+          },
+          "decoder_review": false,
+          "old_click_blocked": 2,
+          "running_cancelled": 2,
+          "confirmed": 2
+        },
+        "scene": {
+          "bilingual_room_passes": 2,
+          "mounted_pack_assertions": 77,
+          "commands": {
+            "passed": 16,
+            "wrongActions": 0,
+            "halted": 8
+          },
+          "decoder_review": false,
+          "old_click_blocked": 2,
+          "running_cancelled": 2,
+          "confirmed": 2
+        }
+      },
+      "resources": 181,
+      "rain_shelter": {
+        "blocked_sound": 31,
+        "checks": 363,
+        "effects": 1,
+        "failures": 0,
+        "interruptions": [
+          "lost",
+          "lost",
+          "replaced",
+          "permission",
+          "expired",
+          "cancelled",
+          "reset"
+        ],
+        "sight": 73
+      },
+      "loopback": {
+        "checks": 15,
+        "failures": 0
+      },
+      "mounted_pack_assertions": 847
+    },
+    "Review-8T": {
+      "zip": "GameCueAI-Windows-Review-8T-0.8.0.zip",
+      "bytes": 552345207,
+      "sha256": "408dfdd434b4820392e8a29f497321c748bee7e7891cc84fb9708a5b97e15dd3",
+      "tier": "generate",
+      "threads": 8,
+      "files": 36,
+      "embedded_pack_bytes": 519267960,
+      "manifest": {
+        "version": 1,
+        "runtime": "llama.cpp",
+        "storage": "packed",
+        "threads": 8,
+        "intent": {
+          "file": "intent.gguf",
+          "sha256": "5a88d266870fbd27c6f329df60de80e2d4cf3bbd5e6f080bd5c1b2e5abb12039",
+          "bytes": 26472640
+        },
+        "generate": {
+          "file": "generate.gguf",
+          "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+          "bytes": 491400032
+        }
+      },
+      "cache_tests": [
+        "first",
+        "repeat",
+        "repair"
+      ],
+      "checks": {
+        "standard": {
+          "bilingual_room_passes": 2,
+          "mounted_pack_assertions": 105,
+          "commands": {
+            "passed": 16,
+            "wrongActions": 0,
+            "halted": 8
+          },
+          "decoder_review": true
+        },
+        "experimental": {
+          "bilingual_room_passes": 2,
+          "mounted_pack_assertions": 105,
+          "commands": {
+            "passed": 16,
+            "wrongActions": 0,
+            "halted": 8
+          },
+          "decoder_review": true
+        },
+        "scoped": {
+          "bilingual_room_passes": 2,
+          "mounted_pack_assertions": 107,
+          "commands": {
+            "passed": 16,
+            "wrongActions": 0,
+            "halted": 8
+          },
+          "decoder_review": true
+        },
+        "grounded": {
+          "bilingual_room_passes": 2,
+          "mounted_pack_assertions": 75,
+          "commands": {
+            "passed": 16,
+            "wrongActions": 0,
+            "halted": 8
+          },
+          "decoder_review": false,
+          "old_click_blocked": 2,
+          "running_cancelled": 2,
+          "confirmed": 2
+        },
+        "scene": {
+          "bilingual_room_passes": 2,
+          "mounted_pack_assertions": 77,
+          "commands": {
+            "passed": 16,
+            "wrongActions": 0,
+            "halted": 8
+          },
+          "decoder_review": false,
+          "old_click_blocked": 2,
+          "running_cancelled": 2,
+          "confirmed": 2
+        }
+      },
+      "resources": 181,
+      "rain_shelter": {
+        "blocked_sound": 31,
+        "checks": 363,
+        "effects": 1,
+        "failures": 0,
+        "interruptions": [
+          "lost",
+          "lost",
+          "replaced",
+          "permission",
+          "expired",
+          "cancelled",
+          "reset"
+        ],
+        "sight": 73
+      },
+      "loopback": {
+        "checks": 15,
+        "failures": 0
+      },
+      "mounted_pack_assertions": 847
+    }
+  },
+  "shared_compiled_scripts_and_data": 92,
+  "mounted_pack_assertions": 2541
+}

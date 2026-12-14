@@ -49,6 +49,12 @@ python -I -B benchmarks/chimes08/run.py --check --require-no-regressions
 python -I -B -S tools/gamecue_review/qualify.py benchmarks/providers08/prompts.jsonl benchmarks/providers08/answers.jsonl benchmarks/results/2026-12-14-providers08/observations.jsonl --arm cached --baseline direct
 ```
 
+## 核对离线试玩包
+
+[三份试玩包](../benchmarks/results/2026-12-14-windows08/players.json) · [Full 和 Fitted Kit](../benchmarks/results/2026-12-14-windows08/specialists.json)
+
+默认入口核对已记录的结果。如需同时校验五份 Windows 包，把五份原始 ZIP 放在同一目录，执行 `python -I -B -S benchmarks/windows08/check.py --archives path/to/downloads`，把路径换成下载目录。脚本只读取大小和摘要，不会启动游戏。240 次指令检查重复使用了教学题。Full 直接运行外部脚本没有得到结果，内置模式和同版引擎挂载原包的独立检查通过。
+
 ## 从早期记录里的一次漏判看懂分数
 
 F 组在首轮记录后已用于开发。以下案例对应当时的程序版本。

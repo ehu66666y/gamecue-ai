@@ -75,7 +75,7 @@ class EdgeStudy(unittest.TestCase):
                       "context08/check.py --check", "launch08/run.py --check",
                       "absence08/check.py --check", "chimes08/run.py --check",
                       "providers08/check.py --check", "providers08/chart.py --check",
-                      "order08/check.py --check", "digest08/render.py --check"):
+                      "order08/check.py --check", "windows08/check.py", "digest08/render.py --check"):
             self.assertIn(check, result.stdout)
         self.assertEqual(re.findall(r"^regression (\d+) ", result.stdout, re.MULTILINE), ["24", "44", "84", "104"])
         strict = subprocess.run([sys.executable, "-I", "-B", "benchmarks/chimes08/run.py", "--check",

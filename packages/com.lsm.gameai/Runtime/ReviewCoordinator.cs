@@ -26,11 +26,12 @@ namespace LSM.GameAI
         readonly CancellationTokenSource revoked = new CancellationTokenSource();
         readonly Stopwatch age = Stopwatch.StartNew();
         int sent;
+        volatile bool timedOut;
         ReviewReply consensus;
         internal bool Agreed(ReviewReply reply) => reply != null && ReferenceEquals(reply, consensus);
         public ReviewRequest Request { get; }
         public CancellationToken Cancellation { get; }
-        internal bool Expired => age.ElapsedMilliseconds >= Request.DeadlineMs;
+        internal bool Expired => timedOut || age.ElapsedMilliseconds >= Request.DeadlineMs;
         internal ReviewJob(ReviewRequest request)
         {
             Request = request;
@@ -88,11 +89,18 @@ namespace LSM.GameAI
                 var timeout = Task.Delay(remaining, token);
                 var send = Task.Run(Send);
                 var first = await Task.WhenAny(send, timeout).ConfigureAwait(false);
+                // A timer and Stopwatch can cross a millisecond boundary in either order.
+                // A provider can also time out sooner. Publish that terminal state before
+                // invoking cancellation callbacks or returning control to a paused host.
+                var reply = first == send ? await send.ConfigureAwait(false) : null;
+                if (reply == null || (reply.Id == Request.Id && reply.Revision == Request.Revision &&
+                    reply.Source == "local" && reply.Decision == "abstain" && reply.ChoiceId == null &&
+                    reply.Reason == "timeout")) timedOut = true;
                 try { budget.Cancel(); }
                 catch (AggregateException) { }
                 if (Cancellation.IsCancellationRequested) return Request.Abstain("cancelled");
-                if (first != send || Expired) return Request.Abstain("timeout");
-                return await send.ConfigureAwait(false);
+                if (Expired) return Request.Abstain("timeout");
+                return reply;
             }
         }
     }

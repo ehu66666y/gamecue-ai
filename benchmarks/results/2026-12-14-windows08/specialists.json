@@ -1,0 +1,247 @@
+{
+  "archives": {
+    "Fitted-Kit": {
+      "bytes": 63057991,
+      "file": "GameCueAI-Windows-Fitted-Kit-0.8.0.zip",
+      "files": 228,
+      "sha256": "7353ddd7b32cd85f4f1d2d6e84568f2dac070539c209ac47d9570f1963109b14"
+    },
+    "Full": {
+      "bytes": 101301773,
+      "file": "GameCueAI-Windows-Full-0.8.0.zip",
+      "files": 38,
+      "sha256": "648fe7964414e8588fb872890d5bc63cc63bd88345ac22a43ff3e1b90a28e0a3"
+    }
+  },
+  "commit": "ac481929aa51c57da97e2b4579115b8f5d550718",
+  "intent_reference": {
+    "added": [
+      "gamecue/peer1.gguf",
+      "gamecue/profile.json"
+    ],
+    "archive_sha256": "8801f3a966dfd3190bf0faa9aec3bb114b9d2ee687e3dfced97b0f9760c4df23",
+    "commit": "ac481929aa51c57da97e2b4579115b8f5d550718",
+    "matched_runtime_count": 92
+  },
+  "legacy_07": "677a99f05d62a49201ca1192dd5529344332fae3b8e9c86caf392700fe6d6e6b",
+  "licenses": {
+    "AUTHORS.md": "5644faaaf6cdc1f0b81fe03f0d5151e239c2306b42906a583d6d212f17979fe3",
+    "Godot-COPYRIGHT.txt": "6acd88cfabbcdca0e435cb90b2f90145e06bdd84231b63a420a9ee3585f1a07a",
+    "Godot-LICENSE.txt": "b0435e3b3e4e55238f05f4b306f30524a1b2e20147810d436eaa554fa6855c80",
+    "LICENSE": "e25e303e4d90fc15167dd38d826d0e523e690db0fd935eecd084b26e95787f1b",
+    "Models/BGE-LICENSE.txt": "587a673933425dbc36ec61268d3b954051b2d3ef3c9b322ede357976055ffdd5",
+    "Models/Models.txt": "2e04010ece9a8de16632347ad42a355ffa84f22e1583a16f9a7d8df6f3ce2bb6",
+    "Models/sources.json": "2ebc1c19180e951a2a8231388473e6a25f9ffe2d9259a37286e1ff374fcb4788",
+    "NOTICE": "9545523d8a3e6bdc0a171afafae1a6a2d13885546b5714308d62e8bbc0d06d68",
+    "OpenMP.txt": "fdad1758a9e1f9d5a81e18879b3406772115edc92c24bfa36b70c654f325e8e4",
+    "THIRD-PARTY.md": "484a7fd88796395a6882b0fd96edf3a686c4c148b435dbbfa1f0c1d48fbacbe9",
+    "ggml-LICENSE.txt": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d",
+    "llama.cpp-LICENSE.txt": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d",
+    "model-manifest.json": "fae3b8a8bd0b855ab46c7d56d4265a850a70a60ea4e3af63ea2d52b4302b7b88"
+  },
+  "mode_checks": {
+    "experimental": {
+      "languages": 2,
+      "model": [
+        [
+          true,
+          "clarify",
+          13687
+        ],
+        [
+          true,
+          "clarify",
+          11621
+        ]
+      ],
+      "ok": true
+    },
+    "grounded": {
+      "confirmed": 2,
+      "languages": 2,
+      "ok": true,
+      "old_click_blocked": 2,
+      "running_cancelled": 2,
+      "tier": "intent"
+    },
+    "scene": {
+      "confirmed": 2,
+      "languages": 2,
+      "ok": true,
+      "old_click_blocked": 2,
+      "running_cancelled": 2,
+      "tier": "intent"
+    },
+    "scoped": {
+      "languages": 2,
+      "model": [
+        [
+          true,
+          "clarify",
+          13275
+        ],
+        [
+          true,
+          "clarify",
+          11419
+        ]
+      ],
+      "ok": true
+    },
+    "specialists": {
+      "checks": [
+        [
+          "fare",
+          "wait",
+          "pier",
+          [
+            "pier",
+            "wait"
+          ]
+        ],
+        [
+          "fare",
+          "wait",
+          "pier",
+          [
+            "pier",
+            "pier"
+          ]
+        ]
+      ],
+      "ok": true,
+      "status": {
+        "files": {
+          "intent": "extracted",
+          "profile": "ready"
+        },
+        "state": "ready",
+        "tier": "intent"
+      }
+    },
+    "standard": {
+      "languages": 2,
+      "model": [
+        [
+          true,
+          "clarify",
+          13306
+        ],
+        [
+          true,
+          "clarify",
+          11011
+        ]
+      ],
+      "ok": true
+    }
+  },
+  "mounted_pack": {
+    "compiled_scenes": 5,
+    "inventory_sha256": "cc0d2bcb20c06d256a9fa8efb0662e3392330a4dae19d86d4858241cf8c84a27",
+    "resources": 182,
+    "runtime_hashes": 92,
+    "runtime_sha256": "46c87965ac8427207159bf3cd77fababf04efcc29dc8281b31bbd69979419de4",
+    "version": "0.8.0"
+  },
+  "original_06": "44c7780b82b6a783ec7725ad15b20f2fe316a0caec9bb88adc6b7f8d8b5b5c26",
+  "payload": {
+    "bundle.json": "fae3b8a8bd0b855ab46c7d56d4265a850a70a60ea4e3af63ea2d52b4302b7b88",
+    "intent.gguf": "a4caa9d1fc30879f34c10fbb6ea5b573cf92e41f8e3efdaaf64d400d58b5c7b6",
+    "peer1.gguf": "b6a17ea36a2961f946861c805c5e94e2726ca3eb943868d79ee3f9cb75eef14a",
+    "profile.json": "3b261f0d0d95a1d1a1af67204a261633f7941593c1507ab285ff82903848fec2"
+  },
+  "profile_timings": {
+    "ferry.ask/en": {
+      "released": [
+        1396,
+        2665
+      ],
+      "training": [
+        1118,
+        2562
+      ]
+    },
+    "ferry.ask/zh-CN": {
+      "released": [
+        1396,
+        2665
+      ],
+      "training": [
+        1118,
+        2562
+      ]
+    },
+    "ferry.guide/en": {
+      "released": [
+        1396,
+        2665
+      ],
+      "training": [
+        1118,
+        2562
+      ]
+    },
+    "ferry.guide/zh-CN": {
+      "released": [
+        1396,
+        2665
+      ],
+      "training": [
+        1118,
+        2562
+      ]
+    }
+  },
+  "quickstart": [
+    "PASS quickstart false",
+    "PASS quickstart true"
+  ],
+  "rain_shelter": {
+    "kit": {
+      "blocked_sound": 31,
+      "checks": 363,
+      "effects": 1,
+      "failures": 0,
+      "interruptions": [
+        "lost",
+        "lost",
+        "replaced",
+        "permission",
+        "expired",
+        "cancelled",
+        "reset"
+      ],
+      "sight": 73
+    },
+    "packed": {
+      "blocked_sound": 31,
+      "checks": 363,
+      "effects": 1,
+      "failures": 0,
+      "interruptions": [
+        "lost",
+        "lost",
+        "replaced",
+        "permission",
+        "expired",
+        "cancelled",
+        "reset"
+      ],
+      "sight": 73
+    }
+  },
+  "rain_shelter_host": {
+    "direct_external_script": "no test output",
+    "engine": "4.8.stable.official.6b1d9928d",
+    "full": "--main-pack GameCueAI.exe",
+    "libraries": 22
+  },
+  "required_local_inputs": 35,
+  "reviewed_credits": {
+    "after": "5644faaaf6cdc1f0b81fe03f0d5151e239c2306b42906a583d6d212f17979fe3",
+    "before": "e0e60bb6ffc1f0ebf0b470ceae828c02614f26f826f2d7f33e9ea2d082c3daf1"
+  },
+  "template_sha256": "582330ed96d4981bc408e6db5cf2c46033c5e46c43254f229a6ab1ee1711f9eb",
+  "training": "fe58602711187e38f2d12f6be53a5fb46b6782bfec091e7e0eda5cfcad35157a"
+}

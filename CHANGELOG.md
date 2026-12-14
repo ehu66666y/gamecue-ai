@@ -7,7 +7,8 @@
 - Try [Rain Shelter in Godot](docs/LOOKOUT.md), [Unity Studio](docs/UNITY_RAIN_SHELTER.md) or the [offline playground](docs/PLAYGROUND.md). These are deliberately simple teaching scenes. Hand your own host a partial view, let a cue expire, replace the object and check the effect count.
 - [Perception](docs/PERCEPTION.md) separates current sight, anonymous cues and fading memory. Optional catalog preparation saves repeated work for stable public data. A [scene reference](docs/SCENE-REFERENCE.md) can contribute a bounded vote without reading the whole world.
 - [Coordinate](docs/COORDINATION.md) independent evidence and optional review. The separate, disabled-by-default broker supports local GGUF, private endpoints and hosted APIs. The [Skill](skills/gamecue-review/SKILL.md) and [qualification tools](docs/REVIEW-QUALIFY.md) cover source identity, consent, cost, target order and harmful corrections. A model never confirms a proposal.
-- [WorldCheck](docs/WORLDCHECK.md) distinguishes an incorrect prediction from a world change. [Worker deadlines](docs/TIMEOUTS.md) expose busy and late work. The new [Edge Study](docs/EDGE-PACK.md) includes raw measurements and 18 offline checks. The previous benchmark download remains separate.
+- A C# review timeout now permanently closes the job, even if the simulation is paused or the transport expires before the host stopwatch.
+- [WorldCheck](docs/WORLDCHECK.md) distinguishes an incorrect prediction from a world change. [Worker deadlines](docs/TIMEOUTS.md) expose busy and late work. The new [Edge Study](docs/EDGE-PACK.md) includes raw measurements and 19 offline checks. The previous benchmark download remains separate.
 - [Fresh synthetic commands](docs/TESTING.md#edge) scored 218/256 versus 221/256 for 0.7 on the same panel. Withdrawals improved from 30 to 32 of 32. Unwanted previews fell from six to three, but correct requested actions fell from 130 to 124 of 144. The 95% goal was missed. Heavy dynamic batches still exceeded a frame. See the [verification record](docs/VERIFICATION.md#evidence-08) before enabling a new path.
 
 ### 角色此刻究竟看得见什么？
@@ -15,7 +16,8 @@
 - [Godot](docs/LOOKOUT.zh-CN.md)、[Unity Studio](docs/UNITY_RAIN_SHELTER.zh-CN.md) 和[离线网页](docs/PLAYGROUND.md)都能体验雨亭。所有游戏示例都为教学而简化。换到自己的项目后，试试限制视野、让消息过期、替换同名物体，再核对实际写入次数。
 - [感知接口](docs/PERCEPTION.zh-CN.md)区分当前目视、匿名线索和逐渐失效的记忆。可选登记表减少对稳定描述的重复处理。[场景指代](docs/SCENE-REFERENCE.zh-CN.md)只用公开属性和空间关系提供一票。
 - [协调器](docs/COORDINATION.zh-CN.md)整合独立证据，按需请求复核。独立服务默认关闭，支持本机 GGUF、局域网和兼容的托管 API。[复核 Skill](skills/gamecue-review/SKILL.md) 和[评测工具](docs/REVIEW-QUALIFY.zh-CN.md)覆盖来源、授权、费用、候选位置和有害纠错。模型不能代为确认。
-- [WorldCheck](docs/WORLDCHECK.zh-CN.md)把建议有误和实际动错分开统计。[后台超时](docs/TIMEOUTS.zh-CN.md)能区分繁忙和迟到。[专项实验包](docs/EDGE-PACK.zh-CN.md)包含原始记录和 18 项离线复算，往期基准包独立保留。
+- 修复 C# 复核超时后仍可能接受迟到建议的问题。模拟暂停或传输先超时时，同一请求也不能重新生效。
+- [WorldCheck](docs/WORLDCHECK.zh-CN.md)把建议有误和实际动错分开统计。[后台超时](docs/TIMEOUTS.zh-CN.md)能区分繁忙和迟到。[专项实验包](docs/EDGE-PACK.zh-CN.md)包含原始记录和 19 项离线复算，往期基准包独立保留。
 - [新一批模拟表达](docs/TESTING.zh-CN.md#edge)中，本版答对 218/256，同题 0.7 答对 221/256。撤销从 30/32 升至 32/32，多余预览从 6 次降至 3 次。正确响应的动作请求从 130/144 降至 124/144，未达 95% 目标。高密度动态数据仍会超出帧预算。接入前请查[验收记录](docs/VERIFICATION.md#evidence-08)。
 
 ## [0.7.0](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.7.0) · 2026-12-14

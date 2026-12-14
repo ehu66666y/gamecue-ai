@@ -14,7 +14,7 @@
 
 | Check / 检查 | Observed / 实测 | Scope / 范围 |
 |---|---|---|
-| .NET 10 and C# 8 | 52/52 SDK groups, 181 coordinator and 82 perception checks. Unity 2022.3 managed compiler and bundled Mono also ran the shared tests. | [Commands](COMMANDS.md) · [协同](COORDINATION.zh-CN.md) · [感知](PERCEPTION.zh-CN.md) |
+| .NET 10 and C# 8 | 52/52 SDK groups, 185 coordinator and 82 perception checks. Unity 2022.3 managed compiler and bundled Mono also ran the shared tests. | [Commands](COMMANDS.md) · [协同](COORDINATION.zh-CN.md) · [感知](PERCEPTION.zh-CN.md) |
 | Godot 4.8 | 363 Rain Shelter checks, 192 coordination and 86 catalog checks. Fresh plugin activation, standalone scenes, bridge and both Cuepack actors passed. | [遮挡、权限、中断](LOOKOUT.zh-CN.md) · [Managed example](UNITY_RAIN_SHELTER.md) · Mono 模拟宿主另有 63 项雨亭检查。 |
 | Host references and command guards | Godot and .NET agreed on seven fields across 764 cases. A separate command check ran 275 base, 192 strict, 344 discourse cases and 5,180 controls. | [Reference tests](../tests/scene_reference/run.py) · [指令测试](../tests/command_language.py) · Controlled regressions, not independent player data. |
 | [WorldCheck](WORLDCHECK.md) | .NET, Godot and Unity Mono each reproduced ten cases and detected both injected withdrawal errors. | [用自己的状态变更复测](WORLDCHECK.zh-CN.md) · Simulated host, no hardware. |
@@ -23,7 +23,16 @@
 | [Qualification](REVIEW-QUALIFY.md) | 15 scoring and eight recording tests. Ran the two-row example twice against a local GGUF broker. The scorer rejected the small sample as designed. | [换位实测流程](REVIEW-QUALIFY.zh-CN.md) · Only an explicitly enabled recorder can contact a loopback broker. |
 | [Unity Windows overlay](NATIVE-REUSE.md) | Rebuilt with current notices, rechecked the pinned 0.7.0 runtime hashes and ran the Mono native suite twice, 23 checks per pass. Seven kit tests passed. | [复用边界](NATIVE-REUSE.zh-CN.md) · Queued and active cancellation can emit backend abort diagnostics. Recovery and stale-client checks passed. No Editor Play or IL2CPP result. |
 | [Offline playground](PLAYGROUND.md) | All five scenes in both languages ran in local Edge with zero external requests or browser errors. Bell samples and state transitions were checked. | 本地浏览器交互和音频样本检查，未测物理扬声器。No native inference in this teaching ZIP. |
-| [Evidence archive](EDGE-PACK.md) | Six packaging tests, 527 files, 18 offline recounts. Identical builds used fixed ordering, permissions and timestamps. | [逐项追溯](EDGE-PACK.zh-CN.md) · Checksums and recomputation do not imply a passing model. |
+| [Evidence archive](EDGE-PACK.md) | Six packaging tests, 533 files, 19 offline recounts. Identical builds used fixed ordering, permissions and timestamps. | [逐项追溯](EDGE-PACK.zh-CN.md) · Checksums and recomputation do not imply a passing model. |
+
+### Windows teaching builds / Windows 教学包
+
+[Check the three players](../benchmarks/results/2026-12-14-windows08/players.json) · [Full and Fitted Kit](../benchmarks/results/2026-12-14-windows08/specialists.json) · [Verify downloaded bytes](../benchmarks/windows08/check.py)
+
+- Intent, Review and Review-8T each passed 847 checks in clean Windows x64 extractions. Across five modes and three builds the same scripted command checks ran 240 times with zero wrong actions. These repetitions test packaging, not accuracy on unfamiliar requests. Full passed its six built-in modes. Running an extra external script directly on Full produced no result in 150 seconds. We kept that failure and loaded the same executable with Godot 4.8 `--main-pack` and its 22 bundled libraries. That probe and the Fitted Kit each passed the 363 shelter checks.
+- 三个试玩包逐个解压后各通过 847 项检查。合计 240 次指令检查是重复验收，不能算 240 条新口令。Full 内置六种模式直接运行通过。直接给 Full 传入额外脚本时，150 秒内没有返回测试结果。改用同版引擎加载原始 EXE 与 22 个随包库，雨亭检查通过 363 项。Fitted Kit 也通过同样的检查。这些是无窗口测试。
+- The five Godot Windows ZIPs use inputs from [ac48192](https://github.com/ehu66666y/gamecue-ai/commit/ac481929aa51c57da97e2b4579115b8f5d550718). The release subsequently fixed a C# review deadline race seen in [Linux CI](https://github.com/ehu66666y/gamecue-ai/actions/runs/49367801934). The original adapter and coordinator bytes stay with the earlier measurements. A transport timeout now closes the job even when the host stopwatch has not yet reached the same millisecond. Sixty fresh processes passed the expanded coordinator tests.
+- 五份 Godot Windows 包的输入保留原构建提交。之后修复的 C# 复核超时问题不影响它们。等待已超时，即使宿主秒表暂未跨过同一毫秒，也不能接受后续预览。早期实验保留当时的源码快照，60 个独立进程通过新增回归。
 
 **Limits.** G had 218/256 exact decisions, 124/144 correct requested previews and 32/32 withdrawals. Both hosts made three unwanted proposals. The strict missing-target condition still substituted one object in 112 cases. In a separate set, T, 82 of 120 requested targets were missed. The [reviewer diagnostic](../benchmarks/providers08/README.md) and [order replay](../benchmarks/order08/README.md) did not justify turning review on by default.
 

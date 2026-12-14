@@ -223,6 +223,18 @@ static class CoordinationTests
         var latest = k.Ask("scan amber", r.See());
         stub.Reply.SetResult(Pick(run));
         Check(k.Finish(run, Pick(run), r.See()) == null && latest == k.Current && latest.CanConfirm, "late answer");
+        // A transport can exhaust its own budget before the host stopwatch ticks.
+        // Return a real timeout immediately, then try to substitute a valid-looking
+        // result for the same job while the simulation clock is still paused.
+        var preempted = r.Start(10000);
+        var early = new Stub();
+        early.Reply.SetResult(new ReviewReply(preempted.Request.Id, preempted.Request.Revision,
+            "abstain", null, "local", "timeout"));
+        var ended = await preempted.QueryAsync(early);
+        Check(ended.Reason == "timeout", "transport deadline observed");
+        var replacement = k.Finish(preempted, Pick(preempted), r.See());
+        Check(replacement.Reason == "timeout" && !replacement.CanConfirm && !k.AwaitingReview,
+            "transport deadline cannot reopen before wall deadline");
         var hung = r.Start(40);
         var sw = Stopwatch.StartNew();
         var late = await hung.QueryAsync(new Stub());

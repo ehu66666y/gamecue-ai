@@ -22,7 +22,7 @@
 
 **仓库里的小游戏都是刻意简化的教学示例。** 在雨亭里，你和小梅只隔着一张竹帘。正式项目可能同时有几百名观察者，物体重名，信号断续，玩家突然改口，几秒前的建议刚好在此刻返回。示例方便拆开理解接口。能否交给实际角色使用，取决于下面这些问题能否分别通过验收。
 
-下载[专项实验包](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.8.0/GameCueAI-Edge-Study-0.8.0.zip)，核对发行页摘要后完整解压。在根目录用 Python 3.11 或更高版本执行 `python -I -B -S verify.py`，可离线完成 18 项核对。按[读数指南](EDGE-PACK.zh-CN.md)能定位到每一道题。常规 Benchmarks 包保留往期实验。在源码根目录执行 `python -B scripts/package_edge.py --out .artifacts/edge --check` 可自己生成并校验本期专项包。
+下载[专项实验包](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.8.0/GameCueAI-Edge-Study-0.8.0.zip)，核对发行页摘要后完整解压。在根目录用 Python 3.11 或更高版本执行 `python -I -B -S verify.py`，可离线完成 19 项核对，包括[五份 Windows 包的验收记录](EDGE-PACK.zh-CN.md)。按[读数指南](EDGE-PACK.zh-CN.md)能定位到每一道题。常规 Benchmarks 包保留往期实验。在源码根目录执行 `python -B scripts/package_edge.py --out .artifacts/edge --check` 可自己生成并校验本期专项包。
 
 ### 换一款游戏，还听得懂吗？
 

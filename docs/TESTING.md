@@ -22,7 +22,7 @@ A companion can pick the right umbrella, fail to notice a cancellation and still
 
 **The games in this repository deliberately teach one interaction at a time.** In Rain Shelter you and Mei see different things. A real project may have hundreds of observers, temporary occlusion, old replies, unrelated conversations and repeated labels. A tutorial can explain the API. Evaluate these risks separately before changing what an actor can do.
 
-Download [Edge Study](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.8.0/GameCueAI-Edge-Study-0.8.0.zip), check the release digest, extract the whole ZIP and run `python -I -B -S verify.py` at its root with Python 3.11+. The [guide](EDGE-PACK.md) walks through the raw entries. All 18 checks work offline. The regular Benchmarks ZIP carries historical studies. To build Edge Study from a checkout run `python -B scripts/package_edge.py --out .artifacts/edge --check`.
+Download [Edge Study](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.8.0/GameCueAI-Edge-Study-0.8.0.zip), check the release digest, extract the whole ZIP and run `python -I -B -S verify.py` at its root with Python 3.11+. The [guide](EDGE-PACK.md) walks through the raw entries. All 19 checks work offline, including a [separate verification of the five Windows archives](EDGE-PACK.md). The regular Benchmarks ZIP carries historical studies. To build Edge Study from a checkout run `python -B scripts/package_edge.py --out .artifacts/edge --check`.
 
 ### Do new words survive a change of game?
 

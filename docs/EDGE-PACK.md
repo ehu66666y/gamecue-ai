@@ -93,6 +93,12 @@ Try the [offline scorer](../tools/gamecue_review/qualify.py). Run from the extra
 python -I -B -S tools/gamecue_review/qualify.py benchmarks/providers08/prompts.jsonl benchmarks/providers08/answers.jsonl benchmarks/results/2026-12-14-providers08/observations.jsonl --arm cached --baseline direct
 ```
 
+## Verify the offline players
+
+[Three editions](../benchmarks/results/2026-12-14-windows08/players.json) · [Full and Fitted Kit](../benchmarks/results/2026-12-14-windows08/specialists.json)
+
+The offline entry point recounts the recorded checks. To compare all five downloaded Windows archives as well, put their original ZIPs in one directory and run `python -I -B -S benchmarks/windows08/check.py --archives path/to/downloads`. It reads sizes and hashes without running the games. The 240 command checks repeat the same teaching cases. Full's direct external script did not report. Its built-in modes and an independent mounted check with the same engine passed.
+
 ## Trace a missed cancellation in an earlier recording
 
 F was used for development after its first recording. The example below
