@@ -1,0 +1,23 @@
+{
+  "counts": {
+    "cases": 256,
+    "distinct": 256,
+    "items": 24,
+    "offers": 128,
+    "routes": {
+      "cancel": 32,
+      "clarify": 24,
+      "none": 56,
+      "preview": 144
+    },
+    "verbs": 16,
+    "worlds": 4
+  },
+  "sha256": {
+    "README.md": "9d2ae56786ee259e0a37de9ba8a9d91f503409df44bc08d214007fe50229a2ac",
+    "build.py": "24e5bc895f8f667cd5d3d5e7f83dcc7dbd1aeb7f17470c7ecfbf713b37beacc4",
+    "cases.json": "98e0faaa90988a36551824a7891a1cb0ebd13a4cdcd926c1ab50b9537a8a0ad3",
+    "worlds.json": "200bf2a93de75e029f335bf5d6d248182cefdfbeb796aa74e7dd606bd006098d"
+  },
+  "version": "0.8"
+}
