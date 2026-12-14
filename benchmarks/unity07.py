@@ -127,7 +127,10 @@ def observations(raw, name, count):
             ("processWallUs", "setupUs", "rulesUs", "firstGreetingUs")), "Invalid run: " + name)
     for i, r in enumerate(rows, 1):
         require(len(r) == len(COLUMNS) and duration(r[1]) and all(type(r[j]) is bool for j in (3, 4, 5, 9, 11))
-                and all(isinstance(r[j], str) for j in (0, 2, 6, 7, 8, 10)) and bool(r[6])
+                and all(isinstance(r[j], str) for j in (0, 2, 6, 7, 8, 10))
+                # SideDialogue can return the empty source for an unhandled, unvoiced aside.
+                # Preserve the raw observation, including hasReply=false. It has no named fact.
+                and (r[6] or (r[0] == "unknown" and r[2] == "aside" and not r[10] and not r[11]))
                 and label(r[2], r[7], r[8], r[10]) == r[0] and (r[0] in PREVIEWS) == r[9]
                 and (not r[10] or r[2] == "aside" and r[11]) and not r[3],
                 f"Invalid offline observation {name} #{i}")
