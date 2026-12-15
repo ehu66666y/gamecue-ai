@@ -1,0 +1,68 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Security.Cryptography;
+using System.Text.Json;
+using LSM.GameAI;
+
+static class MotionProbe
+{
+    static void Check(bool condition, string why)
+    {
+        if (!condition) throw new InvalidDataException(why);
+    }
+
+    static string Digest(byte[] bytes) => Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
+
+    public static void Main()
+    {
+        byte[] embedded = Convert.FromBase64String(GestureWeights.Data);
+        byte[] data = File.Exists("custom.bytes") ? File.ReadAllBytes("custom.bytes") : null;
+        string sha256 = Digest(data ?? embedded), embeddedSha256 = Digest(embedded);
+        // Hash little-endian float32 values in input/clock order for a reproducible comparison.
+        using var samples = new MemoryStream();
+        using var writer = new BinaryWriter(samples);
+        using var baseline = new MemoryStream();
+        using var reference = new BinaryWriter(baseline);
+        var peaks = new HashSet<int>();
+        int frames = 0, changedSamples = 0;
+        for (int i=0; i<32; ++i)
+        {
+            var actor = new GesturePlayer(1, data, 37*i);
+            var original = new GesturePlayer(1, null, 37*i);
+            Check(actor.IsReady && original.IsReady, "bad model");
+            float Level(int bit) => ((i >> bit) & 1) == 0 ? 0f : 1f;
+            bool Begin(GesturePlayer p) => p.TryStart(1, 1, 0, Level(0), Level(1), Level(2), Level(3), Level(4));
+            Check(Begin(actor) && Begin(original), "start");
+            float top = 0f;
+            for (int clock=0; clock<=1400; clock+=8)
+            {
+                float value = actor.Sample(1, clock);
+                float prior = original.Sample(1, clock);
+                writer.Write(value);
+                reference.Write(prior);
+                if (value != prior) ++changedSamples;
+                Check(value >= 0f && value <= 1f, "curve bounds");
+                top = Math.Max(top, value);
+                ++frames;
+            }
+            Check(!actor.Active && top > 0f && actor.Sample(1, 1400)==0f, "finish");
+            peaks.Add((int)Math.Round(top*1000));
+            Check(!actor.TryStart(1, 1, 1400, 0,0,0,0,0), "old sequence");
+            Check(actor.TryStart(1, 2, 1400, .5f,.5f,.5f,.5f,.5f, 3), "repeat");
+            Check(actor.Release(1, 1430) && actor.Sample(1, 1520)==0f && !actor.Active, "fade");
+            Check(actor.TryStart(1, 3, 1520, 1,1,1,1,1) && actor.Reset(2), "reset");
+            Check(!actor.Active && !actor.TryStart(1, 4, 1530, 1,1,1,1,1), "retired revision");
+        }
+        Check(sha256 != embeddedSha256 || changedSamples == 0, "non-repeatable baseline");
+        byte[] corrupt = data ?? embedded;
+        corrupt[9] ^= 1;
+        Check(!new GesturePlayer(1,corrupt).IsReady, "corrupt profile accepted");
+        Console.WriteLine(JsonSerializer.Serialize(new {
+            passed=true, combinations=32, samples=frames, distinctSampledPeaks=peaks.Count,
+            sha256, embeddedSha256, sameAsEmbedded=sha256==embeddedSha256, changedSamples,
+            curveSha256=Digest(samples.ToArray()), embeddedCurveSha256=Digest(baseline.ToArray()),
+            interrupted=32, invalidation=32, rejectedCorruption=true
+        }));
+    }
+}

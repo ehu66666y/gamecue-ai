@@ -1,0 +1,402 @@
+{
+  "version": 1,
+  "inputs": {
+    "worker_sha256": "5762f14f6b56dea77043cc6dc40983cd87a1bbf78a5993b0fec6aae5b9096ef2",
+    "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "llama_cpu_zip_sha256": "5d91f747a77f5418ba825ec7f6b7a51c31fdbada720a51ad6ba3c3982525fbef",
+    "threads": 4
+  },
+  "fixtures_sha256": "427ab6b653737005ed3203f65d486250d04f51dfd4babcfdc66aa0518ace9bb3",
+  "hosts": {
+    "godot": {
+      "checks": 149,
+      "metrics": {
+        "close_loading_us": 10826,
+        "start_us": 37,
+        "load_us": 446483,
+        "cancel_us": 4,
+        "cancel_ready_us": 9898,
+        "close_running_us": 10798,
+        "peak_poll_us": 12,
+        "peak_submit_us": 47,
+        "first_ms": 268,
+        "warm_median_ms": 124.0
+      },
+      "no_surviving_child": true,
+      "held": 8,
+      "held_misses": [
+        "held_crossing"
+      ],
+      "history_changed": [
+        "dev_explain",
+        "dev_clue"
+      ],
+      "cases": {
+        "dev_explain": {
+          "choice": 1,
+          "elapsed_ms": 268,
+          "submit_us": 44,
+          "prompt_sha256": "e0a08a51493fc69de7994709d77b3f8d1fc34955a1bdf3d04c7550eae7794e7e"
+        },
+        "dev_welcome": {
+          "choice": 0,
+          "elapsed_ms": 122,
+          "submit_us": 35,
+          "prompt_sha256": "07290cd73266a858863b738a839945ae03acf453143e83af5686410e4c01dba6"
+        },
+        "dev_clue": {
+          "choice": 1,
+          "elapsed_ms": 117,
+          "submit_us": 25,
+          "prompt_sha256": "bc949967d4560b679252d1924b30acb2532ad495d15b19f691b6b70bb583f47a"
+        },
+        "dev_listen": {
+          "choice": 0,
+          "elapsed_ms": 120,
+          "submit_us": 25,
+          "prompt_sha256": "af6d7c5ffa984629000b169b5932ca101b1210aec06f3f06ea2caf90032f0080"
+        },
+        "dev_comfort": {
+          "choice": 0,
+          "elapsed_ms": 116,
+          "submit_us": 23,
+          "prompt_sha256": "794e7eaf3b84574269842ff264f4cfda825a81587c7c31070fe6eed2a1b895ad"
+        },
+        "dev_reflect": {
+          "choice": 0,
+          "elapsed_ms": 115,
+          "submit_us": 25,
+          "prompt_sha256": "58507e1b1154db2435b441787953e26809f4410f7c63f1c356339ed3d25a8ef7"
+        },
+        "dev_explain_after": {
+          "choice": 0,
+          "elapsed_ms": 163,
+          "submit_us": 27,
+          "prompt_sha256": "a70b579e08462716b03d00f6651d1b550e632a517a7c7194ef572e6e90892635"
+        },
+        "dev_clue_after": {
+          "choice": 0,
+          "elapsed_ms": 159,
+          "submit_us": 26,
+          "prompt_sha256": "97a8e760af76e5a839731f7bdd780417a7929ecf5756245f647833d56e908ecc"
+        },
+        "held_curtain": {
+          "choice": 1,
+          "elapsed_ms": 124,
+          "submit_us": 25,
+          "prompt_sha256": "64b7bbfed4f39147f42a93f01425b83f8e11a759aeeb37d8fdcdf68701cfb211"
+        },
+        "held_archive": {
+          "choice": 0,
+          "elapsed_ms": 137,
+          "submit_us": 25,
+          "prompt_sha256": "de958a2655756e3be686588c3b09893681c4f83288422f78fd983937c6dae082"
+        },
+        "held_kitchen": {
+          "choice": 1,
+          "elapsed_ms": 121,
+          "submit_us": 26,
+          "prompt_sha256": "178f291a6466cd377ed178ccf9741a511a178eeedc14b18c6d70a8dc22a90a08"
+        },
+        "held_platform": {
+          "choice": 0,
+          "elapsed_ms": 126,
+          "submit_us": 47,
+          "prompt_sha256": "8a82dd3d301decddef8a559200e4e82fbc2d7a811a0ce46a42a70332a1875f04"
+        },
+        "held_orbit": {
+          "choice": 1,
+          "elapsed_ms": 121,
+          "submit_us": 25,
+          "prompt_sha256": "5fa9bd9ce9a34314cd254378ada33ff78b969ab492567e51da29a59dece08728"
+        },
+        "held_study": {
+          "choice": 0,
+          "elapsed_ms": 124,
+          "submit_us": 24,
+          "prompt_sha256": "fb95406317a04db413dd40974b4f40382db7c2e5da8aae32cb51d92b19cb240f"
+        },
+        "held_crossing": {
+          "choice": 0,
+          "elapsed_ms": 124,
+          "submit_us": 25,
+          "prompt_sha256": "0128098e7995a5f8f81fa01de56abcdfa1e2c11c9d233411b7ed65e9c5002379"
+        },
+        "held_garden": {
+          "choice": 0,
+          "elapsed_ms": 134,
+          "submit_us": 25,
+          "prompt_sha256": "35718fa60d51e1464f82c91e029296393daca8add5ed6c048a538d6761f51848"
+        },
+        "multi": {
+          "choice": 1,
+          "elapsed_ms": 283,
+          "submit_us": 26,
+          "prompt_sha256": "d7dae2e247e422bb5e8645d4da212d71a4c86a322bf802486586d776ced361c6"
+        }
+      }
+    },
+    "dotnet": {
+      "checks": 152,
+      "metrics": {
+        "close_loading_us": 15950,
+        "start_us": 118,
+        "load_us": 477848,
+        "cancel_us": 1,
+        "cancel_ready_us": 30650,
+        "close_running_us": 15883,
+        "peak_poll_us": 48,
+        "peak_submit_us": 22,
+        "first_ms": 271,
+        "warm_median_ms": 124.5
+      },
+      "no_surviving_child": true,
+      "held": 8,
+      "held_misses": [
+        "held_crossing"
+      ],
+      "history_changed": [
+        "dev_explain",
+        "dev_clue"
+      ],
+      "cases": {
+        "dev_explain": {
+          "choice": 1,
+          "elapsed_ms": 271,
+          "submit_us": 22,
+          "prompt_sha256": "e0a08a51493fc69de7994709d77b3f8d1fc34955a1bdf3d04c7550eae7794e7e"
+        },
+        "dev_welcome": {
+          "choice": 0,
+          "elapsed_ms": 117,
+          "submit_us": 6,
+          "prompt_sha256": "07290cd73266a858863b738a839945ae03acf453143e83af5686410e4c01dba6"
+        },
+        "dev_clue": {
+          "choice": 1,
+          "elapsed_ms": 128,
+          "submit_us": 6,
+          "prompt_sha256": "bc949967d4560b679252d1924b30acb2532ad495d15b19f691b6b70bb583f47a"
+        },
+        "dev_listen": {
+          "choice": 0,
+          "elapsed_ms": 121,
+          "submit_us": 6,
+          "prompt_sha256": "af6d7c5ffa984629000b169b5932ca101b1210aec06f3f06ea2caf90032f0080"
+        },
+        "dev_comfort": {
+          "choice": 0,
+          "elapsed_ms": 116,
+          "submit_us": 6,
+          "prompt_sha256": "794e7eaf3b84574269842ff264f4cfda825a81587c7c31070fe6eed2a1b895ad"
+        },
+        "dev_reflect": {
+          "choice": 0,
+          "elapsed_ms": 117,
+          "submit_us": 6,
+          "prompt_sha256": "58507e1b1154db2435b441787953e26809f4410f7c63f1c356339ed3d25a8ef7"
+        },
+        "dev_explain_after": {
+          "choice": 0,
+          "elapsed_ms": 164,
+          "submit_us": 9,
+          "prompt_sha256": "a70b579e08462716b03d00f6651d1b550e632a517a7c7194ef572e6e90892635"
+        },
+        "dev_clue_after": {
+          "choice": 0,
+          "elapsed_ms": 163,
+          "submit_us": 8,
+          "prompt_sha256": "97a8e760af76e5a839731f7bdd780417a7929ecf5756245f647833d56e908ecc"
+        },
+        "held_curtain": {
+          "choice": 1,
+          "elapsed_ms": 124,
+          "submit_us": 6,
+          "prompt_sha256": "64b7bbfed4f39147f42a93f01425b83f8e11a759aeeb37d8fdcdf68701cfb211"
+        },
+        "held_archive": {
+          "choice": 0,
+          "elapsed_ms": 119,
+          "submit_us": 7,
+          "prompt_sha256": "de958a2655756e3be686588c3b09893681c4f83288422f78fd983937c6dae082"
+        },
+        "held_kitchen": {
+          "choice": 1,
+          "elapsed_ms": 132,
+          "submit_us": 12,
+          "prompt_sha256": "178f291a6466cd377ed178ccf9741a511a178eeedc14b18c6d70a8dc22a90a08"
+        },
+        "held_platform": {
+          "choice": 0,
+          "elapsed_ms": 131,
+          "submit_us": 11,
+          "prompt_sha256": "8a82dd3d301decddef8a559200e4e82fbc2d7a811a0ce46a42a70332a1875f04"
+        },
+        "held_orbit": {
+          "choice": 1,
+          "elapsed_ms": 125,
+          "submit_us": 7,
+          "prompt_sha256": "5fa9bd9ce9a34314cd254378ada33ff78b969ab492567e51da29a59dece08728"
+        },
+        "held_study": {
+          "choice": 0,
+          "elapsed_ms": 124,
+          "submit_us": 21,
+          "prompt_sha256": "fb95406317a04db413dd40974b4f40382db7c2e5da8aae32cb51d92b19cb240f"
+        },
+        "held_crossing": {
+          "choice": 0,
+          "elapsed_ms": 123,
+          "submit_us": 8,
+          "prompt_sha256": "0128098e7995a5f8f81fa01de56abcdfa1e2c11c9d233411b7ed65e9c5002379"
+        },
+        "held_garden": {
+          "choice": 0,
+          "elapsed_ms": 132,
+          "submit_us": 13,
+          "prompt_sha256": "35718fa60d51e1464f82c91e029296393daca8add5ed6c048a538d6761f51848"
+        },
+        "multi": {
+          "choice": 1,
+          "elapsed_ms": 279,
+          "submit_us": 4,
+          "prompt_sha256": "d7dae2e247e422bb5e8645d4da212d71a4c86a322bf802486586d776ced361c6"
+        }
+      }
+    },
+    "unity_mono": {
+      "checks": 152,
+      "metrics": {
+        "close_loading_us": 16565,
+        "start_us": 168,
+        "load_us": 467297,
+        "cancel_us": 5,
+        "cancel_ready_us": 31000,
+        "close_running_us": 46983,
+        "peak_poll_us": 63,
+        "peak_submit_us": 24,
+        "first_ms": 269,
+        "warm_median_ms": 122.5
+      },
+      "no_surviving_child": true,
+      "held": 8,
+      "held_misses": [
+        "held_crossing"
+      ],
+      "history_changed": [
+        "dev_explain",
+        "dev_clue"
+      ],
+      "cases": {
+        "dev_explain": {
+          "choice": 1,
+          "elapsed_ms": 269,
+          "submit_us": 24,
+          "prompt_sha256": "e0a08a51493fc69de7994709d77b3f8d1fc34955a1bdf3d04c7550eae7794e7e"
+        },
+        "dev_welcome": {
+          "choice": 0,
+          "elapsed_ms": 123,
+          "submit_us": 4,
+          "prompt_sha256": "07290cd73266a858863b738a839945ae03acf453143e83af5686410e4c01dba6"
+        },
+        "dev_clue": {
+          "choice": 1,
+          "elapsed_ms": 118,
+          "submit_us": 3,
+          "prompt_sha256": "bc949967d4560b679252d1924b30acb2532ad495d15b19f691b6b70bb583f47a"
+        },
+        "dev_listen": {
+          "choice": 0,
+          "elapsed_ms": 118,
+          "submit_us": 5,
+          "prompt_sha256": "af6d7c5ffa984629000b169b5932ca101b1210aec06f3f06ea2caf90032f0080"
+        },
+        "dev_comfort": {
+          "choice": 0,
+          "elapsed_ms": 113,
+          "submit_us": 4,
+          "prompt_sha256": "794e7eaf3b84574269842ff264f4cfda825a81587c7c31070fe6eed2a1b895ad"
+        },
+        "dev_reflect": {
+          "choice": 0,
+          "elapsed_ms": 119,
+          "submit_us": 3,
+          "prompt_sha256": "58507e1b1154db2435b441787953e26809f4410f7c63f1c356339ed3d25a8ef7"
+        },
+        "dev_explain_after": {
+          "choice": 0,
+          "elapsed_ms": 175,
+          "submit_us": 3,
+          "prompt_sha256": "a70b579e08462716b03d00f6651d1b550e632a517a7c7194ef572e6e90892635"
+        },
+        "dev_clue_after": {
+          "choice": 0,
+          "elapsed_ms": 162,
+          "submit_us": 2,
+          "prompt_sha256": "97a8e760af76e5a839731f7bdd780417a7929ecf5756245f647833d56e908ecc"
+        },
+        "held_curtain": {
+          "choice": 1,
+          "elapsed_ms": 120,
+          "submit_us": 3,
+          "prompt_sha256": "64b7bbfed4f39147f42a93f01425b83f8e11a759aeeb37d8fdcdf68701cfb211"
+        },
+        "held_archive": {
+          "choice": 0,
+          "elapsed_ms": 118,
+          "submit_us": 3,
+          "prompt_sha256": "de958a2655756e3be686588c3b09893681c4f83288422f78fd983937c6dae082"
+        },
+        "held_kitchen": {
+          "choice": 1,
+          "elapsed_ms": 123,
+          "submit_us": 2,
+          "prompt_sha256": "178f291a6466cd377ed178ccf9741a511a178eeedc14b18c6d70a8dc22a90a08"
+        },
+        "held_platform": {
+          "choice": 0,
+          "elapsed_ms": 125,
+          "submit_us": 4,
+          "prompt_sha256": "8a82dd3d301decddef8a559200e4e82fbc2d7a811a0ce46a42a70332a1875f04"
+        },
+        "held_orbit": {
+          "choice": 1,
+          "elapsed_ms": 123,
+          "submit_us": 3,
+          "prompt_sha256": "5fa9bd9ce9a34314cd254378ada33ff78b969ab492567e51da29a59dece08728"
+        },
+        "held_study": {
+          "choice": 0,
+          "elapsed_ms": 122,
+          "submit_us": 5,
+          "prompt_sha256": "fb95406317a04db413dd40974b4f40382db7c2e5da8aae32cb51d92b19cb240f"
+        },
+        "held_crossing": {
+          "choice": 0,
+          "elapsed_ms": 123,
+          "submit_us": 7,
+          "prompt_sha256": "0128098e7995a5f8f81fa01de56abcdfa1e2c11c9d233411b7ed65e9c5002379"
+        },
+        "held_garden": {
+          "choice": 0,
+          "elapsed_ms": 118,
+          "submit_us": 4,
+          "prompt_sha256": "35718fa60d51e1464f82c91e029296393daca8add5ed6c048a538d6761f51848"
+        },
+        "multi": {
+          "choice": 1,
+          "elapsed_ms": 280,
+          "submit_us": 2,
+          "prompt_sha256": "d7dae2e247e422bb5e8645d4da212d71a4c86a322bf802486586d776ced361c6"
+        }
+      }
+    }
+  },
+  "native": {
+    "corrupt_model_rejected": true,
+    "corrupt_library_rejected": true,
+    "bad_frame_rejected": true,
+    "dead_owner_exit_us": 12827
+  }
+}

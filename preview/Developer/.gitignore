@@ -1,0 +1,6 @@
+/Builds/
+/Models/*
+!/Models/.gitkeep
+/Project/
+/Tools/
+/autostory/StoryAdapter.exe

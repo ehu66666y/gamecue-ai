@@ -35,6 +35,10 @@ jobs:
       - run: dotnet restore GameCueAI.sln --configfile NuGet.Config
       - run: dotnet build GameCueAI.sln --no-restore -c Release
       - run: dotnet tests/GameAI.Tests/bin/Release/net10.0/GameAI.Tests.dll
+      - name: Rebuild the isolated 0.9.5 test kit and verify its runtime digests
+        run: python -I -B -S preview/build.py --out .artifacts/preview095
+      - name: Replay the 420 three-turn corrections and cancellations on .NET
+        run: python -I -B -S .artifacts/preview095/DevKit/turns/sequences.py --kit .artifacts/preview095/DevKit --out .artifacts/turns095.json
       - run: dotnet tests/perception/bin/Release/net10.0/Perception.Tests.dll
       - run: dotnet tests/coordination/bin/Release/net10.0/Coordination.Tests.dll
       - run: dotnet tests/GameAI.Review.Tests/bin/Release/net10.0/GameAI.Review.Tests.dll

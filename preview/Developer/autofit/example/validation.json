@@ -1,0 +1,14 @@
+[
+  {"id":"audit-01","language":"zh-CN","input":"山里的步道地图能让我看一眼吗？","expected":"map"},
+  {"id":"audit-02","language":"zh-CN","input":"要去山顶，应该走哪边？","expected":"map"},
+  {"id":"audit-03","language":"zh-CN","input":"这儿有人会修自行车吗？","expected":"repair"},
+  {"id":"audit-04","language":"zh-CN","input":"后轮漏气了，能给我补个胎吗？","expected":"repair"},
+  {"id":"audit-05","language":"zh-CN","input":"我能在这里住一晚吗？","expected":"unknown"},
+  {"id":"audit-06","language":"zh-CN","input":"晚饭还剩些汤吗？","expected":"unknown"},
+  {"id":"audit-11","language":"en","input":"Can I see a walking map of this area?","expected":"map"},
+  {"id":"audit-12","language":"en","input":"How do I get to the top of the mountain?","expected":"map"},
+  {"id":"audit-13","language":"en","input":"Could your mechanic repair my bicycle?","expected":"repair"},
+  {"id":"audit-14","language":"en","input":"Can somebody patch my back tire?","expected":"repair"},
+  {"id":"audit-15","language":"en","input":"Do you have beds for two?","expected":"unknown"},
+  {"id":"audit-16","language":"en","input":"Is there any soup left?","expected":"unknown"}
+]

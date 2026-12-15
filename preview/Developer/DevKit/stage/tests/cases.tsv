@@ -1,0 +1,17 @@
+dev_explain	shop	lost_property	explain	emphatic	expressive	0	1
+dev_welcome	shop	first_visit	welcome	calm	expressive	0	0
+dev_clue	shop	lost_property	new_clue	excited	expressive	0	1
+dev_listen	shop	keep_quiet	listen	quiet	expressive	0	0
+dev_comfort	shop	reunion	comfort	sad	expressive	0	0
+dev_reflect	shop	lost_property	reflection	calm	expressive	0	0
+dev_explain_after	shop	lost_property	explain	emphatic	expressive	1	1
+dev_clue_after	shop	lost_property	new_clue	excited	expressive	1	1
+held_curtain	theatre	opening_night	final_declaration	triumphant	animated	0	1
+held_archive	archive	sleeping_child	whisper	hushed	gentle	0	0
+held_kitchen	kitchen	prize_won	announce_winner	elated	lively	0	1
+held_platform	platform	long_goodbye	offer_sympathy	tender	reserved	0	0
+held_orbit	observatory	signal_received	discovery	ecstatic	enthusiastic	0	1
+held_study	study	old_letters	read_in_silence	subdued	thoughtful	0	0
+held_crossing	crossing	flood_rising	alert_neighbors	urgent	outspoken	0	1
+held_garden	garden	wait_for_rain	rest	peaceful	mild	0	0
+multi	shop	lost_property	new_clue	excited	expressive	0	1

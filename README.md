@@ -1,5 +1,7 @@
 # GameCue AI
 
+> **[v0.9.5 · Early test of 1.0](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.9.5)** is for testing only. A more complete **1.0 release** will follow. Try corrections, cancellation and local model swaps. [Start testing](preview/README.md) · [Results and limitations](preview/TESTING.md). The guide below covers stable 0.8.0.
+
 [简体中文](README.zh-CN.md) · [v0.8.0](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.8.0) · [![Build and verify](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml) · [Apache-2.0](LICENSE) · [LSM](https://github.com/ehu66666y)
 
 **[Play offline](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.8.0/GameCueAI-Playground-0.8.0.zip) · [Godot](docs/GODOT-QUICKSTART.md) · [Unity](packages/com.lsm.gameai/README.md) · [Integration Skill](skills/gamecue-integrate/SKILL.md) · [Model review Skill](skills/gamecue-review/SKILL.md) · [Embodied AI](docs/EMBODIED.md)**

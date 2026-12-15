@@ -1,5 +1,17 @@
 # 更新记录
 
+## [0.9.5](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.9.5) · 2026-12-15 · Pre-release
+
+**0.9.5 仅为 1.0 的提前测试版，后续会发布更完善的 1.0 正式版。** 稳定渠道仍为 0.8.0。
+
+- [测试接入](preview/README.zh-CN.md)包含离线试玩、Godot 和 C# 示例、角色手势记忆、改口与撤销、按模型和数据变更复用缓存。
+- [测试记录](preview/TESTING.zh-CN.md)公开了 704 条新场景口令中判断正确的 650 条，以及错误建议与漏撤销。测试时请保留宿主确认。
+
+**0.9.5 is an early test of 1.0 only. A more complete 1.0 release will follow.** Stable packages remain at 0.8.0.
+
+- [Try the preview](preview/README.md) with an offline player, Godot and C# samples, gesture memory, corrections, cancellation and selective reuse when swapping models.
+- [Read the results](preview/TESTING.md) for the 650/704 exact decisions, incorrect suggestion and missed withdrawal. Keep confirmation enabled.
+
 ## [0.8.0](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.8.0) · 2026-12-15
 
 ### What can a character actually observe?

@@ -1,0 +1,15 @@
+{
+  "cues": [
+    {
+      "id": "station.ask",
+      "kind": "dialogue",
+      "language": "zh-CN",
+      "input": "北山的地图放哪儿了？",
+      "routes": [
+        {"id": "map", "label": "找地图或问路", "text": "门后挂着北山的图。你要翻山，记得用红笔把岔路圈上。"},
+        {"id": "repair", "label": "找人修车", "text": "车推到后院吧。听见铃铛响，修车师傅就出来了。"}
+      ],
+      "fallback": "这事我说不准。等站长回来，你再问问她。"
+    }
+  ]
+}

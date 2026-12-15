@@ -1,0 +1,64 @@
+using System;
+using System.Diagnostics;
+using System.Text.Json;
+using System.Threading;
+using System.Collections.Generic;
+using LSM.GameAI;
+
+// Three constant synthetic beats only. No host action callback, file read,
+// raw player text, scene, save or credential is supplied to the service.
+static class StoryProbe
+{
+    public static int Main(string[] args)
+    {
+        var rows=new List<object>();
+        int budget=int.Parse(args[2]);
+        string beat="";
+        var clock=new Stopwatch();
+        int Finish(string error)
+        {
+            Console.WriteLine(JsonSerializer.Serialize(new {
+                passed=error=="", error, budgetMs=budget, decisions=rows,
+                failedBeat=error=="" ? "" : beat,
+                failedElapsedMs=error=="" ? 0 : clock.ElapsedMilliseconds,
+                note="Protocol and deadlines only. No gesture was played or scored."
+            }));
+            return error=="" ? 0 : 2;
+        }
+        using var worker = new StoryWorker();
+        if (!LocalStory.Start(worker, int.Parse(args[0]), args[1])) return Finish("configuration");
+        foreach (var pair in new[] { ("welcome","calm","first_visit"), ("new_clue","excited","lost_property"),
+                                     ("explain","emphatic","lost_property") })
+        {
+            beat=pair.Item1;
+            clock.Restart();
+            while (!worker.Ready && clock.ElapsedMilliseconds<1000) Thread.Sleep(1);
+            if (!worker.Ready) return Finish("not_ready");
+            var gestures=pair.Item1=="explain" ? new[]{"index_raise","small_nod"} : new[]{"index_raise"};
+            var actor=new StoryAdvisor("test_world","test_slot","test_character",gestures,true,new[]{"expressive"});
+            if (!actor.Update(0,"shop",pair.Item3,pair.Item1,pair.Item2)) return Finish("marker");
+            var request=actor.Request(0,budget);
+            if (request==null) return Finish("request");
+            clock.Restart();
+            int job=worker.Submit(StoryAdvisor.Instructions,request.Prompt,request.Choices.Length,budget);
+            if (job<=0) return Finish("busy");
+            StoryWorker.Reply reply;
+            while ((reply=worker.Poll())==null && clock.ElapsedMilliseconds<budget+200) Thread.Sleep(1);
+            long now=clock.ElapsedMilliseconds;
+            if (reply==null || now>=budget)
+            {
+                worker.Cancel();
+                actor.Interrupt();
+                return Finish("timeout");
+            }
+            if (reply.Job!=job) return Finish("wrong_job");
+            if (reply.Error!="") return Finish(reply.Error);
+            var choice=actor.Resolve(request,now,reply.Wire,true);
+            if (choice=="" && reply.Wire!="{\"choice\":0}") return Finish("invalid");
+            if (choice!="" && !actor.Report(request,now,false)) return Finish("receipt");
+            if (actor.Resolve(request,now,reply.Wire,true)!="") return Finish("duplicate");
+            rows.Add(new {beat=pair.Item1, choice=choice=="" ? "still" : choice, elapsedMs=now});
+        }
+        return Finish("");
+    }
+}

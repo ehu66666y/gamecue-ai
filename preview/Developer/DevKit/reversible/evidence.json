@@ -1,0 +1,79 @@
+{
+  "runtimes": {
+    "godot": {
+      "passed": 46,
+      "verified_restores": 8,
+      "simulated_lost_ack_restore_calls": 1,
+      "trace_sha256": "a7fe32cef19dc0dad35c3fca17d273a7681d316861c7666a280146f44aa28a9c"
+    },
+    "unity_mono": {
+      "passed": 46,
+      "verified_restores": 8,
+      "simulated_lost_ack_restore_calls": 1,
+      "trace_sha256": "a7fe32cef19dc0dad35c3fca17d273a7681d316861c7666a280146f44aa28a9c"
+    },
+    "dotnet": {
+      "passed": 46,
+      "verified_restores": 8,
+      "simulated_lost_ack_restore_calls": 1,
+      "trace_sha256": "a7fe32cef19dc0dad35c3fca17d273a7681d316861c7666a280146f44aa28a9c"
+    }
+  },
+  "cases": [
+    "english",
+    "chinese",
+    "last_tick",
+    "unrelated_cancel",
+    "copy",
+    "other_world",
+    "other_actor",
+    "newer",
+    "cancel_pending",
+    "forward_unverified",
+    "stopped_settlement",
+    "opt_out",
+    "review_denied",
+    "nested_review",
+    "double_record",
+    "foreign_owner",
+    "no_change",
+    "nested_settlement",
+    "duplicate_settle",
+    "record_replay",
+    "changed_during_review",
+    "permission",
+    "actor_lost",
+    "opt_out_late",
+    "generation",
+    "reset",
+    "deadline",
+    "rewind",
+    "world_ahead",
+    "input",
+    "cancel_text",
+    "undo_text",
+    "stop",
+    "actor_busy",
+    "target_busy",
+    "nested_permission",
+    "value",
+    "unversioned",
+    "aba",
+    "late_aba",
+    "no_guard",
+    "failed_restore",
+    "nested_restore",
+    "late_denial",
+    "takeover",
+    "missing_ack"
+  ],
+  "source_sha256_lf": {
+    "UndoPort.cs": "cfb5a76a2c0aa16295c14076227a77d5a60e77ae8a2b5fe17013efbc47117860",
+    "undo_port.gd": "8afe4dcd442d5df5b0aced621df791a91c4f2a987082f1f10d5a3a5bb623e80c",
+    "Mixer.cs": "d13c503342cfce6fd5328d8a2e85db40264bbf32683e700068dda1e7c68103ec",
+    "mixer.gd": "f1a08aef89f78e40daa339629e9a13f93851583d4ee0211fa8dbe5db11b7384c",
+    "UndoChecks.cs": "a54a74d4d391a78eb97fb877e616ff10ddd079c1afc90af00711af3fe320baee",
+    "undo_checks.gd": "db38b33aafd8321ee62a0ca35b3a62251b3c8fafbc11cfc30817cd8b08f058c1",
+    "check.py": "a61ce367f43df7c4c93a67a7cf82211dbb2191ceebbf3a633fa5cd0d06f42d7e"
+  }
+}

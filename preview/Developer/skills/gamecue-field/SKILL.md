@@ -1,0 +1,27 @@
+---
+name: gamecue-field
+description: "Integrate the GameCue AI 1.0 preview in Godot, Unity or .NET. Test the game's own language, corrections, cancellation, undo, character habits and latency with sealed local replays. 用于给游戏接入本地角色控制、口语改口、撤销、微动作记忆和独立验收。"
+---
+
+# Adapt a game with GameCue
+
+Find the developer bundle containing `DevKit/`, `field.py`, `trials.py` and `warmup.py`. Keep a pristine copy. Work on the user's game in a separate copy, including a separate save slot. Identify the active engine and existing GameCue assemblies before importing. Do not load the stable and preview runtimes together.
+
+## Replacing an existing model
+
+Follow the [swap matrix](../../DevKit/SWAP.md). Identify the changed contract first. Run only its relevant check in the original DevKit. The story check uses a local fixture unless the user specifically selected a trusted endpoint. A real probe sends three fixed beats to the specified loopback port. Record all-still or timed-out behavior explicitly. Never label a protocol check as an accuracy test. For new names, run the offline [vocabulary check](../../CATALOG.md) before measuring player turns. Keep legitimate shared categories. Exercise ties, withdrawal, target loss and one uniquely named request. A clean static check cannot establish accuracy. On request, use the [paired beat probe](../../DevKit/BEATS.md) with explicit permission for the selected local endpoints and synthetic markers. Freeze the same beat sheet, choices, accepted sets and budget for both runs. Count missing replies separately from deliberate stillness. For an unchanged parcel sheet, compare just the replacement against the [included baseline](../../REFERENCE.md). For a changed embedding space, regenerate affected vectors, dependent heads and thresholds. Reuse unrelated modules and original labels. Never silently replace files in a signed distribution.
+
+## Start with one scene
+
+Read [English](../../DevKit/README.md) or [简体中文](../../DevKit/README.zh-CN.md), then follow `DevKit/START.md` in the selected engine. Choose an interaction the user actually needs. Give every object a stable ID, generation, visible names and allowed actions. Add the verb forms players use, including colloquial and inflected variants. Expose only the actor's authorized observations. Include a contrasting state with a missing or tied target. In the [reference example](../../DevKit/reference/README.md), move the anchor before confirming.
+
+- **Revision.** Use the [mixing desk](../../DevKit/mixing/README.md) as a working example. Call Begin as soon as typing or speech starts. Preserve the original draft, actor and frame. Submit the final utterance once. Retire the old proposal even on silence or an unrelated question. Keep only the valid pending context, never the last arbitrary noun. Confirm by the specific proposal object. Recheck availability, permission, expiry and generation on the simulation thread before applying.
+- **Cancellation and undo.** Stop a pending request immediately. For an already committed reversible change, use [UndoPort](../../DevKit/reversible/README.md) only when the host has a verified receipt. Preview the old and new values, obtain fresh consent and compare the live version before restoring. Reconcile an unknown outcome before any retry. Do not use a generated response as permission.
+- **Optional acting.** Start from [Godot](../../DevKit/acting/README.md) or [Unity](../../DevKit/acting_unity/README.md). Keep text and motion requests independent. Use story tags, deadlines and scoped recollections to choose a cosmetic cue in the background. Start the line immediately. Render only valid replies with the small motion model, acknowledge only a visible performance, discard stale callbacks. Exercise stillness, interruptions, save/load and disabled inference. Use the supplied worker when appropriate. Require explicit permission before connecting to any other endpoint or supplying sensitive data.
+
+## Measure before recommending
+
+1. Establish separate author and runner roles and a fresh directory. Use the [field procedure](../../field/README.md) or [中文步骤](../../field/README.zh-CN.md). Use `field.py` for first turns and [trials.py](../../trials.py) for interruptions with a known initial pair. Include requests, similar reports, genuine questions, off-topic replies, corrections and withdrawals in each relevant language. Declare hosts and thresholds in prepare.
+2. Keep the labeled scene and private key with the author. Capture from the masked projection only. It still contains text and game state. Keep it local, preserve the first prediction file and record its SHA-256 before asking for the key. Never substitute a rerun, relabel failures or tune on acceptance cases.
+3. Score against the recorded digest. Report exact counts, coverage of wanted pairs, false proposals over non-actions, wrong pairs, missed withdrawals, and first call and P95 per host. For dialogue give both-turn success, blanket-consent errors and stale, repeated or unauthorized writes separately. Timings across 16 schedules do not create more players. `warmup.py` compares loading-screen costs separately.
+4. Recheck the game itself. Mono tests do not exercise Unity Play Mode. The replay host changes no real state. Validate one approved effect, a rejected change, interruption before settlement, post-write undo, lost receipt and a replaced object in a disposable game save. Keep physical devices out of this evaluation. Disclose artificial examples, uncovered platforms and the provenance of each score.

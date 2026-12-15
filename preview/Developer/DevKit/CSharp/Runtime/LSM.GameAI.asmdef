@@ -1,0 +1,6 @@
+{
+  "name": "LSM.GameAI",
+  "rootNamespace": "LSM.GameAI",
+  "autoReferenced": true,
+  "noEngineReferences": true
+}

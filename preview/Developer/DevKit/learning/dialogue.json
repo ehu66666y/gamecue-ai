@@ -1,0 +1,28 @@
+{
+  "bytes": 39689,
+  "classes": [
+    "request",
+    "repair",
+    "withdraw",
+    "report",
+    "ambiguous"
+  ],
+  "enabled": true,
+  "features": 4405,
+  "groups": {
+    "H": 256,
+    "I": 256,
+    "J": 256,
+    "K": 256,
+    "edit_exercises": 1988,
+    "lessons": 713
+  },
+  "input": "2e304e1770104a88acfcf7b62b65419c38d4bdb7ec5277e35de09a304c2fd8b3",
+  "language": {
+    "en": 1863,
+    "zh": 1862
+  },
+  "rows": 3725,
+  "scaleMilli": 115515,
+  "sha256": "812d16b64e9347be2ad76597cb0930679c042cfd3f7afe28a5176d44b91a97a7"
+}

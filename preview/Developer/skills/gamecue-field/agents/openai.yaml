@@ -1,0 +1,4 @@
+interface:
+  display_name: "GameCue Field Test"
+  short_description: "Wire a local scene and test dialogue changes and gestures"
+  default_prompt: "Use $gamecue-field to adapt an interaction to my game, measure corrections and cancellations, and report mistaken effects and latency."
