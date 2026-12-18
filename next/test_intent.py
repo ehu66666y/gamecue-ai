@@ -61,7 +61,10 @@ def inspect(follow, scene, host, trace, expected_counts):
                 held[choice[0]] += 1
         else:
             ok = choice == expected
-        check(ok, (host, index, rows[index][-1], mode, expected, choice))
+        if not ok:
+            elapsed = actual["ticks"] * 1_000_000 / trace["frequency"]
+            check(False, (host, index, rows[index][-1], mode, expected, choice,
+                          "reason", actual["reason"], "elapsed_us", round(elapsed, 2)))
         decisions.append(tuple(actual[k] for k in follow.COLUMNS[:-1]))
     for mode, rec in follow.describe(trace, rows).items():
         for key in ("wrongPair", "falsePreview", "withoutAuthority", "unintended", "duplicates", "gateErrors"):

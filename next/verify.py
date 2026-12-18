@@ -233,12 +233,39 @@ def compare_decisions(group, host, kind, head, recorded_rows, result, modes):
         if len(failures) <= 10:
             mode = modes[i // TOTAL] if kind == "port" else "read"
             # Never dump a raw prompt, game state or local path in a CI failure.
-            fields = {key: [old[columns.index(key)], live[key]] for key in ("route", "reason") if key in changed}
+            fields = {key: [old[columns.index(key)], live[key]] for key in ("route", "reason", "previous", "reserved") if key in changed}
             print("Mismatch", group, host, kind, "row", i, "schedule", mode, "fields", changed,
                   "expected/observed", json.dumps(fields, ensure_ascii=True),
-                  "elapsed_us", round(live["ticks"] * 1e6 / result["frequency"], 2), flush=True)
+                  "elapsed_us", round(live["ticks"] * 1e6 / result["frequency"], 2),
+                  "lead_reason", live.get("leadReason"),
+                  "lead_us", round(live["leadTicks"] * 1e6 / result["frequency"], 2)
+                  if "leadTicks" in live else None, flush=True)
     print("Live", group, host, kind, len(recorded_rows), "rows.", len(failures), "differences", flush=True)
     check(not failures, "drift at rows " + repr(failures[:10]))
+
+
+def observe_lead(probe):
+    """Measure the preceding request in the disposable C# replay driver only."""
+    root = Path(probe.HERE).resolve(strict=True)
+    driver = (root / "probes/reader.cs").resolve(strict=True)
+    check(root.name.startswith("gamecue-flow-") and driver.parent.parent == root,
+          "expected a temporary dialogue driver")
+    body = driver.read_text("utf8")
+    seed = '            var seed = lead == "" ? null : port.Ask(lead,now+1);'
+    for marker, value in (
+        ("        public long ticks { get; set; }",
+         "        public long leadTicks { get; set; }\n"
+         "        public string leadReason { get; set; }\n"
+         "        public long ticks { get; set; }"),
+        (seed, "            long leadBegin = Stopwatch.GetTimestamp();\n" + seed +
+         "\n            long leadTime = seed == null ? 0 : Stopwatch.GetTimestamp() - leadBegin;"),
+        ("                previous=seedPreview,",
+         '                leadTicks=leadTime, leadReason=seed?.Reason ?? "",\n'
+         '                previous=seedPreview,'),
+    ):
+        check(body.count(marker) == 1, "review the managed dialogue probe")
+        body = body.replace(marker, value)
+    driver.write_bytes(body.encode("utf8"))
 
 
 def replay(args, protocol):
@@ -260,6 +287,8 @@ def replay(args, protocol):
             one, two = load(public / "masked.json"), load(public / "follow.json")
             for kind in ("reader","port"):
                 with follow.runner(kit, dialogue=kind == "port") as probe:
+                    if kind == "port":
+                        observe_lead(probe)
                     if kind == "port":
                         batch = follow.payload(probe, worlds, [[*row,""] for row in one] + two)
                     else:

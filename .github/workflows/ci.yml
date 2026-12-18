@@ -44,6 +44,8 @@ jobs:
       - name: Package both engines and run the UPM desk in a blank .NET project
         run: python -I -B -S -X utf8 next/test_engines.py --kit .artifacts/edge10 --out .artifacts/edge10-engines
       - name: Verify archived trials and compare the current SDK with its first .NET predictions
+        env:
+          DOTNET_TieredCompilation: '0'
         run: python -I -B -S -X utf8 next/verify.py --kit .artifacts/edge10/DevKit
       - name: Check the English and Chinese charts against the same records
         run: python -I -B -S -X utf8 next/charts.py --check
@@ -56,6 +58,8 @@ jobs:
       - name: Recount five recorded encoder runs and verify the cached features
         run: python -I -B -S -X utf8 .artifacts/edge10/checks/gate_replay.py
       - name: Check 3734 local intent fixtures and 16 execution schedules
+        env:
+          DOTNET_TieredCompilation: '0'
         run: python -I -B -S -X utf8 next/test_intent.py --kit .artifacts/edge10
       - name: Require personal sight for a directional forecast hint
         run: python -I -B -S -X utf8 next/test_visibility.py --kit .artifacts/edge10
