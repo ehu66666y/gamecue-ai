@@ -10,6 +10,9 @@ var line := ""
 var expected := ""
 var port: Port
 var toggle := false
+var axes := false
+var reject := false
+var refuse := false
 
 
 func need(ok: bool, label: String) -> void:
@@ -36,6 +39,10 @@ func sample() -> Dictionary:
 		items.remove_at(2)
 	if mode == 23 and phase > 0:
 		items.reverse()
+	if axes:
+		for item: Dictionary in items:
+			item.player_distance = .1 if item.id == "b" else (11.0 if item.id == "r" else 20.0)
+			item.horizontal = -9.0 if item.id == "b" else (8.0 if item.id == "r" else 0.0)
 	var frame := {"actor":actor,"revision":2 if mode == 14 and phase > 0 else 1,"items":items}
 	var x := 9.0 if mode == 1 or (mode == 13 and phase == 2) or toggle else \
 			(5.0 if mode in [3,18,27] else (5.0001 if mode == 21 else 1.0))
@@ -74,10 +81,17 @@ func run_case(model: Reader.Head, offer: String) -> void:
 			"inspect":["inspect","查看"]},[],300,ledger),"reader")
 	var glossary := Reader.Glossary.new()
 	need(glossary.load_nouns(["umbrella","red umbrella","blue umbrella","红伞","蓝伞","tree","bench"]),"glossary")
+	if refuse:
+		glossary = Reader.Glossary.new()
+		need(glossary.load_nouns(["离它","nearest to it","closest to it"]),"blocked expressions")
 	reader.set_glossary(glossary)
 	port = Port.new(reader,sample,guard,apply)
 	var view := port.ask(line,1,offer)
 	need(writes == 0 and not port.is_running() and view.is_read_only() and view.options.is_read_only(),"display")
+	if reject:
+		need(view.route != "preview" and view.target == "" and view.options.is_empty() and
+				not port.confirm(view,2) and not port.settle(view,3) and writes == 0, "no substitution "+view.reason)
+		return
 	phase = 1
 	if mode in [27,28]:
 		need(ledger.reset(2),"reload")
@@ -123,4 +137,27 @@ func _init() -> void:
 				quit(1)
 				return
 	print("REFERENCE 174 ", checks)
-	quit()
+	axes = true
+	for i in inputs.size():
+		line = inputs[i]
+		for m in 29:
+			mode = m
+			run_case(model,"give" if i >= 4 else "")
+			if failed:
+				quit(1)
+				return
+	axes = false
+	reject = true
+	mode = 0
+	for denied: String in ["把离我最近的那把递给我。", "给我递最左边那把。", "Bring me the one closest to me.", "Give me the rightmost one.", "递给我离它近的那把。算了，作废。", "别把离它最近的那把递给我。", "等我睡醒再递给我离它最近的那把。", "有人说过『把离它最近的那把递给我』吗？", "Do not hand me the one closest to it.", "Could you bring me the one closest to it? Never mind.", "If I call tomorrow, bring me the one closest to it.", "She said 'hand me the one nearest to it'.", "离它近的那把和最远的那把，先别动。", "Which umbrella is closer to it?", "The one closest to it.", "离它近的那一把。"]:
+		line = denied
+		run_case(model,"")
+	for i in inputs.size():
+		line = inputs[i]
+		if i < 4:
+			run_case(model,"inspect")
+		refuse = true
+		run_case(model,"give" if i >= 4 else "")
+		refuse = false
+	print("ANCHOR_AXES 174 VETO 26 ", checks)
+	quit(1 if failed else 0)

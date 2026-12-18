@@ -1,11 +1,11 @@
 {
   "different": {
     "DevKit/LESSON.md": {
-      "measured": "e66d42fec2aaea25359ea4798f268c1350e0c051f15f39dab92b025f78b03c01",
+      "measured": "946e96192747e9e5ac60e03c8a2fc71c44c55592b8f6171e97eae6f39e02ee74",
       "published": "a805d3d8f06361c61c2f2848cb922462d10cf3147870b6ff470694834ee6e227"
     },
     "DevKit/LESSON.zh-CN.md": {
-      "measured": "9c63e591120e07a37661bac6de92f9165d99c299c8ead31d8352c83e8c46d4e8",
+      "measured": "c2fbc0fe42faa9a6b15cc625fa07ae659e49180909de7c4e4f6d756cfbcd4163",
       "published": "a475f20575da9ecd19d7bac7c504601f5db39fa30e73865b13ccafd869c457c3"
     },
     "DevKit/perturb/README.md": {
@@ -24,6 +24,14 @@
       "measured": "fb08dd3ff0d46a1153be8185e0cf2f450033063fb8a2a08e405dd2b9d5d76955",
       "published": "b2a2e0ad8716318285e5cf745957f18c492bb643f8cf84292fc32c25cb2ff3d8"
     },
+    "README.md": {
+      "measured": "3f86cfb288dee29c50dfa891dd1bf1292c25effc0a08da837df9b65ec14cae07",
+      "published": "e579c636810a14299bf0d73ae7ae4682ad3bb07132e22de8497d656bf5eef4a4"
+    },
+    "README.zh-CN.md": {
+      "measured": "ce754cada6f1f1e378f32d76247185fce8c28ff459e2911fe75979734bd9b625",
+      "published": "b1dfa2d864453ee94d4c08e3ba8b5da6b76b2773c347008279b7edaa919a6508"
+    },
     "autostory/README.md": {
       "measured": "e5191f81a950ad1171523512fc998a7cc385b722ad6dc205e1f7a313f2b00e2d",
       "published": "c726085685ffada4853b59d20bd9a8d7a53ae059bff401ca67eb8210d148feb3"
@@ -41,8 +49,8 @@
       "published": "f86781d9fac8a47be2abaecf67bdae748d4e6eded487fda526feacc1c0949392"
     },
     "field.py": {
-      "measured": "0732a049357954dda96e8d5485e6b47e14a712291bd6147f7ee8c2b8ea0cbec5",
-      "published": "6b074cf9bc7d1d257c9e02892d228dfef6a7ea8e9b2141046e69d8b798c480c8"
+      "measured": "4e096c5095e6b1b705a75538cf5b60daffc4e43775bf1124c9bf6705004512bc",
+      "published": "83340c48a935dc9a0de93d1b50983277b95a7e2283d06e2d15fd25291d1614e3"
     },
     "habits/retention/README.md": {
       "measured": "cbfc33b5dfbdc68001215057c1f644f786b68d9dd4d106cd481a62a6aaa3d644",
@@ -54,9 +62,9 @@
     }
   },
   "format": "gamecue-doc-update-v1",
-  "measuredDeveloper": "d13b34099e53593d87dfd361cef70829443ee94727483fb4f9136311c41a9967",
-  "measuredKit": "a93cedd536af428967146a747643b3d14f30e5cd0e0fea679e56f0ce9efa39b4",
-  "publicDeveloper": "80acead4c54ab9c2d544fc70088a585cd06b21af646aa40a6f19882dbe7b15af",
-  "publicKit": "4a059a3ca1f29e0945b132c4a8536b627ce74acbf2a177ec7cf24872c4ff04bd",
+  "measuredDeveloper": "6c62e4557f3ae590be780f591f2939bde034b031c889b97354a91f572036ba03",
+  "measuredKit": "6193bb8f30e2dea12b6bbb6180afe764f1f4907f52d739ed83f848acf489dbe3",
+  "publicDeveloper": "9e87398e00f3746f6588fd85a37cc45eda6b11487dfaa87d0bede8b952116877",
+  "publicKit": "2dc30e7e19f2c071750587317f58b1e3d830997ef4395953aaecd51a3d445ff2",
   "unchangedRuntime": 140
 }

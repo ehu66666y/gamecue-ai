@@ -12,7 +12,7 @@ import tarfile
 import zipfile
 
 HERE = Path(__file__).resolve().parent
-VERSION = "1.0.0-preview.15"
+VERSION = "1.0.0-preview.16"
 PACKAGE = "com.lsm.gameai"
 GODOT = f"GameCue-Godot-{VERSION}.zip"
 EXAMPLE = f"GameCue-Godot-Example-{VERSION}.zip"
@@ -22,6 +22,7 @@ UNITY = f"{PACKAGE}-{VERSION}.tgz"
 # Keep source names unchanged so relative script references still resolve.
 SHARED = (
     ("forecast/runtime", "ObservationForecast", "observation_forecast"),
+    ("latent/runtime", "TideProbe", "tide_probe"),
     ("habits/runtime", "GestureHabits", "gesture_habits"),
     ("direction/runtime", "GestureDirection", "gesture_direction"),
     ("habits/retention/runtime", "GestureRetention", "gesture_retention"),

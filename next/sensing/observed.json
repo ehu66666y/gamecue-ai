@@ -1,0 +1,85 @@
+{
+  "training_pairs": 2147,
+  "held_scenes": 48,
+  "model": "learned",
+  "bytes": 42,
+  "sha256": "c1e4e85bed48459aeaed22302249f2e74b6e920ec57fc76b9ab2498707ca5a7e",
+  "results": {
+    "learned": {
+      "threshold": 44,
+      "transitions": 1536,
+      "no_source": 70,
+      "no_overlap": 109,
+      "hidden_events": 258,
+      "normal": 1105,
+      "false_alarms": 19,
+      "visible_events": 252,
+      "correct": 249,
+      "wrong_direction": 0,
+      "missed": 3,
+      "ask": 724,
+      "wait": 474,
+      "look": 268
+    },
+    "persist": {
+      "threshold": 532,
+      "transitions": 1536,
+      "no_source": 70,
+      "no_overlap": 109,
+      "hidden_events": 258,
+      "normal": 1105,
+      "false_alarms": 15,
+      "visible_events": 252,
+      "correct": 147,
+      "wrong_direction": 3,
+      "missed": 105,
+      "ask": 767,
+      "wait": 534,
+      "look": 165
+    },
+    "ridge": {
+      "threshold": 44,
+      "transitions": 1536,
+      "no_source": 70,
+      "no_overlap": 109,
+      "hidden_events": 258,
+      "normal": 1105,
+      "false_alarms": 19,
+      "visible_events": 252,
+      "correct": 249,
+      "wrong_direction": 0,
+      "missed": 3,
+      "ask": 724,
+      "wait": 474,
+      "look": 268
+    },
+    "paired": {
+      "threshold": 44,
+      "transitions": 1536,
+      "no_source": 70,
+      "no_overlap": 109,
+      "hidden_events": 258,
+      "normal": 1105,
+      "false_alarms": 14,
+      "visible_events": 252,
+      "correct": 249,
+      "wrong_direction": 0,
+      "missed": 3,
+      "ask": 728,
+      "wait": 475,
+      "look": 263
+    }
+  },
+  "checks": {
+    "train_mean_deviation": 14.097,
+    "copy_mean_deviation": 305.33,
+    "target_correlation_squared": 1.2e-05,
+    "hidden_replacements": 1674,
+    "visible_interventions": 19
+  },
+  "reference_verified": true,
+  "runtime_checks": {
+    "dotnet": 7104,
+    "godot": 7104
+  }
+}

@@ -119,7 +119,7 @@ func missing(text: String, frame: Dictionary) -> bool:
 	return _missing(text, frame, null)
 
 
-func _missing(text: String, frame: Dictionary, confirmed: Variant) -> bool:
+func _missing(text: String, frame: Dictionary, confirmed: Variant, words: Dictionary = {}, forms: Dictionary = {}) -> bool:
 	if _nodes.is_empty() or text.strip_edges().is_empty() or text.length() > 256 or \
 			(text.length() > 128 and _width(text) > 256) or _forbidden(text) or not frame.get("items") is Array:
 		return true
@@ -155,6 +155,22 @@ func _missing(text: String, frame: Dictionary, confirmed: Variant) -> bool:
 			return true
 		# Most localized manifests are already folded. Try exact membership
 		# before allocating and folding a full vocabulary for this frame.
+		# A reverse bucket covers all folds only for the immutable observation
+		# whose labels and aliases passed complete membership checks.
+		if not forms.is_empty() and not visible.has(best):
+			if not forms.has(best.length()) or not forms[best.length()].has(best):
+				return true
+			var spellings: Array = forms[best.length()][best]
+			if spellings.size() <= 4:
+				for item: Dictionary in frame.items:
+					for raw: String in spellings:
+						if item.label == raw or item.names.has(raw):
+							visible[best] = true
+							break
+					if visible.has(best):
+						break
+				if not visible.has(best):
+					return true
 		if not indexed and not visible.has(best):
 			var exact := false
 			for item in frame.items:
@@ -166,16 +182,16 @@ func _missing(text: String, frame: Dictionary, confirmed: Variant) -> bool:
 				start += best.length()
 				continue
 			# At most one case-only scan. Index on a second distinct miss.
-			if visible.is_empty() and _case_hit(best, frame.items):
+			if words.is_empty() and visible.is_empty() and _case_hit(best, frame.items):
 				visible[best] = true
 				start += best.length()
 				continue
 			for item in frame.items:
-				visible[_fold(item.label)] = true
+				visible[words[item.label] if words.has(item.label) else _fold(item.label)] = true
 				for alias in item.get("names",[]):
 					if not alias is String:
 						return true
-					visible[_fold(alias)] = true
+					visible[words[alias] if words.has(alias) else _fold(alias)] = true
 			indexed = true
 		if not visible.has(best):
 			return true

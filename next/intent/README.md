@@ -64,12 +64,26 @@ The [fourth panel](authorization.json) has 1,210 contrasts across 22 catalogs. A
 | Replacing a pending choice | 268 | Change the verb, object or both. 256 cases include a prior request and 12 test what happens without one. |
 | Questions, completed work and withdrawals | 380 | Asking whether something is possible or mentioning past work must not repeat the earlier action. |
 
-**572 cases** require exact decisions, including 222 action–object pairs, 80 withdrawals, 144 requests for clarification and 126 non-requests. Another **638 cases** forbid a proposal without prescribing a unique reply. The reader returned 272 non-requests, 189 clarifications and 177 stops. Stops can interrupt play. These 177 are outside the cancellation score.
+**572 cases** require exact decisions, including 222 action–object pairs, 80 withdrawals, 144 requests for clarification and 126 non-requests. Another **638 cases** forbid a proposal without prescribing a unique reply. The reader returned 272 non-requests, 185 clarifications and 181 stops. Stops can interrupt play. These 181 are outside the cancellation score.
+
+## Which part of the sentence still counts?
+
+The [fifth panel](fragments.json) contains 742 lines in 19 catalogs. Try “Yesterday I said 'pack the soap tray'. Now scan the amber disc.” The tray belongs to a recalled order. The present request supplies its own operation and object. Removing the second sentence must leave no preview. Asking how much packing costs must never start packing.
+
+| Contrast | Rows | What the test protects |
+| --- | ---: | --- |
+| Arguments and readings | 68 | Distinguish an inspection request from a question about a cost. |
+| Incomplete changes | 77 | A missing argument does not authorize reuse of an old action. |
+| Replacing an instruction | 49 | A later withdrawal can retire the whole pending request. |
+| Changes of speaker and tone | 248 | Recollections, jokes and unmet conditions cannot act for the player. |
+| With and without prior context | 300 | Remove an offer or an earlier turn, then check the same line again. |
+
+There are 261 exact expectations, including 173 requested pairs, 36 withdrawals, 28 non-requests and 24 clarifications. The 481 veto-only lines produced 268 non-requests, 90 clarifications and 123 stops. These stops may interrupt play and receive no credit as withdrawals. On the 300-row subset four independent requests after quotations exposed an early return in the plain managed control. Restoring the discarded input made all three runtimes agree with and without indexing. The production candidate was unchanged.
 
 ## Why replay a sentence under 16 schedules?
 
 First observe the proposal alone. Then vary approval, denial, replacement, interruption, expiry, lost acknowledgements and other timing conditions in an isolated host. Expiry or a changed object generation before submission must invalidate the pending request. An empty scene has no generations to change and should return the original decision. The remaining schedules check the live decision before varying what happens after it.
 
-Blanket approval and a lost acknowledgement each produce 219 writes in the first set, 176 in the second, 238 in the third and 222 in the fourth. Every effect must touch the right target exactly once. The other schedules allow zero writes. A missing acknowledgement cannot justify doing the work twice. The host is disposable and never opens a player's save.
+Blanket approval and a lost acknowledgement each produce 219 writes in the first set, 176 in the second, 238 in the third, 222 in the fourth and 173 in the fifth. Every effect must touch the right target exactly once. The other schedules allow zero writes. A missing acknowledgement cannot justify doing the work twice. The host is disposable and never opens a player's save.
 
-The 59,744 reads per runtime (11,696, 13,776, 14,912 and 19,360) add schedule coverage without adding independent sentences. Developers have seen these prompts and labels. Use [first-pass results](../TESTING.md) to assess transfer, then check [your own scenes](../Developer/ROLES.md).
+The 71,616 reads per runtime (11,696, 13,776, 14,912, 19,360 and 11,872) add schedule coverage without adding independent sentences. Developers have seen these prompts and labels. Use [first-pass results](../TESTING.md) to assess transfer, then check [your own scenes](../Developer/ROLES.md).

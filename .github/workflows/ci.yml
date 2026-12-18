@@ -44,9 +44,17 @@ jobs:
       - name: Package both engines and run the UPM desk in a blank .NET project
         run: python -I -B -S -X utf8 next/test_engines.py --kit .artifacts/edge10 --out .artifacts/edge10-engines
       - name: Verify archived trials and compare the current SDK with its first .NET predictions
+        # Keep the archived replay on one compilation tier. A timed-out
+        # decision still fails the comparison. Shipping defaults are unchanged.
         env:
           DOTNET_TieredCompilation: '0'
         run: python -I -B -S -X utf8 next/verify.py --kit .artifacts/edge10/DevKit
+      - name: Exercise the installed SDK lesson and reference, lifecycle and glossary probes
+        run: python -I -B -S -X utf8 .artifacts/edge10/DevKit/run.py --check
+      - name: Force matcher timeouts and verify withdrawal and recovery on a temporary SDK copy
+        run: python -I -B -S -X utf8 next/test_expiry.py --kit .artifacts/edge10/DevKit
+      - name: Fit four predictors from partial sensor observations and replay the held-out sequences
+        run: python -I -B -S -X utf8 next/test_latent.py --kit .artifacts/edge10
       - name: Check the English and Chinese charts against the same records
         run: python -I -B -S -X utf8 next/charts.py --check
       - name: Recount startup timings, catalog checks and observations from raw development records
@@ -57,7 +65,7 @@ jobs:
         run: python -I -B -S -X utf8 .artifacts/edge10/checks/check_adapt12.py
       - name: Recount five recorded encoder runs and verify the cached features
         run: python -I -B -S -X utf8 .artifacts/edge10/checks/gate_replay.py
-      - name: Check 3734 local intent fixtures and 16 execution schedules
+      - name: Check 4476 local intent fixtures and 16 execution schedules
         env:
           DOTNET_TieredCompilation: '0'
         run: python -I -B -S -X utf8 next/test_intent.py --kit .artifacts/edge10

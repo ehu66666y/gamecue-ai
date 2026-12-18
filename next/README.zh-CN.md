@@ -6,9 +6,9 @@
 
 角色只看得到两口钟时，即使港口铜钟更近，也应预览敲响礁石铜钟。如果有三口同名的钟，应当先问清楚。玩家随后说“不，整个任务取消”，刚才的提案就应撤下。只有游戏能提交世界状态的变更。
 
-这里是 **1.0 开发者预览 15**，与 [v0.9.5](../preview/README.zh-CN.md) 分开维护。请用空项目接入，避免重复加载程序集和插件。
+这里是 **1.0 开发者预览 16**，与 [v0.9.5](../preview/README.zh-CN.md) 分开维护。请用空项目接入，避免重复加载程序集和插件。
 
-> 八个新场景中答对 **637/704（90.48%）**，识别 111/112 次撤销。8 次错误提议中有 5 次本应不提议，3 次选错动作或目标。请保留玩家确认。
+> 八个新场景中答对 **639/704（90.77%）**，识别 109/112 次撤销。首句 P95 为 0.5686～0.9048 毫秒。有 1 次误提议、4 次选错动作或目标，请保留确认。
 
 [检查说话者、改口与误执行](intent/README.zh-CN.md) · [五份编码器的增量适配记录](Developer/checks/GATE.zh-CN.md) · [灯下拾遗的动作记忆](Developer/DevKit/acting/README.zh-CN.md)
 
@@ -16,7 +16,7 @@
 
 [馆员何时抬手](gesture/README.zh-CN.md) · [设置动作候选与预算](Developer/tendency/README.zh-CN.md)
 
-[安装插件或直接打开示例](engines/README.zh-CN.md) · [在本机重建安装包](export_engines.py)
+[安装插件或直接打开示例](engines/README.zh-CN.md) · [在本机重建安装包](export_engines.py) · [让角色从有限观测中发现异常](Developer/latent/README.zh-CN.md)
 
 ## 先试 24 段对话
 
@@ -43,8 +43,8 @@ python -X utf8 -I -B -S .artifacts/edge10/order_check.py --out .artifacts/bells.
 
 | [深夜调音台](Developer/DevKit/mixing/README.zh-CN.md) | [灯下拾遗](Developer/DevKit/stage/README.zh-CN.md) |
 | --- | --- |
-| [![钢琴音量仍为 40，右侧预览调低至 20](studio15/with-worker/studio-mixing.png)](studio15/with-worker/studio-mixing.png) | [![离线剧情模型选中抬指动作，右侧保留最近已演出的动作](studio15/with-worker/studio-lantern.png)](studio15/with-worker/studio-lantern.png) |
-| 预览不改变设备音量。[查看撤销界面](studio15/with-worker/studio-undo.png) | 在关键台词前选择小动作或跳过。[查看未装剧情模型时的界面](studio15/no-worker/studio-lantern.png) |
+| [![钢琴音量仍为 40，右侧预览调低至 20](studio16/with-worker/studio-mixing.png)](studio16/with-worker/studio-mixing.png) | [![离线剧情模型选中抬指动作，右侧保留最近已演出的动作](studio16/with-worker/studio-lantern.png)](studio16/with-worker/studio-lantern.png) |
+| 预览不改变设备音量。[查看撤销界面](studio16/with-worker/studio-undo.png) | 在关键台词前选择小动作或跳过。[查看未装剧情模型时的界面](studio16/no-worker/studio-lantern.png) |
 
 两张图均取自 Windows 试玩包实测。源码构建默认不含外部剧情模型。下方有可选接入步骤。
 

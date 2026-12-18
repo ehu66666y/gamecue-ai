@@ -11,9 +11,36 @@ const EMPTY := {}
 
 # No IDs, generations, permissions or previous results. Object.set() gets
 # the same validator as normal registration. Ignore all submitted values.
+# Derived only from the checked vocabulary. This holds raw spellings
+# grouped by normalized length and value, never IDs or observations.
+var _public_forms: Dictionary = EMPTY:
+	set(_ignored):
+		_public_forms = EMPTY
+		if _known_words.size() <= 128:
+			return
+		var forms := {}
+		for raw: String in _known_words:
+			var term: String = _known_words[raw]
+			if term.is_empty():
+				return
+			if not forms.has(term.length()):
+				forms[term.length()] = {}
+			var bucket: Dictionary = forms[term.length()]
+			if not bucket.has(term):
+				bucket[term] = []
+			bucket[term].append(raw)
+		for bucket: Dictionary in forms.values():
+			for aliases: Array in bucket.values():
+				aliases.make_read_only()
+			bucket.make_read_only()
+		forms.make_read_only()
+		_public_forms = forms
+
+
 var _known_words: Dictionary = EMPTY:
 	set(source):
 		_known_words = EMPTY
+		_public_forms = EMPTY
 		if source.is_empty() or source.size() > 4096:
 			return
 		var checked := {}
@@ -22,6 +49,7 @@ var _known_words: Dictionary = EMPTY:
 				checked[raw] = Language._normalize(raw)
 		checked.make_read_only()
 		_known_words = checked
+		_public_forms = EMPTY
 
 # Keep only public descriptors. Never retain distances, available actions,
 # permissions or observations. Revalidate even assignments via Object.set().
@@ -79,16 +107,28 @@ var _dialogue_read: Dictionary = EMPTY:
 			view = _view(source, _prepared, scene, _known_words)
 		if view.is_empty():
 			return
-		view = view.duplicate(true)
 		var rows: Array = view.items.values()
+		var frozen := true
+		for item: Dictionary in rows:
+			if not _frozen(item):
+				frozen = false
+				break
+		if not frozen:
+			view = view.duplicate(true)
+			rows = view.items.values()
 		var visible := {}
 		var words := _known_words
 		var known := scene.is_empty() and not words.is_empty()
+		var indexed := known and not _public_forms.is_empty() and rows.size() > 24
+		known = known and not indexed
 		for item: Dictionary in rows:
-			item.names.make_read_only()
-			item.tags.make_read_only()
-			item.verbs.make_read_only()
-			item.make_read_only()
+			if not frozen:
+				item.names.make_read_only()
+				item.tags.make_read_only()
+				item.verbs.make_read_only()
+				item.make_read_only()
+			if indexed and (not words.has(item.label) or not words.has_all(item.names)):
+				indexed = false
 			if known:
 				if not words.has(item.label):
 					known = false
@@ -105,7 +145,8 @@ var _dialogue_read: Dictionary = EMPTY:
 		view.make_read_only()
 		var copy := {"actor":view.actor, "revision":view.revision, "items":rows}
 		copy.make_read_only()
-		_dialogue_read = {"frame":copy,"view":view,"scene":scene,"visible":visible if known else EMPTY}
+		_dialogue_read = {"frame":copy,"view":view,"scene":scene,"visible":visible if known else EMPTY,
+				"forms":_public_forms if indexed else EMPTY}
 		_dialogue_read.make_read_only()
 
 
@@ -262,6 +303,7 @@ static func _frozen(item: Dictionary) -> bool:
 	return item.is_read_only() and item.verbs.is_read_only() and item.names.is_read_only() and item.tags.is_read_only()
 
 
+const MANDATORY := ["id", "generation", "label", "verbs", "tags", "names", "distance", "alignment"]
 const FULL_POSITION := ["id", "generation", "label", "verbs", "tags", "names",
 	"distance", "alignment", "player_distance", "horizontal"]
 
@@ -320,7 +362,10 @@ static func _view(frame: Dictionary, prepared: Dictionary = EMPTY, scene: Dictio
 			return {}
 		var row: Dictionary = input
 		var expected: Variant = expected_rows[objects.size()] if prepared_scene else null
-		if row.size() != FULL_POSITION.size() or not row.has_all(FULL_POSITION):
+		var partial := row.size() != FULL_POSITION.size()
+		if partial and (row.size() < 8 or row.size() > 9 or not row.has_all(MANDATORY) or \
+				row.size() != 8 + int(row.has("horizontal")) + int(row.has("player_distance"))) \
+				or not partial and not row.has_all(FULL_POSITION):
 			if not _valid_row(row, prepared, expected, words) or objects.has(row.id):
 				return {}
 			objects[row.id] = row
@@ -343,9 +388,18 @@ static func _view(frame: Dictionary, prepared: Dictionary = EMPTY, scene: Dictio
 			var aliases: Variant = row["names"]
 			if not aliases is Array or aliases.size() > 16:
 				return {}
-			for alias in aliases:
-				if not (alias is String and words.has(alias)) and not _plain(alias, 64):
-					return {}
+			var list: Array = aliases
+			if list.size() >= 4 and words.size() > 0 and words.has_all(list):
+				# Dictionary keys compare StringName and String by content.
+				# Check every element's exact type as well.
+				if list.get_typed_builtin() != TYPE_STRING:
+					for alias in list:
+						if not alias is String:
+							return {}
+			else:
+				for alias in list:
+					if not (alias is String and words.has(alias)) and not _plain(alias, 64):
+						return {}
 		elif expected == null:
 			var info: Variant = prepared.get(id)
 			if info == null or not is_same(info.generation, row["generation"]) or \
@@ -368,9 +422,13 @@ static func _view(frame: Dictionary, prepared: Dictionary = EMPTY, scene: Dictio
 				var names: Array = current
 				if names.size() != original.size():
 					return {}
-				for i in original.size():
-					if not is_same(original[i], names[i]):
-						return {}
+				# Array equality alone also accepts an equal StringName.
+				if names.get_typed_builtin() != TYPE_STRING:
+					for entry in names:
+						if not entry is String:
+							return {}
+				if original != names:
+					return {}
 		var verbs_value: Variant = row["verbs"]
 		if not verbs_value is Array:
 			return {}
@@ -401,10 +459,10 @@ static func _view(frame: Dictionary, prepared: Dictionary = EMPTY, scene: Dictio
 		var alignment: Variant = row["alignment"]
 		if not (alignment is float or alignment is int) or not is_finite(alignment):
 			return {}
-		var horizontal: Variant = row["horizontal"]
+		var horizontal: Variant = row.get("horizontal", 0) if partial else row["horizontal"]
 		if not (horizontal is float or horizontal is int) or not is_finite(horizontal):
 			return {}
-		var player_distance: Variant = row["player_distance"]
+		var player_distance: Variant = row.get("player_distance", 0) if partial else row["player_distance"]
 		if not (player_distance is float or player_distance is int) or not is_finite(player_distance):
 			return {}
 		if distance < 0 or absf(alignment) > 1 or player_distance < 0:
@@ -443,9 +501,11 @@ func _read(text: String, frame: Dictionary, tick: int, offered_verb: String, sco
 		var halt: RegEx = Language._patterns[0][0]
 		if halt.search(normalized) != null:
 			return _reply("cancel", "withdrawn")
+	var forms: Dictionary = EMPTY
 	var view: Dictionary
 	if not _dialogue_read.is_empty() and is_same(frame, _dialogue_read.frame) and is_same(_scene, _dialogue_read.scene):
 		view = _dialogue_read.view
+		forms = _dialogue_read.forms
 	else:
 		view = _view(frame, _prepared, _scene, _known_words)
 	if view.is_empty() and not _scene.is_empty():
@@ -470,7 +530,12 @@ func _read(text: String, frame: Dictionary, tick: int, offered_verb: String, sco
 	var choice: Dictionary
 	if not normalized.is_empty() and is_same(_language.get_script(), Language) and not _language._actions.is_empty() and \
 			(offered_verb == "" or _language._actions.has(offered_verb)):
-		choice = _language._read_normalized(normalized,frame.items,offered_verb,scope,scan,_scene,_known_words)
+		if forms.is_empty():
+			choice = _language._read_normalized(normalized,frame.items,offered_verb,scope,scan,_scene,_known_words)
+		else:
+			choice = _language._parse_catalog(normalized,frame.items,offered_verb,scope,scan,_scene,_known_words,forms)
+	elif not _known_words.is_empty() and is_same(_language.get_script(), Language):
+		choice = _language._read_catalog(text, frame.items, offered_verb, scope, scan, _scene, _known_words, forms)
 	else:
 		choice = _language._read(text, frame.items, offered_verb, scope, scan, _scene)
 	if choice.route != "preview":

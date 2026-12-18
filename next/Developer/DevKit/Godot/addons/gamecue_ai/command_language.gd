@@ -2665,7 +2665,9 @@ const GRAMS := {
 
 
 static func candidates(text: String) -> PackedByteArray:
-	var gate := PackedByteArray(DEFAULTS)
+	var gate := PackedByteArray()
+	gate.resize(DEFAULTS.size())
+	gate.fill(0)
 	var window := 0
 	for i in text.length():
 		var unit := text.unicode_at(i) & 65535
@@ -3279,8 +3281,9 @@ func _terms(text: String, hits: Dictionary) -> void:
 	# original word boundary and collision rules. No cached match results.
 	if _alias_starts.is_empty() or text.length()*2 >= _vocabulary.size():
 		for term: Array in _vocabulary:
-			if term[0] in text:
-				_match_alias(text,hits,term[0],term[1],term[2])
+			var word: String = term[0]
+			if text.contains(word):
+				_match_alias(text,hits,word,term[1],term[2])
 		return
 	var seen := {}
 	var last := -1
@@ -3414,6 +3417,11 @@ func resolve(input: String, frame: Dictionary, offered_verb: String = "") -> Dic
 
 # LiveCommands has already validated the same items before entering here.
 func _read(input: String, items: Array, offered_verb: String, scope: Variant = null, scan: Variant = null, scene: Dictionary = {}) -> Dictionary:
+	return _read_catalog(input, items, offered_verb, scope, scan, scene, {})
+
+
+func _read_catalog(input: String, items: Array, offered_verb: String, scope: Variant,
+		scan: Variant, scene: Dictionary, words: Dictionary, forms: Dictionary = {}) -> Dictionary:
 	if _actions.is_empty() or not Ledger._plain(input, 256) or _reserved(input) or \
 			(offered_verb != "" and not _actions.has(offered_verb)):
 		return _end("none", "invalid")
@@ -3421,11 +3429,49 @@ func _read(input: String, items: Array, offered_verb: String, scope: Variant = n
 	# Plainness and reserved characters were checked immediately above.
 	if input.length() <= 64 and Rules.units(input) <= 64 and _patterns[0][0].search(text) != null:
 		return _end("cancel", "withdrawn")
-	return _read_normalized(text,items,offered_verb,scope,scan,scene)
+	if not forms.is_empty():
+		return _parse_catalog(text, items, offered_verb, scope, scan, scene, words, forms)
+	return _read_normalized(text,items,offered_verb,scope,scan,scene,words)
 
 
 func _read_normalized(text: String, items: Array, offered_verb: String,
 		scope: Variant, scan: Variant, scene: Dictionary, words: Dictionary = {}) -> Dictionary:
+	return _parse_catalog(text, items, offered_verb, scope, scan, scene, words, {})
+
+
+# An index can reject an impossible spelling. Only the current, fully
+# validated frame supplies the associated IDs, in its original row order.
+# Fall back to the ordinary scan when many forms or widths are plausible.
+static func _scan_public(text: String, items: Array, hits: Dictionary, forms: Dictionary) -> bool:
+	var candidates := {}
+	var probes := 0
+	for width: int in forms:
+		var count := text.length() - width + 1
+		if count <= 0:
+			continue
+		probes += count
+		if probes > items.size() * 12:
+			return false
+		var bucket: Dictionary = forms[width]
+		for pos in count:
+			var word := text.substr(pos, width)
+			if bucket.has(word):
+				for raw: String in bucket[word]:
+					candidates[raw] = true
+					if candidates.size() > 4:
+						return false
+	if not candidates.is_empty():
+		for item: Dictionary in items:
+			var names: Array = item.names
+			var label: String = item.label
+			for raw: String in candidates:
+				if raw == label or names.has(raw):
+					_noun(text, hits, raw, item.id)
+	return true
+
+
+func _parse_catalog(text: String, items: Array, offered_verb: String,
+		scope: Variant, scan: Variant, scene: Dictionary, words: Dictionary, forms: Dictionary) -> Dictionary:
 	var hits := {}
 	_terms(text, hits)
 	# On internal re-reads a name occupying the whole line is conclusive
@@ -3436,7 +3482,8 @@ func _read_normalized(text: String, items: Array, offered_verb: String,
 			for entry: Array in bucket[text]:
 				_noun(text, hits, entry[0], entry[1])
 	if scan != null or scene.is_empty() or not hits.has(0) or hits[0].width != text.length():
-		_nouns(text, items, hits, scene, words)
+		if forms.is_empty() or not _scan_public(text, items, hits, forms):
+			_nouns(text, items, hits, scene, words)
 	# Only for the internal re-read, after longest-match alias resolution.
 	# An exact, unique name has no ordinal, second-place tie or modifier.
 	# Do not use this shortcut for a caller that needs scope, token offsets
@@ -3606,7 +3653,7 @@ func _read_normalized(text: String, items: Array, offered_verb: String,
 static func _nouns(text: String, items: Array, hits: Dictionary, scene: Dictionary, words: Dictionary = {}) -> void:
 	if not scene.is_empty() and scene.count <= 256 and scene.has("visible"):
 		for term: String in scene.visible:
-			if term in text:
+			if text.contains(term):
 				for entry: Array in scene.terms[term.length()][term]:
 					if entry[0] == term:
 						_match_alias(text, hits, term, NOUN, entry[1])
@@ -3621,7 +3668,7 @@ static func _nouns(text: String, items: Array, hits: Dictionary, scene: Dictiona
 				continue
 			var terms: Dictionary = scene.terms[width]
 			for term: String in terms:
-				if term in text:
+				if text.contains(term):
 					for entry: Array in terms[term]:
 						if entry[0] == term:
 							_match_alias(text, hits, term, NOUN, entry[1])
@@ -3632,10 +3679,12 @@ static func _nouns(text: String, items: Array, hits: Dictionary, scene: Dictiona
 		for item: Dictionary in items:
 			var id: String = item.id
 			var label: String = item.label
-			if not words.has(label) or words[label] in text:
+			var folded_label: String = words.get(label, "")
+			if folded_label.is_empty() or text.contains(folded_label):
 				_noun(text,hits,label,id)
 			for alias: String in item.names:
-				if not words.has(alias) or words[alias] in text:
+				var folded_alias: String = words.get(alias, "")
+				if folded_alias.is_empty() or text.contains(folded_alias):
 					_noun(text,hits,alias,id)
 		return
 	if scene.is_empty():

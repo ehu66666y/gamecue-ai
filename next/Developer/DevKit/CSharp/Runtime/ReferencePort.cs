@@ -11,11 +11,13 @@ namespace LSM.GameAI.Cooperation
         internal long CurrentTick => live.CurrentTick;
 
         // Called only on the same already-validated input that returned
-        // missing_reference. Never supply a verb from an unbound pronoun.
+        // missing_reference or missing_axis. An English or Chinese whole-turn
+        // relative expression is required before consulting anchor geometry.
         internal string RelativeAction(string text, TurnContext frame, string offered)
         {
             try
             {
+                if (glossary!=null && glossary.Missing(text,frame)) return "";
                 var u = Mark(Normalize(text),frame);
                 if (u.Collision || u.Names.Count != 0 || u.Actions.Count > 1 ||
                     !SpeechSignals.EdgeRelative.IsMatch(u.Line)) return "";
@@ -127,10 +129,11 @@ namespace LSM.GameAI.Cooperation
                     receipt = shown;
                     return Pending = new View("preview",shown.Reason,shown);
                 }
-                if (shown.Route != "clarify" || shown.Reason != "missing_reference")
+                if (shown.Route != "clarify" || (shown.Reason != "missing_reference" &&
+                    shown.Reason != "missing_axis"))
                     return Reject(shown.Reason,shown.Route);
                 verb = reader.RelativeAction(text,bound.Context,offeredVerb ?? "");
-                if (verb == "") return Reject("missing_reference","clarify");
+                if (verb == "") return Reject(shown.Reason,"clarify");
                 return Resolve("");
             }
             catch { Stop(); throw; }

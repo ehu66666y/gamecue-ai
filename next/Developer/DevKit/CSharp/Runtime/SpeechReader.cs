@@ -993,7 +993,7 @@ namespace LSM.GameAI.Cooperation
                         (!S.Terminal.IsMatch(text) || S.PhraseReportedStop.IsMatch(text)))
                         return Current = Hold("observed","none");
                 }
-                catch (RegexMatchTimeoutException) { return shown; }
+                catch (RegexMatchTimeoutException) { return Current=Hold("timeout"); }
             }
             if (shown.Route != "preview" && shown.Route != "none" && shown.Route != "clarify" ||
                 shown.Reason == "invalid" || shown.Reason == "timeout" || shown.Reason == "alias_collision" ||

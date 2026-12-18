@@ -1,14 +1,24 @@
 # 更新记录
 
+## 1.0 Developer Preview 16 · 2026-12-18 · Source preview
+
+A complete new command can follow a quotation. A question about cost, a revoked instruction or an unmet condition cannot authorize the action. The relative reference adapter again resolves requests measured from another object. [Replay 4,476 known cases](next/intent/README.md) across 16 schedules. With 128 visible items the measured P95 values were 0.3640 ms on .NET, 2.2970 ms on Godot and 0.4181 ms on Unity Mono.
+
+[Eight new scenes](next/TESTING.md) · 639/704 correct (90.77%), including 109/112 withdrawals. Five unsafe proposals block promotion. Preview 15 scored 639/704 on the same inputs. [Engine packages](next/engines/README.md) include a Godot add-on, a standalone Godot example and one Unity tarball with optional samples. Both engine packages include an optional [predictor for partial observations](next/Developer/latent/README.md). Tests inject timeouts at four decision points and verify that a withdrawal cannot leave a pending action behind.
+
+[4,476 个开发用例](next/intent/README.zh-CN.md)在 16 种时序下复测。重点检查转述后接新命令、询价、撤销整组动作和未满足的前提。恢复以另一物体为参照的相对位置请求。128 件可见物体时，.NET、Godot 和 Unity Mono 的 P95 分别为 0.3640、2.2970、0.4181 毫秒。
+
+[八个新场景](next/TESTING.zh-CN.md) · 639/704（90.77%），识别 109/112 次撤销。5 次错误提议，未通过正式版验收。预览 15 同题答对 639 条。[引擎安装包](next/engines/README.zh-CN.md)提供 Godot 插件、独立示例和附带可选示例的 Unity 包。两个引擎包都附带可选的[有限观测预测器](next/Developer/latent/README.zh-CN.md)。在四个判断环节主动触发超时，检查撤销后有没有遗留待执行动作。
+
 ## 1.0 Developer Preview 15 · 2026-12-18 · Source preview
 
 An interrupted verb can still refer to a named object. A change of owner, a question about suitability or a past action can invalidate that reading. [Replay 3,734 known cases](next/intent/README.md) across 16 schedules. With 128 visible items the measured P95 values were 0.3107 ms on .NET, 2.0540 ms on Godot and 0.3144 ms on Unity Mono.
 
-[Eight new scenes](next/TESTING.md) · 637/704 correct (90.48%), with 111/112 withdrawals recognized. Eight unsafe proposals block promotion. Preview 14 scored 634/704 on the same inputs. [Engine packages](next/engines/README.md) include a Godot add-on, a standalone Godot example and one Unity tarball with optional samples. Their desk tests cover a hidden rack, withdrawal after reservation, replacement and duplicate settlement.
+[Eight new scenes](next/history/preview15.md) · 637/704 correct (90.48%), with 111/112 withdrawals recognized. Eight unsafe proposals block promotion. Preview 14 scored 634/704 on the same inputs. [Engine packages](next/engines/README.md) include a Godot add-on, a standalone Godot example and one Unity tarball with optional samples. Their desk tests cover a hidden rack, withdrawal after reservation, replacement and duplicate settlement.
 
 [3,734 个开发用例](next/intent/README.zh-CN.md)在 16 种时序下复测。重点检查口令中被物体名隔开的动作、物主改变、追问用途和对已完成事件的描述。128 件可见物体时，.NET、Godot 和 Unity Mono 的 P95 分别为 0.3107、2.0540、0.3144 毫秒。
 
-[八个新场景](next/TESTING.zh-CN.md) · 637/704（90.48%），识别 111/112 次撤销。8 个错误提议阻止了正式发布。预览 14 同题答对 634 条。[引擎安装包](next/engines/README.zh-CN.md)提供 Godot 插件、独立示例和附带可选示例的 Unity 包。两端物料台都要在物体不可见、预留后撤回、实例被替换或收到重复提交时阻止错误写入。
+[八个新场景](next/history/preview15.zh-CN.md) · 637/704（90.48%），识别 111/112 次撤销。8 个错误提议阻止了正式发布。预览 14 同题答对 634 条。[引擎安装包](next/engines/README.zh-CN.md)提供 Godot 插件、独立示例和附带可选示例的 Unity 包。两端物料台都要在物体不可见、预留后撤回、实例被替换或收到重复提交时阻止错误写入。
 
 ## 1.0 Developer Preview 14 · 2026-12-18 · Source preview
 

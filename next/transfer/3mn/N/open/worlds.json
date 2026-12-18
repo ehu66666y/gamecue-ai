@@ -1,0 +1,959 @@
+[
+  {
+    "id": "sqgeqywlo",
+    "actor": "tkmjpeesy",
+    "addresses": [
+      "Mina",
+      "米娜"
+    ],
+    "verbs": {
+      "iqoozcnev": [
+        "fold",
+        "fold up",
+        "叠",
+        "叠好",
+        "叠起来",
+        "折",
+        "折好",
+        "折起来",
+        "折叠"
+      ],
+      "orblgmwvl": [
+        "hang",
+        "hang up",
+        "put on a hanger",
+        "挂",
+        "挂起",
+        "挂起来",
+        "挂好",
+        "挂上",
+        "上衣架"
+      ],
+      "jzxetdmga": [
+        "iron",
+        "press",
+        "smooth out",
+        "熨",
+        "熨平",
+        "烫",
+        "烫平",
+        "熨烫"
+      ],
+      "iktcfvbcj": [
+        "bag",
+        "bag up",
+        "pack",
+        "pack up",
+        "put in a bag",
+        "wrap up",
+        "装袋",
+        "打包",
+        "装进袋子",
+        "装袋子",
+        "装起来",
+        "装好"
+      ]
+    },
+    "items": [
+      {
+        "id": "onmzajusk",
+        "label": "Silk scarf",
+        "names": [
+          "silk scarf",
+          "scarf",
+          "silk neckerchief",
+          "neckerchief",
+          "丝巾",
+          "真丝围巾",
+          "围巾",
+          "真丝丝巾",
+          "方巾",
+          "丝质方巾"
+        ],
+        "generation": 2,
+        "verbs": [
+          "iktcfvbcj",
+          "jzxetdmga",
+          "iqoozcnev",
+          "orblgmwvl"
+        ],
+        "distance": 4.3017,
+        "player_distance": 4.08,
+        "horizontal": -1.92,
+        "alignment": 0.882353
+      },
+      {
+        "id": "zzxsgcprr",
+        "label": "Plum cardigan",
+        "names": [
+          "plum cardigan",
+          "purple cardigan",
+          "cardigan",
+          "sweater",
+          "purple sweater",
+          "plum sweater",
+          "knitwear",
+          "梅紫色开衫",
+          "紫色开衫",
+          "紫开衫",
+          "开衫",
+          "毛衣",
+          "紫毛衣",
+          "紫色毛衣",
+          "针织衫"
+        ],
+        "generation": 3,
+        "verbs": [
+          "orblgmwvl",
+          "iqoozcnev",
+          "iktcfvbcj"
+        ],
+        "distance": 4.5525,
+        "player_distance": 3.0842,
+        "horizontal": -2.9,
+        "alignment": 0.340441
+      },
+      {
+        "id": "mwlyngbqg",
+        "label": "Checked shirt",
+        "names": [
+          "checked shirt",
+          "plaid shirt",
+          "check shirt",
+          "checkered shirt",
+          "shirt",
+          "button-down",
+          "格子衬衫",
+          "格纹衬衫",
+          "格子衬衣",
+          "格衬衫",
+          "衬衣",
+          "衬衫"
+        ],
+        "generation": 2,
+        "verbs": [
+          "iktcfvbcj",
+          "iqoozcnev",
+          "jzxetdmga",
+          "orblgmwvl"
+        ],
+        "distance": 2.3778,
+        "player_distance": 0.8504,
+        "horizontal": -0.64,
+        "alignment": 0.658505
+      },
+      {
+        "id": "suwjqnbql",
+        "label": "Striped shirt",
+        "names": [
+          "striped shirt",
+          "pinstripe shirt",
+          "stripy shirt",
+          "striped button-down",
+          "shirt",
+          "button-down",
+          "条纹衬衫",
+          "条纹衬衣",
+          "条子衬衫",
+          "条纹衫",
+          "细条纹衬衫",
+          "衬衣",
+          "衬衫"
+        ],
+        "generation": 4,
+        "verbs": [
+          "iktcfvbcj",
+          "orblgmwvl",
+          "jzxetdmga",
+          "iqoozcnev"
+        ],
+        "distance": 1.3314,
+        "player_distance": 3.3242,
+        "horizontal": 2.4,
+        "alignment": 0.691905
+      },
+      {
+        "id": "gvvteqqvo",
+        "label": "Denim vest",
+        "names": [
+          "denim vest",
+          "jean vest",
+          "vest",
+          "denim waistcoat",
+          "waistcoat",
+          "牛仔马甲",
+          "牛仔背心",
+          "马甲",
+          "牛仔坎肩",
+          "坎肩",
+          "背心"
+        ],
+        "generation": 6,
+        "verbs": [
+          "iqoozcnev",
+          "orblgmwvl",
+          "iktcfvbcj",
+          "jzxetdmga"
+        ],
+        "distance": 1.9461,
+        "player_distance": 2.3514,
+        "horizontal": 0.08,
+        "alignment": 0.999421
+      },
+      {
+        "id": "hdtuhjvmw",
+        "label": "Gray pullover",
+        "names": [
+          "gray pullover",
+          "grey pullover",
+          "pullover",
+          "gray sweater",
+          "grey sweater",
+          "sweater",
+          "knitwear",
+          "灰色套头毛衣",
+          "灰毛衣",
+          "灰色毛衣",
+          "套头衫",
+          "套头毛衣",
+          "毛衣",
+          "灰色套头衫",
+          "针织衫"
+        ],
+        "generation": 9,
+        "verbs": [
+          "iktcfvbcj",
+          "iqoozcnev",
+          "orblgmwvl"
+        ],
+        "distance": 0.5186,
+        "player_distance": 1.523,
+        "horizontal": 1.25,
+        "alignment": 0.571257
+      }
+    ]
+  },
+  {
+    "id": "conqdtizx",
+    "actor": "gtaahccix",
+    "addresses": [
+      "Nico",
+      "尼科"
+    ],
+    "verbs": {
+      "hrloglece": [
+        "cover",
+        "cover up",
+        "put a lid on",
+        "put the lid on",
+        "put a cover on",
+        "盖",
+        "盖好",
+        "盖上",
+        "盖起来",
+        "盖住",
+        "加盖",
+        "罩上",
+        "罩住"
+      ],
+      "pcrsijvrf": [
+        "slice",
+        "cut",
+        "slice up",
+        "cut up",
+        "portion",
+        "portion out",
+        "切",
+        "切开",
+        "切好",
+        "切片",
+        "切块",
+        "切份",
+        "切成片",
+        "分切"
+      ],
+      "nceuvfrme": [
+        "chill",
+        "refrigerate",
+        "put in the fridge",
+        "pop in the fridge",
+        "cool down",
+        "冷藏",
+        "冰",
+        "冰一下",
+        "放冰箱",
+        "放进冰箱",
+        "进冰箱",
+        "搁冰箱",
+        "送进冷藏柜"
+      ],
+      "iqpomfair": [
+        "glaze",
+        "coat with glaze",
+        "brush with glaze",
+        "ice",
+        "淋糖霜",
+        "挂糖霜",
+        "刷糖浆",
+        "上糖霜",
+        "刷糖霜",
+        "淋糖衣",
+        "浇糖霜",
+        "上糖衣"
+      ]
+    },
+    "items": [
+      {
+        "id": "nkanebfdo",
+        "label": "Hazelnut cake",
+        "names": [
+          "hazelnut cake",
+          "nut cake",
+          "hazelnut sponge",
+          "cake",
+          "sponge cake",
+          "榛子蛋糕",
+          "榛果蛋糕",
+          "榛子海绵蛋糕",
+          "海绵蛋糕",
+          "蛋糕"
+        ],
+        "generation": 4,
+        "verbs": [
+          "pcrsijvrf",
+          "iqpomfair",
+          "hrloglece",
+          "nceuvfrme"
+        ],
+        "distance": 0.5385,
+        "player_distance": 2.4789,
+        "horizontal": -1.85,
+        "alignment": 0.665615
+      },
+      {
+        "id": "rdlcmdpei",
+        "label": "Tray of brownies",
+        "names": [
+          "tray of brownies",
+          "brownies",
+          "brownie tray",
+          "pan of brownies",
+          "chocolate brownies",
+          "brownie slab",
+          "布朗尼",
+          "巧克力布朗尼",
+          "烤盘布朗尼",
+          "整盘布朗尼",
+          "布朗尼烤盘"
+        ],
+        "generation": 8,
+        "verbs": [
+          "pcrsijvrf",
+          "hrloglece",
+          "nceuvfrme"
+        ],
+        "distance": 3.3895,
+        "player_distance": 2.7987,
+        "horizontal": 1.52,
+        "alignment": 0.839666
+      },
+      {
+        "id": "uazztmpge",
+        "label": "Cherry pie",
+        "names": [
+          "cherry pie",
+          "cherry lattice pie",
+          "pie",
+          "fruit pie",
+          "樱桃派",
+          "樱桃馅饼",
+          "车厘子派",
+          "车厘子馅饼",
+          "馅饼",
+          "水果派",
+          "派"
+        ],
+        "generation": 6,
+        "verbs": [
+          "pcrsijvrf",
+          "nceuvfrme",
+          "hrloglece"
+        ],
+        "distance": 2.2931,
+        "player_distance": 0.7159,
+        "horizontal": 0.54,
+        "alignment": 0.656524
+      },
+      {
+        "id": "gowtxbskq",
+        "label": "Lemon cake",
+        "names": [
+          "lemon cake",
+          "lemon drizzle cake",
+          "lemon sponge",
+          "cake",
+          "sponge cake",
+          "柠檬蛋糕",
+          "柠檬海绵蛋糕",
+          "柠檬糕",
+          "海绵蛋糕",
+          "蛋糕"
+        ],
+        "generation": 7,
+        "verbs": [
+          "nceuvfrme",
+          "hrloglece",
+          "pcrsijvrf",
+          "iqpomfair"
+        ],
+        "distance": 4.3012,
+        "player_distance": 2.93,
+        "horizontal": 2.65,
+        "alignment": 0.426619
+      },
+      {
+        "id": "ewtygnugp",
+        "label": "Banana loaf",
+        "names": [
+          "banana loaf",
+          "banana bread",
+          "banana nut bread",
+          "loaf",
+          "bread",
+          "loaf of banana bread",
+          "香蕉面包",
+          "香蕉吐司",
+          "香蕉核桃面包",
+          "面包",
+          "吐司"
+        ],
+        "generation": 11,
+        "verbs": [
+          "hrloglece",
+          "nceuvfrme",
+          "pcrsijvrf",
+          "iqpomfair"
+        ],
+        "distance": 2.3951,
+        "player_distance": 2.9508,
+        "horizontal": -0.07,
+        "alignment": 0.999719
+      },
+      {
+        "id": "xierndqfo",
+        "label": "Apple pie",
+        "names": [
+          "apple pie",
+          "apple lattice pie",
+          "pie",
+          "fruit pie",
+          "苹果派",
+          "苹果馅饼",
+          "苹果馅派",
+          "馅饼",
+          "水果派",
+          "派"
+        ],
+        "generation": 3,
+        "verbs": [
+          "nceuvfrme",
+          "hrloglece",
+          "pcrsijvrf"
+        ],
+        "distance": 2.1593,
+        "player_distance": 4.162,
+        "horizontal": -3.25,
+        "alignment": 0.624695
+      }
+    ]
+  },
+  {
+    "id": "ewzxjbunj",
+    "actor": "xtrdudutk",
+    "addresses": [
+      "Kai",
+      "阿凯"
+    ],
+    "verbs": {
+      "qwoyirris": [
+        "inflate",
+        "pump",
+        "pump up",
+        "air up",
+        "fill with air",
+        "top up the air",
+        "充气",
+        "打气",
+        "补气",
+        "充点气",
+        "打点气",
+        "打足气",
+        "打满气",
+        "补点气"
+      ],
+      "fakfqaphn": [
+        "wash",
+        "wash down",
+        "wash off",
+        "hose",
+        "hose down",
+        "rinse",
+        "rinse off",
+        "clean",
+        "清洗",
+        "洗",
+        "洗净",
+        "冲",
+        "冲洗",
+        "冲干净",
+        "洗干净",
+        "冲一冲"
+      ],
+      "ohloxaugb": [
+        "lock",
+        "lock up",
+        "chain",
+        "chain up",
+        "padlock",
+        "锁",
+        "上锁",
+        "锁好",
+        "锁上",
+        "锁起来",
+        "用链子锁住"
+      ],
+      "jshdtkifr": [
+        "oil",
+        "lubricate",
+        "lube",
+        "grease",
+        "上油",
+        "加润滑油",
+        "润滑",
+        "抹油",
+        "涂油",
+        "上点油",
+        "上润滑油",
+        "涂点油",
+        "上个油"
+      ]
+    },
+    "items": [
+      {
+        "id": "obnubklal",
+        "label": "Garden cart",
+        "names": [
+          "garden cart",
+          "yard cart",
+          "handcart",
+          "garden trolley",
+          "cart",
+          "trolley",
+          "手推车",
+          "园艺推车",
+          "小推车",
+          "花园推车",
+          "园艺手推车",
+          "推车"
+        ],
+        "generation": 3,
+        "verbs": [
+          "ohloxaugb",
+          "jshdtkifr",
+          "fakfqaphn",
+          "qwoyirris"
+        ],
+        "distance": 1.9272,
+        "player_distance": 4.2323,
+        "horizontal": -4.1,
+        "alignment": 0.248091
+      },
+      {
+        "id": "aelenzxiv",
+        "label": "Kick scooter",
+        "names": [
+          "scooter",
+          "kick scooter",
+          "push scooter",
+          "foot scooter",
+          "滑板车",
+          "脚蹬滑板车",
+          "脚踏滑板车",
+          "两轮滑板车"
+        ],
+        "generation": 8,
+        "verbs": [
+          "fakfqaphn",
+          "jshdtkifr",
+          "qwoyirris",
+          "ohloxaugb"
+        ],
+        "distance": 3.1791,
+        "player_distance": 3.6314,
+        "horizontal": 0.1,
+        "alignment": 0.999621
+      },
+      {
+        "id": "sdzipixgs",
+        "label": "Cargo bicycle",
+        "names": [
+          "cargo bike",
+          "cargo bicycle",
+          "delivery bike",
+          "freight bike",
+          "bike",
+          "bicycle",
+          "cycle",
+          "货运自行车",
+          "载货自行车",
+          "货运车",
+          "货运单车",
+          "送货车",
+          "载货车",
+          "自行车",
+          "单车"
+        ],
+        "generation": 12,
+        "verbs": [
+          "fakfqaphn",
+          "ohloxaugb",
+          "qwoyirris",
+          "jshdtkifr"
+        ],
+        "distance": 6.9261,
+        "player_distance": 5.2541,
+        "horizontal": 3.98,
+        "alignment": 0.652827
+      },
+      {
+        "id": "uwvkclnmx",
+        "label": "Loose front wheel",
+        "names": [
+          "loose front wheel",
+          "front wheel",
+          "front tire",
+          "front tyre",
+          "wheel",
+          "tire",
+          "tyre",
+          "前轮",
+          "前车轮",
+          "前胎",
+          "前轮胎",
+          "轮子",
+          "车轮",
+          "轮胎"
+        ],
+        "generation": 2,
+        "verbs": [
+          "jshdtkifr",
+          "fakfqaphn",
+          "qwoyirris"
+        ],
+        "distance": 2.0404,
+        "player_distance": 1.8137,
+        "horizontal": -1.36,
+        "alignment": 0.661622
+      },
+      {
+        "id": "psmvqifuy",
+        "label": "Folding bicycle",
+        "names": [
+          "folding bike",
+          "folding bicycle",
+          "fold-up bike",
+          "foldable bike",
+          "bike",
+          "bicycle",
+          "cycle",
+          "折叠自行车",
+          "折叠车",
+          "小折",
+          "折叠单车",
+          "自行车",
+          "单车"
+        ],
+        "generation": 5,
+        "verbs": [
+          "fakfqaphn",
+          "jshdtkifr",
+          "qwoyirris",
+          "ohloxaugb"
+        ],
+        "distance": 0.4245,
+        "player_distance": 3.8652,
+        "horizontal": -2.6,
+        "alignment": 0.73994
+      },
+      {
+        "id": "mrzpvqfdh",
+        "label": "Loose rear wheel",
+        "names": [
+          "loose rear wheel",
+          "rear wheel",
+          "back wheel",
+          "rear tire",
+          "rear tyre",
+          "back tire",
+          "wheel",
+          "tire",
+          "tyre",
+          "后轮",
+          "后车轮",
+          "后胎",
+          "后轮胎",
+          "轮子",
+          "车轮",
+          "轮胎"
+        ],
+        "generation": 6,
+        "verbs": [
+          "fakfqaphn",
+          "jshdtkifr",
+          "qwoyirris"
+        ],
+        "distance": 4.4677,
+        "player_distance": 1.2254,
+        "horizontal": 1.1,
+        "alignment": 0.440673
+      }
+    ]
+  },
+  {
+    "id": "yxibkrmpl",
+    "actor": "ziqbmjcot",
+    "addresses": [
+      "Anya",
+      "安雅"
+    ],
+    "verbs": {
+      "acyfcacio": [
+        "mist",
+        "spritz",
+        "spray",
+        "give a misting",
+        "喷水",
+        "喷雾",
+        "喷点水",
+        "喷湿",
+        "喷一喷",
+        "喷洒",
+        "喷点水雾",
+        "喷雾保湿"
+      ],
+      "sspdjrqfc": [
+        "repot",
+        "re-pot",
+        "pot up",
+        "change pots",
+        "move to a new pot",
+        "换盆",
+        "移盆",
+        "换个盆",
+        "倒盆",
+        "移栽",
+        "换大盆",
+        "换个大盆"
+      ],
+      "omrefvgfv": [
+        "water",
+        "give a drink",
+        "soak",
+        "浇水",
+        "浇",
+        "浇透",
+        "浇点水",
+        "浇足水",
+        "灌水",
+        "浇一浇"
+      ],
+      "amzpldgcw": [
+        "prune",
+        "trim",
+        "cut back",
+        "clip",
+        "trim back",
+        "修剪",
+        "修枝",
+        "剪枝",
+        "剪",
+        "修一修",
+        "修整",
+        "剪短",
+        "打理枝条"
+      ]
+    },
+    "items": [
+      {
+        "id": "grinhlian",
+        "label": "Boston fern",
+        "names": [
+          "Boston fern",
+          "fern",
+          "sword fern",
+          "波士顿蕨",
+          "蕨",
+          "蕨类",
+          "蕨盆栽",
+          "肾蕨",
+          "蕨草"
+        ],
+        "generation": 13,
+        "verbs": [
+          "sspdjrqfc",
+          "omrefvgfv",
+          "acyfcacio",
+          "amzpldgcw"
+        ],
+        "distance": 2.3901,
+        "player_distance": 4.2512,
+        "horizontal": 0.1,
+        "alignment": 0.999723
+      },
+      {
+        "id": "zeypuxvmn",
+        "label": "Ivy basket",
+        "names": [
+          "ivy basket",
+          "ivy",
+          "hanging ivy",
+          "English ivy",
+          "basket of ivy",
+          "hanging basket",
+          "basket",
+          "常春藤吊篮",
+          "常春藤",
+          "吊篮常春藤",
+          "常春藤吊盆",
+          "吊篮",
+          "吊盆"
+        ],
+        "generation": 7,
+        "verbs": [
+          "amzpldgcw",
+          "acyfcacio",
+          "omrefvgfv"
+        ],
+        "distance": 4.7186,
+        "player_distance": 3.4,
+        "horizontal": -3.08,
+        "alignment": 0.423529
+      },
+      {
+        "id": "exnjrixwq",
+        "label": "Cactus",
+        "names": [
+          "cactus",
+          "barrel cactus",
+          "golden barrel",
+          "succulent",
+          "仙人掌",
+          "仙人球",
+          "金琥",
+          "金琥球",
+          "多肉"
+        ],
+        "generation": 3,
+        "verbs": [
+          "sspdjrqfc",
+          "omrefvgfv"
+        ],
+        "distance": 3.09,
+        "player_distance": 2.8096,
+        "horizontal": -1.54,
+        "alignment": 0.836405
+      },
+      {
+        "id": "mwvwkdhst",
+        "label": "Petunia basket",
+        "names": [
+          "petunia basket",
+          "petunias",
+          "petunia",
+          "hanging petunias",
+          "basket of petunias",
+          "hanging basket",
+          "basket",
+          "矮牵牛吊篮",
+          "矮牵牛",
+          "矮牵牛花",
+          "矮牵牛吊盆",
+          "吊篮",
+          "吊盆"
+        ],
+        "generation": 2,
+        "verbs": [
+          "acyfcacio",
+          "amzpldgcw",
+          "omrefvgfv"
+        ],
+        "distance": 2.3947,
+        "player_distance": 3.6293,
+        "horizontal": 3.5,
+        "alignment": 0.264516
+      },
+      {
+        "id": "fxmyburnm",
+        "label": "Lemon sapling",
+        "names": [
+          "lemon sapling",
+          "lemon tree",
+          "young lemon tree",
+          "lemon seedling",
+          "sapling",
+          "tree",
+          "seedling",
+          "柠檬树苗",
+          "柠檬树",
+          "柠檬苗",
+          "小柠檬树",
+          "树苗",
+          "小树",
+          "幼苗"
+        ],
+        "generation": 10,
+        "verbs": [
+          "sspdjrqfc",
+          "amzpldgcw",
+          "acyfcacio",
+          "omrefvgfv"
+        ],
+        "distance": 0.4958,
+        "player_distance": 2.7869,
+        "horizontal": 1.92,
+        "alignment": 0.72482
+      },
+      {
+        "id": "gizreabyi",
+        "label": "Olive sapling",
+        "names": [
+          "olive sapling",
+          "olive tree",
+          "young olive tree",
+          "olive seedling",
+          "sapling",
+          "tree",
+          "seedling",
+          "橄榄树苗",
+          "橄榄树",
+          "橄榄苗",
+          "小橄榄树",
+          "树苗",
+          "小树",
+          "幼苗"
+        ],
+        "generation": 2,
+        "verbs": [
+          "acyfcacio",
+          "omrefvgfv",
+          "sspdjrqfc",
+          "amzpldgcw"
+        ],
+        "distance": 2.8041,
+        "player_distance": 0.9407,
+        "horizontal": -0.68,
+        "alignment": 0.690981
+      }
+    ]
+  }
+]

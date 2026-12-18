@@ -25,22 +25,22 @@
 <path d="M690 144V370" stroke="#d3ded9" stroke-dasharray="3 5"/>
 <text x="690" y="393" font-size="14" font-weight="400" fill="#476069" text-anchor="middle">4</text>
 <text x="32" y="183" font-size="19" font-weight="620" fill="#162e36" text-anchor="start">.NET</text>
-<rect x="202" y="156" width="213.26" height="16" fill="#b76532"/>
-<text x="425" y="169" font-size="16" font-weight="580" fill="#162e36" text-anchor="start">1.748</text>
-<rect x="202" y="183" width="63.62" height="16" fill="#007464"/>
-<text x="276" y="196" font-size="16" font-weight="580" fill="#162e36" text-anchor="start">0.521</text>
-<text x="939" y="183" font-size="19" font-weight="600" fill="#162e36" text-anchor="end">14.98</text>
+<rect x="202" y="156" width="293.86" height="16" fill="#b76532"/>
+<text x="506" y="169" font-size="16" font-weight="580" fill="#162e36" text-anchor="start">2.409</text>
+<rect x="202" y="183" width="72.39" height="16" fill="#007464"/>
+<text x="284" y="196" font-size="16" font-weight="580" fill="#162e36" text-anchor="start">0.593</text>
+<text x="939" y="183" font-size="19" font-weight="600" fill="#162e36" text-anchor="end">17.67</text>
 <text x="32" y="261" font-size="19" font-weight="620" fill="#162e36" text-anchor="start">Godot</text>
-<rect x="202" y="234" width="101.81" height="16" fill="#b76532"/>
-<text x="314" y="247" font-size="16" font-weight="580" fill="#162e36" text-anchor="start">0.835</text>
-<rect x="202" y="261" width="109.01" height="16" fill="#007464"/>
-<text x="321" y="274" font-size="16" font-weight="580" fill="#162e36" text-anchor="start">0.893</text>
-<text x="939" y="261" font-size="19" font-weight="600" fill="#162e36" text-anchor="end">8.67</text>
+<rect x="202" y="234" width="97.36" height="16" fill="#b76532"/>
+<text x="309" y="247" font-size="16" font-weight="580" fill="#162e36" text-anchor="start">0.798</text>
+<rect x="202" y="261" width="91.13" height="16" fill="#007464"/>
+<text x="303" y="274" font-size="16" font-weight="580" fill="#162e36" text-anchor="start">0.747</text>
+<text x="939" y="261" font-size="19" font-weight="600" fill="#162e36" text-anchor="end">7.82</text>
 <text x="32" y="339" font-size="19" font-weight="620" fill="#162e36" text-anchor="start">Unity Mono</text>
-<rect x="202" y="312" width="188.50" height="16" fill="#b76532"/>
-<text x="401" y="325" font-size="16" font-weight="580" fill="#162e36" text-anchor="start">1.545</text>
-<rect x="202" y="339" width="81.14" height="16" fill="#007464"/>
-<text x="293" y="352" font-size="16" font-weight="580" fill="#162e36" text-anchor="start">0.665</text>
-<text x="939" y="339" font-size="19" font-weight="600" fill="#162e36" text-anchor="end">18.35</text>
+<rect x="202" y="312" width="191.91" height="16" fill="#b76532"/>
+<text x="404" y="325" font-size="16" font-weight="580" fill="#162e36" text-anchor="start">1.573</text>
+<rect x="202" y="339" width="118.74" height="16" fill="#007464"/>
+<text x="331" y="352" font-size="16" font-weight="580" fill="#162e36" text-anchor="start">0.973</text>
+<text x="939" y="339" font-size="19" font-weight="600" fill="#162e36" text-anchor="end">24.62</text>
 <text x="32" y="423" font-size="15" font-weight="400" fill="#476069" text-anchor="start">Windows development test. Read time excludes setup, generation and game execution.</text>
 </g></svg>

@@ -24,6 +24,12 @@
 
 这是刻意简化的教学例子。游戏仍须校验权限、目标实例、时效和玩家接管。接入局部感知、习惯动作与指代复核时，先在宿主验证。包内没有云端凭据、生成式模型或原生推理进程。基础交互可离线运行。
 
+## 给同伴加一次回头观察
+
+两个引擎包都已包含 `TideProbe` 和 `ObservationForecast`。在源码的 `next/Developer` 目录运行 `python -I -B -S latent/run.py --verify --model paired --export tide.bin`，将得到的文件作为字节数组交给角色。Godot 从 `res://addons/gamecue_reader/tide_probe.gd` 加载脚本，Unity 使用 `LSM.GameAI.Cooperation.TideProbe`。若在 Unity 中通过 `TextAsset` 读取，把文件改名为 `tide.bytes` 后再导入，使用 `TextAsset.bytes`。
+
+[航标灯示例](https://github.com/ehu66666y/gamecue-ai/blob/main/next/Developer/latent/README.zh-CN.md)里，角色只能看到部分灯光。先传入这次能看到的方向和读数，下一次实际采样后再检查变化。游戏可以让角色回头看一眼。灯光被遮挡时，角色不会凭空得知背后发生了什么。这个小模型只适用于示例中定义的传感器，其他场景须先验证自己的观测规律。
+
 ## 从仓库打包
 
 在仓库根目录用 Python 3.11 或更高版本执行。前两步使用新目录。最后一步重新生成并逐字节核对同一环境下的压缩包。

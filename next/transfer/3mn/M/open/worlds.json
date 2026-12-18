@@ -1,0 +1,1054 @@
+[
+  {
+    "id": "orvensa",
+    "actor": "rahven",
+    "addresses": [
+      "Lumi",
+      "露米"
+    ],
+    "verbs": {
+      "zchwtf": [
+        "launch",
+        "fly",
+        "send up",
+        "get airborne",
+        "put up",
+        "get in the air",
+        "放飞",
+        "放上天",
+        "放起来",
+        "放上去",
+        "升空",
+        "放"
+      ],
+      "utmpbk": [
+        "patch",
+        "patched",
+        "patching",
+        "patch up",
+        "mend",
+        "repair",
+        "fix",
+        "fix up",
+        "修补",
+        "补",
+        "补补",
+        "补好",
+        "修好",
+        "补一补",
+        "修",
+        "补洞",
+        "修修"
+      ],
+      "iqumgm": [
+        "paint",
+        "repaint",
+        "put a fresh coat of paint on",
+        "color",
+        "colour",
+        "paint over",
+        "上色",
+        "涂色",
+        "重涂",
+        "着色",
+        "涂上颜色",
+        "重新上色"
+      ],
+      "fzwfot": [
+        "pack",
+        "pack away",
+        "pack up",
+        "stow",
+        "put away",
+        "bag",
+        "打包",
+        "打个包",
+        "收好",
+        "收起",
+        "收起来",
+        "装袋",
+        "装进袋里",
+        "收进袋子",
+        "包好"
+      ]
+    },
+    "items": [
+      {
+        "id": "epsbuz",
+        "label": "Striped Eel Kite · 斑鳗风筝",
+        "names": [
+          "Striped Eel Kite",
+          "斑鳗风筝",
+          "striped eel",
+          "eel kite",
+          "eel",
+          "stripy eel",
+          "striped one",
+          "条纹鳗鱼风筝",
+          "斑鳗",
+          "鳗鱼",
+          "鳗鱼风筝",
+          "条纹鳗鱼",
+          "带条纹的",
+          "kite",
+          "风筝"
+        ],
+        "generation": 7,
+        "verbs": [
+          "fzwfot",
+          "utmpbk",
+          "iqumgm"
+        ],
+        "distance": 6.407,
+        "player_distance": 1.6125,
+        "horizontal": 1.4,
+        "alignment": 0.49614
+      },
+      {
+        "id": "bivxvh",
+        "label": "Golden Carp Kite · 金鲤风筝",
+        "names": [
+          "Golden Carp Kite",
+          "金鲤风筝",
+          "golden carp",
+          "gold carp",
+          "gold carp kite",
+          "golden one",
+          "carp",
+          "carp kite",
+          "金鲤",
+          "金色鲤鱼",
+          "金鲤鱼",
+          "金色的",
+          "鲤鱼",
+          "鲤鱼风筝",
+          "kite",
+          "风筝"
+        ],
+        "generation": 2,
+        "verbs": [
+          "zchwtf",
+          "fzwfot",
+          "iqumgm"
+        ],
+        "distance": 3.0414,
+        "player_distance": 6.3906,
+        "horizontal": -6,
+        "alignment": 0.34425
+      },
+      {
+        "id": "wjadxw",
+        "label": "Peony Kite · 牡丹风筝",
+        "names": [
+          "Peony Kite",
+          "牡丹风筝",
+          "peony",
+          "flower kite",
+          "flower",
+          "peony blossom",
+          "牡丹",
+          "牡丹花",
+          "牡丹花风筝",
+          "花朵风筝",
+          "花形的",
+          "kite",
+          "风筝"
+        ],
+        "generation": 11,
+        "verbs": [
+          "fzwfot",
+          "iqumgm",
+          "zchwtf"
+        ],
+        "distance": 13.0648,
+        "player_distance": 11.8828,
+        "horizontal": 8.6,
+        "alignment": 0.69008
+      },
+      {
+        "id": "lnhpya",
+        "label": "Snowy Owl Kite · 雪鸮风筝",
+        "names": [
+          "Snowy Owl Kite",
+          "雪鸮风筝",
+          "snowy owl",
+          "owl kite",
+          "owl",
+          "white owl",
+          "snow owl",
+          "雪鸮",
+          "白猫头鹰",
+          "猫头鹰风筝",
+          "猫头鹰",
+          "白鸮",
+          "kite",
+          "风筝"
+        ],
+        "generation": 6,
+        "verbs": [
+          "utmpbk",
+          "zchwtf",
+          "fzwfot"
+        ],
+        "distance": 4.9812,
+        "player_distance": 7.3015,
+        "horizontal": 0.15,
+        "alignment": 0.99979
+      },
+      {
+        "id": "ngqumh",
+        "label": "Copper Beetle Kite · 铜甲虫风筝",
+        "names": [
+          "Copper Beetle Kite",
+          "铜甲虫风筝",
+          "copper beetle",
+          "beetle",
+          "beetle kite",
+          "bug kite",
+          "copper bug",
+          "铜甲虫",
+          "甲虫",
+          "甲虫风筝",
+          "铜色甲虫",
+          "虫子风筝",
+          "kite",
+          "风筝"
+        ],
+        "generation": 3,
+        "verbs": [
+          "zchwtf",
+          "iqumgm",
+          "utmpbk",
+          "fzwfot"
+        ],
+        "distance": 1.0817,
+        "player_distance": 4.8104,
+        "horizontal": -3.3,
+        "alignment": 0.72759
+      },
+      {
+        "id": "xxtpdf",
+        "label": "Ink Carp Kite · 墨鲤风筝",
+        "names": [
+          "Ink Carp Kite",
+          "墨鲤风筝",
+          "ink carp",
+          "black carp",
+          "black carp kite",
+          "carp",
+          "carp kite",
+          "black one",
+          "墨鲤",
+          "黑鲤鱼",
+          "黑鲤",
+          "黑色的",
+          "鲤鱼",
+          "鲤鱼风筝",
+          "kite",
+          "风筝"
+        ],
+        "generation": 9,
+        "verbs": [
+          "utmpbk",
+          "iqumgm",
+          "zchwtf",
+          "fzwfot"
+        ],
+        "distance": 9.8717,
+        "player_distance": 6.0745,
+        "horizontal": 5.7,
+        "alignment": 0.34571
+      }
+    ]
+  },
+  {
+    "id": "terake",
+    "actor": "tinor",
+    "addresses": [
+      "Beck",
+      "老贝"
+    ],
+    "verbs": {
+      "eqybgg": [
+        "drain",
+        "empty",
+        "pump out",
+        "get the water out of",
+        "let the water out",
+        "drain down",
+        "排空",
+        "抽干",
+        "放干",
+        "排水",
+        "排个水",
+        "放掉",
+        "把水放掉",
+        "把水放干",
+        "清空",
+        "排干"
+      ],
+      "wnezex": [
+        "heat",
+        "heat up",
+        "warm",
+        "warm up",
+        "turn up the heat",
+        "加热",
+        "升温",
+        "烧热",
+        "热一热",
+        "把水烧热",
+        "调热",
+        "升点温",
+        "加个热"
+      ],
+      "gugapk": [
+        "scrub",
+        "scrub down",
+        "scrubbed",
+        "clean",
+        "wash",
+        "scour",
+        "give a scrub",
+        "刷洗",
+        "洗刷",
+        "刷",
+        "刷干净",
+        "清洗",
+        "洗干净",
+        "洗",
+        "刷一刷"
+      ],
+      "hxwjca": [
+        "cover",
+        "covered",
+        "cover up",
+        "put the lid on",
+        "put the cover on",
+        "put a lid on",
+        "盖上",
+        "加盖",
+        "盖好",
+        "盖起来",
+        "盖严",
+        "盖",
+        "盖住",
+        "盖上盖子"
+      ]
+    },
+    "items": [
+      {
+        "id": "zhfdvy",
+        "label": "Shell Bath · 贝壳池",
+        "names": [
+          "Shell Bath",
+          "贝壳池",
+          "shell pool",
+          "shell",
+          "seashell bath",
+          "shell-shaped bath",
+          "seashell",
+          "贝壳汤池",
+          "贝壳浴池",
+          "贝壳",
+          "贝壳形的",
+          "海贝池",
+          "bath",
+          "汤池"
+        ],
+        "generation": 4,
+        "verbs": [
+          "hxwjca",
+          "wnezex",
+          "eqybgg"
+        ],
+        "distance": 6.1221,
+        "player_distance": 9.6047,
+        "horizontal": 0.3,
+        "alignment": 0.99951
+      },
+      {
+        "id": "xvptom",
+        "label": "Oak Tub · 橡木桶",
+        "names": [
+          "Oak Tub",
+          "橡木桶",
+          "oak bath",
+          "oak one",
+          "oak soaking tub",
+          "oak",
+          "wooden tub",
+          "tub",
+          "橡木浴桶",
+          "橡木的",
+          "橡木泡桶",
+          "木桶",
+          "浴桶",
+          "桶",
+          "bath",
+          "汤池"
+        ],
+        "generation": 6,
+        "verbs": [
+          "eqybgg",
+          "hxwjca",
+          "gugapk"
+        ],
+        "distance": 6.7956,
+        "player_distance": 1.9416,
+        "horizontal": -1.6,
+        "alignment": 0.56653
+      },
+      {
+        "id": "bevhke",
+        "label": "Red Tile Pool · 红砖池",
+        "names": [
+          "Red Tile Pool",
+          "红砖池",
+          "red pool",
+          "red bath",
+          "red tiled pool",
+          "red tile",
+          "red one",
+          "tile pool",
+          "红池",
+          "红砖汤池",
+          "红瓷砖池",
+          "红砖的",
+          "红色的",
+          "砖池",
+          "bath",
+          "汤池"
+        ],
+        "generation": 3,
+        "verbs": [
+          "gugapk",
+          "eqybgg",
+          "wnezex"
+        ],
+        "distance": 14.667,
+        "player_distance": 12.1939,
+        "horizontal": -10.5,
+        "alignment": 0.50845
+      },
+      {
+        "id": "mmfjqb",
+        "label": "Pebble Pool · 卵石池",
+        "names": [
+          "Pebble Pool",
+          "卵石池",
+          "pebble bath",
+          "pebbles",
+          "pebble one",
+          "river stone pool",
+          "stone pool",
+          "鹅卵石池",
+          "卵石汤池",
+          "石子池",
+          "鹅卵石的",
+          "卵石铺的",
+          "bath",
+          "汤池"
+        ],
+        "generation": 10,
+        "verbs": [
+          "wnezex",
+          "gugapk",
+          "eqybgg"
+        ],
+        "distance": 8.9006,
+        "player_distance": 6.8593,
+        "horizontal": -4.8,
+        "alignment": 0.71436
+      },
+      {
+        "id": "oksxof",
+        "label": "Cedar Tub · 雪松桶",
+        "names": [
+          "Cedar Tub",
+          "雪松桶",
+          "cedar bath",
+          "cedar one",
+          "cedar soaking tub",
+          "cedar",
+          "wooden tub",
+          "tub",
+          "雪松浴桶",
+          "雪松木桶",
+          "雪松木的",
+          "雪松的",
+          "木桶",
+          "浴桶",
+          "bath",
+          "汤池"
+        ],
+        "generation": 8,
+        "verbs": [
+          "gugapk",
+          "wnezex",
+          "eqybgg",
+          "hxwjca"
+        ],
+        "distance": 5.4918,
+        "player_distance": 8.8843,
+        "horizontal": 8.7,
+        "alignment": 0.20261
+      },
+      {
+        "id": "vltzvr",
+        "label": "Blue Tile Pool · 蓝砖池",
+        "names": [
+          "Blue Tile Pool",
+          "蓝砖池",
+          "blue pool",
+          "blue bath",
+          "blue tiled pool",
+          "blue tile",
+          "blue one",
+          "tile pool",
+          "蓝池",
+          "蓝砖汤池",
+          "蓝瓷砖池",
+          "蓝砖的",
+          "蓝色的",
+          "砖池",
+          "bath",
+          "汤池"
+        ],
+        "generation": 5,
+        "verbs": [
+          "wnezex",
+          "hxwjca",
+          "gugapk",
+          "eqybgg"
+        ],
+        "distance": 1.2166,
+        "player_distance": 5.3075,
+        "horizontal": 3.9,
+        "alignment": 0.67828
+      }
+    ]
+  },
+  {
+    "id": "ilareth",
+    "actor": "naven",
+    "addresses": [
+      "Auntie Su",
+      "苏姨"
+    ],
+    "verbs": {
+      "bguohk": [
+        "weigh",
+        "weigh out",
+        "check the weight of",
+        "checking the weight of",
+        "put on the scales",
+        "称重",
+        "称",
+        "称称",
+        "称一称",
+        "过秤",
+        "过个秤",
+        "过下秤",
+        "上秤",
+        "称一下",
+        "称量"
+      ],
+      "umgcki": [
+        "toast",
+        "roast",
+        "dry roast",
+        "pan roast",
+        "dry fry",
+        "烘烤",
+        "炒香",
+        "干炒",
+        "焙香",
+        "炒一炒",
+        "炒",
+        "烘香",
+        "炒熟"
+      ],
+      "afbmhf": [
+        "grind",
+        "ground",
+        "mill",
+        "crush",
+        "grind up",
+        "pound",
+        "powder",
+        "grind down",
+        "研磨",
+        "磨粉",
+        "磨",
+        "碾碎",
+        "磨碎",
+        "磨成粉",
+        "研成粉",
+        "捣碎",
+        "打粉"
+      ],
+      "fheszf": [
+        "jar",
+        "put in jars",
+        "put into jars",
+        "pack into jars",
+        "bottle",
+        "bottle up",
+        "jar up",
+        "装罐",
+        "装进罐子",
+        "装到罐里",
+        "装瓶",
+        "装起来",
+        "装进瓶子",
+        "罐装",
+        "装进罐里"
+      ]
+    },
+    "items": [
+      {
+        "id": "hkavqs",
+        "label": "Cumin Seeds · 孜然粒",
+        "names": [
+          "Cumin Seeds",
+          "孜然粒",
+          "cumin",
+          "whole cumin",
+          "cumin seed",
+          "孜然",
+          "孜然籽",
+          "整粒孜然",
+          "香料",
+          "spice"
+        ],
+        "generation": 6,
+        "verbs": [
+          "umgcki",
+          "bguohk",
+          "fheszf",
+          "afbmhf"
+        ],
+        "distance": 0.4717,
+        "player_distance": 1.8768,
+        "horizontal": -1.4,
+        "alignment": 0.66602
+      },
+      {
+        "id": "fhwryy",
+        "label": "Black Sesame · 黑芝麻",
+        "names": [
+          "Black Sesame",
+          "黑芝麻",
+          "black sesame seeds",
+          "dark sesame",
+          "sesame",
+          "sesame seeds",
+          "black seeds",
+          "black stuff",
+          "黑芝麻粒",
+          "黑芝麻籽",
+          "黑色的",
+          "黑的",
+          "芝麻",
+          "芝麻粒",
+          "香料",
+          "spice"
+        ],
+        "generation": 3,
+        "verbs": [
+          "afbmhf",
+          "bguohk",
+          "fheszf",
+          "umgcki"
+        ],
+        "distance": 2.8149,
+        "player_distance": 0.8732,
+        "horizontal": 0.82,
+        "alignment": 0.34358
+      },
+      {
+        "id": "xpoecv",
+        "label": "Black Peppercorns · 黑胡椒粒",
+        "names": [
+          "Black Peppercorns",
+          "黑胡椒粒",
+          "black pepper",
+          "black peppercorn",
+          "pepper",
+          "peppercorns",
+          "black stuff",
+          "黑胡椒",
+          "黑椒",
+          "黑椒粒",
+          "黑色的",
+          "黑的",
+          "胡椒",
+          "胡椒粒",
+          "香料",
+          "spice"
+        ],
+        "generation": 8,
+        "verbs": [
+          "fheszf",
+          "bguohk",
+          "afbmhf"
+        ],
+        "distance": 1.6763,
+        "player_distance": 3.4475,
+        "horizontal": -3.25,
+        "alignment": 0.33358
+      },
+      {
+        "id": "lsmyfc",
+        "label": "Star Anise · 八角",
+        "names": [
+          "Star Anise",
+          "八角",
+          "anise stars",
+          "whole star anise",
+          "star anise pods",
+          "八角茴香",
+          "大料",
+          "八角料",
+          "香料",
+          "spice"
+        ],
+        "generation": 11,
+        "verbs": [
+          "umgcki",
+          "afbmhf",
+          "bguohk"
+        ],
+        "distance": 5.962,
+        "player_distance": 5.0478,
+        "horizontal": 4.2,
+        "alignment": 0.5547
+      },
+      {
+        "id": "ysfxhs",
+        "label": "White Peppercorns · 白胡椒粒",
+        "names": [
+          "White Peppercorns",
+          "白胡椒粒",
+          "white pepper",
+          "white peppercorn",
+          "pepper",
+          "peppercorns",
+          "white stuff",
+          "白胡椒",
+          "白椒",
+          "白椒粒",
+          "白色的",
+          "白的",
+          "胡椒",
+          "胡椒粒",
+          "香料",
+          "spice"
+        ],
+        "generation": 4,
+        "verbs": [
+          "afbmhf",
+          "bguohk",
+          "fheszf"
+        ],
+        "distance": 2.457,
+        "player_distance": 3.5409,
+        "horizontal": -0.08,
+        "alignment": 0.99974
+      },
+      {
+        "id": "grhymz",
+        "label": "White Sesame · 白芝麻",
+        "names": [
+          "White Sesame",
+          "白芝麻",
+          "white sesame seeds",
+          "pale sesame",
+          "sesame",
+          "sesame seeds",
+          "white seeds",
+          "white stuff",
+          "白芝麻粒",
+          "白芝麻籽",
+          "白色的",
+          "白的",
+          "芝麻",
+          "芝麻粒",
+          "香料",
+          "spice"
+        ],
+        "generation": 7,
+        "verbs": [
+          "fheszf",
+          "umgcki",
+          "bguohk"
+        ],
+        "distance": 4.0336,
+        "player_distance": 2.8026,
+        "horizontal": 2.38,
+        "alignment": 0.52807
+      }
+    ]
+  },
+  {
+    "id": "sulvane",
+    "actor": "verneg",
+    "addresses": [
+      "Mina",
+      "米娜"
+    ],
+    "verbs": {
+      "vtpiny": [
+        "brush",
+        "brushing",
+        "groom",
+        "brush down",
+        "comb",
+        "comb out",
+        "brush out",
+        "give a brushing",
+        "梳毛",
+        "梳理",
+        "梳",
+        "梳一梳",
+        "梳梳毛",
+        "刷毛",
+        "理毛",
+        "梳顺"
+      ],
+      "emzttc": [
+        "feed",
+        "give food to",
+        "give a snack to",
+        "give a treat to",
+        "give supper to",
+        "give breakfast to",
+        "喂",
+        "喂食",
+        "投喂",
+        "喂点吃的",
+        "喂饭",
+        "喂一喂",
+        "喂饱",
+        "喂点东西"
+      ],
+      "yobwbr": [
+        "photograph",
+        "take a photo of",
+        "take a picture of",
+        "get a photo of",
+        "grab a photo of",
+        "snap a photo of",
+        "snap a picture of",
+        "get a picture of",
+        "拍照",
+        "拍张照",
+        "拍个照",
+        "照相",
+        "照个相",
+        "拍",
+        "拍张照片",
+        "拍一张",
+        "拍一张照片",
+        "拍下来"
+      ],
+      "bdkaeb": [
+        "pet",
+        "stroke",
+        "pat",
+        "give a pat to",
+        "give a pet to",
+        "give a stroke to",
+        "抚摸",
+        "摸摸",
+        "摸一摸",
+        "摸",
+        "摸一下",
+        "摸两下",
+        "撸一把",
+        "轻抚"
+      ]
+    },
+    "items": [
+      {
+        "id": "bruiwb",
+        "label": "Frost Fox · 霜狐",
+        "names": [
+          "Frost Fox",
+          "霜狐",
+          "snow fox",
+          "frosty fox",
+          "white fox",
+          "fox",
+          "frost one",
+          "霜狐狸",
+          "白狐狸",
+          "白狐",
+          "雪狐",
+          "狐狸",
+          "小狐狸",
+          "animal",
+          "动物"
+        ],
+        "generation": 13,
+        "verbs": [
+          "bdkaeb",
+          "yobwbr",
+          "vtpiny",
+          "emzttc"
+        ],
+        "distance": 10.3175,
+        "player_distance": 6.0877,
+        "horizontal": -4.5,
+        "alignment": 0.67349
+      },
+      {
+        "id": "udvbvx",
+        "label": "Thunder Goose · 雷鹅",
+        "names": [
+          "Thunder Goose",
+          "雷鹅",
+          "goose",
+          "big goose",
+          "雷鸣鹅",
+          "大鹅",
+          "鹅",
+          "animal",
+          "动物"
+        ],
+        "generation": 2,
+        "verbs": [
+          "yobwbr",
+          "emzttc"
+        ],
+        "distance": 7.1868,
+        "player_distance": 8.5053,
+        "horizontal": -0.3,
+        "alignment": 0.99938
+      },
+      {
+        "id": "pmuhfy",
+        "label": "Blue Foal · 蓝马驹",
+        "names": [
+          "Blue Foal",
+          "蓝马驹",
+          "foal",
+          "blue colt",
+          "blue horse",
+          "colt",
+          "little horse",
+          "小蓝马",
+          "蓝色马驹",
+          "蓝马",
+          "小马驹",
+          "马驹",
+          "小马",
+          "animal",
+          "动物"
+        ],
+        "generation": 5,
+        "verbs": [
+          "emzttc",
+          "bdkaeb",
+          "vtpiny",
+          "yobwbr"
+        ],
+        "distance": 1.4213,
+        "player_distance": 6.044,
+        "horizontal": 4.7,
+        "alignment": 0.62872
+      },
+      {
+        "id": "grkqiy",
+        "label": "Curly Alpaca · 卷毛羊驼",
+        "names": [
+          "Curly Alpaca",
+          "卷毛羊驼",
+          "alpaca",
+          "curly one",
+          "woolly alpaca",
+          "curly haired alpaca",
+          "羊驼",
+          "卷毛的",
+          "小羊驼",
+          "animal",
+          "动物"
+        ],
+        "generation": 8,
+        "verbs": [
+          "vtpiny",
+          "emzttc",
+          "bdkaeb",
+          "yobwbr"
+        ],
+        "distance": 16.3175,
+        "player_distance": 13.7888,
+        "horizontal": -9.7,
+        "alignment": 0.71072
+      },
+      {
+        "id": "yvbsbu",
+        "label": "Moon Hare · 月兔",
+        "names": [
+          "Moon Hare",
+          "月兔",
+          "moon bunny",
+          "hare",
+          "bunny",
+          "rabbit",
+          "moon rabbit",
+          "月亮兔",
+          "兔子",
+          "兔兔",
+          "兔",
+          "小兔子",
+          "玉兔",
+          "animal",
+          "动物"
+        ],
+        "generation": 4,
+        "verbs": [
+          "yobwbr",
+          "bdkaeb",
+          "emzttc"
+        ],
+        "distance": 5.1937,
+        "player_distance": 2.2854,
+        "horizontal": 1.9,
+        "alignment": 0.55571
+      },
+      {
+        "id": "lompjc",
+        "label": "Dune Fox · 沙狐",
+        "names": [
+          "Dune Fox",
+          "沙狐",
+          "desert fox",
+          "sand fox",
+          "sandy fox",
+          "dune one",
+          "fox",
+          "沙漠狐",
+          "沙狐狸",
+          "沙色狐狸",
+          "沙漠狐狸",
+          "狐狸",
+          "小狐狸",
+          "animal",
+          "动物"
+        ],
+        "generation": 7,
+        "verbs": [
+          "yobwbr",
+          "vtpiny",
+          "emzttc"
+        ],
+        "distance": 3.7216,
+        "player_distance": 10.4278,
+        "horizontal": 9.5,
+        "alignment": 0.41236
+      }
+    ]
+  }
+]

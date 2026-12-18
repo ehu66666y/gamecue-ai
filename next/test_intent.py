@@ -25,6 +25,8 @@ PANEL = (
      25, dict(hold=484, preview=238, cancel=70, none=118, clarify=22)),
     ("authorization", "c81004039531281fb3ad22f5aed4968a37defbb0cf6e2ac07b59599db2ba6d87",
      22, dict(hold=638, preview=222, cancel=80, none=126, clarify=144)),
+    ("fragments", "f7dc8260159199f1209bf3392743040f3ea8779b5582ca3497b802a85c89c042",
+     19, dict(hold=481, preview=173, cancel=36, none=28, clarify=24)),
 )
 
 

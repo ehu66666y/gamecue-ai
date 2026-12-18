@@ -1,0 +1,697 @@
+{
+  "cases": {
+    "bad_catalog_30": [
+      0,
+      "still",
+      0
+    ],
+    "bad_catalog_31": [
+      0,
+      "still",
+      0
+    ],
+    "bad_catalog_32": [
+      0,
+      "still",
+      0
+    ],
+    "bad_catalog_33": [
+      0,
+      "still",
+      0
+    ],
+    "bad_catalog_34": [
+      0,
+      "still",
+      0
+    ],
+    "bad_catalog_35": [
+      0,
+      "still",
+      0
+    ],
+    "bad_columns": [
+      0,
+      "still",
+      0
+    ],
+    "bad_order": [
+      0,
+      "still",
+      0
+    ],
+    "bad_version": [
+      0,
+      "still",
+      0
+    ],
+    "bad_weight": [
+      0,
+      "still",
+      0
+    ],
+    "checksum": [
+      0,
+      "still",
+      0
+    ],
+    "crlf": [
+      1,
+      "visor_dip",
+      488
+    ],
+    "demo_a1": [
+      1,
+      "Palm.Turn",
+      265
+    ],
+    "demo_a2": [
+      1,
+      "Palm.Turn",
+      470
+    ],
+    "demo_b1": [
+      1,
+      "visor_dip",
+      275
+    ],
+    "demo_b2": [
+      1,
+      "visor_dip",
+      488
+    ],
+    "demo_c1": [
+      1,
+      "still",
+      0
+    ],
+    "demo_c2": [
+      1,
+      "still",
+      0
+    ],
+    "duplicate_feature": [
+      0,
+      "still",
+      0
+    ],
+    "duplicate_traits": [
+      1,
+      "still",
+      0
+    ],
+    "eight_ids": [
+      1,
+      "B",
+      500
+    ],
+    "excess_history": [
+      1,
+      "still",
+      0
+    ],
+    "excess_trait": [
+      1,
+      "still",
+      0
+    ],
+    "excess_words": [
+      1,
+      "still",
+      0
+    ],
+    "feature_limit": [
+      0,
+      "still",
+      0
+    ],
+    "higher_margin": [
+      1,
+      "still",
+      0
+    ],
+    "invalid_beat": [
+      1,
+      "still",
+      0
+    ],
+    "invalid_margin": [
+      0,
+      "still",
+      0
+    ],
+    "invalid_repeat": [
+      0,
+      "still",
+      0
+    ],
+    "known_word_only": [
+      1,
+      "visor_dip",
+      475
+    ],
+    "negative_zero": [
+      0,
+      "still",
+      0
+    ],
+    "new_role": [
+      1,
+      "visor_dip",
+      500
+    ],
+    "non_integer": [
+      0,
+      "still",
+      0
+    ],
+    "oversize": [
+      0,
+      "still",
+      0
+    ],
+    "recent_blocked": [
+      1,
+      "still",
+      0
+    ],
+    "recent_once": [
+      1,
+      "visor_dip",
+      304
+    ],
+    "repeat_off": [
+      1,
+      "visor_dip",
+      404
+    ],
+    "ring4": [
+      1,
+      "visor_dip",
+      488
+    ],
+    "ring64": [
+      1,
+      "visor_dip",
+      488
+    ],
+    "role_a": [
+      1,
+      "Palm.Turn",
+      207
+    ],
+    "role_b": [
+      1,
+      "visor_dip",
+      207
+    ],
+    "tie": [
+      1,
+      "still",
+      0
+    ],
+    "truncated": [
+      0,
+      "still",
+      0
+    ],
+    "unknown": [
+      1,
+      "still",
+      0
+    ],
+    "unknown_feature": [
+      0,
+      "still",
+      0
+    ],
+    "unknown_old_receipt": [
+      1,
+      "still",
+      0
+    ],
+    "unknown_receipt": [
+      1,
+      "still",
+      0
+    ],
+    "unsafe_key": [
+      0,
+      "still",
+      0
+    ],
+    "witnessed_still": [
+      1,
+      "visor_dip",
+      371
+    ],
+    "word_field": [
+      1,
+      "Palm.Turn",
+      419
+    ],
+    "word_prefix": [
+      1,
+      "Palm.Turn",
+      453
+    ]
+  },
+  "development": {
+    "folds": [
+      {
+        "held_scene": "family_laundromat",
+        "rows": [
+          [
+            "cue_025",
+            "small_nod",
+            "small_nod",
+            235
+          ],
+          [
+            "cue_026",
+            "still",
+            "still",
+            0
+          ],
+          [
+            "cue_027",
+            "index_raise",
+            "index_raise",
+            148
+          ],
+          [
+            "cue_028",
+            "index_raise",
+            "still",
+            0
+          ],
+          [
+            "cue_029",
+            "still",
+            "index_raise",
+            117
+          ],
+          [
+            "cue_030",
+            "small_nod",
+            "still",
+            0
+          ],
+          [
+            "cue_031",
+            "index_raise",
+            "still",
+            0
+          ],
+          [
+            "cue_032",
+            "still",
+            "still",
+            0
+          ],
+          [
+            "cue_033",
+            "small_nod",
+            "still",
+            0
+          ],
+          [
+            "cue_034",
+            "still",
+            "still",
+            0
+          ],
+          [
+            "cue_035",
+            "index_raise",
+            "still",
+            0
+          ],
+          [
+            "cue_036",
+            "small_nod",
+            "small_nod",
+            281
+          ]
+        ],
+        "train_count": 48,
+        "train_profile_sha256": "2219d42ef2c4ea01d8945fa4c62beb97b5e218b6642016909c8148528b96d99a"
+      },
+      {
+        "held_scene": "harbor_ticket_desk",
+        "rows": [
+          [
+            "cue_001",
+            "index_raise",
+            "still",
+            0
+          ],
+          [
+            "cue_002",
+            "still",
+            "still",
+            0
+          ],
+          [
+            "cue_003",
+            "small_nod",
+            "still",
+            0
+          ],
+          [
+            "cue_004",
+            "still",
+            "still",
+            0
+          ],
+          [
+            "cue_005",
+            "still",
+            "still",
+            0
+          ],
+          [
+            "cue_006",
+            "small_nod",
+            "small_nod",
+            171
+          ],
+          [
+            "cue_007",
+            "index_raise",
+            "still",
+            0
+          ],
+          [
+            "cue_008",
+            "still",
+            "still",
+            0
+          ],
+          [
+            "cue_009",
+            "small_nod",
+            "still",
+            0
+          ],
+          [
+            "cue_010",
+            "index_raise",
+            "still",
+            0
+          ],
+          [
+            "cue_011",
+            "still",
+            "still",
+            0
+          ],
+          [
+            "cue_012",
+            "small_nod",
+            "still",
+            0
+          ]
+        ],
+        "train_count": 48,
+        "train_profile_sha256": "9959d89e9b6f0e22cbb4c3ad162f52d61ee756eafc883943d82e252724d84186"
+      },
+      {
+        "held_scene": "hilltop_observatory",
+        "rows": [
+          [
+            "cue_049",
+            "index_raise",
+            "still",
+            0
+          ],
+          [
+            "cue_050",
+            "still",
+            "still",
+            0
+          ],
+          [
+            "cue_051",
+            "small_nod",
+            "still",
+            0
+          ],
+          [
+            "cue_052",
+            "index_raise",
+            "still",
+            0
+          ],
+          [
+            "cue_053",
+            "still",
+            "still",
+            0
+          ],
+          [
+            "cue_054",
+            "index_raise",
+            "still",
+            0
+          ],
+          [
+            "cue_055",
+            "small_nod",
+            "still",
+            0
+          ],
+          [
+            "cue_056",
+            "still",
+            "still",
+            0
+          ],
+          [
+            "cue_057",
+            "index_raise",
+            "still",
+            0
+          ],
+          [
+            "cue_058",
+            "small_nod",
+            "small_nod",
+            184
+          ],
+          [
+            "cue_059",
+            "still",
+            "still",
+            0
+          ],
+          [
+            "cue_060",
+            "index_raise",
+            "still",
+            0
+          ]
+        ],
+        "train_count": 48,
+        "train_profile_sha256": "4cc3247646f4117452f90b7b5dfe931b4b6f66ea2f9c8000f02525240673ac7e"
+      },
+      {
+        "held_scene": "pottery_guild_jury",
+        "rows": [
+          [
+            "cue_013",
+            "small_nod",
+            "still",
+            0
+          ],
+          [
+            "cue_014",
+            "small_nod",
+            "still",
+            0
+          ],
+          [
+            "cue_015",
+            "index_raise",
+            "still",
+            0
+          ],
+          [
+            "cue_016",
+            "still",
+            "still",
+            0
+          ],
+          [
+            "cue_017",
+            "still",
+            "still",
+            0
+          ],
+          [
+            "cue_018",
+            "small_nod",
+            "still",
+            0
+          ],
+          [
+            "cue_019",
+            "index_raise",
+            "still",
+            0
+          ],
+          [
+            "cue_020",
+            "still",
+            "still",
+            0
+          ],
+          [
+            "cue_021",
+            "small_nod",
+            "still",
+            0
+          ],
+          [
+            "cue_022",
+            "still",
+            "still",
+            0
+          ],
+          [
+            "cue_023",
+            "index_raise",
+            "still",
+            0
+          ],
+          [
+            "cue_024",
+            "small_nod",
+            "still",
+            0
+          ]
+        ],
+        "train_count": 48,
+        "train_profile_sha256": "072f04a48b1b3f7c4b17f677514ead79a071f1cfc9c91d20bdf5233e9d9e2699"
+      },
+      {
+        "held_scene": "radio_drama_rehearsal",
+        "rows": [
+          [
+            "cue_037",
+            "index_raise",
+            "still",
+            0
+          ],
+          [
+            "cue_038",
+            "small_nod",
+            "still",
+            0
+          ],
+          [
+            "cue_039",
+            "small_nod",
+            "small_nod",
+            125
+          ],
+          [
+            "cue_040",
+            "still",
+            "still",
+            0
+          ],
+          [
+            "cue_041",
+            "still",
+            "still",
+            0
+          ],
+          [
+            "cue_042",
+            "index_raise",
+            "still",
+            0
+          ],
+          [
+            "cue_043",
+            "small_nod",
+            "still",
+            0
+          ],
+          [
+            "cue_044",
+            "index_raise",
+            "still",
+            0
+          ],
+          [
+            "cue_045",
+            "still",
+            "still",
+            0
+          ],
+          [
+            "cue_046",
+            "small_nod",
+            "small_nod",
+            210
+          ],
+          [
+            "cue_047",
+            "index_raise",
+            "still",
+            0
+          ],
+          [
+            "cue_048",
+            "still",
+            "still",
+            0
+          ]
+        ],
+        "train_count": 48,
+        "train_profile_sha256": "b74447a150a5e580c71836003855b5319555e417616ba2bd45ad71885cc7396e"
+      }
+    ],
+    "profile_bytes": 8572,
+    "profile_sha256": "8a5095cf3ec973d0a98bc14dcbfc46832c381aab94a36b80735dee7a77c4e95d",
+    "totals": {
+      "match": 27,
+      "missed": 32,
+      "other": 0,
+      "unwanted": 1
+    }
+  },
+  "hosts": {
+    "dotnet": {
+      "direction_skip_veto_accept": true,
+      "rows": 231,
+      "sha256": "b1795355a328a211fb80dc52366dd504e81ccdc44ef4f1097e696ce9552ba3ac",
+      "version": "10.0.303"
+    },
+    "godot": {
+      "direction_skip_veto_accept": true,
+      "rows": 231,
+      "sha256": "b1795355a328a211fb80dc52366dd504e81ccdc44ef4f1097e696ce9552ba3ac",
+      "version": "v4.8.stable.official.6b1d9928d"
+    },
+    "unity_mono": {
+      "direction_skip_veto_accept": true,
+      "rows": 231,
+      "sha256": "b1795355a328a211fb80dc52366dd504e81ccdc44ef4f1097e696ce9552ba3ac",
+      "version": "6.13.0"
+    }
+  },
+  "python_rejections": [
+    "unpaired",
+    "duplicate_cue_id",
+    "duplicate_label_id",
+    "unknown_label",
+    "label_in_input",
+    "unknown_label_key",
+    "boolean_repeat",
+    "float_margin",
+    "duplicate_json"
+  ]
+}

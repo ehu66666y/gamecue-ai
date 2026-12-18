@@ -24,6 +24,12 @@ In Stock Desk, enter “Label the spool rack.” While the rack is hidden, the c
 
 This is a deliberately small teaching example. Your game still checks permissions, object generations, expiry and player takeover. Validate local observations, gesture habits and optional reference review inside your host. Basic interaction runs offline. The packages carry no cloud credentials, generative weights or native inference workers.
 
+## Give a companion a reason to look again
+
+Both engine packages include `TideProbe` and `ObservationForecast`. In the repository's `next/Developer` folder, run `python -I -B -S latent/run.py --verify --model paired --export tide.bin`. Pass the resulting bytes to each observer. Load `res://addons/gamecue_reader/tide_probe.gd` in Godot or use `LSM.GameAI.Cooperation.TideProbe` in Unity. To use a Unity `TextAsset`, rename the file to `tide.bytes` before importing it and read `TextAsset.bytes`.
+
+In the [beacon example](https://github.com/ehu66666y/gamecue-ai/blob/main/next/Developer/latent/README.md), the observer sees only some of the lights. Supply the visible directions and readings, then check the change when a new sample actually arrives. The game can have the companion look again. Occlusion keeps hidden events out of the observation. The tiny fit assumes the example's sensor layout. Test the relationships between your own sensors before using this in another setting.
+
 ## Build from source
 
 From the repository root, use Python 3.11 or later. Choose fresh directories for the first two commands. The last command recreates and compares the archives byte for byte in the same environment.

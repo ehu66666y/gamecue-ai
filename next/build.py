@@ -45,7 +45,7 @@ def assemble(binary=None):
             raise ValueError("Does not match the measured runtime " + name)
     parts["DevKit/SHA256SUMS.txt"] = manifest(sdk)
     parts["SHA256SUMS.txt"] = manifest(parts)
-    if sha256(parts["SHA256SUMS.txt"]).hexdigest() != "80acead4c54ab9c2d544fc70088a585cd06b21af646aa40a6f19882dbe7b15af":
+    if sha256(parts["SHA256SUMS.txt"]).hexdigest() != "9e87398e00f3746f6588fd85a37cc45eda6b11487dfaa87d0bede8b952116877":
         raise ValueError("Kit differs from the tested build")
     return parts
 

@@ -9,7 +9,7 @@ static class ReferenceChecks
     static int checks, mode, writes, phase;
     static string text, expected;
     static ReferencePort port;
-    static bool toggle;
+    static bool toggle, axes, reject, refuse;
 
     static void Need(bool ok, string label)
     {
@@ -32,7 +32,15 @@ static class ReferenceChecks
         };
         if (mode == 7 || mode == 22 && phase > 0) all.RemoveAt(2);
         if (mode == 23 && phase > 0) all.Reverse();
-        var frame = new TurnContext(actor, mode == 14 && phase > 0 ? 2 : 1, all.ToArray());
+        var player = new Dictionary<string,float>();
+        var horizontal = new Dictionary<string,float>();
+        foreach (var item in all)
+        {
+            player[item.Id] = item.Id=="b" ? 0.1f : item.Id=="r" ? 11 : 20;
+            horizontal[item.Id] = item.Id=="b" ? -9 : item.Id=="r" ? 8 : 0;
+        }
+        var frame = axes ? new TurnContext(actor, mode == 14 && phase > 0 ? 2 : 1, all.ToArray(), player, horizontal)
+            : new TurnContext(actor, mode == 14 && phase > 0 ? 2 : 1, all.ToArray());
         double x = mode == 1 || (mode == 13 && phase == 2) || toggle ? 9 :
             mode == 3 || mode == 18 || mode == 27 ? 5 : mode == 21 ? 5.0001 : 1;
         var points = new List<ReferencePoint> {
@@ -70,9 +78,16 @@ static class ReferenceChecks
         var reader = new SpeechReader(model,world,new Dictionary<string,string[]>{
             {"give",new[]{"递给我","递","give","bring","hand"}},{"inspect",new[]{"inspect","查看"}} });
         reader.SetGlossary(new SpeechGlossary(new[]{"umbrella","red umbrella","blue umbrella","红伞","蓝伞","tree","bench"}));
+        if (refuse) reader.SetGlossary(new SpeechGlossary(new[]{"离它","nearest to it","closest to it"}));
         port = new ReferencePort(reader,Sample,Guard,Apply);
         var view = port.Ask(text,1,offer);
         Need(writes == 0 && !port.Running,"proposal has no effect");
+        if (reject)
+        {
+            Need(view.Route!="preview" && view.TargetId=="" && view.Options.Count==0 &&
+                 !port.Confirm(view,2) && !port.Settle(view,3) && writes==0,"no substitution "+view.Reason);
+            return;
+        }
         phase = 1;
         if (mode == 27 || mode == 28) world.Reset(2);
         if (mode == 5 || mode == 6 || mode == 7 || mode == 19 || mode >= 24 && mode <= 26)
@@ -118,5 +133,28 @@ static class ReferenceChecks
             for (mode=0;mode<29;++mode) Run(head,i>=4 ? "give" : "");
         }
         Console.WriteLine("REFERENCE 174 "+checks);
+        axes=true;
+        for (int i=0; i<phrases.Length; ++i)
+        {
+            text=phrases[i];
+            for (mode=0;mode<29;++mode) Run(head,i>=4 ? "give" : "");
+        }
+        axes=false;
+        reject=true;
+        mode=0;
+        foreach (var denied in new[]{"把离我最近的那把递给我。", "给我递最左边那把。", "Bring me the one closest to me.", "Give me the rightmost one.", "递给我离它近的那把。算了，作废。", "别把离它最近的那把递给我。", "等我睡醒再递给我离它最近的那把。", "有人说过『把离它最近的那把递给我』吗？", "Do not hand me the one closest to it.", "Could you bring me the one closest to it? Never mind.", "If I call tomorrow, bring me the one closest to it.", "She said 'hand me the one nearest to it'.", "离它近的那把和最远的那把，先别动。", "Which umbrella is closer to it?", "The one closest to it.", "离它近的那一把。"})
+        {
+            text=denied;
+            Run(head,"");
+        }
+        for (int i=0; i<phrases.Length; ++i)
+        {
+            text=phrases[i];
+            if (i<4) Run(head,"inspect");
+            refuse=true;
+            Run(head,i>=4 ? "give" : "");
+            refuse=false;
+        }
+        Console.WriteLine("ANCHOR_AXES 174 VETO 26 "+checks);
     }
 }

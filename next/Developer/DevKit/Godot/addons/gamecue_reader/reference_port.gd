@@ -118,15 +118,19 @@ func _ask(text: String, offered: String) -> Dictionary:
 		_receipt = shown
 		_pending = _view("preview",shown.reason,shown)
 		return _pending
-	if shown.route != "clarify" or shown.reason != "missing_reference":
+	if shown.route != "clarify" or shown.reason not in ["missing_reference","missing_axis"]:
 		return _reject(shown.reason,shown.route)
+	# A missing player-space axis is not ground for guessing. Ask the
+	# anchor solver only for a complete relative expression with one verb.
+	if _reader._glossary != null and _reader._glossary.missing(text,_bound.frame):
+		return _reject(shown.reason,"clarify")
 	var u := _reader._mark(Reader.Language._normalize(text),_bound.frame.items)
-	if u.collision or not u.names.is_empty() or u.actions.size() > 1 or \
+	if u.collision or u.get("invalid_role",false) or not u.names.is_empty() or u.actions.size() > 1 or \
 			not _reader._head.has("EdgeRelative",u.line):
-		return _reject("missing_reference","clarify")
+		return _reject(shown.reason,"clarify")
 	_verb = offered if u.actions.is_empty() else u.verbs.keys()[0]
 	if _verb == "" or (offered != "" and _verb != offered):
-		return _reject("missing_reference","clarify")
+		return _reject(shown.reason,"clarify")
 	return _resolve("")
 
 
