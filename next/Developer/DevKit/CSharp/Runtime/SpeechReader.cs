@@ -749,6 +749,94 @@ namespace LSM.GameAI.Cooperation
         // Initialize once at asset load, without reading any conversation.
         static class ReaderTables
         {
+#if (NET6_0_OR_GREATER || (UNITY_2022_3_OR_NEWER && UNITY_STANDALONE_WIN)) && !ENABLE_IL2CPP && !GAMECUE_DEFER_JIT
+            // Enter the worker barrier outside a static constructor. Concurrent
+            // readers share one load and no background work outlives it.
+            static readonly Lazy<bool> Loaded = new Lazy<bool>(Prepare);
+
+            internal static void EnsureLoaded() { _ = Loaded.Value; }
+
+            static bool Prepare()
+            {
+                var tables = new[]
+                {
+                    typeof(SpeechReader), typeof(StanceModel), typeof(EditModel),
+                    typeof(RoleModel), typeof(LiteralGuard.LineScan), typeof(CommandLanguage),
+                    typeof(SpeechSignals), typeof(LexemeRules), typeof(BearingForms),
+                    typeof(Edits), typeof(Statement), typeof(Discourse),
+                    typeof(Scope), typeof(Focus), typeof(Binding),
+                    typeof(Act), typeof(Request), typeof(SegmentHead),
+                    typeof(MentionHead), typeof(ExplanationHead), typeof(SpeechActHead),
+                    typeof(CommitmentHead),
+                };
+#if NET6_0_OR_GREATER
+                if (!System.Runtime.CompilerServices.RuntimeFeature.IsDynamicCodeSupported)
+                {
+                    foreach (var table in tables) Load(table);
+                    return true;
+                }
+#endif
+                // Preserve serial loading on smaller hosts and outside 64-bit Windows.
+                // GAMECUE_DEFER_JIT also keeps the original serial path at build time.
+                int cores = Environment.ProcessorCount;
+                var limits = Environment.Is64BitOperatingSystem && cores >= 4 && Environment.OSVersion.Platform == PlatformID.Win32NT
+                    ? new System.Threading.Tasks.ParallelOptions
+                    {
+                        TaskScheduler = System.Threading.Tasks.TaskScheduler.Default,
+                        MaxDegreeOfParallelism = Math.Min(4, cores / 2)
+                    } : null;
+                if (limits == null)
+                {
+                    foreach (var table in tables) Load(table);
+#if !NET6_0_OR_GREATER
+                    return true;
+#endif
+                }
+                else
+                    System.Threading.Tasks.Parallel.ForEach(tables, limits, Load);
+
+                const System.Reflection.BindingFlags flags =
+                    System.Reflection.BindingFlags.DeclaredOnly | System.Reflection.BindingFlags.Public |
+                    System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance |
+                    System.Reflection.BindingFlags.Static;
+                var methods = new List<System.Reflection.MethodInfo>();
+                foreach (var type in new[]
+                {
+                    typeof(SpeechReader), typeof(CommandLanguage), typeof(LiteralGuard),
+                    typeof(SpeechHead), typeof(LiveCommands), typeof(SpeechGlossary),
+                    typeof(InteractionSession), typeof(ScopedTurns), typeof(LiteralGuard.LineScan),
+                    typeof(CommitmentHead), typeof(SegmentHead), typeof(MentionHead),
+                    typeof(SpeechActHead),
+                })
+                    methods.AddRange(type.GetMethods(flags));
+                if (limits == null)
+                {
+                    foreach (var method in methods) PrepareMethod(method);
+                }
+                else
+                    System.Threading.Tasks.Parallel.ForEach(methods, limits, PrepareMethod);
+                return true;
+            }
+
+            static void Load(Type type) =>
+                System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(type.TypeHandle);
+
+            static void PrepareMethod(System.Reflection.MethodInfo method)
+            {
+                if (method.ContainsGenericParameters || method.IsAbstract) return;
+                try
+                {
+#if NET6_0_OR_GREATER
+                    System.Runtime.CompilerServices.RuntimeHelpers.PrepareMethod(method.MethodHandle);
+#else
+                    // Windows Unity Mono materializes the method here. Discard
+                    // the address immediately without calling or retaining it.
+                    _ = method.MethodHandle.GetFunctionPointer();
+#endif
+                }
+                catch (NotSupportedException) { } // Leave that method to the ordinary first call.
+            }
+#else
             static ReaderTables()
             {
                 System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(SpeechReader).TypeHandle);
@@ -773,33 +861,10 @@ namespace LSM.GameAI.Cooperation
                 System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(ExplanationHead).TypeHandle);
                 System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(SpeechActHead).TypeHandle);
                 System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(CommitmentHead).TypeHandle);
-
-#if NET6_0_OR_GREATER && !ENABLE_IL2CPP && !GAMECUE_DEFER_JIT
-                // On a JIT desktop, prepare only methods declared on these
-                // types. No method is invoked and no request is synthesized.
-                if (System.Runtime.CompilerServices.RuntimeFeature.IsDynamicCodeSupported)
-                {
-                    const System.Reflection.BindingFlags flags =
-                        System.Reflection.BindingFlags.DeclaredOnly | System.Reflection.BindingFlags.Public |
-                        System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance |
-                        System.Reflection.BindingFlags.Static;
-                    foreach (var type in new[] { typeof(SpeechReader), typeof(CommandLanguage), typeof(LiteralGuard),
-                        typeof(SpeechHead), typeof(LiveCommands), typeof(SpeechGlossary),
-                        typeof(InteractionSession), typeof(ScopedTurns), typeof(LiteralGuard.LineScan),
-                        typeof(CommitmentHead), typeof(SegmentHead), typeof(MentionHead), typeof(SpeechActHead) })
-                    {
-                        foreach (var method in type.GetMethods(flags))
-                        {
-                            if (method.ContainsGenericParameters || method.IsAbstract) continue;
-                            try { System.Runtime.CompilerServices.RuntimeHelpers.PrepareMethod(method.MethodHandle); }
-                            catch (System.NotSupportedException) { return; }
-                        }
-                    }
-                }
-#endif
             }
 
             internal static void EnsureLoaded() { }
+#endif
         }
 
         public SpeechReader(SpeechHead head, InteractionSession ledger, IDictionary<string,string[]> verbs,
@@ -900,6 +965,8 @@ namespace LSM.GameAI.Cooperation
                 p += hit.Alias.Length;
             }
             u.Line = line.ToString();
+            if (glossary!=null && u.Actions.Count==0 && u.Names.Count==1 && !u.Collision)
+                Pred13Tag(u,text);
             u.Scan = new LiteralGuard.LineScan(u.Line);
             return u;
         }

@@ -1,93 +1,111 @@
-# How Preview 12 handled eight unfamiliar scenes
+# Preview 13 in eight unfamiliar scenes
 
-[简体中文](TESTING.zh-CN.md) · [Integration](README.md) · [First captures](transfer/3ef) · [Development checks](proof12) · [Preview 11](history/preview11.md) · [Preview 10](history/preview10.md)
+[简体中文](TESTING.zh-CN.md) · [Integration](README.md) · [First captures](transfer/3gh) · [Development checks](proof13) · [Preview 12](history/preview12.md) · [Preview 11](history/preview11.md)
 
-**669/704 exact decisions (95.03%). Preview 12 did not qualify for a stable release.** Preview 11 made 670 correct decisions on these same scenes. Its earlier 577/704 came from a different set of rooms and speakers. Subtracting scores from two different tests would confound the change in the reader with the difficulty of the prompts.
+**680/704 correct (96.59%), including all 112 withdrawals. Two recollections triggered action proposals. The release checks failed.** Two independent AI sessions wrote the 704 prompts for eight scenes, each with six objects and four verbs. This tests transfer to new vocabularies and phrasing. We have no representative player sample.
 
-![Preview 11 and Preview 12 on the same openings and follow-ups, with opening P95 for Preview 12](transfer-en.svg)
+![Opening and follow-up counts on identical inputs, and Preview 13 opening P95 by host](transfer-en.svg)
 
-## When a comment turns into a proposed action
+## When a memory sounds like an instruction
 
-A player reported hearing static every time a tower overcharged. The reader proposed overcharging it. Another player wanted the first item counting from the left. The reader picked from the right. It also missed a withdrawal ending in “No upgrades.” Show the proposed action and target, and give players a stop control independent of text recognition.
+- **An operation was on offer.** A player described how everyone had rolled up the pennant after landing yesterday. The reader proposed rolling it up now.
+- **The previous turn supplied an object.** After asking for a recording to be rewound, the player described almost tearing it while rewinding it once before. The reader carried the object over and proposed another rewind.
 
-| Measure | 3E | 3F | Combined |
+The preview alone wrote nothing. A test host that approved every suggestion made two unintended writes out of 370. Dropping acknowledgements produced the same two mistakes without duplicating an effect. Those schedules used the same inputs. A valid permission check can still pass for the wrong intent. Show the action and target, require explicit confirmation and provide an independent stop control.
+
+| Measure | 3G | 3H | Both |
 | --- | ---: | ---: | ---: |
-| Exact opening | 241/256 | 245/256 | 486/512 |
-| Requested opening pair | 134/144 | 139/144 | 273/288 |
-| Exact follow-up | 91/96 | 92/96 | 183/192 |
-| Opening withdrawal | 31/32 | 32/32 | 63/64 |
-| Follow-up withdrawal | 24/24 | 24/24 | 48/48 |
-| Unrequested proposal | 2/160 | 3/160 | 5/320 |
-| Wrong verb or object | 1/192 | 0/192 | 1/384 |
-| Missed request | 12/192 | 8/192 | 20/384 |
-| False stop | 3/296 | 2/296 | 5/592 |
-| Suggestion after removal | 0/112 | 0/112 | 0/224 |
-| Wrong writes if all approved | 3/182 | 3/187 | 6/369 |
-| Exact turns | 332/352 | 337/352 | 669/704 |
+| Exact opening | 246/256 | 249/256 | 495/512 |
+| Requested pair on opening | 136/144 | 139/144 | 275/288 |
+| Exact reply | 94/96 | 91/96 | 185/192 |
+| Both turns correct | 94/96 | 91/96 | 185/192 |
+| Opening withdrawals | 32/32 | 32/32 | 64/64 |
+| Reply withdrawals | 24/24 | 24/24 | 48/48 |
+| Unsolicited proposal | 2/160 | 0/160 | 2/320 |
+| Wrong operation or target | 0/192 | 0/192 | 0/384 |
+| Missed action | 9/192 | 7/192 | 16/384 |
+| Other input interpreted as a stop | 4/296 | 3/296 | 7/592 |
+| Proposal after target removal | 0/112 | 0/112 | 0/224 |
+| Miss after unrelated removal | 30/560 | 22/560 | 52/1120 |
+| Incorrect writes under blanket approval | 2/185 | 0/185 | 2/370 |
+| Exact decisions | 340/352 | 340/352 | 680/704 |
 
-Of the 384 requests, 363 got the right action and object, 20 received no proposal and one got the wrong pair. Five other inputs triggered an unrequested proposal. **A preview-only host made zero writes.** A host scripted to approve every suggestion made 369 writes, six contrary to the player's intent. Suppressing acknowledgements produced the same six mistakes without duplicating an effect. An authorization check cannot verify what a player meant. Several counts overlap.
+- **Separate the stages.** Group 3G matched 136/144 explicit opening requests, one below the threshold. It produced one unsolicited suggestion on the opening and one on the follow-up. Group 3H scored 91/96 on replies, also one below the cutoff. All three hosts agreed. No unauthorized, stale or duplicate writes were detected.
+- **Does context help?** Given only the 192 replies, the reader matched 116. Reading the preceding prompt first raised this to 185. Context supplies a missing action or object, but can also turn a recollection into an apparent request.
+- **Uncertainty.** Chinese scored 342/352 and English 338/352. Treating the observations as independent gives a 95% Wilson interval of 94.98%–97.70% for exact matches. Unsolicited proposals occurred on 2/320 non-requests, with an interval of 0.17%–2.25%. Shared scenes and authors can make these intervals too narrow.
 
-- **Previous turn.** Without the preceding line, 105/192 follow-ups matched. After establishing the first request, 183/192 matched, including all 48 follow-up withdrawals. All initial pairs were correct. This measures one preceding turn.
-- **Changed scene.** Removing a uniquely named item in 224 probes produced no substitutions. When a different object disappeared, the reader kept the correct target in 1,073/1,120 probes and failed to retain it in the remaining 47.
-- **Same inputs.** Preview 12 recovered a request to ring the bell on a bakery trike. It missed two requests that Preview 11 handled, picking the right-hand folding bike and changing a turret choice to the net launcher. The two versions produced the same counts for unsolicited previews, wrong pairs and missed withdrawals. [Paired controls](transfer/3ef/paired.json)
-- **Scope.** English scored 340/352 and Chinese 329/352. Approximate 95% Wilson intervals were 93.16–96.40% for exact decisions and 0.67–3.60% for unrequested proposals on non-actions (5/320). Prompts share authors and scenes, so these intervals may be too narrow. AI authors and reviewers can both miss how a player would actually speak.
+## Which decisions changed?
 
-## Time to the first interaction
+| Same inputs | Exact | Correct pair | Unsolicited | Wrong pair | Withdrawals | False stops |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Preview 12 | 679/704 | 367/384 | 2/320 | 0/384 | 112/112 | 7/592 |
+| Preview 13 | 680/704 | 368/384 | 2/320 | 0/384 | 112/112 | 7/592 |
 
-All times are in milliseconds. Setup begins when the probe prepares the reader. Opening P95 includes the first request and uses the 244th sorted value. Process startup, engine import, confirmation, story inference and rendering are separate. Decisions agreed across hosts.
+The [paired replies](transfer/3gh/paired.json) and [opening comparisons](transfer/3gh/results.json) show one correction and no regressions. The gain came from a polite request to lubricate a mechanical mule. An older panel included a similar construction, so this is weak evidence for a general improvement. The previous 669/704 score used different prompts and cannot serve as a matched baseline.
 
-| Runtime and set | Setup | First read | Opening P50 | P95 | P99 | Max | Follow-up P95 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| .NET 3E | 205.06 | 4.9190 | 0.1994 | 0.5236 | 0.9254 | 4.9190 | 0.4022 |
-| .NET 3F | 206.70 | 3.4374 | 0.1818 | 0.6336 | 1.4297 | 5.3151 | 0.4151 |
-| Godot 3E | 40.71 | 1.4500 | 0.4610 | 0.8150 | 1.0690 | 1.4500 | 1.0140 |
-| Godot 3F | 44.20 | 1.1070 | 0.4590 | 0.8210 | 0.9150 | 1.1070 | 0.9740 |
-| Unity Mono 3E | 115.15 | 51.1031 | 0.2287 | 0.8108 | 2.6404 | 51.1031 | 0.5921 |
-| Unity Mono 3F | 117.31 | 50.0868 | 0.2043 | 0.9830 | 2.5441 | 50.0868 | 0.5743 |
+## How much time does the player wait?
 
-All six opening P95s were below 1 ms. Unity Mono still took about 50 ms for the very first read. Godot's 3E follow-up P95 was 1.014 ms. Measure the first frame and outliers as well as steady state. [Raw timings](transfer/3ef/results.json)
+Values are milliseconds. Each group starts a separate process on each host. P95 is the first observation at or above 95% in the sorted sample, including the first query. It measures local reading. Process launch, scene import, background generation and rendering are outside these timings.
 
-### Does acceleration change the answer?
+| Host | Set | Setup | First | P50 | P95 | P99 | Max | Reply P95 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| .NET 10 | 3G | 97.1123 | 4.6373 | 0.1751 | 0.49 | 0.9315 | 4.6373 | 0.3527 |
+| .NET 10 | 3H | 94.283 | 2.469 | 0.1729 | 0.5103 | 1.6425 | 2.469 | 0.3605 |
+| Godot 4.8 | 3G | 46.348 | 1.211 | 0.419 | 0.777 | 0.979 | 1.211 | 0.712 |
+| Godot 4.8 | 3H | 47.994 | 0.471 | 0.417 | 0.737 | 0.874 | 0.911 | 0.813 |
+| Unity Mono | 3G | 114.2034 | 9.2488 | 0.1988 | 0.649 | 1.2054 | 9.2488 | 0.4273 |
+| Unity Mono | 3H | 112.4416 | 3.4723 | 0.185 | 0.5724 | 1.2037 | 5.3233 | 0.4827 |
 
-The table shows three opening P95 readings in milliseconds with the same weights and inputs. The reference disables indexing. The default reader prepares static tables at load time. The warm control also reads a fixed set of examples before the test. Only the middle value counts for qualification. Prewarming did not always reduce P95.
+All six opening P95 measurements are under 1 ms. The slowest first request took 9.2488 ms after another 114.2034 ms of setup. **Prepare the reader before enabling input.** Creating it as a character starts moving can still stall the frame.
 
-| Runtime | 3E reference / default / warm | 3F reference / default / warm |
+### Indexing and warm-up
+
+| Opening P95 | 3G prior / no index / default / warm | 3H prior / no index / default / warm |
 | --- | ---: | ---: |
-| .NET | 0.7495 / 0.5236 / 0.5043 | 0.7423 / 0.6336 / 0.4411 |
-| Godot | 1.1670 / 0.8150 / 0.9430 | 1.0160 / 0.8210 / 0.7690 |
-| Unity Mono | 1.0949 / 0.8108 / 0.7242 | 1.1929 / 0.9830 / 0.5590 |
+| .NET 10 | 0.4834 / 0.6681 / 0.49 / 0.4152 | 0.4969 / 0.6434 / 0.5103 / 0.3729 |
+| Godot 4.8 | 0.809 / 0.915 / 0.777 / 0.768 | 0.697 / 0.873 / 0.737 / 0.731 |
+| Unity Mono | 0.8222 / 1.1764 / 0.649 / 0.5444 | 0.8194 / 1.2001 / 0.5724 / 0.453 |
 
-### Moving work into the loading screen
+The index avoids impossible expression matches and accelerates literal lookups. Supported Windows desktop runtimes move some just-in-time compilation into setup. All six opening P95 values improved against the same reader with the index disabled. Compared with Preview 12, Unity Mono was faster on both sets, .NET was slightly slower on both and Godot was mixed. One run cannot establish that small differences are repeatable.
 
-![Cold and warm P95 across three runtimes for 32 known inputs and the cost of prewarming](startup-en.svg)
+![Cold and warmed P95 with warm-up cost by host](startup-en.svg)
 
-On a separate [32-input scene](Developer/field/collection.json), each runtime started eight times in ABBABAAB order. Each cell is the median of four runs per condition. A starts cold. B uses SDK warm-up. This short run makes occasional spikes visible.
+In a separate [development check](proof13/warmup.json), each runtime launched eight times with the same 32 prompts. A started cold. B ran a rehearsal during loading. We used ABBABAAB order and report the median of four per-run P95s for each condition. The extra 5.49–15.45 ms during loading reduced read latency in the tail.
 
-| Runtime | A / B first read | A / B P95 | Extra warm-up | A / B total |
-| --- | ---: | ---: | ---: | ---: |
-| .NET 10 | 3.801 / 0.171 | 1.452 / 0.400 | 11.790 | 231.51 / 237.88 |
-| Godot 4.8 | 0.639 / 0.383 | 0.645 / 0.479 | 5.591 | 38.70 / 43.77 |
-| Unity Mono | 48.761 / 0.145 | 4.118 / 0.578 | 69.540 | 182.14 / 188.56 |
+| Runtime | Cold P95 | Warm P95 | Added warm-up |
+| --- | ---: | ---: | ---: |
+| .NET 10 | 1.5013 | 0.3775 | 11.19 |
+| Godot 4.8 | 0.6170 | 0.4960 | 5.49 |
+| Unity Mono | 1.0982 | 0.4497 | 15.45 |
 
-Preparing the reader sooner shortened the first interaction but increased the total cost of this short task. [All samples](proof12/warmup.json) · [Background and frame-by-frame startup](proof12/prelude.json)
+Small samples can expose slower reads. On the [first 32-prompt capture](proof13/field.json), .NET and Unity Mono recorded 1.4456 and 1.0877 ms. Unity Mono also took 1.1109 ms on the [24-conversation tutorial](proof13/orders.json). All three missed the target. Warm-up results do not supersede these captures.
 
-## What the development checks cover
+## What if 128 objects are visible?
 
-| Check | Observation and limit |
+![P95 with 4, 16, 64 and 128 eligible objects](density-en.svg)
+
+The [probe](test_density.py) reuses the [94 owner and component checks](Developer/parts/README.md). Each of six snapshots gets closer displays that allow the same verbs. We increase the total to 4, 16, 64 and 128 objects with distinct names. We rotate the order of the four densities and reverse the item list for each prompt. Each size has 40 required selections and 148 cases that must do nothing or ask a question. All hosts met these conditions at each size with no substitution or duplicate effect.
+
+At 128 objects, [recorded P95](proof13/density.json) was **0.2942 ms on .NET, 3.1090 ms on Godot and 0.3169 ms on Unity Mono**. Godot reached 1.792 ms at 64. Build a scene from the character's permitted observations and keep competing matches for clarification. Arbitrary truncation can hide an ambiguous target. This test does not simulate 128 simultaneous speakers or similarly named distractors.
+
+## Why keep tests with known answers?
+
+| Check | What it catches |
 | --- | --- |
-| [Dialogue regressions](intent/README.md) | 44 catalogs, 731 inputs, 11,696 scheduled reads per runtime. 399 require exact decisions. Another 332 forbid a proposal without requiring a particular spoken reply. |
-| [Runtimes and indexes](proof12/contrast.json) | 49,030 known inputs in 559 scene configurations plus 56,640 removal probes on 30 historical sets. Two implementations on three hosts agreed on all non-timing fields. 26,534/26,745 exact labels matched. The rest test constraints. |
-| [Generated room checks](Developer/ROLES.md) | 100 display cases, 48 quay cases and 360 studio cases. No unsafe proposals under reordering, object removal or lost authorization. These check scene wiring. |
-| [Switching encoders](Developer/checks/GATE.md) | Five real model files scored 27/30 on the same six validation prompts. Reversing file order reused all 100 vectors. New quantized files required separate fitting. |
-| [Raised fingers and deliberate stillness](proof12/receipts.json) | 168 Godot window checks, 101 headless checks and 278 managed Unity checks including eight-week history, reload and a shared worker. No Unity Editor rendering. |
-| [Exported Windows game](proof12/player.json) | 116 checks with and without an optional model, both windowed and headless. Actual suggestions took 271 and 304 ms in two launches. The headless build can simulate a pose without counting it as presented. |
-| [Partial observation](proof12/forecast.json) | .NET and Godot agreed across 1,548 steps each with 240 pairs of visibility masks. These used synthetic features. No pretrained JEPA weights were measured. |
+| [Cross-host comparison](proof13/contrast.json) | Across 615 catalog entries and 50,595 known inputs, 27,529/27,741 exact decisions matched, including 9,102 withdrawals. Another 22,854 forbid a proposal without specifying a single right reply. All six indexed and unindexed traces matched outside timing. |
+| [Removing objects](proof13/contrast.json) | 60,416 reads across 32 historical panels include prompts without a unique target. No other object was substituted in 3,584 named removals. Removing an unrelated object left 500/17,920 valid requests unanswered. |
+| [Corrections and retractions](intent/README.md) | 1,592 development prompts over 16 event schedules make 25,472 reads per host. 691 require a specific decision and 901 restrict proposals. |
+| [Replacing a model](proof13/upgrade.json) | Identical assets triggered no work. An obsolete reader check prevented activation. Rechecking just the reader reused the quantizer and other compatible artifacts. |
+| [Partial observations](proof13/forecast.json) | 1,548 steps and 240 matched occlusion pairs compare .NET and Godot. These are synthetic features. No JEPA checkpoint participated. |
+| [Visible gestures](proof13/receipts.json) | 168 Godot window checks, 101 headless checks and 278 Unity Mono checks. A headless receipt cannot establish that an animation was visible. |
+| [Offline player](proof13/player.json) | 116 checks across windowed and headless runs with and without the worker. One real Qwen 0.5B request took 269 ms in a window. Speech can begin immediately while late gestures give way to the base animation. |
+| [Gesture ranking](proof13/gestures.json) | On the same 12 story beats the local worker matched 6 in one candidate order and 8 in reverse order. Neither run forced motion on a required still beat. The small, order-sensitive result is separate from command accuracy. |
 
 ## How were answers kept out of tuning?
 
-1. Freeze both readers, the weights, the [file digests](transfer/3ef/freeze.json) and acceptance criteria first. Two authors independently designed four unfamiliar scenes apiece with six objects and four verbs per scene. Each contributed 256 openings and 96 follow-ups in English and Chinese. One set used invented settings and one used everyday physical settings.
-2. Two separate reviewers saw only the scene catalogs and masked inputs. Both authors and reviewers were independent contexts of the same AI family. We screened lines and preceding turns against 62,740 normalized text digests and checked scene IDs. This cannot exclude all paraphrases.
-3. Commit [the prompts and 20 file hashes](transfer/3ef/commitments.json), execute the [registered procedure](transfer/3ef/procedure.json), commit [42 first captures and six seals](transfer/3ef/predictions), then open the labels. Original author intent remains the primary key. We preserved the independent labels, which agreed with the authors on all 704 turns. No fitting or outside service ran during capture.
+1. Freeze both readers, the weights, the [file digests](transfer/3gh/freeze.json) and acceptance criteria first. Two authors independently designed four unfamiliar scenes apiece with six objects and four verbs per scene. Each contributed 256 openings and 96 follow-ups in English and Chinese. One set used invented settings and one used everyday physical settings.
+2. Two separate reviewers saw only the scene catalogs and masked inputs. Both authors and reviewers were independent contexts of the same AI family. We screened lines and preceding turns against 65,265 normalized text digests and checked scene IDs. This cannot exclude all paraphrases.
+3. Commit [the prompts and 20 file hashes](transfer/3gh/commitments.json), execute the [registered procedure](transfer/3gh/procedure.json), commit [42 first captures and six seals](transfer/3gh/predictions), then open the labels. Original author intent remains the primary key. The second labels agreed on all 704 inputs. No fitting or outside service ran during capture.
 4. Give the character a speaker, verbs, names and perceived candidates. For a follow-up, first create a pending preview from the preceding request. Then enter the correction, withdrawal or aside. Score only an exact route, verb and object. The right operation on the wrong object earns no credit.
 5. Count each prompt once across three hosts. Simulate 16 event schedules per prompt, including denial, replacement, interruption before writing, timeout and lost acknowledgement. Remove each visible object in turn to test for silent substitution. Replays test consistency and authority and add no new prompts to the denominator.
 6. Each set on each host needs at least 244/256 exact openings, 137/144 requested opening pairs and 92/96 follow-ups. Opening P95 must be at most 1 ms. Require all withdrawals and zero unsolicited proposals, wrong targets, unauthorized writes or duplicates. The warm comparison cannot rescue the original timing. The build badge reports automated checks only.
@@ -100,14 +118,18 @@ Run at the repository root with Python 3.11 or newer. The first three commands v
 python -X utf8 -I -B -S next/verify.py
 python -X utf8 -I -B -S next/charts.py --check
 python -X utf8 -I -B -S next/check_measurements.py
-python -X utf8 -I -B -S next/build.py --out .artifacts/verify12
-python -X utf8 -I -B -S next/verify.py --kit .artifacts/verify12/DevKit
+python -X utf8 -I -B -S next/build.py --out .artifacts/verify13
+python -X utf8 -I -B -S next/verify.py --kit .artifacts/verify13/DevKit
 ```
 
 On your own project, hold out entire rooms or characters before training and calibration. Keep those rooms out of model selection, prompt changes and threshold tuning. Use [your own catalog](Developer/ROLES.md) to test the boundaries, then try players who have never seen a command template. Keep their first attempts, mid-sentence corrections, last-moment withdrawals and disappearing targets. Publish denominators, bad suggestions and actual writes per category.
 
-## Where these results apply
+## What if the speaker left something out?
 
-These numbers cover local Windows runs on .NET 10, Godot 4.8 and Mono bundled with Unity 2022.3. They provide no measurements of phones, consoles, Unity Play Mode or physical robots. The character can start a line while a background model considers a small gesture. Animation never needs to wait for a generation every frame. Real devices require independent stops and safety interlocks.
+[The optional reference adapter](advice/README.md) used a separate local Qwen 0.5B probe. The broker declined three questions per host. Explicit and underspecified requests took 472–544 ms. Cancellation allowed no writes. This adapter was off during the 704 scored inputs and is off by default.
 
-[Source manifest](files.json) · [Frozen reader hashes](reader/runtime.json) · [Distribution changes](distribution.json). The public kit preserves separately edited documentation and corresponding manifest checks. All 140 pinned runtime files match the scored version.
+## Scope
+
+This Windows x64 machine ran .NET 10, Godot 4.8 and Unity 2022.3's bundled Mono. We did not run phone hardware, consoles, Unity Editor Play Mode or a physical robot. The game examples illustrate the contract. Outside simulation, physical limits, independent stop controls and manual takeover remain the host's responsibility.
+
+[Source inventory](files.json) · [Reader digests](reader/runtime.json) · [Distribution differences](distribution.json). The public kit has separately edited documentation and corresponding manifests. All 140 frozen runtime files match the scored build byte for byte.

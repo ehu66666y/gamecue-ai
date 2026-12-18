@@ -1,0 +1,19 @@
+{
+  "cloud": false,
+  "format": "gamecue.advice.v1",
+  "hosts": {
+    "dotnet": "REFERENCE_ADVICE_CS13_OK",
+    "godot": "REFERENCE_ADVICE_OK",
+    "unity": "REFERENCE_ADVICE_CS13_OK"
+  },
+  "localModel": false,
+  "playMode": false,
+  "sdk": "3a347ddf55ebf8f95329a0f6ea4242d7fbc498a902e1090444ccbebf37131b3f",
+  "sources": {
+    "Checks.cs": "55557265435dc900aa4de8191b40a458490d54253d4fd9d2bd4e4aaa80070f32",
+    "ReferenceAdvice.cs": "ae44f2cb5ec7776a68f4998be8c479c4af7a944215d961d6d2feb763266f6744",
+    "check.py": "23d8c46624c3b0b34e2148deaefa5b6a33c81d2161081a65351a0d63cc6b8974",
+    "checks.gd": "ef9b4ab4a65b71c7eafee993e18bf3db46c05d0a4db6b6d4b6585fb1e78b0951",
+    "reference_advice.gd": "8e9d264e6b6e12f68c1f9de18c46f035d56996c91f328c0ab53cc6a266cc23f3"
+  }
+}

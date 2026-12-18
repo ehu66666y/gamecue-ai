@@ -3437,6 +3437,25 @@ func _read_normalized(text: String, items: Array, offered_verb: String,
 				_noun(text, hits, entry[0], entry[1])
 	if scan != null or scene.is_empty() or not hits.has(0) or hits[0].width != text.length():
 		_nouns(text, items, hits, scene, words)
+	# Only for the internal re-read, after longest-match alias resolution.
+	# An exact, unique name has no ordinal, second-place tie or modifier.
+	# Do not use this shortcut for a caller that needs scope, token offsets
+	# or any extra characters on either side of the name.
+	if scan == null and scope == null and offered_verb != "" and hits.has(0):
+		var single: Dictionary = hits[0]
+		if (single.kind == NOUN and single.width == text.length() and single.ids.size() == 1
+				and SHAPES.get(NOUN,"") == "name" and _unfinished.search(NOUN) == null):
+			var only: Dictionary = {}
+			for item: Dictionary in items:
+				if single.ids.has(item.id):
+					if not only.is_empty():
+						only = {} # Malformed duplicate id. Take the ordinary path.
+						break
+					only = item
+			if not only.is_empty():
+				if offered_verb not in only.verbs:
+					return _end("clarify", "unavailable")
+				return {"route":"preview", "verb":offered_verb, "target":only.id, "reason":"name"}
 	# Expose the uncollapsed token map only to this synchronous caller.
 	# The policy below can merge repeated mentions or return early.
 	if scan != null:

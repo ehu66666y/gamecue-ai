@@ -1,0 +1,912 @@
+[
+  {
+    "id": "u8ee0d147ae",
+    "actor": "u2e60e2a10a",
+    "addresses": [
+      "Tavi",
+      "塔薇"
+    ],
+    "verbs": {
+      "u0ab549ef3f": [
+        "hoist",
+        "raise",
+        "run up",
+        "put up",
+        "fly",
+        "haul up",
+        "get up",
+        "升起",
+        "升",
+        "挂上",
+        "升起来",
+        "挂起来",
+        "拉起来",
+        "挂",
+        "扯起来"
+      ],
+      "u0b0fa4fe7a": [
+        "patch",
+        "mend",
+        "stitch up",
+        "sew up",
+        "patch up",
+        "fix",
+        "修补",
+        "补",
+        "补好",
+        "缝",
+        "缝好",
+        "补一补",
+        "缝补",
+        "补上"
+      ],
+      "u80bebd0a99": [
+        "roll up",
+        "furl",
+        "roll",
+        "卷起",
+        "卷起来",
+        "卷好",
+        "卷",
+        "收卷",
+        "打卷",
+        "卷上"
+      ],
+      "u529e02ab13": [
+        "dye",
+        "redye",
+        "re-dye",
+        "recolor",
+        "recolour",
+        "染",
+        "染色",
+        "上色",
+        "改色",
+        "重染",
+        "染一下",
+        "换色"
+      ]
+    },
+    "items": [
+      {
+        "id": "uabba7a3125",
+        "label": "Swallow Sail",
+        "names": [
+          "swallow sail",
+          "swallow-wing sail",
+          "swallow",
+          "sail",
+          "燕子帆",
+          "飞燕帆",
+          "燕帆",
+          "帆",
+          "船帆"
+        ],
+        "generation": 1,
+        "verbs": [
+          "u0ab549ef3f",
+          "u0b0fa4fe7a",
+          "u80bebd0a99",
+          "u529e02ab13"
+        ],
+        "distance": 2.4166,
+        "player_distance": 1.077,
+        "horizontal": -0.4,
+        "alignment": 0.928477
+      },
+      {
+        "id": "u3db11a84a2",
+        "label": "Moonray Sail",
+        "names": [
+          "moonray sail",
+          "moon ray sail",
+          "ray sail",
+          "moonray",
+          "sail",
+          "月鳐帆",
+          "鳐鱼帆",
+          "月鳐",
+          "帆",
+          "船帆"
+        ],
+        "generation": 1,
+        "verbs": [
+          "u0ab549ef3f",
+          "u0b0fa4fe7a",
+          "u80bebd0a99"
+        ],
+        "distance": 9.4895,
+        "player_distance": 8.7596,
+        "horizontal": -2.8,
+        "alignment": 0.947536
+      },
+      {
+        "id": "u70190649c3",
+        "label": "Eel Pennant",
+        "names": [
+          "eel pennant",
+          "red eel pennant",
+          "eel flag",
+          "eel",
+          "pennant",
+          "赤鳗角旗",
+          "鳗鱼旗",
+          "赤鳗三角旗",
+          "鳗鱼三角旗",
+          "角旗",
+          "三角旗"
+        ],
+        "generation": 1,
+        "verbs": [
+          "u0ab549ef3f",
+          "u0b0fa4fe7a",
+          "u80bebd0a99",
+          "u529e02ab13"
+        ],
+        "distance": 4.8448,
+        "player_distance": 6.4539,
+        "horizontal": 5.95,
+        "alignment": 0.387364
+      },
+      {
+        "id": "u89687e8712",
+        "label": "Conch Pennant",
+        "names": [
+          "conch pennant",
+          "shell pennant",
+          "conch flag",
+          "conch",
+          "pennant",
+          "海螺角旗",
+          "螺号旗",
+          "海螺三角旗",
+          "角旗",
+          "三角旗"
+        ],
+        "generation": 1,
+        "verbs": [
+          "u0ab549ef3f",
+          "u0b0fa4fe7a",
+          "u80bebd0a99",
+          "u529e02ab13"
+        ],
+        "distance": 1.1673,
+        "player_distance": 2.3071,
+        "horizontal": 2.0,
+        "alignment": 0.498471
+      },
+      {
+        "id": "ue6fb62e0fa",
+        "label": "Heron Banner",
+        "names": [
+          "heron banner",
+          "white heron banner",
+          "heron flag",
+          "heron",
+          "banner",
+          "白鹭长旗",
+          "白鹭旗",
+          "鹭旗",
+          "长旗"
+        ],
+        "generation": 1,
+        "verbs": [
+          "u0ab549ef3f",
+          "u0b0fa4fe7a",
+          "u80bebd0a99",
+          "u529e02ab13"
+        ],
+        "distance": 3.8471,
+        "player_distance": 3.4,
+        "horizontal": 0,
+        "alignment": 1.0
+      },
+      {
+        "id": "u9b50cd397c",
+        "label": "Carp Windsock",
+        "names": [
+          "carp windsock",
+          "fish windsock",
+          "carp sock",
+          "windsock",
+          "carp",
+          "鲤鱼风向袋",
+          "鲤鱼风袋",
+          "鲤鱼袋",
+          "鱼形风袋",
+          "风向袋",
+          "风袋"
+        ],
+        "generation": 1,
+        "verbs": [
+          "u0ab549ef3f",
+          "u0b0fa4fe7a",
+          "u529e02ab13"
+        ],
+        "distance": 6.5017,
+        "player_distance": 4.8531,
+        "horizontal": -4.3,
+        "alignment": 0.463622
+      }
+    ]
+  },
+  {
+    "id": "u731ee6ff38",
+    "actor": "u6c1efee877",
+    "addresses": [
+      "Orrin",
+      "欧林"
+    ],
+    "verbs": {
+      "ua30c306dbd": [
+        "inspect",
+        "check",
+        "look over",
+        "examine",
+        "check over",
+        "run a check on",
+        "检查",
+        "查",
+        "检查一下",
+        "检测",
+        "查查",
+        "查看",
+        "查一下",
+        "检查看看"
+      ],
+      "ue7a5375525": [
+        "wind",
+        "wind up",
+        "wind back up",
+        "rewind",
+        "上弦",
+        "上紧发条",
+        "上发条",
+        "拧紧发条",
+        "拧上发条",
+        "上满弦",
+        "上个发条",
+        "上好发条"
+      ],
+      "uf84fd95c5d": [
+        "oil",
+        "lubricate",
+        "grease",
+        "上油",
+        "加油",
+        "润滑",
+        "上点油",
+        "抹点油",
+        "打油",
+        "加点油",
+        "擦点油",
+        "涂油"
+      ],
+      "u1f255c475a": [
+        "dispatch",
+        "send out",
+        "send off",
+        "deploy",
+        "send in",
+        "send",
+        "派出",
+        "出动",
+        "派",
+        "放出去",
+        "派出去",
+        "派去",
+        "派上场",
+        "放出"
+      ]
+    },
+    "items": [
+      {
+        "id": "u3f8e9665aa",
+        "label": "Lamp Beetle",
+        "names": [
+          "lamp beetle",
+          "lantern beetle",
+          "light beetle",
+          "beetle",
+          "灯甲虫",
+          "提灯甲虫",
+          "照明甲虫",
+          "灯虫",
+          "甲虫"
+        ],
+        "generation": 1,
+        "verbs": [
+          "ua30c306dbd",
+          "ue7a5375525",
+          "u1f255c475a"
+        ],
+        "distance": 1.2551,
+        "player_distance": 2.2634,
+        "horizontal": 1.9,
+        "alignment": 0.543434
+      },
+      {
+        "id": "ude3521fc04",
+        "label": "Drill Beetle",
+        "names": [
+          "drill beetle",
+          "borer beetle",
+          "driller",
+          "beetle",
+          "钻头甲虫",
+          "钻地甲虫",
+          "钻甲虫",
+          "钻虫",
+          "甲虫"
+        ],
+        "generation": 1,
+        "verbs": [
+          "ua30c306dbd",
+          "ue7a5375525",
+          "uf84fd95c5d",
+          "u1f255c475a"
+        ],
+        "distance": 6.7383,
+        "player_distance": 5.181,
+        "horizontal": -4.8,
+        "alignment": 0.376377
+      },
+      {
+        "id": "ubabf951bae",
+        "label": "Iron Mule",
+        "names": [
+          "iron mule",
+          "iron pack mule",
+          "mule",
+          "铁骡",
+          "铁骡子",
+          "铁皮骡子",
+          "骡子",
+          "机械骡"
+        ],
+        "generation": 1,
+        "verbs": [
+          "ua30c306dbd",
+          "uf84fd95c5d",
+          "u1f255c475a"
+        ],
+        "distance": 4.5311,
+        "player_distance": 4.22,
+        "horizontal": 0,
+        "alignment": 1.0
+      },
+      {
+        "id": "u51ecffe82c",
+        "label": "Brass Mule",
+        "names": [
+          "brass mule",
+          "brass pack mule",
+          "mule",
+          "黄铜骡",
+          "铜骡",
+          "铜骡子",
+          "黄铜骡子",
+          "骡子",
+          "机械骡"
+        ],
+        "generation": 1,
+        "verbs": [
+          "ua30c306dbd",
+          "ue7a5375525",
+          "uf84fd95c5d",
+          "u1f255c475a"
+        ],
+        "distance": 8.7162,
+        "player_distance": 8.1153,
+        "horizontal": -2.24,
+        "alignment": 0.961151
+      },
+      {
+        "id": "u285bee56ee",
+        "label": "Survey Spider",
+        "names": [
+          "survey spider",
+          "mapping spider",
+          "map spider",
+          "spider",
+          "测绘蛛",
+          "测绘蜘蛛",
+          "绘图蛛",
+          "绘图蜘蛛",
+          "蜘蛛"
+        ],
+        "generation": 1,
+        "verbs": [
+          "ua30c306dbd",
+          "ue7a5375525",
+          "uf84fd95c5d",
+          "u1f255c475a"
+        ],
+        "distance": 2.3108,
+        "player_distance": 1.1955,
+        "horizontal": -0.36,
+        "alignment": 0.953583
+      },
+      {
+        "id": "u6a575bae7c",
+        "label": "Rescue Hound",
+        "names": [
+          "rescue hound",
+          "rescue dog",
+          "search dog",
+          "hound",
+          "搜救犬",
+          "救援犬",
+          "搜救狗",
+          "救援狗",
+          "猎犬"
+        ],
+        "generation": 1,
+        "verbs": [
+          "ua30c306dbd",
+          "uf84fd95c5d",
+          "u1f255c475a"
+        ],
+        "distance": 4.0567,
+        "player_distance": 5.5731,
+        "horizontal": 5.25,
+        "alignment": 0.335541
+      }
+    ]
+  },
+  {
+    "id": "u3f099cb589",
+    "actor": "uee46696db9",
+    "addresses": [
+      "Milo",
+      "米洛"
+    ],
+    "verbs": {
+      "u44319e7db2": [
+        "taste",
+        "sample",
+        "try",
+        "have a taste of",
+        "take a bite of",
+        "taste-test",
+        "尝",
+        "试吃",
+        "尝尝",
+        "尝一口",
+        "试试",
+        "尝一下",
+        "尝点",
+        "尝一尝"
+      ],
+      "u46c8a1d4b8": [
+        "slice",
+        "cut",
+        "cut up",
+        "portion",
+        "slice up",
+        "切",
+        "切开",
+        "切片",
+        "分切",
+        "切块",
+        "切好",
+        "切一刀",
+        "切一下"
+      ],
+      "u6f09c2c7b3": [
+        "box",
+        "box up",
+        "pack",
+        "pack up",
+        "put in a box",
+        "装盒",
+        "装进盒子",
+        "打包",
+        "装个盒",
+        "装到盒里",
+        "装盒子",
+        "装起来",
+        "装进盒里"
+      ],
+      "ud87f6d156c": [
+        "dust",
+        "dust with sugar",
+        "sprinkle sugar on",
+        "sugar",
+        "sift sugar over",
+        "撒糖粉",
+        "撒上糖粉",
+        "筛糖粉",
+        "撒点糖粉",
+        "撒一层糖粉",
+        "撒糖",
+        "筛点糖粉"
+      ]
+    },
+    "items": [
+      {
+        "id": "u84a047c89a",
+        "label": "Plum Tart",
+        "names": [
+          "plum tart",
+          "green plum tart",
+          "tart",
+          "青梅挞",
+          "梅子挞",
+          "青梅塔",
+          "挞",
+          "小挞"
+        ],
+        "generation": 1,
+        "verbs": [
+          "u44319e7db2",
+          "u46c8a1d4b8",
+          "u6f09c2c7b3",
+          "ud87f6d156c"
+        ],
+        "distance": 1.5921,
+        "player_distance": 1.42,
+        "horizontal": 0,
+        "alignment": 1.0
+      },
+      {
+        "id": "u35bcd06758",
+        "label": "Cedar Tart",
+        "names": [
+          "cedar tart",
+          "cedar nut tart",
+          "tart",
+          "雪松挞",
+          "松子挞",
+          "雪松塔",
+          "挞",
+          "小挞"
+        ],
+        "generation": 1,
+        "verbs": [
+          "u44319e7db2",
+          "u46c8a1d4b8",
+          "u6f09c2c7b3",
+          "ud87f6d156c"
+        ],
+        "distance": 1.6012,
+        "player_distance": 2.2643,
+        "horizontal": 2.14,
+        "alignment": 0.326807
+      },
+      {
+        "id": "u79532b8e90",
+        "label": "Lantern Cake",
+        "names": [
+          "lantern cake",
+          "lantern sponge",
+          "lantern sponge cake",
+          "cake",
+          "灯笼糕",
+          "花灯糕",
+          "灯笼蛋糕",
+          "糕",
+          "蛋糕"
+        ],
+        "generation": 1,
+        "verbs": [
+          "u44319e7db2",
+          "u46c8a1d4b8",
+          "u6f09c2c7b3",
+          "ud87f6d156c"
+        ],
+        "distance": 0.5277,
+        "player_distance": 0.9625,
+        "horizontal": 0.81,
+        "alignment": 0.540232
+      },
+      {
+        "id": "ud3b7ffff5c",
+        "label": "Moss Cake",
+        "names": [
+          "moss cake",
+          "moss sponge",
+          "moss sponge cake",
+          "cake",
+          "青苔糕",
+          "苔藓糕",
+          "青苔蛋糕",
+          "糕",
+          "蛋糕"
+        ],
+        "generation": 1,
+        "verbs": [
+          "u44319e7db2",
+          "u46c8a1d4b8",
+          "u6f09c2c7b3",
+          "ud87f6d156c"
+        ],
+        "distance": 3.092,
+        "player_distance": 2.4088,
+        "horizontal": -2.25,
+        "alignment": 0.357031
+      },
+      {
+        "id": "u82e8f178f4",
+        "label": "Honey Braid",
+        "names": [
+          "honey braid",
+          "braided loaf",
+          "honey loaf",
+          "honey bread",
+          "braid",
+          "蜜糖辫子包",
+          "蜂蜜辫子包",
+          "蜜糖面包",
+          "辫子面包",
+          "辫子包",
+          "辫包"
+        ],
+        "generation": 1,
+        "verbs": [
+          "u44319e7db2",
+          "u46c8a1d4b8",
+          "u6f09c2c7b3"
+        ],
+        "distance": 3.6744,
+        "player_distance": 3.3869,
+        "horizontal": -1.05,
+        "alignment": 0.95073
+      },
+      {
+        "id": "u2c77e5efa6",
+        "label": "Star Jelly",
+        "names": [
+          "star jelly",
+          "starlight jelly",
+          "jelly",
+          "星星冻",
+          "星光冻",
+          "星形果冻",
+          "星星果冻",
+          "果冻"
+        ],
+        "generation": 1,
+        "verbs": [
+          "u44319e7db2",
+          "u6f09c2c7b3"
+        ],
+        "distance": 0.9378,
+        "player_distance": 0.3808,
+        "horizontal": -0.15,
+        "alignment": 0.919145
+      }
+    ]
+  },
+  {
+    "id": "u5d55d95b19",
+    "actor": "uf749773064",
+    "addresses": [
+      "Sela",
+      "赛拉"
+    ],
+    "verbs": {
+      "u6331403694": [
+        "play",
+        "play back",
+        "listen to",
+        "run",
+        "play again",
+        "播放",
+        "放",
+        "播",
+        "放一下",
+        "放来听听",
+        "放一遍",
+        "回放",
+        "放给我听",
+        "播一下",
+        "放出来"
+      ],
+      "u95001a8c93": [
+        "copy",
+        "duplicate",
+        "dub",
+        "clone",
+        "make a copy of",
+        "复制",
+        "拷贝",
+        "拷一份",
+        "翻录",
+        "复制一份",
+        "拷",
+        "备份",
+        "转录"
+      ],
+      "u699c10736e": [
+        "shelve",
+        "file",
+        "put away",
+        "return",
+        "archive",
+        "reshelve",
+        "归架",
+        "上架",
+        "收好",
+        "放回架上",
+        "放回去",
+        "收起来",
+        "归档",
+        "归位",
+        "放回原位",
+        "入库"
+      ],
+      "u5b3edfd3bf": [
+        "rewind",
+        "wind back",
+        "spool back",
+        "rewind to the start",
+        "倒带",
+        "倒回去",
+        "倒回开头",
+        "倒到头",
+        "倒回起点",
+        "倒回",
+        "倒到开头",
+        "倒回最前面"
+      ]
+    },
+    "items": [
+      {
+        "id": "ub4ea6bccb3",
+        "label": "Rain Cylinder",
+        "names": [
+          "rain cylinder",
+          "rainfall cylinder",
+          "rain wax cylinder",
+          "cylinder",
+          "雨声蜡筒",
+          "雨声筒",
+          "雨声蜡管",
+          "蜡筒",
+          "蜡管"
+        ],
+        "generation": 1,
+        "verbs": [
+          "u6331403694",
+          "u95001a8c93",
+          "u699c10736e"
+        ],
+        "distance": 5.1268,
+        "player_distance": 3.888,
+        "horizontal": -3.57,
+        "alignment": 0.396091
+      },
+      {
+        "id": "ubf19e9b338",
+        "label": "Beacon Cylinder",
+        "names": [
+          "beacon cylinder",
+          "lighthouse cylinder",
+          "beacon wax cylinder",
+          "cylinder",
+          "灯塔蜡筒",
+          "灯塔筒",
+          "灯塔蜡管",
+          "蜡筒",
+          "蜡管"
+        ],
+        "generation": 1,
+        "verbs": [
+          "u6331403694",
+          "u95001a8c93",
+          "u699c10736e"
+        ],
+        "distance": 1.8197,
+        "player_distance": 0.9534,
+        "horizontal": -0.25,
+        "alignment": 0.965005
+      },
+      {
+        "id": "u8a5c63e2de",
+        "label": "Harvest Reel",
+        "names": [
+          "harvest reel",
+          "harvest tape",
+          "harvest festival tape",
+          "reel",
+          "tape",
+          "丰收录音带",
+          "丰收磁带",
+          "丰收带",
+          "丰收祭录音带",
+          "录音带",
+          "磁带"
+        ],
+        "generation": 1,
+        "verbs": [
+          "u6331403694",
+          "u95001a8c93",
+          "u699c10736e",
+          "u5b3edfd3bf"
+        ],
+        "distance": 7.1928,
+        "player_distance": 6.7595,
+        "horizontal": -1.63,
+        "alignment": 0.97049
+      },
+      {
+        "id": "u741c76821c",
+        "label": "Thaw Reel",
+        "names": [
+          "thaw reel",
+          "thaw tape",
+          "snowmelt tape",
+          "snowmelt reel",
+          "reel",
+          "tape",
+          "融雪录音带",
+          "融雪磁带",
+          "融雪带",
+          "录音带",
+          "磁带"
+        ],
+        "generation": 1,
+        "verbs": [
+          "u6331403694",
+          "u95001a8c93",
+          "u699c10736e",
+          "u5b3edfd3bf"
+        ],
+        "distance": 3.2501,
+        "player_distance": 2.97,
+        "horizontal": 0,
+        "alignment": 1.0
+      },
+      {
+        "id": "ucd766d4566",
+        "label": "Whale Record",
+        "names": [
+          "whale record",
+          "whale song record",
+          "whale disc",
+          "whale vinyl",
+          "record",
+          "鲸歌唱片",
+          "鲸鸣唱片",
+          "鲸歌碟",
+          "鲸歌黑胶",
+          "唱片",
+          "黑胶"
+        ],
+        "generation": 1,
+        "verbs": [
+          "u6331403694",
+          "u95001a8c93",
+          "u699c10736e"
+        ],
+        "distance": 3.3073,
+        "player_distance": 4.5096,
+        "horizontal": 4.22,
+        "alignment": 0.352581
+      },
+      {
+        "id": "ue1595ec4b9",
+        "label": "Whisper Shell",
+        "names": [
+          "whisper shell",
+          "whispering shell",
+          "shell",
+          "低语螺",
+          "耳语螺",
+          "低语海螺",
+          "海螺"
+        ],
+        "generation": 1,
+        "verbs": [
+          "u6331403694",
+          "u699c10736e"
+        ],
+        "distance": 1.0538,
+        "player_distance": 1.8171,
+        "horizontal": 1.49,
+        "alignment": 0.572354
+      }
+    ]
+  }
+]

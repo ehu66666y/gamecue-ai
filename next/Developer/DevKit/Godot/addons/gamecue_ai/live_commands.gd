@@ -275,31 +275,41 @@ static func _view(frame: Dictionary, prepared: Dictionary = EMPTY, scene: Dictio
 			return {}
 		var row: Dictionary = input
 		var expected: Variant = expected_rows[objects.size()] if prepared_scene else null
-		if expected == null or row.size() != FULL_POSITION.size() or not row.has_all(FULL_POSITION):
+		if row.size() != FULL_POSITION.size() or not row.has_all(FULL_POSITION):
 			if not _valid_row(row, prepared, expected, words) or objects.has(row.id):
 				return {}
 			objects[row.id] = row
 			continue
 		# Full spatial row. Compare every descriptor and revalidate live
 		# permissions, tags and coordinates, even on an internal re-read.
-		var old: Dictionary = expected
 		var id: Variant = row["id"]
-		if not id is String or id.length() > 64 or not is_same(old["id"], id) or objects.has(id):
+		if not id is String or id.length() > 64 or objects.has(id):
 			return {}
-		if not is_same(old["generation"], row["generation"]) or not is_same(old["label"], row["label"]) or \
-				not is_same(old["search"], old["label"]):
-			return {}
-		var current: Variant = row["names"]
-		var original: Array = old["names"]
-		if not is_same(original, current):
-			if not current is Array:
-				return {}
-			var names: Array = current
-			if names.size() != original.size():
-				return {}
-			for i in original.size():
-				if not is_same(original[i], names[i]):
+		if expected == null:
+			var info: Variant = prepared.get(id)
+			if info == null or not is_same(info.generation, row["generation"]) or \
+					not is_same(info.label, row["label"]) or not is_same(info.search, info.label) or \
+					not is_same(info.names, row["names"]):
+				if not _description(row, words):
 					return {}
+		else:
+			var old: Dictionary = expected
+			if not is_same(old["id"], id):
+				return {}
+			if not is_same(old["generation"], row["generation"]) or not is_same(old["label"], row["label"]) or \
+					not is_same(old["search"], old["label"]):
+				return {}
+			var current: Variant = row["names"]
+			var original: Array = old["names"]
+			if not is_same(original, current):
+				if not current is Array:
+					return {}
+				var names: Array = current
+				if names.size() != original.size():
+					return {}
+				for i in original.size():
+					if not is_same(original[i], names[i]):
+						return {}
 		var verbs_value: Variant = row["verbs"]
 		if not verbs_value is Array:
 			return {}

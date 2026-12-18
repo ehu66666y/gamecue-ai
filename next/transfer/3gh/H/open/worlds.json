@@ -1,0 +1,872 @@
+[
+  {
+    "id": "s33e2e30405",
+    "actor": "p5093996aa2",
+    "addresses": [
+      "小林",
+      "Lin"
+    ],
+    "verbs": {
+      "v6d1243c0ea": [
+        "装盒",
+        "装进盒子",
+        "装到盒里",
+        "装个盒",
+        "装进盒里",
+        "装入纸盒",
+        "box",
+        "box up",
+        "put in a box"
+      ],
+      "v3a862f8e06": [
+        "切片",
+        "切成片",
+        "切薄片",
+        "切成薄片",
+        "切成厚片",
+        "slice",
+        "slice up",
+        "cut into slices"
+      ],
+      "vea93e323aa": [
+        "淋糖霜",
+        "上糖霜",
+        "刷糖霜",
+        "挂糖霜",
+        "glaze",
+        "put glaze on",
+        "brush glaze on"
+      ],
+      "vb14e55c087": [
+        "撒糖粉",
+        "筛糖粉",
+        "撒上糖粉",
+        "撒点糖粉",
+        "dust",
+        "dust with sugar",
+        "sift sugar over"
+      ]
+    },
+    "items": [
+      {
+        "id": "i1616f1333d",
+        "label": "柠檬挞 / lemon tart",
+        "names": [
+          "柠檬挞",
+          "lemon tart",
+          "柠檬塔",
+          "黄柠檬挞",
+          "citrus tart",
+          "挞",
+          "果挞",
+          "tart",
+          "fruit tart"
+        ],
+        "generation": 68,
+        "verbs": [
+          "v6d1243c0ea",
+          "v3a862f8e06",
+          "vb14e55c087"
+        ],
+        "distance": 1.86489,
+        "player_distance": 2.30465,
+        "horizontal": -0.36014,
+        "alignment": 0.9329
+      },
+      {
+        "id": "i45ed8f7db0",
+        "label": "无花果挞 / fig tart",
+        "names": [
+          "无花果挞",
+          "fig tart",
+          "无花果塔",
+          "鲜无花果挞",
+          "fresh fig tart",
+          "挞",
+          "果挞",
+          "tart",
+          "fruit tart"
+        ],
+        "generation": 2,
+        "verbs": [
+          "v6d1243c0ea",
+          "v3a862f8e06",
+          "vb14e55c087"
+        ],
+        "distance": 1.6761,
+        "player_distance": 2.00472,
+        "horizontal": 0.66343,
+        "alignment": 0.74823
+      },
+      {
+        "id": "i8f5d240bc4",
+        "label": "香蕉面包 / banana loaf",
+        "names": [
+          "香蕉面包",
+          "banana loaf",
+          "香蕉蛋糕",
+          "香蕉磅蛋糕",
+          "banana bread",
+          "banana cake",
+          "磅蛋糕",
+          "loaf"
+        ],
+        "generation": 227,
+        "verbs": [
+          "v6d1243c0ea",
+          "v3a862f8e06",
+          "vea93e323aa"
+        ],
+        "distance": 0.56719,
+        "player_distance": 1.04389,
+        "horizontal": 0.08622,
+        "alignment": 0.99628
+      },
+      {
+        "id": "i06a406caf0",
+        "label": "巧克力面包 / chocolate loaf",
+        "names": [
+          "巧克力面包",
+          "chocolate loaf",
+          "巧克力蛋糕",
+          "巧克力磅蛋糕",
+          "chocolate bread",
+          "chocolate cake",
+          "磅蛋糕",
+          "loaf"
+        ],
+        "generation": 13,
+        "verbs": [
+          "v6d1243c0ea",
+          "v3a862f8e06",
+          "vea93e323aa",
+          "vb14e55c087"
+        ],
+        "distance": 2.31836,
+        "player_distance": 2.79177,
+        "horizontal": -0.15044,
+        "alignment": 0.98862
+      },
+      {
+        "id": "i9efc88dd81",
+        "label": "肉桂卷 / cinnamon bun",
+        "names": [
+          "肉桂卷",
+          "cinnamon bun",
+          "肉桂面包卷",
+          "桂皮卷",
+          "cinnamon roll",
+          "卷",
+          "面包卷",
+          "bun",
+          "roll"
+        ],
+        "generation": 156,
+        "verbs": [
+          "v6d1243c0ea",
+          "vea93e323aa",
+          "vb14e55c087"
+        ],
+        "distance": 1.50712,
+        "player_distance": 1.77341,
+        "horizontal": -0.76124,
+        "alignment": 0.64847
+      },
+      {
+        "id": "i5129ea76cb",
+        "label": "豆蔻卷 / cardamom bun",
+        "names": [
+          "豆蔻卷",
+          "cardamom bun",
+          "豆蔻面包卷",
+          "小豆蔻卷",
+          "cardamom roll",
+          "卷",
+          "面包卷",
+          "bun",
+          "roll"
+        ],
+        "generation": 86,
+        "verbs": [
+          "v6d1243c0ea",
+          "vea93e323aa",
+          "vb14e55c087"
+        ],
+        "distance": 1.0633,
+        "player_distance": 1.49486,
+        "horizontal": 0.36793,
+        "alignment": 0.92985
+      }
+    ]
+  },
+  {
+    "id": "s5989fcf7f5",
+    "actor": "pc73eab0e19",
+    "addresses": [
+      "阿莫",
+      "Mo"
+    ],
+    "verbs": {
+      "v1cce24182d": [
+        "冲洗",
+        "冲一冲",
+        "冲干净",
+        "冲冲",
+        "过一遍水",
+        "拿水冲",
+        "冲一下",
+        "rinse",
+        "rinse off",
+        "hose down",
+        "hose off"
+      ],
+      "vb84a4d761e": [
+        "拴好",
+        "系好",
+        "拴住",
+        "系牢",
+        "系紧",
+        "系上缆绳",
+        "把绳拴好",
+        "绑牢",
+        "拴牢",
+        "tie up",
+        "tie",
+        "tether",
+        "secure",
+        "moor"
+      ],
+      "v18fdbedb91": [
+        "盖上防雨布",
+        "盖好雨布",
+        "罩上防雨罩",
+        "盖上雨布",
+        "盖严实",
+        "盖起来",
+        "罩起来",
+        "盖上篷布",
+        "盖好篷布",
+        "cover",
+        "put the cover on",
+        "tarp"
+      ],
+      "v17a51f867b": [
+        "检查",
+        "检查一下",
+        "查一查",
+        "仔细看看",
+        "检查检查",
+        "查查",
+        "查看",
+        "inspect",
+        "check",
+        "check over",
+        "look over"
+      ]
+    },
+    "items": [
+      {
+        "id": "i0f362587b3",
+        "label": "红独木舟 / red canoe",
+        "names": [
+          "红独木舟",
+          "red canoe",
+          "红色独木舟",
+          "红色的独木舟",
+          "红舟",
+          "红色小舟",
+          "独木舟",
+          "canoe"
+        ],
+        "generation": 233,
+        "verbs": [
+          "v1cce24182d",
+          "vb84a4d761e",
+          "v18fdbedb91",
+          "v17a51f867b"
+        ],
+        "distance": 4.96713,
+        "player_distance": 5.43415,
+        "horizontal": 0.22083,
+        "alignment": 0.97531
+      },
+      {
+        "id": "i7826e3e382",
+        "label": "绿独木舟 / green canoe",
+        "names": [
+          "绿独木舟",
+          "green canoe",
+          "绿色独木舟",
+          "绿色的独木舟",
+          "绿舟",
+          "绿色小舟",
+          "独木舟",
+          "canoe"
+        ],
+        "generation": 104,
+        "verbs": [
+          "v1cce24182d",
+          "vb84a4d761e",
+          "v18fdbedb91",
+          "v17a51f867b"
+        ],
+        "distance": 4.47224,
+        "player_distance": 4.77938,
+        "horizontal": -0.74277,
+        "alignment": 0.66954
+      },
+      {
+        "id": "i7a47101f81",
+        "label": "白皮艇 / white kayak",
+        "names": [
+          "白皮艇",
+          "white kayak",
+          "白色皮艇",
+          "白色的皮艇",
+          "白色皮划艇",
+          "白色的皮划艇",
+          "皮艇",
+          "皮划艇",
+          "kayak"
+        ],
+        "generation": 50,
+        "verbs": [
+          "v1cce24182d",
+          "vb84a4d761e",
+          "v18fdbedb91",
+          "v17a51f867b"
+        ],
+        "distance": 1.84391,
+        "player_distance": 2.31482,
+        "horizontal": -0.1728,
+        "alignment": 0.98496
+      },
+      {
+        "id": "i1d86e20a4c",
+        "label": "黄皮艇 / yellow kayak",
+        "names": [
+          "黄皮艇",
+          "yellow kayak",
+          "黄色皮艇",
+          "黄色的皮艇",
+          "黄色皮划艇",
+          "黄色的皮划艇",
+          "皮艇",
+          "皮划艇",
+          "kayak"
+        ],
+        "generation": 176,
+        "verbs": [
+          "v1cce24182d",
+          "vb84a4d761e",
+          "v18fdbedb91",
+          "v17a51f867b"
+        ],
+        "distance": 4.69334,
+        "player_distance": 5.02046,
+        "horizontal": 0.70711,
+        "alignment": 0.70711
+      },
+      {
+        "id": "i63b6e388dc",
+        "label": "蓝桨板 / blue paddleboard",
+        "names": [
+          "蓝桨板",
+          "blue paddleboard",
+          "蓝色桨板",
+          "蓝色的桨板",
+          "蓝色立桨板",
+          "blue board",
+          "blue paddle board",
+          "桨板",
+          "立桨板",
+          "板子",
+          "paddleboard",
+          "paddle board",
+          "board"
+        ],
+        "generation": 117,
+        "verbs": [
+          "v1cce24182d",
+          "vb84a4d761e",
+          "v17a51f867b"
+        ],
+        "distance": 3.41211,
+        "player_distance": 3.81587,
+        "horizontal": -0.51102,
+        "alignment": 0.85957
+      },
+      {
+        "id": "i4c031b7490",
+        "label": "橙桨板 / orange paddleboard",
+        "names": [
+          "橙桨板",
+          "orange paddleboard",
+          "橙色桨板",
+          "橘色桨板",
+          "橘黄桨板",
+          "orange board",
+          "orange paddle board",
+          "桨板",
+          "立桨板",
+          "板子",
+          "paddleboard",
+          "paddle board",
+          "board"
+        ],
+        "generation": 80,
+        "verbs": [
+          "v1cce24182d",
+          "vb84a4d761e",
+          "v17a51f867b"
+        ],
+        "distance": 2.65189,
+        "player_distance": 3.03982,
+        "horizontal": 0.54937,
+        "alignment": 0.83558
+      }
+    ]
+  },
+  {
+    "id": "s68c34157e7",
+    "actor": "p4dabb5cb24",
+    "addresses": [
+      "小宁",
+      "Nell"
+    ],
+    "verbs": {
+      "vfc04fd4024": [
+        "打价签",
+        "夹上价签",
+        "别上价签",
+        "贴价签",
+        "挂价签",
+        "标价",
+        "挂上价签",
+        "夹个价签",
+        "tag",
+        "put a price tag on",
+        "price-tag",
+        "price"
+      ],
+      "vf3646746ca": [
+        "叠好",
+        "折好",
+        "叠一下",
+        "叠起来",
+        "折起来",
+        "折叠",
+        "叠成方块",
+        "叠一叠",
+        "fold",
+        "fold up"
+      ],
+      "v97b086626d": [
+        "挂起来",
+        "挂好",
+        "挂到架上",
+        "挂上衣架",
+        "挂上去",
+        "挂到杆上",
+        "上衣架",
+        "hang",
+        "hang up",
+        "put on a hanger"
+      ],
+      "v908b0480bd": [
+        "刷干净",
+        "刷一刷",
+        "刷刷",
+        "掸掸",
+        "拿刷子刷",
+        "刷一下",
+        "刷掉浮毛",
+        "刷去浮毛",
+        "brush",
+        "brush down",
+        "brush off"
+      ]
+    },
+    "items": [
+      {
+        "id": "ib4fc814a7b",
+        "label": "羊毛围巾 / wool scarf",
+        "names": [
+          "羊毛围巾",
+          "wool scarf",
+          "毛围巾",
+          "羊毛长巾",
+          "woollen scarf",
+          "woolen scarf",
+          "围巾",
+          "scarf"
+        ],
+        "generation": 164,
+        "verbs": [
+          "vfc04fd4024",
+          "vf3646746ca",
+          "v97b086626d",
+          "v908b0480bd"
+        ],
+        "distance": 1.88809,
+        "player_distance": 2.25,
+        "horizontal": 0.6,
+        "alignment": 0.8
+      },
+      {
+        "id": "i5644a25c9b",
+        "label": "真丝围巾 / silk scarf",
+        "names": [
+          "真丝围巾",
+          "silk scarf",
+          "丝巾",
+          "真丝方巾",
+          "丝绸围巾",
+          "围巾",
+          "scarf"
+        ],
+        "generation": 20,
+        "verbs": [
+          "vfc04fd4024",
+          "vf3646746ca",
+          "v97b086626d"
+        ],
+        "distance": 0.91285,
+        "player_distance": 1.364,
+        "horizontal": -0.27859,
+        "alignment": 0.96041
+      },
+      {
+        "id": "i32ebe361e7",
+        "label": "灰大衣 / grey coat",
+        "names": [
+          "灰大衣",
+          "grey coat",
+          "灰色大衣",
+          "灰色呢大衣",
+          "灰呢大衣",
+          "gray coat",
+          "grey overcoat",
+          "gray overcoat",
+          "大衣",
+          "coat",
+          "overcoat"
+        ],
+        "generation": 120,
+        "verbs": [
+          "vfc04fd4024",
+          "v97b086626d",
+          "v908b0480bd"
+        ],
+        "distance": 2.11783,
+        "player_distance": 2.4499,
+        "horizontal": -0.66942,
+        "alignment": 0.74289
+      },
+      {
+        "id": "i99e16c44c6",
+        "label": "驼色大衣 / camel coat",
+        "names": [
+          "驼色大衣",
+          "camel coat",
+          "驼色呢大衣",
+          "驼色外套",
+          "camel overcoat",
+          "camel hair coat",
+          "大衣",
+          "coat",
+          "overcoat"
+        ],
+        "generation": 172,
+        "verbs": [
+          "vfc04fd4024",
+          "v97b086626d",
+          "v908b0480bd"
+        ],
+        "distance": 2.91686,
+        "player_distance": 3.39589,
+        "horizontal": 0.05889,
+        "alignment": 0.99826
+      },
+      {
+        "id": "i369d66c3c6",
+        "label": "牛仔夹克 / denim jacket",
+        "names": [
+          "牛仔夹克",
+          "denim jacket",
+          "牛仔外套",
+          "牛仔衣",
+          "jean jacket",
+          "夹克",
+          "jacket"
+        ],
+        "generation": 14,
+        "verbs": [
+          "vfc04fd4024",
+          "vf3646746ca",
+          "v97b086626d",
+          "v908b0480bd"
+        ],
+        "distance": 2.28845,
+        "player_distance": 2.71621,
+        "horizontal": -0.41602,
+        "alignment": 0.90936
+      },
+      {
+        "id": "i83aba2c6bd",
+        "label": "帆布夹克 / canvas jacket",
+        "names": [
+          "帆布夹克",
+          "canvas jacket",
+          "帆布外套",
+          "帆布上衣",
+          "canvas work jacket",
+          "夹克",
+          "jacket"
+        ],
+        "generation": 141,
+        "verbs": [
+          "vfc04fd4024",
+          "vf3646746ca",
+          "v97b086626d",
+          "v908b0480bd"
+        ],
+        "distance": 1.48923,
+        "player_distance": 1.93003,
+        "horizontal": 0.34715,
+        "alignment": 0.93781
+      }
+    ]
+  },
+  {
+    "id": "s07fb261099",
+    "actor": "pf49c9cf081",
+    "addresses": [
+      "阿棠",
+      "Tess"
+    ],
+    "verbs": {
+      "v377fcc68ee": [
+        "静音",
+        "关掉声音",
+        "把声音关了",
+        "关声",
+        "消音",
+        "mute",
+        "silence",
+        "cut the sound on"
+      ],
+      "v01b54ca22b": [
+        "试音",
+        "测试",
+        "试试",
+        "试一下",
+        "测一测",
+        "测一下",
+        "试个音",
+        "试下",
+        "test",
+        "soundcheck",
+        "sound-check",
+        "check the sound on"
+      ],
+      "v292cb6bfda": [
+        "拔掉",
+        "拔了",
+        "拔下来",
+        "拔下",
+        "拔掉插头",
+        "拔掉线",
+        "拔线",
+        "断开连接",
+        "unplug",
+        "disconnect"
+      ],
+      "v04526ecbbf": [
+        "调大",
+        "开大",
+        "调响",
+        "音量加大",
+        "往上推",
+        "加点音量",
+        "推高",
+        "把音量调高",
+        "调高",
+        "大点声",
+        "turn up",
+        "raise the volume on",
+        "boost",
+        "bring up",
+        "turn the volume up on"
+      ]
+    },
+    "items": [
+      {
+        "id": "ia98f52685f",
+        "label": "主唱麦 / vocal mic",
+        "names": [
+          "主唱麦",
+          "vocal mic",
+          "人声麦",
+          "主唱话筒",
+          "人声话筒",
+          "主唱麦克风",
+          "vocal microphone",
+          "lead mic",
+          "麦",
+          "话筒",
+          "麦克风",
+          "mic",
+          "microphone"
+        ],
+        "generation": 117,
+        "verbs": [
+          "v377fcc68ee",
+          "v01b54ca22b",
+          "v292cb6bfda",
+          "v04526ecbbf"
+        ],
+        "distance": 2.76653,
+        "player_distance": 3.24557,
+        "horizontal": -0.05854,
+        "alignment": 0.99828
+      },
+      {
+        "id": "i580f5265c0",
+        "label": "鼓麦 / drum mic",
+        "names": [
+          "鼓麦",
+          "drum mic",
+          "架子鼓话筒",
+          "鼓话筒",
+          "鼓组麦",
+          "鼓麦克风",
+          "drum microphone",
+          "drum kit mic",
+          "麦",
+          "话筒",
+          "麦克风",
+          "mic",
+          "microphone"
+        ],
+        "generation": 173,
+        "verbs": [
+          "v377fcc68ee",
+          "v01b54ca22b",
+          "v292cb6bfda",
+          "v04526ecbbf"
+        ],
+        "distance": 3.33108,
+        "player_distance": 3.68023,
+        "horizontal": 0.65213,
+        "alignment": 0.7581
+      },
+      {
+        "id": "ica692cd40a",
+        "label": "银音箱 / silver speaker",
+        "names": [
+          "银音箱",
+          "silver speaker",
+          "银色音箱",
+          "银色的音箱",
+          "银色喇叭",
+          "音箱",
+          "喇叭",
+          "speaker"
+        ],
+        "generation": 146,
+        "verbs": [
+          "v377fcc68ee",
+          "v01b54ca22b",
+          "v292cb6bfda",
+          "v04526ecbbf"
+        ],
+        "distance": 1.84719,
+        "player_distance": 2.28405,
+        "horizontal": -0.37215,
+        "alignment": 0.92817
+      },
+      {
+        "id": "i4c9f821644",
+        "label": "黑音箱 / black speaker",
+        "names": [
+          "黑音箱",
+          "black speaker",
+          "黑色音箱",
+          "黑色的音箱",
+          "黑色喇叭",
+          "音箱",
+          "喇叭",
+          "speaker"
+        ],
+        "generation": 17,
+        "verbs": [
+          "v377fcc68ee",
+          "v01b54ca22b",
+          "v292cb6bfda",
+          "v04526ecbbf"
+        ],
+        "distance": 4.34808,
+        "player_distance": 4.80035,
+        "horizontal": 0.31873,
+        "alignment": 0.94785
+      },
+      {
+        "id": "ibbc901147c",
+        "label": "红电子琴 / red keyboard",
+        "names": [
+          "红电子琴",
+          "red keyboard",
+          "红琴",
+          "红色电子琴",
+          "红色的电子琴",
+          "红色键盘",
+          "红键盘",
+          "电子琴",
+          "琴",
+          "键盘",
+          "keyboard"
+        ],
+        "generation": 105,
+        "verbs": [
+          "v377fcc68ee",
+          "v01b54ca22b",
+          "v292cb6bfda",
+          "v04526ecbbf"
+        ],
+        "distance": 3.0795,
+        "player_distance": 3.42066,
+        "horizontal": -0.66654,
+        "alignment": 0.74547
+      },
+      {
+        "id": "i0a0f4186a5",
+        "label": "白电子琴 / white keyboard",
+        "names": [
+          "白电子琴",
+          "white keyboard",
+          "白琴",
+          "白色电子琴",
+          "白色的电子琴",
+          "白色键盘",
+          "白键盘",
+          "电子琴",
+          "琴",
+          "键盘",
+          "keyboard"
+        ],
+        "generation": 236,
+        "verbs": [
+          "v377fcc68ee",
+          "v01b54ca22b",
+          "v292cb6bfda",
+          "v04526ecbbf"
+        ],
+        "distance": 1.15732,
+        "player_distance": 1.63518,
+        "horizontal": 0.0795,
+        "alignment": 0.99683
+      }
+    ]
+  }
+]

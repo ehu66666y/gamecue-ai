@@ -1,0 +1,30 @@
+{
+  "headless": {
+    "checks": 187,
+    "failures": 0
+  },
+  "offscreen": {
+    "checks": 199,
+    "failures": 0,
+    "size": [
+      1920,
+      1080
+    ],
+    "frames": [
+      "01-studio-cn.png",
+      "02-preview-cn.png",
+      "03-preview-en.png",
+      "04-verified-en.png",
+      "05-undo-en.png",
+      "06-finish-cn.png"
+    ]
+  },
+  "source_sha256_lf": {
+    "night_mix.tscn": "6baf02949b5cb63d4ff7f837caea3c526436d0f5c4dd7a18f99d6fad9e57b7c9",
+    "night_mix.gd": "f1df1aa1dd977a7209cca8cc6b43076aec38560ac8ca505960fb4585fe6ae452",
+    "night_mix_board.gd": "342dea2c706bb34f3e335682856cd3d1d519fb196ef4cbd35921842d12e59e9e",
+    "night_mix_skin.gd": "eb7ebf16e55d366fdf5056b6cfc59d0325ec3350de2a672e856aaa79e2df4438",
+    "night_mix_checks.gd": "9fe115d171e9fc3da8b0dad6714548864c2a694ab3b84e3f110757c1b75b5977",
+    "check.py": "32d32e27309484de4c8ca49fe87921701d0d63affbf0578edcfa871f8cf4b4f7"
+  }
+}

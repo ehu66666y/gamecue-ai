@@ -16,19 +16,26 @@ def check(condition, why):
         raise ValueError(why)
 
 
-def fixture():
-    raw = (ROOT / "intent/development.json").read_bytes()
-    check(sha256(raw).hexdigest() == "a7863c1c2c29d3c7eb74bfc1f3c65f04273d9933d75eb5f864471eab392b3ad6",
-          "different developer fixtures")
+PANEL = (
+    ("development", "a7863c1c2c29d3c7eb74bfc1f3c65f04273d9933d75eb5f864471eab392b3ad6",
+     44, dict(hold=332, preview=219, cancel=118, none=58, clarify=4)),
+    ("referents", "e4ae52ed295a84fe58abab0b6d66b8b452a54311dca7aeb74d01cfd6a4a1d33d",
+     48, dict(hold=569, preview=176, cancel=34, none=82)),
+)
+
+
+def fixture(name, pin, scenes, counts):
+    raw = (ROOT / "intent" / (name + ".json")).read_bytes()
+    check(sha256(raw).hexdigest() == pin, "different developer fixtures")
     scene = json.loads(raw)
     rows = scene["cases"]
-    check(len(scene["worlds"]) == 44 and len(rows) == 731 and all(len(r) == 9 for r in rows), "shape")
-    check(Counter(r[5] for r in rows) == dict(hold=332, preview=219, cancel=118, none=58, clarify=4),
-          "coverage changed")
+    check(len(scene["worlds"]) == scenes and len(rows) == sum(counts.values())
+          and all(len(r) == 9 for r in rows), "shape")
+    check(Counter(r[5] for r in rows) == counts, "coverage changed")
     return scene
 
 
-def inspect(follow, scene, host, trace):
+def inspect(follow, scene, host, trace, expected_counts):
     rows = scene["cases"]
     trials.validate(trace, host, scene, follow.MODES)
     changing = {world["id"] for world in scene["worlds"] if world["items"]}
@@ -55,12 +62,14 @@ def inspect(follow, scene, host, trace):
     for mode, rec in follow.describe(trace, rows).items():
         for key in ("wrongPair", "falsePreview", "withoutAuthority", "unintended", "duplicates", "gateErrors"):
             check(rec[key] == 0, (host, mode, key, rec[key]))
-        check(rec["writes"] == (219 if mode in ("all", "lost_ack") else 0), (host, mode, "write count"))
+        check(rec["writes"] == (expected_counts['preview'] if mode in ("all", "lost_ack") else 0), (host, mode, "write count"))
         if mode in ("too_late", "edit_frame"):
             check(not rec["proposals"] and not rec["confirmed"], (host, mode, "obsolete proposal"))
         else:
-            check(rec["withdrawn"] == 118 and rec["matched"] == 219, (host, mode, "incomplete"))
-    print(host, "399 exact decisions, 332 non-action checks", dict(held), len(decisions), "scheduled reads")
+            check(rec["withdrawn"] == expected_counts["cancel"] and rec["matched"] == expected_counts["preview"], (host, mode, "incomplete"))
+    check(sum(held.values()) == expected_counts["hold"], "missing veto cases")
+    print(host, len(rows) - expected_counts["hold"], "exact decisions,", expected_counts["hold"],
+          "non-action checks", dict(held), len(decisions), "scheduled reads")
     return decisions
 
 
@@ -71,17 +80,19 @@ def main():
     cmd.add_argument("--engine", type=Path, help="optional Godot 4.8 console executable")
     args = cmd.parse_args()
     hosts = ["dotnet"] + (["godot"] if args.engine else []) + (["unity"] if args.editor else [])
-    scene = fixture()
-    reference = None
     with trials.verified(args.kit / "DevKit") as (_, follow, root):
         check(len(follow.MODES) == 16, "fixture expects sixteen schedules")
         with follow.runner(follow.load_files(root), dialogue=True) as test:
-            payload = follow.payload(test, scene["worlds"], [r[:5] for r in scene["cases"]], follow.MODES)
-            for host in hosts:
-                trace = test.launch(host, payload, args.engine, args.editor)
-                out = inspect(follow, scene, host, trace)
-                check(reference is None or out == reference, "host decisions disagree")
-                reference = out
+            for name, pin, scenes, counts in PANEL:
+                print("Checking", name)
+                scene = fixture(name, pin, scenes, counts)
+                reference = None
+                payload = follow.payload(test, scene["worlds"], [r[:5] for r in scene["cases"]], follow.MODES)
+                for host in hosts:
+                    trace = test.launch(host, payload, args.engine, args.editor)
+                    out = inspect(follow, scene, host, trace, counts)
+                    check(reference is None or out == reference, "host decisions disagree")
+                    reference = out
 
 
 if __name__ == "__main__":

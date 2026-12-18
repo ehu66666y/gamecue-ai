@@ -14,8 +14,8 @@ from tempfile import TemporaryDirectory
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE / "Developer"
 GD = "Godot/addons/gamecue_reader/"
-INDEX_SHA = "cc59e45dd8385eeda514e14213b7f84601632e1a50307da51d781d547b159f59"
-RUNTIME_SHA = "7aa1bf2e176b5b1428c84496ccd9128ccf80e243afc07baeea516c38948dce2f"
+INDEX_SHA = "9faa738158d5672752ea62dabed70c4440dbb3e4d9679db9d6d75a9c2d7dbc16"
+RUNTIME_SHA = "1b56d5974bc02bdc6d3e7776413ae2bfb07525edf782df839e61768a4c985ad9"
 BINDINGS = (
     "Godot/samples/lantern_shop.gd",
     GD + "story_cast.gd",

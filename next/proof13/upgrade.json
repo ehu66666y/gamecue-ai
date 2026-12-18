@@ -1,0 +1,69 @@
+{
+  "after": "c56c55689afa92c92600118216a9a785af4ff8f75f18ad6e6feb4f4f0e392008",
+  "before": "5d23ec34bd774c4ec3cd3f96225da5c23a50ba8e285b4a6e48171db569088bf7",
+  "driver": "69975dab35746de0b6cb9f1c649753c92cd74ccb3f83b4b7383ecf9310465365",
+  "encoded": 48,
+  "encodedAfterChange": 0,
+  "format": "gamecue.adaptation.upgrade.1",
+  "godot": {
+    "accepted": 4,
+    "clauseScores": 6,
+    "motionSamples": 176,
+    "peak": 0.626999974250793,
+    "queries": 4,
+    "readerScores": 10,
+    "staleSequenceRejected": true
+  },
+  "implementation": "44b097169d2dc258dc5fc0b266f8dd4e66bcb43f90246caf7528e01634688832",
+  "inputs": {
+    "encoder": "ab9b81d9cd329c712eee379cf0068eabe6a5e2a01d0def61535eba9384085e2c",
+    "motion": "86fe7338cf05efbdd0ca47cf53916d38abeeda549d59eef3fe678ba72267fd01",
+    "reader": "6d1a4f83398d41954428ab3c4410544a521dca09659c55b6f42516ec43c3025c",
+    "story": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"
+  },
+  "new": "70375335b7fe53811e97b982cad46da91b26abb36aab9f7cb1b9983dace9b5db",
+  "old": "d163acab1166b80a3c89329df6d880d36b82ae9dd62f25cee8a0e09e2a31d6fd",
+  "retained": [
+    "encoder",
+    "motion",
+    "story"
+  ],
+  "steps": {
+    "prepare": {
+      "activeChanged": true,
+      "elapsedMs": 29656.0,
+      "starts": {
+        "godot": 2,
+        "motion": 1,
+        "quantizer": 1,
+        "reader": 1,
+        "story": 1
+      }
+    },
+    "refresh": {
+      "activeChanged": true,
+      "elapsedMs": 15969.0,
+      "starts": {
+        "reader": 1
+      }
+    },
+    "repeat": {
+      "activeChanged": false,
+      "elapsedMs": 2187.0,
+      "starts": {}
+    },
+    "stale": {
+      "activeChanged": false,
+      "elapsedMs": 172.0,
+      "error": "stale_reader_check",
+      "recovery": "recheck_cached_reader",
+      "starts": {}
+    },
+    "verify": {
+      "activeChanged": false,
+      "elapsedMs": 2047.0,
+      "starts": {}
+    }
+  },
+  "trainedAfterChange": []
+}

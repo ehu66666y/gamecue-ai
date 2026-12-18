@@ -21,6 +21,44 @@ namespace LSM.GameAI.Cooperation
                 catch (RegexMatchTimeoutException) { return Current = Hold("timeout"); }
             }
             var shown = ReadLine(input, context, tick, offeredVerb, out Utterance parsed, out string foldedRequest);
+            var response=HearResult(input,context,tick,offeredVerb,subject,parsed,foldedRequest,shown);
+            if (glossary==null) return response;
+            string s=parsed?.Line ?? foldedRequest ?? "";
+            try
+            {
+                if (response.Route=="clarify" && (response.Reason=="unspecified" || response.Reason=="pending_choice")
+                    && ReviewPersonal.IsMatch(s) && !ReviewQuestion.IsMatch(s))
+                    return Current=Hold("personal_aside","none");
+                if (response.Route!="preview") return response;
+                if (s=="") s=Normalize(input);
+                if (s.Length>=3)
+                {
+                    if (ReviewRelation.IsMatch(s)) return Current=Hold("other_participant");
+                    if ((ReviewCite.IsMatch(s) || ReviewDoubt.IsMatch(s)) &&
+                        !ReviewRecommit.IsMatch(s) && !RevisionReadBack.IsMatch(s))
+                        return Current=Hold("reported_or_uncertain","none");
+                    if ((s.IndexOf(',')>=0 && ReviewListener.IsMatch(s) && !ListenerHere(s)) ||
+                        (s.IndexOf(' ')>=0 && ReviewConflict.IsMatch(s)))
+                        return Current=Hold("unclear_participant");
+                }
+            }
+            catch (RegexMatchTimeoutException) { return Current=Hold("timeout"); }
+            return response;
+        }
+
+        // An ambiguous command can arrive here without a marked utterance.
+        // Check that preliminary name against the actual listener table.
+        bool ListenerHere(string line)
+        {
+            string prefix=line.Substring(0,line.IndexOf(','));
+            foreach (var row in vocabulary)
+                if (row.role==Address && row.alias==prefix) return true;
+            return false;
+        }
+
+        Result HearResult(string input, TurnContext context, long tick, string offeredVerb, string subject,
+            Utterance parsed, string foldedRequest, Result shown)
+        {
             if (glossary!=null && input!=null && input.Length<=120 && input.IndexOf(' ')>=0 &&
                 (shown.Route=="preview" || shown.Route=="clarify" || shown.Route=="none") &&
                 shown.Reason!="invalid" && shown.Reason!="timeout" && shown.Reason!="quoted_turn" &&
@@ -71,6 +109,12 @@ namespace LSM.GameAI.Cooperation
                 if (scopeRoute != null) return Current = scopeRoute;
                 var veto=LastClause(text);
                 if (veto!=null) return Current = veto;
+                if (glossary != null && input.Length <= 160 && DeicticCandidate(text) && DeicticForms.Hint.IsMatch(text))
+                {
+                    if (parsed == null) parsed = Mark(text,context);
+                    var spatial = DeicticChoice(shown,parsed,text,context,tick,offeredVerb,subject);
+                    if (spatial != null) return Current = spatial;
+                }
                 if (shown.Reason == "unavailable")
                 {
                     if (subject != "" || glossary == null || input.Length > 160 ||
@@ -101,6 +145,11 @@ namespace LSM.GameAI.Cooperation
                 if (S.ChatQuote.IsMatch(text))
                 {
                     var delivered=OutsideQuote(Review(first,parsed,subject),parsed,text,context,tick,offeredVerb,subject);
+                    if (glossary!=null && parsed.Names.Count==2 && parsed.Actions.Count==2)
+                    {
+                        var spoken=SpeechAccount(delivered,parsed,text,context,tick,offeredVerb,subject);
+                        if (spoken!=null) return Current=spoken;
+                    }
                     if (glossary!=null && (VoiceCounter.IsMatch(parsed.Line) || VoiceReportedStop.IsMatch(parsed.Line) || VoiceAssignment.IsMatch(parsed.Line)))
                         return Current=WhoActs(delivered,parsed,text,context,tick) ?? delivered;
                     return Current=delivered;
@@ -115,8 +164,7 @@ namespace LSM.GameAI.Cooperation
             RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(20));
         static readonly Regex ToneBarrier = new Regex("不|撤|算|停|取消|作废|等|缓|甭|勿|禁|免|别(?!的)|先前|刚才|说|问|听|叫|让|吗|呢|么|谁|哪|什么|还是|或者|可能|好像|如果|要是|假如|过去|曾经|改成|换成|暂时|一下再|不用|回头|之后|有空|自己(?!来[。.！!]?$)",
             RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(20));
-        static readonly Regex ToneRetraction = new Regex("^(?:(?:[,!.;… ]{1,4})?(?:(?:oh|hey|oops|whoa|nope|well|actually|sorry|no)[,!.;… ]{1,4}){0,2}(?:(?:i|we) (?:just |already )?(?:said|meant|told you to)[,: ]{1,3})?(?:(?:hold (?:it|up|on)|hang on|wait(?: a (?:moment|minute|sec|second))?)[,!.;… ]{1,4})?(?:please )?(?:nix|scrap|scratch|retract|withdraw|rescind) (?:that|it|this|(?:my |the )?(?:last )?(?:request|order|instruction))(?:,? (?:please|thanks|for now|yet|after all))?(?:, )?(?:[.!;] (?!please |instead |actually |let's |i mean |make |try |go |do |can you |could you )[^.!?;:]{1,64})?|[^.!?;:“”「」\"]{1,80}[.!;] ?(?:[,!.;… ]{1,4})?(?:please )?(?:nix|scrap|scratch|retract|withdraw|rescind) (?:that|it|this|(?:my |the )?(?:last )?(?:request|order|instruction))(?:,? (?:please|thanks|for now|yet|after all))?(?:, )?|(?:[,!.;… ]{1,4})?(?:(?:oh|hey|oops|whoa|nope|well|actually|sorry|no)[,!.;… ]{1,4}){0,2}(?:hold (?:it|up|on)|hang on|wait(?: a (?:moment|minute|sec|second))?)[,!.;… ]{1,4}(?:please )?no (?:more )?(?!(?:problem|worries|rush|doubt|kidding|wonder|pressure|hurry|joke)(?:[ ,.!]|$))(?:|[a-z][a-z'-]{1,18})(?:,? (?:please|thanks|for now|yet|after all))?(?:, )?(?:[.!;] (?!please |instead |actually |let's |i mean |make |try |go |do |can you |could you )[^.!?;:]{1,64})?|(?:[,!.;… ]{1,4})?(?:我(?:都|刚才|刚刚)?说[, ]?)?(?:哎|喂|啊)?(?:(?:等等|等一?下|等会儿?|等一?等|慢着|且慢|打住|停一下)){1,2}[,!.;… ]{1,4}(?:(?!先给|先把|帮我|给我|换成|改成|还是|要不)[^!?;.,:…“”「」\"]{1,24}[,!.;… ]{1,4})?(?:你)?(?:先|暂时|都)?(?:别|不要|甭|不用)(?!的|人|忘|急|担心|紧张|怕|太|那么|这么)(?:|[㐀-鿿]{1,4})[了啦啊呀吧]?(?:,)?|[^.!?;:“”「」\"]{1,80}[.!;] ?(?:[,!.;… ]{1,4})?(?:哎|喂|啊)?(?:(?:等等|等一?下|等会儿?|等一?等|慢着|且慢|打住|停一下)){1,2}[,!.;… ]{1,4}(?:(?!先给|先把|帮我|给我|换成|改成|还是|要不)[^!?;.,:…“”「」\"]{1,24}[,!.;… ]{1,4})?(?:你)?(?:先|暂时|都)?(?:别|不要|甭|不用)(?!的|人|忘|急|担心|紧张|怕|太|那么|这么)(?:|[㐀-鿿]{1,4})[了啦啊呀吧]?(?:,)?)[.!…]{0,3}$",
-            RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(20));
+        static readonly LiteralGuard ToneRetraction = new LiteralGuard("^(?:(?:[,!.;… ]{1,4})?(?:(?:oh|hey|oops|whoa|nope|well|actually|sorry|no)[,!.;… ]{1,4}){0,2}(?:(?:i|we) (?:just |already )?(?:said|meant|told you to)[,: ]{1,3})?(?:(?:hold (?:it|up|on)|hang on|wait(?: a (?:moment|minute|sec|second))?)[,!.;… ]{1,4})?(?:please )?(?:nix|scrap|scratch|retract|withdraw|rescind) (?:that|it|this|(?:my |the )?(?:last )?(?:request|order|instruction))(?:,? (?:please|thanks|for now|yet|after all))?(?:, )?(?:[.!;] (?!please |instead |actually |let's |i mean |make |try |go |do |can you |could you )[^.!?;:]{1,64})?|[^.!?;:“”「」\"]{1,80}[.!;] ?(?:[,!.;… ]{1,4})?(?:please )?(?:nix|scrap|scratch|retract|withdraw|rescind) (?:that|it|this|(?:my |the )?(?:last )?(?:request|order|instruction))(?:,? (?:please|thanks|for now|yet|after all))?(?:, )?|(?:[,!.;… ]{1,4})?(?:(?:oh|hey|oops|whoa|nope|well|actually|sorry|no)[,!.;… ]{1,4}){0,2}(?:hold (?:it|up|on)|hang on|wait(?: a (?:moment|minute|sec|second))?)[,!.;… ]{1,4}(?:please )?no (?:more )?(?!(?:problem|worries|rush|doubt|kidding|wonder|pressure|hurry|joke)(?:[ ,.!]|$))(?:|[a-z][a-z'-]{1,18})(?:,? (?:please|thanks|for now|yet|after all))?(?:, )?(?:[.!;] (?!please |instead |actually |let's |i mean |make |try |go |do |can you |could you )[^.!?;:]{1,64})?|(?:[,!.;… ]{1,4})?(?:我(?:都|刚才|刚刚)?说[, ]?)?(?:哎|喂|啊)?(?:(?:等等|等一?下|等会儿?|等一?等|慢着|且慢|打住|停一下)){1,2}[,!.;… ]{1,4}(?:(?!先给|先把|帮我|给我|换成|改成|还是|要不)[^!?;.,:…“”「」\"]{1,24}[,!.;… ]{1,4})?(?:你)?(?:先|暂时|都)?(?:别|不要|甭|不用)(?!的|人|忘|急|担心|紧张|怕|太|那么|这么)(?:|[㐀-鿿]{1,4})[了啦啊呀吧]?(?:,)?|[^.!?;:“”「」\"]{1,80}[.!;] ?(?:[,!.;… ]{1,4})?(?:哎|喂|啊)?(?:(?:等等|等一?下|等会儿?|等一?等|慢着|且慢|打住|停一下)){1,2}[,!.;… ]{1,4}(?:(?!先给|先把|帮我|给我|换成|改成|还是|要不)[^!?;.,:…“”「」\"]{1,24}[,!.;… ]{1,4})?(?:你)?(?:先|暂时|都)?(?:别|不要|甭|不用)(?!的|人|忘|急|担心|紧张|怕|太|那么|这么)(?:|[㐀-鿿]{1,4})[了啦啊呀吧]?(?:,)?)[.!…]{0,3}$", 20, "hang on|hold it|hold on|hold up|nix |rescind |retract |scrap |scratch |wait|withdraw |且慢|停一下|慢着|打住|等一下|等一等|等下|等会|等等");
         static readonly Regex ToneControlAlias = new Regex("^(?:(?:nix|scrap|scratch|retract|withdraw|rescind)(?: it| that| this)?|(?:hold (?:it|up|on)|hang on|wait(?: a (?:moment|minute|sec|second))?)|(?:等等|等一?下|等会儿?|等一?等|慢着|且慢|打住|停一下))[.!…]{0,3}$",
             RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(20));
         static readonly Regex ToneReported = new Regex("^(?:(?:(?:he|she|they|someone||(?!(?:we|you) )[a-z][a-z'-]{1,18}) (?:just |already )?(?:said|says|whispered|yelled|wrote|shouted|told me|asked me to)|(?:please )?(?:repeat|translate|spell|say)(?: the words?)?)[,!.;… ]{1,4}(?:(?:hold (?:it|up|on)|hang on|wait(?: a (?:moment|minute|sec|second))?)[,!.;… ]{1,4})?(?:(?:please )?(?:nix|scrap|scratch|retract|withdraw|rescind) (?:that|it|this|(?:my |the )?(?:last )?(?:request|order|instruction))|(?:please )?no (?:more )?(?!(?:problem|worries|rush|doubt|kidding|wonder|pressure|hurry|joke)(?:[ ,.!]|$))(?:|[a-z][a-z'-]{1,18}))(?:,? (?:please|thanks|for now|yet|after all))?(?:, )?|(?:[他她它]们?|有人|)(?:刚才|刚刚|刚)?(?:说|喊|写|讲|问)[,: ]?(?:(?:等等|等一?下|等会儿?|等一?等|慢着|且慢|打住|停一下)[,!.;… ]{1,4})?(?:先|暂时|都)?(?:别|不要|甭|不用)(?!的|人|忘|急|担心|紧张|怕|太|那么|这么)(?:|[㐀-鿿]{1,4})[了啦啊呀吧]?)[.!…]{0,3}$",
@@ -419,21 +467,17 @@ namespace LSM.GameAI.Cooperation
             RegexOptions.CultureInvariant,TimeSpan.FromMilliseconds(20));
         static readonly Regex VoiceDual = new Regex("^(?:(?:(?:skip|forget|drop|never mind|cancel) (?:the |that )?[a-z][a-z '-]{1,18}[.!]+ )?(?:(?:go on|please|ok|okay|hey|look|now)[ ,.]+)?(?:[, !]+)?(?:please |just )?(?:(?: (?:the |my |our )?)|(?:give (?:the )? (?:a |one |another )?))(?: instead| for me| now|, please| please| first| right now| this time)?(?:[.!]| for me\\?|(?<=for me)\\?)?(?: (?:he|she|it|that)(?:'s | is )(?:all [a-z]{2,14}s|(?:still )?(?:shak|shiver|wobbl|trembl|wait|hungr|cry|hurt|freez|bleed|leak|burn|overheat|rattl|squeak|fall|sink|float|jam)m?ing)[.!]*)?|(?:[^.!?]{1,12}先不[^.!?]{1,7}了[,!.]改)?(?:[,!.]?)?(?:去|请|麻烦|帮我|先|替我|现在|就){0,2}(?:(?:给|帮|把|替)?|(?:给)?)(?:一下|吧|哦|呗|啊|去|先|就好|一下吧)?[.!]?(?:[,!](?:(?:它|他|她|全|都|一直|还|快|正在|在){1,3}(?:发抖|摇晃|抖|哭|掉|晃|等|摇|发烫|着火|冒烟|发冷|发热|颤抖|过热|漏水|打结|卡住|裂开|磨损|冒火|发光|受伤)(?:好久|半天|很久|一阵|了|呢|啦|啊){0,3})[.!]*)?)$",
             RegexOptions.CultureInvariant,TimeSpan.FromMilliseconds(20));
-        static readonly Regex VoiceDoubt = new Regex("(?:[;“”«»\\x60\\x22]|(?:^|[^a-z])(?:they|i|you|we|unless|no|not|meant|was|did|don't|own|stop|wait|said|says|never|can't|but|if|when|later|maybe|think|saying|say|owner|tell|instead of|won't|rather|report|heard|before|after|could|should|would)(?![a-z])|听说|替他|等一下|等我|等会|过会|放弃|不要|停|别|没|还不|算了|先等|先不要|会不|要不|是想|等会|好像|只有|如果|刚才|本来|其实|他说|她说|转告|我来|别|等一下|回头|下次|取消|可能|已经|说过|告诉|好想|改天|开玩笑|念|先放着|先停|不许|不准)",
-            RegexOptions.CultureInvariant,TimeSpan.FromMilliseconds(20));
+        static readonly LiteralGuard VoiceDoubt = new LiteralGuard("(?:[;“”«»\\x60\\x22]|(?:^|[^a-z])(?:they|i|you|we|unless|no|not|meant|was|did|don't|own|stop|wait|said|says|never|can't|but|if|when|later|maybe|think|saying|say|owner|tell|instead of|won't|rather|report|heard|before|after|could|should|would)(?![a-z])|听说|替他|等一下|等我|等会|过会|放弃|不要|停|别|没|还不|算了|先等|先不要|会不|要不|是想|等会|好像|只有|如果|刚才|本来|其实|他说|她说|转告|我来|别|等一下|回头|下次|取消|可能|已经|说过|告诉|好想|改天|开玩笑|念|先放着|先停|不许|不准)", 20, "\"|;|`|after\u0003|before\u0003|but\u0003|can't\u0003|could\u0003|did\u0003|don't\u0003|heard\u0003|i\u0003|if\u0003|instead of\u0003|later\u0003|maybe\u0003|meant\u0003|never\u0003|no\u0003|not\u0003|own\u0003|owner\u0003|rather\u0003|report\u0003|said\u0003|say\u0003|saying\u0003|says\u0003|should\u0003|stop\u0003|tell\u0003|they\u0003|think\u0003|unless\u0003|wait\u0003|was\u0003|we\u0003|when\u0003|won't\u0003|would\u0003|you\u0003|«|»|“|”|下次|不准|不要|不许|他说|会不|停|先放着|先等|其实|刚才|别|取消|只有|可能|听说|告诉|回头|她说|好像|好想|如果|已经|开玩笑|念|我来|改天|放弃|是想|替他|本来|没|等一下|等会|等我|算了|要不|说过|转告|过会|还不");
         static readonly Regex VoiceRestated = new Regex("(?:我说的|我刚才说|我想说|我想.*说的|照原话|按原话|(?:按|照|还是|刚才想|照着).{0,10}(?:刚才|前面|上次|想|说过|说的)|(?:that's what i (?:want|need)|i want you to|i (?:mean|meant)|my turn now|your turn|i'm asking you|sorry,? make that|reading .{0,20}wrong|but i said))",
             RegexOptions.CultureInvariant,TimeSpan.FromMilliseconds(20));
-        static readonly Regex VoiceSecondActor = new Regex("^(?:(?:|well|uh|oh|please)[ ,!]+){0,2}(?:(?:let|have|ask|make|tell|help) (?:him|her|them|someone|somebody) (?:to |go |please )?|(?:let|have|ask|tell) (?!me |it |us |you |the |my |our |one )[a-z]{2,16} (?:to )?|(?:他|她|他们|她们)(?:正在|能|就|刚|自己|来|会|在|去|负责|已经|正好在|昨天)(?:[一-鿿]{0,8})(?:|.{0,5}))",
-            RegexOptions.CultureInvariant,TimeSpan.FromMilliseconds(20));
+        static readonly LiteralGuard VoiceSecondActor = new LiteralGuard("^(?:(?:|well|uh|oh|please)[ ,!]+){0,2}(?:(?:let|have|ask|make|tell|help) (?:him|her|them|someone|somebody) (?:to |go |please )?|(?:let|have|ask|tell) (?!me |it |us |you |the |my |our |one )[a-z]{2,16} (?:to )?|(?:他|她|他们|她们)(?:正在|能|就|刚|自己|来|会|在|去|负责|已经|正好在|昨天)(?:[一-鿿]{0,8})(?:|.{0,5}))", 20, "ask |have |help her |help him |help somebody |help someone |help them |let |make her |make him |make somebody |make someone |make them |tell |他们会|他们刚|他们去|他们在|他们就|他们已经|他们昨天|他们来|他们正在|他们正好在|他们能|他们自己|他们负责|他会|他刚|他去|他在|他就|他已经|他昨天|他来|他正在|他正好在|他能|他自己|他负责|她们会|她们刚|她们去|她们在|她们就|她们已经|她们昨天|她们来|她们正在|她们正好在|她们能|她们自己|她们负责|她会|她刚|她去|她在|她就|她已经|她昨天|她来|她正在|她正好在|她能|她自己|她负责");
         static readonly LiteralGuard VoiceParticle_end = new LiteralGuard(" (?:off|on|up|down|out|in|back|away|over|around|apart)(?:,? (?:please|now|first|again|for me|instead))?[.!]*$", 20, " apart| around| away| back| down| in| off| on| out| over| up");
         static readonly Regex VoiceSplit = new Regex("^(?:(?:on second thought|you know what|change of plan|changed my mind|one more thing|hold on|hang on), )?(?:([a-z][a-z' -]{0,23}), )?(?:please |just )?([a-z][a-z-]{1,22}) ((?:the |my |our |your |that |this )?)([a-z0-9][a-z0-9' -]{0,47}) (off|on|up|down|out|in|back|away|over|around|apart)(?:,? (?:please|now|first|again|for me|instead))?[.!]*$",
             RegexOptions.CultureInvariant,TimeSpan.FromMilliseconds(20));
         static readonly Regex VoiceElsewhere = new Regex("(?:\\b(?:the other|another|a different|some other)(?:(?: one| thing| object| item| target)\\b|(?=[,.!?; ]*(?:$|instead|please)))|(?:另外[一那这]|另[一那这]|(?:别的|其他的|其它的|剩下的|不同的)(?=[吧呀啊哦,!.?]|$)|换一(?!下)))",
             RegexOptions.CultureInvariant,TimeSpan.FromMilliseconds(20));
-        static readonly Regex VoiceBystander = new Regex("(?:^(?!(?:好|那个|哎|喂|嗯|行|得|对|别急|等下|等等|等会|拜托|谢谢|麻烦|请|再来|对了|先别|没错|可以|可以了|不好意思|其实|抱歉|等等啊|啊对|不对|不对啊|就是|喂喂|然后|好的|嗨|这次|这回|算了|现在|停一下|快点|麻烦你|辛苦了|这样吧|要不然|趁现在|我想想|下一步|接下来|改一下|慢着|换一个|要不|刚刚|之前|刚才|错了|说错了),)(?![我你他她它没换留这那先再别让给])(?!(?:[一-鿿]{1,3})[呀了吧啊着呢哈嘛呗的哦啦],)[一-鿿]{2,4},(?:趁|等我|我去|你|麻烦你|能不能请你|能请你|可不可以麻烦你)(?:[^.!?]{0,38})(?:|)|(?:|)[^.!?]{0,24}[.!]+ *[,! ]*(?:are you |you |can you hear |where are |still |hey |hello|你还|在吗|人呢|还在|听得|在不在|去哪了|掉线|怎么了|能听到)[^.!?]{0,24}\\?$)",
-            RegexOptions.CultureInvariant,TimeSpan.FromMilliseconds(20));
-        static readonly Regex VoiceRecalled = new Regex("(?:[.!;,]+[^,.!?]{0,14}(?:听见|听到|见过|读过|念过|记得|听过|记住|说过|刚念|在念)(?:过|的|了|是|就是|就|的就是|原来是){0,3}[这那](?:个|一|条|句|段|些|行){1,3}(?:话|台词|原话|字|指令|广播|提示|录音)?[了啊呀吧的呢.!]*$|[.!;,]+ *(?:i|we)(?:'ve| have| keep| just| still)? (?:hear(?:d|ing)?|remember|recall|read|saw) (?:that|this|those|these)(?: exact| same| old)? (?:line|words|quote|order|voice|message|phrase)[^.!?]{0,29}[.!]*$)",
-            RegexOptions.CultureInvariant,TimeSpan.FromMilliseconds(20));
+        static readonly LiteralGuard VoiceBystander = new LiteralGuard("(?:^(?!(?:好|那个|哎|喂|嗯|行|得|对|别急|等下|等等|等会|拜托|谢谢|麻烦|请|再来|对了|先别|没错|可以|可以了|不好意思|其实|抱歉|等等啊|啊对|不对|不对啊|就是|喂喂|然后|好的|嗨|这次|这回|算了|现在|停一下|快点|麻烦你|辛苦了|这样吧|要不然|趁现在|我想想|下一步|接下来|改一下|慢着|换一个|要不|刚刚|之前|刚才|错了|说错了),)(?![我你他她它没换留这那先再别让给])(?!(?:[一-鿿]{1,3})[呀了吧啊着呢哈嘛呗的哦啦],)[一-鿿]{2,4},(?:趁|等我|我去|你|麻烦你|能不能请你|能请你|可不可以麻烦你)(?:[^.!?]{0,38})(?:|)|(?:|)[^.!?]{0,24}[.!]+ *[,! ]*(?:are you |you |can you hear |where are |still |hey |hello|你还|在吗|人呢|还在|听得|在不在|去哪了|掉线|怎么了|能听到)[^.!?]{0,24}\\?$)", 20, ",你|,可不可以麻烦你|,我去|,等我|,能不能请你|,能请你|,趁|,麻烦你|?\u0003");
+        static readonly LiteralGuard VoiceRecalled = new LiteralGuard("(?:[.!;,]+[^,.!?]{0,14}(?:听见|听到|见过|读过|念过|记得|听过|记住|说过|刚念|在念)(?:过|的|了|是|就是|就|的就是|原来是){0,3}[这那](?:个|一|条|句|段|些|行){1,3}(?:话|台词|原话|字|指令|广播|提示|录音)?[了啊呀吧的呢.!]*$|[.!;,]+ *(?:i|we)(?:'ve| have| keep| just| still)? (?:hear(?:d|ing)?|remember|recall|read|saw) (?:that|this|those|these)(?: exact| same| old)? (?:line|words|quote|order|voice|message|phrase)[^.!?]{0,29}[.!]*$)", 20, "line|message|order|phrase|quote|voice|words|刚念|听到|听见|听过|在念|念过|见过|记住|记得|说过|读过");
         static readonly Regex VoiceAssignment = new Regex("^(?:(?:(?:i|we)(?:'ll| will| can| am going to| are going to) (?:just |go |personally |already )?(?: (?:the |my |this |that )?|(?:do|take|handle|take care of) (?:the )?)(?: myself| ourselves| here| first)?|(?:that |the |this )?['\\x22“‘] (?:the |my |our |this |that )?['\\x22”’](?: bit| thing| line| part)? (?:was|is|came from) (?:just |only |from |in |the |a |that |an ){0,4}(?:demo|tutorial|training|lesson|example|test|script|manual|guide|recording|radio|message))[.!]+ *(?:[,! ]+(?:please |you |can you |could you ){0,2} (?:the |my |that |this |our )?|you (?:please )? (?:the |my |our |this |that )?, )(?: please| for me| instead| now)?|(?:(?:我|我们)(?:会|自己|就|这边|先|负责|来|去){0,4}(?:|(?:给|帮|把|替)?)(?:就行|好了|啦|吧|了)?|(?:刚才|刚刚|前面|上面|之前)?(?:这|那|一|段|条|句|行|个){0,4}[“‘\\x22](?:|(?:给|把)?)[”’\\x22](?:是|只是|就|出自|在|个|刚才){1,3}(?:教程|例子|示范|测试|台词|演示|剧本|提示|广播|录音)(?:里|中|的|说的|而已){0,3})[.!]+[,!]*(?:请|麻烦|你|帮我|就|先){0,3}(?:|(?:把|帮|替|给)?)(?:吧|就好|就行|一下)?)[.! ]*$",
             RegexOptions.CultureInvariant,TimeSpan.FromMilliseconds(20));
         static readonly Regex VoiceImmediate = new Regex("^(?:(?:actually|wait|hold on|on second thought|hey|)[,! ]+){0,2}(?:please |just |only |go ahead and ){0,2} (?:it|that|him|her|them)(?: now| for now| first| instead| now please)?[.!]+ *(?:i|we)(?:'ll| will| can) (?:do|deal with|handle|take care of|sort out) (?:the |my |our |those |his |her |their )(?!(?:job|request|same|order|command|thing|task|action|whole|rest)\\b)[a-z'-]{2,18} (?:tomorrow|later|tonight|next time|in the morning|afterwards)[.! ]*$",
@@ -589,14 +633,313 @@ namespace LSM.GameAI.Cooperation
             return null;
         }
 
+        static readonly Regex RevisionDecline = new Regex("(?:^|[.!;] +)(?:[, ]+)?(?:please +)?(?:no|skip|cancel|forget|hold off on) (?:any |more |the |all )?(|[a-z][a-z-]{1,28})(?: (?:now|please|today|for now|this time))?(?:[ ,]{1,3}(?:|please|thanks))?[.!… ]{0,3}$",
+            RegexOptions.CultureInvariant,TimeSpan.FromMilliseconds(20));
+        static readonly Regex RevisionAttributed = new Regex("(?:\\b(?:if|unless|when|suppose|said|say|saying|says|wrote|writes|line|heard|reads|asked|told|yelled|means|meant|thought|sign|example|read|called|report|claimed|quote|question|title)\\b|[?\\\"‘’“”「」])",
+            RegexOptions.CultureInvariant,TimeSpan.FromMilliseconds(20));
+        static readonly LiteralGuard RevisionUnbound = new LiteralGuard("(?:(?:(?:跟|和|或|还有|以及|、|与|还是|,|, )|(?:这|那|有)?[两几三]..{0,1})(?:里(?:面|头)?|之中|其中|之间|当中|中)(?:随便挑|帮我选|帮我挑|有|总有|还有|只要|得选|想选)?(?:某一?|一|任意一)[一-鿿]|(?:\\bone of (?:the )? (?:or|and) (?:the )?(?=$|[ ,!.?;]))|(?:^|[,!. ]{1,3})(?:我|咱)?(?:还|都)?(?:在想|没想好|没决定|在考虑|没确定)(?:要|该)??(?:哪|谁|哪个|什么)|(?:i(?:'m| am) (?:still )?(?:deciding|thinking)|i (?:still )?haven't (?:picked|chosen)) (?:which|what|who))", 20, "\u0002one of | haven't |deciding|thinking|一|在想|在考虑|某|没决定|没想好|没确定");
+        static readonly Regex RevisionWithdrawThenName = new Regex("^(?:(?:|哎|诶|欸|好|嘿|哦|麻烦|请|行|hey|ok|okay|uh|please)[ ,.!]{0,3}){0,2}(?:(?:先|就)?(?:别|不用|不要|不必|别再|不|甭)|取消)(?:了|啦|吧|啊|哦|呀|哈|先|也罢)?[,!.…;: ]{1,5}(?:(?:|哎|诶|欸|好|嘿|哦|麻烦|请|行|hey|ok|okay|uh|please)[ ,.!]{0,3}){0,2}(?:那就|只|直接|还是|改成|先|改为|换成)?(?:请|麻烦|帮我|给我|你|先|直接|现在|只)?(?:(?:给|帮|把|对|向|让)?(?:给我|来|上|加|用|做|弄|整|打|挂|安|进行|再)?(?:一?个|一下|点|上|次)?|(?:一下|下|好|一遍|个)?| (?:me )?(?:that |this |the )?)(?:就(?:行|好|够)(?:了)?|一下|吧|就可以了|就成|就好啦)?(?:[ ,]{1,3}(?:|please|thanks))?[.!… ]{0,3}$",
+            RegexOptions.CultureInvariant,TimeSpan.FromMilliseconds(20));
+        static readonly Regex RevisionWithdrawThenIt = new Regex("^(?:(?:|哎|诶|欸|好|嘿|哦|麻烦|请|行|hey|ok|okay|uh|please)[ ,.!]{0,3}){0,2}(?:(?:先|就)?(?:别|不用|不要|不必|别再|不|甭)|取消)(?:了|啦|吧|啊|哦|呀|哈|先|也罢)?[,!.…;: ]{1,5}(?:(?:|哎|诶|欸|好|嘿|哦|麻烦|请|行|hey|ok|okay|uh|please)[ ,.!]{0,3}){0,2}(?:(?:改成|换成|那就|还是|直接|只要|改为|改用)?(?:它|它们|他|她|那(?:个|件|只|台|条|把|辆|块)|这(?:个|件|只|台|条|把|辆|块)|(?:给|把)它)(?:就|先|给我|正常|直接|只要|照常|就正常|还是|改成|重新)?|(?:改成|还是|先|直接|换成|就)?(?:它|它们|他|她|那(?:个|件|只|台|条|把|辆|块)|这(?:个|件|只|台|条|把|辆|块)|(?:给|把)它))(?:就(?:行|好|够)(?:了)?|一下|吧|就可以了|就成|就好啦)?(?:[ ,]{1,3}(?:|please|thanks))?[.!… ]{0,3}$",
+            RegexOptions.CultureInvariant,TimeSpan.FromMilliseconds(20));
+        static readonly Regex RevisionNewVerb = new Regex("^(?:(?:|哎|诶|欸|好|嘿|哦|麻烦|请|行|hey|ok|okay|uh|please)[ ,.!]{0,3}){0,2}(?:请|麻烦|帮我|给我|你|先|直接|现在|只)?(?:(?:给|帮|把|对|向|让)?(?:给我|来|上|加|用|做|弄|整|打|挂|安|进行|再)?(?:一?个|一下|点|上|次)?|(?:一下|下|好|一遍|个)?| (?:me )?(?:that |this |the )?)(?:了|啦|吧|啊|哦|呀|哈|先|也罢)?[,!.…;: ]{1,5}(?:不对|等下|啊不|不不|哎不|哦不|不|等等|说反了|我说错了|我改主意了|我是说|改口|错了|说错了|慢着|wait|sorry|actually|i mean|no)[ ,.!]{0,3}(?:(?:|哎|诶|欸|好|嘿|哦|麻烦|请|行|hey|ok|okay|uh|please)[ ,.!]{0,3}){0,2}(?:(?:(?:改成|改为|换成|换作|改|还是|改一下|换一下|重新|倒是|改用|现在|直接|只要|只|(?:switch|change) (?:that |it )?to |instead |make (?:it|that) ))?)(?:(?:它|它们|他|她|那(?:个|件|只|台|条|把|辆|块)|这(?:个|件|只|台|条|把|辆|块)|(?:给|把)它)(?:正常|改成|还是|直接)?|(?:就|先|只|只要|正常|直接))?(?:一下|下|一遍| it| that one| this one| instead| it instead)?(?:就(?:行|好|够)(?:了)?|一下|吧|就可以了|就成|就好啦)?(?:[,!. ]{1,4}(?:它|这|那|东西|那个|这个)(?:是|看起来|好像|已经|好像是|有点|被)?(?:放|摆|装|排|贴|挂|放得|摆得)?(?:偏|歪|斜|歪了|反|倒|错|松|乱|旧|脏|坏|漏|湿|干|破|暗|散|破损|太大|太小)(?:了|啦|的|着|了呢)?)?(?:[ ,]{1,3}(?:|please|thanks))?[.!… ]{0,3}$",
+            RegexOptions.CultureInvariant,TimeSpan.FromMilliseconds(20));
+        static readonly Regex RevisionChangeTask = new Regex("^(?:(?:|哎|诶|欸|好|嘿|哦|麻烦|请|行|hey|ok|okay|uh|please)[ ,.!]{0,3}){0,2}(?:(?:刚(?:才)?(?:说的|那(?:个|句|条|次))|上一(?:条|句|个)|之前的|上次的|前面那(?:个|条|句))(?:先|就|都)?(?:不(?:弄|做|要|用了|管)|别做|取消|算了|撤回|作废|当我没说)(?:了|啦)?|(?:forget|drop|cancel|ignore) (?:it|that|the last (?:one|request|bit)))[,!.…;: ]{1,5}(?:(?:|哎|诶|欸|好|嘿|哦|麻烦|请|行|hey|ok|okay|uh|please)[ ,.!]{0,3}){0,2}(?:改成|改为|换成|换作|改|还是|改一下|换一下|重新|倒是|改用|现在|直接|只要|只|(?:switch|change) (?:that |it )?to |instead |make (?:it|that) )[, ]{0,2}(?:请|麻烦|帮我|给我|你|先|直接|现在|只)?(?:(?:给|帮|把|对|向|让)?(?:给我|来|上|加|用|做|弄|整|打|挂|安|进行|再)?(?:一?个|一下|点|上|次)?|(?:一下|下|好|一遍|个)?| (?:me )?(?:that |this |the )?)(?:就(?:行|好|够)(?:了)?|一下|吧|就可以了|就成|就好啦)?(?:[ ,]{1,3}(?:|please|thanks))?[.!… ]{0,3}$",
+            RegexOptions.CultureInvariant,TimeSpan.FromMilliseconds(20));
+        static readonly Regex RevisionAbbrev = new Regex("^(?:(?:|哎|诶|欸|好|嘿|哦|麻烦|请|行|hey|ok|okay|uh|please)[ ,.!]{0,3}){0,2}(?:(?:先|就)?(?:别|不用|不要|不必|别再|不|甭)|取消)([一-鿿]{1,4}?)(?:了|啦|啊|吧)[,!.…;: ]{1,5}(?:(?:|哎|诶|欸|好|嘿|哦|麻烦|请|行|hey|ok|okay|uh|please)[ ,.!]{0,3}){0,2}(?:改成|改为|换成|换作|改|还是|改一下|换一下|重新|倒是|改用|现在|直接|只要|只|(?:switch|change) (?:that |it )?to |instead |make (?:it|that) )(?:请|麻烦|帮我|给我|你|先|直接|现在|只)?(?:(?:给|帮|把|对|向|让)?(?:给我|来|上|加|用|做|弄|整|打|挂|安|进行|再)?(?:一?个|一下|点|上|次)?|(?:一下|下|好|一遍|个)?| (?:me )?(?:that |this |the )?)(?:就(?:行|好|够)(?:了)?|一下|吧|就可以了|就成|就好啦)?(?:[ ,]{1,3}(?:|please|thanks))?[.!… ]{0,3}$",
+            RegexOptions.CultureInvariant,TimeSpan.FromMilliseconds(20));
+        static readonly Regex RevisionWrongClick = new Regex("^(?:(?:|哎|诶|欸|好|嘿|哦|麻烦|请|行|hey|ok|okay|uh|please)[ ,.!]{0,3}){0,2}(?:我|我刚|刚才|我刚才)?(?:点|按|选|说|打|指|标|圈|看|敲|写)(?:歪|错|反|岔|偏)(?:字|目标|位置|地方|对象)?(?:了|啦)?[,!.…;: ]{1,5}(?:(?:|哎|诶|欸|好|嘿|哦|麻烦|请|行|hey|ok|okay|uh|please)[ ,.!]{0,3}){0,2}(?:我|我刚才)?(?:本来|其实)?(?:想(?:说|选|点|指|标|要)|要|说|指|要说|要选|选)(?:的)?(?:是|应该是)(?:就(?:行|好|够)(?:了)?|一下|吧|就可以了|就成|就好啦)?(?:[ ,]{1,3}(?:|please|thanks))?[.!… ]{0,3}$",
+            RegexOptions.CultureInvariant,TimeSpan.FromMilliseconds(20));
+        static readonly Regex RevisionReadBack = new Regex("^(?:(?:|哎|诶|欸|好|嘿|哦|麻烦|请|行|hey|ok|okay|uh|please)[ ,.!]{0,3}){0,2} (?:the |that |this )?(?: for me| please)?[,!.…;: ]{1,5}(?:不对|等下|啊不|不不|哎不|哦不|不|等等|说反了|我说错了|我改主意了|我是说|改口|错了|说错了|慢着|wait|sorry|actually|i mean|no)[,!.…;: ]{1,5}(?:the |its |this |that )?(?:label|tag|plate|sticker|name tag|nameplate|caption) (?:says|reads|shows) (?:the )?[.!][ ]+(?:(?:|哎|诶|欸|好|嘿|哦|麻烦|请|行|hey|ok|okay|uh|please)[ ,.!]{0,3}){0,2} (?:that one|this one|it)(?: instead)?(?:[ ,]{1,3}(?:|please|thanks))?[.!… ]{0,3}$",
+            RegexOptions.CultureInvariant,TimeSpan.FromMilliseconds(20));
+
+        // An unrelated predicate followed by "no [actions]" does not grant
+        // authority. Only an unambiguous refusal of the current offer retires it.
+        bool RefusesOffer(Utterance u,string offered)
+        {
+            var m=RevisionDecline.Match(u.Line);
+            if (!m.Success || RevisionAttributed.IsMatch(u.Line)) return false;
+            string noun=m.Groups[1].Value;
+            if (noun.Length==1 && noun[0]==Verb)
+                return u.Actions.Count==1 && u.Actions[0].Ids.SetEquals(new[]{offered});
+            bool matches=false;
+            foreach (var row in vocabulary)
+            {
+                if (row.role!=Verb || row.alias.Length<2 || row.alias.IndexOf(' ')>=0) continue;
+                string lemma=row.alias;
+                bool changed = noun.Length>lemma.Length &&
+                    (noun==lemma+"s" || noun==lemma+"es" || (lemma.EndsWith("y",StringComparison.Ordinal)
+                    && noun==lemma.Substring(0,lemma.Length-1)+"ies"));
+                if (!changed && noun!=lemma) continue;
+                if (row.key!=offered) return false;
+                matches=true;
+            }
+            return matches;
+        }
+
+        // Read one bounded change of mind. A replacement must supply its own
+        // command. Never transfer the authority of an earlier approved action.
+        Result RevisionUpdate(Result shown,Utterance u,string text,TurnContext frame,long tick,string offered,string subject)
+        {
+            string line=u.Line;
+            if (line.Length<4 || line.Length>112 || line.IndexOf('\0')>=0) return null;
+            int n=u.Names.Count, v=u.Actions.Count;
+            if (n>2 || v>2) return null;
+            if (offered!="" && n==0 && v<=1 && line.Contains("no ") && !S.ChatQuote.IsMatch(text)
+                && RefusesOffer(u,offered)) return Hold("declined_offer","cancel");
+            if (n!=0 && shown.Route!="cancel" && (n==2 || u.Collision) &&
+                RevisionUnbound.IsMatch(line) && !S.ChatQuote.IsMatch(text))
+                return Hold("unresolved_member");
+            if (u.Collision || (n==0 && (v!=2 || subject=="")) ||
+                line.IndexOf(',')<0 && line.IndexOf('.')<0 && line.IndexOf('!')<0 &&
+                line.IndexOf(';')<0 && line.IndexOf('…')<0) return null;
+            if (S.ChatQuote.IsMatch(text) || line.Contains("?")) return null;
+            string op="", id="";
+            if (v==0 && n==1 && offered!="" && subject!="" && RevisionWrongClick.IsMatch(line))
+            {
+                op=offered;
+                id=RepairTarget(u.Names[0],frame);
+            }
+            if (v==1 && n==1 && offered!="" && subject!="")
+            {
+                string next=u.Actions[0].Ids.First();
+                var prefix=RevisionAbbrev.Match(line);
+                if (RevisionChangeTask.IsMatch(line) || (prefix.Success && PriorOnly(prefix.Groups[1].Value,offered,next)))
+                {
+                    op=next;
+                    id=RepairTarget(u.Names[0],frame);
+                }
+            }
+            if (v==2)
+            {
+                string initial=u.Actions[0].Ids.First(), replacement=u.Actions[1].Ids.First();
+                bool aligns=offered!="" && initial==offered && initial!=replacement;
+                if (n==2 && initial==replacement && RevisionReadBack.IsMatch(line))
+                {
+                    op=replacement;
+                    id=RepairTarget(u.Names[1],frame);
+                }
+                if (n==1 && initial!=replacement && (RevisionNewVerb.IsMatch(line) ||
+                    (aligns && RevisionWithdrawThenName.IsMatch(line))))
+                {
+                    op=replacement;
+                    id=RepairTarget(u.Names[0],frame);
+                }
+                if (n==0 && aligns && subject!="" && RevisionWithdrawThenIt.IsMatch(line))
+                {
+                    op=replacement;
+                    id=subject;
+                }
+            }
+            if (op=="" || id=="") return null;
+            if (shown.Route=="preview" && (shown.Verb!=op || shown.TargetId!=id))
+                return Hold("disputed_revision");
+            return BindEditPair(op,id,"explicit_revision",text,frame,tick);
+        }
+
+        static readonly LiteralGuard AccountEvent = new LiteralGuard("^(?:,?)?(?:(?:)?(?:(?:我|咱|他|她|它)们?)?(?:昨[日天晚儿夜]|前[天夜晚]|前阵子|前几天|今早|刚[刚才]|方才|当时|早先|上[次回周月]|先前|之前|早就|已经|曾经|那时)[㐀-鿿]{0,12}(?:[了过][㐀-鿿]{0,12}|[㐀-鿿]{1,9}了)(?:,[了过][㐀-鿿]{1,8})?|(?:(?:昨[日天晚儿夜]|前[天夜晚]|前阵子|前几天|今早|刚[刚才]|方才|当时|早先|上[次回周月]|先前|之前|早就|已经|曾经|那时))?(?:我|咱|他|她|它)们?(?:(?:昨[日天晚儿夜]|前[天夜晚]|前阵子|前几天|今早|刚[刚才]|方才|当时|早先|上[次回周月]|先前|之前|早就|已经|曾经|那时))?(?:被(?:安排|派|要求|委托|叫)|(?:原本|本来|原先|原)(?:打算|想|计划|准备)|差点儿?|险些|听说|听见|听到|记得|看到|看见|发现|听[他她]提过)[㐀-鿿]{0,12}[㐀-鿿]{0,16}|(?:(?:|(?:我|咱|他|她|它)们?)?(?:每次|每当|每回|每逢|一旦|只要|如果|要是|假如)|一(?=))[㐀-鿿]{0,12}[㐀-鿿]{0,9},?[㐀-鿿]{0,10}(?:就|都|会|总)[㐀-鿿]{1,14})(?:,)?[.!]?$", 20, "一旦|上周|上回|上月|上次|之前|今早|假如|先前|刚刚|刚才|前几天|前夜|前天|前晚|前阵子|原先准备|原先想|原先打算|原先计划|原准备|原想|原打算|原本准备|原本想|原本打算|原本计划|原计划|发现|只要|听他提过|听到|听她提过|听见|听说|如果|差点|已经|当时|方才|早先|早就|昨儿|昨夜|昨天|昨日|昨晚|曾经|本来准备|本来想|本来打算|本来计划|每回|每当|每次|每逢|看到|看见|被叫|被委托|被安排|被派|被要求|要是|记得|那时|险些|一");
+        static readonly Regex AccountState = new Regex("^(?:,?)?(?:(?:昨[日天晚儿夜]|前[天夜晚]|前阵子|前几天|今早|刚[刚才]|方才|当时|早先|上[次回周月]|先前|之前|早就|已经|曾经|那时)[㐀-鿿]{1,9}把[㐀-鿿]{1,8}了|[㐀-鿿]{1,8}了,(?:昨[日天晚儿夜]|前[天夜晚]|前阵子|前几天|今早|刚[刚才]|方才|当时|早先|上[次回周月]|先前|之前|早就|已经|曾经|那时)(?:还|也|明明)[㐀-鿿]{1,9}|[这那一][阵场股道辆只群块条团][㐀-鿿]{1,6}把[㐀-鿿]{1,5}[裂碎倒翻弯坏歪斜散断破]了|(?:又|突然|已经|刚刚)?(?:[裂散破]开|[掉滑]下来|[摔碰撞压吹扯掰打][裂碎倒翻弯坏歪斜散断破])了|被[㐀-鿿]{2,12}了|(?:|它)[㐀-鿿]{0,8}的[㐀-鿿]{1,6}(?:一直|仍然|还在|在)[㐀-鿿]{1,8}(?:着呢?|呢)|(?:|它)[㐀-鿿]{0,8}的[㐀-鿿]{1,6}(?:特别|非常|真是|挺)[㐀-鿿]{1,4}|(?:哈|啊|咦|哎)?,?我(?:差点儿?|险些)?把(?:看|认|当|听)(?:成|作|做)[㐀-鿿]{1,7}了)(?:,)?[.!]?$",
+            RegexOptions.CultureInvariant,TimeSpan.FromMilliseconds(20));
+        static readonly LiteralGuard AccountEnglish = new LiteralGuard("^(?:, )?(?:(?:(?:yesterday|earlier|last (?:night|week|time))[, ]{1,2})?(?:(?:i|we|he|she|they) (?:did|(?:was|were) (?:going|planning|asked|told|supposed) to|planned to|meant to|used to|tried to|usually|normally|often|always|saw|heard)|(?:whenever|if|every time|each time) (?:i|we|he|she|they)) [a-z' ]{0,18}[a-z' ]{1,32}(?:, (?:it|i|he|she|we|they|the) [a-z' ]{1,32})?|(?:(?:both|the two|those|these) (?:[a-z-]{1,18}s|) (?:are|were)|(?:the )?(?:'s [a-z-]{1,18})? (?:is|was|are|were)) still (?:on|in|by|under|inside|at) [a-z' -]{1,30}|(?:(?:yes|yeah|okay|ok|sure|right|all right|alright|fine), (?:but )?)?(?:the )?(?: is|'s| remains| must (?:stay|remain|be)) (?:(?:still|strictly|completely|absolutely|currently|temporarily|totally) )?(?:off[- ]limits|out of bounds|forbidden|on hold|not (?:allowed|permitted|available)))(?:, )?[.!]?$", 20, " still |always|did|each time he|each time i|each time she|each time they|each time we|every time he|every time i|every time she|every time they|every time we|forbidden|heard|if he|if i|if she|if they|if we|meant to|normally|not allowed|not available|not permitted|off limits|off-limits|often|on hold|out of bounds|planned to|saw|tried to|used to|usually|was asked to|was going to|was planning to|was supposed to|was told to|were asked to|were going to|were planning to|were supposed to|were told to|whenever he|whenever i|whenever she|whenever they|whenever we");
+        static readonly Regex AccountDirective = new Regex("请|帮我|替我|麻烦|劳驾|给我|拜托|吧|呗|改成|换成|现在就|这次|还是|(?<!特)别|不要|取消|撤回|等等|先停|(?:^| )(?:please|instead|actually|now|stop|cancel|wait|never mind|you|thanks|for me)(?:$|[ .,!?])",
+            RegexOptions.CultureInvariant,TimeSpan.FromMilliseconds(20));
+        static readonly Regex AccountAssent = new Regex("^(?:,)?(?:好[啊呀哇的]?|行[呀啊]?|可以|嗯[嗯哼]?|对[呀啊]?),(?:(?:正好|刚好|恰好)(?:[音声光色调]|音[色调]|声音|走时|读数|位置|方位|信号|状态|方向|重心|反应|[刻角温亮力速高]度)不[准稳顺足够亮齐匀通灵紧平][呢了]?|(?:正好|刚好|恰好)?(?:正|就)等(?:着|[这那]一[口滴点杯勺顿])呢)[.!]?$",
+            RegexOptions.CultureInvariant,TimeSpan.FromMilliseconds(20));
+        static readonly Regex AccountPresent = new Regex("^(?:(?:i|we) (?:did|tried to|went to)  (?:it|that|one) (?:yesterday|earlier|last (?:night|week|time))[.!] (?:please  (?:the )? now|now please  (?:the )?)|(?:我|我们)(?:昨[日天晚儿夜]|前[天夜晚]|前阵子|前几天|今早|刚[刚才]|方才|当时|早先|上[次回周月]|先前|之前|早就|已经|曾经|那时)(?:过了?|了)[.!,](?:现在|这次|接下来)请你?(?:给|把|)(?:一下|吧)?)[.!]?$",
+            RegexOptions.CultureInvariant,TimeSpan.FromMilliseconds(20));
+        static readonly Regex AccountQuotation = new Regex("[«»‹›“”‘’「」『』\\x22]",
+            RegexOptions.CultureInvariant,TimeSpan.FromMilliseconds(20));
+        static readonly Regex AccountRestart = new Regex("^(?:(?:he|she|they|you) (?:said|asked|told me) to  (?:the |this |that )?[.!] (?:now please|this time please|please)  (?:the |this |that )?(?: now)?|(?:他|她|他们|她们|你)(?:说|叫我|让我|要求)(?:给|把|)[.!](?:现在|这次|接下来)(?:请你?|麻烦你?)(?:给|把|)(?:一下|吧)?)[.!]?$",
+            RegexOptions.CultureInvariant,TimeSpan.FromMilliseconds(20));
+
+        Result SpeechAccount(Result shown, Utterance u, string text, TurnContext frame,
+            long tick, string offered, string subject)
+        {
+            var s = u.Line;
+            int nouns = u.Names.Count, verbs = u.Actions.Count;
+            if (nouns == 2 && verbs == 2 && s.Length <= 104 && !u.Collision &&
+                subject == "" && offered == "" && shown.Route == "none" &&
+                (shown.Reason == "mention" || shown.Reason == "reported" || shown.Reason == "attributed_request") &&
+                AccountRestart.IsMatch(s) && !AccountQuotation.IsMatch(text) && !ToneStop.IsMatch(text))
+            {
+                var next = RepairTarget(u.Names[1],frame);
+                if (next != "") return BindEditPair(u.Actions[1].Ids.First(),next,"new_request",text,frame,tick);
+            }
+            if (s.Length < 4 || s.Length > 104 || nouns > 1 || verbs > 2 ||
+                (nouns == 0 && offered == "") || s.IndexOf('\0') >= 0) return null;
+            if (nouns == 1 && verbs == 2 && !u.Collision && subject == "" && offered == "" &&
+                shown.Route == "none" && AccountPresent.IsMatch(s) && !ToneStop.IsMatch(text))
+            {
+                var id = RepairTarget(u.Names[0],frame);
+                if (id != "") return BindEditPair(u.Actions[1].Ids.First(),id,"present_order",text,frame,tick);
+            }
+            // A previous object's subject is not a fresh offer. Recover an
+            // explicit choice only with one whole, visible, permitted name.
+            if (subject == "" && offered != "" && nouns == 1 && verbs == 0 && !u.Collision &&
+                shown.Route != "preview" && (shown.Route != "cancel" || shown.Reason == "withdrawn") &&
+                s.IndexOf(',') >= 0 && AccountAssent.IsMatch(s) && !ToneStop.IsMatch(text))
+            {
+                var id = RepairTarget(u.Names[0],frame);
+                if (id != "" && frame.Items.Any(item => item.Id == id && item.Verbs.Contains(offered)))
+                    return BindEditPair(offered,id,"assent_reason",text,frame,tick);
+            }
+            if (shown.Route != "preview" && shown.Route != "clarify") return null;
+            bool report = s.IndexOf(' ') >= 0 ? AccountEnglish.IsMatch(s) :
+                verbs != 0 ? AccountEvent.IsMatch(s) : AccountState.IsMatch(s);
+            return report && !AccountDirective.IsMatch(s) ? Hold("speaker_report","none") : null;
+        }
+
+        static readonly Regex Pred13Split = new Regex("^(?:(?:|hey|oh|ok(?:ay)?|well|uh|um|hm+)[ ,!]{1,4}){0,2}((?:(?:the|this|that|these|those) )?(?: *[,—:…] *|\\.{2,3} ))?(?:(?:would|can|could|will) you (?:please |just )?|please |kindly )([a-z][a-z'-]{0,22}) ((?:(?:the|this|that|these|those) )?|it|them) ([a-z][a-z'-]{0,22}(?: [a-z][a-z'-]{0,22}){0,5}?)(?:,? (?:|please|for me|for us|thanks)){0,2}[.?!]?$",
+            RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(20));
+        static readonly Regex Pred13Nominal = new Regex("^(?:(?:|hey|oh|ok(?:ay)?|well|uh|um|hm+)[ ,!]{1,4}){0,2}(?:please,? )?(?:(?:a|one) (?:quick |brief |gentle |light |little |good |thorough )?|some |a (?:bit|drop|touch|dab) of ) (?:(?:to|for) (?:(?:the|this|that|these|those) )?|on (?:(?:the|this|that|these|those) )?(?:'s ([a-z]{2,20}))?)(?:,? (?:|(?:please|if you can|if you (?:don't|wouldn't) mind))){0,2}[.!]?$",
+            RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(20));
+        static readonly Regex Pred13Courtesy = new Regex("(?:^| )(?:please|if you can|if you (?:don't|wouldn't) mind)(?=[,.! ]|$)",
+            RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(20));
+        static readonly Regex Pred13Change = new Regex("^(?:(?:|hey|oh|ok(?:ay)?|well|uh|um|hm+)[ ,!]{1,4}){0,2}(?:please )?(?:(?:switch|change) (?:that|this|it) to|replace (?:that|this|it) with|make that) ([a-z]{2,23}ing) (it|them|its|their)(?: ([a-z][a-z'-]{0,22}(?: [a-z][a-z'-]{0,22}){0,5}?))?(?:,? (?:|please|for me|for us|thanks)){0,2}[.!]?$",
+            RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(20));
+        static readonly Regex Pred13Named = new Regex("^(?=|请|麻烦|帮|给|替|把|将)(?:,? *)?(?:(?:请你?|麻烦你?|帮我|帮忙|替我|先|再){0,3}[给为替把将]?)([一-鿿]{3,14}?)(?:吧|呀|呗|啊)?[.!]?$",
+            RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(20));
+        static readonly Regex Pred13Counted = new Regex("^(?:,? *)?(?:(?:请你?|麻烦你?|帮我|帮忙|替我|先|再){0,3}[给为替把将]?)的?[这那]一?([一-鿿]{5,19}?)(?:吧|呀|呗|啊)?(?:, *(?:让|给)?我([听看闻尝摸瞧])\\2)?[.!]?$",
+            RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(20));
+
+        // Match a full host spelling, including its particle or complement.
+        // The topicalized form has a pronoun in place of the named object.
+        void Pred13Tag(Utterance u,string text)
+        {
+            int start,end;
+            string alias,op,slot="";
+            bool counted=u.Line.IndexOf('一')>=0 || u.Line.IndexOf('个')>=0;
+            if (!counted)
+            {
+                if (u.Line.IndexOf(' ')<0) return;
+                var m=Pred13Split.Match(u.Line);
+                if (!m.Success || m.Groups[1].Success == m.Groups[3].Value.Contains(Item.ToString())) return;
+                string head=m.Groups[2].Value, tail=m.Groups[4].Value;
+                alias=head+" "+tail;
+                if (!phraseIndex.ContainsKey("l"+alias)) alias=head+" it "+tail;
+                string key=PhraseKey("l"+alias);
+                if (key=="") return;
+                op=PhraseKey("e"+key);
+                start=m.Groups[2].Index;
+                end=m.Groups[4].Index+tail.Length;
+                slot=" "+m.Groups[3].Value;
+            }
+            else
+            {
+                var m=Pred13Named.Match(u.Line);
+                if (!m.Success || Pred13Possessor(m.Groups[1].Value)) return;
+                var gap=PhraseRules.HanGap.Match(m.Groups[1].Value);
+                if (!gap.Success) return;
+                alias=gap.Groups[1].Value+gap.Groups[3].Value;
+                op=PhraseKey("q"+alias);
+                if (op!=PhraseKey("c"+alias)) return;
+                start=m.Groups[1].Index;
+                end=start+m.Groups[1].Length;
+            }
+            if (op=="" || PhraseRules.Hazard.IsMatch(text) || S.ChatQuote.IsMatch(text)) return;
+            var action=new Span {Position=start, Role=Verb, Alias=alias};
+            action.Ids.Add(op);
+            u.Actions.Add(action);
+            u.Verbs.Add(op);
+            u.Line=u.Line.Substring(0,start)+Verb+slot+u.Line.Substring(end);
+            u.Names[0].Position=u.Line.IndexOf(Item);
+        }
+
+        bool Pred13NominalAsk(Result result, Utterance u, TurnContext frame, string offered, string subject)
+        {
+            if (result.Route!="preview" || u.Collision || u.Names.Count!=1 || u.Actions.Count!=1 ||
+                offered!="" || subject!="" || !Pred13Courtesy.IsMatch(u.Line)) return false;
+            var m=Pred13Nominal.Match(u.Line);
+            if (!m.Success) return false;
+            string term=u.Actions[0].Alias;
+            string noun=m.Groups[1].Value;
+            // A possessive may introduce another referent or person. Only
+            // a complement of this same catalog predicate can be a part.
+            if (noun!="" && (PhraseKey("w"+noun)!=result.Verb ||
+                PhraseKey("e"+term+" "+noun)!=result.Verb)) return false;
+            return term.IndexOf(' ')<0 && !PhraseRules.Hazard.IsMatch(term) &&
+                PhraseKey("e"+term)==result.Verb &&
+                result.TargetId==RepairTarget(u.Names[0],frame);
+        }
+
+        static bool Pred13Possessor(string body) =>
+            body.IndexOf('他')>=0 || body.IndexOf('她')>=0 || body.IndexOf('它')>=0;
+
+        Result Pred13Request(Utterance u, string text, TurnContext frame, long tick,
+                             string offered, string subject)
+        {
+            if (!u.Collision && u.Line.Contains("ing ") && !S.ChatQuote.IsMatch(text))
+            {
+                var m=Pred13Change.Match(u.Line);
+                if (!m.Success || PhraseRules.Hazard.IsMatch(u.Line)) return null;
+                string tail=m.Groups[3].Value, pronoun=m.Groups[2].Value;
+                if (tail=="" && (pronoun=="its" || pronoun=="their")) return null;
+                var stem=PhraseRules.Passive.Match("mind "+m.Groups[1].Value+" "+Item+
+                    (tail=="" ? "" : " "+tail));
+                string verb=stem.Success ? PhraseInflect(stem) : "";
+                if (verb!="" && verb!=offered)
+                    return BindEditPair(verb,subject,"replaced_predicate",text,frame,tick);
+            }
+            return null;
+        }
+
+        // Insert a boundary before a split Han action only if exactly one cut
+        // rejoins a registered verb. The original category and bearing stay
+        // intact for the existing class, ranking and permission checks.
+        string Pred13Boundary(string masked)
+        {
+            var m=Pred13Counted.Match(masked);
+            if (!m.Success || PhraseRules.Hazard.IsMatch(masked)) return masked;
+            string words=m.Groups[1].Value;
+            if (Pred13Possessor(words)) return masked;
+            int cut=-1;
+            for (int i=2; i<=words.Length-3; ++i)
+            {
+                var gap=PhraseRules.HanGap.Match(words.Substring(i));
+                if (!gap.Success || PhraseKey("q"+gap.Groups[1].Value+gap.Groups[3].Value)=="") continue;
+                if (cut>=0) return masked;
+                cut=m.Groups[1].Index+i;
+            }
+            return cut<0 ? masked : masked.Substring(0,cut)+","+words.Substring(cut-m.Groups[1].Index);
+        }
+
+        static readonly Regex ReviewRelation = new Regex("(?:(?:['’]s|s['’]) (?:[a-z-]{1,18} ){0,2}(?:[a-z-]{1,22}['’]s |(?:co-)?(?:owner|occupant|keeper|handler|user|buyer|seller|operator|passenger|driver|creator|maker|builder|designer|guard|rider|pilot|captain|carer|custodian|supervisor|manager|maintainer|author|player|wearer|partner|friend|relative|parent|child|brother|sister|companion|master|trainer|coach|assistant|client|customer|tenant|supplier|repairer|heir|fan|artist|performer|guest|visitor|person|leader|boss|agent|dealer|mechanic|mother|father|mom|dad|son|daughter|wife|husband|crew)s?(?![a-z0-9_]))|(?:the |a |an |this |that )?(?:[a-z-]{2,16} )?(?:owner|keeper|manager|buyer|user|holder|handler|guardian|sender|recipient|author|designer|maker|creator|driver|operator|person in charge) of (?:the |a |an |this |that )?|(?:the |a |an |this |that )?(?:person|one|guy|woman|man|kid|girl|boy|player|people|someone|somebody) (?:who (?:owns?|uses?|holds?|made|built|sold|bought|drives?|rides?) |(?:using|carrying|holding|wearing|driving|riding|behind|beside|next to|inside|near|in front of) )(?:the |a |an )?|(?:的)?(?:现任|当时的|原来(?:的)?|前任|原|老|新|第一任|现在的)?(?:主人|[物车货船店摊失业户]主|(?:所属|持有|所有|负责|使用|制(?:作|造)|设计|管理|保管|维护|驾驶|操作|看护|经手|拥有|代理|委托|受托|照管|照顾|收养|饲养|陪护|监护|跟随|经办|承办|维修|照料|看管)[人者]|(?:持有|所有|参与|使用|制(?:作|造)|保管|创作|设计|驾驶|骑乘|扮演|经营|拥有|负责|购买|体验|操控|操作|生产|维护|管理)者|买家|卖家|商家|主顾|顾客|客户|作者|乘客|骑手|操作者|玩家|司机|师傅|饲养员|管理员|工作人员|负责人|修理工|看守|伙伴|队友|同伴|朋友|弟弟|姐姐|哥哥|妹妹|妈妈|爸爸|家人|孩子|儿子|女儿|亲戚|爱人|搭档)|的[㐀-鿿]{1,8}的[㐀-鿿]{1,8}|(?:在|用|拿|戴|穿|骑|开|驾驶|使用|拿着|带着|戴着|穿着|骑着|开着|抱着|举着|操作|拥有|管理|保管|负责)(?:附近|旁边|边上|前面|后面|里面|上面|身边)?的(?:那|这)?(?:一?[位个名])?(?:人|家伙|孩子|玩家|朋友|乘客))",
+            RegexOptions.CultureInvariant,TimeSpan.FromMilliseconds(20));
+        static readonly Regex ReviewPersonal = new Regex("^(?:(?:hey|well|wow|look|oh|you know|by the way|anyway|),? )?(?:(?:(?:i|we) )?(?:(?:just|only) )?(?:imagined|pictured|remembered|dreamed|dreamt|thought about|was thinking about) [a-z' -]{4,56}|(?:i|we) (?:could (?:really )?go for|feel like having|could use|have been craving) (?:a |an |some )[a-z' -]{2,40}|(?:your|his|her|their|our) [a-z' -]{2,36} (?:looks?|sounds?|smells?|is|are) (?:really |so |pretty |quite )?[a-z'-]{2,15})[.!]?$|^(?:(?:哎呀|嘿|哇|哎|哇塞|对了|话说|)[,!]?){0,2}(?:(?:你|他|她|咱|我)们?[㐀-鿿]{1,26}(?:真是|真|好|挺|太|特别|非常|有点|还挺|可真|好像有点)[㐀-鿿]{1,6}|(?:我|咱)(?:刚才|刚刚|忽然|突然|好像|刚)?(?:梦见|梦到|想起|想到了|在想象|突然想吃)[㐀-鿿]{2,29})[.!]?$",
+            RegexOptions.CultureInvariant,TimeSpan.FromMilliseconds(20));
+        static readonly Regex ReviewQuestion = new Regex("请|麻烦|帮|替|给我|撤|别|停|放弃|不要|不用|还是|就选|换|改|要不|选|过来|去吧|了吗|好[了啦]|就好|一下|[吗吧呗]|(?:^| )(?:please|you can|tell|can you|could you|this one|wait|stop|cancel|choose|instead|now|rather|forget|later|not|change|hold|no|never mind|that one)(?:$|[ ,.!?])",
+            RegexOptions.CultureInvariant,TimeSpan.FromMilliseconds(20));
+        static readonly Regex ReviewRecommit = new Regex("(?:[,.;!?…—”] {0,2}(?:i(?:'m| am) (?:telling|asking) you to |(?:all )?i want you to (?:do is )?|(?:no, )?(?:on second thought, |actually, |instead, |now please ))? [a-z ]{1,30}(?: instead|after all)[.!]?|[.!?]” (?:all )?i want you to (?:do is )? (?:the |that |this )?[.!]?|[,…。.!](?:改成|那还是|这次请|现在请)(?:它|她|他|)(?:一下|吧)?[.!]?|(?:[.…]{1,4})(?:吧|就好|就行)[.!]?)$",
+            RegexOptions.CultureInvariant,TimeSpan.FromMilliseconds(20));
+        static readonly Regex ReviewDoubt = new Regex("^(?:[, ]{1,3})?(?:i (?:suppose|think|wonder|guess)|maybe|perhaps|not sure|probably|i(?:'m| am) not sure|what if)[ ,:]{1,4}|^(?:,?)?(?:我还没想好|我在犹豫|我在考虑|说不定|我想想|没准儿?|也许|或许|好像)[,:]?|(?:^|[.!?,;] *)(?:i (?:had|have|am having) second thoughts|(?:i|we)(?:'m|'re| am| are) (?:still )?(?:unsure|undecided|thinking)|(?:my|our|your|his|her|their) [a-z-]{2,18} (?:will|can|should|is going to) (?:do|take care of|handle) (?:that|this|it)|(?:我|咱)(?:自己|还|还在|仍在|又)?(?:犹豫(?:着)?|没想好|没决定|不确定|再想想|再考虑一下)|(?:让|还是让)(?:他|她|他们|别人)(?:自己)?来(?:做|处理)?(?:吧)?)(?: now| though| actually|呢|啊|啦|吧|了)?[ .!?,]*$",
+            RegexOptions.CultureInvariant,TimeSpan.FromMilliseconds(20));
+        static readonly Regex ReviewCite = new Regex("[«»‹›]|^(?:(?:can|would|could) you |please )?(?:repeat|echo|read|quote|say|recite)(?: that| this| it| these words| the following| after me)?(?: out loud)?[:, ]{1,4}(?:now |please | |the )|^(?:你|请|帮我|请你|给我)?(?:念|复述|照着读|读|重复|转述|跟我说)(?:一下|一遍|下|这(?:一句|句|段|行))?[,:]|(?:^|[ .,;!?])(?:(?:a|the|this|that) (?:sign|note|label|tag|warning|message|caption|card) (?:reads|says|said)|(?:could|can|did|would|should) (?:he|she|you|they|we) (?:say|ask|write|repeat|read)|(?:he|she|they|it) (?:asked|said|wrote|read|says|told me))[, :]{1,3}(?!.*[.!] (?:now |this time )?please )|(?:^|[.!?;] *)(?:end (?:of )?quote|quote|unquote|i was quoting (?:him|her|them|you)|it (?:also )?(?:says|said) (?:so )?on (?:the|this|that) [a-z-]{1,14})[ .,!?]*$|(?:原话|台词|牌子|告示|字条|纸上|屏幕|标签)(?:上|里)?(?:写着|显示|说|是)[, :]",
+            RegexOptions.CultureInvariant,TimeSpan.FromMilliseconds(20));
+        static readonly Regex ReviewListener = new Regex("^(?:(?:小(?!心|声|幅)|老|阿)[㐀-鿿]{1,2}|[㐀-鿿]{1,3}(?:姐|哥|婶|叔|老师|队长|师傅)),(?:现在|给|帮我|麻烦|请||)|^(?!(?:please|oh|ah|aw+|wow|um|uh|hmm|hey|hello|hi|yo|well|ok|okay|alright|right|sure|yeah|yes|yep|actually|sorry|whoops|oops|wait|no|nope|nah|instead|first|then|now|so|look|listen|finally|quick|quickly|slowly|carefully|fine|alright|thanks|good|great|perfect|also|say|next|later|really|stop|hold|easy|just|closer|further|left|right|nearest|closest|farther|farthest|nearest|again|rather|correction|anyway|today|tonight|normally|gently|quietly),)[a-z][a-z'-]{1,20}, (?:the , |a (?:little|quick|small|light) |would you |could you |please | |can you )",
+            RegexOptions.CultureInvariant,TimeSpan.FromMilliseconds(20));
+        static readonly Regex ReviewConflict = new Regex("(?:^| )'s (?:[ .,!?]|$)|^no[.!] (?:a|an|the) (?:little|quick|light|small)  ",
+            RegexOptions.CultureInvariant,TimeSpan.FromMilliseconds(20));
+
         Result Reconcile(Result shown, Utterance u, string text, TurnContext frame,
             long tick, string offered, string subject)
         {
             if (glossary==null || text.Length>160 || shown.Reason=="missing_selection" ||
                 shown.Reason=="timeout" || shown.Reason=="quoted_turn" || shown.Reason=="invalid" ||
                 shown.Reason=="listener_unknown" || shown.Reason=="stale") return shown;
+            var amended=RevisionUpdate(shown,u,text,frame,tick,offered,subject);
+            if (amended!=null) return amended;
+            var account = SpeechAccount(shown,u,text,frame,tick,offered,subject);
+            if (account != null) return account;
             var attribution=WhoActs(shown,u,text,frame,tick,subject);
             if (attribution!=null) return attribution;
+            if (shown.Route=="preview" && u.Actions.Count==1 && u.Names.Count==1 &&
+                u.Actions[0].Alias.Contains(" it ") && AmbiguousPhrase(u.Actions[0].Alias))
+                return Hold("ambiguous_predicate");
+            if (shown.Reason=="no_target" && offered!="" && subject!="" && u.Actions.Count==0 && u.Names.Count==0)
+            {
+                var matched=Pred13Request(u,text,frame,tick,offered,subject);
+                if (matched!=null) return matched;
+            }
             if (shown.Route=="preview" && offered=="" && u.Actions.Count<=1 &&
                     u.Line.IndexOf(',')<0 && u.Line.IndexOf('.')<0)
                 return shown;

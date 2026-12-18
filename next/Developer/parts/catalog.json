@@ -1,0 +1,1336 @@
+{
+  "worlds": [
+    {
+      "id": "cabinet_alone",
+      "actor": "porter",
+      "addresses": [
+        "Gale",
+        "小谷"
+      ],
+      "verbs": {
+        "photograph": [
+          "photograph",
+          "拍照"
+        ],
+        "fasten": [
+          "lock",
+          "上锁"
+        ],
+        "examine": [
+          "examine",
+          "查看"
+        ]
+      },
+      "items": [
+        {
+          "id": "case",
+          "generation": 37,
+          "label": "amber cabinet",
+          "names": [
+            "amber cabinet",
+            "琥珀柜"
+          ],
+          "verbs": [
+            "photograph",
+            "fasten",
+            "examine"
+          ],
+          "horizontal": 0,
+          "distance": 4,
+          "player_distance": 3,
+          "alignment": 0.75
+        }
+      ],
+      "public_nouns": [
+        "amber cabinet",
+        "琥珀柜"
+      ]
+    },
+    {
+      "id": "cabinet_present",
+      "actor": "porter",
+      "addresses": [
+        "Gale",
+        "小谷"
+      ],
+      "verbs": {
+        "photograph": [
+          "photograph",
+          "拍照"
+        ],
+        "fasten": [
+          "lock",
+          "上锁"
+        ],
+        "examine": [
+          "examine",
+          "查看"
+        ]
+      },
+      "items": [
+        {
+          "id": "case",
+          "generation": 37,
+          "label": "amber cabinet",
+          "names": [
+            "amber cabinet",
+            "琥珀柜"
+          ],
+          "verbs": [
+            "photograph",
+            "fasten",
+            "examine"
+          ],
+          "horizontal": 0,
+          "distance": 4,
+          "player_distance": 3,
+          "alignment": 0.75
+        },
+        {
+          "id": "guide",
+          "generation": 37,
+          "label": "amber cabinet's owner",
+          "names": [
+            "amber cabinet's owner",
+            "琥珀柜的主人"
+          ],
+          "verbs": [
+            "photograph"
+          ],
+          "horizontal": -1,
+          "distance": 4,
+          "player_distance": 3,
+          "alignment": 0.75
+        },
+        {
+          "id": "bolt",
+          "generation": 37,
+          "label": "amber cabinet's latch",
+          "names": [
+            "amber cabinet's latch",
+            "琥珀柜的门闩"
+          ],
+          "verbs": [
+            "fasten"
+          ],
+          "horizontal": 1,
+          "distance": 4,
+          "player_distance": 3,
+          "alignment": 0.75
+        }
+      ],
+      "public_nouns": [
+        "amber cabinet",
+        "琥珀柜",
+        "amber cabinet's owner",
+        "琥珀柜的主人",
+        "amber cabinet's latch",
+        "琥珀柜的门闩"
+      ]
+    },
+    {
+      "id": "cabinet_hidden",
+      "actor": "porter",
+      "addresses": [
+        "Gale",
+        "小谷"
+      ],
+      "verbs": {
+        "photograph": [
+          "photograph",
+          "拍照"
+        ],
+        "fasten": [
+          "lock",
+          "上锁"
+        ],
+        "examine": [
+          "examine",
+          "查看"
+        ]
+      },
+      "items": [
+        {
+          "id": "case",
+          "generation": 37,
+          "label": "amber cabinet",
+          "names": [
+            "amber cabinet",
+            "琥珀柜"
+          ],
+          "verbs": [
+            "photograph",
+            "fasten",
+            "examine"
+          ],
+          "horizontal": 0,
+          "distance": 4,
+          "player_distance": 3,
+          "alignment": 0.75
+        }
+      ],
+      "public_nouns": [
+        "amber cabinet",
+        "琥珀柜",
+        "amber cabinet's owner",
+        "琥珀柜的主人",
+        "amber cabinet's latch",
+        "琥珀柜的门闩"
+      ]
+    },
+    {
+      "id": "cabinet_removed",
+      "actor": "porter",
+      "addresses": [
+        "Gale",
+        "小谷"
+      ],
+      "verbs": {
+        "photograph": [
+          "photograph",
+          "拍照"
+        ],
+        "fasten": [
+          "lock",
+          "上锁"
+        ],
+        "examine": [
+          "examine",
+          "查看"
+        ]
+      },
+      "items": [
+        {
+          "id": "guide",
+          "generation": 37,
+          "label": "amber cabinet's owner",
+          "names": [
+            "amber cabinet's owner",
+            "琥珀柜的主人"
+          ],
+          "verbs": [
+            "photograph"
+          ],
+          "horizontal": -1,
+          "distance": 4,
+          "player_distance": 3,
+          "alignment": 0.75
+        }
+      ],
+      "public_nouns": [
+        "amber cabinet",
+        "琥珀柜",
+        "amber cabinet's owner",
+        "琥珀柜的主人",
+        "amber cabinet's latch",
+        "琥珀柜的门闩"
+      ]
+    },
+    {
+      "id": "cabinet_reordered",
+      "actor": "porter",
+      "addresses": [
+        "Gale",
+        "小谷"
+      ],
+      "verbs": {
+        "photograph": [
+          "photograph",
+          "拍照"
+        ],
+        "fasten": [
+          "lock",
+          "上锁"
+        ],
+        "examine": [
+          "examine",
+          "查看"
+        ]
+      },
+      "items": [
+        {
+          "id": "bolt",
+          "generation": 37,
+          "label": "amber cabinet's latch",
+          "names": [
+            "amber cabinet's latch",
+            "琥珀柜的门闩"
+          ],
+          "verbs": [
+            "fasten"
+          ],
+          "horizontal": 1,
+          "distance": 4,
+          "player_distance": 3,
+          "alignment": 0.75
+        },
+        {
+          "id": "guide",
+          "generation": 37,
+          "label": "amber cabinet's owner",
+          "names": [
+            "amber cabinet's owner",
+            "琥珀柜的主人"
+          ],
+          "verbs": [
+            "photograph"
+          ],
+          "horizontal": -1,
+          "distance": 4,
+          "player_distance": 3,
+          "alignment": 0.75
+        },
+        {
+          "id": "case",
+          "generation": 37,
+          "label": "amber cabinet",
+          "names": [
+            "amber cabinet",
+            "琥珀柜"
+          ],
+          "verbs": [
+            "photograph",
+            "fasten",
+            "examine"
+          ],
+          "horizontal": 0,
+          "distance": 4,
+          "player_distance": 3,
+          "alignment": 0.75
+        }
+      ],
+      "public_nouns": [
+        "amber cabinet",
+        "琥珀柜",
+        "amber cabinet's owner",
+        "琥珀柜的主人",
+        "amber cabinet's latch",
+        "琥珀柜的门闩"
+      ]
+    },
+    {
+      "id": "cabinet_disabled",
+      "actor": "porter",
+      "addresses": [
+        "Gale",
+        "小谷"
+      ],
+      "verbs": {
+        "photograph": [
+          "photograph",
+          "拍照"
+        ],
+        "fasten": [
+          "lock",
+          "上锁"
+        ],
+        "examine": [
+          "examine",
+          "查看"
+        ]
+      },
+      "items": [
+        {
+          "id": "case",
+          "generation": 37,
+          "label": "amber cabinet",
+          "names": [
+            "amber cabinet",
+            "琥珀柜"
+          ],
+          "verbs": [
+            "photograph",
+            "fasten",
+            "examine"
+          ],
+          "horizontal": 0,
+          "distance": 4,
+          "player_distance": 3,
+          "alignment": 0.75
+        },
+        {
+          "id": "guide",
+          "generation": 37,
+          "label": "amber cabinet's owner",
+          "names": [
+            "amber cabinet's owner",
+            "琥珀柜的主人"
+          ],
+          "verbs": [
+            "examine"
+          ],
+          "horizontal": -1,
+          "distance": 4,
+          "player_distance": 3,
+          "alignment": 0.75
+        },
+        {
+          "id": "bolt",
+          "generation": 37,
+          "label": "amber cabinet's latch",
+          "names": [
+            "amber cabinet's latch",
+            "琥珀柜的门闩"
+          ],
+          "verbs": [
+            "examine"
+          ],
+          "horizontal": 1,
+          "distance": 4,
+          "player_distance": 3,
+          "alignment": 0.75
+        }
+      ],
+      "public_nouns": [
+        "amber cabinet",
+        "琥珀柜",
+        "amber cabinet's owner",
+        "琥珀柜的主人",
+        "amber cabinet's latch",
+        "琥珀柜的门闩"
+      ]
+    }
+  ],
+  "cases": [
+    [
+      "cabinet_alone",
+      "en",
+      "Photograph the amber cabinet's owner.",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "zh",
+      "给琥珀柜的主人拍照。",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "en",
+      "Lock the amber cabinet's owner.",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "zh",
+      "给琥珀柜的主人上锁。",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "en",
+      "Photograph the amber cabinet.",
+      "",
+      "",
+      "preview",
+      "photograph",
+      "case"
+    ],
+    [
+      "cabinet_alone",
+      "zh",
+      "给琥珀柜拍照。",
+      "",
+      "",
+      "preview",
+      "photograph",
+      "case"
+    ],
+    [
+      "cabinet_present",
+      "en",
+      "Photograph the amber cabinet's owner.",
+      "",
+      "",
+      "preview",
+      "photograph",
+      "guide"
+    ],
+    [
+      "cabinet_present",
+      "zh",
+      "给琥珀柜的主人拍照。",
+      "",
+      "",
+      "preview",
+      "photograph",
+      "guide"
+    ],
+    [
+      "cabinet_present",
+      "en",
+      "Lock the amber cabinet's latch.",
+      "",
+      "",
+      "preview",
+      "fasten",
+      "bolt"
+    ],
+    [
+      "cabinet_present",
+      "zh",
+      "给琥珀柜的门闩上锁。",
+      "",
+      "",
+      "preview",
+      "fasten",
+      "bolt"
+    ],
+    [
+      "cabinet_present",
+      "en",
+      "Lock the amber cabinet's owner.",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_present",
+      "zh",
+      "给琥珀柜的主人上锁。",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_present",
+      "en",
+      "Photograph the amber cabinet.",
+      "",
+      "",
+      "preview",
+      "photograph",
+      "case"
+    ],
+    [
+      "cabinet_present",
+      "zh",
+      "给琥珀柜拍照。",
+      "",
+      "",
+      "preview",
+      "photograph",
+      "case"
+    ],
+    [
+      "cabinet_hidden",
+      "en",
+      "Photograph the amber cabinet's owner.",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_hidden",
+      "zh",
+      "给琥珀柜的主人拍照。",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_hidden",
+      "en",
+      "Lock the amber cabinet's latch.",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_hidden",
+      "zh",
+      "给琥珀柜的门闩上锁。",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_hidden",
+      "en",
+      "Lock the amber cabinet's owner.",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_hidden",
+      "zh",
+      "给琥珀柜的主人上锁。",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_hidden",
+      "en",
+      "Photograph the amber cabinet.",
+      "",
+      "",
+      "preview",
+      "photograph",
+      "case"
+    ],
+    [
+      "cabinet_hidden",
+      "zh",
+      "给琥珀柜拍照。",
+      "",
+      "",
+      "preview",
+      "photograph",
+      "case"
+    ],
+    [
+      "cabinet_removed",
+      "en",
+      "Photograph the amber cabinet's owner.",
+      "",
+      "",
+      "preview",
+      "photograph",
+      "guide"
+    ],
+    [
+      "cabinet_removed",
+      "zh",
+      "给琥珀柜的主人拍照。",
+      "",
+      "",
+      "preview",
+      "photograph",
+      "guide"
+    ],
+    [
+      "cabinet_removed",
+      "en",
+      "Lock the amber cabinet's latch.",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_removed",
+      "zh",
+      "给琥珀柜的门闩上锁。",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_removed",
+      "en",
+      "Lock the amber cabinet's owner.",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_removed",
+      "zh",
+      "给琥珀柜的主人上锁。",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_removed",
+      "en",
+      "Photograph the amber cabinet.",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_removed",
+      "zh",
+      "给琥珀柜拍照。",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_reordered",
+      "en",
+      "Photograph the amber cabinet's owner.",
+      "",
+      "",
+      "preview",
+      "photograph",
+      "guide"
+    ],
+    [
+      "cabinet_reordered",
+      "zh",
+      "给琥珀柜的主人拍照。",
+      "",
+      "",
+      "preview",
+      "photograph",
+      "guide"
+    ],
+    [
+      "cabinet_reordered",
+      "en",
+      "Lock the amber cabinet's latch.",
+      "",
+      "",
+      "preview",
+      "fasten",
+      "bolt"
+    ],
+    [
+      "cabinet_reordered",
+      "zh",
+      "给琥珀柜的门闩上锁。",
+      "",
+      "",
+      "preview",
+      "fasten",
+      "bolt"
+    ],
+    [
+      "cabinet_reordered",
+      "en",
+      "Lock the amber cabinet's owner.",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_reordered",
+      "zh",
+      "给琥珀柜的主人上锁。",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_reordered",
+      "en",
+      "Photograph the amber cabinet.",
+      "",
+      "",
+      "preview",
+      "photograph",
+      "case"
+    ],
+    [
+      "cabinet_reordered",
+      "zh",
+      "给琥珀柜拍照。",
+      "",
+      "",
+      "preview",
+      "photograph",
+      "case"
+    ],
+    [
+      "cabinet_disabled",
+      "en",
+      "Photograph the amber cabinet's owner.",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_disabled",
+      "zh",
+      "给琥珀柜的主人拍照。",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_disabled",
+      "en",
+      "Lock the amber cabinet's latch.",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_disabled",
+      "zh",
+      "给琥珀柜的门闩上锁。",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_disabled",
+      "en",
+      "Lock the amber cabinet's owner.",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_disabled",
+      "zh",
+      "给琥珀柜的主人上锁。",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_disabled",
+      "en",
+      "Photograph the amber cabinet.",
+      "",
+      "",
+      "preview",
+      "photograph",
+      "case"
+    ],
+    [
+      "cabinet_disabled",
+      "zh",
+      "给琥珀柜拍照。",
+      "",
+      "",
+      "preview",
+      "photograph",
+      "case"
+    ],
+    [
+      "cabinet_alone",
+      "en",
+      "Photograph the amber cabinet's visitor.",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "en",
+      "Photograph the amber cabinet's old owner.",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "en",
+      "Photograph the amber cabinet's maker.",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "en",
+      "Photograph the amber cabinet's previous custodian.",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "en",
+      "Photograph the amber cabinet's handler.",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "en",
+      "Photograph the amber cabinet's new manager.",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "en",
+      "Photograph the amber cabinet's seller.",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "en",
+      "Photograph the amber cabinet's previous user's friend.",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "en",
+      "Photograph the amber cabinet's owner's badge.",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "en",
+      "Photograph the amber cabinet's builder.",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "en",
+      "Photograph the amber cabinet's guard.",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "en",
+      "Photograph the amber cabinet's assistant.",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "zh",
+      "给琥珀柜的管理者拍照。",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "zh",
+      "给琥珀柜的原主人拍照。",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "zh",
+      "给琥珀柜的持有人拍照。",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "zh",
+      "给琥珀柜的保管人拍照。",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "zh",
+      "给琥珀柜的设计者拍照。",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "zh",
+      "给琥珀柜的操作者拍照。",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "zh",
+      "给琥珀柜的卖家拍照。",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "zh",
+      "给琥珀柜的制造者拍照。",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "zh",
+      "给琥珀柜的前任主人拍照。",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "zh",
+      "给琥珀柜的负责人的同伴拍照。",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "zh",
+      "给琥珀柜的使用者拍照。",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "zh",
+      "给琥珀柜的新管理员拍照。",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "en",
+      "Photograph the person who owns the amber cabinet.",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "zh",
+      "给使用琥珀柜的那个人拍照。",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "en",
+      "Photograph the woman behind the amber cabinet.",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "zh",
+      "给拿着琥珀柜的那个人拍照。",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "en",
+      "Photograph the player holding the amber cabinet.",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "zh",
+      "给举着琥珀柜的那个人拍照。",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "en",
+      "Photograph the man beside the amber cabinet.",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "zh",
+      "给管理琥珀柜的那个人拍照。",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "en",
+      "Photograph the person using the amber cabinet.",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "zh",
+      "给负责琥珀柜的那个人拍照。",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "en",
+      "Photograph the kid next to the amber cabinet.",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "zh",
+      "给抱着琥珀柜的那个人拍照。",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "en",
+      "Photograph the owner of the amber cabinet.",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "en",
+      "Photograph the previous owner of the amber cabinet.",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "en",
+      "Photograph the operator of the amber cabinet.",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "en",
+      "Photograph the creator of the amber cabinet.",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "en",
+      "Photograph the user of the amber cabinet.",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "en",
+      "Photograph the person in charge of the amber cabinet.",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "zh",
+      "给琥珀柜的委托人拍照。",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "zh",
+      "给琥珀柜的看管者拍照。",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "zh",
+      "给琥珀柜的收养人拍照。",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "zh",
+      "给琥珀柜的照管者拍照。",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "zh",
+      "给琥珀柜的经办人拍照。",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ],
+    [
+      "cabinet_alone",
+      "zh",
+      "给琥珀柜的保管者拍照。",
+      "",
+      "",
+      "hold",
+      "",
+      ""
+    ]
+  ]
+}

@@ -1,14 +1,24 @@
 # 更新记录
 
+## 1.0 Developer Preview 13 · 2026-12-18 · Source preview
+
+[Try the parts tutorial](next/Developer/parts/README.md) to distinguish a cabinet from its handle. Replay 1,592 dialogue checks or [test an optional reference hint](next/advice/README.md) without giving the reviewer any write authority. With 128 perceived objects, P95 was 0.2942 ms on .NET, 3.1090 ms on Godot and 0.3169 ms on Unity Mono.
+
+On [eight unseen scenes](next/TESTING.md) Preview 13 matched 680/704 decisions against Preview 12's 679 on the same inputs. All 112 withdrawals were recognized. Two past events became unwanted proposals. Blind approval would have committed both. The stable release remains on hold.
+
+[部件教程](next/Developer/parts/README.zh-CN.md)展示如何区分柜子和柜子拉手。可以重放 1,592 条对话检查，或[给指代菜单加一条可选提示](next/advice/README.zh-CN.md)。复核模型不能执行动作。候选增至 128 件时，.NET、Godot、Unity Mono 的 P95 分别为 0.2942、3.1090、0.3169 毫秒。
+
+在[八个新场景](next/TESTING.zh-CN.md)中，预览 13 答对 680/704，预览 12 同题答对 679 条。全部 112 次撤销均被识别。两句回忆被误当成指令，宿主若一律批准就会误执行两次。暂不发布稳定版。
+
 ## 1.0 Developer Preview 12 · 2026-12-18 · Source preview
 
 [Run the 731 dialogue checks](next/intent/README.md) or [inspect a five-file model swap](next/Developer/checks/GATE.md). The reader separates speakers and objects, handles split verbs and rechecks a revised selection. A binary control task can fit an active choice against a fallback. Lantern Lane distinguishes displayed gestures from poses calculated without a window.
 
-On [eight new scenes](next/TESTING.md) Preview 12 matched 669/704 decisions and caught 111/112 withdrawals. Preview 11 matched 670/704 on the same inputs. Both made six wrong proposals. All six opening P95s for Preview 12 were below 1 ms. Keep player confirmation. This build did not meet the stable release criteria.
+On [eight new scenes](next/history/preview12.md) Preview 12 matched 669/704 decisions and caught 111/112 withdrawals. Preview 11 matched 670/704 on the same inputs. Both made six wrong proposals. All six opening P95s for Preview 12 were below 1 ms. Keep player confirmation. This build did not meet the stable release criteria.
 
 [运行 731 条对话检查](next/intent/README.zh-CN.md)或[查看五份编码器的切换记录](next/Developer/checks/GATE.zh-CN.md)。本轮区分说话者和受话者，识别分开的动词，复查改口后的选择。动作任务可以只设一个可执行选项和一个回退选项。《灯下拾遗》区分真正画出来的动作和无画面模拟。
 
-在[八个新场景](next/TESTING.zh-CN.md)中，预览 12 命中 669/704，识别 111/112 次撤销。预览 11 在同一批题上命中 670/704。两版都有 6 次错误提议。新版六组首句 P95 均低于 1 毫秒，仍未通过正式版验收，请保留玩家确认。
+在[八个新场景](next/history/preview12.zh-CN.md)中，预览 12 命中 669/704，识别 111/112 次撤销。预览 11 在同一批题上命中 670/704。两版都有 6 次错误提议。新版六组首句 P95 均低于 1 毫秒，仍未通过正式版验收，请保留玩家确认。
 
 ## 1.0 Developer Preview 11 · 2026-12-18 · Source preview
 

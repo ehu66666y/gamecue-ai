@@ -1,0 +1,99 @@
+{
+  "examples": [
+    {
+      "deviation": "0",
+      "direction": "0",
+      "observed": "2,0,0,3",
+      "observed_mask": "3",
+      "predicted": "1,0,0,1",
+      "reason": "matched",
+      "response": "wait",
+      "scene": "ordinary_sweep",
+      "source_mask": "3"
+    },
+    {
+      "deviation": "1000",
+      "direction": "2",
+      "observed": "1,0,1,0",
+      "observed_mask": "3",
+      "predicted": "1,0,0,1",
+      "reason": "changed",
+      "response": "look",
+      "scene": "east_flash",
+      "source_mask": "3"
+    },
+    {
+      "deviation": "2000",
+      "direction": "2",
+      "observed": "1,0,0,-1",
+      "observed_mask": "3",
+      "predicted": "1,0,0,1",
+      "reason": "changed",
+      "response": "look",
+      "scene": "east_reversal",
+      "source_mask": "3"
+    },
+    {
+      "deviation": "1000",
+      "direction": "0",
+      "observed": "0,1,1,0",
+      "observed_mask": "3",
+      "predicted": "1,0,0,1",
+      "reason": "ambiguous",
+      "response": "ask",
+      "scene": "both_flash",
+      "source_mask": "3"
+    },
+    {
+      "deviation": "0",
+      "direction": "0",
+      "observed": "0,1",
+      "observed_mask": "2",
+      "predicted": "1,0,0,1",
+      "reason": "partial",
+      "response": "ask",
+      "scene": "north_occluded",
+      "source_mask": "3"
+    },
+    {
+      "deviation": "1000",
+      "direction": "2",
+      "observed": "1,0,-1,0",
+      "observed_mask": "6",
+      "predicted": "1,0,0,1",
+      "reason": "changed",
+      "response": "look",
+      "scene": "east_and_south",
+      "source_mask": "3"
+    },
+    {
+      "deviation": "-1",
+      "direction": "0",
+      "observed": "-1,0",
+      "observed_mask": "8",
+      "predicted": "1,0,0,1",
+      "reason": "unseen",
+      "response": "ask",
+      "scene": "facing_west",
+      "source_mask": "3"
+    },
+    {
+      "deviation": "-1",
+      "direction": "0",
+      "observed": "-",
+      "observed_mask": "0",
+      "predicted": "1,0,0,1",
+      "reason": "lost",
+      "response": "ask",
+      "scene": "sensor_lost",
+      "source_mask": "3"
+    }
+  ],
+  "hosts": {
+    "dotnet": "c43970124f96edeae33f20568945af742b674a90a80edf0832da695476dc0dfc",
+    "godot": "c43970124f96edeae33f20568945af742b674a90a80edf0832da695476dc0dfc"
+  },
+  "mask_pairs": 240,
+  "script_sha256": "7c7a8900d235463a22384625398e5e44e2ad0813058500f3c88b53d3da80eba4",
+  "steps": 1548
+}

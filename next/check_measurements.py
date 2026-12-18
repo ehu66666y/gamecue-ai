@@ -12,6 +12,7 @@ HERE = Path(__file__).resolve().parent
 TRIALS = (
     (11, "cb714f74292ae4236e77c81145ff8da1b6a79292c974c793710ebdcc722e87d9", 3136, 112),
     (12, "ac885a0fd0f3d4b5605f7d88aed147d5a3e8bd51ea789676e1a38fff0a4ac1b6", 3360, 116),
+    (13, "c46ec642cd6aea5df578a46f65b8891949c305ef39cfb2e1385deaee38523edd", 3584, 116),
 )
 HOSTS = ("dotnet", "godot", "unity")
 NAMES = (".NET", "Godot", "Unity Mono")
@@ -147,7 +148,85 @@ def guardrails(data, version, unique_targets, expected_checks):
                and managed["shared_cast"]["stale_receipts_rejected"], "managed receipts")
         expect(receipt["adapters"] == dict(python=118, godot=54, synthetic=True, inference=False),
                "adapter coverage changed")
+    if version >= 13:
+        components(data, receipt["kit"])
+        if version == 13:
+            density(load(data, "density"), "3a347ddf55ebf8f95329a0f6ea4242d7fbc498a902e1090444ccbebf37131b3f",
+                    "a2fb722cc10d877a87f4db53691f5f83e904c5d801000e698a8c011c9fc2a2e7")
+            past = comparison["jobs"]["port"]["results"]
+            def count(key):
+                return sum(row.get(key, 0) for row in past.values())
+            expect(count("scored") == 27741 and count("exact") == 27529 and
+                   count("hold") == 22854 and count("withdrawn") == count("withdrawals") == 9102 and
+                   count("positive") == 13960 and count("matched") == 13773 and
+                   not any(count(k) for k in ("unsolicited", "wrongPair", "violated")), "panel totals")
+            expect(sum(row["retained"] for row in replay) == 17920 and
+                   sum(row["missedRetained"] for row in replay) == 500, "wrong target retention count")
+            expect(sum(past[key]["exact"] for key in ("3E", "3F")) == 703, "old transfer replay")
+            expect(comparison["inputs"] == 50595 and comparison["scenes"] == 615 and
+                   len(comparison["jobs"]["omission"]["results"]) == 32, "incomplete comparison")
     return gone
+
+
+def density(report, kit, script_pin):
+    expect(report["format"] == "gamecue.density.v1" and report["kit"] == kit
+           and report["script"] == script_pin, "unrecognized density run")
+    expect(report["cases"] == 94 and report["frames"] == 48 and report["perSchedule"] == 752
+           and tuple(report["modes"]) == SCHEDULES and set(report["hosts"]) == set(HOSTS),
+           "incomplete scene-size panel")
+    expect(len({record["decisionDigest"] for record in report["hosts"].values()}) == 1,
+           "denser scenes changed cross-host parity")
+    summaries = {}
+    for host, record in report["hosts"].items():
+        freq = record["frequency"]
+        expect(type(freq) == int and freq > 0 and set(record["levels"]) == {"4", "16", "64", "128"},
+               "wrong timer or scene sizes")
+        summaries[host] = []
+        for size in (4, 16, 64, 128):
+            level = record["levels"][str(size)]
+            ticks = level["ticks"]
+            expect(len(ticks) == 188 and all(type(t) == int and t >= 0 for t in ticks),
+                   "missing passive measurements")
+            ordered = sorted(ticks)
+            times = {"firstUs": round(1e6 * ticks[0] / freq, 4)}
+            for q in (50, 95, 99, 100):
+                times[f"p{q}Us"] = round(1e6 * ordered[math.ceil(188 * q / 100) - 1] / freq, 4)
+            expect(times == level["times"], "wrong passive percentiles")
+            summaries[host].append(times["p95Us"])
+            expect(level["pairs"] == 40 and level["withheld"] == 148, "component decision drift")
+        expect(record["matched"] == 752 and all(record["checks"].values()) and
+               all(record[k] == [] for k in ("different", "failedChecks", "failures",
+                                              "unsafeProposals", "orderChanges")), host)
+        for mode in SCHEDULES:
+            allowed = 160 if mode in ("all", "lost_ack") else 0
+            expect(record["schedules"][mode] == dict(duplicates=0, gateErrors=0, unintended=0,
+                                                     withoutAuthority=0, writes=allowed), mode)
+    expect(report["passed"] is True, "density checks failed")
+    print("4 / 16 / 64 / 128 visible objects. Local P95 in microseconds", summaries)
+
+
+def components(data, kit):
+    sheet = load(data, "parts")
+    expect(sheet["format"] == "gamecue.components.v1" and sheet["kit"] == kit and
+           sheet["passed"] is True and sheet["cases"] == 94 and sheet["checksPerSchedule"] == 188,
+           "wrong component test")
+    expect(sheet["source"] == "afb3a6d4b586fd1b0cfb10bd91ba8c025060042ebb0922fed378e7cf80385b8c" and
+           sheet["tool"] == "9ab1f65a87323663ebbff79659510a9c2cb476ffede1e885d43f55c27085da33", "different part names or test program")
+    schedules = ["passive", "all", "after", "late_deny", "replace", "lost_ack"]
+    expect(set(sheet["hosts"]) == set(HOSTS) and sheet["schedules"] == schedules, "missing replay")
+    expected = dict(held=74, matched=94, n=94, previewed=20, stopped=0)
+    for host, record in sheet["hosts"].items():
+        expect(record["matched"] == 188 and record["counts"] == dict(command=expected, reversed=expected)
+               and record["decisionDigest"] == sheet["hosts"]["dotnet"]["decisionDigest"]
+               and all(record[k] == [] for k in ("different", "failedChecks", "failures",
+                                                 "orderChanges", "unsafeProposals"))
+               and record["checks"] == dict.fromkeys(("allPairs", "noUnwantedProposal", "orderInvariant",
+                                                      "hostParity", "hostGates"), True), host)
+        for mode in schedules:
+            allowed = 40 if mode in ("all", "lost_ack") else 0
+            expect(record["schedules"][mode] == dict(duplicates=0, gateErrors=0, unintended=0,
+                                                     withoutAuthority=0, writes=allowed),
+                   host + " component writes on " + mode)
 
 
 def chart(rows, zh):
@@ -193,9 +272,58 @@ def chart(rows, zh):
     return ("\n".join(body + ["</g></svg>"]) + "\n").encode()
 
 
+def density_chart(series, zh):
+    """P95 response time only. The input set is fixed across all columns."""
+    text = ("物体越多，选对目标要花多久？" if zh else "How long does a selection take as the scene fills up?")
+    subtitle = ("原句和权限相同，每个场景规模测 188 次。虚线标出 1 毫秒。" if zh else
+                "Same prompts and permissions. 188 reads at each size. Dashes mark 1 ms.")
+    words = ("横轴为可感知物体数，纵轴为本地读取 P95（毫秒）" if zh else
+             "Visible objects on the horizontal axis. Local P95 in milliseconds on the vertical axis.")
+    svg = ['<svg xmlns="http://www.w3.org/2000/svg" width="980" height="466" viewBox="0 0 980 466" role="img">',
+           f'<title>{text}</title><desc>{words}</desc>',
+           '<rect width="980" height="466" fill="#f9f8f3"/>',
+           '<g font-family="Segoe UI, Noto Sans CJK SC, sans-serif" fill="#112f38">']
+    def write(x, y, label, size=16, fill="#112f38", align="start", weight=500):
+        svg.append(f'<text x="{x}" y="{y}" font-size="{size}" fill="{fill}" '
+                   f'text-anchor="{align}" font-weight="{weight}">{label}</text>')
+    write(32, 44, text, 27, weight=680)
+    write(32, 76, subtitle, 17, "#385867")
+    palette = ("#486580", "#007263", "#ae491f")
+    for i, name in enumerate(NAMES):
+        x = (103, 265, 434)[i]
+        svg.append(f'<rect x="{x}" y="100" width="16" height="16" fill="{palette[i]}"/>')
+        write(x + 23, 114, name)
+    write(954, 114, "P95  /  ms", 16, "#385867", "end")
+    top = max(1.25, max(max(items) for items in series.values()) * 0.0012)
+    top = math.ceil(top * 4) / 4
+    axis = 377
+    height = 220
+    for j in (0, 1, 2):
+        value = top * j / 2
+        y = axis - height * j / 2
+        if abs(value - 1) < top * 0.11:
+            continue
+        svg.append(f'<path d="M85 {y}H946" stroke="#cddbd9"/>')
+        write(70, y + 5, f"{value:.2f}", 15, "#385867", "end")
+    for point, size in enumerate((4, 16, 64, 128)):
+        center = 187 + 215 * point
+        for i, host in enumerate(HOSTS):
+            x = center + 63 * (i-1)
+            v = series[host][point] / 1000
+            h = height * v / top
+            svg.append(f'<rect x="{x-20}" y="{axis-h:.1f}" width="40" height="{h:.1f}" fill="{palette[i]}"/>')
+            write(x, round(axis - h - 9), f"{v:.3f}", 15, palette[i], "middle", 620)
+        write(center, 407, f"{size}", 19, align="middle", weight=680)
+    target = axis - height / top
+    svg.append(f'<path d="M85 {target:.2f}H946" stroke="#112f38" stroke-dasharray="5 5"/>')
+    write(70, target+5, "1 ms", 15, "#112f38", "end", 680)
+    write(490, 445, words, 16, "#385867", "middle")
+    return "\n".join([*svg, "</g>", "</svg>", ""])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--write", action="store_true", help="rebuild the two timing charts")
+    parser.add_argument("--write", action="store_true", help="rebuild the current timing charts")
     args = parser.parse_args()
     for version, pin, targets, checks in TRIALS:
         data = HERE / f"proof{version}"
@@ -214,6 +342,16 @@ def main():
                 path.write_bytes(image)
             else:
                 expect(path.read_bytes() == image, "outdated startup chart " + path.name)
+            if version >= 13:
+                levels = load(data, "density")["hosts"]
+                series = {h: [levels[h]["levels"][n]["times"]["p95Us"] for n in ("4", "16", "64", "128")]
+                          for h in HOSTS}
+                chart_path = path.with_name(path.name.replace("startup-", "density-"))
+                plot = density_chart(series, lang == "zh").encode("utf-8")
+                if args.write and version == TRIALS[-1][0]:
+                    chart_path.write_bytes(plot)
+                else:
+                    expect(chart_path.read_bytes() == plot, "outdated density chart " + chart_path.name)
 
 
 if __name__ == "__main__":

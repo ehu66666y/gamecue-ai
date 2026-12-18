@@ -13,8 +13,9 @@ RECORDS = {
     "transfer/3ab": "33e04e5f34540153c053b974421576ab60322af4aa7717faa71cee973c3aed9c",
     "transfer/3cd": "3e435e27dc305610bd9220c289fa8ebaad340c79cbc56145b0deb4c863da28be",
     "transfer/3ef": "82913afaae407ff7621d3b4e50a1536ee2c766e34426db66adb2906192e92bd9",
+    "transfer/3gh": "aef369e975f7f47dac403bca0ba66acec6917d394109d8940c7a1ea34c3a731a",
 }
-DATA = HERE / "transfer/3ef"
+DATA = HERE / "transfer/3gh"
 HOSTS = ("dotnet", "godot", "unity")
 FIRST, TOTAL = 256, 352
 
@@ -222,8 +223,8 @@ def replay(args, protocol):
     sys.path.insert(0, str(HERE / "Developer"))
     import trials
     hosts = ["dotnet"] + (["godot"] if args.engine else []) + (["unity"] if args.editor else [])
-    check(digest(args.kit / "SHA256SUMS.txt") == "ece32cab43562e28057207aa220fe1f7779c4e9dcfaf4f7f259bc511647e0445",
-          "use the pinned Preview 12 kit")
+    check(digest(args.kit / "SHA256SUMS.txt") == "3a347ddf55ebf8f95329a0f6ea4242d7fbc498a902e1090444ccbebf37131b3f",
+          "use the pinned Preview 13 kit")
     with trials.verified(args.kit) as (_, follow, root):
         check(list(follow.MODES) == protocol["modes"], "different schedules")
         kit = follow.load_files(root)

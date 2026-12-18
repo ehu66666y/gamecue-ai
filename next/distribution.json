@@ -1,11 +1,11 @@
 {
   "different": {
     "DevKit/LESSON.md": {
-      "measured": "ed5117649bb09fb4d1bbdb98c214a970ef4f7ef567741d36bcdb50734c80bf14",
+      "measured": "482d9db1716a8cb1d105de5d338b98bf3e1dc5800285a49aab33975ec5c00e7e",
       "published": "a805d3d8f06361c61c2f2848cb922462d10cf3147870b6ff470694834ee6e227"
     },
     "DevKit/LESSON.zh-CN.md": {
-      "measured": "3f787dfcfb0e3488025bce077113841d36a7c8c2dba12ebec2d7040a47fc991c",
+      "measured": "7850d3767fe39380976c5dba1546a40cc6e38a0b7f73075387b47ff265b53719",
       "published": "a475f20575da9ecd19d7bac7c504601f5db39fa30e73865b13ccafd869c457c3"
     },
     "DevKit/perturb/README.md": {
@@ -41,8 +41,8 @@
       "published": "f86781d9fac8a47be2abaecf67bdae748d4e6eded487fda526feacc1c0949392"
     },
     "field.py": {
-      "measured": "8d29f8db04a65dc664867cabaab54f0392a6f9a77c3b37f9eaec5f1a997f1b4f",
-      "published": "6d6cdef0be3a732bf8c8bc6d523b181fe3f0cbfa121845311350f85f81ec8672"
+      "measured": "dd6268d33fae4c6a25a08d8ebe4bc31e275398614a9cb702be185ffc6bc7dfa5",
+      "published": "c0340cea106dddde64c2fda17cd8d8ac5067c2ec026eb41b256610b4b5396d45"
     },
     "habits/retention/README.md": {
       "measured": "cbfc33b5dfbdc68001215057c1f644f786b68d9dd4d106cd481a62a6aaa3d644",
@@ -54,9 +54,9 @@
     }
   },
   "format": "gamecue-doc-update-v1",
-  "measuredDeveloper": "552588b835f9d02fd8511d88a916c25ee95fe2d263d68c791b82be5fd86b2b88",
-  "measuredKit": "d163acab1166b80a3c89329df6d880d36b82ae9dd62f25cee8a0e09e2a31d6fd",
-  "publicDeveloper": "05bfc5fcbe1ce4634f2860d3b652b1ad13b5816cc13cedae92b8db4dd6662a11",
-  "publicKit": "ece32cab43562e28057207aa220fe1f7779c4e9dcfaf4f7f259bc511647e0445",
+  "measuredDeveloper": "0576e4dec1de2024c29bbd605627c9e9ee555a1c149df90912066e74e00ceac8",
+  "measuredKit": "70375335b7fe53811e97b982cad46da91b26abb36aab9f7cb1b9983dace9b5db",
+  "publicDeveloper": "f1220e696e0eb7e25c672a4fd2515a752b952fb42d2161992acee16f885f7043",
+  "publicKit": "3a347ddf55ebf8f95329a0f6ea4242d7fbc498a902e1090444ccbebf37131b3f",
   "unchangedRuntime": 140
 }

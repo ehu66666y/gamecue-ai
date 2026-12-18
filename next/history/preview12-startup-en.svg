@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="438" viewBox="0 0 980 438" role="img" aria-labelledby="title desc">
+<title id="title">Move first-use work into loading</title>
+<desc id="desc">32 fixed inputs  /  4 launches per arm  /  median of per-run P95 values</desc>
+<rect width="980" height="438" fill="#f8faf8"/>
+<g font-family="system-ui, Segoe UI, Microsoft YaHei, sans-serif">
+<text x="32" y="49" font-size="29" font-weight="680" fill="#162e36" text-anchor="start">Move first-use work into loading</text>
+<text x="32" y="81" font-size="17" font-weight="400" fill="#476069" text-anchor="start">32 fixed inputs  /  4 launches per arm  /  median of per-run P95 values</text>
+<text x="32" y="122" font-size="16" font-weight="600" fill="#476069" text-anchor="start">Host</text>
+<text x="202" y="122" font-size="16" font-weight="650" fill="#b76532" text-anchor="start">Cold</text>
+<text x="317" y="122" font-size="16" font-weight="650" fill="#007464" text-anchor="start">Warmed</text>
+<text x="493" y="122" font-size="16" font-weight="600" fill="#476069" text-anchor="start">Read time (ms)</text>
+<text x="944" y="122" font-size="16" font-weight="600" fill="#162e36" text-anchor="end">Warm-up (ms)</text>
+<path d="M32 138H948" stroke="#d3ded9"/>
+<path d="M32 216H948" stroke="#d3ded9"/>
+<path d="M32 294H948" stroke="#d3ded9"/>
+<path d="M32 372H948" stroke="#d3ded9"/>
+<path d="M202 144V370" stroke="#d3ded9" stroke-dasharray="3 5"/>
+<text x="202" y="393" font-size="14" font-weight="400" fill="#476069" text-anchor="middle">0</text>
+<path d="M324 144V370" stroke="#d3ded9" stroke-dasharray="3 5"/>
+<text x="324" y="393" font-size="14" font-weight="400" fill="#476069" text-anchor="middle">1</text>
+<path d="M446 144V370" stroke="#d3ded9" stroke-dasharray="3 5"/>
+<text x="446" y="393" font-size="14" font-weight="400" fill="#476069" text-anchor="middle">2</text>
+<path d="M568 144V370" stroke="#d3ded9" stroke-dasharray="3 5"/>
+<text x="568" y="393" font-size="14" font-weight="400" fill="#476069" text-anchor="middle">3</text>
+<path d="M690 144V370" stroke="#d3ded9" stroke-dasharray="3 5"/>
+<text x="690" y="393" font-size="14" font-weight="400" fill="#476069" text-anchor="middle">4</text>
+<text x="32" y="183" font-size="19" font-weight="620" fill="#162e36" text-anchor="start">.NET</text>
+<rect x="202" y="156" width="177.15" height="16" fill="#b76532"/>
+<text x="389" y="169" font-size="16" font-weight="580" fill="#162e36" text-anchor="start">1.452</text>
+<rect x="202" y="183" width="48.77" height="16" fill="#007464"/>
+<text x="261" y="196" font-size="16" font-weight="580" fill="#162e36" text-anchor="start">0.400</text>
+<text x="939" y="183" font-size="19" font-weight="600" fill="#162e36" text-anchor="end">11.79</text>
+<text x="32" y="261" font-size="19" font-weight="620" fill="#162e36" text-anchor="start">Godot</text>
+<rect x="202" y="234" width="78.69" height="16" fill="#b76532"/>
+<text x="291" y="247" font-size="16" font-weight="580" fill="#162e36" text-anchor="start">0.645</text>
+<rect x="202" y="261" width="58.44" height="16" fill="#007464"/>
+<text x="270" y="274" font-size="16" font-weight="580" fill="#162e36" text-anchor="start">0.479</text>
+<text x="939" y="261" font-size="19" font-weight="600" fill="#162e36" text-anchor="end">5.59</text>
+<text x="32" y="339" font-size="19" font-weight="620" fill="#162e36" text-anchor="start">Unity Mono</text>
+<rect x="202" y="312" width="502.38" height="16" fill="#b76532"/>
+<text x="714" y="325" font-size="16" font-weight="580" fill="#162e36" text-anchor="start">4.118</text>
+<rect x="202" y="339" width="70.51" height="16" fill="#007464"/>
+<text x="283" y="352" font-size="16" font-weight="580" fill="#162e36" text-anchor="start">0.578</text>
+<text x="939" y="339" font-size="19" font-weight="600" fill="#162e36" text-anchor="end">69.54</text>
+<text x="32" y="423" font-size="15" font-weight="400" fill="#476069" text-anchor="start">Windows development test. Read time excludes setup, generation and game execution.</text>
+</g></svg>

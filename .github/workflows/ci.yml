@@ -53,7 +53,7 @@ jobs:
         run: python -I -B -S -X utf8 .artifacts/edge10/checks/check_adapt12.py
       - name: Recount five recorded encoder runs and verify the cached features
         run: python -I -B -S -X utf8 .artifacts/edge10/checks/gate_replay.py
-      - name: Check 731 local intent fixtures and 16 execution schedules
+      - name: Check 1592 local intent fixtures and 16 execution schedules
         run: python -I -B -S -X utf8 next/test_intent.py --kit .artifacts/edge10
       - name: Require personal sight for a directional forecast hint
         run: python -I -B -S -X utf8 next/test_visibility.py --kit .artifacts/edge10
@@ -65,6 +65,14 @@ jobs:
         run: python -I -B -S -X utf8 .artifacts/edge10/legacy_check.py
       - name: Generate paired tests from a scene catalog
         run: python -I -B -S -X utf8 .artifacts/edge10/role_check.py --out .artifacts/edge10-display.json --require-coverage
+      - name: Distinguish a target from its owner and its components across six schedules
+        run: python -I -B -S -X utf8 .artifacts/edge10/parts/check.py --out .artifacts/edge10-parts.json
+      - name: Check component selection with 4, 16, 64 and 128 perceived objects
+        run: python -I -B -S -X utf8 next/test_density.py --kit .artifacts/edge10 --out .artifacts/edge10-density.json
+      - name: Check archived local review results and source identity
+        run: python -I -B -S -X utf8 next/advice/records.py
+      - name: Exercise display-only hints, consent and cancellation without a model
+        run: python -I -B -S -X utf8 next/advice/check.py --kit .artifacts/edge10
       - name: Detect unrequested previews and simulated writes in modified traces
         run: python -I -B -S -X utf8 next/test_role.py --kit .artifacts/edge10
       - name: Check bounded predictive attention on local feature vectors
