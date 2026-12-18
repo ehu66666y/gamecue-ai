@@ -156,6 +156,7 @@ namespace LSM.GameAI.Cooperation
             if (carry && subject=="" || !carry && (u.Names.Count!=1 || u.Targets.Count!=1))
                 return null;
             string form=split.Groups[1].Value+" "+split.Groups[3].Value;
+            if (AmbiguousPhrase(form)) return Hold("conflicting_action");
             string action="";
             foreach (var entry in vocabulary)
             {

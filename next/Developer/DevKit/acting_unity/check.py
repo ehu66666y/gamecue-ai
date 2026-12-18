@@ -75,6 +75,8 @@ def run(args, root):
                 raise_ms, still_ms, survivor_ms = map(int, values)
                 report["shared_cast"] = dict(actors=2, queues=1, raise_ms=raise_ms, still_ms=still_ms,
                                              survivor_raise_ms=survivor_ms, stale_receipts_rejected=True)
+            elif kind == "views":
+                report["view_policy_checks"] = int(values[0])
             elif kind == "weekly":
                 checks, calls = map(int, values)
                 report["weekly"] = dict(checks=checks, stub_requests=calls, weeks=8,
@@ -85,7 +87,7 @@ def run(args, root):
                                             days_after_restore=7, receipts=int(receipts))
             elif kind == "done":
                 report["checks"] = int(values[0])
-    if (not report.get("checks") or not report.get("weekly") or len(report["trials"]) != (6 if args.worker else 0)
+    if (not report.get("view_policy_checks") or not report.get("checks") or not report.get("weekly") or len(report["trials"]) != (6 if args.worker else 0)
             or bool(args.worker) != ("shared_cast" in report) or bool(args.worker) != ("weekly_cpu" in report)):
         raise ValueError(f"Incomplete audit\n{result[-1200:]}")
     if args.worker:

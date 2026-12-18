@@ -163,7 +163,8 @@ def _context(task, language, source):
     for option in options:
         plain(option["label"], 80)
     labels = [fallback, *(key for key in ids if key != fallback)]
-    if len(set(ids)) != len(ids) or not 3 <= len(labels) <= 9:
+    minimum = 2 if task["kind"] == "control" else 3
+    if len(set(ids)) != len(ids) or not minimum <= len(labels) <= 9:
         raise ValueError("invalid-labels")
     return labels, binding
 

@@ -131,6 +131,21 @@ namespace GameCueSamples
         }
     }
 
+    // Keep this decision independent of native camera objects so Mono can exercise both receipt paths.
+    internal static class LanternView
+    {
+        public static bool Pending(bool hostOnly, int beat, int sample, int frame, LanternDirector.Phase status) =>
+            !hostOnly && beat != 0 && sample == frame &&
+            (status == LanternDirector.Phase.Lifting || status == LanternDirector.Phase.AwaitingStill);
+
+        public static bool Accepts(int player, int drawing, CameraType kind, bool active,
+            bool texture, int display, int mask, int layer, Rect pixels, int width, int height) =>
+            player != 0 && player == drawing && kind == CameraType.Game && active &&
+            !texture && display == 0 && (mask & (1 << layer)) != 0 &&
+            pixels.width >= 1 && pixels.height >= 1 && pixels.x >= 0 && pixels.y >= 0 &&
+            pixels.xMax <= width && pixels.yMax <= height;
+    }
+
     /// <summary>Attach beside a SkinnedMeshRenderer with a dedicated additive IndexRaise shape.</summary>
     [DisallowMultipleComponent]
     [AddComponentMenu("GameCue/Lantern Lane Finger")]
@@ -154,6 +169,17 @@ namespace GameCueSamples
         [Header("Exclusive blend shape on this object")]
         [Tooltip("Author a complete index lift at 100. Keep this channel free of animation curves.")]
         [SerializeField] string shapeName = "IndexRaise";
+
+        [Header("Player visibility receipts")]
+        [Tooltip("Player's Game camera on the primary display. Leave empty for a single active MainCamera.")]
+        [SerializeField] Camera gameView = null;
+        [Tooltip("Disable automatic receipts. The host must confirm the actual player-visible lift or still frame.")]
+        [SerializeField] bool hostConfirmationOnly = false;
+
+        /// <summary>Optional automatic witness. Assign null to follow a unique, active MainCamera.</summary>
+        public Camera GameView { get => gameView; set => gameView = value; }
+        /// <summary>Only explicit host calls to ConfirmVisible and ConfirmStill may credit a beat.</summary>
+        public bool HostConfirmationOnly { get => hostConfirmationOnly; set => hostConfirmationOnly = value; }
 
         LanternSlot _slot;
         LanternDirector _actor => _slot?.Actor;
@@ -309,16 +335,51 @@ namespace GameCueSamples
             _appliedBeat = ActiveBeat;
         }
 
-        // Receipts require a real game camera. Scene View, shadow-only and culled samples earn none.
+        // Never promote an auxiliary camera when a deliberately assigned view is disabled or destroyed.
+        readonly Plane[] _viewPlanes = new Plane[6];
+        Camera[] _views = Array.Empty<Camera>();
+
+        Camera PlayerView(Camera drawing)
+        {
+            // Unity can represent an empty Inspector slot with a zero-ID wrapper. A destroyed
+            // assigned camera retains its identity and must fail the live-object check below.
+            if (!ReferenceEquals(gameView, null) && gameView.GetInstanceID() != 0) return gameView;
+            var main = Camera.main;
+            if (!main || main != drawing) return null;
+            int count = Camera.allCamerasCount;
+            if (count <= 1) return main;
+            // Camera.main alone can pick an arbitrary player in a split-screen scene.
+            if (_views.Length < count) _views = new Camera[count];
+            int active = Camera.GetAllCameras(_views);
+            bool ambiguous = false;
+            for (int i = 0; i < active; ++i)
+            {
+                var view = _views[i];
+                _views[i] = null;
+                if (view && view != main && view.isActiveAndEnabled && view.CompareTag("MainCamera"))
+                    ambiguous = true;
+            }
+            return ambiguous ? null : main;
+        }
+
+        // A render callback can also be issued for a shadow caster or an off-screen view.
         void OnWillRenderObject()
         {
+            if (!LanternView.Pending(hostConfirmationOnly, _appliedBeat, _frame, Time.frameCount, Status)) return;
             var camera = Camera.current;
-            if (!camera || camera.cameraType != CameraType.Game) return;
+            if (!camera || !_rig) return;
+            var player = PlayerView(camera);
+            if (!player || !LanternView.Accepts(player.GetInstanceID(), camera.GetInstanceID(),
+                camera.cameraType, camera.isActiveAndEnabled, camera.targetTexture || camera.activeTexture,
+                camera.targetDisplay, camera.cullingMask, _rig.gameObject.layer,
+                camera.pixelRect, Screen.width, Screen.height)) return;
+            GeometryUtility.CalculateFrustumPlanes(camera, _viewPlanes);
+            if (!GeometryUtility.TestPlanesAABB(_viewPlanes, _rig.bounds)) return;
             if (Status == LanternDirector.Phase.AwaitingStill) ConfirmStill(_appliedBeat);
             else ConfirmVisible(_appliedBeat);
         }
 
-        /// <summary>For pipelines with their own visibility callback. Pass the original line handle.</summary>
+        /// <summary>Host witness after LateUpdate. Pass the original handle only if the lift reached the player.</summary>
         public bool ConfirmVisible(int handle)
         {
             if (handle == 0 || handle != _appliedBeat || _frame != Time.frameCount || !CanAct() ||

@@ -6,9 +6,10 @@
 
 The actor sees two bells. The new preview should name the reef bell, even when the harbor bell is closer. If the actor sees three bells with the same alias, ask which one. A later “No, cancel the whole order” retires the pending preview. Only the host may commit a change.
 
-This is **Developer Preview 11**, built alongside [v0.9.5](../preview/README.md). Use a separate project to avoid duplicate assemblies and add-ons. Keep explicit confirmation enabled.
+This is **Developer Preview 12**, built alongside [v0.9.5](../preview/README.md). Use a separate project to avoid duplicate assemblies and add-ons.
 
-> In eight new scenes the preview matched **577/704** and missed three withdrawals. It did not qualify for release. Keep player confirmation enabled.
+> The reader matched **669/704 (95.03%)** on eight unseen scenes. Six proposals were wrong and one withdrawal was missed. Keep explicit confirmation enabled.
+[Check requests and withdrawn actions](intent/README.md) · [See what five encoder files reused](Developer/checks/GATE.md) · [Remember gestures in Lantern Lane](Developer/DevKit/acting/README.md)
 
 ## Try 24 conversations
 
@@ -35,8 +36,8 @@ Import `DevKit/Godot/project.godot` from the built kit in Godot 4.8. Press **F5*
 
 | [Night Mix](Developer/DevKit/mixing/README.md) | [Lantern Lane](Developer/DevKit/stage/README.md) |
 | --- | --- |
-| [![Piano remains at 60 while a restoration to 40 awaits confirmation](studio11/with-worker/studio-undo.png)](studio11/with-worker/studio-undo.png) | [![The local story model picked a small gesture while the host tracked the performance](studio11/with-worker/studio-lantern.png)](studio11/with-worker/studio-lantern.png) |
-| The rehearsal leaves device volume alone. [See a change before confirmation](studio11/with-worker/studio-mixing.png) | The actor can gesture or stay still. [See the shop without the story worker](studio11/no-worker/studio-lantern.png) |
+| [![Piano remains at 60 while a restoration to 40 awaits confirmation](studio12/with-worker/studio-undo.png)](studio12/with-worker/studio-undo.png) | [![The local story model picked a small gesture while the host tracked the performance](studio12/with-worker/studio-lantern.png)](studio12/with-worker/studio-lantern.png) |
+| The rehearsal leaves device volume alone. [See a change before confirmation](studio12/with-worker/studio-mixing.png) | The actor can gesture or stay still. [See the shop without the story worker](studio12/no-worker/studio-lantern.png) |
 
 Both images are from a Windows playtest. The source build omits external story models. Optional setup is below.
 

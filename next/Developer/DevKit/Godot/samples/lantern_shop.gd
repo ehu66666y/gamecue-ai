@@ -79,6 +79,13 @@ var _ticket: Advisor.Ticket
 var _job := 0
 var _answer: Worker.Reply
 var _awaiting := false
+var _desktop := false
+var _checking_zero := false
+var _sample_frame := -1
+var _drawn_ticket: Advisor.Ticket
+var _drawn_revision := -1
+var _drawn_weight := 0.0
+var _pose_submitted := false
 var _pressed := ""
 var _started_worker := false
 
@@ -94,7 +101,12 @@ func _ready() -> void:
 	add_child(sheet)
 	sheet.add_child(Art.new())
 	sheet.add_child(actor)
-	actor.shown.connect(_on_shown)
+	_desktop = DisplayServer.get_name() != "headless"
+	if _desktop:
+		actor.draw.connect(_on_actor_draw)
+		actor.shown.connect(_on_shown)
+		actor.visibility_changed.connect(_forget_draw)
+		RenderingServer.frame_post_draw.connect(_presented)
 	page.scene = self
 	sheet.add_child(page)
 	resized.connect(_fit)
@@ -128,12 +140,17 @@ func _on_visibility() -> void:
 
 
 func _exit_tree() -> void:
+	if RenderingServer.frame_post_draw.is_connected(_presented):
+		RenderingServer.frame_post_draw.disconnect(_presented)
 	_cut()
 	worker.close()
 	page.scene = null
 
 
 func _cancel_advice() -> void:
+	_forget_draw()
+	_checking_zero = false
+	_sample_frame = -1
 	worker.cancel()
 	advisor.interrupt()
 	_ticket = null
@@ -225,29 +242,117 @@ func _poll_advice(now: int) -> void:
 	# Wait for the accent, never for the model. Late answers are discarded above.
 	if age_ms < ACCENT_MS:
 		return
+	# A canonical zero is a decision even without a display. On a real stage only
+	# the current speaking sample can witness it. Never wait a second tick for proof.
+	if _answer.wire == '{"choice":0}' and not _checking_zero and _on_stage():
+		_checking_zero = true
+		return
+	_resolve(now, false)
+
+
+func _resolve(now: int, witnessed_still: bool) -> void:
+	_checking_zero = false
+	if now - _started >= EXPIRY_MS or not advisor.pending(_ticket, now):
+		_cancel_advice()
+		phase = "late"
+		return
 	var still := _answer.wire == '{"choice":0}'
-	var visible_line := is_visible_in_tree() and talking and gesture.is_ready()
-	var approved := advisor.resolve(_ticket, now, _answer.wire, visible_line, still and visible_line)
+	var allowed := is_visible_in_tree() and talking and not manual and gesture.is_ready()
+	var approved := advisor.resolve(_ticket, now, _answer.wire, allowed, witnessed_still)
 	_answer = null
 	_job = 0
-	if approved == "index_raise" and _play(now):
-		_awaiting = true
-		phase = "lifting"
-		return
 	if approved == "index_raise":
+		if (not _desktop or _on_stage()) and _play(now):
+			phase = "lifting"
+			if _desktop:
+				_awaiting = true
+				return
+			# Simulate the motion headlessly without claiming it was presented.
+		else:
+			phase = "invalid"
 		advisor.report(_ticket, now, false)
-	phase = "still" if still and gesture.is_ready() and is_visible_in_tree() else "invalid"
+	else:
+		phase = "still" if still and allowed else "invalid"
 	_ticket = null
 	_history()
 
 
+# This sample owns its main window and art bounds. Reject other render targets,
+# cropped silhouettes, invisible layers and clipped or transparent ancestors.
+func _on_stage() -> bool:
+	if not _desktop or not is_inside_tree() or not can_process() or not actor.is_visible_in_tree():
+		return false
+	var view := get_tree().root
+	if (actor.get_viewport() != view or not view.visible or view.mode == Window.MODE_MINIMIZED
+			or not RenderingServer.is_render_loop_enabled() or not DisplayServer.window_can_draw(view.get_window_id())):
+		return false
+	var transform_to_view := actor.get_global_transform_with_canvas()
+	var bounds := transform_to_view * Rect2(175, 53, 594, 537)
+	if (not transform_to_view.is_finite() or is_zero_approx(transform_to_view.determinant())
+			or not view.get_visible_rect().encloses(bounds)):
+		return false
+	var opacity := actor.self_modulate.a
+	var item: Node = actor
+	while item != view:
+		if item == null or item.is_queued_for_deletion():
+			return false
+		if item is CanvasItem:
+			opacity *= item.modulate.a
+			if (item.visibility_layer & view.canvas_cull_mask) == 0 or item.clip_children != CanvasItem.CLIP_CHILDREN_DISABLED:
+				return false
+			if item is Control and item.clip_contents:
+				var clipping: Transform2D = item.get_global_transform_with_canvas()
+				if not clipping.is_finite() or is_zero_approx(clipping.determinant()):
+					return false
+				if not Rect2(Vector2.ZERO, item.size).encloses(clipping.affine_inverse() * bounds):
+					return false
+		elif item is CanvasLayer and (not item.visible or item.custom_viewport != null):
+			return false
+		item = item.get_parent()
+	return opacity > 0.05
+
+
+func _forget_draw() -> void:
+	_drawn_ticket = null
+	_pose_submitted = false
+
+
+# CanvasItem.draw precedes the actor's drawing commands. Its shown signal
+# identifies the raised hand in those commands. Neither signal is a receipt.
+func _on_actor_draw() -> void:
+	_forget_draw()
+	if not (_checking_zero or _awaiting) or _ticket == null or not _on_stage():
+		return
+	if (_sample_frame != Engine.get_process_frames() or actor.revision != revision
+			or not actor.speaking or actor.weight != weight):
+		return
+	_drawn_ticket = _ticket
+	_drawn_revision = revision
+	_drawn_weight = weight
+
+
 func _on_shown(shown_revision: int, visible_weight: float) -> void:
-	# The renderer has emitted a visible hand pose. A queued decision alone earns no receipt.
-	if shown_revision != revision or not _awaiting or _ticket == null or not talking or manual:
+	if (_awaiting and _drawn_ticket != null and shown_revision == _drawn_revision
+			and visible_weight == _drawn_weight and visible_weight > 0.024):
+		_pose_submitted = true
+
+
+func _presented() -> void:
+	if _ticket == null or not (_checking_zero or _awaiting) or not talking or manual:
 		return
 	var now := Time.get_ticks_msec()
-	if visible_weight > 0.024 and now - _started < SPEECH_MS and is_visible_in_tree() \
-			and advisor.report(_ticket, now, true):
+	var witnessed := (is_same(_ticket, _drawn_ticket) and _drawn_revision == revision
+			and actor.revision == revision and _sample_frame == Engine.get_process_frames()
+			and actor.speaking and actor.weight == _drawn_weight and weight == _drawn_weight
+			and now - _started >= ACCENT_MS and now - _started < SPEECH_MS - 420 and _on_stage())
+	var lifted := witnessed and _pose_submitted and gesture.is_active()
+	_forget_draw()
+	if _checking_zero:
+		_resolve(now, witnessed and _drawn_weight == 0.0)
+		return
+	if not lifted:
+		return
+	if advisor.report(_ticket, now, true):
 		phase = "raised"
 	else:
 		gesture.stop()
@@ -276,7 +381,7 @@ func _history() -> void:
 func _process(_delta: float) -> void:
 	var now := Time.get_ticks_msec()
 	# The dummy display reports a permanently minimized window once its loop starts.
-	if talking and DisplayServer.get_name() != "headless" and get_window().mode == Window.MODE_MINIMIZED:
+	if talking and _desktop and (get_window().mode == Window.MODE_MINIMIZED or (_awaiting and not _on_stage())):
 		_cut()
 		phase = "stopped"
 	if _started_worker:
@@ -298,6 +403,8 @@ func _process(_delta: float) -> void:
 				phase = "preview" if _play(now) else "invalid"
 		else:
 			_poll_advice(now)
+	_forget_draw()
+	_sample_frame = Engine.get_process_frames()
 	weight = gesture.sample(revision, now)
 	actor.weight = weight
 	actor.seconds = now / 1000.0

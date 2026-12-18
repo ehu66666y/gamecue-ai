@@ -6,9 +6,10 @@
 
 角色只看得到两口钟时，即使港口铜钟更近，也应预览敲响礁石铜钟。如果有三口同名的钟，应当先问清楚。玩家随后说“不，整个任务取消”，刚才的提案就应撤下。只有游戏能提交世界状态的变更。
 
-这里是 **1.0 开发者预览 11**，与 [v0.9.5](../preview/README.zh-CN.md) 分开维护。请用空项目接入，避免重复加载程序集和插件。保留玩家确认步骤。
+这里是 **1.0 开发者预览 12**，与 [v0.9.5](../preview/README.zh-CN.md) 分开维护。请用空项目接入，避免重复加载程序集和插件。
 
-> 本轮 8 个新场景答对 **577/704**，漏掉 3 次撤销，未达到正式版标准。接入时请保留玩家确认。
+> 本轮 8 个新场景答对 **669/704（95.03%）**，出现 6 次错误动作提议，漏掉 1 次撤销。仍需玩家确认。
+[检查说话者、改口与误执行](intent/README.zh-CN.md) · [五份编码器的增量适配记录](Developer/checks/GATE.zh-CN.md) · [灯下拾遗的动作记忆](Developer/DevKit/acting/README.zh-CN.md)
 
 ## 先试 24 段对话
 
@@ -35,8 +36,8 @@ python -X utf8 -I -B -S .artifacts/edge10/order_check.py --out .artifacts/bells.
 
 | [深夜调音台](Developer/DevKit/mixing/README.zh-CN.md) | [灯下拾遗](Developer/DevKit/stage/README.zh-CN.md) |
 | --- | --- |
-| [![钢琴音量仍为 40，右侧预览调低至 20](studio11/with-worker/studio-mixing.png)](studio11/with-worker/studio-mixing.png) | [![离线剧情模型选中抬指动作，右侧保留最近已演出的动作](studio11/with-worker/studio-lantern.png)](studio11/with-worker/studio-lantern.png) |
-| 预览不改变设备音量。[查看撤销界面](studio11/with-worker/studio-undo.png) | 在关键台词前选择小动作或跳过。[查看未装剧情模型时的界面](studio11/no-worker/studio-lantern.png) |
+| [![钢琴音量仍为 40，右侧预览调低至 20](studio12/with-worker/studio-mixing.png)](studio12/with-worker/studio-mixing.png) | [![离线剧情模型选中抬指动作，右侧保留最近已演出的动作](studio12/with-worker/studio-lantern.png)](studio12/with-worker/studio-lantern.png) |
+| 预览不改变设备音量。[查看撤销界面](studio12/with-worker/studio-undo.png) | 在关键台词前选择小动作或跳过。[查看未装剧情模型时的界面](studio12/no-worker/studio-lantern.png) |
 
 两张图均取自 Windows 试玩包实测。源码构建默认不含外部剧情模型。下方有可选接入步骤。
 

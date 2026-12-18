@@ -24,6 +24,13 @@ import ready
 FAMILIES = {"reader":"reader", "motion":"motion", "encoder":"indexes", "story":"story"}
 FORMAT = "gamecue.adapt.1"
 RECOVERY = {
+    "recipe_requires_encoder": (
+        "resubmit_encoders",
+        "指定 --recipe 时，请放回要保留的全部编码器，运行普通构建或 --plan。仅更换其他模型、复检或校验时请去掉 --recipe。",
+        "Put all encoders to keep back in Models and run a normal build or --plan. "
+        "Omit --recipe for a partial swap without encoders, --verify or --refresh."),
+    "missing_recipe": ("restore_recipe", "请检查 --recipe 指向的本地 JSON 文件。",
+                       "Check the local JSON file selected with --recipe."),
     "stale_reader_check": ("recheck_cached_reader", "口令检查已过期。请用 --refresh 复检缓存的口令头。",
                            "Run --refresh with the current SDK to recheck the cached reader."),
     "stale_motion_check": ("recheck_cached_motion", "动作检查已过期。请用 --refresh 复检缓存的动作参数。",
@@ -101,6 +108,11 @@ def verify_entry(root, family, entry, *, kit=None):
             raise Incompatible("changed_active_head") from None
         verify(head["encoder"]["sha256"]==entry["source"]==receipt["spec"]["encoder"],"changed_active_head")
         prefixed=bool(head["encoder"]["prefix"])
+        dispatch = receipt["contents"].get(encoder.SPECIALISTS)
+        if encoder._binary(head["profile"]) and not prefixed:
+            verify(dispatch == encoder.SPECIALISTS_SHA, "stale_encoder_protocol")
+        else:
+            verify(dispatch is None, "changed_active_head")
         model="encoder.gguf" if prefixed else "gamecue/intent.gguf"
         verify(entry["target"]==("python" if prefixed else "godot")
                and receipt["contents"].get(model)==entry["source"],"changed_active_head")
@@ -231,6 +243,8 @@ def adapt(models, state, *, kit=None, tools=None, recipe=None, profiles=None,
         kit=local(kit or HOME/"DevKit")
         distinct(state,kit)
         verify(sum((plan,verify_only,refresh_only))<=1,"bad_policy")
+        explicit_recipe = recipe is not None
+        verify(not (explicit_recipe and (verify_only or refresh_only)), "recipe_requires_encoder")
         if verify_only:
             current=active(state)
             verify(current,"no_active_build")
@@ -241,20 +255,17 @@ def adapt(models, state, *, kit=None, tools=None, recipe=None, profiles=None,
             verify_entry(state,"Ready",delivery,kit=kit)
             verify(delivery["configuration"]==key(current),"wrong_ready_build")
             report["ready"]=delivery["root"]
+            if "encoder" in current:
+                report["retainedRecipeNotChecked"] = True
             report.update(status="verified",digest=key(current),verified=sorted(current))
             return report
         models=local(models)
         distinct(models,state)
         project=HOME/"Project"
-        private_recipe=project/"recipe.json"
-        example=HOME/"autofit/example.json"
-        if not refresh_only and not recipe and private_recipe.exists():
-            recipe=private_recipe
-        recipe=local(recipe or example)
         adapter=local(adapter or HOME/"autostory/StoryAdapter.exe")
         dirs=prepare.environment(local(tools or HOME/"Tools")) if not isinstance(tools,dict) else {
             k:local(tools[k]) for k in prepare.BACKENDS}
-        for p in (kit,adapter,recipe,*dirs.values()):
+        for p in (kit,adapter,*dirs.values()):
             distinct(models,p)
             distinct(state,p)
         verify(precision in ("auto","keep","q8","q4") and type(threads)==int and 1<=threads<=8,"bad_policy")
@@ -264,9 +275,23 @@ def adapt(models, state, *, kit=None, tools=None, recipe=None, profiles=None,
             groups,known={},{}
             report.update(inputFiles=0,refreshOnly=True)
         else:
-            groups,known=consider(models,report)
+            if explicit_recipe and not models.exists():
+                raise Incompatible("recipe_requires_encoder")
+            try:
+                groups,known=consider(models,report)
+            except Incompatible as exc:
+                if explicit_recipe and str(exc)=="empty_inbox":
+                    raise Incompatible("recipe_requires_encoder") from None
+                raise
+        verify(not explicit_recipe or "encoder" in groups, "recipe_requires_encoder")
         preflight(groups)
         if "encoder" in groups:
+            private_recipe=project/"recipe.json"
+            example=HOME/"autofit/example.json"
+            recipe=local(recipe if explicit_recipe else private_recipe if private_recipe.exists() else example)
+            distinct(models,recipe)
+            distinct(state,recipe)
+            verify(recipe.is_file(), "missing_recipe")
             report["exampleRecipe"]=recipe==local(example)
         # The project can retain settings for other models. An explicit file is
         # a per-invocation request and must match the submitted encoders.
@@ -290,6 +315,8 @@ def adapt(models, state, *, kit=None, tools=None, recipe=None, profiles=None,
                 report["previous"]=key(old)
             refresh=verify_active(state,old,kit,report,except_roles=groups)
             report["retained"]=sorted(set(old)-set(groups)-set(refresh))
+            if "encoder" in report["retained"]:
+                report["retainedRecipeNotChecked"] = True
             updated=dict(old)
             selected={}
             for role,(files,info) in refresh.items():
@@ -395,6 +422,10 @@ def display(result, chinese):
                       "错误激活" if chinese else "wrong active",scores["wrongActive"])
             if "root" in item:
                 print("   ",item["root"])
+    if result.get("retainedRecipeNotChecked"):
+        print("沿用已选编码器。未检查项目配方和例句，也未重新验证。要应用变更，请重新提交全部编码器。" if chinese else
+              "Retained encoder. Project recipe and examples were not checked or rescored. "
+              "Resubmit all encoders to apply changes.")
     if result.get("unusedProfiles"):
         print("本次未使用的项目配置数" if chinese else "Unused project profiles",result["unusedProfiles"])
     if result.get("exampleRecipe"):
@@ -424,7 +455,7 @@ def main(args=None):
     cli.add_argument("--state",type=Path,default=HOME/"Builds")
     cli.add_argument("--kit",type=Path,default=HOME/"DevKit")
     cli.add_argument("--tools",type=Path,default=HOME/"Tools")
-    cli.add_argument("--recipe",type=Path,help="Developer-supplied Fit v1 recipe")
+    cli.add_argument("--recipe",type=Path,help="Fit v1 recipe. Submit all encoders to keep in this build or plan.")
     cli.add_argument("--profiles",type=Path,help="Optional map from input digest to encoder settings")
     cli.add_argument("--threads",type=int,default=2)
     cli.add_argument("--precision",choices=("auto","keep","q8","q4"),default="auto")

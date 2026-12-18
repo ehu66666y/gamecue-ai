@@ -229,3 +229,16 @@ func confirms_prefix(prefix: String, names: Dictionary) -> bool:
 			if code!=END:
 				pending.append(current[code])
 	return complete>0
+
+
+func _class_prefix(noun: String) -> bool:
+	if _nodes.is_empty() or noun.length() < 2:
+		return false
+	var n := 0
+	for i in noun.length():
+		n = _nodes[n].get(noun.unicode_at(i),-1)
+		if n < 0:
+			return false
+	if _word(noun.unicode_at(noun.length()-1)):
+		return _nodes[n].has(32)
+	return _nodes[n].size() > int(_nodes[n].has(END))

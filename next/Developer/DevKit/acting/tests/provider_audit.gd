@@ -45,13 +45,14 @@ func say(line: String, end: String) -> void:
 	shop.action(line)
 	check(shop.talking and shop._job > 0, "input starts dialogue")
 	limit = Time.get_ticks_msec() + 2900
-	while shop.phase != end and Time.get_ticks_msec() < limit:
+	while (shop.phase != end or (end == "lifting" and shop.weight <= 0.35)) and Time.get_ticks_msec() < limit:
 		await process_frame
 	check(shop.phase == end, "wanted " + end + " got " + shop.phase)
 	shop._history()
 
 
 func _run() -> void:
+	var gui := DisplayServer.get_name() != "headless"
 	await start("..")
 	check(shop.unavailable == "config" and not shop._started_worker, "invalid config")
 	shop.action("0")
@@ -59,16 +60,18 @@ func _run() -> void:
 	await finish()
 	await start("test/fixture")
 	await say("1", "still")
-	check(shop.memory_count == 1 and shop.week_count == 1 and shop.weight == 0.0, "stillness receipt")
+	check(shop.memory_count == 1 and shop.week_count == int(gui) and shop.weight == 0.0, "still decision")
+	check(shop.recent[0].kind == "none" and shop.recent[0].beat == "welcome", "still history")
 	shop.action("save")
 	check(shop.notice == "saved", "saved")
 	await finish()
 	await start("test/fixture")
 	shop.action("load")
-	check(shop.notice == "loaded" and shop.week_count == 1, "restored")
+	check(shop.notice == "loaded" and shop.memory_count == 1 and shop.week_count == int(gui), "restored")
 	await create_timer(2.0).timeout
-	await say("3", "raised")
-	check(shop.week_count == 2 and shop.memory_count == 2 and shop.weight > 0.0, "visible receipt")
+	await say("3", "raised" if gui else "lifting")
+	check(shop.week_count == 2 * int(gui) and shop.memory_count == 1 + int(gui) and shop.weight > 0.0, "lift")
+	check(shop.recent[0].kind == ("played" if gui else "none"), "lift history")
 	shop.action("clear")
 	check(shop.week_count == 0 and shop.weight == 0.0, "reset")
 	await say("2", "invalid")

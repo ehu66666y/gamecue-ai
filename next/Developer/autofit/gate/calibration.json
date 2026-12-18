@@ -1,0 +1,38 @@
+[
+  {
+    "id": "calibration-1-en",
+    "language": "en",
+    "input": "Go to the gate.",
+    "expected": "approach"
+  },
+  {
+    "id": "calibration-1-zh-CN",
+    "language": "zh-CN",
+    "input": "去大门口。",
+    "expected": "approach"
+  },
+  {
+    "id": "calibration-2-en",
+    "language": "en",
+    "input": "Wait here a moment.",
+    "expected": "rest"
+  },
+  {
+    "id": "calibration-2-zh-CN",
+    "language": "zh-CN",
+    "input": "先在这儿等等。",
+    "expected": "rest"
+  },
+  {
+    "id": "calibration-3-en",
+    "language": "en",
+    "input": "Not now, stay put.",
+    "expected": "rest"
+  },
+  {
+    "id": "calibration-3-zh-CN",
+    "language": "zh-CN",
+    "input": "先别走到门口。",
+    "expected": "rest"
+  }
+]

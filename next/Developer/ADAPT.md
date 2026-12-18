@@ -38,6 +38,20 @@ The pipeline does not train a foundation model or execute inbox scripts. GGUF ve
 
 Run from `Developer`. `--plan` writes no cache and runs no models. A pending conversion or `evaluate_dependencies` leaves the encoder's recipe, tools and training needs to be checked at build time. `--cache-only` populates caches without switching the active pointer. `--verify` checks stored files, compatibility with the current SDK and the `ready` reference to the copyable overlay. Supply a fresh report path for `--out`.
 
+### Swapping a gesture without refitting an encoder
+
+When only a gesture, story or reader arrives, a compatible installed encoder can stay in use. The report marks this as `retainedRecipeNotChecked: true`. The project recipe, training, calibration and validation examples were not read. Changing those files produces no new scores in this run. The same applies to `--verify` and `--refresh`.
+
+To apply a recipe or example change, submit **all encoders to keep** in `Models` and build normally. Try [walking to the gate or waiting](autofit/ENCODER.md) in a separate state directory with a trusted embedding model and the matching tools. Merge the result into a copy of the SDK.
+
+```powershell
+python -X utf8 -I -B -S adapt.py --recipe autofit/gate/recipe.json --state GateBuild --plan --lang en
+python -X utf8 -I -B -S adapt.py --recipe autofit/gate/recipe.json --state GateBuild --lang en
+python -X utf8 -I -B -S adapt.py --state GateBuild --verify --lang en
+```
+
+`recipe_requires_encoder` means the selected recipe cannot apply to this operation. Submit encoders in a normal build or plan. Omit `--recipe` when swapping only other roles, verifying or refreshing. For `missing_recipe`, check the JSON path. Both errors preserve the active pointer.
+
 ### After an SDK update
 
 Run `--verify` against the same `--state` directory. For a separate SDK, pass `--kit` with the trusted DevKit directory. Check `error` and `recovery` in the JSON report. A failed check leaves the active pointer and previous overlay in place.

@@ -36,6 +36,7 @@ namespace LSM.GameAI.Cooperation
                         String.CompareOrdinal(right,0,verb,cut+1,tail) != 0) continue;
                     if (!S.PhraseLead.IsMatch(left.Substring(0,left.Length-cut))) continue;
                     if (closed && !S.ProofActionTail.IsMatch(right.Substring(tail))) continue;
+                    if (AmbiguousPhrase(verb)) return "";
                     if (match.Length > 0 && match != entry.key) return "";
                     match = entry.key;
                 }

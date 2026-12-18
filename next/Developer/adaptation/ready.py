@@ -51,6 +51,12 @@ def materialize(root, entries, tools, kit):
                 addon = base/"addons/gamecue_ai"
                 for group,folder in [("native",addon/"native"),("addon",addon)]:
                     for name,path,checksum in prepare.contents(tools,group):
+                        if group=="addon" and name=="specialists.gd" and (folder/name).is_file():
+                            # godot_files emitted the direct-head dispatcher. contents()
+                            # above has still checked the original toolkit's copy.
+                            import encoder
+                            verify(digest(under(folder,name)) == encoder.SPECIALISTS_SHA, "changed_binary_dispatcher")
+                            continue
                         if compatible and group=="addon" and name=="rules.gd":
                             copy_checked(under(kit,RULES),under(folder,name),RULES_HASH)
                         else:

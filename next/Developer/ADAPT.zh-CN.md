@@ -38,6 +38,20 @@ Windows x64 完整开发包附带经过摘要核对的离线 CPU 工具。先解
 
 在 `Developer` 目录运行。`--plan` 不写缓存、不加载模型。编码器等待量化或显示 `evaluate_dependencies` 时，还需在实际构建中检查配方、工具和训练需求。`--cache-only` 填充缓存并保持当前配置。`--verify` 核对文件完整性、与当前 SDK 的兼容性，并确认 `ready` 指向对应的可复制目录。`--out` 需要一个新的报告路径。
 
+### 更换动作模型时，要不要重训编码器
+
+只放入动作、剧情或口令模型时，现有编码器通过兼容性检查即可沿用。报告中 `retainedRecipeNotChecked: true` 表示本次没有读取项目配方和训练、校准或验证例句。即使文件发生变化，也不会得到新的验证分数。`--verify` 和 `--refresh` 同样不会检查编码器配方。
+
+要应用配方或例句变更，请把**要保留的全部编码器**放回 `Models`，照常构建。可用下面的命令在单独的状态目录尝试[走到院门或原地等待](autofit/ENCODER.zh-CN.md)。需要可信的嵌入模型和配套运行库。只在原始开发包的副本中接入导出结果。
+
+```powershell
+python -X utf8 -I -B -S adapt.py --recipe autofit/gate/recipe.json --state GateBuild --plan
+python -X utf8 -I -B -S adapt.py --recipe autofit/gate/recipe.json --state GateBuild
+python -X utf8 -I -B -S adapt.py --state GateBuild --verify
+```
+
+`recipe_requires_encoder` 表示本轮不能使用指定的配方。要应用它，请提交编码器并用普通构建或 `--plan`。只换其他模型、校验或复检时，去掉 `--recipe`。`missing_recipe` 表示需要核对 JSON 文件路径。两种错误都保留当前指针。
+
 ### SDK 升级后
 
 在同一份 `--state` 目录运行 `--verify`。使用单独的 SDK 时，用 `--kit` 指定可信的 DevKit 目录。检查 JSON 报告中的 `error` 和 `recovery`。校验或更新失败会保留当前指针和原有交付目录。

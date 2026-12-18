@@ -1,4 +1,4 @@
-# GameCue AI 1.0 · Preview 11
+# GameCue AI 1.0 · Preview 12
 
 [简体中文](README.zh-CN.md) · [Try your own vocabulary](LESSON.md) · [Add the first scene](START.md) · [Swap a model](SWAP.md) · [Agent skill](../skills/gamecue-field/SKILL.md) · [Compare story models on the same gestures](BEATS.md) · [Prepare a model](../ADAPT.md)
 

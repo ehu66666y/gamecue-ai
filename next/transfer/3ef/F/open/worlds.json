@@ -1,0 +1,811 @@
+[
+  {
+    "id": "hemline_pressing_rail",
+    "actor": "della",
+    "addresses": [
+      "Della",
+      "黛拉"
+    ],
+    "verbs": {
+      "steam": [
+        "steam",
+        "steam out",
+        "steam press",
+        "挂烫",
+        "蒸汽熨",
+        "熨",
+        "烫"
+      ],
+      "fold": [
+        "fold",
+        "fold up",
+        "叠",
+        "叠好",
+        "折好",
+        "叠起来"
+      ],
+      "hang": [
+        "hang",
+        "hang up",
+        "挂",
+        "挂好",
+        "挂起来",
+        "挂上"
+      ],
+      "inspect": [
+        "inspect",
+        "check",
+        "look over",
+        "检查",
+        "检查一下",
+        "查看",
+        "看一看",
+        "看看"
+      ]
+    },
+    "items": [
+      {
+        "id": "gingham_apron",
+        "label": "gingham apron",
+        "names": [
+          "gingham apron",
+          "格子围裙",
+          "checked apron",
+          "checkered apron",
+          "apron",
+          "格纹围裙",
+          "围裙"
+        ],
+        "generation": 1,
+        "verbs": [
+          "steam",
+          "fold",
+          "hang",
+          "inspect"
+        ],
+        "distance": 5.12957,
+        "player_distance": 4.74236,
+        "horizontal": -3.5,
+        "alignment": 0.674769
+      },
+      {
+        "id": "denim_shirt",
+        "label": "denim shirt",
+        "names": [
+          "denim shirt",
+          "牛仔衬衫",
+          "jean shirt",
+          "shirt",
+          "牛仔衬衣",
+          "衬衣",
+          "衬衫"
+        ],
+        "generation": 1,
+        "verbs": [
+          "steam",
+          "fold",
+          "hang",
+          "inspect"
+        ],
+        "distance": 2.72809,
+        "player_distance": 2.24722,
+        "horizontal": -1.2,
+        "alignment": 0.845489
+      },
+      {
+        "id": "rose_skirt",
+        "label": "rose-print skirt",
+        "names": [
+          "rose-print skirt",
+          "玫瑰花裙",
+          "rose skirt",
+          "rose print skirt",
+          "skirt",
+          "玫瑰裙",
+          "玫瑰花半裙",
+          "半裙",
+          "裙子",
+          "裙"
+        ],
+        "generation": 1,
+        "verbs": [
+          "steam",
+          "fold",
+          "hang",
+          "inspect"
+        ],
+        "distance": 4.65,
+        "player_distance": 4.1,
+        "horizontal": 0.0,
+        "alignment": 1.0
+      },
+      {
+        "id": "corduroy_skirt",
+        "label": "corduroy skirt",
+        "names": [
+          "corduroy skirt",
+          "灯芯绒裙",
+          "cord skirt",
+          "skirt",
+          "灯芯绒半裙",
+          "半裙",
+          "裙子",
+          "裙"
+        ],
+        "generation": 1,
+        "verbs": [
+          "steam",
+          "fold",
+          "hang",
+          "inspect"
+        ],
+        "distance": 7.82768,
+        "player_distance": 7.28354,
+        "horizontal": 1.1,
+        "alignment": 0.98853
+      },
+      {
+        "id": "lemon_apron",
+        "label": "lemon apron",
+        "names": [
+          "lemon apron",
+          "柠檬围裙",
+          "lemon-print apron",
+          "lemon print apron",
+          "apron",
+          "柠檬图案围裙",
+          "围裙"
+        ],
+        "generation": 1,
+        "verbs": [
+          "steam",
+          "fold",
+          "hang",
+          "inspect"
+        ],
+        "distance": 5.68177,
+        "player_distance": 5.18845,
+        "horizontal": 2.4,
+        "alignment": 0.886585
+      },
+      {
+        "id": "lilac_shirt",
+        "label": "lilac shirt",
+        "names": [
+          "lilac shirt",
+          "淡紫衬衫",
+          "lavender shirt",
+          "shirt",
+          "淡紫色衬衫",
+          "浅紫衬衫",
+          "淡紫衬衣",
+          "衬衣",
+          "衬衫"
+        ],
+        "generation": 1,
+        "verbs": [
+          "steam",
+          "fold",
+          "hang",
+          "inspect"
+        ],
+        "distance": 6.12148,
+        "player_distance": 5.76281,
+        "horizontal": 4.5,
+        "alignment": 0.624695
+      }
+    ]
+  },
+  {
+    "id": "towpath_pedal_hire",
+    "actor": "kito",
+    "addresses": [
+      "Kito",
+      "奇托"
+    ],
+    "verbs": {
+      "pump": [
+        "pump",
+        "pump up",
+        "inflate",
+        "打气",
+        "充气",
+        "打足气",
+        "打点气",
+        "补气"
+      ],
+      "oil": [
+        "oil",
+        "lube",
+        "lubricate",
+        "上油",
+        "润滑",
+        "加点油",
+        "抹油",
+        "上点油"
+      ],
+      "lock": [
+        "lock",
+        "lock up",
+        "上锁",
+        "锁",
+        "锁上",
+        "锁好"
+      ],
+      "ring": [
+        "ring",
+        "ring the bell",
+        "ding",
+        "sound the bell",
+        "按铃",
+        "摇铃",
+        "打铃",
+        "拨铃",
+        "响铃",
+        "按一下铃",
+        "按下铃"
+      ]
+    },
+    "items": [
+      {
+        "id": "cream_folder",
+        "label": "cream folding bike",
+        "names": [
+          "cream folding bike",
+          "奶油色折叠车",
+          "cream folder",
+          "cream-colored folding bike",
+          "folding bike",
+          "folder",
+          "奶白折叠车",
+          "奶油白折叠车",
+          "折叠车"
+        ],
+        "generation": 1,
+        "verbs": [
+          "pump",
+          "oil",
+          "lock",
+          "ring"
+        ],
+        "distance": 7.11073,
+        "player_distance": 6.74759,
+        "horizontal": -5.2,
+        "alignment": 0.637264
+      },
+      {
+        "id": "bakery_trike",
+        "label": "bread trike",
+        "names": [
+          "bread trike",
+          "面包三轮车",
+          "bakery trike",
+          "bread tricycle",
+          "trike",
+          "tricycle",
+          "面包三轮",
+          "三轮车",
+          "三轮"
+        ],
+        "generation": 1,
+        "verbs": [
+          "pump",
+          "oil",
+          "lock",
+          "ring"
+        ],
+        "distance": 5.60022,
+        "player_distance": 5.09902,
+        "horizontal": -2.2,
+        "alignment": 0.902134
+      },
+      {
+        "id": "yellow_tandem",
+        "label": "yellow tandem",
+        "names": [
+          "yellow tandem",
+          "黄色双人车",
+          "yellow tandem bike",
+          "tandem",
+          "tandem bike",
+          "黄双人车",
+          "双人自行车",
+          "双人车"
+        ],
+        "generation": 1,
+        "verbs": [
+          "pump",
+          "oil",
+          "lock",
+          "ring"
+        ],
+        "distance": 8.95,
+        "player_distance": 8.4,
+        "horizontal": 0.0,
+        "alignment": 1.0
+      },
+      {
+        "id": "teal_folder",
+        "label": "teal folding bike",
+        "names": [
+          "teal folding bike",
+          "蓝绿折叠车",
+          "teal folder",
+          "folding bike",
+          "folder",
+          "蓝绿色折叠车",
+          "折叠车"
+        ],
+        "generation": 1,
+        "verbs": [
+          "pump",
+          "oil",
+          "lock",
+          "ring"
+        ],
+        "distance": 4.48693,
+        "player_distance": 3.95601,
+        "horizontal": 1.1,
+        "alignment": 0.960564
+      },
+      {
+        "id": "purple_tandem",
+        "label": "purple tandem",
+        "names": [
+          "purple tandem",
+          "紫色双人车",
+          "violet tandem",
+          "purple tandem bike",
+          "tandem",
+          "tandem bike",
+          "紫双人车",
+          "双人自行车",
+          "双人车"
+        ],
+        "generation": 1,
+        "verbs": [
+          "pump",
+          "oil",
+          "lock",
+          "ring"
+        ],
+        "distance": 3.13249,
+        "player_distance": 2.66271,
+        "horizontal": 1.5,
+        "alignment": 0.826227
+      },
+      {
+        "id": "florist_trike",
+        "label": "flower trike",
+        "names": [
+          "flower trike",
+          "鲜花三轮车",
+          "florist trike",
+          "flower tricycle",
+          "trike",
+          "tricycle",
+          "花店三轮车",
+          "鲜花三轮",
+          "三轮车",
+          "三轮"
+        ],
+        "generation": 1,
+        "verbs": [
+          "pump",
+          "oil",
+          "lock",
+          "ring"
+        ],
+        "distance": 7.51216,
+        "player_distance": 7.18471,
+        "horizontal": 5.9,
+        "alignment": 0.570657
+      }
+    ]
+  },
+  {
+    "id": "petal_cart_workbench",
+    "actor": "fenna",
+    "addresses": [
+      "Fenna",
+      "芬娜"
+    ],
+    "verbs": {
+      "trim": [
+        "trim",
+        "snip",
+        "trim the stems",
+        "cut the stems",
+        "修剪",
+        "剪",
+        "剪根",
+        "修枝",
+        "剪短"
+      ],
+      "mist": [
+        "mist",
+        "spritz",
+        "spray",
+        "喷水",
+        "喷雾",
+        "喷点水",
+        "喷一下水",
+        "洒点水"
+      ],
+      "tie": [
+        "tie",
+        "bind",
+        "tie up",
+        "bundle",
+        "扎",
+        "扎好",
+        "绑",
+        "绑好",
+        "捆",
+        "捆起来"
+      ],
+      "wrap": [
+        "wrap",
+        "wrap up",
+        "包",
+        "包花",
+        "包好",
+        "包起来",
+        "包装"
+      ]
+    },
+    "items": [
+      {
+        "id": "white_hydrangeas",
+        "label": "white hydrangeas",
+        "names": [
+          "white hydrangeas",
+          "白绣球",
+          "white hydrangea",
+          "hydrangeas",
+          "hydrangea",
+          "白色绣球花",
+          "白绣球花",
+          "绣球",
+          "绣球花"
+        ],
+        "generation": 1,
+        "verbs": [
+          "trim",
+          "mist",
+          "tie",
+          "wrap"
+        ],
+        "distance": 5.83374,
+        "player_distance": 5.45619,
+        "horizontal": -4.1,
+        "alignment": 0.659801
+      },
+      {
+        "id": "striped_carnations",
+        "label": "striped carnations",
+        "names": [
+          "striped carnations",
+          "条纹康乃馨",
+          "striped carnation",
+          "carnations",
+          "carnation",
+          "花条纹康乃馨",
+          "康乃馨"
+        ],
+        "generation": 1,
+        "verbs": [
+          "trim",
+          "mist",
+          "tie",
+          "wrap"
+        ],
+        "distance": 6.092,
+        "player_distance": 5.56597,
+        "horizontal": -1.7,
+        "alignment": 0.952215
+      },
+      {
+        "id": "pink_tulips",
+        "label": "pink tulips",
+        "names": [
+          "pink tulips",
+          "粉色郁金香",
+          "pink tulip",
+          "tulips",
+          "tulip",
+          "粉郁金香",
+          "郁金香"
+        ],
+        "generation": 1,
+        "verbs": [
+          "trim",
+          "mist",
+          "tie",
+          "wrap"
+        ],
+        "distance": 2.35,
+        "player_distance": 1.8,
+        "horizontal": 0.0,
+        "alignment": 1.0
+      },
+      {
+        "id": "peach_carnations",
+        "label": "peach carnations",
+        "names": [
+          "peach carnations",
+          "蜜桃色康乃馨",
+          "peach carnation",
+          "peach-colored carnations",
+          "carnations",
+          "carnation",
+          "桃色康乃馨",
+          "康乃馨"
+        ],
+        "generation": 1,
+        "verbs": [
+          "trim",
+          "mist",
+          "tie",
+          "wrap"
+        ],
+        "distance": 8.28689,
+        "player_distance": 7.74661,
+        "horizontal": 1.5,
+        "alignment": 0.981074
+      },
+      {
+        "id": "blue_hydrangeas",
+        "label": "blue hydrangeas",
+        "names": [
+          "blue hydrangeas",
+          "蓝绣球",
+          "blue hydrangea",
+          "hydrangeas",
+          "hydrangea",
+          "蓝色绣球花",
+          "蓝绣球花",
+          "绣球",
+          "绣球花"
+        ],
+        "generation": 1,
+        "verbs": [
+          "trim",
+          "mist",
+          "tie",
+          "wrap"
+        ],
+        "distance": 4.83865,
+        "player_distance": 4.3382,
+        "horizontal": 1.9,
+        "alignment": 0.89899
+      },
+      {
+        "id": "parrot_tulips",
+        "label": "parrot tulips",
+        "names": [
+          "parrot tulips",
+          "鹦鹉郁金香",
+          "parrot tulip",
+          "tulips",
+          "tulip",
+          "鹦鹉型郁金香",
+          "郁金香"
+        ],
+        "generation": 1,
+        "verbs": [
+          "trim",
+          "mist",
+          "tie",
+          "wrap"
+        ],
+        "distance": 5.09141,
+        "player_distance": 4.77074,
+        "horizontal": 4.0,
+        "alignment": 0.544988
+      }
+    ]
+  },
+  {
+    "id": "porch_strings_counter",
+    "actor": "vico",
+    "addresses": [
+      "Vico",
+      "维科"
+    ],
+    "verbs": {
+      "tune": [
+        "tune",
+        "tune up",
+        "调音",
+        "调弦",
+        "校音",
+        "调个音",
+        "调一下音",
+        "调准"
+      ],
+      "strum": [
+        "strum",
+        "give a strum",
+        "扫弦",
+        "扫一下",
+        "扫两下",
+        "扫一把",
+        "扫几下"
+      ],
+      "wipe": [
+        "wipe",
+        "wipe down",
+        "polish",
+        "擦",
+        "擦拭",
+        "擦干净",
+        "擦一擦"
+      ],
+      "case": [
+        "case",
+        "put away",
+        "pack up",
+        "pack",
+        "装盒",
+        "装箱",
+        "收进",
+        "放回",
+        "装进",
+        "收好",
+        "收起来"
+      ]
+    },
+    "items": [
+      {
+        "id": "teardrop_mandolin",
+        "label": "teardrop mandolin",
+        "names": [
+          "teardrop mandolin",
+          "水滴形曼陀铃",
+          "teardrop mando",
+          "mandolin",
+          "mando",
+          "水滴曼陀铃",
+          "水滴型曼陀铃",
+          "曼陀铃"
+        ],
+        "generation": 1,
+        "verbs": [
+          "tune",
+          "strum",
+          "wipe",
+          "case"
+        ],
+        "distance": 6.89511,
+        "player_distance": 6.51153,
+        "horizontal": -4.8,
+        "alignment": 0.675725
+      },
+      {
+        "id": "maple_guitar",
+        "label": "maple guitar",
+        "names": [
+          "maple guitar",
+          "枫木吉他",
+          "maple acoustic",
+          "guitar",
+          "枫木琴",
+          "吉他"
+        ],
+        "generation": 1,
+        "verbs": [
+          "tune",
+          "strum",
+          "wipe",
+          "case"
+        ],
+        "distance": 3.48891,
+        "player_distance": 3.00167,
+        "horizontal": -1.5,
+        "alignment": 0.866186
+      },
+      {
+        "id": "seafoam_uke",
+        "label": "seafoam ukulele",
+        "names": [
+          "seafoam ukulele",
+          "海绿色尤克里里",
+          "seafoam uke",
+          "seafoam green uke",
+          "ukulele",
+          "uke",
+          "海绿尤克里里",
+          "海绿小四弦",
+          "尤克里里",
+          "小四弦"
+        ],
+        "generation": 1,
+        "verbs": [
+          "tune",
+          "strum",
+          "wipe",
+          "case"
+        ],
+        "distance": 8.25,
+        "player_distance": 7.7,
+        "horizontal": 0.0,
+        "alignment": 1.0
+      },
+      {
+        "id": "scroll_mandolin",
+        "label": "scroll mandolin",
+        "names": [
+          "scroll mandolin",
+          "卷头曼陀铃",
+          "scroll mando",
+          "mandolin",
+          "mando",
+          "卷头琴",
+          "曼陀铃"
+        ],
+        "generation": 1,
+        "verbs": [
+          "tune",
+          "strum",
+          "wipe",
+          "case"
+        ],
+        "distance": 5.28796,
+        "player_distance": 4.75395,
+        "horizontal": 1.2,
+        "alignment": 0.967617
+      },
+      {
+        "id": "pineapple_uke",
+        "label": "pineapple ukulele",
+        "names": [
+          "pineapple ukulele",
+          "菠萝尤克里里",
+          "pineapple uke",
+          "ukulele",
+          "uke",
+          "菠萝型尤克里里",
+          "菠萝小四弦",
+          "尤克里里",
+          "小四弦"
+        ],
+        "generation": 1,
+        "verbs": [
+          "tune",
+          "strum",
+          "wipe",
+          "case"
+        ],
+        "distance": 4.7289,
+        "player_distance": 4.28019,
+        "horizontal": 2.6,
+        "alignment": 0.794358
+      },
+      {
+        "id": "sunburst_guitar",
+        "label": "sunburst guitar",
+        "names": [
+          "sunburst guitar",
+          "日落色吉他",
+          "sunburst acoustic",
+          "guitar",
+          "渐变色吉他",
+          "日落琴",
+          "吉他"
+        ],
+        "generation": 1,
+        "verbs": [
+          "tune",
+          "strum",
+          "wipe",
+          "case"
+        ],
+        "distance": 7.0429,
+        "player_distance": 6.68431,
+        "horizontal": 5.2,
+        "alignment": 0.628337
+      }
+    ]
+  }
+]

@@ -31,14 +31,25 @@ The option is off by default. When enabled it replaces the bundled worker. Inval
 
 - `lantern_shop.gd` starts speech immediately. It sends bounded context markers through StoryAdvisor to the background CPU worker. It polls once per frame and holds early replies until the 910 ms accent. A reply at or after 2350 ms is discarded. The line lasts 4100 ms. The displayed milliseconds are worker time after a reply or elapsed waiting time while pending.
 - Every line change, interruption, save, load and reset invalidates the old ticket and pose. The worker's job ID, the advisor's ticket identity and the player's revision are checked separately. The advisor enforces a 500 ms request interval, a 1.8 second decision interval and an 18 second repeat window. After that window, recent history is still available to the model.
-- `lantern_actor.gd` rotates the forearm around its elbow and animates the wrist and three index joints. It reports a drawn pose only when its weight exceeds 0.024. A suggestion cut before the first visible frame earns no receipt. `lantern_ink.gd`, `lantern_art.gd` and `lantern_page.gd` draw the artwork and bilingual ledger directly in Godot.
+- `lantern_actor.gd` rotates the forearm around its elbow and animates the wrist and three index joints. Above a weight of 0.024 it signals a submitted lift. The shop waits for `frame_post_draw` and checks the same line, pose and main viewport before reporting it. A suggestion cut before the first visible frame earns no receipt. `lantern_ink.gd`, `lantern_art.gd` and `lantern_page.gd` draw the artwork and bilingual ledger directly in Godot.
 - The only save slot is `user://gamecue-lantern-memory-v1.gcm`. Save writes a temporary sibling and then replaces the slot. Load checks length, ASCII, checksum and the world, actor and save identities before replacing live history. This local checksum detects damage. It does not authenticate an external save. Ages are relative to the last saved game tick. Time while the game is closed does not age the entries. No text, account identifiers, active pose or model replies are saved.
 
 ### Remembering a habit across visits
 
-The ledger shows both recent decisions and a cumulative count covering up to eight active weeks. Only a drawn lift or deliberate stillness adds a receipt. Each beat and tone has separate totals. The count is unweighted. Older weeks have less influence on the summary sent to the model. Manual rehearsal, late suggestions and a lift interrupted before drawing add no lift receipts.
+The ledger shows both recent decisions and a cumulative count covering up to eight active weeks. A deliberate choice to stay still enters recent decisions (GCM1) even without a display. Weekly totals (GCR1) require the speaking actor to appear in the rendered frame, whether still or raising a finger. An unseen lift enters neither history. Each beat and tone has separate totals. The count is unweighted. Older weeks have less influence on the summary sent to the model. Manual rehearsal, late suggestions and a lift interrupted before drawing add no lift receipts.
 
 One save stores both histories. An older L1 save starts with no weekly counts. Loading replaces live state only if both sections are valid. Loading is always explicit. See [long-term gesture memory](../recollection/README.md).
+
+## Check receipts without a model
+
+From `acting`, set `$engine` to the Godot 4.8 console executable. Both runs use a fixed callback in a temporary project.
+
+```powershell
+python -B -I -S receipt_check.py --engine $engine
+python -B -I -S receipt_check.py --engine $engine --gui
+```
+
+The headless run checks decisions and simulated motion with zero presentation receipts. The window run checks the rendered hand against the background and verifies one receipt per presented decision. It also exercises hidden or clipped actors, stale replies and interruption during drawing.
 
 ## Audit with a real model
 

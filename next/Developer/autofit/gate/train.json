@@ -1,0 +1,50 @@
+[
+  {
+    "id": "train-1-en",
+    "language": "en",
+    "input": "Walk to the gate.",
+    "expected": "approach"
+  },
+  {
+    "id": "train-1-zh-CN",
+    "language": "zh-CN",
+    "input": "走到院门口。",
+    "expected": "approach"
+  },
+  {
+    "id": "train-2-en",
+    "language": "en",
+    "input": "Head for the gate.",
+    "expected": "approach"
+  },
+  {
+    "id": "train-2-zh-CN",
+    "language": "zh-CN",
+    "input": "去院门那边。",
+    "expected": "approach"
+  },
+  {
+    "id": "train-3-en",
+    "language": "en",
+    "input": "Stay here.",
+    "expected": "rest"
+  },
+  {
+    "id": "train-3-zh-CN",
+    "language": "zh-CN",
+    "input": "在这里等着。",
+    "expected": "rest"
+  },
+  {
+    "id": "train-4-en",
+    "language": "en",
+    "input": "Keep waiting.",
+    "expected": "rest"
+  },
+  {
+    "id": "train-4-zh-CN",
+    "language": "zh-CN",
+    "input": "原地不动。",
+    "expected": "rest"
+  }
+]

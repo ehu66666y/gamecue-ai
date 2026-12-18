@@ -1,0 +1,25 @@
+{
+  "id": "yard.gate",
+  "language": "zh-CN",
+  "actorId": "courier",
+  "revision": 1,
+  "options": [
+    {
+      "id": "approach",
+      "label": "走到院门",
+      "action": "walk",
+      "pace": 0.5,
+      "targetId": "gate"
+    },
+    {
+      "id": "rest",
+      "label": "原地等待",
+      "action": "idle"
+    }
+  ],
+  "haltOn": [
+    "停下",
+    "取消"
+  ],
+  "fallback": "rest"
+}

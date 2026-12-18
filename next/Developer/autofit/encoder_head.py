@@ -42,6 +42,10 @@ def _ridge(features, labels, classes):
 
 
 def train(features, labels, classes):
+    if classes == 2:
+        # One real alternative to the fallback. Do not duplicate the binary
+        # vote as a gate or invent a second target to satisfy a ranker.
+        return {"direct": _ridge(features, labels, 2)}
     positive = [i for i, label in enumerate(labels) if label]
     return {
         "direct": _ridge(features, labels, classes),
@@ -52,7 +56,13 @@ def train(features, labels, classes):
 
 
 def validate(heads, classes, width):
-    for name, count in (("direct", classes), ("gate", 2), ("target", classes - 1)):
+    expected = (("direct", classes),)
+    if classes == 2:
+        if set(heads) != {"direct"}:
+            raise ValueError("head-shape")
+    else:
+        expected += (("gate", 2), ("target", classes - 1))
+    for name, count in expected:
         h = heads[name]
         if any(len(h[k]) != count for k in ("weights", "scale", "bias")):
             raise ValueError("head-shape")
@@ -72,6 +82,8 @@ def _top(head, vector):
 
 def signal(heads, vector):
     choice, gap = _top(heads["direct"], vector)
+    if len(heads["direct"]["weights"]) == 2:
+        return choice, gap, False
     active, strength = _top(heads["gate"], vector)
     target, separation = _top(heads["target"], vector)
     agrees = bool(active and target + 1 == choice and min(strength, separation) >= 0.1)
@@ -105,6 +117,10 @@ def calibrate(heads, kind, examples):
                for vector, y, blocked in examples]
     # The Godot client forbids promoting a lone weak movement vote. Keep that rule here.
     policies = ("direct", "confirm") if kind == "control" else ("direct", "confirm", "recover", "both")
+    if len(heads["direct"]["weights"]) == 2:
+        if kind != "control":
+            raise ValueError("binary-control-only")
+        policies = ("direct",)
     trials = []
     for policy in policies:
         for margin in (0.3, 0.1, 0.6, 1.0, 1.5, 2.0, 3.0, 4.0, 1e9):

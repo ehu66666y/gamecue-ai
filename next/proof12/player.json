@@ -1,0 +1,69 @@
+{
+  "audit_sha256": {
+    "no-worker/studio-lantern.png": "2e8f50f1930b26841c84e8854d18f31c647e99cbd0b8d060bde25ae4f3cc840f",
+    "no-worker/studio-mixing.png": "23a93c66a949a709469cce67377d833cd5fa6546df49e2249e4b1091d91e6266",
+    "no-worker/studio-undo.png": "148886415043b4167da677458bbb2b8c8c069b9ce54b22c6c0f46501330de6ac",
+    "with-worker/studio-lantern.png": "97d01ba908000ff125ef7dd0bb474ba939f9839e2be59fb0d2c966e67ea7aeeb",
+    "with-worker/studio-mixing.png": "23a93c66a949a709469cce67377d833cd5fa6546df49e2249e4b1091d91e6266",
+    "with-worker/studio-undo.png": "958534973846503047d1afc946fcda2e8d2fccdf1eb00d07eae1254f3c9c56f4"
+  },
+  "build": {
+    "engine": "4.8.stable.official.6b1d9928d",
+    "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "platform": "windows-x64",
+    "player_sha256": "ea6f8913775eba87c5304f5709c10324d20f666416d45ea4c576887a093b1d77",
+    "probe_sha256": "24ae3b49183df96401f169876b113c01ce9d4b7740c22e7f66f38be97d53fbc6",
+    "reader_sha256": "6d1a4f83398d41954428ab3c4410544a521dca09659c55b6f42516ec43c3025c",
+    "source_sha256": "1b62158ca963844b41870f6aec6ca948f4332984f755033b00c207b4291a96bd",
+    "template_sha256": "582330ed96d4981bc408e6db5cf2c46033c5e46c43254f229a6ab1ee1711f9eb",
+    "unsigned": true,
+    "worker_sha256": "5762f14f6b56dea77043cc6dc40983cd87a1bbf78a5993b0fec6aae5b9096ef2"
+  },
+  "checks": {
+    "no-worker": {
+      "headless": {
+        "changes": 1,
+        "checks": 27,
+        "languages": 2,
+        "model": false,
+        "restores": 1,
+        "story_ms": -1,
+        "switches": 4,
+        "withdrawn_writes": 0
+      },
+      "window": {
+        "changes": 1,
+        "checks": 32,
+        "languages": 2,
+        "model": false,
+        "restores": 1,
+        "story_ms": -1,
+        "switches": 4,
+        "withdrawn_writes": 0
+      }
+    },
+    "with-worker": {
+      "headless": {
+        "changes": 1,
+        "checks": 26,
+        "languages": 2,
+        "model": true,
+        "restores": 1,
+        "story_ms": 271,
+        "switches": 4,
+        "withdrawn_writes": 0
+      },
+      "window": {
+        "changes": 1,
+        "checks": 31,
+        "languages": 2,
+        "model": true,
+        "restores": 1,
+        "story_ms": 304,
+        "switches": 4,
+        "withdrawn_writes": 0
+      }
+    }
+  },
+  "checksums_sha256": "fd93d5f199e68bb6410c1cfeb6cd3bb32944f8ac9e421c1fee509d817a3e34cb"
+}

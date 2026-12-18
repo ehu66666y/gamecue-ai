@@ -2,11 +2,11 @@
 
 [简体中文](README.zh-CN.md) · [v0.8.0](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.8.0) · [![Build and verify](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml) · [Apache-2.0](LICENSE) · [LSM](https://github.com/ehu66666y)
 
-> **[1.0 Developer Preview 11](next/README.md)** · [Try 24 conversations](next/Developer/ORDER.md) · [Check your scene](next/Developer/ROLES.md) · [Results and errors in eight new scenes](next/TESTING.md)
+> **[1.0 Developer Preview 12](next/README.md)** · [Try 24 conversations](next/Developer/ORDER.md) · [Check your scene](next/Developer/ROLES.md) · [Results and errors in eight new scenes](next/TESTING.md)
 >
 > [Agent integration skill](next/Developer/skills/gamecue-field/SKILL.md) · [Adapt a model](next/Developer/skills/gamecue-models/SKILL.md) · [Link predictions to partial observations](next/Developer/forecast/README.md)
 >
-> In eight new scenes the preview matched **577/704** and missed three withdrawals. It did not qualify for release. Keep player confirmation enabled.
+> The reader matched **669/704 (95.03%)** on eight unseen scenes. Six proposals were wrong and one withdrawal was missed. Keep explicit confirmation enabled.
 >
 > [v0.9.5](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.9.5) remains an early test of 1.0. [Start testing](preview/README.md) · [Test records](preview/TESTING.md). The guide below covers stable 0.8.0.
 

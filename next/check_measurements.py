@@ -9,7 +9,10 @@ from pathlib import Path
 from statistics import median
 
 HERE = Path(__file__).resolve().parent
-DATA = HERE / "proof11"
+TRIALS = (
+    (11, "cb714f74292ae4236e77c81145ff8da1b6a79292c974c793710ebdcc722e87d9", 3136, 112),
+    (12, "ac885a0fd0f3d4b5605f7d88aed147d5a3e8bd51ea789676e1a38fff0a4ac1b6", 3360, 116),
+)
 HOSTS = ("dotnet", "godot", "unity")
 NAMES = (".NET", "Godot", "Unity Mono")
 SCHEDULES = ("passive", "all", "after", "late_deny", "replace", "lost_ack")
@@ -20,21 +23,21 @@ def expect(ok, message):
         raise ValueError(message)
 
 
-def load(name):
-    return json.loads((DATA / (name + ".json")).read_bytes())
+def load(data, name):
+    return json.loads((data / (name + ".json")).read_bytes())
 
 
-def verify_files():
-    manifest = (DATA / "SHA256SUMS.txt").read_bytes()
-    expect(sha256(manifest).hexdigest() == "cb714f74292ae4236e77c81145ff8da1b6a79292c974c793710ebdcc722e87d9", "measurement manifest changed")
+def verify_files(data, expected):
+    manifest = (data / "SHA256SUMS.txt").read_bytes()
+    expect(sha256(manifest).hexdigest() == expected, "measurement manifest changed")
     entries = {}
     for line in manifest.decode("ascii").splitlines():
         pin, name = line.split("  ")
-        path = (DATA / name).resolve()
-        expect(path.parent == DATA and name not in entries, "unexpected path")
+        path = (data / name).resolve()
+        expect(path.parent == data and name not in entries, "unexpected path")
         expect(sha256(path.read_bytes()).hexdigest() == pin, "measurement changed " + name)
         entries[name] = pin
-    expect(set(entries) == {p.name for p in DATA.glob("*.json")}, "unlisted record")
+    expect(set(entries) == {p.name for p in data.glob("*.json")}, "unlisted record")
 
 
 def startup(record, field):
@@ -71,10 +74,10 @@ def startup(record, field):
     return comparisons
 
 
-def roles():
+def roles(data):
     total = 0
     for key in ("display", "quay", "studio"):
-        case = load(key)
+        case = load(data, key)
         expect(case["coverageRequired"] and not case["skipped"], "missing generated cases")
         expect(set(case["hosts"]) == set(HOSTS), "incomplete schedule replay")
         total += case["checks"]
@@ -95,8 +98,8 @@ def roles():
     return total
 
 
-def guardrails():
-    comparison = load("contrast")
+def guardrails(data, version, unique_targets, expected_checks):
+    comparison = load(data, "contrast")
     required = {h + "/" + b for h in HOSTS for b in ("indexed", "raw")}
     for job in comparison["jobs"].values():
         expect(set(job["runs"]) == required and len(set(job["runs"].values())) == 1,
@@ -104,18 +107,18 @@ def guardrails():
     replay = comparison["jobs"]["omission"]["results"].values()
     expect(not any(r["proposedWhenGone"] or r["wrongRetained"] for r in replay), "unsafe substitution")
     gone = sum(r["gone"] for r in replay)
-    expect(gone == 3136, "wrong omission denominator")
-    steps = load("upgrade")["steps"]
+    expect(gone == unique_targets, "wrong omission denominator")
+    steps = load(data, "upgrade")["steps"]
     expect(not steps["repeat"]["starts"] and not steps["repeat"]["activeChanged"], "repeat rebuilt")
     expect(steps["stale"]["error"] == "stale_reader_check" and
            steps["refresh"]["starts"] == {"reader": 1}, "wrong refresh")
-    signal = load("forecast")
+    signal = load(data, "forecast")
     expect(signal["steps"] == 1548 and signal["mask_pairs"] == 240 and
            set(signal["hosts"]) == {"dotnet", "godot"} and len(set(signal["hosts"].values())) == 1,
            "observation mismatch")
-    player = load("player")
+    player = load(data, "player")
     expect(len(player["audit_sha256"]) == 6, "six windows expected")
-    gallery = HERE / "studio11"
+    gallery = HERE / f"studio{version}"
     for rel, pin in player["audit_sha256"].items():
         path = (gallery / rel).resolve()
         expect(path.is_relative_to(gallery) and sha256(path.read_bytes()).hexdigest() == pin, rel)
@@ -127,7 +130,23 @@ def guardrails():
                    capture["withdrawn_writes"] == 0 and capture["restores"] == 1 and
                    capture["languages"] == 2 and capture["switches"] == 4, surface)
             total += capture["checks"]
-    expect(total == 112, "player checks")
+    expect(total == expected_checks, "player checks")
+    if version >= 12:
+        receipt = load(data, "receipts")
+        render = receipt["window"]
+        silent = receipt["headless"]
+        expect(render["gui"] and render["checks"] == 168 and render["pose_draws"] > 0
+               and render["zero_draws"] > 0 and min(render["hand_samples"]) == 0 < max(render["hand_samples"]),
+               "missing displayed pose or deliberate stillness")
+        expect(not silent["gui"] and silent["checks"] == 101 and not silent["hand_samples"]
+               and silent["pose_draws"] == silent["zero_draws"] == 0, "headless draw")
+        managed = receipt["managed"]
+        expect(managed["checks"] == 278 and not managed["play_mode"] and not managed["game_camera"]
+               and managed["weekly"]["weeks"] == 8 and managed["weekly_cpu"]["days_after_restore"] == 7
+               and managed["worker_sha256"] == player["build"]["worker_sha256"]
+               and managed["shared_cast"]["stale_receipts_rejected"], "managed receipts")
+        expect(receipt["adapters"] == dict(python=118, godot=54, synthetic=True, inference=False),
+               "adapter coverage changed")
     return gone
 
 
@@ -178,19 +197,23 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="rebuild the two timing charts")
     args = parser.parse_args()
-    verify_files()
-    rows = startup(load("warmup"), load("field"))
-    generated, gone = roles(), guardrails()
-    print(generated, "generated contrasts per host,", gone, "removals of unique targets")
-    for h in HOSTS:
-        print(h, "P95 A/B and warmup in microseconds", *rows[h])
-    for zh in (False, True):
-        path = HERE / ("startup-zh.svg" if zh else "startup-en.svg")
-        data = chart(rows, zh)
-        if args.write:
-            path.write_bytes(data)
-        else:
-            expect(path.read_bytes() == data, "outdated startup chart " + path.name)
+    for version, pin, targets, checks in TRIALS:
+        data = HERE / f"proof{version}"
+        verify_files(data, pin)
+        rows = startup(load(data, "warmup"), load(data, "field"))
+        generated = roles(data)
+        gone = guardrails(data, version, targets, checks)
+        print("Preview", version, generated, "contrasts per host,", gone, "removals of unique targets")
+        for h in HOSTS:
+            print(h, "P95 A/B and warmup in microseconds", *rows[h])
+        for lang in ("en", "zh"):
+            name = f"startup-{lang}.svg"
+            path = HERE / name if version == TRIALS[-1][0] else HERE / "history" / f"preview{version}-{name}"
+            image = chart(rows, lang == "zh")
+            if args.write and version == TRIALS[-1][0]:
+                path.write_bytes(image)
+            else:
+                expect(path.read_bytes() == image, "outdated startup chart " + path.name)
 
 
 if __name__ == "__main__":

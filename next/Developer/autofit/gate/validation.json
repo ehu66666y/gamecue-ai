@@ -1,0 +1,38 @@
+[
+  {
+    "id": "validation-1-en",
+    "language": "en",
+    "input": "Walk over to the gate.",
+    "expected": "approach"
+  },
+  {
+    "id": "validation-1-zh-CN",
+    "language": "zh-CN",
+    "input": "请往院门方向走。",
+    "expected": "approach"
+  },
+  {
+    "id": "validation-2-en",
+    "language": "en",
+    "input": "Hold your position.",
+    "expected": "rest"
+  },
+  {
+    "id": "validation-2-zh-CN",
+    "language": "zh-CN",
+    "input": "留在原地。",
+    "expected": "rest"
+  },
+  {
+    "id": "validation-3-en",
+    "language": "en",
+    "input": "Stop, forget the gate.",
+    "expected": "rest"
+  },
+  {
+    "id": "validation-3-zh-CN",
+    "language": "zh-CN",
+    "input": "停下，别去院门了。",
+    "expected": "rest"
+  }
+]

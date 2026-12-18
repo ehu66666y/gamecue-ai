@@ -78,6 +78,8 @@ func _fresh() -> void:
 
 
 func _decision(i: int, expected: String, name: String) -> void:
+	var previous := app.memory_count
+	var weeks := app.week_count
 	var start := Time.get_ticks_usec()
 	_click(str(i))
 	var submit := Time.get_ticks_usec() - start
@@ -90,16 +92,24 @@ func _decision(i: int, expected: String, name: String) -> void:
 			waiting += 1
 		if app.age_ms >= 1100 and (app.phase == "still" or app.weight >= 0.59):
 			break
-	_check(app.phase in ["raised", "still"] and app.latency_ms >= 0, "no model result " + app.phase)
+	var lift := "raised" if gui else "lifting"
+	_check(app.phase in [lift, "still"] and app.latency_ms >= 0, "no model result " + app.phase)
 	if not expected.is_empty():
-		_check(app.phase == expected, "unexpected choice in " + name)
-	_check(app.recent.size() > 0 and app.recent[0].beat == app.LINES[i].beat, "wrong history owner")
+		_check(app.phase == (lift if expected == "raised" else expected), "unexpected choice in " + name)
+	var still := app.phase == "still"
+	var remembered := gui or still
+	_check(app.memory_count == previous + int(remembered), "wrong decision count")
+	_check(app.week_count == weeks + int(gui), "wrong presentation count")
+	if remembered:
+		_check(not app.recent.is_empty() and app.recent[0].beat == app.LINES[i].beat, "wrong history owner")
 	if failed:
 		return
-	if app.phase == "raised":
-		_check(app.weight > 0.35 and app.recent[0].kind == "played", "no visible lift")
-	else:
+	if still:
 		_check(app.weight == 0.0 and app.recent[0].kind == "none", "unwanted gesture")
+	else:
+		_check(app.weight > 0.35 and app.actor.weight == app.weight, "no lift sample")
+		if gui:
+			_check(app.recent[0].kind == "played", "no visible lift")
 	trials.append({"line":app.LINES[i].beat, "decision":app.phase, "inference_ms":app.latency_ms,
 		"waiting_frames":waiting, "input_us":submit, "sample":app.weight})
 	if not name.is_empty():
@@ -123,12 +133,17 @@ func _run() -> void:
 	_check(app.weight == 0.0 and app.actor.weight == 0.0 and app.phase == "stopped", "interrupt mid-pose")
 	await process_frame
 	_check(app.weight == 0.0 and not app.gesture.is_active(), "pose returned after stop")
+	if not gui:
+		await _fresh()
+		await _decision(2, "still", "")
+		_click("stop")
+	var saved_kind := "played" if gui else "none"
 	_key(KEY_S)
 	_check(app.notice == "saved" and FileAccess.file_exists(app.SLOT), "save")
 	_click("save")
 	_check(app.notice == "saved", "replace existing save")
 	var good := FileAccess.get_file_as_bytes(app.SLOT)
-	_check(good.get_string_from_ascii().begins_with("L2 ") and app.week_count == 1, "weekly save")
+	_check(good.get_string_from_ascii().begins_with("L2 ") and app.week_count == int(gui), "weekly save")
 	var counts := app.advisor.export_trends().split("\n").slice(2)
 	_key(KEY_R)
 	_check(app.memory_count == 0 and app.week_count == 0 and FileAccess.file_exists(app.SLOT), "reset live memory only")
@@ -139,15 +154,15 @@ func _run() -> void:
 	await _open(OS.get_environment("LANTERN_WORKER"), false)
 	_check(app.memory_count == 0, "no implicit load")
 	_click("load")
-	_check(app.notice == "loaded" and app.memory_count == 1 and app.recent[0].kind == "played", "restore")
-	_check(app.week_count == 1 and app.advisor.export_trends().split("\n").slice(2) == counts, "weekly restore")
+	_check(app.notice == "loaded" and app.memory_count == 1 and app.recent[0].kind == saved_kind, "restore")
+	_check(app.week_count == int(gui) and app.advisor.export_trends().split("\n").slice(2) == counts, "weekly restore")
 	_key(KEY_4)
 	_check(app.phase == "guard" and app._job == 0 and app.weight == 0, "fast repetition")
 	await _capture("guard-cn")
 	if OS.get_environment("LANTERN_SOAK") == "1":
 		await create_timer(18.5).timeout
 		await _decision(3, "", "memory-cn")
-		_check(app.memory_count == 2, "previous behavior after repeat interval")
+		_check(app.memory_count == 1 + int(gui or app.phase == "still"), "previous behavior after repeat interval")
 	await _fresh()
 	_click("language")
 	_check(not app.chinese_ui, "language button")
@@ -165,7 +180,7 @@ func _run() -> void:
 		broken.close()
 		_key(KEY_L)
 		_check(app.notice == "bad" and app.memory_count == 1 and app.recent[0].kind == "none", "bad save")
-		_check(app.week_count == 1, "preserve weekly receipts")
+		_check(app.week_count == int(gui), "preserve weekly receipts")
 	var v1 := FileAccess.open(app.SLOT, FileAccess.WRITE)
 	v1.store_string("L1 " + legacy.sha256_text() + "\n" + legacy)
 	v1.close()
@@ -174,8 +189,9 @@ func _run() -> void:
 	await _fresh()
 	_key(KEY_M)
 	_check(app.chinese_ui, "language shortcut")
-	await _decision(2, "still", "")
-	await _fresh()
+	if gui:
+		await _decision(2, "still", "")
+		await _fresh()
 	await _decision(3, "raised", "clue-cn")
 	await _fresh()
 	# Stop between accepting a real positive decision and drawing the first visible lift.

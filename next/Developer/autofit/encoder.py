@@ -23,21 +23,40 @@ else:
 CODE = ("encoder.py", "encoder_cache.py", "encoder_head.py", "encoder_host.py",
         "encoder_recipe.py", "encoder_driver.gd")
 EXAMPLE = ("example.json", "example/desk.json", "example/desk.en.json",
-           "example/train.json", "example/validation.json")
+           "example/train.json", "example/validation.json",
+           "gate/recipe.json", "gate/gate.zh.json", "gate/gate.en.json",
+           "gate/train.json", "gate/calibration.json", "gate/validation.json")
 ERRORS = (ValueError, KeyError, TypeError, IndexError, RuntimeError, OSError, ArithmeticError,
           sqlite3.Error, AttributeError)
+
+
+SPECIALISTS = "addons/gamecue_ai/specialists.gd"
+SPECIALISTS_SHA = "42e8a975f79cf1c1ed0dcda250c2983ffc095451fbf034df01897b95a0caf734"
+LEGACY_PROTOCOL = "38f07448749ac78959dcf5eaceedae9f34e8eba150c1dbfec3bcd19a2008d685"
+LEGACY_HEAD = "94e224d27aff1d80a0e9f5263dfe8a9c112c151bbbea51352e4c4c5d2b0e51ea"
+DIRECT_HEAD = "744748524e722ece5872d17bceb1fe64eb4f70e080346bf7d25b00ef4c96d273"
 
 
 def bundle_files() -> dict[str, bytes]:
     """Explicit, relocatable sources and example. Never enumerate the user's model or cache tree."""
     files = {name: (HERE / name).read_bytes()
-             for name in CODE + EXAMPLE + ("ENCODER.md", "ENCODER.zh-CN.md")}
+             for name in CODE + EXAMPLE + ("ENCODER.md", "ENCODER.zh-CN.md", "encoder_build.json", SPECIALISTS)}
     files["encoder_catalog.py"] = host.CATALOG.read_bytes()
     return files
 
 
-def _protocol():
-    return host.fingerprint({name: host.digest(HERE / name) for name in CODE})
+def _binary(profile):
+    return any(len(t["labels"]) == 2 for t in profile["tasks"].values())
+
+
+def _protocol(profile=None):
+    current = host.fingerprint({name: host.digest(HERE / name) for name in CODE})
+    # The published multi-option algorithm, feature space and wire contract
+    # are unchanged. Only this exact audited source build may reuse its seal.
+    if profile is None or not _binary(profile):
+        if current == json.loads((HERE / "encoder_build.json").read_bytes())["protocol"]:
+            return LEGACY_PROTOCOL
+    return current
 
 
 def _options(profile):
@@ -83,7 +102,9 @@ def _fit(store, vectors, tasks, environment, size):
     method = host.digest(HERE / "encoder_head.py")
     for name, task in tasks.items():
         labels, rows = task["labels"], task["train"]
-        key = host.fingerprint([method, vectors.space, name, task["kind"], labels, rows])
+        # Retain old multi-option rows only for the reviewed additive change.
+        algorithm = LEGACY_HEAD if len(labels) > 2 and method == DIRECT_HEAD else method
+        key = host.fingerprint([algorithm, vectors.space, name, task["kind"], labels, rows])
         keys[name] = key
         heads = store.read("heads", key)
         if heads is None:
@@ -104,7 +125,7 @@ def _fit(store, vectors, tasks, environment, size):
                                   "heads": [heads], "plans": plans}
     encoder = {"sha256": vectors.digest, "bytes": size, "backend": vectors.backend.identity,
                "threads": vectors.threads, "prefix": vectors.options["prefix"], **vectors.shape}
-    artifact = {"version": 1, "protocol": _protocol(), "encoder": encoder, "profile": profile,
+    artifact = {"version": 1, "protocol": _protocol(profile), "encoder": encoder, "profile": profile,
                 "headKeys": keys, "calibration": scores}
     activity = {"trained": trained, "calibrated": calibrated, "reused": reused}
     return artifact, activity
@@ -214,7 +235,7 @@ def _open(artifact, seal):
         raise ValueError("artifact-integrity")
     document = json.loads(blob)
     encoder = document["encoder"]
-    if (document["version"] != 1 or document["protocol"] != _protocol()
+    if (document["version"] != 1 or document["protocol"] != _protocol(document["profile"])
             or encoder["backend"] != host.identity()
             or document["profile"]["models"] != [encoder["sha256"]]):
         raise ValueError("artifact-protocol")
@@ -244,7 +265,7 @@ def predict(artifact: Path, source: Path, task: str, language: str, text: str, *
 
 
 def godot_files(artifact: Path, seal: str) -> dict[str, bytes]:
-    """Return Godot profile and manifest bytes only. The game supplies the pinned intent.gguf."""
+    """Return profile, manifest and any required dispatcher. The host supplies intent.gguf."""
     document = _open(artifact, seal)
     encoder = document["encoder"]
     if encoder["prefix"]:
@@ -256,7 +277,13 @@ def godot_files(artifact: Path, seal: str) -> dict[str, bytes]:
                 "intent": {"file": "intent.gguf", "sha256": encoder["sha256"],
                            "bytes": encoder["bytes"]}, "threads": encoder["threads"],
                 "profile": {"bytes": len(profile), "sha256": sha256(profile).hexdigest(), "peers": []}}
-    return {"gamecue/profile.json": profile, "gamecue/bundle.json": host.canonical(manifest)}
+    files = {"gamecue/profile.json": profile, "gamecue/bundle.json": host.canonical(manifest)}
+    if _binary(document["profile"]):
+        script = host.plain_path(HERE / SPECIALISTS).read_bytes()
+        if sha256(script).hexdigest() != SPECIALISTS_SHA:
+            raise ValueError("changed-binary-dispatcher")
+        files[SPECIALISTS] = script
+    return files
 
 
 def main():
@@ -293,8 +320,8 @@ def main():
             out = host.plain_path(args.pop("out"))
             files = godot_files(**args)
             out.mkdir(parents=True, exist_ok=False)
-            (out / "gamecue").mkdir()
             for name, payload in files.items():
+                (out / name).parent.mkdir(parents=True, exist_ok=True)
                 with (out / name).open("xb") as stream:
                     stream.write(payload)
             result, failed = {"files": sorted(files)}, False

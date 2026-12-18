@@ -83,6 +83,15 @@ namespace LSM.GameAI.Cooperation
 
         internal static string Fold(string s) => CommandLanguage.Normalize(s);
 
+        internal bool ClassPrefix(string noun)
+        {
+            if (noun.Length < 2) return false;
+            var node = root;
+            foreach (char c in noun)
+                if (node.Next == null || !node.Next.TryGetValue(c,out node)) return false;
+            return node.Next != null && (!Word(noun[noun.Length-1]) || node.Next.ContainsKey(' '));
+        }
+
         static bool Word(char c) => (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '_';
 
         /// <summary>Fail closed on bad input. Check a bounded host frame after a proposed action.</summary>

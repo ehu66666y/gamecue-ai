@@ -75,7 +75,7 @@ def sample(folder,engine):
     if p.returncode or "ERROR:" in text or errors or len(verdict)!=1 or beats!=["welcome","new_clue","listen","explain"]:
         raise RuntimeError(str((errors,beats))+"\n"+text[-1500:])
     return {"model":"synthetic IPv4 loopback fixture","engine":text.splitlines()[0],"checks":int(verdict[0]),
-            "requests":beats,"outcomes":["still","raised","invalid","cancelled"]}
+            "requests":beats,"mode":"headless","outcomes":["still","lifting","invalid","cancelled"]}
 
 
 if __name__=="__main__":

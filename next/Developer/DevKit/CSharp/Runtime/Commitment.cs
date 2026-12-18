@@ -10,8 +10,7 @@ namespace LSM.GameAI.Cooperation
     {
         static class Request
         {
-            internal static readonly Regex Witness = new Regex("^(?:(?:(?:just now|earlier|yesterday|apparently|well|hey)[ ,]+)?(?:(?:i|we) (?:heard|saw|read|overheard|remember) (?:that )?)?(?:(?:the|a|an|your|our|my|that|this) )?(?!(?:i|i'd|i'm|i'll|we|you|please|just|now|could|would|can|to|never|don't|do|did|almost|nearly|was|meant) )(?:[a-z][a-z'-]{0,23}||)(?: [a-z]{1,16})? (?:says?|said|ask(?:ed|s)?|told|yelled|shouted|wrote|ordered|suggested|proposed|advised|wanted|wants|claimed|announced|promised|whispered|wonders|insists?|replied)(?:$|[ ,:;!?._])|(?:please |could you |can you )?(?:(?:try )?(?:saying|reading|repeating) (?:the words?|it|this|that)|(?:repeat|translate|spell|paraphrase) (?:the |what |this |that ))|(?:how (?:can|do|would) (?:you|we|i) (?:say|spell|translate)|did (?:|(?!i |we )[a-z]+) (?:say|tell|ask))(?: |:)|(?:刚刚|刚才|之前|昨天|当时|刚(?!想|问)|有人|上次)?(?:(?:我|我们)?(?:听到|听见|看到|记得|听说))?(?:|[他她它谁][们]?|有人|大家||(?!(?:我|你|咱|先|再|让|就|别|请|不要|不对|不是|我想|刚才说|刚刚说|上次说|刚问|本来|前面|刚想|差点|哎|啊|能让|重说|不用|刚刚那条|刚那条|那条|刚才那))[㐀-鿿]{1,6})(?:先前|刚刚|刚才|昨天|之前|又|正|曾经|刚|开口|亲口|在那|已经)?(?:(?:说|喊|问|写|讲|叫道|提到|命令|交代|表示|建议|要求|嘱咐|提醒|回复|提议)(?!错|反了|串|岔|个|句|清楚)|让(?:我|我们|咱们)|想自己|打算自己|的建议是|上写着)|(?:你)?(?:跟我|跟着我|照着)(?:念|读|说)|请?(?:翻译|复述|朗读)(?:一遍|一下|这句)?|(?:我)?之前怎么说)",
-                RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(20));
+            internal static readonly LiteralGuard Witness = new LiteralGuard("^(?:(?:(?:just now|earlier|yesterday|apparently|well|hey)[ ,]+)?(?:(?:i|we) (?:heard|saw|read|overheard|remember) (?:that )?)?(?:(?:the|a|an|your|our|my|that|this) )?(?!(?:i|i'd|i'm|i'll|we|you|please|just|now|could|would|can|to|never|don't|do|did|almost|nearly|was|meant) )(?:[a-z][a-z'-]{0,23}||)(?: [a-z]{1,16})? (?:says?|said|ask(?:ed|s)?|told|yelled|shouted|wrote|ordered|suggested|proposed|advised|wanted|wants|claimed|announced|promised|whispered|wonders|insists?|replied)(?:$|[ ,:;!?._])|(?:please |could you |can you )?(?:(?:try )?(?:saying|reading|repeating) (?:the words?|it|this|that)|(?:repeat|translate|spell|paraphrase) (?:the |what |this |that ))|(?:how (?:can|do|would) (?:you|we|i) (?:say|spell|translate)|did (?:|(?!i |we )[a-z]+) (?:say|tell|ask))(?: |:)|(?:刚刚|刚才|之前|昨天|当时|刚(?!想|问)|有人|上次)?(?:(?:我|我们)?(?:听到|听见|看到|记得|听说))?(?:|[他她它谁][们]?|有人|大家||(?!(?:我|你|咱|先|再|让|就|别|请|不要|不对|不是|我想|刚才说|刚刚说|上次说|刚问|本来|前面|刚想|差点|哎|啊|能让|重说|不用|刚刚那条|刚那条|那条|刚才那))[㐀-鿿]{1,6})(?:先前|刚刚|刚才|昨天|之前|又|正|曾经|刚|开口|亲口|在那|已经)?(?:(?:说|喊|问|写|讲|叫道|提到|命令|交代|表示|建议|要求|嘱咐|提醒|回复|提议)(?!错|反了|串|岔|个|句|清楚)|让(?:我|我们|咱们)|想自己|打算自己|的建议是|上写着)|(?:你)?(?:跟我|跟着我|照着)(?:念|读|说)|请?(?:翻译|复述|朗读)(?:一遍|一下|这句)?|(?:我)?之前怎么说)", 20, "\u0001did |\u0001how can |\u0001how do |\u0001how would |\u0001你照着念|\u0001你照着读|\u0001你跟我念|\u0001你跟我读|\u0001你跟着我念|\u0001你跟着我读|\u0001复述|\u0001朗读|\u0001照着念|\u0001照着读|\u0001翻译|\u0001请复述|\u0001请朗读|\u0001请翻译|\u0001跟我念|\u0001跟我读|\u0001跟着我念|\u0001跟着我读| advised| announced| ask| claimed| insist| ordered| promised| proposed| replied| said| say| shouted| suggested| told| wanted| wants| whispered| wonders| wrote| yelled|paraphrase |reading|repeat |repeating|saying|spell |translate |交代|写|叫道|命令|喊|嘱咐|回复|建议|想自己|打算自己|提到|提议|提醒|表示|要求|让咱们|让我|讲|说|问");
             internal static readonly Regex Reclaim = new Regex("[.?!;。！？；] *(?:now (?:i want you to|please)|(?:but )?(?:i want you to |(?:,? )?please )|(?:不过|但是|现在|那先|那就|可我)?(?:我让你|我现在要你|请你|你现在|麻烦你|我偏|帮我|我的照办))|[,，](?:(?:不过|但是|现在|那先|那就|可我)(?:我让你|请你|你现在|麻烦你|我偏|帮我)|我偏|我现在)",
                 RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(20));
             internal static readonly Regex Nominal = new Regex("^(?!.*[ ,]please[!., ]*(?:$|it's ))(?:(?:(?:my|your|his|her|their|our|the|that|this|its|another|a|an|'s|'s) (?:[a-z'-]+ ){0,2} (?:on|in|of|under|from|by|around|near|with|for|between|beside|at|over|behind|above|against|inside|outside|to|was|is|had|has|came|fell|went|looks?|seems?|broke|worked)\\b)|(?:(?:the |our |your |my )? (?:just |already |really |had |has |must have |hasn't )?(?:[a-z]+(?:ed|ing)|tore|ripped|took|got|left|put|ate|lost|found|broke|kept|drew|made|saw|needs?|wants?|likes?|hates?|wears?) (?:[a-z]+ ){0,2}(?:the|a|an|its|our|your|his|her|their|my|that|this) (?:[a-z]+ ){0,2}(?:$|[ ,.;!?])))",
@@ -60,8 +59,7 @@ namespace LSM.GameAI.Cooperation
                 RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(20));
             internal static readonly Regex OpposedIndex = new Regex("^(?:(?:(?:ok|right|well|no|okay|hey|oh|sorry|actually||嗯|对|啊|哎|等下|等会|不对|说错了|抱歉|等等|其实|好|麻烦你)[ ,!…\\.]+){0,2}(?:(?:correction|scratch that|wait|let's (?:start over|try again)|new plan|刚才说错了|我说错了|重新来|(?:咱们|我们)?重新选|重新挑|选错了) *[,;.!?…]+ *)?(?:[、,和跟或与]|(?:the |that |this )?(?: or | and |, )(?:the |that |this )?) *[,;.!?…]+ *(?:leave|keep) ((?:(?:前|后)(?:一?[条项件个首面只口张株部本页段块份辆架台箱枚支位把盏扇路组艘座颗袋盒瓶对双根幅])|第[一二](?:[条项件个首面只口张株部本页段块份辆架台箱枚支位把盏扇路组艘座颗袋盒瓶对双根幅]))|(?:the )?(?:first|second|former|latter)(?: (?:one|item|task|of (?:these|those|the) two))?)(?: alone| untouched| as is)(?: and |, ) ((?:(?:前|后)(?:一?[条项件个首面只口张株部本页段块份辆架台箱枚支位把盏扇路组艘座颗袋盒瓶对双根幅])|第[一二](?:[条项件个首面只口张株部本页段块份辆架台箱枚支位把盏扇路组艘座颗袋盒瓶对双根幅]))|(?:the )?(?:first|second|former|latter)(?: (?:one|item|task|of (?:these|those|the) two))?)(?: once)?(?: (?:instead|now|first|for me|for us|please|this time|after all)){0,2}|(?:(?:ok|right|well|no|okay|hey|oh|sorry|actually||嗯|对|啊|哎|等下|等会|不对|说错了|抱歉|等等|其实|好|麻烦你)[ ,!…\\.]+){0,2}(?:(?:correction|scratch that|wait|let's (?:start over|try again)|new plan|刚才说错了|我说错了|重新来|(?:咱们|我们)?重新选|重新挑|选错了) *[,;.!?…]+ *)?(?:[、,和跟或与]|(?:the |that |this )?(?: or | and |, )(?:the |that |this )?) *[,;.!?…]+ *((?:(?:前|后)(?:一?[条项件个首面只口张株部本页段块份辆架台箱枚支位把盏扇路组艘座颗袋盒瓶对双根幅])|第[一二](?:[条项件个首面只口张株部本页段块份辆架台箱枚支位把盏扇路组艘座颗袋盒瓶对双根幅]))|(?:the )?(?:first|second|former|latter)(?: (?:one|item|task|of (?:these|those|the) two))?)(?:别动|不动|不碰|先别动|别碰|算了|先留着) *[,;.!?…]+ *(?:目前|这回|这次|现在|那就|还是|就|先|改成|换成|我要|再|请|能不能|你|帮我|给我|麻烦){0,3}(?:|把|给|对|将)((?:(?:前|后)(?:一?[条项件个首面只口张株部本页段块份辆架台箱枚支位把盏扇路组艘座颗袋盒瓶对双根幅])|第[一二](?:[条项件个首面只口张株部本页段块份辆架台箱枚支位把盏扇路组艘座颗袋盒瓶对双根幅]))|(?:the )?(?:first|second|former|latter)(?: (?:one|item|task|of (?:these|those|the) two))?)(?:)?(?:吧|呀|就好|啊|就行|一下|了|嘛|哈|呢|一遍|一次){0,2}) *[.!?。！？…]*$",
                 RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(20));
-            internal static readonly Regex Complement = new Regex("^(?:(?:(?:ok|right|well|no|okay|hey|oh|sorry|actually||嗯|对|啊|哎|等下|等会|不对|说错了|抱歉|等等|其实|好|麻烦你)[ ,!…\\.]+){0,2}(?:(?:leave (?:the |that |this )? alone|i [a-z]{2,20}ed (?:the |that |this )? (?:earlier|before|already)|(?:no, )?wrong (?:one|item|target)|careful not to (?:break|drop|damage) anything|(?:the )?(?:wait|countdown|round)(?:'s| is) over) *[,;.!?…]+ *)?(?:now )?(?:i'd like you to |please |could you )?(?: |same (?:job|thing|action) on )the other (?: once)?(?: (?:instead|now|first|for me|for us|please|this time|after all)){0,2}(?:, (?:would you|please))?|(?:(?:ok|right|well|no|okay|hey|oh|sorry|actually||嗯|对|啊|哎|等下|等会|不对|说错了|抱歉|等等|其实|好|麻烦你)[ ,!…\\.]+){0,2}(?:(?:别(?:动|碰|管)|我(?:刚才)?已经(?:[给对把将]?(?:一下|一遍|来)?|)了|指错了|选错了|搞错了|小心,?别(?:摔坏|弄坏|碰坏)东西|(?:倒数|倒计时|这轮)结束了) *[,;.!?…]+ *)?(?:目前|这回|这次|现在|那就|还是|就|先|改成|换成|我要|再|请|能不能|你|帮我|给我|麻烦){0,3}(?:|把|给|对|将)另(?:一?[条项件个首面只口张株部本页段块份辆架台箱枚支位把盏扇路组艘座颗袋盒瓶对双根幅])(?:)?(?:吧|呀|就好|啊|就行|一下|了|嘛|哈|呢|一遍|一次){0,2}|(?:(?:ok|right|well|no|okay|hey|oh|sorry|actually||嗯|对|啊|哎|等下|等会|不对|说错了|抱歉|等等|其实|好|麻烦你)[ ,!…\\.]+){0,2}the other  (?:is|looks like) a better (?:pick|choice|option) *[,;.!?…]+ *do it on that one instead) *[.!?。！？…]*$",
-                RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(20));
+            internal static readonly LiteralGuard Complement = new LiteralGuard("^(?:(?:(?:ok|right|well|no|okay|hey|oh|sorry|actually||嗯|对|啊|哎|等下|等会|不对|说错了|抱歉|等等|其实|好|麻烦你)[ ,!…\\.]+){0,2}(?:(?:leave (?:the |that |this )? alone|i [a-z]{2,20}ed (?:the |that |this )? (?:earlier|before|already)|(?:no, )?wrong (?:one|item|target)|careful not to (?:break|drop|damage) anything|(?:the )?(?:wait|countdown|round)(?:'s| is) over) *[,;.!?…]+ *)?(?:now )?(?:i'd like you to |please |could you )?(?: |same (?:job|thing|action) on )the other (?: once)?(?: (?:instead|now|first|for me|for us|please|this time|after all)){0,2}(?:, (?:would you|please))?|(?:(?:ok|right|well|no|okay|hey|oh|sorry|actually||嗯|对|啊|哎|等下|等会|不对|说错了|抱歉|等等|其实|好|麻烦你)[ ,!…\\.]+){0,2}(?:(?:别(?:动|碰|管)|我(?:刚才)?已经(?:[给对把将]?(?:一下|一遍|来)?|)了|指错了|选错了|搞错了|小心,?别(?:摔坏|弄坏|碰坏)东西|(?:倒数|倒计时|这轮)结束了) *[,;.!?…]+ *)?(?:目前|这回|这次|现在|那就|还是|就|先|改成|换成|我要|再|请|能不能|你|帮我|给我|麻烦){0,3}(?:|把|给|对|将)另(?:一?[条项件个首面只口张株部本页段块份辆架台箱枚支位把盏扇路组艘座颗袋盒瓶对双根幅])(?:)?(?:吧|呀|就好|啊|就行|一下|了|嘛|哈|呢|一遍|一次){0,2}|(?:(?:ok|right|well|no|okay|hey|oh|sorry|actually||嗯|对|啊|哎|等下|等会|不对|说错了|抱歉|等等|其实|好|麻烦你)[ ,!…\\.]+){0,2}the other  (?:is|looks like) a better (?:pick|choice|option) *[,;.!?…]+ *do it on that one instead) *[.!?。！？…]*$", 20, "do it on that one instead|same action on the other |same job on the other |same thing on the other |对另|将另|把另|给另| the other |另");
             internal static readonly Regex QuotedWithdrawal = new Regex("^(?:(?:(?:the )?(?:[a-z]{1,18}||) (?:said|says|reads?|wrote|reported) |i wrote )(?:“[^\"“”「」]{1,60}”|\"[^\"“”「」]{1,60}\"|「[^\"“”「」]{1,60}」)(?: by mistake)?(?: +but |, but | *[,;.!?]+ *)(?:now )?(?:i(?:'m| am) (?:asking|telling) you to |i want you to |please |you should )(?:cancel|call off|stop|drop) (?:this|that|the|my) (?:whole |entire |previous )?(?:job|order|request|plan|thing|task)|(?:(?:||[一-鿿]{1,6})(?:说的是|说|写的是|上写着|写着|误写成了|讲的是)|不用管(?:[一-鿿]{1,4})里那句|别管[一-鿿]{1,4}上的)(?:“[^\"“”「」]{1,60}”|\"[^\"“”「」]{1,60}\"|「[^\"“”「」]{1,60}」) *[,;.!?…]+ *(?:现在)?(?:我让你|请你|你现在|我想让你|我要你做的是|我要你|我现在要你|请|麻烦你?|帮我)(?:把)?(?:整[条个件]?|刚才的|这条|这个|上一个)?(?:命令|请求|操作|任务|动作)(?:取消|撤回|撤销|作废|停下)(?:掉|了|吧)?|(?:(?:||[一-鿿]{1,6})(?:说的是|说|写的是|上写着|写着|误写成了|讲的是)|不用管(?:[一-鿿]{1,4})里那句|别管[一-鿿]{1,4}上的)(?:“[^\"“”「」]{1,60}”|\"[^\"“”「」]{1,60}\"|「[^\"“”「」]{1,60}」) *[,;.!?…]+ *(?:现在)?(?:我让你|请你|你现在|我想让你|我要你做的是|我要你|我现在要你|请|麻烦你?|帮我)(?:取消|撤销|停下|别动|别做了|停手|停)(?:全部|所有|整条命令|这个任务|吧|了)?) *[.!?。！？…]*$",
                 RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(20));
             internal static readonly Regex OutsideOrder = new Regex("^(?:(?:(?:the )?(?:[a-z]{1,18}||) (?:said|says|reads?|wrote|reported) |i wrote )(?:“[^\"“”「」]{1,60}”|\"[^\"“”「」]{1,60}\"|「[^\"“”「」]{1,60}」)(?: by mistake)?(?: +but |, but | *[,;.!?]+ *)(?:now )?(?:i(?:'m| am) (?:asking|telling) you to |i want you to |please |you should ) (?:the |that |this )?(?: once)?(?: (?:instead|now|first|for me|for us|please|this time|after all)){0,2}|(?:(?:||[一-鿿]{1,6})(?:说的是|说|写的是|上写着|写着|误写成了|讲的是)|不用管(?:[一-鿿]{1,4})里那句|别管[一-鿿]{1,4}上的)(?:“[^\"“”「」]{1,60}”|\"[^\"“”「」]{1,60}\"|「[^\"“”「」]{1,60}」) *[,;.!?…]+ *(?:现在)?(?:我让你|请你|你现在|我想让你|我要你做的是|我要你|我现在要你|请|麻烦你?|帮我)(?:再|先|请|就|麻烦|劳驾|帮我|现在|来){0,2}(?:[给对把将]?(?:一下|一遍|来)?|)(?:吧|呀|就好|啊|就行|一下|了|嘛|哈|呢|一遍|一次){0,2}|(?:ignore|disregard) (?:“[^\"“”「」]{1,60}”|\"[^\"“”「」]{1,60}\"|「[^\"“”「」]{1,60}」) (?:in|on) the (?:log|label|screen|sign|note) *[,;.!?…]+ *(?:please )? (?:the |that |this )?(?: once)?(?: (?:instead|now|first|for me|for us|please|this time|after all)){0,2}) *[.!?。！？…]*$",
@@ -83,8 +81,7 @@ namespace LSM.GameAI.Cooperation
             internal static readonly Regex KeepVerb = new Regex("^(?:(?:(?:ok|right|well|no|okay|hey|oh|sorry|actually||嗯|对|啊|哎|等下|等会|不对|说错了|抱歉|等等|其实|好|麻烦你)[ ,!…\\.]+){0,2}(?:动作|操作|做法)(?:没错|不改|还是原来[的]?|不变) *[,;.!?…]+ *(?:我说的是|要的是|换成|应该是|是)(?: *[,;.!?…]+ *(?:确定|对了?|嗯|是|好|行|可以|就这(?:样|么办|条|个)|照做|动手|现在就做|没错|我没说错)(?:了|吧|啊)?){0,2}|(?:(?:ok|right|well|no|okay|hey|oh|sorry|actually||嗯|对|啊|哎|等下|等会|不对|说错了|抱歉|等等|其实|好|麻烦你)[ ,!…\\.]+){0,2}(?:名字|目标|对象)(?:说错了|错了|选错了) *[,;.!?…]+ *别动 *[,;.!?…]+ *(?:改成|换成|是) *[,;.!?…]+ *(?:做法|动作|操作)(?:不变|照旧)|(?:(?:ok|right|well|no|okay|hey|oh|sorry|actually||嗯|对|啊|哎|等下|等会|不对|说错了|抱歉|等等|其实|好|麻烦你)[ ,!…\\.]+){0,2}(?:(?:说错了|弄错了|搞错了|不对|改一下|选错了|讲错了|说反了) *[,;.!?…]+ *)?别动 *[,;.!?…]+ *(?:是|换|换成|改成) *[,;.!?…]+ *(?:对|是的|嗯) *[,;.!?…]+ *(?:就)?(?:换|选|要)它|(?:(?:ok|right|well|no|okay|hey|oh|sorry|actually||嗯|对|啊|哎|等下|等会|不对|说错了|抱歉|等等|其实|好|麻烦你)[ ,!…\\.]+){0,2}(?:别换成|看着也不错) *[,;.!?…]+ *(?:就|还是)按(?:原计划|之前的计划|刚才说的)处理(?:吧|呀|就好|啊|就行|一下|了|嘛|哈|呢|一遍|一次){0,2}|(?:(?:ok|right|well|no|okay|hey|oh|sorry|actually||嗯|对|啊|哎|等下|等会|不对|说错了|抱歉|等等|其实|好|麻烦你)[ ,!…\\.]+){0,2}(?:don't switch to (?:the |that |this )?|the other  might be a better (?:choice|pick|option)) *[,;.!?…]+ *(?:still,? )?stick with (?:the |that |this )?(?: and do it now|\\. go ahead)) *[.!?。！？…]*$|^(?:(?:(?:wait|actually|correction|on second thought), +)?(?:please |just )?(?:switch|change) (?:it|that|this|the target) to (?:the|this|that) (?: instead)?|(?:(?:wait|actually|correction|on second thought), +)?(?:please |just )?(?:switch to|make it) (?:the|this|that)  instead|(?:(?:等等|等一下|等下|我改主意了)[,，] *)?(?:(?:把)?目标|(?:动作照旧|照刚才的做)[,，] *(?:目标)?)(?:改成|改为|换成)(?:|[这那]一?[个只件条张台本盏把块艘支])(?:吧|就好)?|(?:(?:等等|等一下|等下|我改主意了)[,，] *)?(?:改成|改为|换成)[这那]一?[个只件条张台本盏把块艘支](?:吧|就好)?)[.!。！]?$",
                 RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(20));
             internal static readonly char[] QuoteStarts = { '“', '"', '「' };
-            internal static readonly Regex ExitOrder = new Regex("(?:^|[,;.!…] *)(?:(?:so|actually|anyway|never mind|no|okay|ok|well|then|on second thought)[, ]+){0,2}(?:(?:can|could|would) you |please |just )?(?:go ahead and )?(?:drop|cancel|withdraw|ditch|scrap|scratch|forget|retract|call off|disregard|rescind) (?:(?:the|that|this|my|our|your|those|all|both|both of the) )(?:(?!(?:and|or|but|then|after|if|when|except|not|never|new|don't) )[a-z'-]{1,20} ){0,2}(?:order|request|instruction|plan|task|command|booking|idea|operation|action|job)s?(?: for now| please|, please| right now| altogether| completely|, thanks)?[.!]*$",
-                RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(20));
+            internal static readonly LiteralGuard ExitOrder = new LiteralGuard("(?:^|[,;.!…] *)(?:(?:so|actually|anyway|never mind|no|okay|ok|well|then|on second thought)[, ]+){0,2}(?:(?:can|could|would) you |please |just )?(?:go ahead and )?(?:drop|cancel|withdraw|ditch|scrap|scratch|forget|retract|call off|disregard|rescind) (?:(?:the|that|this|my|our|your|those|all|both|both of the) )(?:(?!(?:and|or|but|then|after|if|when|except|not|never|new|don't) )[a-z'-]{1,20} ){0,2}(?:order|request|instruction|plan|task|command|booking|idea|operation|action|job)s?(?: for now| please|, please| right now| altogether| completely|, thanks)?[.!]*$", 20, "call off |cancel |disregard |ditch |drop |forget |rescind |retract |scrap |scratch |withdraw ");
             internal static readonly Regex SelectReport = new Regex("^(?:(?:[远近]远?看去|[远近]处看|你看|你瞧|看|听|听说|我看|我记得|我觉得|你知道吗|刚才|刚刚|昨天|原来|好像|其实|咦|欸|哎|哎呀|哦|嗯|啊|呀|说起来|那个|这个|)[, ]*){0,2}(?:[一-鿿]{4,32}|(?:的|上|里|边上|旁边|刚|刚才|刚刚|看起来|看着|听起来|好像|原来|原先|今天|昨天|平时|这会儿|现在|已经|明明|还剩|只剩|不见|一直|看上去|总是|经常|不太|有点|好像)[^,;.!?…]{2,34}|[^,;.!?…]{1,18}(?:着|比|时|已经|的时候|就会|好像|看上去|要是|一旦|似乎|感觉|原来|刚刚)[^,;.!?…]{1,20}|[^,;.!?…]{3,32}(?:了|过|着呢|的呀|得很|呢|啦|吗|啊|呀|似的|一样|吧))|^(?:(?:hey|look|huh|oh|actually|)[, ]+)?(?:(?:(?:i'm|i am|he's|she's|they're|we're|i was|we were|they were) (?:just |still |busy |currently )?[a-z]{2,16}ing |(?:something|someone)(?:'s| is| was) |(?:from (?:here|there|my angle|where i am)|in (?:this|the) light), )[^,;.!?…]{0,40}|there(?:'s| is| are| was| were| has been| have been) [^,;.!?…]{0,52}(?:'s|[ ,.;!?]|$)|(?:(?:that|my|the|our|this|your) )?(?:'s [a-z]+ | (?:still |only |just |already |barely |usually |always |suddenly )?(?:(?!thanks |please )[a-z]{2,16}s|is|are|was|were|had|has|have|hasn't|did|didn't|looks?|looked|seems?|sounds?|smells?|feels?|used to|will|won't|can't|keeps?|kept|sits?|stands?|went|fell|remains?|doesn't|does|[a-z]{3,16}ed) ))",
                 RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(20));
             internal static readonly Regex Effort = new Regex("^(?:(?:[这那]个?|把|给|光|光是|要把|光把|想把|如果把|要是把|要是|要)?(?:||要|这|那个||的话|要是|如果)(?:起来|一下|一次|一遍|的话)?[, ]?(?:(?:至少|差不多|估计|大概要|起码|光是|怕是|大概|可)?(?:都|还|就)?(?:得|也得|要|需要|少说要|用掉|消耗|得有|要花|要用|花|耗费)(?:有|用|花|费|叫|找|等|耗|凑|请|上|至少|大约|差不多|将近|整整){0,2}(?:[半一二两三四五六七八九十百千几多少\\d]{1,6}|好几|起码俩)(?:个?人|名(?:玩家|工人|同伴)|双手|趟|回合|秒钟?|分钟?|小时|天|格|块钱?|点|枚|把钥匙|台|瓶|组|步|升)(?:一起|同时|合力|才能|才行|去|来|才|帮忙||干|够|了|的|呢|啊|吧|耶|哦|吗|呀|才够|就够了){0,6})|(?:|(?:to |just to )? (?:the |this |that )?) (?:would |will |might |still |usually |probably )?(?:costs?|needs?|takes?|requires?|uses?) (?:(?:another |at least |about |nearly )?(?:a|an|one|two|three|four|five|six|several|[0-9]{1,5}) )(?:people|pairs? of hands|workers?|of us|persons?|players?|hands?|minutes?|hours?|turns?|seconds?|trips?|coins?|points?|keys?|charges?|batteries)(?: (?:to |just to )?(?: it| that)?| (?:each|alone|again|at least))?|(?:it|that|this) (?:would |will |might |still |usually |probably )?(?:costs?|needs?|takes?|requires?|uses?) (?:(?:another |at least |about |nearly )?(?:a|an|one|two|three|four|five|six|several|[0-9]{1,5}) )(?:people|pairs? of hands|workers?|of us|persons?|players?|hands?|minutes?|hours?|turns?|seconds?|trips?|coins?|points?|keys?|charges?|batteries) (?:just )?to  (?:the |this |that )?|(?:we|you|they|i)(?:'d|'ll| would| still| will)? need (?:(?:another |at least |about |nearly )?(?:a|an|one|two|three|four|five|six|several|[0-9]{1,5}) )(?:people|pairs? of hands|workers?|of us|persons?|players?|hands?|minutes?|hours?|turns?|seconds?|trips?|coins?|points?|keys?|charges?|batteries) to  (?:the |this |that )?|(?:the |this |that ) (?:would |will )?(?:take|takes|need|needs|require|requires) (?:(?:another |at least |about |nearly )?(?:a|an|one|two|three|four|five|six|several|[0-9]{1,5}) )(?:people|pairs? of hands|workers?|of us|persons?|players?|hands?|minutes?|hours?|turns?|seconds?|trips?|coins?|points?|keys?|charges?|batteries) to )[.!?…]*$",
@@ -512,6 +509,435 @@ namespace LSM.GameAI.Cooperation
         }
 
 
+        static readonly Regex ClassGroup = new Regex("(?<![a-z0-9_-])(?:out of|of|among|between|from) (?:the|these|those) (?:(two|three|four|five|six|[2-6]) )?(|(?!(?:two|three|four|five|six|[0-9]|ones) )[a-z][a-z-]{0,20}(?: [a-z][a-z-]{0,20}){0,2}s)(?=$|[, .!?])",
+            RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(20));
+        static readonly Regex ClassPick = new Regex("^(?:(?:,? )?, (?:(?:i choose|i'll take|i'd say|i'll go with|let's (?:do|take|pick)|go with|go for|take|pick|choose|use) )?(?:please )?(?: (?:on |for |to |of |at |from )?)?(?:(?:the|that|this) )?(?:(?: one)?|one (?:that(?:'s| is) )?)(?: with )?|(?:,? )?(?:(?:i choose|i'll take|i'd say|i'll go with|let's (?:do|take|pick)|go with|go for|take|pick|choose|use) )?(?:(?:can|could|would|will) you )?(?:please )?(?: (?:on |for |to |of |at |from )?)?(?:(?:the|that|this) )?(?:(?: one)?|one (?:that(?:'s| is) )?) (?: with )?)(?:,? (?:please|thanks|thank you|yeah|for me))?(?:, )?[.!]?$",
+            RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(20));
+        static readonly Regex ClassZhIntro = new Regex("^(?:,? *)?(?:那就|就|先)?(?:请你?|帮我|给我|把)?(?:)?[那这]?([两二三四五六2-6])[个只件张条本位块座面袋枚颗盏把台辆支朵棵箱艘幅罐架卷扇片对套根瓶杯头匹份路尊排串组株双盆栋道批列格]?(|[㐀-鿿]{1,8}?)(?:(?:里头|里面|里|中|当中|之中),?|,)",
+            RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(20));
+        static readonly Regex ClassZhSet = new Regex("^(?:,? *)?(?:那就|就|先)?(?:请你?|帮我|给我|把)?(?:)?[那这]?([两二三四五六2-6])[个只件张条本位块座面袋枚颗盏把台辆支朵棵箱艘幅罐架卷扇片对套根瓶杯头匹份路尊排串组株双盆栋道批列格]?(|[㐀-鿿]{1,8}?)(?:(?:里头|里面|里|中|当中|之中),?|,)(?:就|选|挑|要|请|帮我|你|先)?(?:)?手?的?(?:(?:[这那]一?|一)[个只件张条本位块座面袋枚颗盏把台辆支朵棵箱艘幅罐架卷扇片对套根瓶杯头匹份路尊排串组株双盆栋道批列格])?(?:,?(?:帮我|给我|帮忙|先|请你?)?(?:一下|下)?)?(?:吧|呗|啦)?(?:,(?:|谢谢|没错|谢啦|就它|辛苦啦?|(?:更|比较)?好[认找拿记看辨]))?[.!]?$",
+            RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(20));
+        static readonly Regex ClassReference = new Regex("(?<![a-z0-9_-])(?:(?:the |this |that |whichever )(?:(?:very )? ((?:|[a-z][a-z-]{0,20}(?: [a-z][a-z-]{0,20}){0,2}))|((?:|[a-z][a-z-]{0,20}(?: [a-z][a-z-]{0,20}){0,2}))(?:'s| (?:that(?:'s| is)|which is|is))? (?:(?:all the way |way )(?:over )?)?)|(?: ()|()(?:'s| (?:that(?:'s| is)|which is|is))? (?:(?:all the way |way )(?:over )?)?))(?=$|[, .!?])|手?的?(?:(?:[这那]一?|一)[个只件张条本位块座面袋枚颗盏把台辆支朵棵箱艘幅罐架卷扇片对套根瓶杯头匹份路尊排串组株双盆栋道批列格])?()|手?的?(?:[这那]一?|一)[个只件张条本位块座面袋枚颗盏把台辆支朵棵箱艘幅罐架卷扇片对套根瓶杯头匹份路尊排串组株双盆栋道批列格]((?!的)[㐀-鿿]{1,8}?)(?=$|[,.!?的吧啦呗]||就好|就行|给我|帮我)|的((?![这那一])[㐀-鿿]{1,6})(?=,(?:请|劳驾|试着|帮|给|麻烦))|()里?手?的?(?:[这那]一?|一)[个只件张条本位块座面袋枚颗盏把台辆支朵棵箱艘幅罐架卷扇片对套根瓶杯头匹份路尊排串组株双盆栋道批列格]",
+            RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(20));
+        static readonly Regex ClassDeictic = new Regex("(?:([你我])(?:跟前|面前|手边|身旁|这边|身边))?的?(?:[这那]一?|一)[个只件张条本位块座面袋枚颗盏把台辆支朵棵箱艘幅罐架卷扇片对套根瓶杯头匹份路尊排串组株双盆栋道批列格](?=,(?:请|劳驾|试着|帮|给|麻烦))",
+            RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(20));
+        static readonly Regex ClassSideAnswer = new Regex("^(?:,? )?(?:the|this|that)  (?:|[a-z][a-z-]{0,20}(?: [a-z][a-z-]{0,20}){0,2})(?:,? (?:please|thanks|thank you|yeah|for me))?(?:, )?[.!]?$",
+            RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(20));
+        static readonly Regex ClassOrdinal = new Regex("(?<![a-z0-9_-])(?:the )?(first|second|third|fourth|fifth|sixth|[1-6](?:st|nd|rd|th)) ((?:|[a-z][a-z-]{0,20}(?: [a-z][a-z-]{0,20}){0,2})) from (?:the )?(?=$|[,.! ])|从手?(?:往[㐀-鿿]数|数)?第([一二三四五六1-6])[个只件张条本位块座面袋枚颗盏把台辆支朵棵箱艘幅罐架卷扇片对套根瓶杯头匹份路尊排串组株双盆栋道批列格]?(|[㐀-鿿]{1,8}?)(?=$|[,.!的]||给我|帮我)",
+            RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(20));
+        static readonly Regex ClassOrder = new Regex("^(?:(?:,? )?(?:(?:i choose|i'll take|i'd say|i'll go with|let's (?:do|take|pick)|go with|go for|take|pick|choose|use) )?(?:(?:can|could|would|will) you )?(?:please )?(?: (?:on |for |to |of |at |from )?)?(?: with )?(?:,? (?:please|thanks|thank you|yeah|for me))?(?:, )?|(?:,? *)?(?:请你?|麻烦你?|帮我|给我|劳驾|替我|就|先|挑|选择?|要|那就|把|给|将|让|来个|来|个|给我来个){0,4}(?:(?:一下|下)?)?(?:,?(?:请你?|麻烦你?|帮我|给我|劳驾|替我|就|先|挑|选择?|要|那就|把|给|将|让|来个|来|个|给我来个){0,3}(?:一下|下|版)?)?(?:就好|就行|吧|啦|呗)?(?:,(?:|谢谢|辛苦啦?|谢啦|多谢))?)[.!]?$",
+            RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(20));
+        static readonly Regex ClassAddress = new Regex(", *(?!(?:please|thanks|okay|now|again|once|twice|today|yeah|谢谢|辛苦啦?|没错|对了|好啦|对|谢啦)[.!]?$)(?:[a-z'-]{2,18}|[㐀-鿿]{2,4})[.!]?$",
+            RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(20));
+        static readonly Regex ClassGeneric = new Regex("^(?:one(?: [a-z]+){0,2}|thing|item|object|spot|unit|piece|part|bit|[㐀-鿿])$",
+            RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(20));
+        static readonly Regex ClassLexical = new Regex("^(?:(?:,? )?(?:please )?(?:[a-z][a-z'-]{0,18} ){1,6}(?: [a-z][a-z'-]{0,18}){0,4}(?:,? (?:please|thanks|thank you|yeah|for me))?(?:, )?|(?:,? *)?[㐀-鿿]{0,10},?[㐀-鿿]{1,14}(?:,)?)[.!]?$",
+            RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(20));
+        static readonly Regex ClassQualified = new Regex("^(?:,? *)?(?:请你?|帮我|给我|就|选|挑|要|把|给|){0,3}([㐀-鿿]{1,6})的(?:,?(?:帮我|给我)?(?:一下|下)?)?(?:吧|呗|就好|就行)?(?:,(?:|谢谢|[㐀-鿿]{1,6}是[㐀-鿿]{1,6}的))?[.!]?$",
+            RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(20));
+        static readonly Regex ClassMarked = new Regex("^(?:,? )?(?:([a-z-]{2,16} [a-z-]{2,16}), )?(?:please )?(?: )?(?:the |that )? with (?:the )?([a-z-]{2,16}) ([a-z-]{2,16})(?:,? (?:please|thanks|thank you|yeah|for me))?(?:, )?[.!]?$",
+            RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(20));
+        static readonly Regex ClassOther = new Regex("^(?:(?:,? )?(?:(?:actually|sorry|no), )?(?:(?:the )?other ()|wrong ([a-z][a-z-]{0,20}))(?:, )?(?:[,.] (?:my bad|my mistake|please|(?:the )?(?:|([a-z][a-z-]{0,20}) one)))?|(?:,? *)?(?:我说的是|换成|换|改成|要|就|选)?另(?:一?[个只件张条本位块座面袋枚颗盏把台辆支朵棵箱艘幅罐架卷扇片对套根瓶杯头匹份路尊排串组株双盆栋道批列格])?(?:才对|吧)?(?:,(?:(?:戴|带|有)?(?:(?:[这那]一?|一)[个只件张条本位块座面袋枚颗盏把台辆支朵棵箱艘幅罐架卷扇片对套根瓶杯头匹份路尊排串组株双盆栋道批列格])?|(?:冒|发|泛|闪|带|有)([㐀-鿿]{1,4})的(?:[这那]一?|一)[个只件张条本位块座面袋枚颗盏把台辆支朵棵箱艘幅罐架卷扇片对套根瓶杯头匹份路尊排串组株双盆栋道批列格]))?)[.!]?$",
+            RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(20));
+        static readonly Regex ClassRevision = new Regex("^(?:,? *)?(?:先|要|就|选|挑)?([㐀-鿿]{1,4})的(?:(?:[这那]一?|一)[个只件张条本位块座面袋枚颗盏把台辆支朵棵箱艘幅罐架卷扇片对套根瓶杯头匹份路尊排串组株双盆栋道批列格])?(|[㐀-鿿]{1,6})[,.!…]+(?:哎呀?|啊|哦|呃|唉|欸)?(?:呸|不对|说错了|错了|弄反了|选错了|改成|换成|改为|应该是)[,.!…]*(?:是|要|就|选|改成|换成)?([㐀-鿿]{1,4})的(?:(?:[这那]一?|一)[个只件张条本位块座面袋枚颗盏把台辆支朵棵箱艘幅罐架卷扇片对套根瓶杯头匹份路尊排串组株双盆栋道批列格])?(|[㐀-鿿]{1,6}?)(?:才对|就好|吧|就行)?[.!]?$",
+            RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(20));
+        static readonly Regex ClassUndecided = new Regex("^(?:actually,? )?(?:just )?one of (?:the|these|those) (?:two )?[a-z][a-z-]{0,20}(?: [a-z][a-z-]{0,20}){0,2}s(?: instead)?(?:[, .] ?(?:just one|please))?[.!]?$",
+            RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(20));
+
+        // Only a live name may nominate a member. A shorter expression must
+        // occur at a word boundary in several aliases, not inside a label or ID.
+        static bool ClassEdge(string alias, string word)
+        {
+            int offset = alias.Length - word.Length;
+            if (offset <= 0) return false;
+            bool ascii = Word(word[0]);
+            return alias.EndsWith(word,StringComparison.Ordinal) && (!ascii || alias[offset-1]==' ') ||
+                   alias.StartsWith(word,StringComparison.Ordinal) && (!ascii || alias[word.Length]==' ');
+        }
+
+        HashSet<string> ClassMembers(string word, bool plural, TurnContext frame)
+        {
+            var forms = new List<string> { word };
+            if (plural && word.Length > 2 && word.EndsWith("s",StringComparison.Ordinal))
+            {
+                forms.Add(word.Substring(0,word.Length-1));
+                var suffix = SpatialStem.Match(word);
+                if (suffix.Success)
+                    forms.Add(suffix.Groups[1].Success ? word.Substring(0,word.Length-3)+"y" :
+                              word.Substring(0,word.Length-2));
+            }
+            HashSet<string> peers = null;
+            foreach (string form in forms)
+            {
+                if (glossary.Missing(form,frame)) return null;
+                var exact = new HashSet<string>(StringComparer.Ordinal);
+                var edge = new HashSet<string>(StringComparer.Ordinal);
+                foreach (var item in frame.Items)
+                {
+                    foreach (string name in item.LiteralNames)
+                    {
+                        if (name == form) { exact.Add(item.Id); break; }
+                        if (ClassEdge(name,form)) edge.Add(item.Id);
+                    }
+                }
+                var ids = exact.Count > 0 ? exact : edge;
+                if (ids.Count == 0) continue;
+                if (peers != null && !peers.SetEquals(ids)) return null;
+                peers = ids;
+            }
+            return peers ?? new HashSet<string>(StringComparer.Ordinal);
+        }
+
+        // A general scene description can occur in only a few labels. A
+        // lone suffix is insufficient to narrow an existing global extreme.
+        static bool ClassWitness(string word, HashSet<string> peers, TurnContext frame)
+        {
+            if (peers.Count == frame.Items.Count) return true;
+            HashSet<string> common = null;
+            foreach (var item in frame.Items)
+            {
+                if (!peers.Contains(item.Id)) continue;
+                if (common == null)
+                {
+                    if (item.LiteralNames.Contains(word)) return true;
+                    if (peers.Count < 2) return false;
+                    common = new HashSet<string>(item.LiteralNames.Where(n=>ClassEdge(n,word)),StringComparer.Ordinal);
+                }
+                else common.IntersectWith(item.LiteralNames);
+                if (common.Count == 0) return false;
+            }
+            return common != null;
+        }
+
+        static int ClassNumber(string token)
+        {
+            switch (token)
+            {
+                case "一": case "1": case "first": case "1st": return 1;
+                case "二": case "两": case "2": case "two": case "second": case "2nd": return 2;
+                case "三": case "3": case "three": case "third": case "3rd": return 3;
+                case "四": case "4": case "four": case "fourth": case "4th": return 4;
+                case "五": case "5": case "five": case "fifth": case "5th": return 5;
+                case "六": case "6": case "six": case "sixth": case "6th": return 6;
+                default: return 0;
+            }
+        }
+
+        // Rank before checking permissions. Do not remove inaccessible peers,
+        // use item order to break ties, or silently substitute another origin.
+        static string ClassRank(HashSet<string> peers, int axis, int rank, TurnContext frame)
+        {
+            if (rank < 1 || rank > peers.Count) return "";
+            const double tolerance = .001f;
+            // Widen both the host samples and the binary32 threshold before
+            // subtracting. Avoid sorting or allocating a list for the nearest.
+            double best = double.PositiveInfinity, second = best;
+            string selected = "";
+            var order = rank == 1 ? null : new List<(double cost, string id)>(peers.Count);
+            foreach (var item in frame.Items)
+            {
+                if (!peers.Contains(item.Id)) continue;
+                float value = item.Distance;
+                if (axis < 2 && !frame.Horizontal.TryGetValue(item.Id,out value) ||
+                    axis >= 4 && !frame.PlayerDistances.TryGetValue(item.Id,out value)) return "";
+                if (float.IsNaN(value) || float.IsInfinity(value)) return "";
+                double cost = (axis & 1) == 0 ? value : -value;
+                if (order != null) order.Add((cost, item.Id));
+                else if (cost < best) { second = best; best = cost; selected = item.Id; }
+                else if (cost < second) second = cost;
+            }
+            if (order == null) return second - best > tolerance ? selected : "";
+            if (rank > order.Count) return "";
+            order.Sort((a,b) => a.cost.CompareTo(b.cost));
+            var choice = order[rank-1];
+            if (rank > 1 && choice.cost-order[rank-2].cost <= tolerance ||
+                rank < order.Count && order[rank].cost-choice.cost <= tolerance) return "";
+            return choice.id;
+        }
+
+        Result ClassBind(Result answer, Utterance u, string text, TurnContext frame, long tick,
+                         string subject, string op, string id, string why)
+        {
+            if (id == "" || !HasVerb(op) || glossary.Missing(text,frame)) return Hold("missing_selection");
+            if (answer.Route == "preview" && answer.Verb == op && answer.TargetId == id) return answer;
+            return Review(BindEditPair(op,id,why,text,frame,tick),u,subject);
+        }
+
+        Result ClassQualifiedChoice(Result answer, Utterance u, string text, TurnContext frame,
+                                    long tick, string offered)
+        {
+            var name = u.Names[0];
+            string line = u.Line, full = "", marked = "", doubled = "", style = "", variation = "";
+            if (line.Contains("的"+Item))
+            {
+                var q = ClassQualified.Match(line);
+                if (!q.Success) return null;
+                full = q.Groups[1].Value + name.Alias;
+                if (q.Groups[1].Length > 1) style = full.Substring(1);
+            }
+            else if (line.Contains(Item+" with "))
+            {
+                var q = ClassMarked.Match(line);
+                if (!q.Success) return null;
+                string prefix = q.Groups[2].Value, modifier = q.Groups[3].Value;
+                if (q.Groups[1].Success && q.Groups[1].Value != prefix+" "+modifier)
+                    return Hold("conflicting");
+                full = prefix+" "+name.Alias;
+                string tail = name.Alias.Substring(name.Alias.LastIndexOf(' ')+1);
+                marked = prefix+"-"+modifier+(modifier.EndsWith("e",StringComparison.Ordinal) ? "d " : "ed ")+tail;
+                doubled = prefix+"-"+modifier+modifier[modifier.Length-1]+"ed "+tail;
+                style = marked.Substring(prefix.Length);
+                variation = doubled.Substring(prefix.Length);
+            }
+            else return null;
+            if (glossary.Missing(full,frame) || marked != "" &&
+                (glossary.Missing(marked,frame) || glossary.Missing(doubled,frame)))
+                return Hold("missing_selection");
+            string selected = "";
+            foreach (var item in frame.Items)
+            {
+                if (!name.Ids.Contains(item.Id) || !item.LiteralNames.Contains(full) ||
+                    marked != "" && !item.LiteralNames.Contains(marked) && !item.LiteralNames.Contains(doubled)) continue;
+                if (selected != "") return Hold("ambiguous_identity");
+                selected = item.Id;
+            }
+            // "with ..." can describe the tool rather than a marking. Veto
+            // an unknown modifier only when a live sibling exhibits its form.
+            if (selected == "")
+            {
+                if (style != "" && frame.Items.Any(i=>name.Ids.Contains(i.Id) && i.LiteralNames.Any(n=>
+                    n.Length > style.Length && n.EndsWith(style,StringComparison.Ordinal) ||
+                    variation != "" && n.EndsWith(variation,StringComparison.Ordinal))))
+                    return Hold("unresolved_modifier");
+                return null;
+            }
+            string op = u.Actions.Count == 0 ? offered : u.Actions[0].Ids.First();
+            if (op == "" || offered != "" && op != offered) return Hold("which_action");
+            return ClassBind(answer,u,text,frame,tick,"",op,selected,"qualified_name");
+        }
+
+        Result ClassOtherChoice(Result answer, Utterance u, string text, TurnContext frame,
+                                long tick, string offered, string subject)
+        {
+            if (u.Actions.Count != 0 || offered == "" || u.Names.Count > 2) return null;
+            string line = u.Line;
+            if (line.Contains("one of ") && ClassUndecided.IsMatch(line)) return Hold("which_object");
+            if (!line.Contains("other ") && !line.Contains("wrong ") && !line.Contains("另")) return null;
+            var change = ClassOther.Match(line);
+            if (!change.Success) return null;
+            string alias = change.Groups[2].Value;
+            if (alias != "" && !change.Groups[3].Success) return null;
+            if (alias == "" && u.Names.Count > 0) alias = u.Names[0].Alias;
+            if (alias == "" || subject == "") return Hold("wrong_antecedent");
+            var peers = ClassMembers(alias,false,frame);
+            if (peers == null || peers.Count != 2 || !peers.Contains(subject)) return Hold("which_object");
+            string id = peers.First(t=>t!=subject);
+            if (u.Names.Count > 1 && (u.Names[1].Ids.Count != 1 || !u.Names[1].Ids.Contains(id)))
+                return Hold("conflicting");
+            if (change.Groups[3].Success)
+            {
+                string full = change.Groups[3].Value+" "+alias;
+                if (glossary.Missing(full,frame) || !frame.Items.Any(i=>i.Id==id && i.LiteralNames.Contains(full)))
+                    return Hold("missing_selection");
+            }
+            if (change.Groups[4].Success)
+            {
+                // A descriptive echo may corroborate the *other* member. It
+                // cannot introduce a third name or disambiguate a larger set.
+                string detail = change.Groups[4].Value;
+                int hints = 0;
+                foreach (var item in frame.Items)
+                    foreach (var term in item.LiteralNames.Distinct(StringComparer.Ordinal))
+                        if (term.Contains(detail))
+                        {
+                            if (item.Id != id) return Hold("conflicting");
+                            ++hints;
+                        }
+                if (hints < 2) return Hold("unresolved_modifier");
+            }
+            return ClassBind(answer,u,text,frame,tick,subject,offered,id,"other_in_pair");
+        }
+
+        Result ClassRevisionChoice(Result answer, Utterance u, string text, TurnContext frame,
+                                   long tick, string offered, string subject)
+        {
+            var change = ClassRevision.Match(u.Line);
+            if (!change.Success) return null;
+            string first = change.Groups[2].Value, next = change.Groups[4].Value;
+            if (first == Item.ToString() && next == Item.ToString() && u.Names.Count == 2)
+            {
+                first = u.Names[0].Alias;
+                next = u.Names[1].Alias;
+            }
+            if (first != next || first == Item.ToString()) return null;
+            string before = change.Groups[1].Value+first, after = change.Groups[3].Value+next;
+            if (glossary.Missing(before,frame) || glossary.Missing(after,frame)) return Hold("missing_selection");
+            string previous = "", selected = "";
+            foreach (var item in frame.Items)
+            {
+                if (item.LiteralNames.Contains(before))
+                {
+                    if (previous != "") return Hold("which_object");
+                    previous = item.Id;
+                }
+                if (item.LiteralNames.Contains(after))
+                {
+                    if (selected != "") return Hold("which_object");
+                    selected = item.Id;
+                }
+            }
+            if (previous == "" || selected == "" || previous == selected) return Hold("which_object");
+            return ClassBind(answer,u,text,frame,tick,subject,offered,selected,"qualified_name");
+        }
+
+        static bool ClassBearing(string s) =>
+            s.Contains("左") || s.Contains("右") || s.Contains("近") || s.Contains("远") ||
+            s.Contains("left") || s.Contains("right") || s.Contains("near") || s.Contains("clos") ||
+            s.Contains("farth") || s.Contains("furth") || s.Contains("distant");
+
+        Result ClassChoice(Result answer, Utterance u, string text, TurnContext frame,
+                           long tick, string offered, string subject)
+        {
+            if (answer.Route != "preview" && answer.Route != "clarify" && answer.Route != "none" ||
+                u.Actions.Count > 2 || u.Verbs.Count > 1 || u.Names.Count > 2) return null;
+            string line = u.Line;
+            if (answer.Route != "none" && offered != "" && u.Actions.Count == 0 &&
+                line.IndexOf('的') >= 0 && line.IndexOf('的') != line.LastIndexOf('的'))
+            {
+                var corrected = ClassRevisionChoice(answer,u,text,frame,tick,offered,subject);
+                if (corrected != null) return corrected;
+            }
+            if (subject != "" || line.Contains("other ") || line.Contains("另一"))
+            {
+                var other = ClassOtherChoice(answer,u,text,frame,tick,offered,subject);
+                if (other != null) return other;
+            }
+            if (u.Names.Count > 1 || u.Actions.Count == 2 && u.Verbs.Count != 1) return null;
+            bool lexical = offered == "" && u.Actions.Count == 0;
+            bool bare = answer.Route == "none" && answer.Reason == "background" &&
+                offered != "" && u.Actions.Count == 0 && u.Names.Count == 0 && subject == "";
+            if (!bare && answer.Route == "none" && (!lexical || answer.Reason != "no_action" &&
+                answer.Reason != "conversation")) return null;
+            if (!ClassBearing(line))
+                return !lexical && u.Names.Count == 1 && u.Actions.Count < 2 &&
+                    answer.Reason != "unavailable" && subject == "" ?
+                    ClassQualifiedChoice(answer,u,text,frame,tick,offered) : null;
+            var bearing = SpatialAxis.Match(line);
+            if (!bearing.Success || bearing.NextMatch().Success) return null;
+            int axis=0;
+            while (axis<6 && !bearing.Groups[axis+1].Success) ++axis;
+            if (axis>=6) return null;
+
+            string masked = line.Remove(bearing.Index,bearing.Length).Insert(bearing.Index,"\ue0ff");
+            if (bare && (axis >= 2 || !ClassSideAnswer.IsMatch(masked))) return null;
+            string word="", projected="";
+            bool plural=false, limited=false, pointer=false;
+            int required=0, rank=1;
+            if (masked.Contains("of ") || masked.Contains("among ") || masked.Contains("between ") ||
+                masked.Contains("from the "))
+            {
+                var group = ClassGroup.Match(masked);
+                if (group.Success)
+                {
+                    string shape = masked.Remove(group.Index,group.Length).Insert(group.Index,"\ue100");
+                    if (!ClassPick.IsMatch(shape))
+                        return answer.Route=="preview" && group.Groups[2].Value != Item.ToString() ?
+                            Hold("which_object") : null;
+                    limited = true;
+                    word = group.Groups[2].Value;
+                    required = ClassNumber(group.Groups[1].Value);
+                    plural = word != Item.ToString();
+                }
+            }
+            if (!limited && (masked.Contains("里") || masked.Contains("中") || masked.Contains("两")))
+            {
+                var group = ClassZhSet.Match(masked);
+                if (group.Success)
+                {
+                    limited = true;
+                    word = group.Groups[2].Value;
+                    required = ClassNumber(group.Groups[1].Value);
+                }
+                else if (ClassZhIntro.IsMatch(masked)) return Hold("which_object");
+            }
+            if (!limited)
+            {
+                if (answer.Reason == "unavailable") return null;
+                bool numbered = axis<2 && (masked.Contains(" from ") || masked.Contains("第"));
+                Match reference = (numbered ? ClassOrdinal : ClassReference).Match(masked);
+                if (!reference.Success && lexical && axis >= 2 && SpatialDegree.IsMatch(bearing.Value))
+                {
+                    reference = ClassDeictic.Match(masked);
+                    pointer = reference.Success;
+                }
+                if (!reference.Success) return null;
+                // "The N left" is a past event. "The N is closer" is a report.
+                if (!numbered && reference.Value.EndsWith("\ue0ff",StringComparison.Ordinal) &&
+                    (bearing.Value == "left" || bearing.Value == "right" ||
+                     !reference.Value.StartsWith("whichever ",StringComparison.Ordinal) &&
+                     (reference.Value.EndsWith(" is \ue0ff",StringComparison.Ordinal) ||
+                      reference.Value.EndsWith("'s \ue0ff",StringComparison.Ordinal)))) return null;
+                if (pointer)
+                {
+                    if (reference.Groups[1].Value == "我") axis = 4 + (axis & 1);
+                }
+                else
+                {
+                    int field=1;
+                    while (field<reference.Groups.Count && !reference.Groups[field].Success) ++field;
+                    if (field == reference.Groups.Count) return null;
+                    if (numbered) rank = ClassNumber(reference.Groups[field++].Value);
+                    word = reference.Groups[field].Value;
+                    if (word.EndsWith(" is",StringComparison.Ordinal)) word=word.Substring(0,word.Length-3);
+                }
+                projected = masked.Remove(reference.Index,reference.Length).Insert(reference.Index,Item.ToString());
+                if (lexical ? !ClassLexical.IsMatch(projected) : !ClassOrder.IsMatch(projected))
+                {
+                    if (word != "" && ClassAddress.IsMatch(projected))
+                    {
+                        if (word == Item.ToString()) return projected.Contains(Item+", ") &&
+                            u.Names.Count == 1 && u.Names[0].Ids.Count > 1 ? Hold("listener_unknown") : null;
+                        var addressed = ClassMembers(word,false,frame);
+                        if (addressed != null && addressed.Count > 1 && ClassWitness(word,addressed,frame))
+                            return Hold("listener_unknown");
+                    }
+                    return null;
+                }
+                if (word == "one" || word == "ones" || word == "it") return null;
+            }
+            bool literal = word == Item.ToString();
+            if (u.Names.Count != (literal ? 1 : 0)) return Hold("conflicting");
+            if (literal) word = u.Names[0].Alias;
+            if (lexical && (limited || Request.Witness.IsMatch(line) || Request.Translate.IsMatch(line) ||
+                Request.Negation.IsMatch(line) || Request.Report.IsMatch(line))) return null;
+            string op = lexical ? LexemeVerb(projected) : u.Actions.Count == 0 ? offered : u.Verbs.First();
+            if (op == "") return null;
+            if (offered != "" && op != offered || u.Actions.Count > 0 && SpatialInflected.IsMatch(u.Actions[0].Alias))
+                return answer.Route == "preview" && limited ? Hold("which_action") : null;
+            var peers = literal ? u.Names[0].Ids : pointer ?
+                new HashSet<string>(frame.Items.Select(t=>t.Id),StringComparer.Ordinal) : ClassMembers(word,plural,frame);
+            if (peers == null) return Hold("missing_selection");
+            bool extreme = SpatialDegree.IsMatch(bearing.Value) || masked.Contains("all the way") ||
+                masked.Contains("way over") || masked.Contains("very last");
+            if (!limited && literal && peers.Count == 1) return null;
+            if (!limited && !literal && !pointer)
+            {
+                // A registered compound beginning with this term is evidence
+                // against extending a missing group to unrelated scene items.
+                if (peers.Count < 2 && (glossary.ClassPrefix(word) ||
+                    word.Contains("-") && word.Contains(" ") && glossary.ClassPrefix(word.Substring(0,word.IndexOf(' ')))))
+                    return Hold("missing_selection");
+                if (peers.Count == 0 && (extreme || word.Contains(" ") || ClassGeneric.IsMatch(word))) return null;
+                if (peers.Count > 0 && extreme && !ClassWitness(word,peers,frame)) return null;
+            }
+            if (peers.Count < 2 || required != 0 && peers.Count != required ||
+                peers.Count > 2 && rank == 1 && !extreme && !masked.Contains(" from ") && !masked.Contains("第"))
+                return Hold("which_object");
+            string id = ClassRank(peers,axis,rank,frame);
+            return ClassBind(answer,u,text,frame,tick,subject,op,id,Reasons[axis]);
+        }
+
+
         Result OrderedTurn(Utterance u, string text, TurnContext frame, long tick, string offered, string subject)
         {
             int n = u.Names.Count, v = u.Actions.Count;
@@ -761,6 +1187,8 @@ namespace LSM.GameAI.Cooperation
             if (glossary==null || answer.Route=="stale" || answer.Reason=="timeout" ||
                 text.Length>160 || line.Length>96 || line.IndexOf('\0')>=0 ||
                 line.Any(c=>c>=0xe0ff && c<=0xe1ff)) return answer;
+            var category = ClassChoice(answer,u,text,frame,tick,offered,subject);
+            if (category != null) return category;
             if (answer.Route != "cancel" && offered != "" && u.Names.Count == 1 &&
                 u.Actions.Count == 0 && Request.SelectReport.IsMatch(line) && !Request.SelectClaim.IsMatch(line))
                 return answer.Route == "preview" || (!u.Collision && (answer.Reason == "no_target" || answer.Reason == "still_deciding" || answer.Reason == "missing_reference")) ? Hold("description","none") : answer;

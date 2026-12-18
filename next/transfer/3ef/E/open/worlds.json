@@ -1,0 +1,767 @@
+[
+  {
+    "id": "saltwind_kite_field",
+    "actor": "omi",
+    "addresses": [
+      "Omi",
+      "欧弥"
+    ],
+    "verbs": {
+      "launch": [
+        "launch",
+        "fly",
+        "send up",
+        "get airborne",
+        "放飞",
+        "放上天",
+        "放起来",
+        "放"
+      ],
+      "pack": [
+        "pack",
+        "pack up",
+        "put away",
+        "打包",
+        "装包",
+        "收起来",
+        "收好",
+        "装起来"
+      ],
+      "decorate": [
+        "decorate",
+        "dress up",
+        "装饰",
+        "打扮",
+        "点缀"
+      ],
+      "inspect": [
+        "inspect",
+        "check",
+        "look over",
+        "检查",
+        "查看",
+        "检查一下"
+      ]
+    },
+    "items": [
+      {
+        "id": "kingfisher_kite",
+        "label": "kingfisher kite",
+        "names": [
+          "kingfisher kite",
+          "翠鸟风筝",
+          "kingfisher",
+          "翠鸟",
+          "bird kite",
+          "鸟风筝",
+          "鸟形风筝"
+        ],
+        "generation": 1,
+        "verbs": [
+          "launch",
+          "pack",
+          "decorate",
+          "inspect"
+        ],
+        "distance": 11.525624,
+        "player_distance": 10.762899,
+        "horizontal": -7.2,
+        "alignment": 0.7432941
+      },
+      {
+        "id": "pelican_kite",
+        "label": "pelican kite",
+        "names": [
+          "pelican kite",
+          "鹈鹕风筝",
+          "pelican",
+          "鹈鹕",
+          "bird kite",
+          "鸟风筝",
+          "鸟形风筝"
+        ],
+        "generation": 1,
+        "verbs": [
+          "launch",
+          "pack",
+          "decorate",
+          "inspect"
+        ],
+        "distance": 4.844626,
+        "player_distance": 3.907736,
+        "horizontal": 1.52,
+        "alignment": 0.9212496
+      },
+      {
+        "id": "flying_fish_kite",
+        "label": "flying fish kite",
+        "names": [
+          "flying fish kite",
+          "飞鱼风筝",
+          "flying fish",
+          "飞鱼",
+          "fish kite",
+          "鱼风筝",
+          "鱼形风筝"
+        ],
+        "generation": 1,
+        "verbs": [
+          "launch",
+          "pack",
+          "decorate",
+          "inspect"
+        ],
+        "distance": 17.031782,
+        "player_distance": 16.033764,
+        "horizontal": -1.04,
+        "alignment": 0.9978942
+      },
+      {
+        "id": "koi_kite",
+        "label": "koi kite",
+        "names": [
+          "koi kite",
+          "锦鲤风筝",
+          "koi",
+          "锦鲤",
+          "fish kite",
+          "鱼风筝",
+          "鱼形风筝"
+        ],
+        "generation": 1,
+        "verbs": [
+          "launch",
+          "pack",
+          "decorate",
+          "inspect"
+        ],
+        "distance": 11.779643,
+        "player_distance": 11.034491,
+        "horizontal": 7.6,
+        "alignment": 0.7249994
+      },
+      {
+        "id": "maple_leaf_kite",
+        "label": "maple leaf kite",
+        "names": [
+          "maple leaf kite",
+          "枫叶风筝",
+          "maple leaf",
+          "枫叶",
+          "leaf kite",
+          "叶子风筝"
+        ],
+        "generation": 1,
+        "verbs": [
+          "launch",
+          "pack",
+          "decorate",
+          "inspect"
+        ],
+        "distance": 8.2,
+        "player_distance": 7.2,
+        "horizontal": 0.0,
+        "alignment": 1.0
+      },
+      {
+        "id": "crescent_kite",
+        "label": "crescent kite",
+        "names": [
+          "crescent kite",
+          "月牙风筝",
+          "crescent",
+          "moon kite",
+          "月牙",
+          "月亮风筝"
+        ],
+        "generation": 1,
+        "verbs": [
+          "launch",
+          "pack",
+          "decorate",
+          "inspect"
+        ],
+        "distance": 8.030841,
+        "player_distance": 7.12,
+        "horizontal": -3.12,
+        "alignment": 0.8988764
+      }
+    ]
+  },
+  {
+    "id": "copperbox_sound_stage",
+    "actor": "pipkin",
+    "addresses": [
+      "Pipkin",
+      "皮金"
+    ],
+    "verbs": {
+      "play": [
+        "play",
+        "play back",
+        "let me hear",
+        "播放",
+        "放一下",
+        "放一遍",
+        "放一放",
+        "放给我听"
+      ],
+      "loop": [
+        "loop",
+        "put on repeat",
+        "repeat",
+        "循环",
+        "循环播放",
+        "单曲循环",
+        "反复放"
+      ],
+      "reverse": [
+        "reverse",
+        "play backwards",
+        "play in reverse",
+        "倒放",
+        "反着放",
+        "倒过来放"
+      ],
+      "mute": [
+        "mute",
+        "silence",
+        "静音",
+        "关掉声音",
+        "消音"
+      ]
+    },
+    "items": [
+      {
+        "id": "boot_steps",
+        "label": "boot steps",
+        "names": [
+          "boot steps",
+          "靴子脚步声",
+          "bootsteps",
+          "boots",
+          "stomping boots",
+          "靴子声",
+          "靴声",
+          "靴子",
+          "footsteps",
+          "脚步声"
+        ],
+        "generation": 1,
+        "verbs": [
+          "play",
+          "loop",
+          "reverse",
+          "mute"
+        ],
+        "distance": 2.877608,
+        "player_distance": 2.068967,
+        "horizontal": 1.425,
+        "alignment": 0.7249994
+      },
+      {
+        "id": "bare_steps",
+        "label": "bare footsteps",
+        "names": [
+          "bare footsteps",
+          "赤脚脚步声",
+          "bare feet",
+          "barefoot steps",
+          "barefoot footsteps",
+          "光脚声",
+          "赤脚声",
+          "光脚脚步声",
+          "光脚",
+          "footsteps",
+          "脚步声"
+        ],
+        "generation": 1,
+        "verbs": [
+          "play",
+          "loop",
+          "reverse",
+          "mute"
+        ],
+        "distance": 2.841215,
+        "player_distance": 2.018044,
+        "horizontal": -1.35,
+        "alignment": 0.7432941
+      },
+      {
+        "id": "sleigh_bells",
+        "label": "sleigh bells",
+        "names": [
+          "sleigh bells",
+          "雪橇铃声",
+          "sleigh bell",
+          "雪橇铃",
+          "铃铛声",
+          "bell sound",
+          "bells",
+          "铃声"
+        ],
+        "generation": 1,
+        "verbs": [
+          "play",
+          "loop",
+          "reverse",
+          "mute"
+        ],
+        "distance": 2.35,
+        "player_distance": 1.35,
+        "horizontal": 0.0,
+        "alignment": 1.0
+      },
+      {
+        "id": "school_bell",
+        "label": "school bell",
+        "names": [
+          "school bell",
+          "下课铃声",
+          "school chime",
+          "下课铃",
+          "bell sound",
+          "bells",
+          "铃声"
+        ],
+        "generation": 1,
+        "verbs": [
+          "play",
+          "loop",
+          "reverse",
+          "mute"
+        ],
+        "distance": 2.27645,
+        "player_distance": 1.335,
+        "horizontal": -0.585,
+        "alignment": 0.8988764
+      },
+      {
+        "id": "frog_chorus",
+        "label": "frog chorus",
+        "names": [
+          "frog chorus",
+          "蛙鸣声",
+          "frog croaks",
+          "frogs",
+          "frogs croaking",
+          "蛙鸣",
+          "蛙叫声",
+          "青蛙叫",
+          "青蛙声"
+        ],
+        "generation": 1,
+        "verbs": [
+          "play",
+          "loop",
+          "reverse",
+          "mute"
+        ],
+        "distance": 1.699073,
+        "player_distance": 0.7327,
+        "horizontal": 0.285,
+        "alignment": 0.9212496
+      },
+      {
+        "id": "hail_storm",
+        "label": "hailstorm",
+        "names": [
+          "hailstorm",
+          "冰雹声",
+          "hail",
+          "hailstones",
+          "hail storm",
+          "冰雹",
+          "下冰雹声"
+        ],
+        "generation": 1,
+        "verbs": [
+          "play",
+          "loop",
+          "reverse",
+          "mute"
+        ],
+        "distance": 4.00475,
+        "player_distance": 3.006331,
+        "horizontal": -0.195,
+        "alignment": 0.9978942
+      }
+    ]
+  },
+  {
+    "id": "glassreef_nursery",
+    "actor": "ivara",
+    "addresses": [
+      "Ivara",
+      "伊瓦拉"
+    ],
+    "verbs": {
+      "water": [
+        "water",
+        "give a drink",
+        "浇水",
+        "浇点水",
+        "浇一下",
+        "浇浇",
+        "浇"
+      ],
+      "rotate": [
+        "rotate",
+        "turn",
+        "转动",
+        "转一下",
+        "转一转",
+        "转个面",
+        "转盆",
+        "转"
+      ],
+      "repot": [
+        "repot",
+        "re-pot",
+        "put in a new pot",
+        "换盆",
+        "换个盆",
+        "换花盆",
+        "换个花盆"
+      ],
+      "fertilize": [
+        "fertilize",
+        "fertilise",
+        "feed",
+        "施肥",
+        "施点肥",
+        "上肥",
+        "加点肥",
+        "追肥"
+      ]
+    },
+    "items": [
+      {
+        "id": "star_orchid",
+        "label": "star orchid",
+        "names": [
+          "star orchid",
+          "星兰",
+          "star-flower orchid",
+          "星兰花",
+          "orchid",
+          "兰花"
+        ],
+        "generation": 1,
+        "verbs": [
+          "water",
+          "rotate",
+          "repot",
+          "fertilize"
+        ],
+        "distance": 2.780344,
+        "player_distance": 1.831751,
+        "horizontal": 0.7125,
+        "alignment": 0.9212496
+      },
+      {
+        "id": "honey_orchid",
+        "label": "honey orchid",
+        "names": [
+          "honey orchid",
+          "蜜兰",
+          "honey-scented orchid",
+          "蜜兰花",
+          "orchid",
+          "兰花"
+        ],
+        "generation": 1,
+        "verbs": [
+          "water",
+          "rotate",
+          "repot",
+          "fertilize"
+        ],
+        "distance": 8.513968,
+        "player_distance": 7.515827,
+        "horizontal": -0.4875,
+        "alignment": 0.9978942
+      },
+      {
+        "id": "cloud_pine",
+        "label": "cloud pine bonsai",
+        "names": [
+          "cloud pine bonsai",
+          "云松盆景",
+          "cloud pine",
+          "云松",
+          "pine bonsai",
+          "松树盆景",
+          "bonsai",
+          "盆景"
+        ],
+        "generation": 1,
+        "verbs": [
+          "water",
+          "rotate",
+          "repot",
+          "fertilize"
+        ],
+        "distance": 5.826931,
+        "player_distance": 5.045109,
+        "horizontal": -3.375,
+        "alignment": 0.7432941
+      },
+      {
+        "id": "plum_bonsai",
+        "label": "plum bonsai",
+        "names": [
+          "plum bonsai",
+          "梅树盆景",
+          "plum tree",
+          "梅树",
+          "梅花盆景",
+          "bonsai",
+          "盆景"
+        ],
+        "generation": 1,
+        "verbs": [
+          "water",
+          "rotate",
+          "repot",
+          "fertilize"
+        ],
+        "distance": 4.375,
+        "player_distance": 3.375,
+        "horizontal": 0.0,
+        "alignment": 1.0
+      },
+      {
+        "id": "lantern_vine",
+        "label": "lantern vine",
+        "names": [
+          "lantern vine",
+          "灯笼藤",
+          "lantern creeper",
+          "灯笼藤蔓"
+        ],
+        "generation": 1,
+        "verbs": [
+          "water",
+          "rotate",
+          "repot",
+          "fertilize"
+        ],
+        "distance": 4.258979,
+        "player_distance": 3.3375,
+        "horizontal": -1.4625,
+        "alignment": 0.8988764
+      },
+      {
+        "id": "pearl_ivy",
+        "label": "pearl ivy",
+        "names": [
+          "pearl ivy",
+          "珍珠常春藤",
+          "ivy",
+          "常春藤",
+          "珍珠藤"
+        ],
+        "generation": 1,
+        "verbs": [
+          "water",
+          "rotate",
+          "repot",
+          "fertilize"
+        ],
+        "distance": 5.9375,
+        "player_distance": 5.172418,
+        "horizontal": 3.5625,
+        "alignment": 0.7249994
+      }
+    ]
+  },
+  {
+    "id": "skyquay_bastion",
+    "actor": "kestra",
+    "addresses": [
+      "Kestra",
+      "凯丝塔"
+    ],
+    "verbs": {
+      "upgrade": [
+        "upgrade",
+        "level up",
+        "improve",
+        "升级",
+        "升一级",
+        "升个级",
+        "升一档"
+      ],
+      "sell": [
+        "sell",
+        "cash in",
+        "卖掉",
+        "卖了",
+        "卖",
+        "出售"
+      ],
+      "shield": [
+        "shield",
+        "put a shield on",
+        "protect",
+        "加盾",
+        "套盾",
+        "上盾",
+        "加个盾",
+        "套个盾",
+        "加护盾",
+        "开盾"
+      ],
+      "overcharge": [
+        "overcharge",
+        "supercharge",
+        "超充",
+        "超载充能",
+        "过载充能",
+        "超量充能"
+      ]
+    },
+    "items": [
+      {
+        "id": "tar_launcher",
+        "label": "tar launcher",
+        "names": [
+          "tar launcher",
+          "沥青发射器",
+          "tar thrower",
+          "沥青炮",
+          "launcher",
+          "发射器"
+        ],
+        "generation": 1,
+        "verbs": [
+          "upgrade",
+          "sell",
+          "shield",
+          "overcharge"
+        ],
+        "distance": 15.145217,
+        "player_distance": 14.24,
+        "horizontal": -6.24,
+        "alignment": 0.8988764
+      },
+      {
+        "id": "net_launcher",
+        "label": "net launcher",
+        "names": [
+          "net launcher",
+          "捕网发射器",
+          "net thrower",
+          "网炮",
+          "捕网炮",
+          "launcher",
+          "发射器"
+        ],
+        "generation": 1,
+        "verbs": [
+          "upgrade",
+          "sell",
+          "shield",
+          "overcharge"
+        ],
+        "distance": 22.804386,
+        "player_distance": 22.068983,
+        "horizontal": 15.2,
+        "alignment": 0.7249994
+      },
+      {
+        "id": "frost_spire",
+        "label": "frost spire",
+        "names": [
+          "frost spire",
+          "寒霜尖塔",
+          "ice spire",
+          "冰塔",
+          "寒霜塔",
+          "spire",
+          "尖塔"
+        ],
+        "generation": 1,
+        "verbs": [
+          "upgrade",
+          "sell",
+          "shield",
+          "overcharge"
+        ],
+        "distance": 33.065487,
+        "player_distance": 32.067529,
+        "horizontal": -2.08,
+        "alignment": 0.9978942
+      },
+      {
+        "id": "spark_spire",
+        "label": "spark spire",
+        "names": [
+          "spark spire",
+          "电火花尖塔",
+          "electric spire",
+          "电塔",
+          "火花塔",
+          "spire",
+          "尖塔"
+        ],
+        "generation": 1,
+        "verbs": [
+          "upgrade",
+          "sell",
+          "shield",
+          "overcharge"
+        ],
+        "distance": 22.279138,
+        "player_distance": 21.525798,
+        "horizontal": -14.4,
+        "alignment": 0.7432941
+      },
+      {
+        "id": "saw_turret",
+        "label": "saw turret",
+        "names": [
+          "saw turret",
+          "锯片炮台",
+          "sawblade turret",
+          "锯片炮",
+          "锯炮"
+        ],
+        "generation": 1,
+        "verbs": [
+          "upgrade",
+          "sell",
+          "shield",
+          "overcharge"
+        ],
+        "distance": 15.4,
+        "player_distance": 14.4,
+        "horizontal": 0.0,
+        "alignment": 1.0
+      },
+      {
+        "id": "sonic_cannon",
+        "label": "sonic cannon",
+        "names": [
+          "sonic cannon",
+          "音波炮",
+          "sound cannon",
+          "声波炮",
+          "音波大炮"
+        ],
+        "generation": 1,
+        "verbs": [
+          "upgrade",
+          "sell",
+          "shield",
+          "overcharge"
+        ],
+        "distance": 8.745376,
+        "player_distance": 7.815472,
+        "horizontal": 3.04,
+        "alignment": 0.9212496
+      }
+    ]
+  }
+]

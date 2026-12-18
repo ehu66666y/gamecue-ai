@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "environment": "west-yard",
+  "tasks": [
+    {
+      "id": "yard.gate",
+      "kind": "control",
+      "fallback": "rest",
+      "sources": {
+        "en": "gate.en.json",
+        "zh-CN": "gate.zh.json"
+      },
+      "block": {
+        "en": [
+          "not now"
+        ],
+        "zh-CN": [
+          "先别"
+        ]
+      },
+      "train": "train.json",
+      "calibration": "calibration.json",
+      "validation": "validation.json"
+    }
+  ]
+}

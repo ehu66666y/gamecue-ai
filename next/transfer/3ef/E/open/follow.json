@@ -1,0 +1,674 @@
+[
+  [
+    "skyquay_bastion",
+    "zh",
+    "哈哈，要是能网住天上的月亮就值了。",
+    "",
+    "凯丝塔，捕网发射器帮我超充一下。"
+  ],
+  [
+    "glassreef_nursery",
+    "en",
+    "Look at those roots! Repot it instead.",
+    "",
+    "Please water the lantern vine."
+  ],
+  [
+    "saltwind_kite_field",
+    "en",
+    "Forget the check. Let’s decorate the maple leaf kite.",
+    "",
+    "Check the koi kite, please."
+  ],
+  [
+    "glassreef_nursery",
+    "en",
+    "Oh shoot, wrong label. Pearl ivy, if you don’t mind.",
+    "",
+    "Feed the star orchid for me, please."
+  ],
+  [
+    "copperbox_sound_stage",
+    "zh",
+    "哦对，这段用赤脚脚步声，换它。",
+    "",
+    "让冰雹声循环播放。"
+  ],
+  [
+    "glassreef_nursery",
+    "zh",
+    "它还小，别施肥了，就浇点水。",
+    "",
+    "伊瓦拉，给灯笼藤上肥吧。"
+  ],
+  [
+    "glassreef_nursery",
+    "zh",
+    "哎，下面居然裂了，改成给它换盆吧！",
+    "",
+    "珍珠常春藤麻烦转个面。"
+  ],
+  [
+    "glassreef_nursery",
+    "en",
+    "Hold up, I mixed up the bottles. Don’t do that.",
+    "",
+    "Fertilize the cloud pine bonsai."
+  ],
+  [
+    "saltwind_kite_field",
+    "zh",
+    "啊我看错了，取消检查吧。",
+    "",
+    "欧弥，检查一下月牙风筝。"
+  ],
+  [
+    "glassreef_nursery",
+    "zh",
+    "刚说的先不弄，换成给星兰施肥。",
+    "",
+    "给蜜兰浇点水，拜托啦。"
+  ],
+  [
+    "glassreef_nursery",
+    "en",
+    "Wrong plant. One of the orchids over there, please.",
+    "",
+    "Rotate the lantern vine for me."
+  ],
+  [
+    "skyquay_bastion",
+    "en",
+    "Whoa, it’s still fighting! Shield it instead.",
+    "",
+    "Kestra, sell the saw turret."
+  ],
+  [
+    "copperbox_sound_stage",
+    "zh",
+    "哈哈，突然特想光脚在沙滩上跑一圈。",
+    "",
+    "播放一下赤脚脚步声呗。"
+  ],
+  [
+    "skyquay_bastion",
+    "zh",
+    "我点歪了，想说的是捕网发射器。",
+    "",
+    "锯片炮台卖了吧。"
+  ],
+  [
+    "glassreef_nursery",
+    "en",
+    "Oh it's still damp, forget I asked.",
+    "",
+    "Ivara, water the pearl ivy."
+  ],
+  [
+    "copperbox_sound_stage",
+    "en",
+    "Leave those alone. Play the hailstorm for me instead.",
+    "",
+    "Mute the sleigh bells, Pipkin."
+  ],
+  [
+    "copperbox_sound_stage",
+    "en",
+    "Wait, I need one of the two footstep tracks instead.",
+    "",
+    "Play the frog chorus, Pipkin."
+  ],
+  [
+    "saltwind_kite_field",
+    "zh",
+    "嘿，你说真翠鸟会不会把咱俩当媒婆啊？",
+    "",
+    "翠鸟风筝你给检查一下呗。"
+  ],
+  [
+    "glassreef_nursery",
+    "en",
+    "You know, I could go for a pine nut cookie.",
+    "",
+    "Ivara, repot the cloud pine bonsai."
+  ],
+  [
+    "skyquay_bastion",
+    "en",
+    "Change of plan. Just overcharge it for this wave.",
+    "",
+    "Upgrade the spark spire, please."
+  ],
+  [
+    "skyquay_bastion",
+    "zh",
+    "停停停，刚说的升级先不做了。",
+    "",
+    "帮我升级一下沥青发射器。"
+  ],
+  [
+    "copperbox_sound_stage",
+    "zh",
+    "说错了，换成铃声，两种里有一段太响了。",
+    "",
+    "给蛙鸣声静音，皮金。"
+  ],
+  [
+    "copperbox_sound_stage",
+    "zh",
+    "哎呀是蛙鸣声，刚才我看错行了。",
+    "",
+    "皮金，下课铃声麻烦静音。"
+  ],
+  [
+    "glassreef_nursery",
+    "zh",
+    "先等等，我拿错标签了，应该是灯笼藤。",
+    "",
+    "帮我给蜜兰换盆吧，伊瓦拉。"
+  ],
+  [
+    "skyquay_bastion",
+    "en",
+    "No, I meant a launcher. I can’t see which one’s which from here.",
+    "",
+    "Upgrade the saw turret, Kestra."
+  ],
+  [
+    "skyquay_bastion",
+    "en",
+    "Wonder if the neighbors will finally invite me over.",
+    "",
+    "Sell the sonic cannon, please."
+  ],
+  [
+    "copperbox_sound_stage",
+    "zh",
+    "咱换个更脆的，就雪橇铃。",
+    "",
+    "倒放一下靴子脚步声吧。"
+  ],
+  [
+    "copperbox_sound_stage",
+    "en",
+    "Hang on, cancel that edit, I misread the cue.",
+    "",
+    "Could you reverse the bare footsteps?"
+  ],
+  [
+    "saltwind_kite_field",
+    "en",
+    "On second thought I like it plain. Cancel that.",
+    "",
+    "Omi, decorate the crescent kite."
+  ],
+  [
+    "skyquay_bastion",
+    "zh",
+    "它挺结实的，要不把加盾改成升级吧。",
+    "",
+    "帮捕网发射器加个盾。"
+  ],
+  [
+    "glassreef_nursery",
+    "zh",
+    "算啦，让它在原来的盆里再待几天。",
+    "",
+    "帮梅树盆景换个花盆吧。"
+  ],
+  [
+    "saltwind_kite_field",
+    "en",
+    "There was a rip in its tail the last time we were here.",
+    "",
+    "Please inspect the flying fish kite."
+  ],
+  [
+    "glassreef_nursery",
+    "zh",
+    "嘿，缩小了住在树上应该挺舒服的。",
+    "",
+    "云松盆景你帮我换盆呗。"
+  ],
+  [
+    "copperbox_sound_stage",
+    "en",
+    "Never mind, it’s perfect the way it is.",
+    "",
+    "Pipkin, mute the hailstorm."
+  ],
+  [
+    "skyquay_bastion",
+    "zh",
+    "啊说反了，留它，换成那两台发射器里的一台。",
+    "",
+    "把音波炮卖了，凯丝塔。"
+  ],
+  [
+    "glassreef_nursery",
+    "zh",
+    "不对，昨天刚施过，别加了。",
+    "",
+    "伊瓦拉，珍珠常春藤给施点肥。"
+  ],
+  [
+    "copperbox_sound_stage",
+    "zh",
+    "别放了，我怕隔壁真冲出教室。",
+    "",
+    "皮金，帮我播放下课铃声。"
+  ],
+  [
+    "saltwind_kite_field",
+    "en",
+    "Changed my mind, leave it out.",
+    "",
+    "Please pack up the kingfisher kite for me."
+  ],
+  [
+    "copperbox_sound_stage",
+    "en",
+    "Those were recorded in my kitchen with a bunch of keys.",
+    "",
+    "Loop the sleigh bells for me."
+  ],
+  [
+    "glassreef_nursery",
+    "en",
+    "Scratch the turning. Water the plum bonsai instead, Ivara.",
+    "",
+    "Give the pearl ivy a turn, please."
+  ],
+  [
+    "copperbox_sound_stage",
+    "en",
+    "Oh yikes, mute it instead.",
+    "",
+    "Pipkin, play the school bell."
+  ],
+  [
+    "saltwind_kite_field",
+    "zh",
+    "改一下，换成一只鸟形风筝，我没瞧清是哪只。",
+    "",
+    "咱们装饰一下飞鱼风筝吧。"
+  ],
+  [
+    "saltwind_kite_field",
+    "en",
+    "You know what, just fly it as it is.",
+    "",
+    "Decorate the pelican kite for me."
+  ],
+  [
+    "skyquay_bastion",
+    "zh",
+    "不卖了，换个打法，给锯片炮台超充！",
+    "",
+    "凯丝塔，卖掉寒霜尖塔。"
+  ],
+  [
+    "saltwind_kite_field",
+    "en",
+    "Hmm. Check it first instead, will you?",
+    "",
+    "Omi, fly the kingfisher kite."
+  ],
+  [
+    "glassreef_nursery",
+    "zh",
+    "它朝窗户那边的叶子特别亮。",
+    "",
+    "蜜兰这盆你帮我转一转。"
+  ],
+  [
+    "glassreef_nursery",
+    "en",
+    "Make that the honey orchid, my finger slipped.",
+    "",
+    "Ivara, water the cloud pine bonsai."
+  ],
+  [
+    "glassreef_nursery",
+    "zh",
+    "改成珍珠常春藤，梅树那边我管。",
+    "",
+    "梅树盆景给我浇一下。"
+  ],
+  [
+    "copperbox_sound_stage",
+    "zh",
+    "哎打住，这个我刚才试过了，撤掉刚才的请求。",
+    "",
+    "冰雹声咱们倒放试试。"
+  ],
+  [
+    "saltwind_kite_field",
+    "en",
+    "Uh, the kingfisher kite instead. Same plan.",
+    "",
+    "Omi, launch the koi kite."
+  ],
+  [
+    "saltwind_kite_field",
+    "zh",
+    "打住打住，让它在外头晾着。",
+    "",
+    "麻烦把鹈鹕风筝打包。"
+  ],
+  [
+    "saltwind_kite_field",
+    "en",
+    "Hey, wait, scrap that! There’s a dog on the line.",
+    "",
+    "Go ahead and launch the flying fish kite."
+  ],
+  [
+    "skyquay_bastion",
+    "en",
+    "Huh, I’m on the wrong tab. I meant the sonic cannon.",
+    "",
+    "Can you upgrade the frost spire, Kestra?"
+  ],
+  [
+    "copperbox_sound_stage",
+    "en",
+    "Better idea. Just loop it forwards.",
+    "",
+    "Reverse the frog chorus, please."
+  ],
+  [
+    "copperbox_sound_stage",
+    "en",
+    "Hold on, wrong pad, I meant the school bell!",
+    "",
+    "Can you reverse the hailstorm?"
+  ],
+  [
+    "skyquay_bastion",
+    "en",
+    "Ah, take that back, we’re broke.",
+    "",
+    "Level up the net launcher, please."
+  ],
+  [
+    "glassreef_nursery",
+    "zh",
+    "哎你别动，我挪个位置看就行。",
+    "",
+    "能把灯笼藤转一下吗？"
+  ],
+  [
+    "glassreef_nursery",
+    "en",
+    "Never mind, the crack’s just a shadow. Leave it as is.",
+    "",
+    "Would you repot the star orchid?"
+  ],
+  [
+    "skyquay_bastion",
+    "zh",
+    "来不及了，改给它上盾，先保住再说。",
+    "",
+    "把音波炮升一级，快！"
+  ],
+  [
+    "saltwind_kite_field",
+    "zh",
+    "上回它的尾巴在包里打了三个结。",
+    "",
+    "帮我把锦鲤风筝收起来。"
+  ],
+  [
+    "copperbox_sound_stage",
+    "zh",
+    "这段先算了，给靴子脚步声静音吧。",
+    "",
+    "先放一遍雪橇铃声。"
+  ],
+  [
+    "copperbox_sound_stage",
+    "zh",
+    "啊我想到个玩法，别静音，改成倒放它！",
+    "",
+    "帮我把赤脚脚步声静音。"
+  ],
+  [
+    "glassreef_nursery",
+    "en",
+    "It put out its first bud this morning.",
+    "",
+    "Can you feed the plum bonsai, Ivara?"
+  ],
+  [
+    "glassreef_nursery",
+    "en",
+    "No, the lantern vine. That’s the one facing the wall.",
+    "",
+    "Would you rotate the plum bonsai?"
+  ],
+  [
+    "skyquay_bastion",
+    "zh",
+    "取消这次超充，我还没把怪引过来！",
+    "",
+    "寒霜尖塔现在超充吧。"
+  ],
+  [
+    "skyquay_bastion",
+    "en",
+    "Back off, I’m in the splash zone. Cancel that!",
+    "",
+    "Supercharge the tar launcher, Kestra."
+  ],
+  [
+    "saltwind_kite_field",
+    "zh",
+    "我又有主意了，别收，改成装饰它吧。",
+    "",
+    "欧弥，飞鱼风筝帮我收好。"
+  ],
+  [
+    "saltwind_kite_field",
+    "zh",
+    "嘴瓢了，是翠鸟风筝。",
+    "",
+    "检查一下锦鲤风筝行吗？"
+  ],
+  [
+    "copperbox_sound_stage",
+    "en",
+    "Bet my old teacher just woke up in a cold sweat.",
+    "",
+    "Let's reverse the school bell."
+  ],
+  [
+    "skyquay_bastion",
+    "en",
+    "It took a direct hit just before the siren.",
+    "",
+    "Kestra, shield the net launcher!"
+  ],
+  [
+    "skyquay_bastion",
+    "zh",
+    "我攒了三波的钱才够给它升这一级。",
+    "",
+    "给电火花尖塔升级吧。"
+  ],
+  [
+    "copperbox_sound_stage",
+    "en",
+    "Sorry, make that sleigh bells. My notes are upside down.",
+    "",
+    "Play the boot steps for me."
+  ],
+  [
+    "glassreef_nursery",
+    "en",
+    "Hmm, on second thought, just turn it for now.",
+    "",
+    "Repot the honey orchid, Ivara."
+  ],
+  [
+    "copperbox_sound_stage",
+    "zh",
+    "等会儿，刚才那句收回，节奏还得改。",
+    "",
+    "把靴子脚步声设成循环。"
+  ],
+  [
+    "skyquay_bastion",
+    "zh",
+    "哦哦换寒霜尖塔，怪往那边跑了。",
+    "",
+    "凯丝塔，给沥青发射器套盾！"
+  ],
+  [
+    "glassreef_nursery",
+    "zh",
+    "啊，换云松盆景，那个更上镜。",
+    "",
+    "转一下星兰，我想拍张照。"
+  ],
+  [
+    "saltwind_kite_field",
+    "zh",
+    "嗯……还是枫叶吧，鹈鹕太招摇了。",
+    "",
+    "把鹈鹕风筝放起来吧。"
+  ],
+  [
+    "saltwind_kite_field",
+    "en",
+    "Sorry, got those mixed up. The pelican.",
+    "",
+    "Can you inspect the maple leaf kite, Omi?"
+  ],
+  [
+    "saltwind_kite_field",
+    "en",
+    "Oh, sorry, I meant one of the fish kites.",
+    "",
+    "Pack the maple leaf kite, Omi."
+  ],
+  [
+    "copperbox_sound_stage",
+    "zh",
+    "它开头那半秒混进了我的喷嚏声。",
+    "",
+    "雪橇铃声帮我倒放一下。"
+  ],
+  [
+    "saltwind_kite_field",
+    "zh",
+    "这阵风过了，改成检查鹈鹕风筝吧。",
+    "",
+    "放飞月牙风筝，欧弥！"
+  ],
+  [
+    "saltwind_kite_field",
+    "en",
+    "Heh, I bet the real birds are judging us.",
+    "",
+    "Omi, can you decorate the kingfisher kite?"
+  ],
+  [
+    "copperbox_sound_stage",
+    "zh",
+    "别循环啦，它正常放一遍就够了。",
+    "",
+    "皮金，蛙鸣声给我循环一下。"
+  ],
+  [
+    "saltwind_kite_field",
+    "zh",
+    "等下，换飞鱼那只吧，它更合适。",
+    "",
+    "欧弥，帮我装饰月牙风筝。"
+  ],
+  [
+    "copperbox_sound_stage",
+    "en",
+    "Whoops, stand down. We’re still on a break.",
+    "",
+    "Loop the boot steps now, please."
+  ],
+  [
+    "saltwind_kite_field",
+    "zh",
+    "哎呀，不用查了，直接把它装包。",
+    "",
+    "给我检查下枫叶风筝。"
+  ],
+  [
+    "skyquay_bastion",
+    "zh",
+    "等会儿，音波炮更带劲，换它。",
+    "",
+    "请给电火花尖塔超充。"
+  ],
+  [
+    "skyquay_bastion",
+    "en",
+    "Wait! Keep that one. The spark spire instead.",
+    "",
+    "Sell the tar launcher for me."
+  ],
+  [
+    "skyquay_bastion",
+    "en",
+    "Never mind, the wave’s over. Skip it.",
+    "",
+    "Shield the frost spire for me."
+  ],
+  [
+    "skyquay_bastion",
+    "en",
+    "Forget that. Sell the net launcher instead, we need the cash.",
+    "",
+    "Put a shield on the sonic cannon."
+  ],
+  [
+    "glassreef_nursery",
+    "zh",
+    "看错了，该轮到盆景了，两盆里有一盆。",
+    "",
+    "麻烦给星兰浇水。"
+  ],
+  [
+    "skyquay_bastion",
+    "zh",
+    "哎不用了，打它的那只掉下去了。",
+    "",
+    "电火花尖塔给我加护盾。"
+  ],
+  [
+    "copperbox_sound_stage",
+    "en",
+    "No, that’s for the next scene. The frogs instead.",
+    "",
+    "Pipkin, loop the bare footsteps."
+  ],
+  [
+    "saltwind_kite_field",
+    "zh",
+    "先停，刚才那句不算啊。",
+    "",
+    "翠鸟风筝给我放上天！"
+  ],
+  [
+    "skyquay_bastion",
+    "en",
+    "No, swap to the saw turret, they’re on the ground.",
+    "",
+    "Overcharge the net launcher now!"
+  ],
+  [
+    "saltwind_kite_field",
+    "en",
+    "Wait, I want to keep that out. Take the flying fish kite instead.",
+    "",
+    "Please pack up the crescent kite."
+  ]
+]

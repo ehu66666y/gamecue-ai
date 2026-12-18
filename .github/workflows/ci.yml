@@ -41,7 +41,7 @@ jobs:
         run: python -I -B -S .artifacts/preview095/DevKit/turns/sequences.py --kit .artifacts/preview095/DevKit --out .artifacts/turns095.json
       - name: Rebuild the 1.0 development kit from the pinned sources
         run: python -I -B -S -X utf8 next/build.py --out .artifacts/edge10
-      - name: Verify archived trials and compare a fresh .NET replay for Preview 11
+      - name: Verify archived trials and compare a fresh .NET replay for Preview 12
         run: python -I -B -S -X utf8 next/verify.py --kit .artifacts/edge10/DevKit
       - name: Check the English and Chinese charts against the same records
         run: python -I -B -S -X utf8 next/charts.py --check
@@ -49,6 +49,12 @@ jobs:
         run: python -I -B -S -X utf8 next/check_measurements.py
       - name: Keep training, calibration and held-out inputs apart
         run: python -I -B -S -X utf8 next/test_encoder_paths.py
+      - name: Exercise binary and multiclass adaptation with synthetic vectors
+        run: python -I -B -S -X utf8 .artifacts/edge10/checks/check_adapt12.py
+      - name: Recount five recorded encoder runs and verify the cached features
+        run: python -I -B -S -X utf8 .artifacts/edge10/checks/gate_replay.py
+      - name: Check 731 local intent fixtures and 16 execution schedules
+        run: python -I -B -S -X utf8 next/test_intent.py --kit .artifacts/edge10
       - name: Require personal sight for a directional forecast hint
         run: python -I -B -S -X utf8 next/test_visibility.py --kit .artifacts/edge10
       - name: Check stock and adapted story bindings without running a model

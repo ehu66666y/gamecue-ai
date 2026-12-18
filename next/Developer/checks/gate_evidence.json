@@ -1,0 +1,196 @@
+{
+  "schema": "gamecue.gate-validation.v1",
+  "threads": 2,
+  "backend": {
+    "editor": "8c7728414c31641c0ce9411dc0e00f2f06915890d7fbf94e63b6592379ee491c",
+    "console": "ed6b4ff9746751385a42427bc2000307002a220d3672a9aed9c0fea44669527e",
+    "runtime": "cb928946ebe1343beedd9872d46eac3997d7d8034f9c7723c5620540ddfb14e9"
+  },
+  "inputs": {
+    "encoder.py": "89d5a0dd31c41ff913d86b5638061f4893443198fecbe1965d6d0ca022ccba72",
+    "encoder_cache.py": "a653494e49e6f19a39ffeb405ee97ad54c32eeb9fbda42da3addbd67545a6bff",
+    "encoder_catalog.py": "50852b8a58a4badbf7cbc16eb685a4adaa3390d4ec6e16785da27efccccb5f75",
+    "encoder_driver.gd": "b91925fb62b52212d25ca9594359f73f1080fd86abcd07d6ae7aef007027665b",
+    "encoder_head.py": "744748524e722ece5872d17bceb1fe64eb4f70e080346bf7d25b00ef4c96d273",
+    "encoder_host.py": "50fe71d1efa6efa0e51f1f02e736c7b0b7649204b5acba98f46a9ce00f0be36c",
+    "encoder_recipe.py": "efb570ed1bbf5c9eff11caa67d0d350780c2381ef1ac1e89f9e2ed2fbc50737a",
+    "gate/recipe.json": "de5481d5d733b626d6af78cfde68502b8943b1b0712070e9bd8f16dd1172e69e",
+    "gate/gate.en.json": "93f6357f3914420a6fb5322f3a7a2033b60245177817ac130c97329454a5f770",
+    "gate/gate.zh.json": "27cc079645f0b4e01b62dad092b6693112c1d186b4ff8ce1cd1e0c78642e634b",
+    "gate/train.json": "1f21873b36d198eaaffe417827fc82e74c4c2c0999a4e03fb3efb3b8948fa14b",
+    "gate/calibration.json": "ecb72ddd795bb878f39f634953e4df95d05be782002603d67e448675dde216d0",
+    "gate/validation.json": "12a8ac68545b3edb838c3b46c61ca86b28c4b954bc3bb9b522e08ed1f3571455"
+  },
+  "profiles": {"f7af6f66802f4df86eda10fe9bbcfc75c39562bed48ef6ace719a251cf1c2fdb": {"dimension": 768, "pooling": "mean", "prefix": "classification: "}},
+  "layouts": {
+    "zh/F16": {
+      "file": "bge-small-zh-v1.5-f16.gguf",
+      "source": "ab9b81d9cd329c712eee379cf0068eabe6a5e2a01d0def61535eba9384085e2c",
+      "seal": "383cfb3d562f22019dd88a2a7658646f1aa2c384c9f4ce856867acccb93207d1",
+      "dimension": 512,
+      "pooling": 2,
+      "prefix": "",
+      "calibration": {
+        "yard.gate": {
+          "en": {"key": "ca5b39890e3f2bbe2d1f05e9dab81d0aa822b1e6c8f030baf564a7d5538daa9a", "loss": 0, "margin": 0.3, "n": 3, "policy": "direct", "wrong": 0, "wrongActive": 0},
+          "zh-CN": {"key": "dcd26a647337e67beaf47a3febc15186cbe9eb8290235356ee8f48d8e1da2184", "loss": 0, "margin": 0.3, "n": 3, "policy": "direct", "wrong": 0, "wrongActive": 0}
+        }
+      },
+      "validation": {
+        "n": 6,
+        "wrong": 0,
+        "wrongActive": 0,
+        "loss": 0,
+        "tasks": {"yard.gate": {"en": {"n": 3, "wrong": 0, "wrongActive": 0, "loss": 0}, "zh-CN": {"n": 3, "wrong": 0, "wrongActive": 0, "loss": 0}}},
+        "cases": "6b6931672bfdd66b0a4c09162348d0b6ff992c621f5732348317e45c83db7678",
+        "choices": "54f89a1ba44fa5b5cbbc7fb1b26a5a273288b7b586652ef828ccf31ee8bc1835"
+      }
+    },
+    "en/F16": {
+      "file": "bge-small-en-v1.5-f16.gguf",
+      "source": "f0b2fef971e8366438bfd2d9aefea1b0115919389448806d290237f638bae999",
+      "seal": "8f27845e9c867e910f041e545826aa81f0c2fa8fc2a64c9d7400623fe9fa6e9d",
+      "dimension": 384,
+      "pooling": 2,
+      "prefix": "",
+      "calibration": {
+        "yard.gate": {
+          "en": {"key": "fecbe8b05c79424fb57a1bb8913c6849ee5dcfbb134a7fcdd9aed033b74c46f3", "margin": 0.3, "policy": "direct", "n": 3, "wrong": 0, "wrongActive": 0, "loss": 0},
+          "zh-CN": {"key": "f26d7803a507b2c00d7117b26fa5129b9254d5c038449622f1552472e5a242d9", "margin": 3.0, "policy": "direct", "n": 3, "wrong": 1, "wrongActive": 0, "loss": 1}
+        }
+      },
+      "validation": {
+        "n": 6,
+        "wrong": 1,
+        "wrongActive": 0,
+        "loss": 1,
+        "tasks": {"yard.gate": {"en": {"n": 3, "wrong": 0, "wrongActive": 0, "loss": 0}, "zh-CN": {"n": 3, "wrong": 1, "wrongActive": 0, "loss": 1}}},
+        "cases": "6b6931672bfdd66b0a4c09162348d0b6ff992c621f5732348317e45c83db7678",
+        "choices": "c3f40b77cef4bb905901e13ba8ce9380b290ae0992e4b836a00900b2730ef37d"
+      }
+    },
+    "nomic/F16": {
+      "file": "nomic-embed-text-v1.5.f16.gguf",
+      "source": "f7af6f66802f4df86eda10fe9bbcfc75c39562bed48ef6ace719a251cf1c2fdb",
+      "seal": "7b5c6c656ac225ef4850acade50f15a9d8a58cfb5c44ce54c317b1659ec8434e",
+      "dimension": 768,
+      "pooling": 1,
+      "prefix": "classification: ",
+      "calibration": {
+        "yard.gate": {
+          "en": {"key": "d194d74208aca66df8f9b0502ff0d27dcfca166ede3847923715a9c60130b0f0", "margin": 0.3, "policy": "direct", "n": 3, "wrong": 0, "wrongActive": 0, "loss": 0},
+          "zh-CN": {"key": "6cfb73fdb7cb2ac0abeb11f2bc8a605bd55fdfbd162f2db48b6363ec811d4b23", "margin": 2.0, "policy": "direct", "n": 3, "wrong": 1, "wrongActive": 0, "loss": 1}
+        }
+      },
+      "validation": {
+        "n": 6,
+        "wrong": 1,
+        "wrongActive": 0,
+        "loss": 1,
+        "tasks": {"yard.gate": {"en": {"n": 3, "wrong": 0, "wrongActive": 0, "loss": 0}, "zh-CN": {"n": 3, "wrong": 1, "wrongActive": 0, "loss": 1}}},
+        "cases": "6b6931672bfdd66b0a4c09162348d0b6ff992c621f5732348317e45c83db7678",
+        "choices": "c3f40b77cef4bb905901e13ba8ce9380b290ae0992e4b836a00900b2730ef37d"
+      }
+    },
+    "zh/Q4_K_M": {
+      "file": "zh-Q4_K_M.gguf",
+      "source": "a4caa9d1fc30879f34c10fbb6ea5b573cf92e41f8e3efdaaf64d400d58b5c7b6",
+      "seal": "f8a0889b2c5920f7d35c9514c76884225f96f8f61efa538f224a8414cb432085",
+      "dimension": 512,
+      "pooling": 2,
+      "prefix": "",
+      "calibration": {
+        "yard.gate": {
+          "en": {"key": "a6c1d9851570f2fa924a467bf89f29388284417a945d1847be08ad5d3334e71e", "margin": 0.3, "policy": "direct", "n": 3, "wrong": 0, "wrongActive": 0, "loss": 0},
+          "zh-CN": {"key": "a1c2e9bc67739a113da29298c57bcd19ed643f44e773031be157e8f16e2cdf8f", "margin": 0.3, "policy": "direct", "n": 3, "wrong": 0, "wrongActive": 0, "loss": 0}
+        }
+      },
+      "validation": {
+        "n": 6,
+        "wrong": 0,
+        "wrongActive": 0,
+        "loss": 0,
+        "tasks": {"yard.gate": {"en": {"n": 3, "wrong": 0, "wrongActive": 0, "loss": 0}, "zh-CN": {"n": 3, "wrong": 0, "wrongActive": 0, "loss": 0}}},
+        "cases": "6b6931672bfdd66b0a4c09162348d0b6ff992c621f5732348317e45c83db7678",
+        "choices": "54f89a1ba44fa5b5cbbc7fb1b26a5a273288b7b586652ef828ccf31ee8bc1835"
+      }
+    },
+    "en/Q8_0": {
+      "file": "en-Q8_0.gguf",
+      "source": "b6a17ea36a2961f946861c805c5e94e2726ca3eb943868d79ee3f9cb75eef14a",
+      "seal": "a5a7ac29379bce5e2b4f36ad84201282a3eb40a3950bc7977cae5271f40ec42a",
+      "dimension": 384,
+      "pooling": 2,
+      "prefix": "",
+      "calibration": {
+        "yard.gate": {
+          "en": {"key": "34ebbf1a8762a98ca96e9d598036c716c52fa3dc4480e3e47fc0640d96a6b541", "margin": 0.3, "policy": "direct", "n": 3, "wrong": 0, "wrongActive": 0, "loss": 0},
+          "zh-CN": {"key": "0fa5567db144c148995d825922e3059ce6ac9aea50107be475e54e2cecb707e2", "margin": 3.0, "policy": "direct", "n": 3, "wrong": 1, "wrongActive": 0, "loss": 1}
+        }
+      },
+      "validation": {
+        "n": 6,
+        "wrong": 1,
+        "wrongActive": 0,
+        "loss": 1,
+        "tasks": {"yard.gate": {"en": {"n": 3, "wrong": 0, "wrongActive": 0, "loss": 0}, "zh-CN": {"n": 3, "wrong": 1, "wrongActive": 0, "loss": 1}}},
+        "cases": "6b6931672bfdd66b0a4c09162348d0b6ff992c621f5732348317e45c83db7678",
+        "choices": "c3f40b77cef4bb905901e13ba8ce9380b290ae0992e4b836a00900b2730ef37d"
+      }
+    }
+  },
+  "fits": [
+    {
+      "phase": "first",
+      "ms": 2437.0,
+      "tools": true,
+      "models": [{"k": "zh/F16", "status": "built", "trained": ["yard.gate"], "calibrated": ["yard.gate"], "reused": [], "encoded": 20, "vectorHits": 0}]
+    },
+    {
+      "phase": "added",
+      "ms": 10453.0,
+      "tools": true,
+      "models": [
+        {"k": "zh/F16", "status": "reused", "trained": [], "calibrated": [], "reused": ["yard.gate"], "encoded": 0, "vectorHits": 20},
+        {"k": "en/F16", "status": "built", "trained": ["yard.gate"], "calibrated": ["yard.gate"], "reused": [], "encoded": 20, "vectorHits": 0},
+        {"k": "nomic/F16", "status": "built", "trained": ["yard.gate"], "calibrated": ["yard.gate"], "reused": [], "encoded": 20, "vectorHits": 0},
+        {"k": "zh/Q4_K_M", "status": "built", "trained": ["yard.gate"], "calibrated": ["yard.gate"], "reused": [], "encoded": 20, "vectorHits": 0},
+        {"k": "en/Q8_0", "status": "built", "trained": ["yard.gate"], "calibrated": ["yard.gate"], "reused": [], "encoded": 20, "vectorHits": 0}
+      ]
+    },
+    {
+      "phase": "repeated",
+      "ms": 922.0,
+      "tools": false,
+      "models": [
+        {"k": "en/Q8_0", "status": "reused", "trained": [], "calibrated": [], "reused": ["yard.gate"], "encoded": 0, "vectorHits": 20},
+        {"k": "zh/Q4_K_M", "status": "reused", "trained": [], "calibrated": [], "reused": ["yard.gate"], "encoded": 0, "vectorHits": 20},
+        {"k": "nomic/F16", "status": "reused", "trained": [], "calibrated": [], "reused": ["yard.gate"], "encoded": 0, "vectorHits": 20},
+        {"k": "en/F16", "status": "reused", "trained": [], "calibrated": [], "reused": ["yard.gate"], "encoded": 0, "vectorHits": 20},
+        {"k": "zh/F16", "status": "reused", "trained": [], "calibrated": [], "reused": ["yard.gate"], "encoded": 0, "vectorHits": 20}
+      ]
+    }
+  ],
+  "trials": [
+    {"k": "zh/F16", "line": "请往院门方向走。", "lang": "zh-CN", "ms": 1844.0, "prediction": {"suggestion": "approach", "reason": "ok"}},
+    {"k": "zh/F16", "line": "先别往院门方向走。", "lang": "zh-CN", "ms": 140.0, "prediction": {"suggestion": "rest", "reason": "halted"}},
+    {"k": "zh/F16", "line": "Walk over to the gate.", "lang": "en", "ms": 1844.0, "prediction": {"suggestion": "approach", "reason": "ok"}},
+    {"k": "zh/F16", "line": "Not now, walk over to the gate later.", "lang": "en", "ms": 125.0, "prediction": {"suggestion": "rest", "reason": "halted"}},
+    {"k": "en/F16", "line": "请往院门方向走。", "lang": "zh-CN", "ms": 1781.0, "prediction": {"suggestion": "rest", "reason": "lowConfidence"}},
+    {"k": "en/F16", "line": "先别往院门方向走。", "lang": "zh-CN", "ms": 125.0, "prediction": {"suggestion": "rest", "reason": "halted"}},
+    {"k": "en/F16", "line": "Walk over to the gate.", "lang": "en", "ms": 1797.0, "prediction": {"suggestion": "approach", "reason": "ok"}},
+    {"k": "en/F16", "line": "Not now, walk over to the gate later.", "lang": "en", "ms": 141.0, "prediction": {"suggestion": "rest", "reason": "halted"}},
+    {"k": "nomic/F16", "line": "请往院门方向走。", "lang": "zh-CN", "ms": 2594.0, "prediction": {"suggestion": "rest", "reason": "lowConfidence"}},
+    {"k": "nomic/F16", "line": "先别往院门方向走。", "lang": "zh-CN", "ms": 93.0, "prediction": {"suggestion": "rest", "reason": "halted"}},
+    {"k": "nomic/F16", "line": "Walk over to the gate.", "lang": "en", "ms": 2407.0, "prediction": {"suggestion": "approach", "reason": "ok"}},
+    {"k": "nomic/F16", "line": "Not now, walk over to the gate later.", "lang": "en", "ms": 94.0, "prediction": {"suggestion": "rest", "reason": "halted"}},
+    {"k": "zh/Q4_K_M", "line": "请往院门方向走。", "lang": "zh-CN", "ms": 1375.0, "prediction": {"suggestion": "approach", "reason": "ok"}},
+    {"k": "zh/Q4_K_M", "line": "先别往院门方向走。", "lang": "zh-CN", "ms": 94.0, "prediction": {"suggestion": "rest", "reason": "halted"}},
+    {"k": "zh/Q4_K_M", "line": "Walk over to the gate.", "lang": "en", "ms": 1297.0, "prediction": {"suggestion": "approach", "reason": "ok"}},
+    {"k": "zh/Q4_K_M", "line": "Not now, walk over to the gate later.", "lang": "en", "ms": 110.0, "prediction": {"suggestion": "rest", "reason": "halted"}},
+    {"k": "en/Q8_0", "line": "请往院门方向走。", "lang": "zh-CN", "ms": 1437.0, "prediction": {"suggestion": "rest", "reason": "lowConfidence"}},
+    {"k": "en/Q8_0", "line": "先别往院门方向走。", "lang": "zh-CN", "ms": 94.0, "prediction": {"suggestion": "rest", "reason": "halted"}},
+    {"k": "en/Q8_0", "line": "Walk over to the gate.", "lang": "en", "ms": 1469.0, "prediction": {"suggestion": "approach", "reason": "ok"}},
+    {"k": "en/Q8_0", "line": "Not now, walk over to the gate later.", "lang": "en", "ms": 109.0, "prediction": {"suggestion": "rest", "reason": "halted"}}
+  ]
+}

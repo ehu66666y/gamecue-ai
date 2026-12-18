@@ -6,7 +6,7 @@ from pathlib import Path
 import json
 
 ROOT = Path(__file__).resolve().parent
-TRIALS = ((9, "evidence", ""), (10, "transfer/3ab", "3"), (11, "transfer/3cd", "3"))
+TRIALS = ((9, "evidence", ""), (10, "transfer/3ab", "3"), (11, "transfer/3cd", "3"), (12, "transfer/3ef", "3"))
 HOSTS = (("dotnet", ".NET 10"), ("godot", "Godot 4.8"), ("unity", "Unity Mono"))
 INK, DIM = "#112f38", "#385867"
 TEAL, AMBER, GREY = "#007263", "#b94d21", "#648295"

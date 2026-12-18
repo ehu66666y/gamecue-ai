@@ -1,0 +1,25 @@
+{
+  "id": "yard.gate",
+  "language": "en",
+  "actorId": "courier",
+  "revision": 1,
+  "options": [
+    {
+      "id": "approach",
+      "label": "Walk to the gate",
+      "action": "walk",
+      "pace": 0.5,
+      "targetId": "gate"
+    },
+    {
+      "id": "rest",
+      "label": "Stay here",
+      "action": "idle"
+    }
+  ],
+  "haltOn": [
+    "stop",
+    "cancel"
+  ],
+  "fallback": "rest"
+}

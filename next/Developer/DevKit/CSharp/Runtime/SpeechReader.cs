@@ -810,6 +810,7 @@ namespace LSM.GameAI.Cooperation
             ReaderTables.EnsureLoaded();
             foreach (var pair in verbs)
                 foreach (var word in pair.Value) vocabulary.Add((Verb, Normalize(word), pair.Key));
+            BuildPhraseIndex();
             foreach (var word in addresses ?? Array.Empty<string>()) vocabulary.Add((Address, Normalize(word), ""));
         }
 
@@ -911,15 +912,15 @@ namespace LSM.GameAI.Cooperation
             glossary = book;
         }
 
-        Result ReadLine(string input, TurnContext context, long tick, string offeredVerb, out Utterance parsed)
+        Result ReadLine(string input, TurnContext context, long tick, string offeredVerb, out Utterance parsed, out string foldedRequest)
         {
-            var shown = Inspect(input, context, tick, offeredVerb, out parsed);
+            var shown = Inspect(input, context, tick, offeredVerb, out parsed, out foldedRequest);
             if (shown.Reason == "continuation" || shown.Reason == "quoted_turn") return shown;
             if (shown.Route == "cancel" && !String.IsNullOrWhiteSpace(input) && input.Length <= 256)
             {
                 try
                 {
-                    var text = Normalize(input);
+                    var text = (foldedRequest ??= Normalize(input));
                     if (S.PhraseContinue.IsMatch(text)) return Current = Hold("continuation","none");
                     if (S.PhrasePlainHistory.IsMatch(text) && !S.PhrasePauseNow.IsMatch(text) &&
                         (!S.Terminal.IsMatch(text) || S.PhraseReportedStop.IsMatch(text)))
@@ -932,7 +933,7 @@ namespace LSM.GameAI.Cooperation
                 String.IsNullOrWhiteSpace(input) || input.Length > 256) return shown;
             try
             {
-                var folded = Normalize(input);
+                var folded = (foldedRequest ??= Normalize(input));
                 if (S.EndTurn.IsMatch(folded) && !S.NoOrder.IsMatch(folded) &&
                     (shown.Route != "preview" || S.Terminal.IsMatch(folded)))
                     return Current = Hold("interruption","cancel");
@@ -950,9 +951,10 @@ namespace LSM.GameAI.Cooperation
             catch (RegexMatchTimeoutException) { return Current = Hold("timeout"); }
         }
 
-        Result Inspect(string input, TurnContext context, long tick, string offeredVerb, out Utterance parsed)
+        Result Inspect(string input, TurnContext context, long tick, string offeredVerb, out Utterance parsed, out string foldedRequest)
         {
             parsed = null;
+            foldedRequest = null;
             Current = null;
             var first = live.Ask(input, context, tick, offeredVerb);
             if (first.Route != "preview" && first.Route != "none" && first.Route != "clarify" && first.Route != "cancel" ||
@@ -962,7 +964,7 @@ namespace LSM.GameAI.Cooperation
             {
                 // Mono and PCRE disagree on ASCII/Han word boundaries. Test on the
                 // original line, before a neighboring host alias can hide a veto.
-                string text = Normalize(input);
+                string text = (foldedRequest ??= Normalize(input));
                 var control = ControlTurn(text,first.Route);
                 if (control != null) return Current = control;
                 if (first.Route == "cancel")
@@ -1211,12 +1213,344 @@ namespace LSM.GameAI.Cooperation
             internal static readonly Regex Counted = Build("一[个枚份件把支块张条套双只台颗本片根位处杯层串]$");
         }
 
+        // The setup pass indexes literal aliases only. An empty value means
+        // different host verbs share this key; the first registration never wins.
+        static class PhraseRules
+        {
+            static Regex Build(string pattern) =>
+                new Regex(pattern, RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(20));
+            internal static readonly Regex Hazard = Build("(?<![a-z0-9_])(?:not|no|never|nor|without|neither|except|if|unless|when|after|later|until|cancel|wait|stop|forget|skip|ignore|hold|undo|instead|maybe|whether|only|joking|kidding|pretend|imagine|said|says|asked|saw|heard|meant|already|wouldn't|shouldn't|don't|didn't|won't|mustn't|can't|couldn't|isn't|hasn't|wasn't)(?![a-z0-9_])|[不别没勿莫甭禁缓撤停否或若嘛吗么]|取消|算了|先等|等下|待会|以后|再说|刚才|已经|还在|正在|假如|如果|万一|要是|除非|之前|之后|时候|自己|我来|打算|昨天|[问讲喊说]|想要|想让|应该|[\"“”‘’「」『』]");
+            internal static readonly Regex Latin = Build("^[a-z][a-z '-]{1,63}$");
+            internal static readonly Regex Han = Build("^[一-鿿]{2,16}$");
+            internal static readonly Regex Article = Build("(?<![a-z0-9'-])(?:(?:some|a little|a few|a (?:bit|touch|couple|piece|strip|pinch|dash|layer|slice|drop|coat|splash) of)|a (?:good|quick|gentle|thorough)|a|an|the|this|that|it|its)(?: |$)");
+            internal static readonly Regex English = Build("^(?:(?:|ok(?:ay)?|hey|oh|please)[ ,:!]{1,4}){0,2}(?:(?:go (?:ahead|on)(?: and|,)?|(?:could|can|would|will) you|let's|i (?:want|need) you to) )?(?:just |please |kindly )?([a-z][a-z '-]{1,108}?)(?: (?:for me|for us|right now|now|right away|please))?(?:, (?:stat|please|thanks|thank you|right away))?(?:, )?(?:[.!?]?|(?:[.,!] (?:(?:just )?enough to |(?:i'm|he's|she's|we're|it's) [a-z]{2,15}ing )[a-z '-]{1,55}[.!]?))$");
+            internal static readonly Regex OrderTail = Build(" (?:first|instead|as is|this time|for now)$");
+            internal static readonly Regex Owner = Build("(?<![a-z0-9_])(?:(?:my|our|your|his|her|their) )?(?:'s|')?(?![a-z0-9_])");
+            internal static readonly Regex Gerund = Build("^[a-z]{2,23}ing ");
+            internal static readonly Regex Adjunct = Build(" (?:before|while) [a-z][a-z '-]{1,50}$");
+            internal static readonly Regex Repeat = Build("^(?:(?:|ok(?:ay)?|hey|oh|please)[ ,:!]{1,4}){0,2}(?:(?:go (?:ahead|on)(?: and|,)?|(?:could|can|would|will) you|let's|i (?:want|need) you to) )?(?:just |please |kindly )? (?:earned|deserves|has earned|needs) (?:a|an) ([a-z][a-z'-]{1,23}), (?:please )?([a-z][a-z'-]{1,23}) (?:him|her|it|them) one[.!]?$");
+            internal static readonly Regex Passive = Build("^(?:(?:get|have)  ([a-z]{2,23})ed(?: ([a-z -]{2,32}))?|mind ([a-z]{2,23})ing ([a-z '-]{1,48})|(?:i'd|we'd|i would|we would|i|we) (?:like|want) ([a-z][a-z'-]{1,23}(?: [a-z][a-z'-]{1,23})?) ([a-z]{2,23})ed (?:on|over|under|onto|into|in|at|to|for|with) )$");
+            internal static readonly Regex Ask = Build("^(?:(?:|please|hey|oh|ok(?:ay)?)[ ,:!]{1,4}){0,2}(?:could|can|will|would) you ");
+            internal static readonly Regex Quantified = Build("^(?:some|a little|a few|a (?:bit|touch|couple|piece|strip|pinch|dash|layer|slice|drop|coat|splash) of) ");
+            internal static readonly Regex Resource = Build("^([a-z][a-z'-]{1,23}) ((?:on|over|under|onto|into|in|at|to|for|with))(?: ([a-z][a-z'-]{1,23}) (?:of|on|in|for))? $");
+            internal static readonly Regex Transfer = Build("^(?:throw|put|place|add|bring|toss|lay|drop|send|give|hand|pass) ([a-z][a-z'-]{1,23}) ((?:on|over|under|onto|into|in|at|to|for|with)) $");
+            internal static readonly Regex Remove = Build("^(?:get|take|pull) ([a-z][a-z'-]{1,23}) (?:off|out of) $");
+            internal static readonly Regex Remover = Build("^(?:remove|lift|strip|clear|erase|delete|discard|detach|extract) ");
+            internal static readonly Regex Giver = Build("^(?:give|feed|send|offer|bring|add|put|pass|hand|pour|supply|deliver|provide) ");
+            internal static readonly Regex Part = Build("^([a-z][a-z'-]{1,23} ([a-z][a-z'-]{1,23})) (?:on|of|for|to) $");
+            internal static readonly Regex Attribute = Build("^([a-z][a-z'-]{1,23}) ([a-z][a-z'-]{1,23}) ([a-z][a-z'-]{1,23}) ((?:on|over|under|onto|into|in|at|to|for|with)) $");
+            internal static readonly Regex Share = Build("^(?:toss|hand|give|pass|bring|send|offer|feed)  ([a-z][a-z'-]{1,23})$");
+            internal static readonly Regex Solo = Build("^(?:(?:give|show|get) (?:me|us)|hear|listen to|see)  (?:by itself|on own|alone)$");
+            internal static readonly Regex State = Build("^(?:, )? (on|off)(?: for (?:now|the moment))?,? please[.!]?(?: (?:he's|she's|it's|i'm|we're|they're) [a-z '-]{1,44}[.!]?)?$");
+            internal static readonly Regex Chinese = Build("^(?:[ ,:!]{0,3})?(?:(?:请你?|麻烦你?|劳驾|拜托|能不能|帮忙|帮我|替我|给我|先|再|就|赶快|赶紧)){0,3}([把将帮给替为往在对]?)(?:[里外上下旁](?:面|边|头)?)?(?:([一-鿿]{0,14}), *)??(?:(?:请你?|麻烦你?|劳驾|拜托|试着|记得|帮忙|帮我|替我|给我|给它|给|先|再|就|轻轻地?|慢慢地?|斜着|横着|竖着)){0,4}([把将的]?)([一-鿿]{2,16}?)(?:就[好行]|就可以|吧|呀|啊|呗|啦|哦)?(?:, *(?:|(?:就?像|如同|它老|它总|因为)[一-鿿]{1,16}))?[.!]?$");
+            internal static readonly Regex HanGap = Build("^([一-鿿]{1,4}?)(?:它的|他的|她的|的?|一下|一点儿?|一些|[一几两俩这那]?[个枚份件把支块张条套双只台颗本片根位处杯层串道朵圈面滴点些碗撮斤勺壶口袋瓶卷排组段粒束盘对包次遍身](?:([一-鿿])\\2的)?)([一-鿿]{1,10})$");
+            internal static readonly Regex HanBefore = Build("^(?:[ ,:!]{0,3})?(?:(?:请你?|麻烦你?|劳驾|拜托|能不能|帮忙|帮我|替我|给我|先|再|就|赶快|赶紧)){0,3}([一-鿿]{2,14})给(?:就[好行]|就可以|吧|呀|啊|呗|一下吧|啦|哦)?(?:, *)?[.!]?$");
+            internal static readonly Regex HanDirect = Build("^(?:[ ,:!]{0,3})?(?:(?:请你?|麻烦你?|劳驾|拜托|能不能|帮忙|帮我|替我|给我|先|再|就|赶快|赶紧)){0,3}[给帮替为对]?([一-鿿]{2,16}?)(?:就[好行]|就可以|吧|呀|啊|呗|一下吧|啦|哦)?(?:, *)?[.!]?$");
+            internal static readonly Regex HanFirst = Build("^(?:[ ,:!]{0,3})?(?:(?:请你?|麻烦你?|劳驾|拜托|能不能|帮忙|帮我|替我|给我|先|再|就|赶快|赶紧)){0,3}([一-鿿]{1,16})(?:就[好行]|就可以|吧|呀|啊|呗|一下吧|啦|哦)?(?:, *)?[.!]?$");
+            internal static readonly Regex HanDirection = Build("^(?:[ ,:!]{0,3})?(?:(?:请你?|麻烦你?|劳驾|拜托|能不能|帮忙|帮我|替我|给我|先|再|就|赶快|赶紧)){0,3}(?:把|将)?([一-鿿]{1,2})(?:过来|过去|起来|下来|下去|上来|上去)([一-鿿]{1,3})(?:就[好行]|就可以|吧|呀|啊|呗|一下吧|啦|哦)?(?:, *)?[.!]?$");
+            internal static readonly Regex HanAcross = Build("^(?:[ ,:!]{0,3})?(?:(?:请你?|麻烦你?|劳驾|拜托|能不能|帮忙|帮我|替我|给我|先|再|就|赶快|赶紧)){0,3}([一-鿿]{1,5}?)(?:一下|下)?(?:的|[一几两]?[个枚份件把支块张条套双只台颗本片根位处杯层串道朵圈面滴点些碗撮斤勺壶口袋瓶卷排组段粒束盘对包次遍身])?([一-鿿]{1,8}?)(?:当[一-鿿]{2,4})?(?:就[好行]|就可以|吧|呀|啊|呗|一下吧|啦|哦)?(?:, *)?[.!]?$");
+            internal static readonly Regex HanPossess = Build("^那(?:一?[个枚份件把支块张条套双只台颗本片根位处杯层串道朵圈面滴点些碗撮斤勺壶口袋瓶卷排组段粒束盘对包次遍身])([一-鿿]{1,5})([一-鿿])一\\2$");
+            internal static readonly Regex HanShort = Build("^(?:[ ,:!]{0,3})?(?:(?:请你?|麻烦你?|劳驾|拜托|能不能|帮忙|帮我|替我|给我|先|再|就|赶快|赶紧)){0,3}(?:给|把|替|为)?(?:[这那]一?[个枚份件把支块张条套双只台颗本片根位处杯层串道朵圈面滴点些碗撮斤勺壶口袋瓶卷排组段粒束盘对包次遍身][一-鿿]{1,4})?(?:请你?|劳驾|帮忙|帮我|麻烦你?|替我)([一-鿿])一下(?:就[好行]|就可以|吧|呀|啊|呗|一下吧|啦|哦)?(?:, *)?[.!]?$");
+            internal static readonly Regex HanRare = Build("^[^给把加上下来走开关去到在有做用弄看说请要是好动装改选拿打放带换]$");
+            internal static readonly Regex HanNeed = Build("^(?:还|正)?(?:缺|差|少|漏)(?:了)?(?:一?[个枚份件把支块张条套双只台颗本片根位处杯层串道朵圈面滴点些碗撮斤勺壶口袋瓶卷排组段粒束盘对包次遍身]|俩|两[个枚份件把支块张条套双只台颗本片根位处杯层串道朵圈面滴点些碗撮斤勺壶口袋瓶卷排组段粒束盘对包次遍身]|几[个枚份件把支块张条套双只台颗本片根位处杯层串道朵圈面滴点些碗撮斤勺壶口袋瓶卷排组段粒束盘对包次遍身])?([一-鿿])[一-鿿]{1,4}$");
+            internal static readonly Regex HanAxis = Build("(?:(?:离|距离)[你我](?:最|更)?[远近]的?那(?:一?[个只件张条块支台把辆盏枚位本盒]))");
+        }
+
+        // Prefixes keep evidence separate: e/c = whole EN/ZH phrase, l = literal
+        // spelling, t = tail, d/g = removal/transfer complement, w/r = unique
+        // word and repeated witness, h/p = short/long prefix, f/q = result/count.
+        readonly Dictionary<string,string> phraseIndex = new Dictionary<string,string>(StringComparer.Ordinal);
+
+        static string PhraseWords(string s) => PhraseRules.Article.Replace(s, "")
+            .Replace(" by themselves", " by itself").Replace(" by himself", " by itself")
+            .Replace(" by herself", " by itself").Trim();
+
+        void BuildPhraseIndex()
+        {
+            var first = new Dictionary<string,string>(StringComparer.Ordinal);
+            void Add(string key, string id)
+            {
+                if (phraseIndex.TryGetValue(key, out string old) && old != id) id = "";
+                phraseIndex[key] = id;
+            }
+            void Record(string key, string form, string id)
+            {
+                Add("w" + key, id);
+                if (!first.TryGetValue(key, out string old)) first[key] = form;
+                else if (old != form) Add("r" + key, id);
+            }
+            foreach (var e in vocabulary)
+            {
+                if (e.role != Verb) continue;
+                string term = e.alias;
+                if (PhraseRules.Han.IsMatch(term))
+                {
+                    Add("c" + term, e.key);
+                    string root = term.Substring(0,1);
+                    Record(root, term, e.key);
+                    Record(root + term[term.Length-1], term, e.key);
+                    var gap = PhraseRules.HanGap.Match(term);
+                    string reduced = gap.Success ? gap.Groups[1].Value + gap.Groups[3].Value : term;
+                    phraseIndex["z" + term] = reduced;
+                    Add("q" + term, e.key);
+                    if (reduced != term) Add("q" + reduced, e.key);
+                    if (term.Length == 2 && "好妥完净平掉齐上".IndexOf(term[1]) >= 0)
+                        Add("f" + root, e.key);
+                    if (term.Length >= 3) Add("p" + term.Substring(0,3), e.key);
+                    Add("h" + term.Substring(0,2), e.key);
+                    continue;
+                }
+                if (!PhraseRules.Latin.IsMatch(term)) continue;
+                string form = PhraseWords(term);
+                if (form.Length < 2) continue;
+                phraseIndex["l" + term] = form;
+                Add("e" + form, e.key);
+                foreach (string word in form.Split(' '))
+                    if (word.Length >= 3) Record(word, form, e.key);
+                int at = form.IndexOf(' ');
+                if (at < 0) continue;
+                string tail = form.Substring(at+1);
+                Add("t" + tail, e.key);
+                if (PhraseRules.Remover.IsMatch(form)) Add("d" + tail, e.key);
+                if (PhraseRules.Giver.IsMatch(form)) Add("g" + tail, e.key);
+            }
+        }
+
+        string PhraseKey(string key) => phraseIndex.TryGetValue(key, out string id) ? id : "";
+
+        bool AmbiguousPhrase(string term) =>
+            phraseIndex.TryGetValue("l" + term, out string key) && PhraseKey("e" + key) == "" ||
+            phraseIndex.TryGetValue("z" + term, out string reduced) && PhraseKey("q" + reduced) == "";
+
+        // A rare content word must have two independent forms, a unique
+        // owner, and a compatible construction under that same owner.
+        string PhraseSupport(string word, string evidence)
+        {
+            string id = PhraseKey("w" + word);
+            return id != "" && id == PhraseKey("r" + word) && id == PhraseKey(evidence) ? id : "";
+        }
+
+        void PhraseVote(HashSet<string> ids, string key)
+        {
+            if (phraseIndex.TryGetValue(key, out string id)) ids.Add(id);
+        }
+
+        string PhraseInflect(Match m)
+        {
+            string root = m.Groups[1].Value + m.Groups[3].Value + m.Groups[6].Value;
+            string tail = (m.Groups[2].Value + m.Groups[4].Value.Replace(Item.ToString(),"") +
+                m.Groups[5].Value).Trim();
+            if (tail.Length > 0) tail = " " + tail;
+            int i = root.Length-1;
+            var ids = new HashSet<string>(StringComparer.Ordinal);
+            PhraseVote(ids,"e" + root + tail);
+            PhraseVote(ids,"e" + root + "e" + tail);
+            if (root[i] == root[i-1]) PhraseVote(ids,"e" + root.Substring(0,i) + tail);
+            if (root[i] == 'i') PhraseVote(ids,"e" + root.Substring(0,i) + "y" + tail);
+            return ids.Count == 1 ? ids.First() : "";
+        }
+
+        string EnglishPhrase(string line, bool validated)
+        {
+            var m = PhraseRules.English.Match(line);
+            if (!m.Success)
+            {
+                var state = PhraseRules.State.Match(line);
+                if (state.Success)
+                {
+                    string particle = state.Groups[1].Value;
+                    string owner = PhraseKey("t" + particle);
+                    return owner == PhraseKey("eswitch " + particle) &&
+                        owner == PhraseKey("eturn " + particle) ? owner : "";
+                }
+                var repeat = PhraseRules.Repeat.Match(line);
+                if (!repeat.Success) return "";
+                string noun = repeat.Groups[1].Value;
+                return PhraseSupport(noun, "e" + repeat.Groups[2].Value + " " + noun);
+            }
+            string body = m.Groups[1].Value;
+            bool amount = PhraseRules.Quantified.IsMatch(body);
+            if (validated) body = PhraseRules.OrderTail.Replace(body, "");
+            body = PhraseWords(PhraseRules.Owner.Replace(PhraseRules.Adjunct.Replace(body, ""), Item.ToString()));
+            int slot = body.IndexOf(Item);
+            if (slot < 0 || slot > 0 && body[slot-1] != ' ' ||
+                slot+1 < body.Length && body[slot+1] != ' ') return "";
+            string key = body.Replace(" \ue001", "").Replace("\ue001 ", "");
+            if ((key.Contains(" ") || validated && slot > 0) &&
+                phraseIndex.TryGetValue("e" + key, out string exact)) return exact;
+            // An isolated gerund is only available to a caller that has
+            // already resolved the surrounding request (e.g. a correction).
+            if (validated && PhraseRules.Gerund.IsMatch(body)) body = "mind " + body;
+            var passive = PhraseRules.Passive.Match(body);
+            if (passive.Success) return PhraseInflect(passive);
+            if (amount)
+            {
+                var resource = PhraseRules.Resource.Match(body);
+                if (!resource.Success) return "";
+                string word = resource.Groups[1].Value, prep = resource.Groups[2].Value;
+                string id = PhraseSupport(word, prep == "for" || prep == "to" ? "g" + word :
+                    "t" + word + " " + prep);
+                string part = resource.Groups[3].Value;
+                return part == "" || PhraseKey("w" + part) == id ? id : "";
+            }
+            var a = PhraseRules.Part.Match(body);
+            if (a.Success)
+            {
+                string id = PhraseKey("e" + a.Groups[1].Value);
+                return id == PhraseKey("w" + a.Groups[2].Value) ? id : "";
+            }
+            var p = PhraseRules.Attribute.Match(body);
+            if (p.Success)
+            {
+                string noun = p.Groups[3].Value;
+                string id = PhraseKey("e" + p.Groups[1].Value + " " + noun + " " + p.Groups[4].Value);
+                return id == PhraseKey("e" + p.Groups[2].Value + " " + noun) ? id : "";
+            }
+            var t = PhraseRules.Transfer.Match(body);
+            if (t.Success) return PhraseSupport(t.Groups[1].Value, "t" + t.Groups[1].Value + " " + t.Groups[2].Value);
+            var r = PhraseRules.Remove.Match(body);
+            if (r.Success) return PhraseSupport(r.Groups[1].Value, "d" + r.Groups[1].Value);
+            var v = PhraseRules.Share.Match(body);
+            if (v.Success) return PhraseSupport(v.Groups[1].Value, "g" + v.Groups[1].Value);
+            if (PhraseRules.Solo.IsMatch(body))
+            {
+                string id = PhraseKey("talone");
+                if (id != "" && (id == PhraseKey("tby itself") || id == PhraseKey("ton own"))) return id;
+            }
+            if (key.Contains(" down by ")) return PhraseKey("e" + key.Replace(" down by ", " by "));
+            return "";
+        }
+
+        // A fronted complement must be fully accounted for by reordering
+        // two contiguous pieces. Prefer a complete result before dropping one
+        // resultative particle. All cuts of the same strength must agree.
+        string ReversePhrase(string body, bool done)
+        {
+            var ids = new HashSet<string>(StringComparer.Ordinal);
+            for (int pass = 0; pass < 2; pass++)
+            {
+                for (int i = 1; i < body.Length && i <= 6; ++i)
+                {
+                    string tail = body.Substring(0,i), root = body.Substring(i);
+                    PhraseVote(ids,"c" + root + tail);
+                    if (root.Length > 1 && root[0] == '给') PhraseVote(ids,"c" + root.Substring(1) + tail);
+                }
+                if (ids.Count > 0) return ids.Count == 1 ? ids.First() : "";
+                if (body.Length < 3 || "上好顺完".IndexOf(body[body.Length-1]) < 0 &&
+                    !(done && body[body.Length-1] == '了')) break;
+                body = body.Substring(0,body.Length-1);
+            }
+            return "";
+        }
+
+        string ChinesePhrase(string line, bool validated)
+        {
+            if (validated)
+            {
+                var first = PhraseRules.HanFirst.Match(line);
+                if (first.Success && phraseIndex.TryGetValue("c" + first.Groups[1].Value, out string candidate))
+                    return candidate;
+                var direction = PhraseRules.HanDirection.Match(line);
+                if (direction.Success)
+                {
+                    string a = direction.Groups[1].Value, b = direction.Groups[2].Value;
+                    string id = PhraseKey("c" + a + b);
+                    return id == PhraseKey("c" + a + "着" + b) ? id : "";
+                }
+            }
+            var across = PhraseRules.HanAcross.Match(line);
+            if (across.Success)
+            {
+                string head = across.Groups[1].Value, tail = across.Groups[2].Value;
+                if (phraseIndex.TryGetValue("q" + head + tail, out string exact)) return exact;
+                if (head.Length == 2 && head[0] == head[1]) return PhraseKey("c" + head[0] + tail);
+            }
+            var before = PhraseRules.HanBefore.Match(line);
+            if (before.Success) return ReversePhrase(before.Groups[1].Value, false);
+            // 给, 上 and 下 can themselves be the initial character of a
+            // declared verb. Test the whole reading before treating them as particles.
+            var direct = validated ? PhraseRules.HanDirect.Match(line) : Match.Empty;
+            if (direct.Success)
+            {
+                string word = direct.Groups[1].Value;
+                if (phraseIndex.TryGetValue("c" + word, out string literalWord)) return literalWord;
+                var count = PhraseRules.HanGap.Match(word);
+                if (count.Success && phraseIndex.TryGetValue("q" + count.Groups[1].Value +
+                    count.Groups[3].Value, out string counted)) return counted;
+            }
+            var single = PhraseRules.HanShort.Match(line);
+            if (single.Success)
+            {
+                string head = single.Groups[1].Value;
+                return PhraseRules.HanRare.IsMatch(head) ? PhraseSupport(head, "f" + head) : "";
+            }
+            var m = PhraseRules.Chinese.Match(line);
+            if (!m.Success) return "";
+            string body = m.Groups[4].Value, lead = m.Groups[1].Value, join = m.Groups[3].Value;
+            if (validated && join == "" && phraseIndex.TryGetValue("c" + body, out string literal)) return literal;
+            bool front = lead == "把" || lead == "将" || join != "";
+            if (front)
+            {
+                if (phraseIndex.TryGetValue("c把" + body, out string exact)) return exact;
+                var poss = PhraseRules.HanPossess.Match(body);
+                if (poss.Success) return PhraseKey("c" + poss.Groups[2].Value + poss.Groups[1].Value);
+                bool commanded = validated || line.Contains("先") || line.Contains("请") ||
+                    line.Contains("帮") || line.Contains("了吧") || line.Contains("了,");
+                return ReversePhrase(body, commanded && (lead == "把" || lead == "将"));
+            }
+            var gap = PhraseRules.HanGap.Match(body);
+            if (gap.Success)
+            {
+                string full = gap.Groups[1].Value + gap.Groups[3].Value;
+                return PhraseKey("q" + full);
+            }
+            if (body.Length == 3 && body[1] == '下')
+            {
+                string both = body.Substring(0,1) + body[2];
+                return PhraseSupport(both, "c" + both);
+            }
+            if (body.Length == 2 && body[1] == '上')
+            {
+                var need = PhraseRules.HanNeed.Match(m.Groups[2].Value);
+                if (need.Success)
+                {
+                    string noun = need.Groups[1].Value;
+                    string id = PhraseSupport(body.Substring(0,1), "p" + body + noun);
+                    return id == PhraseKey("h" + body[0] + noun) ? id : "";
+                }
+            }
+            return "";
+        }
+
+        // This interface only identifies a registered verb for a single
+        // already-grounded slot. Its caller owns intent, authority and target.
+        string PhraseVerb(string line) => ReadPhrase(line,true);
+
+        string ReadPhrase(string line, bool validated)
+        {
+            if (line.Length < 2 || line.Length > 256 || line.IndexOf(Verb) >= 0 ||
+                line.IndexOf('\0') >= 0 || line.IndexOf(Item) < 0 ||
+                line.IndexOf(Item) != line.LastIndexOf(Item)) return "";
+            return LexemeRules.Han.IsMatch(line) ? ChinesePhrase(line,validated) : EnglishPhrase(line,validated);
+        }
+
+        string LookupPhrase(string line, bool han, string known)
+        {
+            if (known != "" || PhraseRules.Hazard.IsMatch(line)) return known;
+            if (line.IndexOf(Item) < 0 && han) line = PhraseRules.HanAxis.Replace(line, Item.ToString(), 1);
+            if (!han && line.EndsWith("?", StringComparison.Ordinal) && !PhraseRules.Ask.IsMatch(line)) return "";
+            return ReadPhrase(line,false);
+        }
+
+
         string LexemeVerb(string line)
         {
             if (line.Length < 2 || line.Length > 160 || line.IndexOf(Verb) >= 0 ||
                 line.IndexOf(Item) != line.LastIndexOf(Item) ||
                 LexemeRules.Contrast.IsMatch(line)) return "";
-            return LexemeRules.Han.IsMatch(line) ? LexemeHan(line) : LexemeLatin(line);
+            bool han = LexemeRules.Han.IsMatch(line);
+            string known = han ? LexemeHan(line) : LexemeLatin(line);
+            return LookupPhrase(line, han, known);
         }
 
         string LexemeHan(string line)
@@ -1253,6 +1587,7 @@ namespace LSM.GameAI.Cooperation
                         StringComparison.Ordinal);
                     if (start < 0 || start >= gap.cut ||
                         !LexemeRules.Lead.IsMatch(gap.joined.Substring(0, start))) continue;
+                    if (AmbiguousPhrase(term)) return "";
                     if (match != "" && match != entry.key) return "";
                     match = entry.key;
                 }
@@ -1432,6 +1767,7 @@ namespace LSM.GameAI.Cooperation
                     term.EndsWith(" " + quantity, StringComparison.Ordinal);
                 if (complete)
                 {
+                    if (AmbiguousPhrase(term)) return "";
                     if (match != "" && match != entry.key) return "";
                     match = entry.key;
                 }

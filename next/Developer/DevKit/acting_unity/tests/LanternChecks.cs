@@ -7,6 +7,9 @@ using System.Threading;
 using System.Threading.Tasks;
 using GameCueSamples;
 using LSM.GameAI;
+using CameraType = UnityEngine.CameraType;
+using Rect = UnityEngine.Rect;
+
 using Beat = LSM.GameAI.LanternDirector.Beat;
 using Phase = LSM.GameAI.LanternDirector.Phase;
 
@@ -86,6 +89,56 @@ static class LanternChecks
         Check(channel.TryApply(0, .02f, out v) && !channel.Contributes(v), "subthreshold receipt");
         Check(!channel.TryApply(72, .8f, out v) && v == 72 && !channel.Owned, "writer conflict");
         Check(!channel.TryApply(100, .8f, out v) && !channel.TryApply(float.NaN, 1, out v), "bad base");
+    }
+
+    static void PlayerViewChecks()
+    {
+        int start = _checks;
+        const int player = 31, auxiliary = 42;
+        bool View(int drawing = player, int selected = player, CameraType kind = CameraType.Game,
+                  bool active = true, bool texture = false, int display = 0, int mask = -1, Rect? pixels = null) =>
+            LanternView.Accepts(selected, drawing, kind, active, texture, display, mask, 7,
+                pixels ?? new Rect(0, 0, 1280, 720), 1280, 720);
+
+        Check(View(player, player) && View(auxiliary, auxiliary) && View(pixels: new Rect(640, 0, 640, 720)),
+            "player view, assigned player or on-screen split view rejected");
+        Check(!View(selected: 0) && !View(auxiliary), "missing or different player view");
+        Check(!View(texture: true) && !View(display: 1), "texture or secondary display witnessed a beat");
+        Check(!View(kind: CameraType.Reflection) && !View(kind: CameraType.SceneView) &&
+              !View(kind: CameraType.Preview), "non-player camera credited");
+        Check(!View(active: false) && !View(mask: ~(1 << 7)), "disabled camera or hidden layer");
+        Check(!View(pixels: new Rect(1280, 0, 20, 20)) && !View(pixels: new Rect(0, -1, 20, 20)) &&
+              !View(pixels: new Rect(0, 0, 20, 0)) && !View(pixels: new Rect(0, 0, float.NaN, 20)),
+              "off-display or empty viewport");
+        Check(!LanternView.Pending(false, 1, 4, 5, Phase.Lifting) &&
+              !LanternView.Pending(false, 0, 5, 5, Phase.AwaitingStill) &&
+              !LanternView.Pending(false, 1, 5, 5, Phase.Raised), "stale or completed automatic sample");
+
+        // Compare synthetic draws on the same sampled beat. Neither a hidden main view
+        // nor a live thumbnail may consume the receipt before the host witnesses it.
+        foreach (bool still in new[] { false, true })
+        foreach (bool explicitHost in new[] { false, true })
+        {
+            using var queue = new StoryQueue((instructions, json, n, budget, cancelled) => still ? No : Yes);
+            Wait(() => queue.Ready, "camera test provider");
+            var actor = Slot().Actor;
+            int handle = actor.SpeakQueued(0, queue, still ?
+                LanternLines.WelcomeVisitor(actor.Actor) : LanternLines.ExplainBell(actor.Actor));
+            Poll(actor, 0);
+            actor.Tick(910, true);
+            actor.Tick(1040, true);
+            bool Confirm() => still ? actor.ConfirmStill(handle, 1040) : actor.ConfirmVisible(handle, 1040);
+            bool Draw(bool hostOnly, bool visible) =>
+                LanternView.Pending(hostOnly, handle, 5, 5, actor.Status) && visible && Confirm();
+            Check(handle != 0 && LanternView.Pending(false, handle, 5, 5, actor.Status), "missing sample");
+            Check(!Draw(false, View(mask: 0)) && !Draw(false, View(auxiliary, texture: true)) &&
+                  !Draw(false, View(auxiliary)) && actor.WeeklyReceipts == 0, "auxiliary camera earned a receipt");
+            Check(!Draw(true, View()) && actor.WeeklyReceipts == 0, "host-only mode auto-confirmed");
+            bool accepted = explicitHost ? Confirm() : Draw(false, View());
+            Check(accepted && !Draw(false, View()) && !Confirm() && actor.WeeklyReceipts == 1,
+                explicitHost ? "explicit witness lost or repeated" : "player draw lost or repeated");
+        }
+        Console.WriteLine($"LANTERN\tviews\t{_checks - start}");
     }
 
     static void QueueChecks()
@@ -661,6 +714,7 @@ static class LanternChecks
     public static void Main(string[] args)
     {
         Blend();
+        PlayerViewChecks();
         Lifecycle();
         QueueChecks();
         WeeklyChecks();
