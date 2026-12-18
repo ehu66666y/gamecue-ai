@@ -1,5 +1,15 @@
 # 更新记录
 
+## 1.0 Developer Preview 11 · 2026-12-18 · Source preview
+
+The [integration guide](next/README.md) now starts with a runnable correction and undo. A catalog probe generates positive, revoked and missing-object cases for your own rooms. An optional C# and Godot example compares predictions with observations available to the actor. The adapter now keeps recipe inputs apart and checks Third Chime sources while staging a story model.
+
+[Preview 10](next/history/preview10.md) matched 676/704 first attempts. On [eight different scenes](next/TESTING.md), Previews 10 and 11 each matched 577/704. Preview 11 caught 109/112 withdrawals. It issued two unwanted proposals and seven wrong pairs. All six opening P95 measurements came in below 1 ms. The accuracy and safety criteria remain unmet. Keep player confirmation mandatory.
+
+[新版接入指南](next/README.zh-CN.md)可直接试改口和撤销。开发者能用关卡清单生成权限撤回、目标缺席等检查。新增 C# 和 Godot 灯塔示例，比较角色可见范围内的预测与实际观测。换模型流程隔离训练与验证输入，在准备剧情模型时核验「第三声铃」的脚本和素材。
+
+[预览 10](next/history/preview10.zh-CN.md)首次答对 676/704。在[另外八个场景](next/TESTING.zh-CN.md)里，预览 10 和 11 均答对 577/704。预览 11 识别 109/112 次撤销，出现 2 次未请求的动作提议和 7 次动作或目标错配。六组首句 P95 均低于 1 毫秒。准确率和安全性仍未达标，请保留玩家确认。
+
 ## 1.0 Developer Preview 9 · 2026-12-18 · Source preview
 
 [接入开发包](next/README.zh-CN.md) · [盲测与失败案例](next/TESTING.zh-CN.md)

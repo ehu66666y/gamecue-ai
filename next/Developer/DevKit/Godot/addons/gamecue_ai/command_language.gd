@@ -3459,6 +3459,9 @@ func _read_normalized(text: String, items: Array, offered_verb: String,
 		head = pos + slot.width
 	parts.append(text.substr(head))
 	var line := "".join(parts)
+	if scan != null:
+		scan.masked_line = line
+		scan.hit_order = offsets
 	var axis: String = SHAPES.get(line,"") if offered_verb != "" and verbs.is_empty() and names.size() <= 1 else ""
 	var pick := "single"
 	var ordinal := 0
@@ -3508,7 +3511,7 @@ func _read_normalized(text: String, items: Array, offered_verb: String,
 					scope[item.id] = verb
 		return _end("clarify", "no_target")
 	var target := ""
-	var capabilities := not _strict_reference and (noun.is_empty() or exclude or \
+	var capabilities := not _strict_reference and (\
 		line.contains("you can " + VERB) or line.contains("能" + VERB + "的") or line.contains("可以" + VERB + "的"))
 	var available := false
 	var best := INF

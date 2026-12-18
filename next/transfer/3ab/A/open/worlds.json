@@ -1,0 +1,659 @@
+[
+  {
+    "id": "silt_run",
+    "actor": "tavi",
+    "addresses": [
+      "Tavi",
+      "塔维"
+    ],
+    "verbs": {
+      "hoist": [
+        "hoist",
+        "raise",
+        "升起",
+        "升",
+        "拉高",
+        "吊起"
+      ],
+      "lower": [
+        "lower",
+        "放低",
+        "降下",
+        "降",
+        "放下来"
+      ],
+      "patch": [
+        "patch",
+        "mend",
+        "修补",
+        "补",
+        "缝补"
+      ],
+      "lash": [
+        "lash",
+        "secure",
+        "tie down",
+        "绑紧",
+        "捆好",
+        "系牢",
+        "绑牢"
+      ]
+    },
+    "items": [
+      {
+        "id": "heron_flag",
+        "label": "Heron flag / 鹭旗",
+        "names": [
+          "heron flag",
+          "鹭旗",
+          "flag",
+          "旗"
+        ],
+        "generation": 1,
+        "verbs": [
+          "lower",
+          "hoist",
+          "patch"
+        ],
+        "distance": 4.188,
+        "player_distance": 5.017,
+        "horizontal": -2.3,
+        "alignment": 0.83571
+      },
+      {
+        "id": "plum_basket",
+        "label": "Plum basket / 梅子篓",
+        "names": [
+          "plum basket",
+          "梅子篓",
+          "basket",
+          "篓"
+        ],
+        "generation": 1,
+        "verbs": [
+          "lash",
+          "lower",
+          "hoist"
+        ],
+        "distance": 4.522,
+        "player_distance": 4.915,
+        "horizontal": 3.7,
+        "alignment": 0.57495
+      },
+      {
+        "id": "kite_sail",
+        "label": "Kite sail / 风筝帆",
+        "names": [
+          "kite sail",
+          "风筝帆",
+          "sail",
+          "帆"
+        ],
+        "generation": 1,
+        "verbs": [
+          "hoist",
+          "lower",
+          "patch",
+          "lash"
+        ],
+        "distance": 6.794,
+        "player_distance": 7.32,
+        "horizontal": 4.6,
+        "alignment": 0.73593
+      },
+      {
+        "id": "bell_flag",
+        "label": "Bell flag / 铃铛旗",
+        "names": [
+          "bell flag",
+          "铃铛旗",
+          "flag",
+          "旗"
+        ],
+        "generation": 1,
+        "verbs": [
+          "lower",
+          "hoist",
+          "patch"
+        ],
+        "distance": 6.963,
+        "player_distance": 7.76,
+        "horizontal": 1.5,
+        "alignment": 0.97652
+      },
+      {
+        "id": "salt_basket",
+        "label": "Salt basket / 盐篓",
+        "names": [
+          "salt basket",
+          "盐篓",
+          "basket",
+          "篓"
+        ],
+        "generation": 1,
+        "verbs": [
+          "lash",
+          "lower",
+          "hoist"
+        ],
+        "distance": 1.746,
+        "player_distance": 2.61,
+        "horizontal": -0.7,
+        "alignment": 0.91616
+      },
+      {
+        "id": "moth_sail",
+        "label": "Moth sail / 蛾纹帆",
+        "names": [
+          "moth sail",
+          "蛾纹帆",
+          "sail",
+          "帆"
+        ],
+        "generation": 1,
+        "verbs": [
+          "hoist",
+          "lower",
+          "patch",
+          "lash"
+        ],
+        "distance": 5.771,
+        "player_distance": 6.379,
+        "horizontal": -5.1,
+        "alignment": 0.46789
+      }
+    ]
+  },
+  {
+    "id": "nightgarden",
+    "actor": "miso",
+    "addresses": [
+      "Miso",
+      "米酥"
+    ],
+    "verbs": {
+      "mist": [
+        "mist",
+        "喷雾",
+        "喷个雾",
+        "喷水",
+        "喷点水",
+        "喷些水"
+      ],
+      "trim": [
+        "trim",
+        "prune",
+        "修剪",
+        "剪枝",
+        "剪"
+      ],
+      "feed": [
+        "feed",
+        "fertilize",
+        "施肥",
+        "追肥",
+        "追点肥"
+      ],
+      "harvest": [
+        "harvest",
+        "收获",
+        "采",
+        "摘"
+      ]
+    },
+    "items": [
+      {
+        "id": "lamp_mushroom",
+        "label": "Lamp mushroom / 灯笼菇",
+        "names": [
+          "lamp mushroom",
+          "灯笼菇",
+          "mushroom",
+          "菇"
+        ],
+        "generation": 1,
+        "verbs": [
+          "harvest",
+          "mist"
+        ],
+        "distance": 3.245,
+        "player_distance": 3.873,
+        "horizontal": 2.7,
+        "alignment": 0.5547
+      },
+      {
+        "id": "copper_fern",
+        "label": "Copper fern / 铜蕨",
+        "names": [
+          "copper fern",
+          "铜蕨",
+          "fern",
+          "蕨"
+        ],
+        "generation": 1,
+        "verbs": [
+          "feed",
+          "trim",
+          "mist"
+        ],
+        "distance": 6.977,
+        "player_distance": 7.439,
+        "horizontal": -3.2,
+        "alignment": 0.88862
+      },
+      {
+        "id": "ink_melon",
+        "label": "Ink melon / 墨瓜",
+        "names": [
+          "ink melon",
+          "墨瓜",
+          "melon",
+          "瓜"
+        ],
+        "generation": 1,
+        "verbs": [
+          "feed",
+          "mist",
+          "harvest",
+          "trim"
+        ],
+        "distance": 1.78,
+        "player_distance": 2.067,
+        "horizontal": -1.4,
+        "alignment": 0.61782
+      },
+      {
+        "id": "lace_fern",
+        "label": "Lace fern / 纱蕨",
+        "names": [
+          "lace fern",
+          "纱蕨",
+          "fern",
+          "蕨"
+        ],
+        "generation": 1,
+        "verbs": [
+          "feed",
+          "trim",
+          "mist"
+        ],
+        "distance": 6.014,
+        "player_distance": 6.698,
+        "horizontal": 4.1,
+        "alignment": 0.73161
+      },
+      {
+        "id": "star_mushroom",
+        "label": "Star mushroom / 海星菇",
+        "names": [
+          "star mushroom",
+          "海星菇",
+          "mushroom",
+          "菇"
+        ],
+        "generation": 1,
+        "verbs": [
+          "harvest",
+          "mist"
+        ],
+        "distance": 5.233,
+        "player_distance": 5.297,
+        "horizontal": -4.7,
+        "alignment": 0.43955
+      },
+      {
+        "id": "dew_melon",
+        "label": "Dew melon / 露瓜",
+        "names": [
+          "dew melon",
+          "露瓜",
+          "melon",
+          "瓜"
+        ],
+        "generation": 1,
+        "verbs": [
+          "feed",
+          "mist",
+          "harvest",
+          "trim"
+        ],
+        "distance": 7.694,
+        "player_distance": 8.385,
+        "horizontal": 1.2,
+        "alignment": 0.98776
+      }
+    ]
+  },
+  {
+    "id": "waxwork_quay",
+    "actor": "ludo",
+    "addresses": [
+      "Ludo",
+      "卢多"
+    ],
+    "verbs": {
+      "tag": [
+        "tag",
+        "label",
+        "标记",
+        "贴标签",
+        "贴个标签",
+        "编号"
+      ],
+      "bag": [
+        "bag",
+        "装袋",
+        "封袋",
+        "装进证物袋",
+        "装起来"
+      ],
+      "photo": [
+        "photograph",
+        "snap",
+        "take a photo of",
+        "拍照",
+        "拍张照",
+        "拍",
+        "拍一张"
+      ],
+      "dust": [
+        "dust",
+        "刷粉",
+        "验指纹",
+        "验一下指纹",
+        "验过指纹",
+        "显指纹"
+      ]
+    },
+    "items": [
+      {
+        "id": "perfume_bottle",
+        "label": "Perfume bottle / 香水瓶",
+        "names": [
+          "perfume bottle",
+          "香水瓶",
+          "bottle",
+          "瓶子"
+        ],
+        "generation": 1,
+        "verbs": [
+          "tag",
+          "photo",
+          "dust",
+          "bag"
+        ],
+        "distance": 4.624,
+        "player_distance": 5.407,
+        "horizontal": 1.7,
+        "alignment": 0.92996
+      },
+      {
+        "id": "hare_mask",
+        "label": "Hare mask / 兔面具",
+        "names": [
+          "hare mask",
+          "兔面具",
+          "mask",
+          "面具"
+        ],
+        "generation": 1,
+        "verbs": [
+          "dust",
+          "photo",
+          "tag",
+          "bag"
+        ],
+        "distance": 4.653,
+        "player_distance": 5.317,
+        "horizontal": -4.1,
+        "alignment": 0.47282
+      },
+      {
+        "id": "ferry_ticket",
+        "label": "Ferry ticket / 船票",
+        "names": [
+          "ferry ticket",
+          "船票",
+          "ticket",
+          "票"
+        ],
+        "generation": 1,
+        "verbs": [
+          "photo",
+          "bag",
+          "tag"
+        ],
+        "distance": 4.319,
+        "player_distance": 4.829,
+        "horizontal": 3.2,
+        "alignment": 0.67152
+      },
+      {
+        "id": "matinee_ticket",
+        "label": "Matinee ticket / 午场票",
+        "names": [
+          "matinee ticket",
+          "午场票",
+          "ticket",
+          "票"
+        ],
+        "generation": 1,
+        "verbs": [
+          "photo",
+          "bag",
+          "tag"
+        ],
+        "distance": 2.55,
+        "player_distance": 3.355,
+        "horizontal": -1.9,
+        "alignment": 0.66679
+      },
+      {
+        "id": "wolf_mask",
+        "label": "Wolf mask / 狼面具",
+        "names": [
+          "wolf mask",
+          "狼面具",
+          "mask",
+          "面具"
+        ],
+        "generation": 1,
+        "verbs": [
+          "dust",
+          "photo",
+          "tag",
+          "bag"
+        ],
+        "distance": 7.701,
+        "player_distance": 8.311,
+        "horizontal": 4.7,
+        "alignment": 0.79214
+      },
+      {
+        "id": "soda_bottle",
+        "label": "Soda bottle / 汽水瓶",
+        "names": [
+          "soda bottle",
+          "汽水瓶",
+          "bottle",
+          "瓶子"
+        ],
+        "generation": 1,
+        "verbs": [
+          "tag",
+          "photo",
+          "dust",
+          "bag"
+        ],
+        "distance": 6.356,
+        "player_distance": 7.269,
+        "horizontal": -2.6,
+        "alignment": 0.91251
+      }
+    ]
+  },
+  {
+    "id": "bastion_fold",
+    "actor": "brin",
+    "addresses": [
+      "Brin",
+      "布琳"
+    ],
+    "verbs": {
+      "shield": [
+        "shield",
+        "套盾",
+        "加盾",
+        "上盾",
+        "套个盾",
+        "加个盾"
+      ],
+      "heal": [
+        "heal",
+        "治疗",
+        "回血",
+        "补血",
+        "回点血",
+        "补点血"
+      ],
+      "recall": [
+        "recall",
+        "召回",
+        "撤回",
+        "叫回来",
+        "叫回"
+      ],
+      "cloak": [
+        "cloak",
+        "隐身",
+        "隐形"
+      ]
+    },
+    "items": [
+      {
+        "id": "crow_archer",
+        "label": "Crow archer / 鸦弓手",
+        "names": [
+          "crow archer",
+          "鸦弓手",
+          "archer",
+          "弓手"
+        ],
+        "generation": 1,
+        "verbs": [
+          "heal",
+          "cloak",
+          "shield",
+          "recall"
+        ],
+        "distance": 5.92,
+        "player_distance": 6.642,
+        "horizontal": -3.6,
+        "alignment": 0.79388
+      },
+      {
+        "id": "tin_knight",
+        "label": "Tin knight / 锡骑士",
+        "names": [
+          "tin knight",
+          "锡骑士",
+          "knight",
+          "骑士"
+        ],
+        "generation": 1,
+        "verbs": [
+          "shield",
+          "recall",
+          "cloak",
+          "heal"
+        ],
+        "distance": 2.506,
+        "player_distance": 2.744,
+        "horizontal": 2.2,
+        "alignment": 0.47885
+      },
+      {
+        "id": "moss_drake",
+        "label": "Moss drake / 苔龙",
+        "names": [
+          "moss drake",
+          "苔龙",
+          "drake",
+          "龙"
+        ],
+        "generation": 1,
+        "verbs": [
+          "shield",
+          "heal",
+          "recall"
+        ],
+        "distance": 5.661,
+        "player_distance": 5.93,
+        "horizontal": 4.6,
+        "alignment": 0.58291
+      },
+      {
+        "id": "oak_knight",
+        "label": "Oak knight / 橡木骑士",
+        "names": [
+          "oak knight",
+          "橡木骑士",
+          "knight",
+          "骑士"
+        ],
+        "generation": 1,
+        "verbs": [
+          "shield",
+          "recall",
+          "cloak",
+          "heal"
+        ],
+        "distance": 4.61,
+        "player_distance": 5.155,
+        "horizontal": -4.2,
+        "alignment": 0.41217
+      },
+      {
+        "id": "cinder_drake",
+        "label": "Cinder drake / 焰龙",
+        "names": [
+          "cinder drake",
+          "焰龙",
+          "drake",
+          "龙"
+        ],
+        "generation": 1,
+        "verbs": [
+          "shield",
+          "heal",
+          "recall"
+        ],
+        "distance": 6.866,
+        "player_distance": 7.621,
+        "horizontal": -1.5,
+        "alignment": 0.97584
+      },
+      {
+        "id": "reed_archer",
+        "label": "Reed archer / 苇弓手",
+        "names": [
+          "reed archer",
+          "苇弓手",
+          "archer",
+          "弓手"
+        ],
+        "generation": 1,
+        "verbs": [
+          "heal",
+          "cloak",
+          "shield",
+          "recall"
+        ],
+        "distance": 3.669,
+        "player_distance": 4.307,
+        "horizontal": 1.1,
+        "alignment": 0.95399
+      }
+    ]
+  }
+]

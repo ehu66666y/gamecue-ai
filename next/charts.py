@@ -6,14 +6,17 @@ from pathlib import Path
 import json
 
 ROOT = Path(__file__).resolve().parent
-DATA = ROOT / "evidence"
+TRIALS = ((9, "evidence", ""), (10, "transfer/3ab", "3"), (11, "transfer/3cd", "3"))
 HOSTS = (("dotnet", ".NET 10"), ("godot", "Godot 4.8"), ("unity", "Unity Mono"))
 INK, DIM = "#112f38", "#385867"
 TEAL, AMBER, GREY = "#007263", "#b94d21", "#648295"
 PAPER = "#f9f8f3"
 
 
-def chart(zh):
+def chart(zh, version, folder, prefix):
+    source = ROOT / folder
+    prior = version - 1
+
     def tr(en, cn):
         return cn if zh else en
 
@@ -28,8 +31,8 @@ def chart(zh):
     def bar(x, y, width, height, color):
         svg.append(f'<rect x="{x}" y="{y}" width="{width:.2f}" height="{height}" fill="{color}"/>')
 
-    metric = json.loads((DATA / "results.json").read_bytes())["sets"]
-    paired = json.loads((DATA / "paired.json").read_bytes())["sets"]
+    metric = json.loads((source / "results.json").read_bytes())["sets"]
+    paired = json.loads((source / "paired.json").read_bytes())["sets"]
     groups = sorted(metric)
     title = tr("Eight unseen scenes", "八个新场景")
     info = tr("Opening and follow-up scores, then P95 by host. First observations only.",
@@ -39,7 +42,7 @@ def chart(zh):
            f'<rect width="1040" height="618" fill="{PAPER}"/>',
            '<g font-family="system-ui,Segoe UI,Microsoft YaHei,sans-serif">']
     label(36, 46, title, 30, weight=700)
-    label(1002, 45, "GAMECUE AI   /   PREVIEW 9", 16, DIM, 600, "end")
+    label(1002, 45, f"GAMECUE AI   /   PREVIEW {version}", 16, DIM, 600, "end")
     label(36, 80, tr("Exact route, action and object. Each decision counts once, across all hosts.",
                      "路由、动作和物体必须同时正确。三个环境重复执行，每条只计一次。"), 18, DIM)
     line(36, 102, 1002, 102)
@@ -51,24 +54,24 @@ def chart(zh):
             base = metric[g]["hosts"]["dotnet"]
             before = base["base"] if stage == "reader" else paired[g]["dotnet"]["base"]["control"]
             now = base[stage]
-            for j,(color, hit, tag) in enumerate(((GREY, before["exact"], "8"),(TEAL, now["exact"], "9"))):
+            for j,(color, hit, tag) in enumerate(((GREY, before["exact"], str(prior)),(TEAL, now["exact"], str(version)))):
                 y = 163 + i * 73 + j * 26
                 if j == 0:
-                    label(x, y + 24, g, 21, weight=700)
+                    label(x, y + 24, prefix + g, 20, weight=700)
                 label(x + 43, y + 6, "P" + tag, 15, DIM)
                 bar(x + 82, y - 7, 262, 13, "#e0e8e4")
                 bar(x + 82, y - 7, 262 * hit / total, 13, color)
                 label(x + 360, y + 6, f"{hit}/{total}", 17, color, 650)
-    label(36, 308, tr("P8 and P9 used the same inputs. Bars start at zero.", "P8 和 P9 使用同一批输入。条形从零开始。"), 16, DIM)
+    label(36, 308, tr(f"P{prior} and P{version} used the same inputs. Bars start at zero.", f"P{prior} 和 P{version} 使用同一批输入。条形从零开始。"), 16, DIM)
     line(36, 327, 1002, 327)
 
     label(36, 366, tr("Opening P95 in milliseconds", "首句 P95，单位为毫秒"), 23, weight=700)
-    label(1002, 364, tr("P9   /   One process per set and host", "P9   /   每组在各环境单独启动"), 16, DIM, anchor="end")
+    label(1002, 364, tr(f"P{version}   /   One process per set and host", f"P{version}   /   每组在各环境单独启动"), 16, DIM, anchor="end")
     values = [metric[g]["hosts"][h]["reader"]["us"]["p95"] / 1000 for g in groups for h,_ in HOSTS]
     scale = 0.25 * max(5, int(max(values)*4) + 1)
     for j, g in enumerate(groups):
         x = 36 + j*497
-        label(x, 404, g, 19, weight=700)
+        label(x, 404, prefix + g, 19, weight=700)
         for i,(h,name) in enumerate(HOSTS):
             y = 434 + i * 37
             v = metric[g]["hosts"][h]["reader"]["us"]["p95"] / 1000
@@ -94,12 +97,14 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    for lang in ("en", "zh"):
-        target = ROOT / f"transfer-{lang}.svg"
-        content = chart(lang == "zh")
-        if args.check:
-            if content != target.read_bytes():
-                raise SystemExit("Regenerate " + target.name)
-        else:
-            target.write_bytes(content)
-        print(target.name, "OK")
+    for version, folder, prefix in TRIALS:
+        for lang in ("en", "zh"):
+            current = version == TRIALS[-1][0]
+            target = (ROOT / f"transfer-{lang}.svg" if current else
+                      ROOT / "history" / f"preview{version}-{lang}.svg")
+            content = chart(lang == "zh", version, folder, prefix)
+            if args.check:
+                if content != target.read_bytes():
+                    raise SystemExit("Regenerate " + target.name)
+            else:
+                target.write_bytes(content)

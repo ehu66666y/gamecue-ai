@@ -5,6 +5,16 @@ namespace LSM.GameAI.Cooperation
 {
     public sealed partial class SpeechReader
     {
+        // A clarification may carry an offered action, never a conflicting one.
+        internal bool SameOperation(string text, TurnContext frame, string prior, string reason)
+        {
+            if (string.IsNullOrEmpty(text) || text.Length > 256) return false;
+            var turn = Mark(Normalize(text),frame);
+            if ((reason == "pending_choice" || reason == "narrow_the_choice") &&
+                (turn.Names.Count != 1 || turn.Names[0].Ids.Count <= 1 || turn.Actions.Count != 0)) return false;
+            return turn.Line.IndexOf('\0') < 0 && turn.Verbs.All(v => v == prior);
+        }
+
         internal long DialogueEpoch => live.CurrentEpoch;
         internal object DialogueVocabulary => glossary;
         internal bool HasVerb(string key) => !string.IsNullOrEmpty(key) &&
@@ -156,7 +166,9 @@ namespace LSM.GameAI.Cooperation
                          next.Reason == "shared_name" || next.Reason == "needs_target" ||
                          next.Reason == "unfinished_edit" || next.Reason == "no_target" ||
                          next.Reason == "pending_object" || next.Reason == "multiple_candidates" ||
-                         next.Reason == "ambiguous_reference"))
+                         next.Reason == "ambiguous_reference" || next.Reason == "pending_choice" ||
+                         next.Reason == "narrow_the_choice") &&
+                        reader.SameOperation(text,reading,prior,next.Reason))
                     --remaining;
                 else Forget();
                 if (remaining <= 0) Forget();

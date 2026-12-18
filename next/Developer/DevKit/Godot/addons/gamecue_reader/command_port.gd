@@ -66,7 +66,7 @@ func _reply(text: String, tick: int, offered_verb: String, subject: String) -> D
 	if _busy:
 		return UNAVAILABLE
 	# Reject the whole line. A clipped prefix could omit a withdrawal.
-	if text.length() > 256 or text.to_utf16_buffer().size() > 512:
+	if text.length() > 256 or (text.length() > 128 and text.to_utf16_buffer().size() > 512):
 		return TOO_LONG
 	_busy = true
 	_stopped = false

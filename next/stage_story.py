@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import argparse
 from hashlib import sha256
-import importlib.util
+from types import ModuleType
 import json
 from pathlib import Path
 import shutil
@@ -14,6 +14,8 @@ from tempfile import TemporaryDirectory
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE / "Developer"
 GD = "Godot/addons/gamecue_reader/"
+INDEX_SHA = "6bedb1f29650e2a2adf9690b528b0cb42cf7a13e7ae9939a6f0a81ae89671a17"
+RUNTIME_SHA = "ff0083de98ba7fa26dff727145f7fdb244a622cd78805dd7dd9309b266dfe57b"
 BINDINGS = (
     "Godot/samples/lantern_shop.gd",
     GD + "story_cast.gd",
@@ -31,24 +33,28 @@ def trusted(name, local, expected):
     # Import only these two files from the repository. Neither directory
     # supplied on the command line is an import path.
     script = (SOURCE / local).resolve(strict=True)
-    check(script.is_relative_to(SOURCE) and sha256(script.read_bytes()).hexdigest() == expected,
+    check(script.is_relative_to(SOURCE) and script.relative_to(SOURCE).as_posix() == local,
+          "redirected trusted helper")
+    data = script.read_bytes()
+    check(sha256(data).hexdigest() == expected,
           "changed trusted helper " + local)
-    spec = importlib.util.spec_from_file_location(name, script)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
+    # Execute the bytes just checked, bypassing any local bytecode cache.
+    module = ModuleType(name)
+    module.__file__ = str(script)
+    exec(compile(data, str(script), "exec"), vars(module))
     return module
 
 
 story = trusted("stage_verified_story", "autostory/autostory.py",
                 "eb23624af91a25216afa9fccdb9bda84e4997f5a139d22d2222035ef3203e83f")
 chime = trusted("stage_verified_chime", "habits/play/build.py",
-                "fdabcbcf0a4a8c3b6675d3001101e28ef8724b2f4af76124609dd409a51bc32a")
+                "e6cf1da354d87e8a6a8a3000a2952e2dd128bf299a8af4ebe87d7c59ec6666e2")
 
 
 def copy_sources(kit, dest):
     # Never copy the developer's Models, cache, raw source data or local changes.
-    pins = json.loads((HERE / "files.json").read_bytes())
-    runtime = json.loads((HERE / "reader/runtime.json").read_bytes())
+    pins = json.loads(story._read(HERE / "files.json", 1 << 20, INDEX_SHA))
+    runtime = json.loads(story._read(HERE / "reader/runtime.json", 1 << 20, RUNTIME_SHA))
     for path, digest in runtime.items():
         key = "DevKit/" + path
         if key in pins:
@@ -65,9 +71,20 @@ def copy_sources(kit, dest):
         target.parent.mkdir(exist_ok=True, parents=True)
         with target.open("xb") as handle:
             handle.write(data)
-    # The builder uses the runtime and the artwork from the verified checkout.
-    # Its data inputs do not include the generated binary language model.
-    chime.build(SOURCE / "DevKit", dest / "ThirdChime")
+
+    # Third Chime pulls artwork, weights and shared scripts from this checkout.
+    # Write exactly the checked bytes, once, into the unpublished project.
+    project = dest / "ThirdChime"
+
+    def copy_checked(source, target):
+        check(source.is_relative_to(SOURCE) and target.is_relative_to(project), "bad Chime path")
+        key = source.relative_to(SOURCE).as_posix()
+        check(key in pins, "unlisted Chime source " + key)
+        data = story._read(source, 32 << 20, pins[key])
+        with target.open("xb") as stream:
+            stream.write(data)
+
+    chime.build(SOURCE / "DevKit", project, copyfile=copy_checked)
 
 
 def replace(path, old, new):

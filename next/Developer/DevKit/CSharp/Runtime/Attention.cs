@@ -88,8 +88,9 @@ namespace LSM.GameAI.Cooperation
         /// <summary>Host-controlled, one-hop delivery. Old evidence keeps its original age and expiry.</summary>
         public int Tell(Attention source, int sequence, int tick)
         {
-            if (!Peer(source) || sequence <= 0 || tick < source.clock || !Advance(tick)) return 0;
-            if (source.withdrawn[(sequence-1)%ClueJournal.Capacity] == sequence) return 0;
+            // A misrouted or withdrawn report must not advance the receiver's clock.
+            if (!Peer(source) || sequence <= 0 || tick < source.clock ||
+                source.withdrawn[(sequence-1)%ClueJournal.Capacity] == sequence || !Advance(tick)) return 0;
             return Record(journal.HearFrom(source.journal,sequence,tick),tick,source.owner);
         }
 

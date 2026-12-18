@@ -1,0 +1,1030 @@
+[
+  {
+    "id": "clay_bench",
+    "actor": "lan",
+    "addresses": [
+      "小岚",
+      "Lan"
+    ],
+    "verbs": {
+      "smooth_rim": [
+        "修口",
+        "修一下口沿",
+        "修口沿",
+        "抹平口沿",
+        "把口沿理平",
+        "顺口沿",
+        "抹一抹口沿",
+        "修一下口",
+        "修下口沿",
+        "修个口",
+        "smooth the rim",
+        "smooth the lip",
+        "smooth out the rim",
+        "tidy up the rim",
+        "even out the lip",
+        "smooth off the rim",
+        "clean up the lip"
+      ],
+      "wrap": [
+        "盖膜",
+        "盖上保鲜膜",
+        "罩上塑料袋",
+        "蒙上塑料布",
+        "蒙上塑料薄膜",
+        "盖起来保湿",
+        "包上膜",
+        "盖一下",
+        "盖上膜",
+        "cover",
+        "cover with plastic",
+        "wrap in plastic",
+        "put plastic over",
+        "drape plastic over",
+        "bag it up",
+        "cover it up"
+      ],
+      "stamp": [
+        "打底款",
+        "盖底章",
+        "打个底款",
+        "盖个底章",
+        "敲个款",
+        "敲底款",
+        "盖个章",
+        "印上底款",
+        "打上款",
+        "盖章",
+        "盖款",
+        "stamp",
+        "stamp the base",
+        "stamp the bottom",
+        "put the maker’s mark on",
+        "press the maker’s mark into",
+        "put our stamp on"
+      ],
+      "handle": [
+        "接把",
+        "加把手",
+        "装把手",
+        "接上把手",
+        "安个把",
+        "安个把手",
+        "加个把手",
+        "安把手",
+        "接个把",
+        "粘个把手",
+        "add a handle",
+        "attach a handle",
+        "put a handle on",
+        "fit a handle",
+        "give it a handle",
+        "join a handle to"
+      ]
+    },
+    "items": [
+      {
+        "id": "bud_vase",
+        "label": "小花插",
+        "names": [
+          "小花插",
+          "单枝花瓶",
+          "小花瓶",
+          "一枝瓶",
+          "花瓶",
+          "花插",
+          "bud vase",
+          "little vase",
+          "vase",
+          "single-stem vase"
+        ],
+        "generation": 1,
+        "verbs": [
+          "smooth_rim",
+          "wrap",
+          "stamp"
+        ],
+        "distance": 1.51539,
+        "player_distance": 0.95603,
+        "horizontal": -1.08,
+        "alignment": 0.47313
+      },
+      {
+        "id": "rust_mug",
+        "label": "红陶杯",
+        "names": [
+          "红陶杯",
+          "红泥杯",
+          "红杯子",
+          "红坯杯",
+          "红陶那只",
+          "terracotta mug",
+          "red clay mug",
+          "red cup",
+          "red mug",
+          "terracotta cup",
+          "杯子",
+          "杯",
+          "mug",
+          "cup"
+        ],
+        "generation": 1,
+        "verbs": [
+          "smooth_rim",
+          "wrap",
+          "stamp",
+          "handle"
+        ],
+        "distance": 1.10571,
+        "player_distance": 0.58258,
+        "horizontal": -0.69,
+        "alignment": 0.54627
+      },
+      {
+        "id": "leaf_tray",
+        "label": "叶形碟",
+        "names": [
+          "叶形碟",
+          "树叶碟",
+          "叶子碟",
+          "小叶碟",
+          "碟子",
+          "叶片碟",
+          "leaf dish",
+          "leaf tray",
+          "leaf-shaped dish",
+          "little leaf plate",
+          "leaf plate",
+          "dish"
+        ],
+        "generation": 1,
+        "verbs": [
+          "smooth_rim",
+          "wrap",
+          "stamp"
+        ],
+        "distance": 0.72277,
+        "player_distance": 0.18974,
+        "horizontal": -0.38,
+        "alignment": 0.42809
+      },
+      {
+        "id": "white_mug",
+        "label": "白泥杯",
+        "names": [
+          "白泥杯",
+          "白陶杯",
+          "白杯子",
+          "白坯杯",
+          "白泥那只",
+          "white clay mug",
+          "white cup",
+          "white mug",
+          "white clay cup",
+          "杯子",
+          "杯",
+          "mug",
+          "cup"
+        ],
+        "generation": 1,
+        "verbs": [
+          "smooth_rim",
+          "wrap",
+          "stamp",
+          "handle"
+        ],
+        "distance": 0.30083,
+        "player_distance": 0.77621,
+        "horizontal": 0.4,
+        "alignment": 0.58697
+      },
+      {
+        "id": "cream_jug",
+        "label": "小奶壶",
+        "names": [
+          "小奶壶",
+          "牛奶壶",
+          "奶壶",
+          "奶盅",
+          "小壶",
+          "奶罐",
+          "cream jug",
+          "little pitcher",
+          "creamer",
+          "milk jug",
+          "pitcher",
+          "jug"
+        ],
+        "generation": 1,
+        "verbs": [
+          "smooth_rim",
+          "wrap",
+          "stamp",
+          "handle"
+        ],
+        "distance": 0.75802,
+        "player_distance": 1.21795,
+        "horizontal": 0.71,
+        "alignment": 0.67525
+      },
+      {
+        "id": "soup_bowl",
+        "label": "汤碗",
+        "names": [
+          "汤碗",
+          "大汤碗",
+          "大碗",
+          "深碗",
+          "碗",
+          "soup bowl",
+          "big bowl",
+          "deep bowl",
+          "bowl"
+        ],
+        "generation": 1,
+        "verbs": [
+          "smooth_rim",
+          "wrap",
+          "stamp"
+        ],
+        "distance": 0.77827,
+        "player_distance": 1.37786,
+        "horizontal": 1.01,
+        "alignment": 0.33575
+      }
+    ]
+  },
+  {
+    "id": "acoustic_check",
+    "actor": "ray",
+    "addresses": [
+      "阿雷",
+      "Ray"
+    ],
+    "verbs": {
+      "mute": [
+        "静音",
+        "闭麦",
+        "关麦",
+        "关掉",
+        "关了",
+        "切掉",
+        "消音",
+        "给我关了",
+        "mute",
+        "kill",
+        "cut",
+        "shut off",
+        "switch off",
+        "turn off",
+        "silence"
+      ],
+      "solo": [
+        "单听",
+        "单独听",
+        "独听",
+        "只听",
+        "单开监听",
+        "单独监听",
+        "solo",
+        "listen to just",
+        "isolate",
+        "solo in my cans",
+        "solo in my headphones",
+        "let me hear just"
+      ],
+      "reverb": [
+        "加混响",
+        "带点混响",
+        "上点混响",
+        "上混响",
+        "给点混响",
+        "加点混响",
+        "打开混响",
+        "add reverb",
+        "put some reverb on",
+        "give it some reverb",
+        "turn on reverb",
+        "a touch of reverb",
+        "send to the reverb"
+      ],
+      "low_cut": [
+        "开低切",
+        "切低频",
+        "切掉低频",
+        "切一下低频",
+        "开高通",
+        "打个低切",
+        "低切打开",
+        "开个低切",
+        "开一下高通",
+        "engage the low cut",
+        "low-cut",
+        "high-pass",
+        "roll off the lows",
+        "cut the lows",
+        "turn on the high-pass filter",
+        "switch in the low cut"
+      ]
+    },
+    "items": [
+      {
+        "id": "blue_room",
+        "label": "蓝标环境麦",
+        "names": [
+          "蓝标环境麦",
+          "蓝胶带那支",
+          "蓝标麦",
+          "蓝色环境麦",
+          "蓝标场地麦",
+          "蓝胶带的环境麦",
+          "blue room mic",
+          "blue ambience mic",
+          "blue-taped mic",
+          "blue audience mic",
+          "blue mic",
+          "环境麦",
+          "场地麦",
+          "room mic",
+          "ambience mic",
+          "audience mic"
+        ],
+        "generation": 1,
+        "verbs": [
+          "mute",
+          "solo",
+          "low_cut"
+        ],
+        "distance": 8.2403,
+        "player_distance": 4.68001,
+        "horizontal": -5.75,
+        "alignment": 0.43781
+      },
+      {
+        "id": "fiddle",
+        "label": "小提琴麦",
+        "names": [
+          "小提琴麦",
+          "提琴麦",
+          "小提琴话筒",
+          "提琴那路",
+          "小提琴",
+          "提琴",
+          "violin mic",
+          "fiddle mic",
+          "violin microphone",
+          "violin channel",
+          "fiddle",
+          "violin"
+        ],
+        "generation": 1,
+        "verbs": [
+          "mute",
+          "solo",
+          "reverb",
+          "low_cut"
+        ],
+        "distance": 6.17738,
+        "player_distance": 3.31059,
+        "horizontal": -3.4,
+        "alignment": 0.66162
+      },
+      {
+        "id": "emcee",
+        "label": "主持麦",
+        "names": [
+          "主持麦",
+          "主持人麦",
+          "报幕麦",
+          "主持话筒",
+          "报幕话筒",
+          "主持那路",
+          "主持人话筒",
+          "host mic",
+          "host’s mic",
+          "emcee mic",
+          "MC mic",
+          "announcer mic",
+          "presenter mic",
+          "host microphone"
+        ],
+        "generation": 1,
+        "verbs": [
+          "mute",
+          "solo",
+          "reverb",
+          "low_cut"
+        ],
+        "distance": 4.34732,
+        "player_distance": 0.98955,
+        "horizontal": -2.24,
+        "alignment": 0.39392
+      },
+      {
+        "id": "cajon",
+        "label": "木箱鼓麦",
+        "names": [
+          "木箱鼓麦",
+          "箱鼓麦",
+          "卡洪鼓麦",
+          "木箱鼓",
+          "箱鼓",
+          "箱鼓那路",
+          "cajon mic",
+          "box drum mic",
+          "cajón mic",
+          "cajon",
+          "cajón",
+          "box drum",
+          "cajon channel"
+        ],
+        "generation": 1,
+        "verbs": [
+          "mute",
+          "solo",
+          "reverb",
+          "low_cut"
+        ],
+        "distance": 1.70658,
+        "player_distance": 4.61654,
+        "horizontal": 2.3,
+        "alignment": 0.58984
+      },
+      {
+        "id": "vocal",
+        "label": "主唱麦",
+        "names": [
+          "主唱麦",
+          "领唱麦",
+          "主唱话筒",
+          "人声麦",
+          "主唱那路",
+          "主唱",
+          "lead vocal mic",
+          "lead singer’s mic",
+          "lead vocal",
+          "lead vox",
+          "lead mic",
+          "vocal mic",
+          "lead vocals"
+        ],
+        "generation": 1,
+        "verbs": [
+          "mute",
+          "solo",
+          "reverb",
+          "low_cut"
+        ],
+        "distance": 3.11853,
+        "player_distance": 6.24541,
+        "horizontal": 3.66,
+        "alignment": 0.58501
+      },
+      {
+        "id": "red_room",
+        "label": "红标环境麦",
+        "names": [
+          "红标环境麦",
+          "红胶带那支",
+          "红标麦",
+          "红色环境麦",
+          "红标场地麦",
+          "红胶带的环境麦",
+          "red room mic",
+          "red ambience mic",
+          "red-taped mic",
+          "red audience mic",
+          "red mic",
+          "环境麦",
+          "场地麦",
+          "room mic",
+          "ambience mic",
+          "audience mic"
+        ],
+        "generation": 1,
+        "verbs": [
+          "mute",
+          "solo",
+          "low_cut"
+        ],
+        "distance": 4.98691,
+        "player_distance": 8.35639,
+        "horizontal": 5.62,
+        "alignment": 0.52096
+      }
+    ]
+  },
+  {
+    "id": "cycle_pop_up",
+    "actor": "feng",
+    "addresses": [
+      "阿峰",
+      "Feng"
+    ],
+    "verbs": {
+      "inflate": [
+        "打气",
+        "补气",
+        "补点气",
+        "给车胎打气",
+        "充气",
+        "给轮胎充气",
+        "把气打足",
+        "把胎打饱",
+        "pump up the tires",
+        "pump the tires up",
+        "air up",
+        "inflate the tires",
+        "top up the tires",
+        "put some air in",
+        "pump up the tyres",
+        "add air"
+      ],
+      "lube": [
+        "给链条上油",
+        "上油",
+        "上点油",
+        "润链",
+        "润一下链条",
+        "润个链",
+        "滴点链条油",
+        "给链子加油",
+        "润滑链条",
+        "lube the chain",
+        "oil the chain",
+        "lube",
+        "oil",
+        "lubricate the chain",
+        "chain lube"
+      ],
+      "lower": [
+        "降座",
+        "调低车座",
+        "把车座降一点",
+        "调矮点",
+        "往下调",
+        "把座管放低",
+        "车座降一点",
+        "车座给放低",
+        "放低车座",
+        "降低鞍座",
+        "车座调低",
+        "lower the saddle",
+        "drop the saddle",
+        "lower the seat",
+        "drop the seat",
+        "bring the saddle down",
+        "move the seat down",
+        "take the seat down"
+      ],
+      "bell": [
+        "装车铃",
+        "装个铃",
+        "安铃铛",
+        "加个铃铛",
+        "上个车铃",
+        "安个铃",
+        "装铃",
+        "安车铃",
+        "加个铃",
+        "加个车铃",
+        "fit a bell",
+        "put a bell on",
+        "add a bell",
+        "install a bell",
+        "give it a bell",
+        "mount a bell",
+        "bike bell"
+      ]
+    },
+    "items": [
+      {
+        "id": "trail",
+        "label": "山地车",
+        "names": [
+          "山地车",
+          "山地自行车",
+          "越野单车",
+          "山地那辆",
+          "mountain bike",
+          "trail bike",
+          "MTB",
+          "mountain bicycle"
+        ],
+        "generation": 1,
+        "verbs": [
+          "inflate",
+          "lube",
+          "lower",
+          "bell"
+        ],
+        "distance": 5.81103,
+        "player_distance": 3.06726,
+        "horizontal": -4.35,
+        "alignment": 0.1896
+      },
+      {
+        "id": "trainer",
+        "label": "童车",
+        "names": [
+          "童车",
+          "儿童自行车",
+          "小孩的车",
+          "辅助轮那辆",
+          "儿童车",
+          "带辅助轮的车",
+          "kid’s bike",
+          "kids’ bike",
+          "child’s bike",
+          "bike with training wheels",
+          "little bike",
+          "kids bike",
+          "kiddie bike"
+        ],
+        "generation": 1,
+        "verbs": [
+          "inflate",
+          "lube",
+          "lower",
+          "bell"
+        ],
+        "distance": 4.97293,
+        "player_distance": 2.38537,
+        "horizontal": -3.4,
+        "alignment": 0.35714
+      },
+      {
+        "id": "gold_fold",
+        "label": "黄折叠",
+        "names": [
+          "黄折叠",
+          "黄色折叠车",
+          "小黄车",
+          "黄车",
+          "黄折叠车",
+          "黄色小折",
+          "yellow folder",
+          "yellow folding bike",
+          "yellow bike",
+          "yellow fold-up",
+          "折叠车",
+          "小折",
+          "folding bike",
+          "folder",
+          "fold-up"
+        ],
+        "generation": 1,
+        "verbs": [
+          "inflate",
+          "lube",
+          "lower",
+          "bell"
+        ],
+        "distance": 3.49262,
+        "player_distance": 1.29244,
+        "horizontal": -1.88,
+        "alignment": 0.53804
+      },
+      {
+        "id": "basket",
+        "label": "菜篮车",
+        "names": [
+          "菜篮车",
+          "带筐的车",
+          "藤筐车",
+          "买菜车",
+          "带篮子的车",
+          "带车筐那辆",
+          "带筐的那辆",
+          "basket bike",
+          "bike with the basket",
+          "bike with a basket",
+          "shopping bike",
+          "bike with the wicker basket",
+          "wicker basket bike",
+          "one with a basket"
+        ],
+        "generation": 1,
+        "verbs": [
+          "inflate",
+          "lube",
+          "lower",
+          "bell"
+        ],
+        "distance": 1.01607,
+        "player_distance": 3.14331,
+        "horizontal": 1.58,
+        "alignment": 0.5348
+      },
+      {
+        "id": "sky_fold",
+        "label": "蓝折叠",
+        "names": [
+          "蓝折叠",
+          "蓝色折叠车",
+          "小蓝车",
+          "蓝车",
+          "蓝折叠车",
+          "蓝色小折",
+          "blue folder",
+          "blue folding bike",
+          "blue bike",
+          "blue fold-up",
+          "折叠车",
+          "小折",
+          "folding bike",
+          "folder",
+          "fold-up"
+        ],
+        "generation": 1,
+        "verbs": [
+          "inflate",
+          "lube",
+          "lower",
+          "bell"
+        ],
+        "distance": 3.35394,
+        "player_distance": 5.46268,
+        "horizontal": 3.32,
+        "alignment": 0.6379
+      },
+      {
+        "id": "road",
+        "label": "银色公路车",
+        "names": [
+          "银色公路车",
+          "公路车",
+          "银色那辆",
+          "银车",
+          "弯把车",
+          "银色弯把车",
+          "silver road bike",
+          "road bike",
+          "silver bike",
+          "drop-bar bike",
+          "racing bike",
+          "silver racer"
+        ],
+        "generation": 1,
+        "verbs": [
+          "inflate",
+          "lube",
+          "lower",
+          "bell"
+        ],
+        "distance": 3.65636,
+        "player_distance": 6.22391,
+        "horizontal": 4.53,
+        "alignment": 0.38505
+      }
+    ]
+  },
+  {
+    "id": "cake_counter",
+    "actor": "mimi",
+    "addresses": [
+      "小咪",
+      "Mimi"
+    ],
+    "verbs": {
+      "dust": [
+        "筛糖粉",
+        "撒糖粉",
+        "撒点糖粉",
+        "扑糖粉",
+        "筛点糖粉",
+        "撒上糖霜",
+        "扑点糖粉",
+        "筛一层糖粉",
+        "dust with powdered sugar",
+        "dust with icing sugar",
+        "powdered sugar",
+        "icing sugar",
+        "dust",
+        "sift sugar over",
+        "sugar dusting"
+      ],
+      "topper": [
+        "插生日牌",
+        "加生日插牌",
+        "放生日牌",
+        "插上生日快乐牌",
+        "生日牌",
+        "加个生日牌",
+        "插个生日牌",
+        "birthday topper",
+        "happy birthday pick",
+        "birthday sign",
+        "birthday plaque",
+        "birthday pick",
+        "happy birthday topper"
+      ],
+      "drizzle": [
+        "淋巧克力酱",
+        "淋巧克力",
+        "挤巧克力线",
+        "挤点巧克力酱",
+        "淋点巧克力",
+        "加巧克力淋面",
+        "淋巧克力汁",
+        "chocolate drizzle",
+        "drizzle chocolate",
+        "drizzle with chocolate",
+        "chocolate sauce",
+        "a drizzle of chocolate",
+        "zigzag of chocolate",
+        "choc drizzle"
+      ],
+      "box": [
+        "装盒",
+        "打包",
+        "装进盒子",
+        "装盒子",
+        "盒装",
+        "打个包",
+        "装起来带走",
+        "装进纸盒",
+        "装个盒",
+        "box",
+        "box up",
+        "put it in a box",
+        "pack up",
+        "pack to go",
+        "pack it up",
+        "box it up"
+      ]
+    },
+    "items": [
+      {
+        "id": "walnut",
+        "label": "核桃布朗尼",
+        "names": [
+          "核桃布朗尼",
+          "布朗尼",
+          "核桃仁布朗尼",
+          "核桃那块",
+          "walnut brownie",
+          "brownie",
+          "brownie with walnuts",
+          "nut brownie"
+        ],
+        "generation": 1,
+        "verbs": [
+          "dust",
+          "topper",
+          "drizzle",
+          "box"
+        ],
+        "distance": 1.30188,
+        "player_distance": 0.89022,
+        "horizontal": -0.94,
+        "alignment": 0.50501
+      },
+      {
+        "id": "mango",
+        "label": "芒果慕斯",
+        "names": [
+          "芒果慕斯",
+          "芒果味慕斯",
+          "芒果那块",
+          "芒果慕斯蛋糕",
+          "芒果的",
+          "mango mousse",
+          "mango mousse cake",
+          "mango one",
+          "mango cake",
+          "mango",
+          "慕斯",
+          "慕斯蛋糕",
+          "mousse",
+          "mousse cake"
+        ],
+        "generation": 1,
+        "verbs": [
+          "dust",
+          "topper",
+          "drizzle",
+          "box"
+        ],
+        "distance": 0.94921,
+        "player_distance": 0.52631,
+        "horizontal": -0.65,
+        "alignment": 0.45269
+      },
+      {
+        "id": "matcha",
+        "label": "抹茶卷",
+        "names": [
+          "抹茶卷",
+          "抹茶瑞士卷",
+          "绿茶卷",
+          "抹茶蛋糕卷",
+          "蛋糕卷",
+          "瑞士卷",
+          "matcha roll",
+          "green tea roll",
+          "matcha Swiss roll",
+          "Swiss roll",
+          "green tea Swiss roll",
+          "matcha cake roll",
+          "roll cake"
+        ],
+        "generation": 1,
+        "verbs": [
+          "dust",
+          "topper",
+          "drizzle",
+          "box"
+        ],
+        "distance": 0.57871,
+        "player_distance": 0.19313,
+        "horizontal": -0.31,
+        "alignment": 0.50214
+      },
+      {
+        "id": "carrot",
+        "label": "胡萝卜蛋糕",
+        "names": [
+          "胡萝卜蛋糕",
+          "胡萝卜糕",
+          "胡萝卜那块",
+          "红萝卜蛋糕",
+          "carrot cake",
+          "carrot slice",
+          "slice of carrot cake",
+          "carrot cake slice"
+        ],
+        "generation": 1,
+        "verbs": [
+          "dust",
+          "topper",
+          "drizzle",
+          "box"
+        ],
+        "distance": 0.20616,
+        "player_distance": 0.56648,
+        "horizontal": 0.29,
+        "alignment": 0.56773
+      },
+      {
+        "id": "berry",
+        "label": "草莓慕斯",
+        "names": [
+          "草莓慕斯",
+          "草莓味慕斯",
+          "草莓那块",
+          "草莓慕斯蛋糕",
+          "草莓的",
+          "strawberry mousse",
+          "strawberry mousse cake",
+          "strawberry one",
+          "strawberry cake",
+          "strawberry",
+          "慕斯",
+          "慕斯蛋糕",
+          "mousse",
+          "mousse cake"
+        ],
+        "generation": 1,
+        "verbs": [
+          "dust",
+          "topper",
+          "drizzle",
+          "box"
+        ],
+        "distance": 0.5714,
+        "player_distance": 0.92439,
+        "horizontal": 0.55,
+        "alignment": 0.65753
+      },
+      {
+        "id": "tart",
+        "label": "柠檬挞",
+        "names": [
+          "柠檬挞",
+          "柠檬塔",
+          "柠檬派",
+          "柠檬小挞",
+          "柠檬那块",
+          "lemon tart",
+          "lemon tartlet",
+          "little lemon tart",
+          "lemon one",
+          "lemon pie",
+          "tart"
+        ],
+        "generation": 1,
+        "verbs": [
+          "dust",
+          "topper",
+          "drizzle",
+          "box"
+        ],
+        "distance": 0.63906,
+        "player_distance": 1.10218,
+        "horizontal": 0.84,
+        "alignment": 0.25336
+      }
+    ]
+  }
+]

@@ -329,19 +329,7 @@ namespace LSM.GameAI
             if (context == null || (receipt != null && !Live(context, tick))) return Stale();
             if (policy == TurnPolicy.Scene) return AskScene(input, context, tick);
             if (policy == TurnPolicy.Grounded) return AskGrounded(input, context, tick);
-            if (receipt?.State == "running")
-            {
-                if (Rules.PlainLine(input, 256))
-                {
-                    string interrupt = input.Trim().ToLowerInvariant().Replace('’', (char)39);
-                    if (!Reported(interrupt) && Withdrawal(interrupt))
-                    {
-                        Release();
-                        return Reply("cancel", "withdrawn");
-                    }
-                }
-                return Current;
-            }
+            if (receipt?.State == "running") return InterruptLegacy(input);
             // A later utterance must never confirm the previous preview. Keep its original choices.
             if (receipt?.State == "preview" && !Offer(context, tick, receipt.Verb, receipt.Options.ToArray()))
                 return Stale();
@@ -380,6 +368,100 @@ namespace LSM.GameAI
             if (receipt == null) return Reply("aside", aside?.Source ?? "unknown", aside);
             var options = receipt.Items.Where(i => receipt.Options.Contains(i.Id)).ToArray();
             return Resolve(input, clause, options, task != null, aside);
+        }
+
+        static bool Indirect(string line) =>
+            Has(line, "should i", "what if", "if i", "i might", "假如", "是不是要", "要不要", "如果我",
+                "不要取消", "别取消", "不想取消", "不要停", "别停", "不用停", "don't cancel", "do not cancel",
+                "不要撤销", "别撤销", "不想撤销", "不要作废", "别作废", "不想停", "不想停下",
+                "don't abort", "do not abort", "don't undo", "do not undo",
+                "don't want to stop", "do not want to stop", "don't stop", "do not stop", "don't want to cancel", "do not want to cancel");
+
+        // Only a separate instruction outside a report or quote may revoke the claim.
+        static string LiveClause(string line)
+        {
+            bool report = Reported(line);
+            char close = '\0';
+            int start = -1;
+            for (int i = 0; i < line.Length; ++i)
+            {
+                char c = line[i];
+                if (close != '\0')
+                {
+                    if (c == close) { close = '\0'; start = i + 1; }
+                    continue;
+                }
+                int mark = "“「『\"‘'".IndexOf(c);
+                if (c == '\'' && i > 0 && char.IsLetterOrDigit(line[i - 1])) continue;
+                if (mark >= 0) { close = "”」』\"''"[mark]; report = true; }
+                else if (",，;；.。!！?？".IndexOf(c) >= 0) start = i + 1;
+            }
+            if (!report && !Indirect(line)) return line;
+            if (close != '\0' || start < 0) return "";
+            string tail = line.Substring(start).Trim();
+            if (Reported(tail) || Indirect(tail)) return "";
+            return !report || Has(tail, "现在", "但我", "请你", "听我的", "but i",
+                "now", "i want to", "please") ? tail : "";
+        }
+
+        ScopedTurn InterruptLegacy(string input)
+        {
+            if (!Rules.PlainLine(input, 256))
+            {
+                Release();
+                return Reply("clarify", "invalid_input");
+            }
+            string line = LiveClause(input.Trim().ToLowerInvariant().Replace('’', (char)39)
+                .TrimEnd('!', '！', '.', '。'));
+            if (line == "") return Current;
+            bool stop = Withdrawal(line) || Has(line, "撤销", "作废", "停手", "别继续", "abort", "undo", "revoke", "call it off")
+                || line == "停" || line == "先停" || line == "等一下";
+            if (!stop)
+            {
+                if (Question(line)) return Current;
+                bool change = Has(line, "改成", "改为", "换成", "改拿", "改选", "switch to",
+                    "change to", "change it to", "make that");
+                if (!change && !(FinalClause(line) != line && receipt.Items.Any(i => Named(i, line)))) return Current;
+            }
+            // Revoke the claim before replying. A correction cannot authorize a replacement.
+            Release();
+            return stop ? Reply("cancel", "withdrawn") : Reply("clarify", "interrupted");
+        }
+
+        // A partial alias can belong to a different object, even if the
+        // host has allowed only one. Validate the argument as a whole.
+        static string PlainTask(string line)
+        {
+            line = line.TrimEnd('!', '！', '.', '。', ' ', ',', '，');
+            if (line.EndsWith(" please", StringComparison.Ordinal))
+                line = line.Substring(0, line.Length - 7).TrimEnd(',', ' ');
+            if (line.StartsWith("please ", StringComparison.Ordinal)) line = line.Substring(7).TrimStart();
+            return line;
+        }
+
+        static bool MatchesArgument(ObservedItem item, string verb, string clause)
+        {
+            string line = PlainTask(clause);
+            string prefix = verb.ToLowerInvariant() + " ";
+            int start = line.IndexOf(prefix, StringComparison.Ordinal);
+            if (start < 0)
+            {
+                string[] variants = verb == "open" ? new[] { "打开" } :
+                    verb == "visit" ? new[] { "go to ", "lead me ", "take me to ", "walk to ", "head to " } :
+                    verb == "bring" ? new[] { "pass me ", "get me ", "fetch ", "hand me " } : Array.Empty<string>();
+                foreach (string variant in variants)
+                {
+                    start = line.IndexOf(variant, StringComparison.Ordinal);
+                    if (start >= 0) { prefix = variant; break; }
+                }
+                if (start < 0) return true;
+            }
+            string arg = line.Substring(start + prefix.Length).Trim();
+            if (verb == "bring" && arg.EndsWith(" to me", StringComparison.Ordinal))
+                arg = arg.Substring(0, arg.Length - 6).TrimEnd();
+            if (arg.StartsWith("the ", StringComparison.Ordinal)) arg = arg.Substring(4).TrimStart();
+            bool Matches(string name) => arg.Equals(name.Trim(), StringComparison.OrdinalIgnoreCase);
+            return Matches(item.Id) || Matches(item.Label) || item.Names.Any(Matches);
         }
 
         static bool Has(string text, params string[] terms)
@@ -495,6 +577,9 @@ namespace LSM.GameAI
             bool relative = actor || player || near || far || effort;
             // A common noun can match many items. Only a unique alias narrows that set.
             var named = options.Where(i => Named(i, clause)).ToArray();
+            if (task &&
+                named.Length == 1 && !relative && !MatchesArgument(named[0], receipt.Verb, clause))
+                return Reply("clarify", "outside_offer");
             if (named.Length == 1 && !relative) return Choose(named[0].Id, "named");
             if (named.Length > 1 && !relative) return Reply("clarify", "multiple");
             if (relative)
@@ -517,7 +602,8 @@ namespace LSM.GameAI
                 return Choose(best.Id, "distance");
             }
             // An unavailable named object must not silently become the only remaining pickup.
-            if (task && options.Length == 1 && receipt.Verb != "bring")
+            if (task && options.Length == 1 && receipt.Verb != "bring" &&
+                PlainTask(clause).Equals(receipt.Verb, StringComparison.OrdinalIgnoreCase))
                 return Choose(options[0].Id, "authorized_task");
             if (task || Has(clause, "那把", "那个", "这个", "这把", "that one", "this one", "which", "哪", "还是"))
                 return Reply("clarify", "ambiguous");

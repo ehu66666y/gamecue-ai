@@ -41,14 +41,28 @@ jobs:
         run: python -I -B -S .artifacts/preview095/DevKit/turns/sequences.py --kit .artifacts/preview095/DevKit --out .artifacts/turns095.json
       - name: Rebuild the 1.0 development kit from the pinned sources
         run: python -I -B -S -X utf8 next/build.py --out .artifacts/edge10
-      - name: Verify the Preview 9 records and compare a fresh .NET replay
+      - name: Verify archived trials and compare a fresh .NET replay for Preview 11
         run: python -I -B -S -X utf8 next/verify.py --kit .artifacts/edge10/DevKit
       - name: Check the English and Chinese charts against the same records
         run: python -I -B -S -X utf8 next/charts.py --check
+      - name: Recount startup timings, catalog checks and observations from raw development records
+        run: python -I -B -S -X utf8 next/check_measurements.py
+      - name: Keep training, calibration and held-out inputs apart
+        run: python -I -B -S -X utf8 next/test_encoder_paths.py
+      - name: Require personal sight for a directional forecast hint
+        run: python -I -B -S -X utf8 next/test_visibility.py --kit .artifacts/edge10
       - name: Check stock and adapted story bindings without running a model
         run: python -I -B -S -X utf8 next/test_stage_story.py --kit .artifacts/edge10
       - name: Check both turns and all 16 host schedules in the bilingual bell tutorial
         run: python -I -B -S -X utf8 .artifacts/edge10/order_check.py --out .artifacts/edge10-orders.json
+      - name: Check retractions on the Standard and Scoped C# paths
+        run: python -I -B -S -X utf8 .artifacts/edge10/legacy_check.py
+      - name: Generate paired tests from a scene catalog
+        run: python -I -B -S -X utf8 .artifacts/edge10/role_check.py --out .artifacts/edge10-display.json --require-coverage
+      - name: Detect unrequested previews and simulated writes in modified traces
+        run: python -I -B -S -X utf8 next/test_role.py --kit .artifacts/edge10
+      - name: Check bounded predictive attention on local feature vectors
+        run: python -I -B -S -X utf8 .artifacts/edge10/forecast/check.py --out .artifacts/edge10-forecast.json
       - run: dotnet tests/perception/bin/Release/net10.0/Perception.Tests.dll
       - run: dotnet tests/coordination/bin/Release/net10.0/Coordination.Tests.dll
       - run: dotnet tests/GameAI.Review.Tests/bin/Release/net10.0/GameAI.Review.Tests.dll

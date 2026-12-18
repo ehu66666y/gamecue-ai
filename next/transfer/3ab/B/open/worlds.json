@@ -1,0 +1,763 @@
+[
+  {
+    "id": "patio",
+    "actor": "pip",
+    "addresses": [
+      "Pip",
+      "皮皮"
+    ],
+    "verbs": {
+      "water": [
+        "water",
+        "浇水",
+        "浇点水",
+        "浇浇",
+        "浇一下",
+        "浇"
+      ],
+      "trim": [
+        "trim",
+        "prune",
+        "cut back",
+        "修剪",
+        "剪一剪",
+        "剪剪",
+        "修一下",
+        "修修",
+        "剪",
+        "修"
+      ],
+      "rotate": [
+        "turn",
+        "rotate",
+        "spin",
+        "转一转",
+        "转半圈",
+        "转个面",
+        "转个向",
+        "转"
+      ],
+      "mist": [
+        "mist",
+        "spritz",
+        "spray",
+        "喷水",
+        "喷点水",
+        "喷雾",
+        "喷一喷",
+        "喷喷",
+        "喷"
+      ]
+    },
+    "items": [
+      {
+        "id": "pink_rose",
+        "label": "Pink rose",
+        "names": [
+          "pink rose",
+          "pink roses",
+          "pink rosebush",
+          "rose",
+          "roses",
+          "粉月季",
+          "粉色月季",
+          "粉色的月季",
+          "粉花月季",
+          "月季"
+        ],
+        "generation": 21,
+        "verbs": [
+          "water",
+          "trim",
+          "rotate"
+        ],
+        "distance": 5.51725,
+        "player_distance": 4.17612,
+        "horizontal": -3.8,
+        "alignment": 0.724999
+      },
+      {
+        "id": "jasmine",
+        "label": "Jasmine",
+        "names": [
+          "jasmine",
+          "jasmine pot",
+          "茉莉",
+          "茉莉花"
+        ],
+        "generation": 14,
+        "verbs": [
+          "water",
+          "rotate",
+          "trim",
+          "mist"
+        ],
+        "distance": 3.95,
+        "player_distance": 4.7289,
+        "horizontal": 0,
+        "alignment": 1.0
+      },
+      {
+        "id": "mint",
+        "label": "Mint",
+        "names": [
+          "mint",
+          "mint plant",
+          "薄荷"
+        ],
+        "generation": 39,
+        "verbs": [
+          "mist",
+          "water",
+          "trim",
+          "rotate"
+        ],
+        "distance": 3.4,
+        "player_distance": 1.64924,
+        "horizontal": -3,
+        "alignment": 0.470588
+      },
+      {
+        "id": "yellow_rose",
+        "label": "Yellow rose",
+        "names": [
+          "yellow rose",
+          "yellow roses",
+          "yellow rosebush",
+          "rose",
+          "roses",
+          "黄月季",
+          "黄色月季",
+          "黄色的月季",
+          "黄花月季",
+          "月季"
+        ],
+        "generation": 31,
+        "verbs": [
+          "trim",
+          "rotate",
+          "water"
+        ],
+        "distance": 4.80208,
+        "player_distance": 7.15122,
+        "horizontal": 4.1,
+        "alignment": 0.520607
+      },
+      {
+        "id": "fern",
+        "label": "Fern",
+        "names": [
+          "fern",
+          "fern pot",
+          "蕨",
+          "波士顿蕨"
+        ],
+        "generation": 6,
+        "verbs": [
+          "water",
+          "rotate",
+          "mist"
+        ],
+        "distance": 1.2083,
+        "player_distance": 3.28938,
+        "horizontal": 0.5,
+        "alignment": 0.910366
+      },
+      {
+        "id": "basil",
+        "label": "Basil",
+        "names": [
+          "basil",
+          "sweet basil",
+          "罗勒",
+          "甜罗勒"
+        ],
+        "generation": 37,
+        "verbs": [
+          "trim",
+          "water",
+          "rotate"
+        ],
+        "distance": 5.38516,
+        "player_distance": 3.1241,
+        "horizontal": -5,
+        "alignment": 0.371391
+      }
+    ]
+  },
+  {
+    "id": "washroom",
+    "actor": "lou",
+    "addresses": [
+      "Lou",
+      "小路"
+    ],
+    "verbs": {
+      "wash": [
+        "wash",
+        "launder",
+        "洗一下",
+        "洗洗",
+        "洗一洗",
+        "洗了",
+        "洗"
+      ],
+      "dry": [
+        "dry",
+        "tumble dry",
+        "烘干",
+        "烘一下",
+        "烘一烘",
+        "烘烘",
+        "烘"
+      ],
+      "fold": [
+        "fold",
+        "fold up",
+        "叠好",
+        "叠起来",
+        "叠一下",
+        "叠"
+      ],
+      "iron": [
+        "iron",
+        "press",
+        "熨平",
+        "熨一下",
+        "熨一熨",
+        "熨烫",
+        "熨",
+        "烫平"
+      ]
+    },
+    "items": [
+      {
+        "id": "jeans",
+        "label": "Jeans",
+        "names": [
+          "jeans",
+          "blue jeans",
+          "pair of jeans",
+          "牛仔裤"
+        ],
+        "generation": 8,
+        "verbs": [
+          "fold",
+          "wash",
+          "dry",
+          "iron"
+        ],
+        "distance": 4.49444,
+        "player_distance": 2.77849,
+        "horizontal": 3.8,
+        "alignment": 0.533993
+      },
+      {
+        "id": "blue_shirt",
+        "label": "Blue shirt",
+        "names": [
+          "blue shirt",
+          "blue dress shirt",
+          "shirt",
+          "shirts",
+          "蓝衬衫",
+          "蓝色衬衫",
+          "蓝色的衬衫",
+          "衬衫"
+        ],
+        "generation": 10,
+        "verbs": [
+          "wash",
+          "iron",
+          "fold"
+        ],
+        "distance": 3.4,
+        "player_distance": 4.16173,
+        "horizontal": 0,
+        "alignment": 1.0
+      },
+      {
+        "id": "dish_towel",
+        "label": "Dish towel",
+        "names": [
+          "dish towel",
+          "tea towel",
+          "kitchen towel",
+          "towel",
+          "towels",
+          "擦碗巾",
+          "擦碗布",
+          "厨房毛巾",
+          "小毛巾",
+          "毛巾"
+        ],
+        "generation": 9,
+        "verbs": [
+          "dry",
+          "fold",
+          "wash"
+        ],
+        "distance": 1.24197,
+        "player_distance": 3.33804,
+        "horizontal": -0.8,
+        "alignment": 0.764911
+      },
+      {
+        "id": "bath_towel",
+        "label": "Bath towel",
+        "names": [
+          "bath towel",
+          "big towel",
+          "towel",
+          "towels",
+          "浴巾",
+          "大毛巾",
+          "毛巾"
+        ],
+        "generation": 13,
+        "verbs": [
+          "wash",
+          "dry",
+          "fold"
+        ],
+        "distance": 3.93573,
+        "player_distance": 6.16847,
+        "horizontal": -3.5,
+        "alignment": 0.457348
+      },
+      {
+        "id": "pillowcase",
+        "label": "Pillowcase",
+        "names": [
+          "pillowcase",
+          "pillow case",
+          "枕套",
+          "枕头套"
+        ],
+        "generation": 7,
+        "verbs": [
+          "iron",
+          "wash",
+          "fold",
+          "dry"
+        ],
+        "distance": 3.68001,
+        "player_distance": 5.46466,
+        "horizontal": -2.2,
+        "alignment": 0.801627
+      },
+      {
+        "id": "striped_shirt",
+        "label": "Striped shirt",
+        "names": [
+          "striped shirt",
+          "stripey shirt",
+          "stripy shirt",
+          "shirt",
+          "shirts",
+          "条纹衬衫",
+          "条纹的衬衫",
+          "条纹衫",
+          "衬衫"
+        ],
+        "generation": 14,
+        "verbs": [
+          "dry",
+          "wash",
+          "iron",
+          "fold"
+        ],
+        "distance": 2.84605,
+        "player_distance": 0.94868,
+        "horizontal": 2.7,
+        "alignment": 0.316228
+      }
+    ]
+  },
+  {
+    "id": "moving_day",
+    "actor": "dani",
+    "addresses": [
+      "Dani",
+      "丹丹"
+    ],
+    "verbs": {
+      "wrap": [
+        "wrap",
+        "pad",
+        "包好",
+        "包上",
+        "包起来",
+        "包一包",
+        "裹上",
+        "裹好",
+        "裹起来",
+        "包",
+        "裹"
+      ],
+      "label": [
+        "label",
+        "tag",
+        "贴标签",
+        "贴个标签",
+        "贴上标签",
+        "打标签",
+        "打个标签",
+        "做个记号"
+      ],
+      "carry_out": [
+        "carry out",
+        "move out",
+        "haul out",
+        "carry",
+        "move",
+        "haul",
+        "搬出去",
+        "抬出去",
+        "往外搬",
+        "搬到外面",
+        "搬出门",
+        "搬",
+        "抬"
+      ],
+      "dismantle": [
+        "dismantle",
+        "disassemble",
+        "take apart",
+        "break down",
+        "拆开",
+        "拆散",
+        "拆掉",
+        "拆了",
+        "拆一下",
+        "拆"
+      ]
+    },
+    "items": [
+      {
+        "id": "floor_lamp",
+        "label": "Floor lamp",
+        "names": [
+          "floor lamp",
+          "standing lamp",
+          "lamp",
+          "落地灯",
+          "立灯"
+        ],
+        "generation": 41,
+        "verbs": [
+          "dismantle",
+          "wrap",
+          "carry_out",
+          "label"
+        ],
+        "distance": 5.10882,
+        "player_distance": 4.08044,
+        "horizontal": -3.3,
+        "alignment": 0.763386
+      },
+      {
+        "id": "cane_chair",
+        "label": "Cane chair",
+        "names": [
+          "cane chair",
+          "wicker chair",
+          "chair",
+          "chairs",
+          "藤椅",
+          "藤椅子",
+          "藤编椅子",
+          "椅子"
+        ],
+        "generation": 24,
+        "verbs": [
+          "wrap",
+          "label",
+          "carry_out"
+        ],
+        "distance": 4.14005,
+        "player_distance": 5.66127,
+        "horizontal": 2.5,
+        "alignment": 0.797092
+      },
+      {
+        "id": "speaker",
+        "label": "Speaker",
+        "names": [
+          "speaker",
+          "loudspeaker",
+          "音箱",
+          "音响"
+        ],
+        "generation": 16,
+        "verbs": [
+          "carry_out",
+          "label",
+          "wrap"
+        ],
+        "distance": 2.7313,
+        "player_distance": 1.17047,
+        "horizontal": -2.5,
+        "alignment": 0.402739
+      },
+      {
+        "id": "mirror",
+        "label": "Mirror",
+        "names": [
+          "mirror",
+          "full-length mirror",
+          "full length mirror",
+          "穿衣镜",
+          "全身镜",
+          "镜子"
+        ],
+        "generation": 47,
+        "verbs": [
+          "label",
+          "wrap",
+          "carry_out"
+        ],
+        "distance": 4.32666,
+        "player_distance": 6.18466,
+        "horizontal": 3.6,
+        "alignment": 0.5547
+      },
+      {
+        "id": "desk",
+        "label": "Desk",
+        "names": [
+          "desk",
+          "writing desk",
+          "书桌",
+          "写字台"
+        ],
+        "generation": 5,
+        "verbs": [
+          "label",
+          "dismantle",
+          "carry_out"
+        ],
+        "distance": 5.28015,
+        "player_distance": 3.48281,
+        "horizontal": -4.8,
+        "alignment": 0.416655
+      },
+      {
+        "id": "oak_chair",
+        "label": "Oak chair",
+        "names": [
+          "oak chair",
+          "wooden chair",
+          "wood chair",
+          "chair",
+          "chairs",
+          "橡木椅",
+          "木椅",
+          "木头椅子",
+          "木椅子",
+          "椅子"
+        ],
+        "generation": 28,
+        "verbs": [
+          "carry_out",
+          "wrap",
+          "label"
+        ],
+        "distance": 0.97082,
+        "player_distance": 2.76812,
+        "horizontal": 0.55,
+        "alignment": 0.824042
+      }
+    ]
+  },
+  {
+    "id": "lunch_rush",
+    "actor": "sam",
+    "addresses": [
+      "Sam",
+      "阿森"
+    ],
+    "verbs": {
+      "serve": [
+        "serve",
+        "send out",
+        "send",
+        "run",
+        "上菜",
+        "上桌",
+        "端出去",
+        "端上去",
+        "端上桌",
+        "端给客人",
+        "送出去",
+        "送上桌",
+        "上"
+      ],
+      "reheat": [
+        "reheat",
+        "warm up",
+        "warm",
+        "heat up",
+        "heat",
+        "加热",
+        "热一下",
+        "热一热",
+        "热"
+      ],
+      "pack": [
+        "pack",
+        "pack up",
+        "box",
+        "box up",
+        "打包",
+        "装盒",
+        "装进盒子"
+      ],
+      "salt": [
+        "salt",
+        "add salt",
+        "add some salt",
+        "put salt",
+        "加点盐",
+        "加盐",
+        "撒点盐",
+        "撒盐",
+        "放点盐",
+        "放盐",
+        "补点盐"
+      ]
+    },
+    "items": [
+      {
+        "id": "rice",
+        "label": "Fried rice",
+        "names": [
+          "fried rice",
+          "rice",
+          "炒饭",
+          "蛋炒饭"
+        ],
+        "generation": 88,
+        "verbs": [
+          "pack",
+          "serve",
+          "reheat",
+          "salt"
+        ],
+        "distance": 3.30946,
+        "player_distance": 2.05183,
+        "horizontal": 2.95,
+        "alignment": 0.453247
+      },
+      {
+        "id": "salad",
+        "label": "Salad",
+        "names": [
+          "salad",
+          "green salad",
+          "沙拉",
+          "蔬菜沙拉"
+        ],
+        "generation": 74,
+        "verbs": [
+          "pack",
+          "salt",
+          "serve"
+        ],
+        "distance": 2.41299,
+        "player_distance": 3.79803,
+        "horizontal": -2,
+        "alignment": 0.559473
+      },
+      {
+        "id": "tomato",
+        "label": "Tomato soup",
+        "names": [
+          "tomato soup",
+          "soup",
+          "soups",
+          "番茄汤",
+          "西红柿汤",
+          "汤"
+        ],
+        "generation": 82,
+        "verbs": [
+          "reheat",
+          "salt",
+          "serve",
+          "pack"
+        ],
+        "distance": 1.91377,
+        "player_distance": 0.69642,
+        "horizontal": 1.8,
+        "alignment": 0.339644
+      },
+      {
+        "id": "mash",
+        "label": "Mashed potatoes",
+        "names": [
+          "mashed potatoes",
+          "mash",
+          "potatoes",
+          "土豆泥",
+          "薯泥"
+        ],
+        "generation": 93,
+        "verbs": [
+          "salt",
+          "pack",
+          "serve",
+          "reheat"
+        ],
+        "distance": 2.97321,
+        "player_distance": 4.46346,
+        "horizontal": -2.8,
+        "alignment": 0.336336
+      },
+      {
+        "id": "steak",
+        "label": "Steak",
+        "names": [
+          "steak",
+          "sirloin",
+          "牛排",
+          "西冷牛排"
+        ],
+        "generation": 96,
+        "verbs": [
+          "reheat",
+          "serve",
+          "salt",
+          "pack"
+        ],
+        "distance": 0.68877,
+        "player_distance": 1.95113,
+        "horizontal": -0.3,
+        "alignment": 0.900159
+      },
+      {
+        "id": "onion",
+        "label": "Onion soup",
+        "names": [
+          "onion soup",
+          "French onion soup",
+          "soup",
+          "soups",
+          "洋葱汤",
+          "法式洋葱汤",
+          "汤"
+        ],
+        "generation": 81,
+        "verbs": [
+          "serve",
+          "reheat",
+          "salt"
+        ],
+        "distance": 1.8,
+        "player_distance": 2.37539,
+        "horizontal": 0,
+        "alignment": 1.0
+      }
+    ]
+  }
+]

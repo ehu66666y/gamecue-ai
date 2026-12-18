@@ -16,7 +16,7 @@ OPTIONAL = {
 }
 
 
-def build(kit, out):
+def build(kit, out, *, copyfile=shutil.copyfile):
     """One allowlist for the tutorial and its disposable test project. Never modify the kit."""
     kit = kit.resolve(strict=True)
     core = kit / "Godot/addons/gamecue_reader"
@@ -41,7 +41,7 @@ def build(kit, out):
     target.mkdir()
     reader.mkdir(parents=True)
     for dest, src in copies.items():
-        shutil.copyfile(src, dest)
+        copyfile(src, dest)
     # A separate OS save directory per installation, stable across restarts.
     (out / "project.godot").write_text(f"""config_version=5
 [application]

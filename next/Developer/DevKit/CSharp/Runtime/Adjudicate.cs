@@ -621,7 +621,11 @@ namespace LSM.GameAI.Cooperation
             Span category = u.Names.Count == 0 ? null : u.Names[0];
             if (opposite) return OffCentre(category,frame,tick,action);
             int axis = meFar ? 5 : youFar ? 3 : me ? 4 : you ? 2 : east ? 1 : west ? 0 : 6;
-            var fresh = live.Ask(Queries[axis],frame,tick,action);
+            string scoped = category == null ? Queries[axis] : Queries[axis].Replace("one",category.Alias);
+            if (u.Actions.Count == 1 && u.Actions[0].Ids.Contains(action) && (line.Contains("you can " + Verb)
+                || line.Contains("能" + Verb + "的") || line.Contains("可以" + Verb + "的")))
+                scoped += " you can " + u.Actions[0].Alias;
+            var fresh = live.Ask(scoped,frame,tick,action);
             if (fresh.Route != "preview" || fresh.Verb != action || fresh.Reason != Reasons[axis] ||
                 category != null && !category.Ids.Contains(fresh.TargetId)) return Hold("unconfirmed");
             return new Result(fresh,"viewpoint");

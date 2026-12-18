@@ -39,9 +39,18 @@ func observe(tick: Variant, ttl: Variant, origin: Variant, direction: Variant, c
 	return _record(_journal.observe(tick,ttl,origin,direction,category),tick,_owner)
 
 
+func _peer(source: Variant) -> bool:
+	if not source is RefCounted or not is_same(source.get_script(), get_script()):
+		return false
+	var peer: Journal = source._journal
+	return peer.valid and is_same(_journal._session, peer._session) and _journal._world == peer._world \
+			and _journal._actor != peer._actor and _journal._revision == peer._revision
+
+
 func tell(source: Variant, seq: Variant, tick: Variant) -> int:
-	if not source is RefCounted or not is_same(source.get_script(),get_script()) or \
-			not seq is int or seq <= 0 or seq > MAX_TICK or not tick is int or tick < source._clock or \
+	# A misrouted or withdrawn report must not advance the receiver's clock.
+	if not _peer(source) or not seq is int or seq <= 0 or seq > MAX_TICK or \
+			not tick is int or tick < source._clock or \
 			source._withdrawn[(seq-1)%Journal.CAPACITY] == seq or not _advance(tick):
 		return 0
 	return _record(_journal.hear_from(source._journal,seq,tick),tick,source._owner)

@@ -1,0 +1,26 @@
+{
+  "C": {
+    "open/follow.json": "ffc8168e9bb51d0bce779256929ff5a8005ffb71171e331cfdbdcc95ff0f61a0",
+    "open/masked.json": "d29b0fb372e589eaa4060920a40ebced78d87ec4edcbafd90390bb23df325e7c",
+    "open/worlds.json": "b719e405132f245e4d1ac2ded179676a383d74be7ca611c0cbaaa4ddc4b9885e",
+    "review/README.md": "e06416606bda97509fdd687bb5ba14c6b42155e4eb9acdf3667c5fbab8606b17",
+    "review/first.json": "1d1fcbf9a44118e65e9ddf73b83cd420f8cab7e52052c7d9c8f03b86a3b8f0b3",
+    "review/next.json": "9457241d7c48756584a7d0f874f9846a70fdda87d427810e529c12727a0d5917",
+    "sealed/README.md": "588c611c036da4fdbc7a0d29ab9d4d564f8203cf3fc31c3b237d878e070a10c3",
+    "sealed/answers.json": "fad5789ef19401ce116b8b3879eff63f7baad489d73e83487e9058e2566c982c",
+    "sealed/cases.json": "365f9417f6c9945c042513ab47fbbca00640aaad17cb45ce47803fa5623097a8",
+    "sealed/seeds.json": "69c2c2f8ca17e2079bfad062c7e982f482599cc3a0148070cd8ffdeee2fe2b8a"
+  },
+  "D": {
+    "open/follow.json": "903b9246832a334ab8ad86de7dad456db2008834046dd2eb677652dce91ee6a8",
+    "open/masked.json": "bdef9d8ac7daf81b2444b75a51a5a3b3026c08bbc1048cfde8c46f67125d9c3b",
+    "open/worlds.json": "2a7a4e42e324d225d90aae7b3e5d5baa2f28a69330f6f97cf25c203cf2d84b73",
+    "review/README.md": "05a13c1ce4a53e3968810740fd226423c990b03f726ca61ac7ea5fa96853f4d1",
+    "review/first.json": "786c06cdae9bf1bbe1b92916a6b6c6a23eccf3d212c94b26ada603568af244db",
+    "review/next.json": "42f380dd56dfa2e4139b4e182467bfd098c941d696841ce826ab787f23a156a3",
+    "sealed/README.md": "53107490bc37fdab65502078f94b09d1e32c0326f9f300ddf5e18ff93b5363fe",
+    "sealed/answers.json": "8ff3e021bf13ab9e8870a9ab61d4a7d373c4447617abcf340e11ced3238d1c67",
+    "sealed/cases.json": "e567ab46573749b952abb44bdf3926bb9abb972103f8514af0c20bb48b69eea7",
+    "sealed/seeds.json": "726271e1ffea30dbf3c8d42d053bc78283d6838d6a95ceed61a491aa25d95a6a"
+  }
+}

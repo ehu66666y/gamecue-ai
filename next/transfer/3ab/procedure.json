@@ -1,0 +1,45 @@
+{
+  "files": {
+    "collect.py": "fdb1d91d2c86d28a73cbaa4ee31fc7de52932bcf8c4cbdcc0721e56c0b499815",
+    "commitments": "eba950affa5d2890d749dfa1e20761ee162353a8c6ae0eef3d31597e4caa2859",
+    "form.py": "94c1db2109badec943a4971d2c714fa5318c8eaef8246698631d105a9eea6a3d",
+    "freeze": "5c069737f2bcc661c50ab0eeaab302526e61eb0e732ec2f57de6a15d6a428e6f",
+    "lock.py": "ef6a0a8d66bc4c27474ca9b7cec63ee78ec7be1157dcca6a0137301928d48f91",
+    "normalizer": "5c7ac8f98c73db0245d752fb7c3850300ed333886ec6ded69ebaffb996471a15",
+    "score.py": "6f4958d3cf723ac458e89e6931d85ed7f08287c210f4b7f0b41f5b90d8151639"
+  },
+  "groups": [
+    "A",
+    "B"
+  ],
+  "hosts": [
+    "dotnet",
+    "godot",
+    "unity"
+  ],
+  "jobs": [
+    "base",
+    "reader",
+    "prior_head",
+    "warm",
+    "port"
+  ],
+  "modes": [
+    "passive",
+    "all",
+    "before",
+    "after",
+    "denied",
+    "late_deny",
+    "changed",
+    "replace",
+    "interrupt_guard",
+    "interrupt_write",
+    "new_input",
+    "roll_back",
+    "timeout",
+    "too_late",
+    "edit_frame",
+    "lost_ack"
+  ]
+}

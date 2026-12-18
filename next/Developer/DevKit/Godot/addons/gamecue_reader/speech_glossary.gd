@@ -121,7 +121,7 @@ func missing(text: String, frame: Dictionary) -> bool:
 
 func _missing(text: String, frame: Dictionary, confirmed: Variant) -> bool:
 	if _nodes.is_empty() or text.strip_edges().is_empty() or text.length() > 256 or \
-			_width(text) > 256 or _forbidden(text) or not frame.get("items") is Array:
+			(text.length() > 128 and _width(text) > 256) or _forbidden(text) or not frame.get("items") is Array:
 		return true
 	var line: String = _fold(text)
 	if line.is_empty():

@@ -1,0 +1,9 @@
+scene	source_mask	predicted	observed_mask	observed	response	reason	direction	deviation
+ordinary_sweep	3	1,0,0,1	3	2,0,0,3	wait	matched	0	0
+east_flash	3	1,0,0,1	3	1,0,1,0	look	changed	2	1000
+east_reversal	3	1,0,0,1	3	1,0,0,-1	look	changed	2	2000
+both_flash	3	1,0,0,1	3	0,1,1,0	ask	ambiguous	0	1000
+north_occluded	3	1,0,0,1	2	0,1	ask	partial	0	0
+east_and_south	3	1,0,0,1	6	1,0,-1,0	look	changed	2	1000
+facing_west	3	1,0,0,1	8	-1,0	ask	unseen	0	-1
+sensor_lost	3	1,0,0,1	0	-	ask	lost	0	-1

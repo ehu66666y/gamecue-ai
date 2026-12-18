@@ -1,0 +1,1024 @@
+[
+  {
+    "id": "lantern_meet",
+    "actor": "jujube",
+    "addresses": [
+      "枣儿",
+      "Jujube"
+    ],
+    "verbs": {
+      "light": [
+        "点亮",
+        "点灯",
+        "点着",
+        "点上灯",
+        "点上",
+        "点火",
+        "light",
+        "light up",
+        "light the wick",
+        "light the lantern"
+      ],
+      "tassel": [
+        "挂穗",
+        "挂穗子",
+        "挂穗儿",
+        "系穗子",
+        "拴穗子",
+        "挂流苏",
+        "系流苏",
+        "加流苏",
+        "tassel",
+        "add a tassel",
+        "tie a tassel on",
+        "put a tassel on",
+        "hang a tassel on"
+      ],
+      "eyes": [
+        "点睛",
+        "点眼睛",
+        "画眼睛",
+        "画上眼睛",
+        "补上眼睛",
+        "dot the eyes",
+        "paint the eyes",
+        "paint eyes on",
+        "give it eyes",
+        "fill in the eyes"
+      ],
+      "release": [
+        "放飞",
+        "放上天",
+        "升空",
+        "放走",
+        "放灯",
+        "让它飞",
+        "release",
+        "launch",
+        "send up",
+        "let go",
+        "let it fly",
+        "set loose"
+      ]
+    },
+    "items": [
+      {
+        "id": "snow_bunny",
+        "label": "白兔灯",
+        "names": [
+          "白兔灯",
+          "小白兔灯",
+          "白兔子灯",
+          "白兔",
+          "小白兔",
+          "白兔子",
+          "白色兔灯",
+          "兔灯",
+          "兔子灯",
+          "white rabbit lantern",
+          "white bunny lantern",
+          "white rabbit",
+          "white bunny",
+          "bunny lantern",
+          "rabbit lantern"
+        ],
+        "generation": 17,
+        "verbs": [
+          "light",
+          "tassel",
+          "eyes",
+          "release"
+        ],
+        "distance": 19.20937,
+        "player_distance": 15.0,
+        "horizontal": -12,
+        "alignment": 0.78087
+      },
+      {
+        "id": "dragonfly",
+        "label": "蜻蜓灯",
+        "names": [
+          "蜻蜓灯",
+          "青蜻蜓灯",
+          "绿蜻蜓灯",
+          "蜻蜓",
+          "青蜻蜓",
+          "dragonfly lantern",
+          "green dragonfly lantern",
+          "dragonfly",
+          "green dragonfly"
+        ],
+        "generation": 8,
+        "verbs": [
+          "light",
+          "tassel",
+          "eyes",
+          "release"
+        ],
+        "distance": 10.77033,
+        "player_distance": 5.65685,
+        "horizontal": -4,
+        "alignment": 0.92848
+      },
+      {
+        "id": "red_bunny",
+        "label": "红兔灯",
+        "names": [
+          "红兔灯",
+          "小红兔灯",
+          "红兔子灯",
+          "红兔",
+          "小红兔",
+          "红兔子",
+          "红色兔灯",
+          "兔灯",
+          "兔子灯",
+          "red rabbit lantern",
+          "red bunny lantern",
+          "red rabbit",
+          "red bunny",
+          "bunny lantern",
+          "rabbit lantern"
+        ],
+        "generation": 16,
+        "verbs": [
+          "light",
+          "tassel",
+          "eyes",
+          "release"
+        ],
+        "distance": 13.0384,
+        "player_distance": 8.60233,
+        "horizontal": 7,
+        "alignment": 0.84366
+      },
+      {
+        "id": "crescent",
+        "label": "月牙灯",
+        "names": [
+          "月牙灯",
+          "弯月灯",
+          "月亮灯",
+          "月牙",
+          "弯月",
+          "月亮",
+          "crescent lantern",
+          "crescent moon lantern",
+          "moon lantern",
+          "crescent",
+          "crescent moon",
+          "moon"
+        ],
+        "generation": 3,
+        "verbs": [
+          "light",
+          "tassel",
+          "release"
+        ],
+        "distance": 15.26434,
+        "player_distance": 10.63015,
+        "horizontal": -8,
+        "alignment": 0.85166
+      },
+      {
+        "id": "toad",
+        "label": "金蟾灯",
+        "names": [
+          "金蟾灯",
+          "金蟾蜍灯",
+          "蟾蜍灯",
+          "蛤蟆灯",
+          "金蟾",
+          "蟾蜍",
+          "蛤蟆",
+          "金蛤蟆",
+          "gold toad lantern",
+          "golden toad lantern",
+          "toad lantern",
+          "gold toad",
+          "golden toad",
+          "toad"
+        ],
+        "generation": 9,
+        "verbs": [
+          "light",
+          "tassel",
+          "eyes",
+          "release"
+        ],
+        "distance": 8.24621,
+        "player_distance": 2.82843,
+        "horizontal": 2,
+        "alignment": 0.97014
+      },
+      {
+        "id": "lotus",
+        "label": "荷花灯",
+        "names": [
+          "荷花灯",
+          "莲花灯",
+          "莲灯",
+          "粉莲灯",
+          "荷花",
+          "莲花",
+          "粉莲",
+          "lotus lantern",
+          "pink lotus lantern",
+          "lotus flower lantern",
+          "lotus",
+          "pink lotus",
+          "lotus flower"
+        ],
+        "generation": 11,
+        "verbs": [
+          "light",
+          "tassel",
+          "release"
+        ],
+        "distance": 22.02272,
+        "player_distance": 17.80449,
+        "horizontal": 14,
+        "alignment": 0.77193
+      }
+    ]
+  },
+  {
+    "id": "breakwater_radio",
+    "actor": "tempo",
+    "addresses": [
+      "阿拍",
+      "Tempo"
+    ],
+    "verbs": {
+      "solo": [
+        "单听",
+        "单放",
+        "只听",
+        "只放",
+        "独奏",
+        "独听",
+        "单独放",
+        "单独听",
+        "solo",
+        "solo it",
+        "play alone",
+        "play on its own",
+        "isolate",
+        "play by itself"
+      ],
+      "loop": [
+        "循环",
+        "单曲循环",
+        "循环播放",
+        "打循环",
+        "反复放",
+        "重复播放",
+        "一直循环",
+        "loop",
+        "put on repeat",
+        "repeat",
+        "keep looping",
+        "play on loop",
+        "run on a loop"
+      ],
+      "reverse": [
+        "倒放",
+        "反放",
+        "倒着放",
+        "反着放",
+        "反向播放",
+        "reverse",
+        "play backwards",
+        "play backward",
+        "play in reverse",
+        "run backwards",
+        "flip backwards"
+      ],
+      "half_speed": [
+        "半速",
+        "半速放",
+        "调成半速",
+        "速度减半",
+        "放慢一半",
+        "零点五倍速",
+        "0.5倍速",
+        "half speed",
+        "half-speed",
+        "halve the speed",
+        "slow by half",
+        "0.5x",
+        "play at half speed"
+      ]
+    },
+    "items": [
+      {
+        "id": "horn",
+        "label": "轮船汽笛",
+        "names": [
+          "轮船汽笛",
+          "汽笛长音",
+          "船笛",
+          "汽笛",
+          "汽笛声",
+          "轮船笛声",
+          "渡轮汽笛",
+          "ferry horn",
+          "ship horn",
+          "boat horn",
+          "foghorn",
+          "horn",
+          "horn blast",
+          "ferry horn pad"
+        ],
+        "generation": 5,
+        "verbs": [
+          "solo",
+          "loop",
+          "reverse",
+          "half_speed"
+        ],
+        "distance": 10.04988,
+        "player_distance": 4.12311,
+        "horizontal": -1,
+        "alignment": 0.99504
+      },
+      {
+        "id": "tin",
+        "label": "铁桶鼓点",
+        "names": [
+          "铁桶鼓点",
+          "铁桶鼓",
+          "铁皮桶",
+          "铁桶",
+          "桶鼓",
+          "铁桶鼓垫",
+          "鼓点",
+          "鼓垫",
+          "tin drum beat",
+          "tin drum",
+          "barrel beat",
+          "barrel drum",
+          "tin drum pad",
+          "drum beat",
+          "drum pad"
+        ],
+        "generation": 29,
+        "verbs": [
+          "solo",
+          "loop",
+          "reverse",
+          "half_speed"
+        ],
+        "distance": 22.2036,
+        "player_distance": 17.69181,
+        "horizontal": 13,
+        "alignment": 0.81068
+      },
+      {
+        "id": "pa",
+        "label": "末班车报站",
+        "names": [
+          "末班车报站",
+          "车站广播",
+          "报站声",
+          "报站",
+          "站台广播",
+          "末班车",
+          "报站垫",
+          "广播",
+          "last train announcement",
+          "train announcement",
+          "station announcement",
+          "announcement",
+          "station PA",
+          "PA",
+          "announcement pad",
+          "last train"
+        ],
+        "generation": 18,
+        "verbs": [
+          "solo",
+          "loop",
+          "reverse",
+          "half_speed"
+        ],
+        "distance": 15.81139,
+        "player_distance": 11.40175,
+        "horizontal": 9,
+        "alignment": 0.82219
+      },
+      {
+        "id": "glasses",
+        "label": "酒杯碰响",
+        "names": [
+          "酒杯碰响",
+          "碰杯声",
+          "碰杯",
+          "酒杯",
+          "玻璃杯",
+          "杯子声",
+          "碰杯垫",
+          "clinking glasses",
+          "glass clink",
+          "glass clinks",
+          "glasses",
+          "glass clink pad",
+          "clink",
+          "clinking"
+        ],
+        "generation": 4,
+        "verbs": [
+          "solo",
+          "loop",
+          "reverse",
+          "half_speed"
+        ],
+        "distance": 13.60147,
+        "player_distance": 9.43398,
+        "horizontal": -8,
+        "alignment": 0.80874
+      },
+      {
+        "id": "awning",
+        "label": "雨棚鼓点",
+        "names": [
+          "雨棚鼓点",
+          "雨棚鼓",
+          "雨棚",
+          "雨棚鼓垫",
+          "雨棚敲击声",
+          "鼓点",
+          "鼓垫",
+          "awning beat",
+          "awning drum",
+          "awning drums",
+          "awning drum pad",
+          "awning",
+          "drum beat",
+          "drum pad"
+        ],
+        "generation": 26,
+        "verbs": [
+          "solo",
+          "loop",
+          "reverse",
+          "half_speed"
+        ],
+        "distance": 19.79899,
+        "player_distance": 16.12452,
+        "horizontal": -14,
+        "alignment": 0.70711
+      },
+      {
+        "id": "gulls",
+        "label": "海鸥叫声",
+        "names": [
+          "海鸥叫声",
+          "海鸥叫",
+          "海鸥声",
+          "鸥叫",
+          "海鸥",
+          "海鸥垫",
+          "鸟叫",
+          "gull calls",
+          "seagull calls",
+          "seagulls",
+          "seagull",
+          "gulls",
+          "gull",
+          "gull pad",
+          "bird calls"
+        ],
+        "generation": 30,
+        "verbs": [
+          "solo",
+          "loop",
+          "reverse",
+          "half_speed"
+        ],
+        "distance": 9.21954,
+        "player_distance": 6.08276,
+        "horizontal": 6,
+        "alignment": 0.75926
+      }
+    ]
+  },
+  {
+    "id": "frost_relay",
+    "actor": "pine",
+    "addresses": [
+      "阿松",
+      "Pine"
+    ],
+    "verbs": {
+      "harness": [
+        "上挽具",
+        "套挽具",
+        "套上挽具",
+        "穿胸背",
+        "上胸背",
+        "穿好胸背",
+        "套胸背",
+        "上拉带",
+        "harness",
+        "harness up",
+        "put a harness on",
+        "fit the harness",
+        "strap in",
+        "get harnessed",
+        "gear up"
+      ],
+      "brush": [
+        "梳毛",
+        "梳梳毛",
+        "顺毛",
+        "刷毛",
+        "梳理",
+        "梳一梳",
+        "刷刷毛",
+        "brush",
+        "brush out",
+        "comb",
+        "comb out",
+        "give a brushing",
+        "groom",
+        "brush down"
+      ],
+      "treat": [
+        "喂肉干",
+        "喂块肉干",
+        "奖励肉干",
+        "给肉干",
+        "赏肉干",
+        "给零食",
+        "喂零食",
+        "奖励零食",
+        "give jerky",
+        "feed jerky",
+        "give a treat",
+        "treat to jerky",
+        "toss a treat",
+        "give a snack",
+        "reward with jerky"
+      ],
+      "paws": [
+        "查爪子",
+        "检查爪子",
+        "看看爪子",
+        "检查脚垫",
+        "看看脚垫",
+        "查脚垫",
+        "检查肉垫",
+        "检查狗爪",
+        "check paws",
+        "check the paws",
+        "inspect paws",
+        "check paw pads",
+        "check feet",
+        "look at the paws",
+        "inspect the pads"
+      ]
+    },
+    "items": [
+      {
+        "id": "twirl",
+        "label": "斑点狗花卷",
+        "names": [
+          "斑点狗花卷",
+          "花卷",
+          "斑点狗",
+          "小花卷",
+          "花狗",
+          "花斑狗",
+          "斑点那只",
+          "Twirl",
+          "spotted dog",
+          "spotted pup",
+          "dog with spots",
+          "spotty one"
+        ],
+        "generation": 7,
+        "verbs": [
+          "harness",
+          "brush",
+          "treat",
+          "paws"
+        ],
+        "distance": 16.64332,
+        "player_distance": 12.04159,
+        "horizontal": -9,
+        "alignment": 0.84118
+      },
+      {
+        "id": "chestnut",
+        "label": "棕狗板栗",
+        "names": [
+          "棕狗板栗",
+          "板栗",
+          "小板栗",
+          "棕狗",
+          "棕毛狗",
+          "棕色的狗",
+          "棕毛那只",
+          "Chestnut",
+          "brown dog",
+          "brown pup",
+          "brown one",
+          "little Chestnut"
+        ],
+        "generation": 14,
+        "verbs": [
+          "harness",
+          "brush",
+          "treat",
+          "paws"
+        ],
+        "distance": 9.48683,
+        "player_distance": 4.24264,
+        "horizontal": 3,
+        "alignment": 0.94868
+      },
+      {
+        "id": "mochi",
+        "label": "红围巾白狗糯米",
+        "names": [
+          "红围巾白狗糯米",
+          "糯米",
+          "小糯米",
+          "红围巾",
+          "戴红围巾的",
+          "红围巾那只",
+          "白狗",
+          "白毛狗",
+          "Mochi",
+          "red scarf",
+          "red scarf dog",
+          "dog in red",
+          "white dog in red",
+          "white dog",
+          "white pup",
+          "white one"
+        ],
+        "generation": 3,
+        "verbs": [
+          "harness",
+          "brush",
+          "treat",
+          "paws"
+        ],
+        "distance": 18.60108,
+        "player_distance": 15.81139,
+        "horizontal": -15,
+        "alignment": 0.59136
+      },
+      {
+        "id": "sesame",
+        "label": "黑狗芝麻",
+        "names": [
+          "黑狗芝麻",
+          "芝麻",
+          "黑芝麻",
+          "小芝麻",
+          "黑狗",
+          "黑毛狗",
+          "黑毛那只",
+          "Sesame",
+          "black dog",
+          "black pup",
+          "black one",
+          "little Sesame"
+        ],
+        "generation": 11,
+        "verbs": [
+          "harness",
+          "brush",
+          "treat",
+          "paws"
+        ],
+        "distance": 9.21954,
+        "player_distance": 6.08276,
+        "horizontal": -6,
+        "alignment": 0.75926
+      },
+      {
+        "id": "ash",
+        "label": "灰狗阿灰",
+        "names": [
+          "灰狗阿灰",
+          "阿灰",
+          "小灰",
+          "灰毛狗",
+          "灰狗",
+          "灰毛那只",
+          "Ash",
+          "gray dog",
+          "grey dog",
+          "gray pup",
+          "grey pup",
+          "gray one",
+          "grey one"
+        ],
+        "generation": 5,
+        "verbs": [
+          "harness",
+          "brush",
+          "treat",
+          "paws"
+        ],
+        "distance": 22.62742,
+        "player_distance": 18.86796,
+        "horizontal": 16,
+        "alignment": 0.70711
+      },
+      {
+        "id": "udon",
+        "label": "蓝围巾白狗乌冬",
+        "names": [
+          "蓝围巾白狗乌冬",
+          "乌冬",
+          "小乌冬",
+          "蓝围巾",
+          "戴蓝围巾的",
+          "蓝围巾那只",
+          "白狗",
+          "白毛狗",
+          "Udon",
+          "blue scarf",
+          "blue scarf dog",
+          "dog in blue",
+          "white dog in blue",
+          "white dog",
+          "white pup",
+          "white one"
+        ],
+        "generation": 12,
+        "verbs": [
+          "harness",
+          "brush",
+          "treat",
+          "paws"
+        ],
+        "distance": 15.6205,
+        "player_distance": 11.6619,
+        "horizontal": 10,
+        "alignment": 0.76822
+      }
+    ]
+  },
+  {
+    "id": "hex_laundry",
+    "actor": "needle",
+    "addresses": [
+      "阿针",
+      "Needle"
+    ],
+    "verbs": {
+      "press": [
+        "熨平",
+        "熨一下",
+        "熨烫",
+        "熨衣服",
+        "烫平",
+        "熨一熨",
+        "过熨斗",
+        "熨",
+        "iron",
+        "press",
+        "iron out",
+        "iron flat",
+        "press flat",
+        "get the wrinkles out"
+      ],
+      "mend": [
+        "缝补",
+        "织补",
+        "补洞",
+        "补一补",
+        "补好",
+        "补起来",
+        "缝好",
+        "补破口",
+        "mend",
+        "patch",
+        "patch up",
+        "fix the tear",
+        "sew up",
+        "stitch up",
+        "repair"
+      ],
+      "unhex": [
+        "解咒",
+        "除咒",
+        "去咒",
+        "破咒",
+        "驱咒",
+        "解除诅咒",
+        "解开诅咒",
+        "去掉诅咒",
+        "unhex",
+        "lift the curse",
+        "break the curse",
+        "remove the curse",
+        "dispel the curse",
+        "break the hex",
+        "cleanse",
+        "remove the hex"
+      ],
+      "bag": [
+        "装袋",
+        "装进袋子",
+        "装起来",
+        "封袋",
+        "打包",
+        "套袋",
+        "包起来",
+        "装衣袋",
+        "bag",
+        "bag up",
+        "pack up",
+        "wrap up",
+        "put in a bag",
+        "put in a garment bag",
+        "seal in a bag"
+      ]
+    },
+    "items": [
+      {
+        "id": "raven",
+        "label": "鸦羽斗篷",
+        "names": [
+          "鸦羽斗篷",
+          "乌鸦斗篷",
+          "鸦羽披风",
+          "黑羽披风",
+          "鸦羽",
+          "黑羽毛那件",
+          "斗篷",
+          "披风",
+          "raven cloak",
+          "raven feather cloak",
+          "raven cape",
+          "feather cloak",
+          "raven feathers",
+          "cloak",
+          "cape"
+        ],
+        "generation": 12,
+        "verbs": [
+          "mend",
+          "unhex",
+          "bag"
+        ],
+        "distance": 11.7047,
+        "player_distance": 6.40312,
+        "horizontal": 4,
+        "alignment": 0.93979
+      },
+      {
+        "id": "pumpkin",
+        "label": "南瓜衬衫",
+        "names": [
+          "南瓜衬衫",
+          "南瓜衬衣",
+          "南瓜花衬衫",
+          "南瓜那件",
+          "衬衫",
+          "衬衣",
+          "pumpkin shirt",
+          "pumpkin blouse",
+          "pumpkin print shirt",
+          "shirt",
+          "blouse"
+        ],
+        "generation": 2,
+        "verbs": [
+          "press",
+          "mend",
+          "unhex",
+          "bag"
+        ],
+        "distance": 19.20937,
+        "player_distance": 16.15549,
+        "horizontal": 15,
+        "alignment": 0.6247
+      },
+      {
+        "id": "apron",
+        "label": "猫眼围裙",
+        "names": [
+          "猫眼围裙",
+          "猫眼花围裙",
+          "猫眼那件",
+          "猫眼",
+          "围裙",
+          "cat-eye apron",
+          "cat eye apron",
+          "cat's eye apron",
+          "cat apron",
+          "apron"
+        ],
+        "generation": 5,
+        "verbs": [
+          "press",
+          "mend",
+          "unhex",
+          "bag"
+        ],
+        "distance": 12.04159,
+        "player_distance": 6.08276,
+        "horizontal": -1,
+        "alignment": 0.99655
+      },
+      {
+        "id": "laurel",
+        "label": "月桂马甲",
+        "names": [
+          "月桂马甲",
+          "月桂背心",
+          "桂叶背心",
+          "桂叶马甲",
+          "月桂那件",
+          "马甲",
+          "背心",
+          "laurel vest",
+          "laurel waistcoat",
+          "laurel leaf vest",
+          "vest",
+          "waistcoat"
+        ],
+        "generation": 24,
+        "verbs": [
+          "press",
+          "mend",
+          "unhex",
+          "bag"
+        ],
+        "distance": 23.34524,
+        "player_distance": 19.72308,
+        "horizontal": -17,
+        "alignment": 0.68536
+      },
+      {
+        "id": "foxfire",
+        "label": "狐火斗篷",
+        "names": [
+          "狐火斗篷",
+          "狐火披风",
+          "狐狸斗篷",
+          "火狐披风",
+          "狐火",
+          "斗篷",
+          "披风",
+          "foxfire cloak",
+          "fox fire cloak",
+          "fox cloak",
+          "foxfire cape",
+          "fox cape",
+          "foxfire",
+          "cloak",
+          "cape"
+        ],
+        "generation": 4,
+        "verbs": [
+          "mend",
+          "unhex",
+          "bag"
+        ],
+        "distance": 11.40175,
+        "player_distance": 7.61577,
+        "horizontal": -7,
+        "alignment": 0.78935
+      },
+      {
+        "id": "check",
+        "label": "棋盘裙",
+        "names": [
+          "棋盘裙",
+          "棋盘格裙",
+          "格子裙",
+          "棋盘格半裙",
+          "格纹裙",
+          "裙子",
+          "半裙",
+          "checkerboard skirt",
+          "checkered skirt",
+          "chequered skirt",
+          "checked skirt",
+          "check skirt",
+          "skirt"
+        ],
+        "generation": 8,
+        "verbs": [
+          "press",
+          "mend",
+          "unhex",
+          "bag"
+        ],
+        "distance": 17.0,
+        "player_distance": 12.04159,
+        "horizontal": 8,
+        "alignment": 0.88235
+      }
+    ]
+  }
+]

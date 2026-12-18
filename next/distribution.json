@@ -1,11 +1,19 @@
 {
   "different": {
+    "DevKit/CSharp/Runtime/Attention.cs": {
+      "measured": "0e69438f3d942caf4215f17e5a06c39d140b4801550cde6f03a5616b53761e80",
+      "published": "c66b0fff1f404d6afba0b5a606ee98a02e4eff416c4c9975c3b391fc1d517498"
+    },
+    "DevKit/Godot/addons/gamecue_reader/coop/evidence/attention.gd": {
+      "measured": "910dc8e3168c12924b1c9b1920b134958bba6ce720d6c4d605d2746ec182936e",
+      "published": "1c1364782cee0f72761e6b3f87d998c48c0315e01b92bd40952ae0ec1ac6b378"
+    },
     "DevKit/LESSON.md": {
-      "measured": "811f53d226599ce18b8c3303f1aa04c08827da6eff2a2da4a9779e779e19d899",
+      "measured": "093b012bcff11118afd941db95c54eba52c327eb9ab405f09d60bbe407046944",
       "published": "a805d3d8f06361c61c2f2848cb922462d10cf3147870b6ff470694834ee6e227"
     },
     "DevKit/LESSON.zh-CN.md": {
-      "measured": "5e085dd6dc8962824070afbc065e7b8a8df61639d71e4bc59c62b99f927a71c6",
+      "measured": "c6e783d5b893037b2bf41a8b1a3ac0553ab4dcd4d844730349028bef608ac71f",
       "published": "a475f20575da9ecd19d7bac7c504601f5db39fa30e73865b13ccafd869c457c3"
     },
     "DevKit/perturb/README.md": {
@@ -24,6 +32,10 @@
       "measured": "fb08dd3ff0d46a1153be8185e0cf2f450033063fb8a2a08e405dd2b9d5d76955",
       "published": "b2a2e0ad8716318285e5cf745957f18c492bb643f8cf84292fc32c25cb2ff3d8"
     },
+    "autofit/encoder_recipe.py": {
+      "measured": "7ce542b6098ad93052633910e84028fa65dacd51c51371a2bfa8ca509d9aeafb",
+      "published": "662b76abaf3500137b4fb6e336f70f60373eb47da91f607450afe8b3aefa400e"
+    },
     "autostory/README.md": {
       "measured": "e5191f81a950ad1171523512fc998a7cc385b722ad6dc205e1f7a313f2b00e2d",
       "published": "c726085685ffada4853b59d20bd9a8d7a53ae059bff401ca67eb8210d148feb3"
@@ -41,8 +53,28 @@
       "published": "f86781d9fac8a47be2abaecf67bdae748d4e6eded487fda526feacc1c0949392"
     },
     "field.py": {
-      "measured": "d0e19592a63ce558f4edcb119de5378080ae8b1fc63a36f4e05d052973a557ba",
-      "published": "95e46117f00a00184083b2af69106fa9a4f95d6995be222548ad003bc6350c2e"
+      "measured": "e9c9ea8b5c3736dc664a6ec6cf680f842a6d6fd9cf3d40166dc265e7b2c0887f",
+      "published": "19caed980300b9259893ffe39f0f4f8a7f8e5cd08bde6b961f6c5beef783d811"
+    },
+    "forecast/README.md": {
+      "measured": "7c70ef2424d1e56c8ad1ddccd805152986cbf4a88102561590c1c7eca706b100",
+      "published": "373ca9928bb5aa0a498bb6cff3f5671620c6b0b435695695d7f1e6de6ed264e6"
+    },
+    "forecast/README.zh-CN.md": {
+      "measured": "90041a3b167dd8f000bf754de1b512a8f87b02dd33326b3f606c1c92e620c1e9",
+      "published": "faed4324ef8bf76d6804ba68cbd6117bed916d13e27409c76a5f0d0b33c36d66"
+    },
+    "forecast/examples/BeaconDesk.cs": {
+      "measured": "aa5115529c5fb1189b7ebc8e140afd93c174699176444ccc7d784b2d839dfcf9",
+      "published": "07e8f61bcf1bf859bcb276e159927ccfc9af480d2f334a08df9711772665f53e"
+    },
+    "forecast/examples/beacon_desk.gd": {
+      "measured": "ccf464d257775a8e30d0093c51e5338bc239aa38c3e9de7efe9d4a896b78e98d",
+      "published": "4cd71b1025a0ef21182663910ca528ea76acafb2aaeebfa9a215eb0f87fd68ea"
+    },
+    "habits/play/build.py": {
+      "measured": "fdabcbcf0a4a8c3b6675d3001101e28ef8724b2f4af76124609dd409a51bc32a",
+      "published": "e6cf1da354d87e8a6a8a3000a2952e2dd128bf299a8af4ebe87d7c59ec6666e2"
     },
     "habits/retention/README.md": {
       "measured": "cbfc33b5dfbdc68001215057c1f644f786b68d9dd4d106cd481a62a6aaa3d644",
@@ -53,10 +85,10 @@
       "published": "c2d1b4e8e39dab93987ce9c473adfc0164cafa5777768007ab72695b636d6eda"
     }
   },
-  "format": "gamecue-doc-update-v1",
-  "measuredDeveloper": "5a7aab89cfb15ee910d6367660a31d83d32545c470c1e5b4e799f08e64cfe57c",
-  "measuredKit": "18d1ffa40eb26e8d45664a700af7456235dfcde1384c6c4c014dddcbce15f723",
-  "publicDeveloper": "f44d443534dcf9edc6519d9b3b61499a135648e7f3ef1953eda768d14bbb9e71",
-  "publicKit": "af08447290459dd0fcd071e6a35791fe89be5fc04ec2ebd49340649edd15e36d",
-  "unchangedRuntime": 140
+  "format": "gamecue-source-update-v3",
+  "measuredDeveloper": "6425f2377e37bd24398abcbc1f719fbaef8e3cf52d60c17901b2accaa5cb5e73",
+  "measuredKit": "0167bf1676f29265ff7893806182b5ea0f680ac692bab8594128a2358f1735f5",
+  "publicDeveloper": "f3385ea2a66f8bf69a46f9530e7bbd2819252b65f23c611261cd2c2cb6b14bfe",
+  "publicKit": "0d67d49327b66e4e770ac87c8c5b8d22f4523727fd0e7e065786da837c59ca59",
+  "unchangedRuntime": 138
 }

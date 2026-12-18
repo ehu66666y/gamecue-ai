@@ -2191,7 +2191,7 @@ namespace LSM.GameAI
             // Compute the first two scores in one pass. Missing reference data
             // must not silently change the origin or remove a competitor.
             string target = "";
-            bool capabilities = !strictReference && (name == null || exclude ||
+            bool capabilities = !strictReference && (
                 line.Contains("you can " + Verb) || line.Contains("能" + Verb + "的") ||
                 line.Contains("可以" + Verb + "的"));
             bool available = false;

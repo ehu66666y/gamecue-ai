@@ -7,6 +7,7 @@ import math
 import os
 from pathlib import Path
 import re
+import stat
 import unicodedata
 
 if __package__:
@@ -27,17 +28,64 @@ def _unique(pairs):
     return result
 
 
-def read(path):
-    if not plain_path(path).is_file() or path.stat().st_size > 16 * 1024 * 1024:
-        raise ValueError("missing-or-large-recipe-input")
-    return json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=_unique)
-
-
-def _file(root, name):
-    if (not isinstance(name, str) or not name or ":" in name or Path(name).anchor
-            or name.startswith(("/", "\\")) or Path(name).suffix.lower() != ".json"):
+def _metadata(root, path):
+    """Inspect components beneath the caller's chosen root without following redirects."""
+    current = root
+    parts = path.relative_to(root).parts
+    if not parts or ".." in parts:
         raise ValueError("expected-relative-json")
-    return root / name
+    # Recheck the selected directory too. Validation may be read much later.
+    for part in ("", *parts):
+        current /= part
+        try:
+            info = current.lstat()
+        except FileNotFoundError:
+            return None  # A reserved path need not exist.
+        if (stat.S_ISLNK(info.st_mode) or
+                getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT):
+            raise ValueError("linked-file")
+        if current != path:
+            if not stat.S_ISDIR(info.st_mode):
+                raise ValueError("expected-directory")
+        elif not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+            raise ValueError("linked-file")
+    return info
+
+
+def read(path, *, root=None):
+    limit = 16 * 1024 * 1024
+    if root is None:
+        path = plain_path(path)
+        root = path.parent.resolve(strict=True)
+        path = root / path.name
+    info = _metadata(root, path)
+    if info is None or info.st_size > limit:
+        raise ValueError("missing-or-large-recipe-input")
+    with path.open("rb") as stream:
+        opened = os.fstat(stream.fileno())
+        if not os.path.samestat(info, opened) or opened.st_nlink != 1:
+            raise ValueError("recipe-input-changed")
+        raw = stream.read(limit + 1)
+    if len(raw) > limit:
+        raise ValueError("missing-or-large-recipe-input")
+    return json.loads(raw.decode("utf-8-sig"), object_pairs_hook=_unique)
+
+
+def _file(root, name, *, reserved=False):
+    if not isinstance(name, str) or not name or "\0" in name:
+        raise ValueError("expected-relative-json")
+    relative = Path(name.replace("\\", "/"))
+    path = Path(os.path.normpath(root / relative))
+    if not path.is_relative_to(root):
+        if reserved:
+            return path  # An external test is only a name. Do not inspect its filesystem.
+        raise ValueError("expected-relative-json")
+    if (":" in name or relative.anchor or path == root
+            or (not reserved and relative.suffix.lower() != ".json")
+            or any(part != ".." and (part.endswith((" ", ".")) or
+                   (os.name == "nt" and Path(part).is_reserved())) for part in relative.parts)):
+        raise ValueError("expected-relative-json")
+    return path
 
 
 def _id(value, limit=64):
@@ -141,7 +189,7 @@ def _split(name, rows):
 
 
 def _cases(path, task, names, texts):
-    cases = read(path)
+    cases = read(path, root=task["recipeRoot"])
     if not isinstance(cases, list) or not 1 <= len(cases) <= 4096:
         raise ValueError("invalid-split-size")
     wanted = {(lang, label) for lang in task["bindings"] for label in task["labels"]}
@@ -162,8 +210,11 @@ def _cases(path, task, names, texts):
 def _references(root, specs):
     """Reserve held-out paths across the whole recipe before reading any task."""
     def key(path):
-        # Compare names only. A blind test can live outside this checkout or be absent.
-        return os.path.normcase(os.path.abspath(path))
+        # Metadata only. File identity catches short names and case aliases as well.
+        info = _metadata(root, path) if path.is_relative_to(root) else None
+        if info is not None and info.st_ino:
+            return info.st_dev, info.st_ino
+        return os.path.normcase(str(path))
 
     tasks, development, validation, tests = [], set(), set(), set()
     for spec in specs:
@@ -178,7 +229,7 @@ def _references(root, specs):
         development.update(key(file) for part, file in files.items() if part != "validation")
         validation.add(key(files["validation"]))
         if spec.get("test") is not None:
-            tests.add(key(root / spec["test"]))
+            tests.add(key(_file(root, spec["test"], reserved=True)))
         tasks.append((spec, sources, files))
     if not development.isdisjoint(validation) or not tests.isdisjoint(development | validation):
         raise ValueError("overlapping-files")
@@ -187,12 +238,15 @@ def _references(root, specs):
 
 def load(path):
     """Read the contexts and development rows only. Test paths are never opened."""
+    # Resolve only the explicitly selected directory (e.g. macOS /var/folders).
+    # All files read on behalf of the recipe must stay beneath that directory.
     config = read(path)
+    root = path.parent.resolve(strict=True)
     if (type(config["version"]) is not int or config["version"] != 1
             or not isinstance(config["tasks"], list) or not 1 <= len(config["tasks"]) <= 32):
         raise ValueError("expected-fit-v1")
     tasks = {}
-    for spec, sources, files in _references(path.parent, config["tasks"]):
+    for spec, sources, files in _references(root, config["tasks"]):
         name = _id(spec["id"])
         if name in tasks:
             raise ValueError("invalid-task")
@@ -200,11 +254,11 @@ def load(path):
         if (not isinstance(block, dict) or set(block) - set(sources)
                 or (block and spec["kind"] != "control")):
             raise ValueError("invalid-block")
-        task = {"kind": spec["kind"], "bindings": {}, "block": {}}
+        task = {"kind": spec["kind"], "bindings": {}, "block": {}, "recipeRoot": root}
         for language in sorted(sources):
             if len(language) > 35 or not re.fullmatch(r"[A-Za-z0-9]{1,8}(-[A-Za-z0-9]{1,8})*", language):
                 raise ValueError("invalid-language")
-            context = read(sources[language])
+            context = read(sources[language], root=root)
             labels, binding = _context(spec, language, context)
             if task.get("labels", labels) != labels:
                 raise ValueError("language-label-order")

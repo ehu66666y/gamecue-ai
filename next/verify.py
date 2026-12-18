@@ -8,7 +8,12 @@ from pathlib import Path
 import sys
 
 HERE = Path(__file__).resolve().parent
-DATA = HERE / "evidence"
+RECORDS = {
+    "evidence": "25304ca1516ad250e39e3431098407ed0bfcd4cf7aac6805bf2b6fa72ee7659a",
+    "transfer/3ab": "33e04e5f34540153c053b974421576ab60322af4aa7717faa71cee973c3aed9c",
+    "transfer/3cd": "3e435e27dc305610bd9220c289fa8ebaad340c79cbc56145b0deb4c863da28be",
+}
+DATA = HERE / "transfer/3cd"
 HOSTS = ("dotnet", "godot", "unity")
 FIRST, TOTAL = 256, 352
 
@@ -136,26 +141,26 @@ def gates(opening, reply, header, raw, report):
     return [stage + "/" + k for stage,g in (("opening",first),("reply",follow)) for k,v in g.items() if not v]
 
 
-def recorded():
-    ledger = DATA / "SHA256SUMS.txt"
-    check(digest(ledger) == "25304ca1516ad250e39e3431098407ed0bfcd4cf7aac6805bf2b6fa72ee7659a", "changed evidence manifest")
+def recorded(directory, ledger_pin):
+    ledger = directory / "SHA256SUMS.txt"
+    check(digest(ledger) == ledger_pin, "changed evidence manifest")
     for row in ledger.read_text("utf8").splitlines():
         pin, name = row.split("  ", 1)
-        path = (DATA / name).resolve(strict=True)
-        check(path.is_relative_to(DATA) and digest(path) == pin, "changed evidence " + name)
-    protocol = load(DATA / "procedure.json")
-    check(protocol["files"]["commitments"] == digest(DATA / "commitments.json"), "wrong input manifest")
-    check(protocol["files"]["freeze"] == digest(DATA / "freeze.json"), "wrong build")
+        path = (directory / name).resolve(strict=True)
+        check(path.is_relative_to(directory) and digest(path) == pin, "changed evidence " + name)
+    protocol = load(directory / "procedure.json")
+    check(protocol["files"]["commitments"] == digest(directory / "commitments.json"), "wrong input manifest")
+    check(protocol["files"]["freeze"] == digest(directory / "freeze.json"), "wrong build")
     groups = protocol["groups"]
     modes = protocol["modes"]
     check(len(groups) == 2 and len(set(groups)) == 2 and all(g in "ABCDEFGHIJKLMNOPQRSTUVWXYZ" and len(g) == 1 for g in groups), "groups")
     check(len(modes) == len(set(modes)) == 16 and modes[0] == "passive", "schedules")
-    report = load(DATA / "results.json")["sets"]
-    controls = load(DATA / "paired.json")["sets"]
+    report = load(directory / "results.json")["sets"]
+    controls = load(directory / "paired.json")["sets"]
     totals, comparators = Counter(), {"base": Counter(), "prior_head": Counter()}
     for group in groups:
-        base = DATA / group
-        for key, pin in load(DATA / "commitments.json")[group].items():
+        base = directory / group
+        for key, pin in load(directory / "commitments.json")[group].items():
             file = (base / key).resolve(strict=True)
             check(file.is_relative_to(base) and digest(file) == pin, "changed author file " + key)
         first = load(base / "sealed/cases.json")
@@ -170,8 +175,8 @@ def recorded():
         ref = {}
         for host in HOSTS:
             source = report[group]["hosts"][host]
-            folder = DATA / "predictions" / group
-            lock = digest(DATA / "procedure.json")
+            folder = directory / "predictions" / group
+            lock = digest(directory / "procedure.json")
             r_head, r_rows = read_trace(folder, lock, "reader", host, 1888)
             p_head, p_rows = read_trace(folder, lock, "port", host, TOTAL * len(modes))
             opening = recount(first, r_rows[:FIRST], r_head["frequency"], source["reader"])
@@ -216,8 +221,8 @@ def replay(args, protocol):
     sys.path.insert(0, str(HERE / "Developer"))
     import trials
     hosts = ["dotnet"] + (["godot"] if args.engine else []) + (["unity"] if args.editor else [])
-    check(digest(args.kit / "SHA256SUMS.txt") == "af08447290459dd0fcd071e6a35791fe89be5fc04ec2ebd49340649edd15e36d",
-          "use the pinned Preview 9 kit")
+    check(digest(args.kit / "SHA256SUMS.txt") == "0d67d49327b66e4e770ac87c8c5b8d22f4523727fd0e7e065786da837c59ca59",
+          "use the pinned Preview 11 kit")
     with trials.verified(args.kit) as (_, follow, root):
         check(list(follow.MODES) == protocol["modes"], "different schedules")
         kit = follow.load_files(root)
@@ -262,6 +267,10 @@ if __name__ == "__main__":
     options = parser.parse_args()
     if options.kit is None and (options.engine or options.editor):
         parser.error("pass --kit for live execution")
-    plan = recorded()
+    for name, pin in RECORDS.items():
+        print("Recount", name)
+        current = recorded(HERE / name, pin)
+        if HERE / name == DATA:
+            plan = current
     if options.kit is not None:
         replay(options,plan)

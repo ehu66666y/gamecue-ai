@@ -57,10 +57,10 @@ func _checked(frame: Dictionary) -> Dictionary:
 	if frame.is_empty():
 		return {}
 	var live := _reader._live
-	var view := Reader.Live._view(frame,live._prepared,live._scene)
+	var view := Reader.Live._view(frame,live._prepared,live._scene,live._known_words)
 	if view.is_empty() and not live._scene.is_empty():
 		# Changed descriptors or item order require ordinary validation.
-		view = Reader.Live._view(frame,live._prepared)
+		view = Reader.Live._view(frame,live._prepared,Reader.Live.EMPTY,live._known_words)
 	return view
 
 
@@ -179,6 +179,17 @@ func submit(handle: Draft, text: String, tick: int) -> Dictionary:
 	return next
 
 
+# Forget an offered verb if a later clarification switches the action.
+func _same_operation(text: String, prior: String, reason: String) -> bool:
+	if text.is_empty() or text.length() > 256:
+		return false
+	var turn := _reader._mark(Reader.Language._normalize(text),_reading.items)
+	if reason in ["pending_choice","narrow_the_choice"] and (turn.names.size() != 1
+			or turn.names[0].ids.size() <= 1 or not turn.actions.is_empty()):
+		return false
+	return not turn.get("invalid_role", false) and (turn.verbs.is_empty() or (turn.verbs.size() == 1 and turn.verbs.has(prior)))
+
+
 func _finish_input(handle: Draft, text: String, tick: int) -> Dictionary:
 	if handle != _draft or _initial.is_empty() or tick-_received >= _window:
 		return Command.UNAVAILABLE
@@ -203,7 +214,8 @@ func _finish_input(handle: Draft, text: String, tick: int) -> Dictionary:
 		_verb = next.verb
 		_subject = next.target
 	elif not prior.is_empty() and next.route == "clarify" and next.reason in ["ambiguous","which_object",
-			"shared_name","needs_target","unfinished_edit","no_target","ambiguous_reference","pending_object","multiple_candidates"]:
+			"shared_name","needs_target","unfinished_edit","no_target","ambiguous_reference","pending_object","multiple_candidates",
+			"pending_choice","narrow_the_choice"] and _same_operation(text,prior,next.reason):
 		_remaining -= 1
 	else:
 		_forget()

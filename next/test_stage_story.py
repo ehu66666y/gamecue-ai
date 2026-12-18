@@ -56,6 +56,40 @@ def static(kit, scratch):
         print(flavor, "pinned in", len(changed), "sample files")
 
 
+def reject_unverified(kit, scratch):
+    # Simulate a clean built kit with a separately modified checkout.
+    src = scratch / "edited-checkout"
+    original = stage.SOURCE
+    original_builder = stage.chime
+    # Only copy published, pinned inputs, never a local inbox or a checkout's extra files.
+    for key, pin in json.loads((stage.HERE / "files.json").read_bytes()).items():
+        data = stage.story._read(original / key, 32 << 20, pin)
+        target = src / key
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+    try:
+        stage.SOURCE = src
+        stage.chime = stage.trusted("chime_staging_test", "habits/play/build.py",
+                                    sha256((original / "habits/play/build.py").read_bytes()).hexdigest())
+        for i, item in enumerate(("habits/play/sample/chime_actor.gd", "direction/runtime/gesture_direction.gd",
+                                  "DevKit/Godot/addons/gamecue_reader/story_worker.gd")):
+            edit = src / item
+            saved = edit.read_bytes()
+            edit.write_bytes(saved + b"\n# changed after building the SDK\n")
+            try:
+                stage.copy_sources(kit, scratch / ("bad-source-" + str(i)))
+            except stage.story.StoryError as exc:
+                require(str(exc) == "runtime_checksum_mismatch", str(exc))
+            else:
+                raise RuntimeError("accepted modified sample source " + item)
+            finally:
+                edit.write_bytes(saved)
+    finally:
+        stage.chime = original_builder
+        stage.SOURCE = original
+    print("Rejected changed art, direction and shared worker scripts")
+
+
 def play(engine, root, name, worker):
     game = (root / name).resolve()
     env = {**os.environ, **dict.fromkeys(("APPDATA","LOCALAPPDATA","HOME","XDG_DATA_HOME","XDG_CACHE_HOME",
@@ -90,8 +124,9 @@ def main():
         cli.error("supply --story, --manifest-sha256 and --engine together for the Windows check")
     kit = args.kit.resolve(strict=True)
     with TemporaryDirectory(prefix="gamecue-bind-") as folder:
-        scratch = Path(folder)
+        scratch = Path(folder).resolve()
         static(kit, scratch)
+        reject_unverified(kit, scratch)
         if not args.story:
             return
         out = scratch / "live"
