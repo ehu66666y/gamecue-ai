@@ -1,0 +1,263 @@
+{
+  "model": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "retention": {
+    "dotnet": [
+      "dotnet 6 exact snapshots, 40 invalid saves rejected, a6a64204c3fbb7e47103e134fb3e3daf75d0b1ddb7fbd6e2ed429aa62cac4edf",
+      "dotnet history: 13 round trips, 13 inconsistent saves rejected"
+    ],
+    "godot": [
+      "godot 6 exact snapshots, 40 invalid saves rejected, a6a64204c3fbb7e47103e134fb3e3daf75d0b1ddb7fbd6e2ed429aa62cac4edf",
+      "godot history: 13 round trips, 13 inconsistent saves rejected"
+    ],
+    "unity": [
+      "unity 6 exact snapshots, 40 invalid saves rejected, a6a64204c3fbb7e47103e134fb3e3daf75d0b1ddb7fbd6e2ed429aa62cac4edf",
+      "unity history: 13 round trips, 13 inconsistent saves rejected"
+    ]
+  },
+  "runs": {
+    "headless": {
+      "checks": 61,
+      "engine": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org",
+      "gui": false,
+      "lines": [
+        {
+          "line": 1,
+          "phase": "unseen",
+          "receipts": [],
+          "sample_peak": 0.702000021934509,
+          "visible": "",
+          "waiting_and_motion_frames": 83
+        },
+        {
+          "line": 2,
+          "phase": "no_candidate",
+          "receipts": [],
+          "sample_peak": 0.0,
+          "visible": "",
+          "waiting_and_motion_frames": 0
+        },
+        {
+          "line": 3,
+          "phase": "still",
+          "receipts": [],
+          "sample_peak": 0.0,
+          "visible": "",
+          "waiting_and_motion_frames": 48
+        },
+        {
+          "line": 4,
+          "phase": "unseen",
+          "receipts": [],
+          "sample_peak": 0.561999976634979,
+          "visible": "",
+          "waiting_and_motion_frames": 90
+        },
+        {
+          "line": 5,
+          "phase": "unseen",
+          "receipts": [],
+          "sample_peak": 0.501999974250793,
+          "visible": "",
+          "waiting_and_motion_frames": 87
+        }
+      ],
+      "live_story": false,
+      "screens": []
+    },
+    "model": {
+      "checks": 75,
+      "engine": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org",
+      "gui": true,
+      "lines": [
+        {
+          "line": 1,
+          "phase": "visible",
+          "receipts": [
+            "index_raise"
+          ],
+          "sample_peak": 0.702000021934509,
+          "visible": "index_raise",
+          "waiting_and_motion_frames": 60
+        },
+        {
+          "line": 2,
+          "phase": "no_candidate",
+          "receipts": [
+            "index_raise"
+          ],
+          "sample_peak": 0.0,
+          "visible": "",
+          "waiting_and_motion_frames": 0
+        },
+        {
+          "line": 3,
+          "phase": "still",
+          "receipts": [
+            "index_raise",
+            "none"
+          ],
+          "sample_peak": 0.0,
+          "visible": "",
+          "waiting_and_motion_frames": 48
+        },
+        {
+          "line": 4,
+          "phase": "visible",
+          "receipts": [
+            "index_raise",
+            "none",
+            "small_nod"
+          ],
+          "sample_peak": 0.561999976634979,
+          "visible": "small_nod",
+          "waiting_and_motion_frames": 60
+        },
+        {
+          "line": 5,
+          "phase": "still",
+          "receipts": [
+            "index_raise",
+            "none",
+            "small_nod",
+            "none"
+          ],
+          "sample_peak": 0.0,
+          "visible": "",
+          "waiting_and_motion_frames": 48
+        }
+      ],
+      "live_story": true,
+      "screens": [
+        {
+          "file": "opening-cn.png",
+          "hand_samples": 0,
+          "sha256": "d5a10a1d99c3cc9d6097573ff7b254c727a73713f8d1184c9fe89b4c9e7c8ec1"
+        },
+        {
+          "file": "count-cn.png",
+          "hand_samples": 274,
+          "sha256": "e3e6d0235ebabeac73246f2d0ab787abdba770b523432716b0e7e1738285e068"
+        },
+        {
+          "file": "listen-cn.png",
+          "hand_samples": 0,
+          "sha256": "11ad7fdaae9e5a7f185f6445f3675dd66e3943a449323b74cfc5792c8faa2510"
+        },
+        {
+          "file": "signal-cn.png",
+          "hand_samples": 0,
+          "sha256": "6812814445cf8f33320fc47244ae460fc26d3727807326919e4279d73b3801ba"
+        },
+        {
+          "file": "reply-en.png",
+          "hand_samples": 0,
+          "sha256": "6ee9aa6f08c95927d2da771abc424cac594bdb630a214006064122d89565cf41"
+        },
+        {
+          "file": "latch-en-small.png",
+          "hand_samples": 0,
+          "sha256": "19bdc4734f90fa80cbb5dd088fd79db99d43dcc8782430bd35eed0ade4d165ba"
+        }
+      ],
+      "worker_sha256": "5762f14f6b56dea77043cc6dc40983cd87a1bbf78a5993b0fec6aae5b9096ef2"
+    },
+    "synthetic": {
+      "checks": 85,
+      "engine": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org",
+      "gui": true,
+      "lines": [
+        {
+          "line": 1,
+          "phase": "visible",
+          "receipts": [
+            "index_raise"
+          ],
+          "sample_peak": 0.702000021934509,
+          "visible": "index_raise",
+          "waiting_and_motion_frames": 60
+        },
+        {
+          "line": 2,
+          "phase": "no_candidate",
+          "receipts": [
+            "index_raise"
+          ],
+          "sample_peak": 0.0,
+          "visible": "",
+          "waiting_and_motion_frames": 0
+        },
+        {
+          "line": 3,
+          "phase": "still",
+          "receipts": [
+            "index_raise",
+            "none"
+          ],
+          "sample_peak": 0.0,
+          "visible": "",
+          "waiting_and_motion_frames": 48
+        },
+        {
+          "line": 4,
+          "phase": "visible",
+          "receipts": [
+            "index_raise",
+            "none",
+            "small_nod"
+          ],
+          "sample_peak": 0.561999976634979,
+          "visible": "small_nod",
+          "waiting_and_motion_frames": 60
+        },
+        {
+          "line": 5,
+          "phase": "visible",
+          "receipts": [
+            "index_raise",
+            "none",
+            "small_nod",
+            "index_raise"
+          ],
+          "sample_peak": 0.501999974250793,
+          "visible": "index_raise",
+          "waiting_and_motion_frames": 60
+        }
+      ],
+      "live_story": false,
+      "screens": [
+        {
+          "file": "opening-cn.png",
+          "hand_samples": 0,
+          "sha256": "73450f9e0a464309c6ffc0d3599dc465e5141c8e7a6bfedbd481c83fba1a2bf3"
+        },
+        {
+          "file": "count-cn.png",
+          "hand_samples": 274,
+          "sha256": "2109f2580cbebe829fced1e2237253d068519b299fa799da6d9ca500dba21794"
+        },
+        {
+          "file": "listen-cn.png",
+          "hand_samples": 0,
+          "sha256": "268576bfe304ce29ea991b067ab0af4228087adb5cae6db9f970f6cdd46cd6dd"
+        },
+        {
+          "file": "signal-cn.png",
+          "hand_samples": 0,
+          "sha256": "8929c1fdf38be6c848a9e35c7917f83dbcd3e99c471da56deb45f1a970a347e1"
+        },
+        {
+          "file": "reply-en.png",
+          "hand_samples": 0,
+          "sha256": "2f511fef56f4513fbb053cc53584e9c6df9f7b93e84351bf146fdf8c58c00b62"
+        },
+        {
+          "file": "latch-en-small.png",
+          "hand_samples": 140,
+          "sha256": "a6cd508e75fe4043d7980fdf812e89428c44b974b47a8d481d555aff7de30be5"
+        }
+      ]
+    }
+  },
+  "sdk": "49ebb64d035de72cdf499f24acc9171f0864a77858f308a3605e5c280dcc9a8e",
+  "unity": "FERRY PASS 50 managed checks. Fake provider. No Play Mode or camera."
+}

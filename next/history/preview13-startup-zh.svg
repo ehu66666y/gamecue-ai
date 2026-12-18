@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="438" viewBox="0 0 980 438" role="img" aria-labelledby="title desc">
+<title id="title">把首次读取放到加载阶段</title>
+<desc id="desc">32 条相同输入  /  每组 4 次独立启动  /  每次取 P95，再取组内中位数</desc>
+<rect width="980" height="438" fill="#f8faf8"/>
+<g font-family="system-ui, Segoe UI, Microsoft YaHei, sans-serif">
+<text x="32" y="49" font-size="29" font-weight="680" fill="#162e36" text-anchor="start">把首次读取放到加载阶段</text>
+<text x="32" y="81" font-size="17" font-weight="400" fill="#476069" text-anchor="start">32 条相同输入  /  每组 4 次独立启动  /  每次取 P95，再取组内中位数</text>
+<text x="32" y="122" font-size="16" font-weight="600" fill="#476069" text-anchor="start">运行环境</text>
+<text x="202" y="122" font-size="16" font-weight="650" fill="#b76532" text-anchor="start">不预热</text>
+<text x="317" y="122" font-size="16" font-weight="650" fill="#007464" text-anchor="start">预热后</text>
+<text x="493" y="122" font-size="16" font-weight="600" fill="#476069" text-anchor="start">读取延迟 (ms)</text>
+<text x="944" y="122" font-size="16" font-weight="600" fill="#162e36" text-anchor="end">额外预热 (ms)</text>
+<path d="M32 138H948" stroke="#d3ded9"/>
+<path d="M32 216H948" stroke="#d3ded9"/>
+<path d="M32 294H948" stroke="#d3ded9"/>
+<path d="M32 372H948" stroke="#d3ded9"/>
+<path d="M202 144V370" stroke="#d3ded9" stroke-dasharray="3 5"/>
+<text x="202" y="393" font-size="14" font-weight="400" fill="#476069" text-anchor="middle">0</text>
+<path d="M324 144V370" stroke="#d3ded9" stroke-dasharray="3 5"/>
+<text x="324" y="393" font-size="14" font-weight="400" fill="#476069" text-anchor="middle">1</text>
+<path d="M446 144V370" stroke="#d3ded9" stroke-dasharray="3 5"/>
+<text x="446" y="393" font-size="14" font-weight="400" fill="#476069" text-anchor="middle">2</text>
+<path d="M568 144V370" stroke="#d3ded9" stroke-dasharray="3 5"/>
+<text x="568" y="393" font-size="14" font-weight="400" fill="#476069" text-anchor="middle">3</text>
+<path d="M690 144V370" stroke="#d3ded9" stroke-dasharray="3 5"/>
+<text x="690" y="393" font-size="14" font-weight="400" fill="#476069" text-anchor="middle">4</text>
+<text x="32" y="183" font-size="19" font-weight="620" fill="#162e36" text-anchor="start">.NET</text>
+<rect x="202" y="156" width="183.15" height="16" fill="#b76532"/>
+<text x="395" y="169" font-size="16" font-weight="580" fill="#162e36" text-anchor="start">1.501</text>
+<rect x="202" y="183" width="46.05" height="16" fill="#007464"/>
+<text x="258" y="196" font-size="16" font-weight="580" fill="#162e36" text-anchor="start">0.378</text>
+<text x="939" y="183" font-size="19" font-weight="600" fill="#162e36" text-anchor="end">11.19</text>
+<text x="32" y="261" font-size="19" font-weight="620" fill="#162e36" text-anchor="start">Godot</text>
+<rect x="202" y="234" width="75.27" height="16" fill="#b76532"/>
+<text x="287" y="247" font-size="16" font-weight="580" fill="#162e36" text-anchor="start">0.617</text>
+<rect x="202" y="261" width="60.51" height="16" fill="#007464"/>
+<text x="273" y="274" font-size="16" font-weight="580" fill="#162e36" text-anchor="start">0.496</text>
+<text x="939" y="261" font-size="19" font-weight="600" fill="#162e36" text-anchor="end">5.49</text>
+<text x="32" y="339" font-size="19" font-weight="620" fill="#162e36" text-anchor="start">Unity Mono</text>
+<rect x="202" y="312" width="133.97" height="16" fill="#b76532"/>
+<text x="346" y="325" font-size="16" font-weight="580" fill="#162e36" text-anchor="start">1.098</text>
+<rect x="202" y="339" width="54.86" height="16" fill="#007464"/>
+<text x="267" y="352" font-size="16" font-weight="580" fill="#162e36" text-anchor="start">0.450</text>
+<text x="939" y="339" font-size="19" font-weight="600" fill="#162e36" text-anchor="end">15.45</text>
+<text x="32" y="423" font-size="15" font-weight="400" fill="#476069" text-anchor="start">同一台 Windows 电脑的开发对照。读取时间不含加载、生成模型与游戏执行。</text>
+</g></svg>

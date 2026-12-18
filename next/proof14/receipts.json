@@ -1,0 +1,112 @@
+{
+  "adapters": {
+    "godot": 54,
+    "inference": false,
+    "python": 118,
+    "synthetic": true
+  },
+  "developer": "a119ceb87cc771ef2f795c5936c0b9a295e14ea948c27e15cbc9143487aafd03",
+  "headless": {
+    "checks": 101,
+    "engine": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org",
+    "gui": false,
+    "hand_samples": [],
+    "mode": "headless",
+    "pose_draws": 0,
+    "provider": "fixed local callback",
+    "zero_draws": 0
+  },
+  "kit": "49ebb64d035de72cdf499f24acc9171f0864a77858f308a3605e5c280dcc9a8e",
+  "managed": {
+    "checks": 278,
+    "game_camera": false,
+    "host": "Unity Roslyn + Mono",
+    "play_mode": false,
+    "runtime_files": 91,
+    "sample_files": 7,
+    "shared_cast": {
+      "actors": 2,
+      "queues": 1,
+      "raise_ms": 113,
+      "stale_receipts_rejected": true,
+      "still_ms": 261,
+      "survivor_raise_ms": 117
+    },
+    "trials": [
+      {
+        "decision": "raise",
+        "elapsed_ms": 261,
+        "name": "explain",
+        "peak_milli": 728,
+        "polls": 18
+      },
+      {
+        "decision": "still",
+        "elapsed_ms": 117,
+        "name": "welcome",
+        "peak_milli": 0,
+        "polls": 9
+      },
+      {
+        "decision": "still",
+        "elapsed_ms": 118,
+        "name": "listen",
+        "peak_milli": 0,
+        "polls": 9
+      },
+      {
+        "decision": "raise",
+        "elapsed_ms": 119,
+        "name": "new_clue",
+        "peak_milli": 836,
+        "polls": 9
+      },
+      {
+        "decision": "raise",
+        "elapsed_ms": 161,
+        "name": "explain_after_explain",
+        "peak_milli": 728,
+        "polls": 12
+      },
+      {
+        "decision": "still",
+        "elapsed_ms": 157,
+        "name": "explain_after_new_clue",
+        "peak_milli": 0,
+        "polls": 11
+      }
+    ],
+    "view_policy_checks": 31,
+    "weekly": {
+      "checks": 77,
+      "explicit_still_receipt": true,
+      "snapshots": [
+        "GCM1",
+        "L1",
+        "L2"
+      ],
+      "stub_requests": 16,
+      "weeks": 8
+    },
+    "weekly_cpu": {
+      "days_after_restore": 7,
+      "decision": "raise",
+      "elapsed_ms": 133,
+      "receipts": 2
+    },
+    "worker_sha256": "5762f14f6b56dea77043cc6dc40983cd87a1bbf78a5993b0fec6aae5b9096ef2"
+  },
+  "window": {
+    "checks": 168,
+    "engine": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org",
+    "gui": true,
+    "hand_samples": [
+      0,
+      278
+    ],
+    "mode": "window",
+    "pose_draws": 4,
+    "provider": "fixed local callback",
+    "zero_draws": 5
+  }
+}

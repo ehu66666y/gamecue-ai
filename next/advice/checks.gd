@@ -54,7 +54,10 @@ class NativeClient extends Client:
 var model := Reader.Head.new()
 var ledger: Reader.Live.Ledger
 var port: Advice
+var plain: Advice.Port
+var advance_on_read := false
 var sample := {}
+var read_count := 0
 var writes := 0
 var delivered := ""
 var allowed := true
@@ -71,6 +74,10 @@ func need(ok: bool, label: String) -> void:
 
 
 func observe() -> Dictionary:
+	read_count += 1
+	if advance_on_read:
+		advance_on_read = false
+		ledger.advance(7)
 	if interrupt:
 		interrupt = false
 		port.stop()
@@ -92,13 +99,14 @@ func item(id: String, label: String, verb: String, names: Array = []) -> Diction
 			"distance": 1, "alignment": 0, "tags": []}
 
 
-func setup(enabled := true, tie := false) -> void:
+func setup(enabled := true, tie := false, direct := false) -> void:
 	if port != null:
 		port.stop()
 	writes = 0
 	delivered = ""
 	allowed = true
 	interrupt = false
+	advance_on_read = false
 	var reader := Reader.new(model)
 	ledger = Reader.Live.Ledger.new()
 	var glossary := Reader.Glossary.new()
@@ -114,6 +122,9 @@ func setup(enabled := true, tie := false) -> void:
 			"observed_at": 0, "expires": 20, "references": ["tree"] if tie else ["tree", "bench"],
 			"points": [["r", 1, 2, 0, 0], ["b", 1, 8, 0, 0], ["tree", 1, 5 if tie else 1, 0, 0],
 					["bench", 1, 9, 0, 0]]}
+	if direct:
+		plain = Advice.Port.new(reader, observe, guard, apply)
+		return
 	port = Advice.new(reader, observe, guard, apply, true) if enabled else Advice.new(reader, observe, guard, apply)
 
 
@@ -229,6 +240,90 @@ func transport_flow() -> void:
 	done = await port.decide(request, votes(request.duplicate()), 6, client)
 	need(done.is_empty() and client.calls == 0 and begin(q, 6).is_empty(), "ballot binding")
 	client.free()
+
+
+func selection_clock() -> void:
+	for direct in [false, true]:
+		for stage in ["before", "callback", "same"]:
+			setup(true, false, direct)
+			sample.points[2][2] = 5
+			var original: Dictionary = plain.ask(LINE, 1) if direct else port.ask(LINE, 1)
+			need(original.reason == "which_reference", "first clock question")
+			if stage == "callback":
+				advance_on_read = true
+			else:
+				ledger.advance(2 if stage == "same" else 5)
+			var q: Dictionary = plain.select(original, "tree", 2) if direct else port.select(original, "tree", 2)
+			var pending: Dictionary = plain.pending() if direct else port.pending()
+			var expected := "which_object" if stage == "same" else "stale"
+			var matches: bool = (q.reason == "which_object" and is_same(q, pending)) if stage == "same" else (
+					q.route == "stale" and pending.is_empty())
+			need(matches and writes == 0, "clock plain=%s %s expected %s got %s" % [direct, stage, expected, q.reason])
+			if direct:
+				plain.stop()
+			else:
+				port.stop()
+
+
+func poll_visible_question() -> void:
+	var failures := []
+	for state in ["finished", "timed_out"]:
+		for change in ["unchanged", "expires", "moved", "replaced", "edited", "permissions",
+				"epoch", "clock", "interrupt", "superseded", "second_question"]:
+			setup()
+			if change == "second_question":
+				sample.points[2][2] = 5
+			var q := port.ask(LINE, 1)
+			var labels := LANDMARKS
+			if change == "second_question":
+				q = port.select(q, "tree", 2)
+				need(q.reason == "which_object", "follow-up question for polling")
+				labels = OBJECTS
+			var ready: bool = state == "finished"
+			var job := port.begin_review(q, 2, PUBLIC, "en", labels, 3000 if ready else 1)
+			var client := FakeClient.new()
+			if ready:
+				var done := await port.query(job, client, 3)
+				need(port.finish(job, done, 4) == 0, "show one hint")
+			else:
+				OS.delay_msec(5)
+				need(port.expire(4) and is_same(q, port.pending()), "wall timeout preserves question")
+			if change == "unchanged":
+				read_count = 0
+				for tick in range(5, 10):
+					need(not port.expire(tick) and is_same(q, port.pending()) and not port.awaiting_review(),
+							"keep manual choice")
+				var samples := read_count
+				if port.select(q, "tree", 10).target != "r" or samples != 5:
+					failures.append(state + "/manual")
+				read_count = 0
+				need(not port.expire(11) and read_count == 0, "never poll a preview")
+			elif change == "superseded":
+				var fresh := port.ask(LINE, 5)
+				need(port.finish(job, {"ready": true}, 6) == -1 and not port.expire(6)
+						and is_same(fresh, port.pending()), "new question survives")
+			else:
+				var tick := 5
+				match change:
+					"expires": tick = sample.expires
+					"moved": sample.points[2][2] += 0.5
+					"replaced":
+						sample.frame.items[0].generation += 1
+						sample.points[0][1] += 1
+					"edited": sample.frame.revision += 1
+					"permissions": sample.frame.items[0].verbs = ["inspect"]
+					"epoch": ledger.reset(2)
+					"clock": advance_on_read = true
+					"interrupt": interrupt = true
+					"second_question": sample.references.pop_back()
+				if (not port.expire(tick) or not port.pending().is_empty() or port.expire(tick)
+						or port.select(q, "tree", tick).route != "stale"):
+					failures.append(state + "/" + change)
+			need(client.calls == (1 if ready else 0) and not port.awaiting_review() and not port.is_running()
+					and writes == 0, "poll is local and has no authority")
+			port.stop()
+			client.free()
+	need(failures.is_empty(), "visible question: " + str(failures))
 
 
 func changed_context() -> void:
@@ -411,6 +506,10 @@ func run_checks() -> void:
 		await local_flow()
 	if not failed:
 		await transport_flow()
+	if not failed:
+		selection_clock()
+	if not failed:
+		await poll_visible_question()
 	if not failed:
 		await changed_context()
 	if not failed:

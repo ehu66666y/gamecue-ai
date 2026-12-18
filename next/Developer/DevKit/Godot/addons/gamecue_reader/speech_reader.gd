@@ -11878,6 +11878,9 @@ func _missing_scene(text: String, frame: Dictionary, scene: Dictionary) -> bool:
 		return _glossary.missing(text, frame)
 	if not scene.is_empty():
 		return _glossary._missing(text, frame, scene.visible)
+	var sample := _live._dialogue_read
+	if not sample.is_empty() and is_same(sample.frame, frame) and not sample.visible.is_empty():
+		return _glossary._missing(text, frame, sample.visible)
 	if not _live._known_words.is_empty() and frame.get("items") is Array and frame.items.size() <= 6:
 		# For small unindexed frames, fold each visible spelling through
 		# the validated catalog. Never retain this list across requests.
@@ -12350,6 +12353,19 @@ func _answer(text: String, frame: Dictionary, tick: int, offered_verb: String, s
 	var response := _hear_result(text,frame,tick,offered_verb,subject,scan,shown)
 	if _glossary == null:
 		return response
+	var evidence: Dictionary = scan.get("turn",{})
+	if (response.route in ["none","clarify","cancel","preview"] and not evidence.is_empty()
+			and evidence.line.length() <= 112):
+		var update := _response_context(response,evidence,scan.text,frame,tick,offered_verb,subject,scan.get("scene",{}))
+		if not update.is_empty():
+			_current = update
+			response = update
+	if (not evidence.is_empty() and not evidence.names.is_empty() and evidence.line.length() <= 112
+			and _amend_cue.search(evidence.line) != null):
+		var change := _amend_turn(response,evidence,scan.text,frame,tick,offered_verb,subject,scan.get("scene",{}))
+		if not change.is_empty():
+			_current = change
+			response = current()
 	if response.route == "clarify" and response.reason in ["unspecified","pending_choice"]:
 		var alias: Dictionary = scan.get("turn",{})
 		var line: String = alias.get("line",scan.get("text",""))
@@ -12420,11 +12436,22 @@ func _hear_result(text: String, frame: Dictionary, tick: int, offered_verb: Stri
 			_current = scope_route
 			return current()
 	var veto := _last_clause(scan.text, scan.get("_surface",-1))
+	if (shown.route != "cancel" and not veto.is_empty() and veto.reason == "reported_tail"
+			and _glossary != null and text.length() <= 64 and _deictic_reserved.search(scan.text) == null):
+		var shape: Dictionary = scan.get("turn",{})
+		if shape.is_empty():
+			shape = _mark_scene(scan.text,frame.items,scan.get("scene",{}))
+			scan.turn = shape
+		if (shape.actions.size() == 1 and shape.verbs.size() == 1 and not shape.collision
+				and _direct_extent.search(shape.line) != null):
+			var extent := _deictic_choice(veto,shape,scan.text,frame,tick,offered_verb,subject,scan.get("scene",{}))
+			if not extent.is_empty():
+				veto = extent
 	if not veto.is_empty():
 		_current = veto
 		return current()
 	if (_glossary != null and (text.length() <= 80 or text.to_utf16_buffer().size() <= 320)
-			and (int(scan.get("_surface",-1)) & 8192) != 0 and _deictic_hint.search(scan.text) != null):
+			and _deictic_hint.search(scan.text) != null):
 		var deictic_turn: Dictionary = scan.get("turn",{})
 		var deictic_scene: Dictionary = scan.get("scene",{})
 		if deictic_turn.is_empty():
@@ -13747,7 +13774,7 @@ func _revisit(shown: Dictionary, text: String, u: Dictionary, frame: Dictionary,
 			return {}
 		var hits := {}
 		_live._language._terms(text,hits)
-		Language._nouns(text,frame.items,hits,scene)
+		Language._nouns(text,frame.items,hits,scene,_live._known_words)
 		_glossary.mark_absent(text,hits)
 		u = _decode_hits(text,hits)
 		line = u.line
@@ -18703,6 +18730,251 @@ static var _review_cite := RegEx.create_from_string("[«»‹›]|^(?:(?:can|wou
 static var _review_listener := RegEx.create_from_string("^(?:(?:小(?!心|声|幅)|老|阿)[㐀-鿿]{1,2}|[㐀-鿿]{1,3}(?:姐|哥|婶|叔|老师|队长|师傅)),(?:现在|给|帮我|麻烦|请||)|^(?!(?:please|oh|ah|aw+|wow|um|uh|hmm|hey|hello|hi|yo|well|ok|okay|alright|right|sure|yeah|yes|yep|actually|sorry|whoops|oops|wait|no|nope|nah|instead|first|then|now|so|look|listen|finally|quick|quickly|slowly|carefully|fine|alright|thanks|good|great|perfect|also|say|next|later|really|stop|hold|easy|just|closer|further|left|right|nearest|closest|farther|farthest|nearest|again|rather|correction|anyway|today|tonight|normally|gently|quietly),)[a-z][a-z'-]{1,20}, (?:the , |a (?:little|quick|small|light) |would you |could you |please | |can you )")
 static var _review_conflict := RegEx.create_from_string("(?:^| )'s (?:[ .,!?]|$)|^no[.!] (?:a|an|the) (?:little|quick|light|small)  ")
 
+static var _temporal_narrative := RegEx.create_from_string("^(?:(?:,? ?)?(?:(?:(?:(?:昨[天日儿晚夜]|前[天晚夜]|前几天|前阵子|刚[刚才]|方才|先前|以前|早先|当[时年]|曾经|上[次回周月]|上个?(?:星期|月)|那时|[有那某]一?[天次回年晚]|(?:头一?|第一)[次回]|[一二两三四五几](?:年|个月|周|天)前)[㐀-鿿]{0,10}, ?(?:(?:[我咱他她]们?|我俩|大家|大伙儿?|众人|[有别旁]人|[伙同]伴|同事|队友)(?:早就|就|还|也|都|又|才|曾经|已经)?|[㐀-鿿]{1,6}(?:早就|已经)))|(?:(?:[我咱他她]们?|我俩|大家|大伙儿?|众人|[有别旁]人|[伙同]伴|同事|队友)(?:昨[天日儿晚夜]|前[天晚夜]|前几天|前阵子|刚[刚才]|方才|先前|以前|早先|当[时年]|曾经|上[次回周月]|上个?(?:星期|月)|那时|[有那某]一?[天次回年晚]|(?:头一?|第一)[次回]|[一二两三四五几](?:年|个月|周|天)前)|(?:昨[天日儿晚夜]|前[天晚夜]|前几天|前阵子|刚[刚才]|方才|先前|以前|早先|当[时年]|曾经|上[次回周月]|上个?(?:星期|月)|那时|[有那某]一?[天次回年晚]|(?:头一?|第一)[次回]|[一二两三四五几](?:年|个月|周|天)前)(?:[我咱他她]们?|我俩|大家|大伙儿?|众人|[有别旁]人|[伙同]伴|同事|队友))[㐀-鿿]{0,6})(?:(?:[给为把将对]?(?:|[他她它]们?|[这那](?:一?[个件台只份]|些))[㐀-鿿]{0,3}[了过][㐀-鿿]{0,4}|(?:过了?|了)(?:|[他她它]们?|[这那](?:一?[个件台只份]|些))[㐀-鿿]{0,5}|(?:|[他她它]们?|[这那](?:一?[个件台只份]|些))[㐀-鿿]{0,4}了)|(?:[给为把将对帮]?(?:|[他她它]们?|[这那](?:一?[个件台只份]|些))|[了过]?(?:|[他她它]们?|[这那](?:一?[个件台只份]|些)))(?:的?时候|那会儿|以后|之后|那天|时|后|了)?(?:, ?)?(?:[㐀-鿿]{0,6}(?:差一?点儿?|差些|险些|结果|弄得|居然|竟然|一下子|才发现|总会|都跟着|后来|当场)[㐀-鿿]{1,15}|[㐀-鿿]{2,12}(?:坏|断|丢|破|倒|碎|掉|歪|伤|裂)了))|是(?:[我咱他她]们?|我俩|大家|大伙儿?|众人|[有别旁]人|[伙同]伴|同事|队友)(?:昨[天日儿晚夜]|前[天晚夜]|前几天|前阵子|刚[刚才]|方才|先前|以前|早先|当[时年]|曾经|上[次回周月]|上个?(?:星期|月)|那时|[有那某]一?[天次回年晚]|(?:头一?|第一)[次回]|[一二两三四五几](?:年|个月|周|天)前)[㐀-鿿]{0,6}的|(?:(?:昨[天日儿晚夜]|前[天晚夜]|前几天|前阵子|刚[刚才]|方才|先前|以前|早先|当[时年]|曾经|上[次回周月]|上个?(?:星期|月)|那时|[有那某]一?[天次回年晚]|(?:头一?|第一)[次回]|[一二两三四五几](?:年|个月|周|天)前))?[㐀-鿿]{1,8}(?:嘱咐|告诉|吩咐|委托|叮嘱|叫|让|派)(?:我|咱)们?(?:去|来)?(?:[给为把将对帮]?(?:|[他她它]们?|[这那](?:一?[个件台只份]|些))|[了过]?(?:|[他她它]们?|[这那](?:一?[个件台只份]|些)))|(?:昨[天日儿晚夜]|前[天晚夜]|前几天|前阵子|刚[刚才]|方才|先前|以前|早先|当[时年]|曾经|上[次回周月]|上个?(?:星期|月)|那时|[有那某]一?[天次回年晚]|(?:头一?|第一)[次回]|[一二两三四五几](?:年|个月|周|天)前)[㐀-鿿]{1,8}(?:写着|上说|提到|记载)(?:要|得|应该)?(?:[给为把将对帮]?(?:|[他她它]们?|[这那](?:一?[个件台只份]|些))|[了过]?(?:|[他她它]们?|[这那](?:一?[个件台只份]|些))))(?:, ?)?|(?:, )?(?:(?:earlier(?: today)?|yesterday|last (?:night|week|month|year|time)|one (?:morning|day|evening|night)|(?:a|one|two|three|several) (?:day|week|hour|month|year)s? ago|that (?:day|night|time))[, ]{1,2}(?:i|he|she|we|they|someone|somebody|(?:my|our|the|your) [a-z-]{2,16}) (?:(?:did|had|tried to|had to|used to|almost|already) )? (?:(?:(?:the|this|that|my|your|our) )?|it|that one|this one|them)(?: (?:once|twice|again|by hand))?|(?:i|he|she|we|they|someone|somebody|(?:my|our|the|your) [a-z-]{2,16}) (?:(?:did|had|tried to|had to|used to|almost|already) )? (?:(?:(?:the|this|that|my|your|our) )?|it|that one|this one|them) (?:earlier(?: today)?|yesterday|last (?:night|week|month|year|time)|one (?:morning|day|evening|night)|(?:a|one|two|three|several) (?:day|week|hour|month|year)s? ago|that (?:day|night|time))(?: (?:after|before|during|at) [a-z -]{1,16})?|(?:(?:once|when|(?:the |that )?(?:first|last|second|only) time|(?:earlier(?: today)?|yesterday|last (?:night|week|month|year|time)|one (?:morning|day|evening|night)|(?:a|one|two|three|several) (?:day|week|hour|month|year)s? ago|that (?:day|night|time)))[,]? (?:i|he|she|we|they|someone|somebody|(?:my|our|the|your) [a-z-]{2,16})|(?:i|he|she|we|they|someone|somebody|(?:my|our|the|your) [a-z-]{2,16}) once) (?:(?:did|had|tried to|had to|used to|almost|already) )? (?:(?:(?:the|this|that|my|your|our) )?|it|that one|this one|them)(?: (?:earlier(?: today)?|yesterday|last (?:night|week|month|year|time)|one (?:morning|day|evening|night)|(?:a|one|two|three|several) (?:day|week|hour|month|year)s? ago|that (?:day|night|time)))?,?(?: and| then| and then)? (?:i|we|it|he|she|they|that|the [a-z-]{1,14}) (?:(?:almost|nearly|just|still|even|also|actually) )?(?:[a-z-]{2,16}ed|was|were|had|lost|broke|went|fell|made|ran|took|got|split|hurt|did)(?: [a-z' -]{1,25})?|(?:(?:earlier(?: today)?|yesterday|last (?:night|week|month|year|time)|one (?:morning|day|evening|night)|(?:a|one|two|three|several) (?:day|week|hour|month|year)s? ago|that (?:day|night|time))[, ]{1,2})?(?:i|he|she|we|they|someone|somebody|(?:my|our|the|your) [a-z-]{2,16}) (?:was|were) (?:asked|told|instructed|required|supposed) to  (?:(?:(?:the|this|that|my|your|our) )?|it|that one|this one|them)(?: (?:earlier(?: today)?|yesterday|last (?:night|week|month|year|time)|one (?:morning|day|evening|night)|(?:a|one|two|three|several) (?:day|week|hour|month|year)s? ago|that (?:day|night|time)))?|(?:(?:he|she|they|someone|somebody) |(?:my|our|his|her|the|your) [a-z -]{2,20} )(?:told|asked|instructed|ordered|reminded) (?:me|us|them|her|him) to  (?:(?:(?:the|this|that|my|your|our) )?|it|that one|this one|them)(?: (?:earlier(?: today)?|yesterday|last (?:night|week|month|year|time)|one (?:morning|day|evening|night)|(?:a|one|two|three|several) (?:day|week|hour|month|year)s? ago|that (?:day|night|time)))?|(?:the|that|this|my|our) [a-z -]{2,28} (?:said|says|stated|reads) to  (?:(?:(?:the|this|that|my|your|our) )?|it|that one|this one|them))(?:, )?)[.!]?$")
+static var _temporal_personal := RegEx.create_from_string("^(?:, )?(?:(?:(?:that|this|the|your|my) [a-z' -]{2,22} (?:(?:fits?|suits?|matches?|flatters?|reminds?) (?:you|me|him|her|them|us)(?: [a-z -]{2,16})?|of (?:yours|mine|ours|theirs|hers) (?:is|are|was|were|looks?|feels?|sounds?) [a-z' -]{2,26}))(?:, )?[.!]?|(?:where(?:'s| is| are| did)|when (?:do|did|does|is|are)|how (?:long|far|late|old)(?:'s| is| are| did)|what time (?:is|does|do|did)|did (?:your|his|her|our|my)|(?:is|was) (?:this|that) (?:your|his|her|my|our)|how(?:'d| did| do) (?:you|he|she|they) (?:get|find|make|lose|buy|learn)|where(?:'d| did) (?:you|they|we|he|she) (?:get|find|buy|learn)|does (?:anyone|anybody) know) [a-z' -]{2,42}(?:, )?\\?)$|^(?:(?:哎|诶|哦|话说|对了|顺便问下|),? ?)?[㐀-鿿]{1,18}(?:谁|哪位|哪个人)(?:送|买|画|做|带来|留下|种|写|准备|挑|设计)的(?:啊|呀|呢)?\\?|^(?:,?)?(?:(?:那|这|你|我)[㐀-鿿]{1,10}(?:真|很|特别|挺|好|还挺)(?:适合|衬|像|配)[你我他她]们?(?:,)?[.!]?|[㐀-鿿]{1,14}(?:几点|哪儿|多远|多长时间|啥时候|什么时候|多久)[㐀-鿿]{0,10}(?:,)?\\?)$")
+static var _temporal_directive := RegEx.create_from_string("请|帮我|替我|麻烦|劳驾|拜托|给我|吧|呗|改成|换成|说错|选错|现在|这次|这回|还是|今天就|明天|下次|不要|不必|不用|取消|撤回|撤销|别再|先停|等等|算了|要不|能不能|行不行|就行|就好|(?:^|[ ,])(?:please|instead|actually|now|this time|stop|cancel|wait|never mind|you can|can you|could you|would you|will you|for me|go ahead|after all|don't|choose|rather)(?:$|[ ,.?!])")
+
+func _temporal_report(shown: Dictionary, u: Dictionary, offered: String) -> bool:
+	if shown.route != "preview" and shown.route != "clarify":
+		return false
+	var s: String = u.line
+	var n: int = u.names.size()
+	var v: int = u.actions.size()
+	if (s.length() < 4 or s.length() > 112 or u.collision or n > 1 or v > 1
+			or ((n == 0 or v == 0) and offered == "")):
+		return false
+	if v == 0:
+		if (n != 0 or shown.route != "clarify"
+				or shown.reason not in ["no_target","unspecified","pending_choice"]
+				or (not s.contains("?") and not s.contains(Language.ADDRESS))):
+			return false
+		return _temporal_personal.search(s) != null and _temporal_directive.search(s) == null
+	return _temporal_narrative.search(s) != null and _temporal_directive.search(s) == null
+
+static var _amend_cue := RegEx.create_from_string("(?:我(?:刚才|刚刚)?|刚才)?(?:说[岔反错串]|讲[反错]|弄[错混反]|搞[错混反]|记[混反错])了|(?:my (?:mistake|bad)|i (?:misspoke|got (?:it|that) wrong|mixed (?:it|that) up))|(?:先)?(?:不用|别|不必|不要|甭)|(?:please )?(?:don't|do not) |(?:(?:scratch|forget|cancel|drop|ignore|never mind) (?:it|that|the (?:last|previous) (?:one|order|request|command)))|(?:did i (?:just )?say |i (?:just )?said )|(?:(?:刚才|刚刚|之前|上|前)(?:那|一)?(?:句|条|个)(?:指令|命令|请求)?(?:算了|不用了|收回|取消|作废|撤回)|(?:撤回|取消|收回)(?:刚才|刚刚|之前|上|前)(?:那|一)?(?:句|条|个)(?:指令|命令|请求)?)|(?:先不管|先放一边|i mean|i meant)")
+static var _amend_new := RegEx.create_from_string("^(?:(?:|哎呀?|哦|诶|欸|啊|sorry|hey|oops)[,!.] ?){0,2}(?:(?:(?:my (?:mistake|bad)|i (?:misspoke|got (?:it|that) wrong|mixed (?:it|that) up))[,;.!…—:]{1,4} ?|(?:(?:scratch|forget|cancel|drop|ignore|never mind) (?:it|that|the (?:last|previous) (?:one|order|request|command)))(?: and |[,;.!…—:]{1,4} ?))(?:please |just |instead,? )? (?:the |that |this )?(?: instead)?|(?:(?:(?:刚才|刚刚|之前|上|前)(?:那|一)?(?:句|条|个)(?:指令|命令|请求)?(?:算了|不用了|收回|取消|作废|撤回)|(?:撤回|取消|收回)(?:刚才|刚刚|之前|上|前)(?:那|一)?(?:句|条|个)(?:指令|命令|请求)?)|(?:我(?:刚才|刚刚)?|刚才)?(?:说[岔反错串]|讲[反错]|弄[错混反]|搞[错混反]|记[混反错])了)[,;.!…—:]{1,4} ?(?:直接|还是|改成|换成|改为|先|就|只要)?(?:请你?|麻烦你?|帮我|替我|给我)?(?:(?:把|给|将)?|)(?:一下|下|就好|就行|就可以)?(?:了|吧|呗)?)(?:,? (?:|thanks|please|for me)|,?(?:谢谢|拜托了|))?[.!]?$")
+static var _amend_replace := RegEx.create_from_string("^(?:(?:|哎呀?|哦|诶|欸|啊|sorry|hey|oops)[,!.] ?){0,2}(?:(?:(?:please |just |instead,? )? (?:the |that |this )?[,;.!…—:]{1,4} ?(?:no|wait|actually|sorry|i mean|on second thought)[,;.!…—:]{1,4} ?(?:please )?(?:don't|do not)  it|(?:please )?(?:don't|do not)  (?:the |that |this )?)(?:, )?[,;.!…—:]{1,4} ?(?:please |just |instead,? )? it(?: (up|down|on|off|away|out|over|back))?(?: instead)?|(?:(?:直接|还是|改成|换成|改为|先|就|只要)?(?:请你?|麻烦你?|帮我|替我|给我)?(?:(?:把|给|将)?|)(?:一下|下|就好|就行|就可以)?(?:了|吧|呗)?[,;.!…—:]{1,4} ?(?:不对|啊不|等等|等一下|不不|慢着|(?:我(?:刚才|刚刚)?|刚才)?(?:说[岔反错串]|讲[反错]|弄[错混反]|搞[错混反]|记[混反错])了)[,;.!…—:]{1,4} ?(?:先)?(?:不用|别|不必|不要|甭)|(?:请)?(?:(?:先)?(?:不用|别|不必|不要|甭)(?:(?:把|给|将)?|)|(?:先)?(?:不用|别|不必|不要|甭)))了?[,;.!…—:]{1,4} ?(?:直接|还是|改成|换成|改为|先|就|只要)?(?:请你?|麻烦你?|帮我|替我|给我)?(?:(?:给|把)?它)?(?:一下|下|就好|就行|就可以)?(?:了|吧|呗)?)(?:,? (?:|thanks|please|for me)|,?(?:谢谢|拜托了|))?[.!]?$")
+static var _amend_retarget := RegEx.create_from_string("^(?:(?:|哎呀?|哦|诶|欸|啊|sorry|hey|oops)[,!.] ?){0,2}(?:(?:forget|skip|never mind|not) (?:the |that |this )?[,;.!…—:]{1,4} ?i mean(?:t)? (?:the |that |this )?|(?:(?:先)?(?:别管|不要|不管)了?|不是|(?:先放一边|不用了))[,;.!…—:]{1,4} ?我(?:说的|指的|选的|要的|要选的)是(?:吧)?)(?:,? (?:|thanks|please|for me)|,?(?:谢谢|拜托了|))?[.!]?$")
+static var _amend_check := RegEx.create_from_string("^(?:(?:|哎呀?|哦|诶|欸|啊|sorry|hey|oops)[,!.] ?){0,2}(?:did i (?:just )?say ([a-z][a-z-]{1,17})|i (?:just )?said ([a-z][a-z-]{1,17}), didn't i)\\? (?:i mean(?:t)? (?:the |that |this )?[.!] (?:please |just |instead,? )? (?:it|that one|this one)|(?:please |just |instead,? )? (?:the |that |this )? instead)(?:,? (?:|thanks|please|for me)|,?(?:谢谢|拜托了|))?[.!]?$")
+static var _amend_stem := RegEx.create_from_string("^(?:(?:|哎呀?|哦|诶|欸|啊|sorry|hey|oops)[,!.] ?){0,2}(?:我(?:刚才|刚刚)?|刚才)?(?:说[岔反错串]|讲[反错]|弄[错混反]|搞[错混反]|记[混反错])了[,;.!…—:]{1,4} ?(?:直接|还是|改成|换成|改为|先|就|只要)?(?:请你?|麻烦你?|帮我|替我|给我)?(?![是的那这该选挑要就给把别勿甭不停禁免莫])([一-鿿])(?:一下|下|就好|就行|就可以)?(?:了|吧|呗)?(?:,? (?:|thanks|please|for me)|,?(?:谢谢|拜托了|))?[.!]?$")
+static var _amend_aspect := RegEx.create_from_string("^(?:好|起来|下来|上去|一下|一遍|完|掉|开|上|下|过来|过去)$")
+static var _amend_unknown := RegEx.create_from_string("^(?:(?:|哎呀?|哦|诶|欸|啊|sorry|hey|oops)[,!.] ?){0,2}(?:my (?:mistake|bad)|i (?:misspoke|got (?:it|that) wrong|mixed (?:it|that) up))[,;.!…—:]{1,4} ?(?:please |just |instead,? )?(?!just |only |choose |select |pick )[a-z-]{2,18} (?:the|this|that) (?:,? (?:|thanks|please|for me)|,?(?:谢谢|拜托了|))?[.!]?$")
+static var _amend_polite := RegEx.create_from_string("^(?:(?:|哎呀?|哦|诶|欸|啊|sorry|hey|oops)[,!.] ?){0,2}(?:(?:(?:scratch|forget|cancel|drop|ignore|never mind) (?:it|that|the (?:last|previous) (?:one|order|request|command)))[,;.!…—:]{1,4} ?(?:can|could|would|will) you (?:please )? (?:the |that |this )? instead\\?|(?:先)?(?:别|不要|不用)[,;.!…—:]{1,4} ?给我(?:一下|下)?(?:有没有|是否有)[㐀-鿿]{1,8}[.!]?)$")
+static var _amend_doubt := RegEx.create_from_string("^(?:(?:|哎呀?|哦|诶|欸|啊|sorry|hey|oops)[,!.] ?){0,2}(?:我(?:刚才|刚刚)?|刚才)?(?:说[岔反错串]|讲[反错]|弄[错混反]|搞[错混反]|记[混反错])了[,;.!…—:]{1,4} ?(?:[^.!?]{0,42}(?:吗|么|好不好|对不对|行不行|是不是|可以不)[.?]?|(?:也许|或许|可能|说不定|大概|我在想|我打算|我想过)[^.!?]{1,40}[.!]?)$|^(?:(?:|哎呀?|哦|诶|欸|啊|sorry|hey|oops)[,!.] ?){0,2}(?:my (?:mistake|bad)|i (?:misspoke|got (?:it|that) wrong|mixed (?:it|that) up))[,;.!…—:]{1,4} ?(?:maybe|perhaps|i might|i could|i should|i plan to) |^(?:(?:|哎呀?|哦|诶|欸|啊|sorry|hey|oops)[,!.] ?){0,2}(?:(?:my (?:mistake|bad)|i (?:misspoke|got (?:it|that) wrong|mixed (?:it|that) up))[,;.!…—:]{1,4} ?|did i (?:just )?say |i (?:just )?said |(?:(?:scratch|forget|cancel|drop|ignore|never mind) (?:it|that|the (?:last|previous) (?:one|order|request|command)))(?: and |[,;.!…—:]{1,4} ?)).{1,84}\\?$|^(?:(?:|哎呀?|哦|诶|欸|啊|sorry|hey|oops)[,!.] ?){0,2}(?:(?:please |just |instead,? )? (?:the |that |this )?[,;.!…—:]{1,4} ?(?:no|wait|actually|sorry|i mean|on second thought)[,;.!…—:]{1,4} ?(?:please )?(?:don't|do not)  it|(?:please )?(?:don't|do not)  (?:the |that |this )?)(?:, )?[,;.!…—:]{1,4} ?(?:please |just |instead,? )? (?:it.{0,30}\\?$|(?:her|him|us|them|you|me|those|these)(?:[ .,!?]|$))|^(?:(?:|哎呀?|哦|诶|欸|啊|sorry|hey|oops)[,!.] ?){0,2}(?:(?:直接|还是|改成|换成|改为|先|就|只要)?(?:请你?|麻烦你?|帮我|替我|给我)?(?:(?:把|给|将)?|)(?:一下|下|就好|就行|就可以)?(?:了|吧|呗)?[,;.!…—:]{1,4} ?(?:不对|啊不|等等|等一下|不不|慢着|(?:我(?:刚才|刚刚)?|刚才)?(?:说[岔反错串]|讲[反错]|弄[错混反]|搞[错混反]|记[混反错])了)[,;.!…—:]{1,4} ?(?:先)?(?:不用|别|不必|不要|甭)|(?:请)?(?:(?:先)?(?:不用|别|不必|不要|甭)(?:(?:把|给|将)?|)|(?:先)?(?:不用|别|不必|不要|甭)))了?[,;.!…—:]{1,4} ?(?:直接|还是|改成|换成|改为|先|就|只要)?(?:请你?|麻烦你?|帮我|替我|给我)?(?:[给把]?(?:[他她你我]们?|它们)|.{0,16}.{0,8}\\?$)|^(?!(?:sorry|hey|oops|please|actually|wait|ok|okay|no|now),)[a-z][a-z'-]{1,18}, (?:please )?(?:don't|do not)  (?:the |that |this )?[,;.!…—:]{1,4} ?|^(?:please )?(?:repeat|quote|recite|read)(?: after me)?[:,] (?:please )?(?:don't|do not|scratch|cancel) |^(?:阿|小|老)[一-鿿]{1,2},(?:先)?(?:不用|别|不必|不要|甭)(?:(?:把|给|将)?|)[,;.!…—:]{1,4} ?|(?:先)?(?:不用|别|不必|不要|甭)(?:|给|把)?(?:或|或者|还是|和)[,;.!…—:]{1,4} ?(?:给|把)?它|(?:please )?(?:don't|do not)  (?:the |that |this )? (?:or|and) (?:the |that |this )?[,;.!…—:]{1,4} ?(?:please |just |instead,? )? it")
+
+# A previous request can license an echo, never a competing action.
+func _amend_echo(stem: String, offered: String) -> bool:
+	var suffix := ""
+	var varied := false
+	for row: Array in _vocabulary:
+		if row[0] != Language.VERB or not row[1].begins_with(stem):
+			continue
+		var tail: String = row[1].substr(stem.length())
+		if _amend_aspect.search(tail) == null:
+			continue
+		if row[2] != offered:
+			return false
+		if suffix != "" and suffix != tail:
+			varied = true
+		suffix = tail
+	return varied
+
+
+func _amend_particle(alias: String, particle: String, op: String) -> bool:
+	var joined := alias+" "+particle
+	var split := alias+" it "+particle
+	var found := false
+	for row: Array in _vocabulary:
+		if row[0] != Language.VERB or (row[1] != joined and row[1] != split):
+			continue
+		if row[2] != op:
+			return false
+		if row[1] == joined:
+			found = true
+	return found
+
+
+static func _amend_contrast(word: String, term: String, id: String, frame: Dictionary) -> bool:
+	var cut := term.find(" ")
+	if cut <= 0:
+		return false
+	var other := word+term.substr(cut)
+	if other == term:
+		return false
+	for item: Dictionary in frame.items:
+		if item.id == id:
+			continue
+		if Language._normalize(item.label) == other:
+			return true
+		for alias: String in item.get("names",[]):
+			if Language._normalize(alias) == other:
+				return true
+	return false
+
+
+func _amend_turn(shown: Dictionary, u: Dictionary, text: String, frame: Dictionary, tick: int,
+		offered: String, subject: String, scene: Dictionary) -> Dictionary:
+	var s: String = u.line
+	var proposed: bool = shown.route == "preview"
+	if (shown.route not in ["preview","none","cancel"] or u.get("invalid_role",false)
+			or (text.length() > 80 and text.to_utf16_buffer().size() > 320)
+			or (s.length() > 56 and s.to_utf16_buffer().size() > 224)
+			or shown.reason in ["timeout","quoted_turn","continuation","invalid"]
+			or _head.has("ChatQuote",text) or _account_quotation.search(text) != null):
+		return {}
+	if proposed and _amend_doubt.search(s) != null and (u.collision or _amend_polite.search(s) == null):
+		return _hold("uncertain_revision")
+	var n: int = u.names.size()
+	var v: int = u.actions.size()
+	if n > 2 or v > 3 or u.collision:
+		return {}
+	var named: Dictionary = u.names[n-1]
+	var op := ""
+	var action := ""
+	if n == 1 and v == 1:
+		var check := _amend_check.search(s)
+		if check != null:
+			var word := check.get_string(1)+check.get_string(2)
+			if (offered == "" or not u.actions[0].ids.has(offered) or _tone_stop.search(word) != null
+					or not _amend_contrast(word,named.term,named.ids.keys()[0],frame)):
+				return {}
+		elif _amend_new.search(s) == null:
+			return {}
+		op = u.actions[0].ids.keys()[0]
+		action = u.actions[0].term
+	elif n == 1 and v >= 2:
+		var change := _amend_replace.search(s)
+		if change == null:
+			return {}
+		var replacement: Dictionary = u.actions[v-1]
+		op = replacement.ids.keys()[0]
+		if u.actions[0].ids.has(op) or (v == 3 and not u.actions[1].ids.has(u.actions[0].ids.keys()[0])):
+			return _hold("conflicting_revision") if proposed else {}
+		action = replacement.term
+		var particle := change.get_string(1)
+		if particle != "":
+			if not _amend_particle(action,particle,op):
+				return _hold("ambiguous_predicate") if proposed else {}
+			action += " "+particle
+	elif n == 2 and v == 0 and offered != "" and _amend_retarget.search(s) != null:
+		var old := _repair_target(u.names[0],frame)
+		if old == "" or named.ids.has(old):
+			return _hold("conflicting_revision") if proposed else {}
+		op = offered
+	elif n == 1 and v == 0:
+		if proposed and _amend_unknown.search(s) != null:
+			return _hold("unknown_revision")
+		var echo := _amend_stem.search(s)
+		if echo == null:
+			return {}
+		if (offered == "" or subject == "" or named.ids.has(subject)
+				or not _amend_echo(echo.get_string(1),offered)):
+			return _hold("ambiguous_predicate") if proposed or (offered != "" and subject != "" and shown.route != "cancel") else {}
+		op = offered
+	else:
+		return {}
+
+	var id := _repair_target(named,frame)
+	var allowed := false
+	for item: Dictionary in frame.items:
+		if item.id == id and item.verbs.has(op):
+			allowed = true
+			break
+	if (id == "" or not _registered_verb(op) or (offered != "" and not _registered_verb(offered))
+			or _missing_scene(text,frame,scene) or not allowed):
+		return _hold("unavailable_revision") if proposed else {}
+	if proposed:
+		return {} if shown.verb == op and shown.target == id else _hold("disputed_revision")
+
+	# Re-read one fully bound clause. A changed interpretation vetoes it.
+	var clause: String = named.term
+	if action != "":
+		clause = action+(" the " if action[0] >= "a" and action[0] <= "z" else "")+clause
+	if clause.to_utf16_buffer().size() >= text.to_utf16_buffer().size() or _tone_stop.search(clause) != null:
+		return {}
+	var fresh := ask(clause,frame,tick,op if action == "" else "")
+	if fresh.route == "preview" and fresh.verb == op and fresh.target == id:
+		return fresh
+	return _hold("unconfirmed_revision",shown.route)
+
+static var _response_possibility := RegEx.create_from_string("(?:(?:要是|如果|只要|假如)(?:现在|还|时间还)?来得及|来得及(?:的话|就|再|才))|(?:要是|如果|只要|假如)?(?:你|您)?(?:能|可以)?(?:拿得着|拿得到|够得着|够得到|碰得到|摸得着|看得见|找得到|到得了|赶得上|能到达|能靠近)(?:它|)?(?:的话|时|就|再|才|,)|(?:^|[ ,])(?:if|provided|provided that|as long as) (?:you |we )?(?:can |could |are able to )?(?:reach|find|see|carry|move|access|afford|touch|lift|locate)(?: |$)")
+static var _response_plural := RegEx.create_from_string("^(?:(?:(?:can|will|would|could) you |please )?(?:just )? (?:them|both|all of them|those|these|those two|these two)(?: (?:instead|for me|please))?[.?!]?|(?:帮我|给我|麻烦|你能|请你?|把)?(?:(?:一下)?它们|它们(?:都|一起)?(?:一下)?)(?:吧|吗|么)?[.?!]?)$")
+static var _response_mention := RegEx.create_from_string("^(?:(?:(?:我|他|她|那人|你|我刚刚|刚才我)?(?:只是|不过|就是|就|才)?(?:提|提到|说到|提及|聊起|谈起|提起|说起|聊到)(?:了|过|了一下|了下|过了)?(?:那边的|这里的|旁边的|那个|那件|那只|那本|这边的)?(?:而已|罢了)?|(?:i|we|he|she|they) (?:only |just )?(?:mentioned|talked about|referred to|brought up) (?:the |that |this )?(?: over there| over here)?)[.!]?)$")
+static var _response_wait := RegEx.create_from_string("[,!;.…] ?(?:(?:请|你|麻烦你?|先|再|请先|你先)?(?:等我|等一下我|等我一下|等一等我|等等我|等我过来|等我到了|等我回来|等我说|等我确认|等我的信号|等等看|稍等|稍等一下|等我喊开始|等下再说|先缓缓|先缓一缓)(?:吧|哦|啊|哈|再说)?|(?:please )?(?:wait for (?:me|my (?:word|signal|go-ahead))|hold (?:it )?until i (?:say so|confirm|return)|hang on a moment))(?:,? )?[.!]?$")
+static var _response_offer := RegEx.create_from_string("^(?:(?:(?:|hey|okay|please|好|嗯|麻烦|行)[,!.] ?)?(?:(?:(?:the|that|this) )? (?:over (?:there|here)|right (?:there|here)|there|here)(?:,? (?:please|thanks))?|(?:that|this|the)  (?:needs|could use) one, (?:please|thanks|thank you)|(?:就|给我|要|选)?(?:那边的|这边的|那头的|这头的|就是)(?:那个|这个)?(?:吧|好了|就好|就行)?|(?:也)?(?:需要|来)一(?:个|下|份|回|次),?谢谢)(?:,? (?:thanks|please||thank you)|,?(?:谢谢|麻烦了|))?[.!]?$)$")
+static var _response_courtesy := RegEx.create_from_string("^(?:(?:(?:|hey|okay|please|好|嗯|麻烦|行)[,!.] ?)?(?:(?:if you can|if you don't mind|when you can|when you have (?:a moment|a second)|if possible), (?:please )? (?:the |that |this )?|(?:please )? (?:the |that |this )?, (?:if you can|if you don't mind|when you can|when you have (?:a moment|a second)|if possible)|(?:方便的话|如果方便|有空的话|有空时|能腾出手的话),?(?:帮我|麻烦|请你?|替我|给我)?(?:先|赶快|赶紧|尽快)?(?:(?:把|给|将)?|)(?:一下|下|吧|好)?)(?:,? (?:thanks|please||thank you)|,?(?:谢谢|麻烦了|))?[.!]?$)$")
+static var _response_hurry := RegEx.create_from_string("^(?:(?:(?:|hey|okay|please|好|嗯|麻烦|行)[,!.] ?)?(?:(?:帮我|麻烦|请你?|替我|给我)?(?:先|赶快|赶紧|尽快)?(?:(?:把|给|将)?|)(?:一下|下|吧|好)?[,!.] ?(?:别|不要|甭|可别)(?:让|叫)(?:下一?(?:拨|批|位|组|队)(?:人|客人|顾客|同学|选手)?|其他人|别人|大家|大伙儿?|队友|客人|同伴|他们|她们|人家|后面的人)(?:在这儿?|再|等得|继续|一直|还在)?(?:等(?:着|太久|急了?|下去)?|干等(?:着)?|久等)(?:了|啦|啊|哦)?|(?:please )? (?:the |that |this )?[,!.] (?:don't|do not) (?:keep|leave) (?:the (?:others|guests|next (?:group|person))|them|everyone) waiting)(?:,? (?:thanks|please||thank you)|,?(?:谢谢|麻烦了|))?[.!]?$)$")
+static var _response_repeat := RegEx.create_from_string("^(?:(?:(?:|hey|okay|please|好|嗯|麻烦|行)[,!.] ?)?(?:(?:can|could|would|will) you (?:please )? (?:it|that one)(?: for me)?|(?:你|您)?(?:能|能不能|可以|可不可以)(?:帮我|替我|给我)?(?:一下|下)?它(?:一下|下)?(?:吗|么|不))\\?)$")
+static var _response_ask := RegEx.create_from_string("^(?:(?:(?:|hey|okay|please|好|嗯|麻烦|行)[,!.] ?)?(?:which (?:one|of (?:them|these|those))|(?:哪|是[指说]哪|你说哪)(?:一?个|一?件|一?只|一?把)(?:啊|呢|呀)?)\\?)$")
+static var _response_mistake := RegEx.create_from_string("^(?:(?:wrong (?:one|channel|item|object|side)|i got (?:that|it) wrong|my mistake), i mean(?:t)? (?:the |that |this )?(?:[.!] [a-z]{2,12} (?:the |that |this )? (?:up|down|off|on|back))?[.!]?)$")
+static var _response_aside := RegEx.create_from_string("^(?:(?:[㐀-鿿]{1,3}, ?)?(?:这|那|外面的?)?(?:风|沙子?|雨|阳光|光线|灯光|烟|灰尘)(?:大得|亮得|强得|吹得|呛得|刮得|刺得|晃得|下得)(?:我|人|大家|咱们)?(?:眼睛?|嗓子|嘴巴|头)?(?:都|快|根本)?(?:睁不开|看不清|说不出话|抬不起来|张不开|喘不过气)(?:了|啦)?[.!]?)$")
+
+func _response_context(shown: Dictionary, u: Dictionary, text: String, frame: Dictionary, tick: int,
+		offered: String, subject: String, scene: Dictionary) -> Dictionary:
+	var n: int = u.names.size()
+	var v: int = u.actions.size()
+	var s: String = u.line
+	if (n > 2 or v > 1 or u.get("invalid_role", false)
+			or (text.length() > 80 and text.to_utf16_buffer().size() > 320)
+			or (s.length() > 56 and s.to_utf16_buffer().size() > 224)
+			or _deictic_reserved.search(text) != null):
+		return {}
+	if shown.route == "preview":
+		if _response_wait.search(s) != null:
+			return _hold("awaiting_speaker","cancel")
+		if _response_possibility.search(s) != null:
+			return _hold("condition_unverified")
+		if n == 0 and v == 1 and _response_plural.search(s) != null:
+			return _hold("multiple_targets")
+		if n == 1 and v == 0 and _response_mention.search(s) != null:
+			return _hold("mentioned_only","none")
+		return {}
+	if shown.route == "cancel":
+		if (shown.reason == "clause_stop" and _tone_stop.search(text) == null and n == 0 and
+				(_response_aside.search(s) != null if v == 0 else
+				_temporal_narrative.search(s) != null and _temporal_directive.search(s) == null)):
+			return _hold("observation","none")
+		if (shown.reason == "retracted_instruction" and n == 2 and v == 0 and u.collision
+				and offered != "" and subject != "" and _tone_stop.search(text) == null
+				and u.names[0].ids == u.names[1].ids and _response_mistake.search(s) != null):
+			return _hold("which_object")
+		if (n != 1 or v != 1 or shown.reason not in ["withdrawal_evidence","withdrawn"]
+				or (_response_hurry.search(s) == null and _response_courtesy.search(s) == null)):
+			return {}
+	elif shown.reason not in ["question","conversation","clause_report","description","question_scope","outside_scope",
+			"scope_not_verified","statement","no_target","no_action","unspecified","reported_context"]:
+		return {}
+
+	if (u.collision or n > 1 or (offered != "" and not _registered_verb(offered))
+			or _head.has("ChatQuote",text) or _account_quotation.search(text) != null):
+		return {}
+	if v == 0:
+		if offered == "":
+			return {}
+		if n == 0 and _response_ask.search(s) != null:
+			return _hold("which_object")
+		if (n != 1 or subject != "" or _response_offer.search(s) == null
+				or _tone_stop.search(text) != null):
+			return {}
+		return _bind_edit_pair(offered,_repair_target(u.names[0],frame),"active_offer",text,frame,tick,scene)
+	var action: Dictionary = u.actions[0]
+	if (action.ids.size() != 1 or _spatialinflected.search(action.term) != null or
+			_tone_stop.search(action.term) != null):
+		return {}
+	var op: String = action.ids.keys()[0]
+	if not _registered_verb(op) or (offered != "" and offered != op):
+		return {}
+	if n == 0:
+		if subject == "" or offered != op or _response_repeat.search(s) == null:
+			return {}
+		return _bind_edit_pair(op,subject,"repeated_request",text,frame,tick,scene)
+	if _response_courtesy.search(s) == null and _response_hurry.search(s) == null:
+		return {}
+	if _tone_stop.search(u.names[0].term) != null:
+		return {}
+	return _bind_edit_pair(op,_repair_target(u.names[0],frame),"courteous_request",text,frame,tick,scene)
+
+
 func _reconcile(shown: Dictionary, u: Dictionary, text: String, frame: Dictionary, tick: int,
 		offered: String, subject: String, scene: Dictionary) -> Dictionary:
 	if (_glossary == null or (text.length() > 80 and text.to_utf16_buffer().size() > 320)
@@ -18712,6 +18984,8 @@ func _reconcile(shown: Dictionary, u: Dictionary, text: String, frame: Dictionar
 	var amended := _revision_update(shown,u,text,frame,tick,offered,subject,scene)
 	if not amended.is_empty():
 		return amended
+	if _temporal_report(shown,u,offered):
+		return _hold("speaker_report","none")
 	var account := _speech_account(shown,u,text,frame,tick,offered,subject,scene)
 	if not account.is_empty():
 		return account
@@ -19059,7 +19333,9 @@ func _ordered_turn(u: Dictionary, text: String, frame: Dictionary, tick: int,
 	return _bind_edit_pair(op,chosen,reason,text,frame,tick,scene)
 
 
-static var _deictic_hint := RegEx.create_from_string("从[左右]|由[左右]|[左右](?:边|侧)?最|没(?:有)?别的|(?:里|中),?(?:就|先)?(?:选|挑|要)|准星|瞄准镜|十字线|[你我它]最近|挨着|离刚才|(?:left|right)(?: to |-)|(?:left|right)(?:most | edge| end)|(?:extreme|very) (?:left|right)|sights?|reticle|crosshair|(?:nearest|closest|next) |(?:pick|choose|take|select|go with) (?:the )?(?:left|right|one on)")
+static var _deictic_shared := RegEx.create_from_string("(?:离|距|距离)(?:你和我|我和你|我们|你们|他们|她们|咱们|咱俩|我俩|两个人|双方|大家|彼此)[^,!?。]{0,6}[近远]|(?:nearest|farthest|closest|furthest|closer|farther|further) [a-z -]{0,28}(?:to|from) (?:both|us|you and|me and|them|the (?:two|pair) of|everyone)")
+static var _direct_extent := RegEx.create_from_string("^(?:(?:,?)?(?:(?:请你?|帮我|替我|麻烦你?)(?:把|给|将|对)?最[左右](?:边|侧|头|端)|(?:帮我|请你?|替我|麻烦你?)?(?:给|把|对)(?:离|距|距离)(?<joint>我们俩|我俩|咱俩|咱们俩|你和我|我和你|我们两个)(?:都)?最[远近])的?(?:[这那]一?|一)[个只件张条本位块座面袋枚颗盏把台辆支朵棵箱艘幅罐架卷扇片对套根瓶杯头匹份路尊排串组株双盆栋道批列格段束](?:一下|吧|下)?[.!]?)$")
+static var _deictic_hint := RegEx.create_from_string("最[左右]|俩|你和我|我和你|我们|你们|他们|她们|咱们|两个人|双方|大家|彼此|both|farthest|furthest|two of us|you and me|me and you|(?:to|on) (?:my|the) (?:left|right)|从[左右]|由[左右]|[左右](?:边|侧)?最|没(?:有)?别的|(?:里|中),?(?:就|先)?(?:选|挑|要)|准星|瞄准镜|十字线|[你我它]最近|挨着|离刚才|(?:left|right)(?: to |-)|(?:left|right)(?:most | edge| end)|(?:extreme|very) (?:left|right)|sights?|reticle|crosshair|(?:nearest|closest|next) |(?:pick|choose|take|select|go with) (?:the )?(?:left|right|one on)")
 static var _deictic_reserved := RegEx.create_from_string("[-]")
 static var _deictic_forms := [
 	RegEx.create_from_string("^(?:(?:(?:行|行吧|好|好的|好吧|嗯|来吧|对|对了),)?(?:,?)?(?:那就|就|先)?(?:选|挑|要|我要|我想要|选中|选择|换成|改成|把)?(?:请你?|麻烦你?|给我|帮我|替我)?(?:(?:一下|下)?)?(?:从|由)(?<side>[左右])(?:手边|侧|边|头|端)?[往到向至](?<end>[左右])(?:手边|侧|边|头|端)?(?:数(?:起|过来)?)?,?(?:那就|就|先)?(?:选|挑|要|我要|我想要|选中|选择|换成|改成|把)?(?:请你?|麻烦你?|给我|帮我|替我)?(?:(?:一下|下)?)?(?<rank>头一?|首|第[一二三四五六七八九十1-9])[个只件张条本位块座面袋枚颗盏把台辆支朵棵箱艘幅罐架卷扇片对套根瓶杯头匹份路尊排串组株双盆栋道批列格段束](?<kind>(?:|[㐀-鿿]{1,8}?))??(?:,?(?:,?)?(?:帮我|给我|替我|请你?|劳驾|麻烦你?)?(?:给它|把它|给这个|给那个)?(?:一下|下|好)?)?(?:吧|呗|就好|就行)?(?:,(?:|谢谢|多谢|谢啦))?[.!]?)$"),
@@ -19078,6 +19354,13 @@ static var _deictic_forms := [
 	RegEx.create_from_string("^(?:(?:(?:yes|yeah|sure|ok|okay), )?(?:,? )?(?:just )?(?:(?:can|could|would|will) you )?(?:please )?(?:(?:pick|take|choose|go with|go for|make it|i want|i'll take|select|) )?(?<relative>(?:the |that )?(?:one )?(?:closest|nearest|next) to (?:it|that one|the (?:last|previous) one))(?:, (?:, )?(?:please )? (?:it|that|that one))?(?:,? (?:please|thanks|thank you|for me))?(?:, )?[.!]?)$"),
 	RegEx.create_from_string("^(?:(?:(?:行|行吧|好|好的|好吧|嗯|来吧|对|对了),)?(?:,?)?(?:那就|就|先)?(?:选|挑|要|我要|我想要|选中|选择|换成|改成|把)?(?:请你?|麻烦你?|给我|帮我|替我)?(?:(?:一下|下)?)?(?:离|距离?|挨)(?<who>[你我])最近的?(?:[这那]一?|一)[个只件张条本位块座面袋枚颗盏把台辆支朵棵箱艘幅罐架卷扇片对套根瓶杯头匹份路尊排串组株双盆栋道批列格段束](?:,?(?:,?)?(?:帮我|给我|替我|请你?|劳驾|麻烦你?)?(?:给它|把它|给这个|给那个)?(?:一下|下|好)?)?(?:吧|呗|就好|就行)?(?:,(?:|谢谢|多谢|谢啦))?[.!]?)$"),
 	RegEx.create_from_string("^(?:(?:(?:yes|yeah|sure|ok|okay), )?(?:,? )?(?:just )?(?:(?:can|could|would|will) you )?(?:please )?(?:(?:pick|take|choose|go with|go for|make it|i want|i'll take|select|) )?(?:(?:the|that|this) )?(?:one )?(?:closest|nearest) (?:to )?(?<who>me|you)(?:, (?:, )?(?:please )? (?:it|that|that one))?(?:,? (?:please|thanks|thank you|for me))?(?:, )?[.!]?)$"),
+	RegEx.create_from_string("^(?:(?:(?:yes|yeah|sure|ok|okay), )?(?:,? )?(?:could|can|would|will) you (?:please )? (?:(?:the|that|this) )?(?<kind>one|) (?<extremum>farthest|furthest|nearest|closest)(?: away)? (?:from|to) (?<joint>both of us|us both|you and me|me and you|the two of us|us)\\?)$"),
+	RegEx.create_from_string("^(?:(?:(?:yes|yeah|sure|ok|okay), )?(?:,? )?(?:(?:i'm after|i'll go for|i'd like|let's have|can i get|i'm looking for) |(?:just )?(?:(?:can|could|would|will) you )?(?:please )?(?:(?:pick|take|choose|go with|go for|make it|i want|i'll take|select|) )?)(?:(?:the|that|this) )?(?<gaze>(?:one )?(?:right |squarely |dead )?(?:in|at) (?:the )?(?:cent(?:er|re)|middle) of (?:my|the) (?:sights?|crosshairs?|reticle)(?:,? (?:that|this) one)?)(?:, (?:, )?(?:please )? (?:it|that|that one))?(?:,? (?:please|thanks|thank you|for me))?(?:, )?[.!]?)$"),
+	RegEx.create_from_string("^(?:(?:(?:yes|yeah|sure|ok|okay), )?(?:,? )?(?:(?:i'm after|i'll go for|i'd like|let's have|can i get|i'm looking for) |(?:just )?(?:(?:can|could|would|will) you )?(?:please )?(?:(?:pick|take|choose|go with|go for|make it|i want|i'll take|select|) )?)(?:(?:the|that|this) )?(?<kind>one|) (?:furthest|farthest|furthermost|farthest over|all the way) (?:to|on) (?:my|the) (?<side>left|right)(?:, (?:, )?(?:please )? (?:it|that|that one))?(?:,? (?:please|thanks|thank you|for me))?(?:, )?[.!]?)$"),
+	RegEx.create_from_string("^(?:(?:(?:行|行吧|好|好的|好吧|嗯|来吧|对|对了),)?(?:,?)?(?:请你?|麻烦你?|帮我|替我|给我|我想要|我要|选|就选|就要|先)?(?:给|把|对|将)?(?:(?:一下)?)?最(?<side>[左右])(?:边|侧|头|端)(?:的)?(?:[这那]一?|一)[个只件张条本位块座面袋枚颗盏把台辆支朵棵箱艘幅罐架卷扇片对套根瓶杯头匹份路尊排串组株双盆栋道批列格段束](?<kind>)?(?:,?(?:,?)?(?:帮我|给我|替我|请你?|劳驾|麻烦你?)?(?:给它|把它|给这个|给那个)?(?:一下|下|好)?)?(?:吧|呗|就好|就行)?(?:,(?:|谢谢|多谢|谢啦))?[.!]?)$"),
+	RegEx.create_from_string("^(?:(?:(?:yes|yeah|sure|ok|okay), )?(?:,? )?(?:(?:i'm after|i'll go for|i'd like|let's have|can i get|i'm looking for) |(?:just )?(?:(?:can|could|would|will) you )?(?:please )?(?:(?:pick|take|choose|go with|go for|make it|i want|i'll take|select|) )?)(?:(?:the|that|this) )?(?<kind>one|) (?<extremum>farthest|furthest|nearest|closest)(?: away)? (?:from|to) (?<joint>both of us|us both|you and me|me and you|the two of us|us)(?:, (?:, )?(?:please )? (?:it|that|that one))?(?:,? (?:please|thanks|thank you|for me))?(?:, )?[.!]?)$"),
+	RegEx.create_from_string("^(?:(?:(?:yes|yeah|sure|ok|okay), )?(?:,? )?(?:(?:i'm after|i'll go for|i'd like|let's have|can i get|i'm looking for) |(?:just )?(?:(?:can|could|would|will) you )?(?:please )?(?:(?:pick|take|choose|go with|go for|make it|i want|i'll take|select|) )?)(?:(?:the|that|this) )?(?<extremum>farthest|furthest|nearest|closest) (?<kind>one|) (?:from|to) (?<joint>both of us|us both|you and me|me and you|the two of us|us)(?:, (?:, )?(?:please )? (?:it|that|that one))?(?:,? (?:please|thanks|thank you|for me))?(?:, )?[.!]?)$"),
+	RegEx.create_from_string("^(?:(?:(?:行|行吧|好|好的|好吧|嗯|来吧|对|对了),)?(?:,?)?(?:请你?|麻烦你?|帮我|替我|给我|我想要|我要|选|就选|就要|先)?(?:给|把|对|将)?(?:(?:一下)?)?(?:离|距|距离)(?<joint>我们俩|我俩|咱俩|咱们俩|你和我|我和你|我们两个)(?:都)?最(?<extremum>[远近])的?(?:[这那]一?|一)[个只件张条本位块座面袋枚颗盏把台辆支朵棵箱艘幅罐架卷扇片对套根瓶杯头匹份路尊排串组株双盆栋道批列格段束](?<kind>)?(?:,?(?:,?)?(?:帮我|给我|替我|请你?|劳驾|麻烦你?)?(?:给它|把它|给这个|给那个)?(?:一下|下|好)?)?(?:吧|呗|就好|就行)?(?:,(?:|谢谢|多谢|谢啦))?[.!]?)$"),
 ]
 static var _deictic_conflict := [
 	RegEx.create_from_string("^(?:(?:(?:行|行吧|好|好的|好吧|嗯|来吧|对|对了),)?(?:,?)?[这那]?(?<count>[二两三四五六2-6])[个只件张条本位块座面袋枚颗盏把台辆支朵棵箱艘幅罐架卷扇片对套根瓶杯头匹份路尊排串组株双盆栋道批列格段束]?(?<kind>(?:|[㐀-鿿]{1,8}?))(?:里头|里面|之中|当中|里|中),?(?:就|先)?(?:选|挑|选择|要|挑出|挑选)(?:那|在)?(?<extreme>最)?(?:靠)?(?<side>[左右])(?:边|侧|手边|头)的?(?:(?:[这那]一?|一)[个只件张条本位块座面袋枚颗盏把台辆支朵棵箱艘幅罐架卷扇片对套根瓶杯头匹份路尊排串组株双盆栋道批列格段束])?,(?:,)?(?:给|把)(?:一下|下)?(?:吧|呗|就好|就行)?(?:,(?:|谢谢|多谢|谢啦))?[.!]?)$"),
@@ -19108,6 +19391,8 @@ func _deictic_choice(shown: Dictionary, u: Dictionary, text: String, frame: Dict
 		if m != null:
 			break
 	if m == null:
+		if shown.route == "preview" and _deictic_shared.search(u.line) != null:
+			return _hold("missing_observers")
 		return {}
 	var edge := _deictic_part(m,"edge") != ""
 	if shown.route == "cancel" and not (shown.reason == "withdrawn" and edge):
@@ -19162,5 +19447,12 @@ func _deictic_choice(shown: Dictionary, u: Dictionary, text: String, frame: Dict
 			or (required != 0 and (peers.size() != required or (required > 2 and _deictic_part(m,"extreme") == "")))
 			or (edge and not literal and word != "" and not _class_witness(word,peers,frame))):
 		return _hold("which_object")
+	if _deictic_part(m,"joint") != "":
+		var offset := 1 if _deictic_part(m,"extremum") in ["furthest","farthest","远"] else 0
+		var a := _class_rank(peers,2+offset,1,frame)
+		var b := _class_rank(peers,4+offset,1,frame)
+		if a == "" or a != b:
+			return _hold("observer_disagreement")
+		return _class_bind(shown,u,text,frame,tick,subject,op,a,"explicit_axis",scene)
 	var id := _class_rank(peers,axis,rank,frame)
 	return _class_bind(shown,u,text,frame,tick,subject,op,id,REASONS[axis],scene)

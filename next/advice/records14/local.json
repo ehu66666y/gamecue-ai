@@ -1,0 +1,169 @@
+{
+  "cloud": false,
+  "format": "gamecue.advice.v1",
+  "hosts": {
+    "dotnet": [
+      {
+        "cancel": false,
+        "expected": -1,
+        "kind": "abstain",
+        "latency_ms": 145,
+        "suggested": -1
+      },
+      {
+        "cancel": false,
+        "expected": -1,
+        "kind": "abstain",
+        "latency_ms": 2,
+        "suggested": -1
+      },
+      {
+        "cancel": false,
+        "expected": -1,
+        "kind": "abstain",
+        "latency_ms": 1,
+        "suggested": -1
+      },
+      {
+        "cancel": false,
+        "expected": 0,
+        "kind": "preview",
+        "latency_ms": 475,
+        "suggested": 0
+      },
+      {
+        "cancel": false,
+        "expected": 1,
+        "kind": "clarify",
+        "latency_ms": 471,
+        "suggested": -1
+      },
+      {
+        "cancel": false,
+        "expected": -1,
+        "kind": "clarify",
+        "latency_ms": 474,
+        "suggested": -1
+      },
+      {
+        "cancel": true,
+        "expected": -1,
+        "kind": "cancelled",
+        "latency_ms": 0,
+        "suggested": -1
+      }
+    ],
+    "godot": [
+      {
+        "cancel": false,
+        "expected": -1,
+        "kind": "abstain",
+        "latency_ms": 146.301,
+        "suggested": -1
+      },
+      {
+        "cancel": false,
+        "expected": -1,
+        "kind": "abstain",
+        "latency_ms": 53.943,
+        "suggested": -1
+      },
+      {
+        "cancel": false,
+        "expected": -1,
+        "kind": "abstain",
+        "latency_ms": 53.852,
+        "suggested": -1
+      },
+      {
+        "cancel": false,
+        "expected": 0,
+        "kind": "preview",
+        "latency_ms": 550.908,
+        "suggested": 0
+      },
+      {
+        "cancel": false,
+        "expected": 1,
+        "kind": "preview",
+        "latency_ms": 543.97,
+        "suggested": 1
+      },
+      {
+        "cancel": false,
+        "expected": -1,
+        "kind": "clarify",
+        "latency_ms": 523.225,
+        "suggested": -1
+      },
+      {
+        "cancel": true,
+        "expected": -1,
+        "kind": "cancelled",
+        "latency_ms": 0.573,
+        "suggested": -1
+      }
+    ],
+    "unity": [
+      {
+        "cancel": false,
+        "expected": -1,
+        "kind": "abstain",
+        "latency_ms": 275,
+        "suggested": -1
+      },
+      {
+        "cancel": false,
+        "expected": -1,
+        "kind": "abstain",
+        "latency_ms": 4,
+        "suggested": -1
+      },
+      {
+        "cancel": false,
+        "expected": -1,
+        "kind": "abstain",
+        "latency_ms": 0,
+        "suggested": -1
+      },
+      {
+        "cancel": false,
+        "expected": 0,
+        "kind": "preview",
+        "latency_ms": 658,
+        "suggested": 0
+      },
+      {
+        "cancel": false,
+        "expected": 1,
+        "kind": "clarify",
+        "latency_ms": 639,
+        "suggested": -1
+      },
+      {
+        "cancel": false,
+        "expected": -1,
+        "kind": "clarify",
+        "latency_ms": 584,
+        "suggested": -1
+      },
+      {
+        "cancel": true,
+        "expected": -1,
+        "kind": "cancelled",
+        "latency_ms": 0,
+        "suggested": -1
+      }
+    ]
+  },
+  "localModel": true,
+  "playMode": false,
+  "sdk": "49ebb64d035de72cdf499f24acc9171f0864a77858f308a3605e5c280dcc9a8e",
+  "sources": {
+    "Checks.cs": "e5a9c1cd94b1876ec19dbba38db8cdb61c57ee711faeec1018d98a149257e6df",
+    "ReferenceAdvice.cs": "74f187b247861e0a77333f46856a41203f8b9dce4d6a441db57d840c6649efa5",
+    "check.py": "64b050c326b6267e645b6a2d3bfc92ecd79dfd4ee6d72164272fe36ace260e41",
+    "checks.gd": "0418e82d154f42bedc113953ec41260b6c783a0239113d9ff2e1d8fac1201d0d",
+    "reference_advice.gd": "5f0a78a47fb00d3d5c318279d001f9ca96d62d8a35b8cfeabd8cdf7f40c5cc4b"
+  }
+}

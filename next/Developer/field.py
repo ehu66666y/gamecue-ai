@@ -12,7 +12,7 @@ from tempfile import TemporaryDirectory
 import unicodedata
 
 HERE = Path(__file__).resolve().parent
-KIT = "3a347ddf55ebf8f95329a0f6ea4242d7fbc498a902e1090444ccbebf37131b3f"
+KIT = "94dc8653378f09e9623ff98bec45926d8913abf9dbba54734063009f1a2a41c0"
 HOSTS = ("dotnet", "godot", "unity")
 SEMANTIC = ("route", "verb", "target", "reason", "hasToken", "canConfirm")
 ROUTES = ("preview", "clarify", "cancel", "none")

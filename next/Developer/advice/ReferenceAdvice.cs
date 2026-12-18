@@ -83,7 +83,7 @@ namespace LSM.GameAI.Cooperation
 
         bool Advance(long tick)
         {
-            if (tick < 0 || tick < now) { Stop(); return false; }
+            if (tick < 0 || tick < now || tick < reader.CurrentTick) { Stop(); return false; }
             now = tick;
             return true;
         }
@@ -160,7 +160,8 @@ namespace LSM.GameAI.Cooperation
                 catch (Exception) { /* An unreadable observation cannot establish currency. */ }
             }
             if (!interrupted && question != null && port.Pending == question &&
-                reader.CurrentEpoch == epoch && bound != null && bound.Matches(current)) return true;
+                reader.CurrentEpoch == epoch && reader.CurrentTick <= tick &&
+                bound != null && bound.Matches(current)) return true;
             Stop();
             return false;
         }
@@ -235,16 +236,17 @@ namespace LSM.GameAI.Cooperation
             finally { busy = false; }
         }
 
-        /// <summary>Poll on the game thread, including when a reviewer was never started.
-        /// A review timeout alone leaves the current question available for manual choice.</summary>
+        /// <summary>Poll on the game thread while the question is visible, even after Finish.
+        /// True retires a review or an invalid question. Clear the menu only when Pending
+        /// has changed. A review timeout alone leaves the current manual choices intact.</summary>
         public bool Expire(long tick)
         {
-            if (!OnThread || busy || job == null) return false;
+            if (!OnThread || busy || question == null) return false;
             Enter();
             try
             {
                 if (!Live(tick)) return true;
-                if (!job.Expired) return false;
+                if (job == null || !job.Expired) return false;
                 Retire();
                 return true;
             }

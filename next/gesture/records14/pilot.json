@@ -1,0 +1,160 @@
+{
+  "cases": 265,
+  "cloud": false,
+  "format": "gamecue.gesture-probe.v1",
+  "framesRendered": false,
+  "kit": "49ebb64d035de72cdf499f24acc9171f0864a77858f308a3605e5c280dcc9a8e",
+  "live": {
+    "dotnet": {
+      "loadMs": 497,
+      "probes": [
+        {
+          "offered": "raise_finger",
+          "outcome": "none",
+          "peak1e4": 0,
+          "readyMs": 323
+        },
+        {
+          "offered": "raise_finger",
+          "outcome": "none",
+          "peak1e4": 0,
+          "readyMs": 200
+        },
+        {
+          "offered": "raise_finger",
+          "outcome": "none",
+          "peak1e4": 0,
+          "readyMs": 246
+        },
+        {
+          "offered": "touch_cuff",
+          "outcome": "none",
+          "peak1e4": 0,
+          "readyMs": 294
+        },
+        {
+          "offered": "raise_finger",
+          "outcome": "none",
+          "peak1e4": 0,
+          "readyMs": 353
+        },
+        {
+          "offered": "raise_finger",
+          "outcome": "none",
+          "peak1e4": 0,
+          "readyMs": 403
+        },
+        {
+          "offered": "raise_finger",
+          "outcome": "interrupted",
+          "peak1e4": 0,
+          "readyMs": 448
+        }
+      ]
+    },
+    "godot": {
+      "loadMs": 438,
+      "probes": [
+        {
+          "offered": "raise_finger",
+          "outcome": "none",
+          "peak1e4": 0,
+          "readyMs": 293
+        },
+        {
+          "offered": "raise_finger",
+          "outcome": "none",
+          "peak1e4": 0,
+          "readyMs": 210
+        },
+        {
+          "offered": "raise_finger",
+          "outcome": "none",
+          "peak1e4": 0,
+          "readyMs": 238
+        },
+        {
+          "offered": "touch_cuff",
+          "outcome": "none",
+          "peak1e4": 0,
+          "readyMs": 285
+        },
+        {
+          "offered": "raise_finger",
+          "outcome": "none",
+          "peak1e4": 0,
+          "readyMs": 334
+        },
+        {
+          "offered": "raise_finger",
+          "outcome": "none",
+          "peak1e4": 0,
+          "readyMs": 405
+        },
+        {
+          "offered": "raise_finger",
+          "outcome": "interrupted",
+          "peak1e4": 0,
+          "readyMs": 450
+        }
+      ]
+    },
+    "unity": {
+      "loadMs": 522,
+      "probes": [
+        {
+          "offered": "raise_finger",
+          "outcome": "none",
+          "peak1e4": 0,
+          "readyMs": 339
+        },
+        {
+          "offered": "raise_finger",
+          "outcome": "none",
+          "peak1e4": 0,
+          "readyMs": 218
+        },
+        {
+          "offered": "raise_finger",
+          "outcome": "none",
+          "peak1e4": 0,
+          "readyMs": 252
+        },
+        {
+          "offered": "touch_cuff",
+          "outcome": "none",
+          "peak1e4": 0,
+          "readyMs": 293
+        },
+        {
+          "offered": "raise_finger",
+          "outcome": "none",
+          "peak1e4": 0,
+          "readyMs": 339
+        },
+        {
+          "offered": "raise_finger",
+          "outcome": "none",
+          "peak1e4": 0,
+          "readyMs": 390
+        },
+        {
+          "offered": "raise_finger",
+          "outcome": "interrupted",
+          "peak1e4": 0,
+          "readyMs": 447
+        }
+      ]
+    }
+  },
+  "manifest": "1af40e8dd133bccdc8ac70c4604a5f67f63d109129d072499fa59939a0c8f8b7",
+  "output": "6d2af5bc45158d7554d20c1a2585301fc00601dc5f3d6b6e9c3f948adb752799",
+  "parity": [
+    "dotnet",
+    "godot",
+    "unity"
+  ],
+  "playMode": false,
+  "simulatedReceipt": true,
+  "worker": "5762f14f6b56dea77043cc6dc40983cd87a1bbf78a5993b0fec6aae5b9096ef2"
+}

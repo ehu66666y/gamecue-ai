@@ -13,6 +13,7 @@ TRIALS = (
     (11, "cb714f74292ae4236e77c81145ff8da1b6a79292c974c793710ebdcc722e87d9", 3136, 112),
     (12, "ac885a0fd0f3d4b5605f7d88aed147d5a3e8bd51ea789676e1a38fff0a4ac1b6", 3360, 116),
     (13, "c46ec642cd6aea5df578a46f65b8891949c305ef39cfb2e1385deaee38523edd", 3584, 116),
+    (14, "73b59864bf2aed1cf9584a7364b6cd00e5543d9a43a0d34c48275c2a895477c6", 3808, 116),
 )
 HOSTS = ("dotnet", "godot", "unity")
 NAMES = (".NET", "Godot", "Unity Mono")
@@ -99,6 +100,18 @@ def roles(data):
     return total
 
 
+RESULTS = {
+    13: dict(kit="3a347ddf55ebf8f95329a0f6ea4242d7fbc498a902e1090444ccbebf37131b3f",
+             density="a2fb722cc10d877a87f4db53691f5f83e904c5d801000e698a8c011c9fc2a2e7",
+             totals=dict(scored=27741, exact=27529, hold=22854, withdrawn=9102, positive=13960, matched=13773),
+             retained=17920, misses=500, panels=("3E", "3F"), prior=703, inputs=50595, scenes=615, sets=32),
+    14: dict(kit="94dc8653378f09e9623ff98bec45926d8913abf9dbba54734063009f1a2a41c0",
+             density="a2fb722cc10d877a87f4db53691f5f83e904c5d801000e698a8c011c9fc2a2e7",
+             totals=dict(scored=28893, exact=28679, hold=23338, withdrawn=9284, positive=14582, matched=14393),
+             retained=19040, misses=515, panels=("3G", "3H"), prior=703, inputs=52231, scenes=648, sets=34),
+}
+
+
 def guardrails(data, version, unique_targets, expected_checks):
     comparison = load(data, "contrast")
     required = {h + "/" + b for h in HOSTS for b in ("indexed", "raw")}
@@ -150,21 +163,22 @@ def guardrails(data, version, unique_targets, expected_checks):
                "adapter coverage changed")
     if version >= 13:
         components(data, receipt["kit"])
-        if version == 13:
-            density(load(data, "density"), "3a347ddf55ebf8f95329a0f6ea4242d7fbc498a902e1090444ccbebf37131b3f",
-                    "a2fb722cc10d877a87f4db53691f5f83e904c5d801000e698a8c011c9fc2a2e7")
-            past = comparison["jobs"]["port"]["results"]
-            def count(key):
-                return sum(row.get(key, 0) for row in past.values())
-            expect(count("scored") == 27741 and count("exact") == 27529 and
-                   count("hold") == 22854 and count("withdrawn") == count("withdrawals") == 9102 and
-                   count("positive") == 13960 and count("matched") == 13773 and
-                   not any(count(k) for k in ("unsolicited", "wrongPair", "violated")), "panel totals")
-            expect(sum(row["retained"] for row in replay) == 17920 and
-                   sum(row["missedRetained"] for row in replay) == 500, "wrong target retention count")
-            expect(sum(past[key]["exact"] for key in ("3E", "3F")) == 703, "old transfer replay")
-            expect(comparison["inputs"] == 50595 and comparison["scenes"] == 615 and
-                   len(comparison["jobs"]["omission"]["results"]) == 32, "incomplete comparison")
+        expected = RESULTS[version]
+        density(load(data, "density"), expected["kit"], expected["density"])
+        past = comparison["jobs"]["port"]["results"]
+
+        def count(key):
+            return sum(row.get(key, 0) for row in past.values())
+
+        for key, value in expected["totals"].items():
+            expect(count(key) == value, "wrong total for " + key)
+        expect(count("withdrawn") == count("withdrawals") and
+               not any(count(k) for k in ("unsolicited", "wrongPair", "violated")), "panel safety")
+        expect(sum(row["retained"] for row in replay) == expected["retained"] and
+               sum(row["missedRetained"] for row in replay) == expected["misses"], "target retention")
+        expect(sum(past[key]["exact"] for key in expected["panels"]) == expected["prior"], "prior panel replay")
+        expect(comparison["inputs"] == expected["inputs"] and comparison["scenes"] == expected["scenes"]
+               and len(comparison["jobs"]["omission"]["results"]) == expected["sets"], "incomplete comparison")
     return gone
 
 

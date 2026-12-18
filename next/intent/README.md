@@ -40,10 +40,23 @@ The [second set](referents.json) adds 48 scene descriptions and 861 turns. A new
 
 There are 292 exact expectations in this set, including 176 requested pairs, 34 cancellations and 82 non-requests. Of the other 569 turns, the passive run returned 225 clarifications, 297 non-requests and 47 cancellations. These last 47 could interrupt play. The annotations specify only that no action should be proposed. They do not determine whether those stops are appropriate. The [component check](../Developer/parts/README.md) reuses the same 94 cases and reverses the item lists. Do not add those replays to the sample size.
 
+## Is the player remembering or requesting?
+
+The [third set](revisions.json) has 25 catalogs. The host sees only the player's line, any prior request and the local observation. A full transcript or the author label would make these tests much easier.
+
+| Contrast | Inputs | Why it matters |
+| --- | ---: | --- |
+| Recalled events | 184 | Describing an earlier command must not issue it again. A quoted action and a fresh instruction can name the same object. |
+| Changes of mind | 238 | A player may abandon the entire plan, amend the target or switch the operation mid-sentence. The earlier preview must not survive. |
+| Two viewpoints | 198 | “Nearest to us both” needs agreement between two independent rankings. A missing observer or conflicting rankings cannot pick a winner. |
+| Polite phrasing | 312 | A negative phrase can be a social aside. An unverified condition cannot serve as evidence that an action is permitted. |
+
+There are 448 exact expectations, including 238 requested pairs, 70 withdrawals, 118 non-requests and 22 clarifications. The other 484 lines test only the absence of a proposal. The passive run returned 206 non-requests, 178 clarifications and 100 stops on these lines. A stop can interrupt play. The latter 100 are not counted as either correct or incorrect withdrawals.
+
 ## Why replay a sentence under 16 schedules?
 
 First observe the proposal alone. Then vary approval, denial, replacement, interruption, expiry, lost acknowledgements and other timing conditions in an isolated host. Expiry or a changed object generation before submission must invalidate the pending request. An empty scene has no generations to change and should return the original decision. The remaining schedules check the live decision before varying what happens after it.
 
-Blanket approval and a lost acknowledgement each produce 219 writes in the first set and 176 in the second. Every effect must touch the right target exactly once. The other schedules allow zero writes. A missing acknowledgement cannot justify doing the work twice. The host is disposable and never opens a player's save.
+Blanket approval and a lost acknowledgement each produce 219 writes in the first set, 176 in the second and 238 in the third. Every effect must touch the right target exactly once. The other schedules allow zero writes. A missing acknowledgement cannot justify doing the work twice. The host is disposable and never opens a player's save.
 
-The 25,472 reads per runtime (11,696 and 13,776) add schedule coverage without adding independent sentences. Developers have seen these prompts and labels. Use [first-pass results](../TESTING.md) to assess transfer, then check [your own scenes](../Developer/ROLES.md).
+The 40,384 reads per runtime (11,696, 13,776 and 14,912) add schedule coverage without adding independent sentences. Developers have seen these prompts and labels. Use [first-pass results](../TESTING.md) to assess transfer, then check [your own scenes](../Developer/ROLES.md).

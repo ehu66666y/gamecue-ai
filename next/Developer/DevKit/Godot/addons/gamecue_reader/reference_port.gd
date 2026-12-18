@@ -54,7 +54,7 @@ func _read() -> Dictionary:
 	if _stopped or not _observe.is_valid() or not _check.is_valid():
 		return {}
 	_sampled = Frame.capture(_observe.call(),_now)
-	if _stopped or _world == null or _world != _reader._live._ledger or _world._epoch != _epoch or \
+	if _stopped or _world == null or _world != _reader._live._ledger or _world._epoch != _epoch or _now < _world._now or \
 			_sampled.is_empty() or (not _bound.is_empty() and not Frame.matches(_bound,_sampled)):
 		return {}
 	return _sampled.frame

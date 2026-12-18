@@ -195,12 +195,33 @@ func _finish_input(handle: Draft, text: String, tick: int) -> Dictionary:
 		return Command.UNAVAILABLE
 	_draft = null
 	_reading = _observe_now()
-	if _stopped or _reading.is_empty() or _initial != _checked(_reading):
+	if _stopped or _reading.is_empty():
+		return Command.UNAVAILABLE
+	var live := _reader._live
+	# External callbacks and custom components retain the original mutable
+	# input. The built-in synchronous path can own a single immutable copy.
+	var owned: bool = not live._in_callback and _reading.get("items") is Array and _reading.items.size() > 6 and \
+			get_script().get_base_script() == null and is_same(_commands.get_script(), Command) and \
+			_commands._observe == _current_frame and _commands._reader == _reader and \
+			is_same(_reader.get_script(), Reader) and is_same(live.get_script(), Reader.Live) and \
+			live._ledger != null and is_same(live._ledger.get_script(), Reader.Live.Ledger) and \
+			(_book == null or is_same(_book.get_script(), Reader.Glossary)) and \
+			live._language != null and is_same(live._language.get_script(), Reader.Language) and \
+			_reader._head != null and is_same(_reader._head.get_script(), Reader.Head)
+	if owned:
+		live._dialogue_read = _reading
+		if live._dialogue_read.is_empty() or _initial != live._dialogue_read.view:
+			live._dialogue_read = Reader.Live.EMPTY
+			return Command.UNAVAILABLE
+		_reading = live._dialogue_read.frame
+	elif _initial != _checked(_reading):
 		return Command.UNAVAILABLE
 	var prior := _verb if _remaining > 0 and _topic == _initial else ""
 	var frame := _initial
 	_initial = {}
 	var next := _commands._reply(text,tick,prior,_subject if not prior.is_empty() else "")
+	if owned:
+		live._dialogue_read = Reader.Live.EMPTY
 	_subject = ""
 	if _stopped or _epoch != _world():
 		return Command.UNAVAILABLE

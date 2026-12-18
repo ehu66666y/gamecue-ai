@@ -21,6 +21,8 @@ PANEL = (
      44, dict(hold=332, preview=219, cancel=118, none=58, clarify=4)),
     ("referents", "e4ae52ed295a84fe58abab0b6d66b8b452a54311dca7aeb74d01cfd6a4a1d33d",
      48, dict(hold=569, preview=176, cancel=34, none=82)),
+    ("revisions", "e2b51dacc859eb987a7851b0d0f5f88742b56fe151a0258f1fca0942c80eb489",
+     25, dict(hold=484, preview=238, cancel=70, none=118, clarify=22)),
 )
 
 

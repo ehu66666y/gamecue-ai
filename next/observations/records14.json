@@ -1,0 +1,16 @@
+{
+  "assertions": 278,
+  "decisions": "b67c459fd550e1136815c91a615d154b840550a8a8fb90801dea02836368f320",
+  "kit": "94dc8653378f09e9623ff98bec45926d8913abf9dbba54734063009f1a2a41c0",
+  "maxWrites": 1,
+  "repeatSettlements": 0,
+  "routes": {
+    "cancel": 90,
+    "clarify": 214,
+    "none": 78,
+    "preview": 601,
+    "stale": 219
+  },
+  "schedules": 1202,
+  "simulatedWrites": 260
+}

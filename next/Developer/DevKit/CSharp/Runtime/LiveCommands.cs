@@ -22,6 +22,7 @@ namespace LSM.GameAI
 
         /// <summary>The latest result, or null after Invalidate. Capture the actual preview at press time.</summary>
         internal long CurrentEpoch => ledger.Epoch;
+        internal long CurrentTick => ledger.Now;
         public ScopedTurn Current { get; private set; }
 
         /// <summary>Freeze the verb vocabulary and set a deadline in simulation ticks, including execution.</summary>

@@ -8,6 +8,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
+RUNTIME = HERE.parent / "Developer/advice"
 sys.path.insert(0, str(HERE.parent / "Developer"))
 import trials
 
@@ -68,7 +69,7 @@ def run_host(host, engine, editor, reader, kit, args):
         target = Path(temp)
         if host == "godot":
             shutil.copytree(kit / "Godot", target, dirs_exist_ok=True)
-            shutil.copyfile(HERE / "reference_advice.gd", target / "addons/gamecue_reader/reference_advice.gd")
+            shutil.copyfile(RUNTIME / "reference_advice.gd", target / "addons/gamecue_reader/reference_advice.gd")
             shutil.copyfile(HERE / "checks.gd", target / "checks.gd")
             (target / "project.godot").write_text(
                 'config_version=5\n[application]\nconfig/name="GameCue Suggestions"\n', encoding="utf-8")
@@ -78,7 +79,7 @@ def run_host(host, engine, editor, reader, kit, args):
         else:
             shutil.copytree(kit / "CSharp/Runtime", target / "Runtime")
             shutil.copyfile(kit / "CSharp/Resources/GameCueLab.bytes", target / "speech.bin")
-            shutil.copyfile(HERE / "ReferenceAdvice.cs", target / "Runtime/ReferenceAdvice.cs")
+            shutil.copyfile(RUNTIME / "ReferenceAdvice.cs", target / "Runtime/ReferenceAdvice.cs")
             shutil.copyfile(HERE / "Checks.cs", target / "Checks.cs")
             if host == "unity":
                 command = reader.compile_mono(editor, target, "Checks.cs")
@@ -88,7 +89,7 @@ def run_host(host, engine, editor, reader, kit, args):
                 reader.engine_run(["dotnet", "restore", "Probe.csproj", "--configfile", "NuGet.Config"], target)
                 reader.engine_run(["dotnet", "build", "Probe.csproj", "--no-restore", "-c", "Release"], target)
                 command = ["dotnet", target / "bin/Release/net10.0/Probe.dll"]
-            marker = "REFERENCE_ADVICE_CS13_OK"
+            marker = "REFERENCE_ADVICE_CS_OK"
         if args.local:
             result = local_test(target, [*command, *(["--"] if host == "godot" else []), "--local"], args)
             print(host, "local probe completed")
@@ -114,10 +115,13 @@ def main():
         cmd.error("choose a new report path")
     hosts = ["dotnet"] + (["godot"] if args.engine else []) + (["unity"] if args.editor else [])
     with trials.verified(args.kit / "DevKit") as (reader, _, kit):
+        for runtime in ("ReferenceAdvice.cs", "reference_advice.gd"):
+            if (RUNTIME / runtime).read_bytes() != (args.kit / "advice" / runtime).read_bytes():
+                raise ValueError("SDK advice files differ from the test sources")
         checks = {name: run_host(name, args.engine, args.editor, reader, kit, args) for name in hosts}
         if args.out:
             names = ("ReferenceAdvice.cs", "Checks.cs", "reference_advice.gd", "checks.gd", "check.py")
-            files = {name: sha256((HERE / name).read_bytes()).hexdigest() for name in names}
+            files = {name: sha256(((RUNTIME if name in ("ReferenceAdvice.cs", "reference_advice.gd") else HERE) / name).read_bytes()).hexdigest() for name in names}
             result = dict(format="gamecue.advice.v1", sdk=trials.field.KIT, sources=files, hosts=checks,
                           localModel=args.local, cloud=False, playMode=False)
             with args.out.open("x", encoding="utf-8", newline="\n") as output:

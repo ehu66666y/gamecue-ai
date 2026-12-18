@@ -8,20 +8,22 @@ namespace LSM.GameAI.Cooperation
 {
     public sealed partial class SpeechReader
     {
-        static readonly char[] DeicticMarkers = { '左', '右', '近', '准', '瞄', '十', '挨' };
+        static readonly char[] DeicticMarkers = { '左', '右', '近', '准', '瞄', '十', '挨', '俩', '和', '最', '远' };
 
         // A non-spatial command should not initialize or search the grammar.
         static bool DeicticCandidate(string text) =>
             text.IndexOfAny(DeicticMarkers) >= 0 || text.IndexOf(' ') >= 0 &&
             (text.Contains("left") || text.Contains("right") || text.Contains("sight") ||
              text.Contains("reticle") || text.Contains("crosshair") || text.Contains("nearest") ||
-             text.Contains("closest") || text.Contains("next to"));
+             text.Contains("closest") || text.Contains("next to") || text.Contains("both") || text.Contains("farthest") || text.Contains("furthest") ||
+             text.Contains("you and me") || text.Contains("me and you") || text.Contains("two of us"));
 
         static class DeicticForms
         {
             static Regex Form(string pattern) => new Regex(pattern,
                 RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(20));
-            internal static readonly Regex Hint = Form("从[左右]|由[左右]|[左右](?:边|侧)?最|没(?:有)?别的|(?:里|中),?(?:就|先)?(?:选|挑|要)|准星|瞄准镜|十字线|[你我它]最近|挨着|离刚才|(?:left|right)(?: to |-)|(?:left|right)(?:most | edge| end)|(?:extreme|very) (?:left|right)|sights?|reticle|crosshair|(?:nearest|closest|next) |(?:pick|choose|take|select|go with) (?:the )?(?:left|right|one on)");
+            internal static readonly Regex Shared = Form("(?:离|距|距离)(?:你和我|我和你|我们|你们|他们|她们|咱们|咱俩|我俩|两个人|双方|大家|彼此)[^,!?。]{0,6}[近远]|(?:nearest|farthest|closest|furthest|closer|farther|further) [a-z -]{0,28}(?:to|from) (?:both|us|you and|me and|them|the (?:two|pair) of|everyone)");
+            internal static readonly Regex Hint = Form("最[左右]|俩|你和我|我和你|我们|你们|他们|她们|咱们|两个人|双方|大家|彼此|both|farthest|furthest|two of us|you and me|me and you|(?:to|on) (?:my|the) (?:left|right)|从[左右]|由[左右]|[左右](?:边|侧)?最|没(?:有)?别的|(?:里|中),?(?:就|先)?(?:选|挑|要)|准星|瞄准镜|十字线|[你我它]最近|挨着|离刚才|(?:left|right)(?: to |-)|(?:left|right)(?:most | edge| end)|(?:extreme|very) (?:left|right)|sights?|reticle|crosshair|(?:nearest|closest|next) |(?:pick|choose|take|select|go with) (?:the )?(?:left|right|one on)");
             internal static readonly Regex[] Forms = {
                 Form("^(?:(?:(?:行|行吧|好|好的|好吧|嗯|来吧|对|对了),)?(?:,?)?(?:那就|就|先)?(?:选|挑|要|我要|我想要|选中|选择|换成|改成|把)?(?:请你?|麻烦你?|给我|帮我|替我)?(?:(?:一下|下)?)?(?:从|由)(?<side>[左右])(?:手边|侧|边|头|端)?[往到向至](?<end>[左右])(?:手边|侧|边|头|端)?(?:数(?:起|过来)?)?,?(?:那就|就|先)?(?:选|挑|要|我要|我想要|选中|选择|换成|改成|把)?(?:请你?|麻烦你?|给我|帮我|替我)?(?:(?:一下|下)?)?(?<rank>头一?|首|第[一二三四五六七八九十1-9])[个只件张条本位块座面袋枚颗盏把台辆支朵棵箱艘幅罐架卷扇片对套根瓶杯头匹份路尊排串组株双盆栋道批列格段束](?<kind>(?:|[㐀-鿿]{1,8}?))??(?:,?(?:,?)?(?:帮我|给我|替我|请你?|劳驾|麻烦你?)?(?:给它|把它|给这个|给那个)?(?:一下|下|好)?)?(?:吧|呗|就好|就行)?(?:,(?:|谢谢|多谢|谢啦))?[.!]?)$"),
                 Form("^(?:(?:(?:yes|yeah|sure|ok|okay), )?(?:,? )?(?:just )?(?:(?:can|could|would|will) you )?(?:please )?(?:(?:pick|take|choose|go with|go for|make it|i want|i'll take|select|) )?(?:counting |going |reading )?(?:from )?(?:the )?(?<side>left|right)(?: to |-(?:to-)?)(?:the )?(?<end>left|right),? (?:just )?(?:(?:can|could|would|will) you )?(?:please )?(?:(?:pick|take|choose|go with|go for|make it|i want|i'll take|select|) )?(?:(?:the|that|this) )?(?<rank>first|second|third|fourth|fifth|sixth|[1-9](?:st|nd|rd|th))(?: (?<kind>(?:|[a-z][a-z-]{0,20}(?: [a-z][a-z-]{0,20}){0,2}?)))?(?:, (?:, )?(?:please )? (?:it|that|that one))?(?:,? (?:please|thanks|thank you|for me))?(?:, )?[.!]?)$"),
@@ -39,6 +41,13 @@ namespace LSM.GameAI.Cooperation
                 Form("^(?:(?:(?:yes|yeah|sure|ok|okay), )?(?:,? )?(?:just )?(?:(?:can|could|would|will) you )?(?:please )?(?:(?:pick|take|choose|go with|go for|make it|i want|i'll take|select|) )?(?<relative>(?:the |that )?(?:one )?(?:closest|nearest|next) to (?:it|that one|the (?:last|previous) one))(?:, (?:, )?(?:please )? (?:it|that|that one))?(?:,? (?:please|thanks|thank you|for me))?(?:, )?[.!]?)$"),
                 Form("^(?:(?:(?:行|行吧|好|好的|好吧|嗯|来吧|对|对了),)?(?:,?)?(?:那就|就|先)?(?:选|挑|要|我要|我想要|选中|选择|换成|改成|把)?(?:请你?|麻烦你?|给我|帮我|替我)?(?:(?:一下|下)?)?(?:离|距离?|挨)(?<who>[你我])最近的?(?:[这那]一?|一)[个只件张条本位块座面袋枚颗盏把台辆支朵棵箱艘幅罐架卷扇片对套根瓶杯头匹份路尊排串组株双盆栋道批列格段束](?:,?(?:,?)?(?:帮我|给我|替我|请你?|劳驾|麻烦你?)?(?:给它|把它|给这个|给那个)?(?:一下|下|好)?)?(?:吧|呗|就好|就行)?(?:,(?:|谢谢|多谢|谢啦))?[.!]?)$"),
                 Form("^(?:(?:(?:yes|yeah|sure|ok|okay), )?(?:,? )?(?:just )?(?:(?:can|could|would|will) you )?(?:please )?(?:(?:pick|take|choose|go with|go for|make it|i want|i'll take|select|) )?(?:(?:the|that|this) )?(?:one )?(?:closest|nearest) (?:to )?(?<who>me|you)(?:, (?:, )?(?:please )? (?:it|that|that one))?(?:,? (?:please|thanks|thank you|for me))?(?:, )?[.!]?)$"),
+                Form("^(?:(?:(?:yes|yeah|sure|ok|okay), )?(?:,? )?(?:could|can|would|will) you (?:please )? (?:(?:the|that|this) )?(?<kind>one|) (?<extremum>farthest|furthest|nearest|closest)(?: away)? (?:from|to) (?<joint>both of us|us both|you and me|me and you|the two of us|us)\\?)$"),
+                Form("^(?:(?:(?:yes|yeah|sure|ok|okay), )?(?:,? )?(?:(?:i'm after|i'll go for|i'd like|let's have|can i get|i'm looking for) |(?:just )?(?:(?:can|could|would|will) you )?(?:please )?(?:(?:pick|take|choose|go with|go for|make it|i want|i'll take|select|) )?)(?:(?:the|that|this) )?(?<gaze>(?:one )?(?:right |squarely |dead )?(?:in|at) (?:the )?(?:cent(?:er|re)|middle) of (?:my|the) (?:sights?|crosshairs?|reticle)(?:,? (?:that|this) one)?)(?:, (?:, )?(?:please )? (?:it|that|that one))?(?:,? (?:please|thanks|thank you|for me))?(?:, )?[.!]?)$"),
+                Form("^(?:(?:(?:yes|yeah|sure|ok|okay), )?(?:,? )?(?:(?:i'm after|i'll go for|i'd like|let's have|can i get|i'm looking for) |(?:just )?(?:(?:can|could|would|will) you )?(?:please )?(?:(?:pick|take|choose|go with|go for|make it|i want|i'll take|select|) )?)(?:(?:the|that|this) )?(?<kind>one|) (?:furthest|farthest|furthermost|farthest over|all the way) (?:to|on) (?:my|the) (?<side>left|right)(?:, (?:, )?(?:please )? (?:it|that|that one))?(?:,? (?:please|thanks|thank you|for me))?(?:, )?[.!]?)$"),
+                Form("^(?:(?:(?:行|行吧|好|好的|好吧|嗯|来吧|对|对了),)?(?:,?)?(?:请你?|麻烦你?|帮我|替我|给我|我想要|我要|选|就选|就要|先)?(?:给|把|对|将)?(?:(?:一下)?)?最(?<side>[左右])(?:边|侧|头|端)(?:的)?(?:[这那]一?|一)[个只件张条本位块座面袋枚颗盏把台辆支朵棵箱艘幅罐架卷扇片对套根瓶杯头匹份路尊排串组株双盆栋道批列格段束](?<kind>)?(?:,?(?:,?)?(?:帮我|给我|替我|请你?|劳驾|麻烦你?)?(?:给它|把它|给这个|给那个)?(?:一下|下|好)?)?(?:吧|呗|就好|就行)?(?:,(?:|谢谢|多谢|谢啦))?[.!]?)$"),
+                Form("^(?:(?:(?:yes|yeah|sure|ok|okay), )?(?:,? )?(?:(?:i'm after|i'll go for|i'd like|let's have|can i get|i'm looking for) |(?:just )?(?:(?:can|could|would|will) you )?(?:please )?(?:(?:pick|take|choose|go with|go for|make it|i want|i'll take|select|) )?)(?:(?:the|that|this) )?(?<kind>one|) (?<extremum>farthest|furthest|nearest|closest)(?: away)? (?:from|to) (?<joint>both of us|us both|you and me|me and you|the two of us|us)(?:, (?:, )?(?:please )? (?:it|that|that one))?(?:,? (?:please|thanks|thank you|for me))?(?:, )?[.!]?)$"),
+                Form("^(?:(?:(?:yes|yeah|sure|ok|okay), )?(?:,? )?(?:(?:i'm after|i'll go for|i'd like|let's have|can i get|i'm looking for) |(?:just )?(?:(?:can|could|would|will) you )?(?:please )?(?:(?:pick|take|choose|go with|go for|make it|i want|i'll take|select|) )?)(?:(?:the|that|this) )?(?<extremum>farthest|furthest|nearest|closest) (?<kind>one|) (?:from|to) (?<joint>both of us|us both|you and me|me and you|the two of us|us)(?:, (?:, )?(?:please )? (?:it|that|that one))?(?:,? (?:please|thanks|thank you|for me))?(?:, )?[.!]?)$"),
+                Form("^(?:(?:(?:行|行吧|好|好的|好吧|嗯|来吧|对|对了),)?(?:,?)?(?:请你?|麻烦你?|帮我|替我|给我|我想要|我要|选|就选|就要|先)?(?:给|把|对|将)?(?:(?:一下)?)?(?:离|距|距离)(?<joint>我们俩|我俩|咱俩|咱们俩|你和我|我和你|我们两个)(?:都)?最(?<extremum>[远近])的?(?:[这那]一?|一)[个只件张条本位块座面袋枚颗盏把台辆支朵棵箱艘幅罐架卷扇片对套根瓶杯头匹份路尊排串组株双盆栋道批列格段束](?<kind>)?(?:,?(?:,?)?(?:帮我|给我|替我|请你?|劳驾|麻烦你?)?(?:给它|把它|给这个|给那个)?(?:一下|下|好)?)?(?:吧|呗|就好|就行)?(?:,(?:|谢谢|多谢|谢啦))?[.!]?)$"),
             };
             internal static readonly Regex[] Conflict = {
                 Form("^(?:(?:(?:行|行吧|好|好的|好吧|嗯|来吧|对|对了),)?(?:,?)?[这那]?(?<count>[二两三四五六2-6])[个只件张条本位块座面袋枚颗盏把台辆支朵棵箱艘幅罐架卷扇片对套根瓶杯头匹份路尊排串组株双盆栋道批列格段束]?(?<kind>(?:|[㐀-鿿]{1,8}?))(?:里头|里面|之中|当中|里|中),?(?:就|先)?(?:选|挑|选择|要|挑出|挑选)(?:那|在)?(?<extreme>最)?(?:靠)?(?<side>[左右])(?:边|侧|手边|头)的?(?:(?:[这那]一?|一)[个只件张条本位块座面袋枚颗盏把台辆支朵棵箱艘幅罐架卷扇片对套根瓶杯头匹份路尊排串组株双盆栋道批列格段束])?,(?:,)?(?:给|把)(?:一下|下)?(?:吧|呗|就好|就行)?(?:,(?:|谢谢|多谢|谢啦))?[.!]?)$"),
@@ -62,7 +71,9 @@ namespace LSM.GameAI.Cooperation
                 m = expression.Match(u.Line);
                 if (m.Success) break;
             }
-            if (m == null || !m.Success) return null;
+            if (m == null || !m.Success)
+                return shown.Route == "preview" && DeicticForms.Shared.IsMatch(u.Line)
+                    ? Hold("missing_observers") : null;
             // Only a complete "nothing beyond it" extremum can contain a
             // negative tail. Never reinterpret a withdrawal in another form.
             if (shown.Route == "cancel" && !(shown.Reason == "withdrawn" && m.Groups["edge"].Success))
@@ -104,6 +115,15 @@ namespace LSM.GameAI.Cooperation
                 required != 0 && (peers.Count != required || required > 2 && !m.Groups["extreme"].Success) ||
                 m.Groups["edge"].Success && !literal && word != "" && !ClassWitness(word,peers,frame))
                 return Hold("which_object");
+            if (m.Groups["joint"].Success)
+            {
+                string kind = m.Groups["extremum"].Value;
+                int offset = (kind == "furthest" || kind == "farthest" || kind == "远") ? 1 : 0;
+                string a = ClassRank(peers,2+offset,1,frame);
+                string b = ClassRank(peers,4+offset,1,frame);
+                if (a == "" || a != b) return Hold("observer_disagreement");
+                return ClassBind(shown,u,text,frame,tick,subject,op,a,"explicit_axis");
+            }
             var id = ClassRank(peers,axis,rank,frame);
             return ClassBind(shown,u,text,frame,tick,subject,op,id,Reasons[axis]);
         }

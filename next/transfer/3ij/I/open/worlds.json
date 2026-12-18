@@ -1,0 +1,973 @@
+[
+  {
+    "id": "rofdvzluuy",
+    "actor": "wpanfdfuil",
+    "addresses": [
+      "Jo",
+      "阿乔"
+    ],
+    "verbs": {
+      "dqhxxekfxb": [
+        "mend",
+        "repair",
+        "fix",
+        "patch",
+        "patch up",
+        "stitch up",
+        "fix up",
+        "sew up",
+        "修",
+        "修好",
+        "修一修",
+        "修理",
+        "修补",
+        "修复",
+        "补",
+        "补好",
+        "补一补",
+        "缝补",
+        "缝好",
+        "补上"
+      ],
+      "wizxhvaqpx": [
+        "pack",
+        "pack up",
+        "pack away",
+        "box up",
+        "stow",
+        "put away",
+        "put in the trunk",
+        "收",
+        "收好",
+        "收起来",
+        "收箱里",
+        "收进箱子",
+        "装箱",
+        "装好箱",
+        "装进箱子",
+        "装进箱",
+        "收进箱",
+        "打包"
+      ],
+      "dwvtwfjsco": [
+        "hang",
+        "hang up",
+        "put up",
+        "string up",
+        "suspend",
+        "hoist",
+        "rig",
+        "挂",
+        "挂起",
+        "挂起来",
+        "挂好",
+        "挂上",
+        "挂上去",
+        "吊",
+        "吊起",
+        "吊起来",
+        "悬挂"
+      ],
+      "mksnsllnbu": [
+        "paint",
+        "repaint",
+        "recolour",
+        "recolor",
+        "touch up the paint",
+        "give a fresh coat",
+        "上色",
+        "上个色",
+        "涂色",
+        "补色",
+        "补个色",
+        "着色",
+        "涂漆",
+        "刷漆",
+        "重涂",
+        "重新上色",
+        "补漆",
+        "补点漆",
+        "刷",
+        "刷漆上色"
+      ]
+    },
+    "items": [
+      {
+        "id": "awcjusbaoc",
+        "label": "Crane puppet / 白鹤木偶",
+        "names": [
+          "crane puppet",
+          "white crane puppet",
+          "crane marionette",
+          "white crane",
+          "crane",
+          "puppet",
+          "marionette",
+          "白鹤木偶",
+          "仙鹤木偶",
+          "白鹤",
+          "仙鹤",
+          "鹤偶",
+          "鹤",
+          "木偶"
+        ],
+        "generation": 6,
+        "verbs": [
+          "dqhxxekfxb",
+          "wizxhvaqpx",
+          "dwvtwfjsco",
+          "mksnsllnbu"
+        ],
+        "distance": 0.8944,
+        "player_distance": 3.3838,
+        "horizontal": 1.9,
+        "alignment": 0.827476
+      },
+      {
+        "id": "kaibamemyc",
+        "label": "Brass bell / 铜铃",
+        "names": [
+          "brass bell",
+          "stage bell",
+          "bell",
+          "铜铃",
+          "小铜铃",
+          "铜铃铛",
+          "铃铛",
+          "铃"
+        ],
+        "generation": 3,
+        "verbs": [
+          "wizxhvaqpx",
+          "dwvtwfjsco"
+        ],
+        "distance": 3.1579,
+        "player_distance": 0.9605,
+        "horizontal": -0.6,
+        "alignment": 0.780869
+      },
+      {
+        "id": "xgxtxgsirb",
+        "label": "Pine screen / 松林屏风",
+        "names": [
+          "pine screen",
+          "pine forest screen",
+          "folding screen",
+          "screen",
+          "松林屏风",
+          "松树屏风",
+          "松林",
+          "屏风",
+          "折屏"
+        ],
+        "generation": 11,
+        "verbs": [
+          "dqhxxekfxb",
+          "wizxhvaqpx",
+          "mksnsllnbu"
+        ],
+        "distance": 5.36,
+        "player_distance": 8.363,
+        "horizontal": 5.5,
+        "alignment": 0.753317
+      },
+      {
+        "id": "qgecrncxpi",
+        "label": "Paper moon / 纸月亮",
+        "names": [
+          "paper moon",
+          "moon prop",
+          "moon",
+          "纸月亮",
+          "纸月",
+          "纸做的月亮",
+          "月亮",
+          "月亮道具"
+        ],
+        "generation": 2,
+        "verbs": [
+          "dqhxxekfxb",
+          "dwvtwfjsco",
+          "wizxhvaqpx",
+          "mksnsllnbu"
+        ],
+        "distance": 3.5302,
+        "player_distance": 4.8023,
+        "horizontal": 0.15,
+        "alignment": 0.999512
+      },
+      {
+        "id": "pzhozptgov",
+        "label": "Fox puppet / 狐狸木偶",
+        "names": [
+          "fox puppet",
+          "red fox puppet",
+          "fox marionette",
+          "red fox",
+          "fox",
+          "puppet",
+          "marionette",
+          "狐狸木偶",
+          "红狐木偶",
+          "狐狸",
+          "小狐狸",
+          "红狐",
+          "狐偶",
+          "木偶"
+        ],
+        "generation": 4,
+        "verbs": [
+          "dqhxxekfxb",
+          "wizxhvaqpx",
+          "dwvtwfjsco",
+          "mksnsllnbu"
+        ],
+        "distance": 4.5011,
+        "player_distance": 3.0414,
+        "horizontal": -2.2,
+        "alignment": 0.690476
+      },
+      {
+        "id": "ivcywbvqyf",
+        "label": "Wave backdrop / 海浪幕布",
+        "names": [
+          "wave backdrop",
+          "waves backdrop",
+          "ocean backdrop",
+          "sea backdrop",
+          "backdrop",
+          "waves",
+          "海浪幕布",
+          "海浪背景幕",
+          "海浪布景",
+          "海浪",
+          "浪花",
+          "幕布",
+          "背景幕"
+        ],
+        "generation": 6,
+        "verbs": [
+          "dwvtwfjsco",
+          "dqhxxekfxb",
+          "wizxhvaqpx",
+          "mksnsllnbu"
+        ],
+        "distance": 8.3744,
+        "player_distance": 6.9642,
+        "horizontal": -5.9,
+        "alignment": 0.531289
+      }
+    ]
+  },
+  {
+    "id": "afvdncaifg",
+    "actor": "wuttjkfbzu",
+    "addresses": [
+      "Tess",
+      "苔丝"
+    ],
+    "verbs": {
+      "gjrjjxcfrx": [
+        "taste",
+        "sample",
+        "try",
+        "have a taste",
+        "try a bit",
+        "taste-test",
+        "taste test",
+        "尝",
+        "尝尝",
+        "尝一下",
+        "尝一尝",
+        "试吃",
+        "尝一口",
+        "试喝",
+        "尝味",
+        "试味"
+      ],
+      "copmxzvtga": [
+        "serve",
+        "serve up",
+        "bring out",
+        "send out",
+        "take out to the table",
+        "carry out",
+        "上桌",
+        "上",
+        "端上桌",
+        "端出去",
+        "端上去",
+        "送上桌",
+        "送出去",
+        "上菜",
+        "送上去"
+      ],
+      "ldurepiftr": [
+        "warm",
+        "warm up",
+        "heat",
+        "heat up",
+        "reheat",
+        "热",
+        "加热",
+        "热一热",
+        "热一下",
+        "温",
+        "温一温",
+        "回锅",
+        "重新加热"
+      ],
+      "wlnenjkfur": [
+        "slice",
+        "cut",
+        "cut up",
+        "slice up",
+        "portion",
+        "portion out",
+        "divide up",
+        "切",
+        "切开",
+        "切片",
+        "切块",
+        "切好",
+        "分切",
+        "切一切",
+        "分块",
+        "切成小块"
+      ]
+    },
+    "items": [
+      {
+        "id": "pfpgbpuhux",
+        "label": "Mushroom pie / 蘑菇派",
+        "names": [
+          "mushroom pie",
+          "wild mushroom pie",
+          "mushroom tart",
+          "mushroom",
+          "pie",
+          "蘑菇派",
+          "蘑菇馅饼",
+          "菌菇派",
+          "蘑菇馅的",
+          "蘑菇",
+          "派",
+          "馅饼"
+        ],
+        "generation": 8,
+        "verbs": [
+          "gjrjjxcfrx",
+          "copmxzvtga",
+          "ldurepiftr",
+          "wlnenjkfur"
+        ],
+        "distance": 4.982,
+        "player_distance": 3.8833,
+        "horizontal": 3.2,
+        "alignment": 0.566529
+      },
+      {
+        "id": "vzpluicawp",
+        "label": "Comet cake / 彗星蛋糕",
+        "names": [
+          "comet cake",
+          "shooting star cake",
+          "comet",
+          "cake",
+          "彗星蛋糕",
+          "流星蛋糕",
+          "彗星",
+          "蛋糕"
+        ],
+        "generation": 3,
+        "verbs": [
+          "gjrjjxcfrx",
+          "copmxzvtga",
+          "wlnenjkfur"
+        ],
+        "distance": 2.7336,
+        "player_distance": 3.4004,
+        "horizontal": 0.05,
+        "alignment": 0.999892
+      },
+      {
+        "id": "cdpmgypnlz",
+        "label": "Pear soup / 雪梨汤",
+        "names": [
+          "pear soup",
+          "sweet pear soup",
+          "pear broth",
+          "soup",
+          "雪梨汤",
+          "冰糖雪梨汤",
+          "梨汤",
+          "甜汤",
+          "汤"
+        ],
+        "generation": 5,
+        "verbs": [
+          "gjrjjxcfrx",
+          "copmxzvtga",
+          "ldurepiftr"
+        ],
+        "distance": 2.2547,
+        "player_distance": 0.736,
+        "horizontal": 0.44,
+        "alignment": 0.801627
+      },
+      {
+        "id": "fzxavqyvyk",
+        "label": "Eel pie / 鳗鱼派",
+        "names": [
+          "eel pie",
+          "savoury eel pie",
+          "eel tart",
+          "eel",
+          "pie",
+          "鳗鱼派",
+          "鳗鱼馅饼",
+          "鳗鱼馅的",
+          "鳗鱼",
+          "派",
+          "馅饼"
+        ],
+        "generation": 7,
+        "verbs": [
+          "gjrjjxcfrx",
+          "ldurepiftr",
+          "copmxzvtga",
+          "wlnenjkfur"
+        ],
+        "distance": 0.3354,
+        "player_distance": 2.4703,
+        "horizontal": -2.0,
+        "alignment": 0.586968
+      },
+      {
+        "id": "uuijucivsc",
+        "label": "Spiced cider / 香料苹果酒",
+        "names": [
+          "spiced cider",
+          "spiced apple cider",
+          "apple cider",
+          "cider",
+          "香料苹果酒",
+          "苹果酒",
+          "果酒",
+          "香料酒"
+        ],
+        "generation": 12,
+        "verbs": [
+          "gjrjjxcfrx",
+          "copmxzvtga",
+          "ldurepiftr"
+        ],
+        "distance": 1.1207,
+        "player_distance": 2.4601,
+        "horizontal": -1.06,
+        "alignment": 0.902409
+      },
+      {
+        "id": "jgyzwxqeig",
+        "label": "Lemon cake / 柠檬蛋糕",
+        "names": [
+          "lemon cake",
+          "lemon sponge",
+          "lemon sponge cake",
+          "lemon",
+          "cake",
+          "柠檬蛋糕",
+          "柠檬海绵蛋糕",
+          "柠檬味的",
+          "柠檬",
+          "蛋糕"
+        ],
+        "generation": 9,
+        "verbs": [
+          "wlnenjkfur",
+          "gjrjjxcfrx",
+          "copmxzvtga"
+        ],
+        "distance": 2.9364,
+        "player_distance": 5.0589,
+        "horizontal": -3.7,
+        "alignment": 0.681966
+      }
+    ]
+  },
+  {
+    "id": "twcdltcldm",
+    "actor": "zfuebbklfy",
+    "addresses": [
+      "Reed",
+      "里德"
+    ],
+    "verbs": {
+      "lahydjljwc": [
+        "photograph",
+        "take a photo",
+        "take a picture",
+        "get a photo",
+        "take a shot",
+        "get a shot",
+        "snap",
+        "snap a picture",
+        "get a picture",
+        "shoot",
+        "拍",
+        "拍照",
+        "拍照片",
+        "拍张照",
+        "拍个照",
+        "拍一张",
+        "拍下来",
+        "照相",
+        "照张相",
+        "留影",
+        "拍摄"
+      ],
+      "epkjqqnrlf": [
+        "scan",
+        "run a scan",
+        "do a scan",
+        "run the scanner",
+        "run your scanner",
+        "sweep",
+        "扫描",
+        "扫",
+        "扫一下",
+        "扫一遍",
+        "扫一扫",
+        "扫描一下",
+        "做扫描"
+      ],
+      "yrunzrjzmm": [
+        "tag",
+        "mark",
+        "attach a tag",
+        "fit a tag",
+        "put a tag on",
+        "mark for tracking",
+        "标记",
+        "做标记",
+        "做个标记",
+        "打标",
+        "打个标",
+        "打标签",
+        "贴标签",
+        "打上标签",
+        "上标签",
+        "挂标签"
+      ],
+      "pcjksrdypp": [
+        "feed",
+        "give food",
+        "offer food",
+        "give a meal",
+        "喂",
+        "喂食",
+        "喂一下",
+        "投喂",
+        "给吃的",
+        "投食",
+        "投点食",
+        "喂点吃的",
+        "喂一喂",
+        "喂点东西"
+      ]
+    },
+    "items": [
+      {
+        "id": "govxqfawwd",
+        "label": "Glass squid / 玻璃鱿鱼",
+        "names": [
+          "glass squid",
+          "crystal squid",
+          "squid",
+          "玻璃鱿鱼",
+          "透明鱿鱼",
+          "水晶鱿鱼",
+          "鱿鱼",
+          "小鱿鱼"
+        ],
+        "generation": 4,
+        "verbs": [
+          "lahydjljwc",
+          "epkjqqnrlf",
+          "yrunzrjzmm",
+          "pcjksrdypp"
+        ],
+        "distance": 6.5788,
+        "player_distance": 1.9209,
+        "horizontal": 1.5,
+        "alignment": 0.624695
+      },
+      {
+        "id": "gbpzfqtrlv",
+        "label": "Pocket whale / 口袋鲸",
+        "names": [
+          "pocket whale",
+          "miniature whale",
+          "little whale",
+          "whale",
+          "口袋鲸",
+          "迷你鲸",
+          "小鲸鱼",
+          "小鲸",
+          "鲸鱼",
+          "鲸"
+        ],
+        "generation": 1,
+        "verbs": [
+          "lahydjljwc",
+          "yrunzrjzmm",
+          "pcjksrdypp",
+          "epkjqqnrlf"
+        ],
+        "distance": 17.6819,
+        "player_distance": 14.5774,
+        "horizontal": 12.5,
+        "alignment": 0.514496
+      },
+      {
+        "id": "qawrhxgjoa",
+        "label": "Sail kelp / 帆叶藻",
+        "names": [
+          "sail kelp",
+          "sailweed",
+          "kelp",
+          "seaweed",
+          "帆叶藻",
+          "风帆藻",
+          "海藻",
+          "海带"
+        ],
+        "generation": 11,
+        "verbs": [
+          "lahydjljwc",
+          "epkjqqnrlf"
+        ],
+        "distance": 7.1512,
+        "player_distance": 12.8363,
+        "horizontal": -11.4,
+        "alignment": 0.459635
+      },
+      {
+        "id": "haolmtvgwk",
+        "label": "Lantern ray / 灯笼鳐",
+        "names": [
+          "lantern ray",
+          "lantern stingray",
+          "glowing ray",
+          "ray",
+          "stingray",
+          "灯笼鳐",
+          "灯笼鳐鱼",
+          "发光鳐",
+          "鳐鱼",
+          "鳐"
+        ],
+        "generation": 3,
+        "verbs": [
+          "lahydjljwc",
+          "epkjqqnrlf",
+          "yrunzrjzmm",
+          "pcjksrdypp"
+        ],
+        "distance": 1.1885,
+        "player_distance": 6.3295,
+        "horizontal": -4.4,
+        "alignment": 0.718857
+      },
+      {
+        "id": "mnkrzhafxk",
+        "label": "Pipe coral / 管风琴珊瑚",
+        "names": [
+          "pipe coral",
+          "organ pipe coral",
+          "organ coral",
+          "coral",
+          "管风琴珊瑚",
+          "琴管珊瑚",
+          "管珊瑚",
+          "珊瑚"
+        ],
+        "generation": 2,
+        "verbs": [
+          "lahydjljwc",
+          "epkjqqnrlf",
+          "pcjksrdypp"
+        ],
+        "distance": 15.4826,
+        "player_distance": 18.1007,
+        "horizontal": 0.16,
+        "alignment": 0.999961
+      },
+      {
+        "id": "zycejkrmhg",
+        "label": "Ribbon ray / 丝带鳐",
+        "names": [
+          "ribbon ray",
+          "ribbon stingray",
+          "streamer ray",
+          "ray",
+          "stingray",
+          "丝带鳐",
+          "丝带鳐鱼",
+          "飘带鳐",
+          "鳐鱼",
+          "鳐"
+        ],
+        "generation": 8,
+        "verbs": [
+          "lahydjljwc",
+          "yrunzrjzmm",
+          "pcjksrdypp",
+          "epkjqqnrlf"
+        ],
+        "distance": 10.5603,
+        "player_distance": 9.2114,
+        "horizontal": 4.9,
+        "alignment": 0.846776
+      }
+    ]
+  },
+  {
+    "id": "fcaqabaiok",
+    "actor": "gqfmfxitrx",
+    "addresses": [
+      "Dax",
+      "达克斯"
+    ],
+    "verbs": {
+      "pekexshlln": [
+        "start",
+        "start up",
+        "switch on",
+        "power on",
+        "power up",
+        "fire up",
+        "turn on",
+        "get running",
+        "crank up",
+        "get started",
+        "启动",
+        "开机",
+        "打开",
+        "开启",
+        "开",
+        "开动",
+        "开起来",
+        "发动",
+        "起动",
+        "点火"
+      ],
+      "wdbvkliahx": [
+        "inspect",
+        "check",
+        "check on",
+        "check over",
+        "look over",
+        "examine",
+        "take a look at",
+        "have a look at",
+        "检查",
+        "查",
+        "查查",
+        "检查一下",
+        "查看",
+        "看看",
+        "检查检查",
+        "检视",
+        "排查",
+        "看一眼"
+      ],
+      "hxfavpntnt": [
+        "stop",
+        "shut down",
+        "shut off",
+        "power down",
+        "switch off",
+        "halt",
+        "turn off",
+        "cut power to",
+        "停机",
+        "停",
+        "停下",
+        "停掉",
+        "关",
+        "关停",
+        "关掉",
+        "关闭",
+        "停下来",
+        "关机",
+        "断电"
+      ],
+      "ejrjuwhofr": [
+        "refuel",
+        "fuel",
+        "fuel up",
+        "top up",
+        "fill up",
+        "gas up",
+        "add fuel",
+        "加油",
+        "加燃料",
+        "补油",
+        "补充燃料",
+        "添油",
+        "加满油",
+        "加满",
+        "加点油",
+        "灌满油",
+        "补点油"
+      ]
+    },
+    "items": [
+      {
+        "id": "nybtanvbnt",
+        "label": "Ore lift / 矿石升降机",
+        "names": [
+          "ore lift",
+          "ore elevator",
+          "mine lift",
+          "elevator",
+          "lift",
+          "矿石升降机",
+          "运矿升降机",
+          "矿梯",
+          "提升机",
+          "升降机"
+        ],
+        "generation": 12,
+        "verbs": [
+          "wdbvkliahx",
+          "hxfavpntnt"
+        ],
+        "distance": 14.4309,
+        "player_distance": 16.2788,
+        "horizontal": -7.2,
+        "alignment": 0.896871
+      },
+      {
+        "id": "tmtbytbems",
+        "label": "Snowcat / 雪地履带车",
+        "names": [
+          "snowcat",
+          "snow cat",
+          "snow crawler",
+          "crawler",
+          "雪地履带车",
+          "履带车",
+          "雪地车",
+          "雪地爬坡车"
+        ],
+        "generation": 7,
+        "verbs": [
+          "wdbvkliahx",
+          "pekexshlln",
+          "ejrjuwhofr"
+        ],
+        "distance": 12.6321,
+        "player_distance": 9.7529,
+        "horizontal": -8.6,
+        "alignment": 0.471652
+      },
+      {
+        "id": "juvroyrbqx",
+        "label": "Rock drill / 凿岩钻机",
+        "names": [
+          "rock drill",
+          "stone drill",
+          "rock borer",
+          "drill",
+          "凿岩钻机",
+          "岩石钻机",
+          "凿岩机",
+          "岩钻",
+          "钻机"
+        ],
+        "generation": 3,
+        "verbs": [
+          "hxfavpntnt",
+          "wdbvkliahx"
+        ],
+        "distance": 1.2369,
+        "player_distance": 7.3539,
+        "horizontal": 5.2,
+        "alignment": 0.707107
+      },
+      {
+        "id": "gmpihulpzl",
+        "label": "Steam winch / 蒸汽绞车",
+        "names": [
+          "steam winch",
+          "steam hoist",
+          "winch",
+          "蒸汽绞车",
+          "蒸汽绞盘",
+          "卷扬机",
+          "绞车",
+          "绞盘"
+        ],
+        "generation": 4,
+        "verbs": [
+          "wdbvkliahx",
+          "hxfavpntnt"
+        ],
+        "distance": 6.8784,
+        "player_distance": 2.3691,
+        "horizontal": -1.7,
+        "alignment": 0.696475
+      },
+      {
+        "id": "iwjsuiicus",
+        "label": "Ice drill / 破冰钻机",
+        "names": [
+          "ice drill",
+          "ice borer",
+          "ice auger",
+          "drill",
+          "破冰钻机",
+          "冰层钻机",
+          "破冰钻",
+          "冰钻",
+          "钻机"
+        ],
+        "generation": 9,
+        "verbs": [
+          "wdbvkliahx",
+          "pekexshlln",
+          "ejrjuwhofr"
+        ],
+        "distance": 4.7888,
+        "player_distance": 8.6071,
+        "horizontal": 0.35,
+        "alignment": 0.999173
+      },
+      {
+        "id": "hrdravmfco",
+        "label": "Mist pump / 抽雾泵",
+        "names": [
+          "mist pump",
+          "fog pump",
+          "pump",
+          "抽雾泵",
+          "雾气泵",
+          "雾泵",
+          "泵"
+        ],
+        "generation": 5,
+        "verbs": [
+          "ejrjuwhofr",
+          "wdbvkliahx",
+          "pekexshlln"
+        ],
+        "distance": 5.9203,
+        "player_distance": 10.4547,
+        "horizontal": 9.7,
+        "alignment": 0.373039
+      }
+    ]
+  }
+]

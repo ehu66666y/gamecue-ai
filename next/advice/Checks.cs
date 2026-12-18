@@ -47,14 +47,15 @@ static class ReferenceAdviceChecks
     {
         public readonly InteractionSession World = new InteractionSession(1);
         public readonly ReferenceAdvice Port;
+        public readonly ReferencePort Plain;
         public string Actor = "local_actor", Given;
         public long Generation = 1, Revision = 27, Observed, Expires = 200;
         public double TreeX = 1;
-        public bool Single, Deny, LostAck, ThrowOnRead, StopOnCheck;
+        public bool Revoke, Single, Deny, LostAck, ThrowOnRead, StopOnCheck;
         public int Writes, Guards;
         public Action Reading;
 
-        public Game(bool enabled = true)
+        public Game(bool enabled = true, bool plain = false)
         {
             var reader = new SpeechReader(model, World, new Dictionary<string, string[]> {
                 {"give", new[] {"递给我", "递", "give", "bring", "hand"}},
@@ -63,6 +64,11 @@ static class ReferenceAdviceChecks
             reader.SetGlossary(new SpeechGlossary(new[] {
                 "umbrella", "red umbrella", "blue umbrella", "红伞", "蓝伞", "tree", "bench"
             }));
+            if (plain)
+            {
+                Plain = new ReferencePort(reader, Read, Guard, Apply);
+                return;
+            }
             Port = enabled ? new ReferenceAdvice(reader, Read, Guard, Apply, enableAdvice: true)
                            : new ReferenceAdvice(reader, Read, Guard, Apply);
         }
@@ -72,7 +78,7 @@ static class ReferenceAdviceChecks
             Reading?.Invoke();
             if (ThrowOnRead) throw new InvalidOperationException("Observation unavailable.");
             var items = new[] {
-                new ObservedItem(Red, Generation, "red umbrella", new[]{"give"}, Array.Empty<string>(),
+                new ObservedItem(Red, Generation, "red umbrella", new[]{Revoke ? "inspect" : "give"}, Array.Empty<string>(),
                     new[]{"红伞"}, 9, 0),
                 new ObservedItem(Blue, 1, "blue umbrella", new[]{"give"}, Array.Empty<string>(),
                     new[]{"蓝伞"}, 1, 1),
@@ -382,6 +388,156 @@ static class ReferenceAdviceChecks
         timeout.Port.Stop();
     }
 
+    // A second actor can advance the same world without changing the epoch,
+    // the question or its observation. The tick is stale even if our port has
+    // never seen that newer tick. Re-entering the host can also advance time.
+    static void SharedClock()
+    {
+        var failures = new List<string>();
+        foreach (var stage in new[] { "ask_read", "select_read", "begin", "begin_read", "label",
+                                      "dispatch", "dispatch_read", "expire", "finish", "finish_read", "same_tick" })
+        {
+            var g = new Game();
+            var p = g.Port;
+            if (stage == "ask_read")
+            {
+                g.Reading = () => g.World.Advance(5);
+                if (p.Ask(Input, 1).Route != "stale" || p.Pending != null) failures.Add(stage);
+                p.Stop();
+                continue;
+            }
+            if (stage == "select_read") g.TreeX = 5;
+            var q = g.Ask();
+            var transport = new Fake();
+            bool ok;
+            if (stage == "select_read")
+            {
+                g.Reading = () => g.World.Advance(5);
+                ok = p.Select(q, Tree, 2).Route == "stale";
+            }
+            else if (stage == "begin" || stage == "begin_read" || stage == "label")
+            {
+                int calls = 0;
+                if (stage == "begin") g.World.Advance(5);
+                if (stage == "begin_read") g.Reading = () => g.World.Advance(5);
+                var request = p.BeginReview(q, 2, PublicText, "en", id => {
+                    ++calls;
+                    g.World.Advance(5);
+                    return Label(id);
+                });
+                ok = request == null && (stage == "label" || calls == 0);
+            }
+            else
+            {
+                var r = g.Begin(q);
+                if (stage == "dispatch" || stage == "dispatch_read")
+                {
+                    if (stage == "dispatch_read") g.Reading = () => g.World.Advance(5);
+                    else g.World.Advance(5);
+                    ok = Wait(p.QueryAsync(r, transport, 3)) == null;
+                }
+                else if (stage == "expire")
+                {
+                    g.World.Advance(5);
+                    ok = p.Expire(3);
+                }
+                else
+                {
+                    var reply = Local(p, r);
+                    if (stage == "finish_read") g.Reading = () => g.World.Advance(5);
+                    else g.World.Advance(stage == "same_tick" ? 4 : 5);
+                    int row = p.Finish(r, reply, 4);
+                    ok = row == (stage == "same_tick" ? 1 : -1);
+                }
+            }
+            if (!ok || p.Pending != (stage == "same_tick" ? q : null) || p.AwaitingReview ||
+                p.Running || g.Writes != 0 || g.Guards != 0 || transport.Calls != 0) failures.Add(stage);
+            p.Stop();
+        }
+        foreach (var phase in new[] { "before", "callback", "same" })
+        {
+            var g = new Game(plain: true) { TreeX = 5 };
+            var p = g.Plain;
+            var original = p.Ask(Input, 1);
+            Need(original.Reason == "which_reference", "plain initial question");
+            if (phase == "callback") g.Reading = () => g.World.Advance(5);
+            else g.World.Advance(phase == "same" ? 2 : 5);
+            var next = p.Select(original, Tree, 2);
+            bool ok = phase == "same" ? next.Reason == "which_object" && p.Pending == next :
+                next.Route == "stale" && p.Pending == null;
+            if (!ok || p.Running || g.Writes != 0 || g.Guards != 0)
+                failures.Add("plain_" + phase + "_" + next.Reason);
+            p.Stop();
+        }
+        Need(failures.Count == 0, "shared world advanced: " + string.Join(", ", failures));
+    }
+
+    static void PollVisibleQuestion()
+    {
+        var failures = new List<string>();
+        foreach (string state in new[] { "finished", "timed_out" })
+        foreach (string change in new[] { "unchanged", "expires", "moved", "replaced", "edited", "permissions",
+                                          "epoch", "clock", "interrupt", "superseded", "second_question" })
+        {
+            var g = new Game();
+            if (change == "second_question") g.TreeX = 5;
+            var p = g.Port;
+            var q = g.Ask();
+            if (change == "second_question")
+            {
+                q = p.Select(q, Tree, 2);
+                Need(q.Reason == "which_object", "follow-up question for polling");
+            }
+            bool ready = state == "finished";
+            var r = g.Begin(q, deadline: ready ? 3000 : 1);
+            var client = new Fake();
+            if (ready) Need(p.Finish(r, Wait(p.QueryAsync(r, client, 3)), 4) == 1, "show one hint");
+            else
+            {
+                Thread.Sleep(5);
+                Need(p.Expire(4) && p.Pending == q, "wall timeout preserves question");
+            }
+            if (change == "unchanged")
+            {
+                int reads = 0;
+                g.Reading = () => ++reads;
+                for (int tick = 5; tick < 10; ++tick)
+                    Need(!p.Expire(tick) && p.Pending == q && !p.AwaitingReview, "keep manual choice");
+                int samples = reads;
+                if (p.Select(q, Tree, 10).TargetId != Red || samples != 5) failures.Add(state + "/manual");
+                reads = 0;
+                Need(!p.Expire(11) && reads == 0, "never poll a preview");
+            }
+            else if (change == "superseded")
+            {
+                var fresh = g.Ask(5);
+                Need(p.Finish(r, Reply(r), 6) == -1 && !p.Expire(6) && p.Pending == fresh, "new question survives");
+            }
+            else
+            {
+                long tick = 5;
+                switch (change)
+                {
+                    case "expires": tick = g.Expires; break;
+                    case "moved": g.TreeX += 0.5; break;
+                    case "replaced": g.Generation++; break;
+                    case "edited": g.Revision++; break;
+                    case "permissions": g.Revoke = true; break;
+                    case "epoch": g.World.Reset(2); break;
+                    case "clock": g.Reading = () => g.World.Advance(7); break;
+                    case "interrupt": g.Reading = p.Stop; break;
+                    case "second_question": g.Single = true; break;
+                }
+                if (!p.Expire(tick) || p.Pending != null || p.Expire(tick) ||
+                    p.Select(q, Tree, tick).Route != "stale") failures.Add(state + "/" + change);
+            }
+            Need(client.Calls == (ready ? 1 : 0) && !p.AwaitingReview && !p.Running &&
+                 g.Writes == 0 && g.Guards == 0, "poll is local and has no authority");
+            p.Stop();
+        }
+        Need(failures.Count == 0, "visible question: " + string.Join(", ", failures));
+    }
+
     static void ChainAndAuthority()
     {
         var chain = new Game { TreeX = 5 };
@@ -494,9 +650,11 @@ static class ReferenceAdviceChecks
             DisabledAndPrivate();
             Supersession();
             ChangedObservation();
+            SharedClock();
+            PollVisibleQuestion();
             RejectionsAndRetry();
             ChainAndAuthority();
-            Console.WriteLine("REFERENCE_ADVICE_CS13_OK " + checks);
+            Console.WriteLine("REFERENCE_ADVICE_CS_OK " + checks);
             return 0;
         }
         catch (Exception error)

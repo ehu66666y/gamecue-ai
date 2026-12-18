@@ -171,14 +171,17 @@ func _choices(question: Dictionary, labels: Dictionary, public_text: String) -> 
 	return choices
 
 
+static func _eligible_question(question: Dictionary) -> bool:
+	return question.get("route") == "clarify" and question.reason in ["which_reference", "which_object"] \
+			and question.options.size() >= 2 and question.options.size() <= 8
+
+
 ## Supply explicitly redacted text and a public label for EACH exact option ID.
 ## Only the approved strings, synthetic choices and protocol fields leave here.
 func begin_review(question: Dictionary, tick: int, public_text: String, lang: String,
 		labels: Dictionary, deadline_ms := 1000) -> Dictionary:
 	if not _enabled or _busy or awaiting_review() or public_text.length() > 1024 or not is_same(question, pending()) or \
-			is_same(question, _used) or question.get("route") != "clarify" or \
-			question.reason not in ["which_reference", "which_object"] or \
-			question.options.size() < 2 or question.options.size() > 8:
+			is_same(question, _used) or not _eligible_question(question):
 		return {}
 	var choices := _choices(question, labels, public_text)
 	if choices.is_empty():
@@ -198,15 +201,17 @@ func begin_review(question: Dictionary, tick: int, public_text: String, lang: St
 	return request
 
 
-## Optional game-loop check. A review timeout alone leaves manual choice live.
+## Poll while the question is visible, even after finish. True retires a review
+## or an invalid question. Clear the menu only if pending() has changed.
 func expire(tick: int) -> bool:
-	if _busy or _review == null:
+	if _busy or not _enabled:
 		return false
-	if not _current(_review.question, tick):
-		stop()
+	var question := pending() if _review == null else _review.question
+	if not _eligible_question(question):
+		return false
+	if not _fresh(question, tick):
 		return true
-	_review_tick = tick
-	if Time.get_ticks_usec() < _review.deadline:
+	if _review == null or Time.get_ticks_usec() < _review.deadline:
 		return false
 	_retire()
 	return true
@@ -229,7 +234,7 @@ func _send(request: Dictionary, tick: int, client: Client, votes: Variant, quoru
 	if _busy or job == null or job.sent or not is_same(request, job.request):
 		return {}
 	job.sent = true
-	if expire(tick) or not _fresh(job.question, tick):
+	if expire(tick) or _review != job:
 		return {}
 	var ranked := request
 	if votes != null:
@@ -281,7 +286,7 @@ func finish(request: Dictionary, completion: Dictionary, tick: int) -> int:
 	if _busy or job == null or job.index < 0 or not is_same(request, job.request) or \
 			not is_same(completion, job.completion):
 		return -1
-	if expire(tick) or not _fresh(job.question, tick):
+	if expire(tick) or _review != job:
 		return -1
 	_retire()
 	return job.index if Time.get_ticks_usec() < job.deadline else -1

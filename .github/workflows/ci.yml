@@ -18,7 +18,7 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
+    timeout-minutes: 25
     env:
       DOTNET_CLI_TELEMETRY_OPTOUT: '1'
       PYTHONUTF8: '1'
@@ -41,7 +41,7 @@ jobs:
         run: python -I -B -S .artifacts/preview095/DevKit/turns/sequences.py --kit .artifacts/preview095/DevKit --out .artifacts/turns095.json
       - name: Rebuild the 1.0 development kit from the pinned sources
         run: python -I -B -S -X utf8 next/build.py --out .artifacts/edge10
-      - name: Verify archived trials and compare a fresh .NET replay for Preview 12
+      - name: Verify archived trials and compare the current SDK with its first .NET predictions
         run: python -I -B -S -X utf8 next/verify.py --kit .artifacts/edge10/DevKit
       - name: Check the English and Chinese charts against the same records
         run: python -I -B -S -X utf8 next/charts.py --check
@@ -53,7 +53,7 @@ jobs:
         run: python -I -B -S -X utf8 .artifacts/edge10/checks/check_adapt12.py
       - name: Recount five recorded encoder runs and verify the cached features
         run: python -I -B -S -X utf8 .artifacts/edge10/checks/gate_replay.py
-      - name: Check 1592 local intent fixtures and 16 execution schedules
+      - name: Check 2524 local intent fixtures and 16 execution schedules
         run: python -I -B -S -X utf8 next/test_intent.py --kit .artifacts/edge10
       - name: Require personal sight for a directional forecast hint
         run: python -I -B -S -X utf8 next/test_visibility.py --kit .artifacts/edge10
@@ -73,6 +73,10 @@ jobs:
         run: python -I -B -S -X utf8 next/advice/records.py
       - name: Exercise display-only hints, consent and cancellation without a model
         run: python -I -B -S -X utf8 next/advice/check.py --kit .artifacts/edge10
+      - name: Recount the local gesture probe and its no-traits control
+        run: python -I -B -S -X utf8 next/gesture/records.py
+      - name: Exercise gesture selection, permission, output and recall with an in-memory reviewer
+        run: python -I -B -S -X utf8 next/gesture/check_gate.py --kit .artifacts/edge10
       - name: Detect unrequested previews and simulated writes in modified traces
         run: python -I -B -S -X utf8 next/test_role.py --kit .artifacts/edge10
       - name: Check bounded predictive attention on local feature vectors

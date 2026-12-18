@@ -8,6 +8,7 @@ namespace LSM.GameAI.Cooperation
     public sealed partial class SpeechReader
     {
         internal long CurrentEpoch => live.CurrentEpoch;
+        internal long CurrentTick => live.CurrentTick;
 
         // Called only on the same already-validated input that returned
         // missing_reference. Never supply a verb from an unbound pronoun.
@@ -89,7 +90,8 @@ namespace LSM.GameAI.Cooperation
         {
             if (stopped) return null;
             sampled = observe();
-            if (stopped || reader.CurrentEpoch != epoch || sampled == null || !sampled.Fresh(now) ||
+            if (stopped || reader.CurrentEpoch != epoch || now < reader.CurrentTick ||
+                sampled == null || !sampled.Fresh(now) ||
                 bound != null && !bound.Matches(sampled)) return null;
             return sampled.Context;
         }

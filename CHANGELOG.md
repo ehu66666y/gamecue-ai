@@ -1,14 +1,24 @@
 # 更新记录
 
+## 1.0 Developer Preview 14 · 2026-12-18 · Source preview
+
+Keep the current question live only while the actor can still observe the same situation. A timeout leaves the player free to choose manually. Test [2,524 known lines](next/intent/README.md) across 16 event schedules, including reported instructions, amendments, two viewpoints and leading negatives. With 128 visible items the recorded P95 values were 0.2753 ms on .NET, 1.5650 ms on Godot and 0.2978 ms on Unity Mono.
+
+[Eight unseen scenes](next/TESTING.md) · 637/704 exact decisions (90.48%), including 110/112 withdrawals. Four wrong proposals block stable release. Preview 13 scored 637/704 on the same inputs. In a separate [gesture experiment](next/gesture/README.md), a curator with explicit traits gestured on three of six lines. The unprofiled actor never gestured. Both dropped the interrupted seventh cue.
+
+模型超时仍可手选，角色观察到的现场变化后旧菜单失效。新增回忆、改口、两人视角和否定客套话检查。[2,524 条开发用例](next/intent/README.zh-CN.md)按 16 种时序回放。可见物体增至 128 件时，.NET、Godot 和 Unity Mono 的 P95 分别为 0.2753、1.5650、0.2978 毫秒。
+
+[八个新场景](next/TESTING.zh-CN.md) · 637/704（90.48%），识别 110/112 次撤销。4 个错误提议足以阻止正式发布。预览 13 同题答对 637 条。[馆员对照](next/gesture/README.zh-CN.md)单独检查剧情与动作。设定性格后六句里有三句做出小动作，对照角色始终静止。第七句被打断后，两边都没有演出旧动作。
+
 ## 1.0 Developer Preview 13 · 2026-12-18 · Source preview
 
 [Try the parts tutorial](next/Developer/parts/README.md) to distinguish a cabinet from its handle. Replay 1,592 dialogue checks or [test an optional reference hint](next/advice/README.md) without giving the reviewer any write authority. With 128 perceived objects, P95 was 0.2942 ms on .NET, 3.1090 ms on Godot and 0.3169 ms on Unity Mono.
 
-On [eight unseen scenes](next/TESTING.md) Preview 13 matched 680/704 decisions against Preview 12's 679 on the same inputs. All 112 withdrawals were recognized. Two past events became unwanted proposals. Blind approval would have committed both. The stable release remains on hold.
+On [eight unseen scenes](next/history/preview13.md) Preview 13 matched 680/704 decisions against Preview 12's 679 on the same inputs. All 112 withdrawals were recognized. Two past events became unwanted proposals. Blind approval would have committed both. The stable release remains on hold.
 
 [部件教程](next/Developer/parts/README.zh-CN.md)展示如何区分柜子和柜子拉手。可以重放 1,592 条对话检查，或[给指代菜单加一条可选提示](next/advice/README.zh-CN.md)。复核模型不能执行动作。候选增至 128 件时，.NET、Godot、Unity Mono 的 P95 分别为 0.2942、3.1090、0.3169 毫秒。
 
-在[八个新场景](next/TESTING.zh-CN.md)中，预览 13 答对 680/704，预览 12 同题答对 679 条。全部 112 次撤销均被识别。两句回忆被误当成指令，宿主若一律批准就会误执行两次。暂不发布稳定版。
+在[八个新场景](next/history/preview13.zh-CN.md)中，预览 13 答对 680/704，预览 12 同题答对 679 条。全部 112 次撤销均被识别。两句回忆被误当成指令，宿主若一律批准就会误执行两次。暂不发布稳定版。
 
 ## 1.0 Developer Preview 12 · 2026-12-18 · Source preview
 

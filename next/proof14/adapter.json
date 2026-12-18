@@ -1,0 +1,79 @@
+{
+  "cacheOnly": {
+    "samePointer": true,
+    "starts": {}
+  },
+  "driver": "df90748e34b0fd0fe7a5ec3c4fbe8c54146fb63b1db5417245aa1a9dbaf49090",
+  "format": "gamecue.adaptation.audit.1",
+  "implementation": "44b097169d2dc258dc5fc0b266f8dd4e66bcb43f90246caf7528e01634688832",
+  "inputs": {
+    "encoder": "ab9b81d9cd329c712eee379cf0068eabe6a5e2a01d0def61535eba9384085e2c",
+    "motion": "86fe7338cf05efbdd0ca47cf53916d38abeeda549d59eef3fe678ba72267fd01",
+    "reader": "6d1a4f83398d41954428ab3c4410544a521dca09659c55b6f42516ec43c3025c",
+    "story": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"
+  },
+  "invalid": {
+    "reason": "bad_model_checksum",
+    "samePointer": true,
+    "starts": {}
+  },
+  "kitManifestSha256": "49ebb64d035de72cdf499f24acc9171f0864a77858f308a3605e5c280dcc9a8e",
+  "mixed": {
+    "active": "a6cb0f8132d652e63a27c1669e1deb79d99c72dbb744c7da84e9ad3e20f21436",
+    "encoded": 48,
+    "encoderQ8": "faf21cebcff4e4df96edcc79780f63ee31aaea76252317801642f4f23e7823c3",
+    "godot": {
+      "accepted": 4,
+      "clauseScores": 6,
+      "motionSamples": 176,
+      "peak": 0.626999974250793,
+      "queries": 4,
+      "readerScores": 10,
+      "staleSequenceRejected": true
+    },
+    "motionSamples": 5632,
+    "readerEpisodes": 420,
+    "starts": {
+      "godot": 2,
+      "motion": 1,
+      "quantizer": 1,
+      "reader": 1,
+      "story": 1
+    },
+    "storyCancelled": true
+  },
+  "passed": true,
+  "planned": {
+    "starts": {},
+    "writes": false
+  },
+  "probe": "ed783d21b3ad8f2148227d265d60bc4c0bc77a9aca4a8b575eebb10e8768b7ab",
+  "renamed": {
+    "samePointer": true,
+    "starts": {},
+    "vectorHits": 48
+  },
+  "replacement": {
+    "active": "ab915e69152a7e681e8100c12ea430e2d83f39ba95cd2bbbc28c3f6e1bbf10f4",
+    "godot": {
+      "accepted": 4,
+      "clauseScores": 6,
+      "motionSamples": 176,
+      "peak": 0.0500000007450581,
+      "queries": 4,
+      "readerScores": 10,
+      "staleSequenceRejected": true
+    },
+    "motion": "fac57efc8fe83406f0e092016649e030038daafe785ece7baaf7dc973ea159f5",
+    "retained": [
+      "encoder",
+      "reader",
+      "story"
+    ],
+    "starts": {
+      "motion": 1
+    }
+  },
+  "toolset": "ead929e01823b81563a8b855f12746f867cd50de17d51830df6cb10214db86f1",
+  "verified": "ab915e69152a7e681e8100c12ea430e2d83f39ba95cd2bbbc28c3f6e1bbf10f4"
+}

@@ -64,6 +64,51 @@ var _in_callback := false
 var _revoked := false
 
 
+# One synchronous submit, after a second observation. Validate the raw
+# frame and freeze our own copy, including every mutable descendant. The
+# source can be reused or edited by its owner at the next callback.
+var _dialogue_read: Dictionary = EMPTY:
+	set(source):
+		_dialogue_read = EMPTY
+		if source.is_empty() or _in_callback:
+			return
+		var scene := _scene
+		var view := _view(source, _prepared, scene, _known_words)
+		if view.is_empty() and not scene.is_empty():
+			scene = EMPTY
+			view = _view(source, _prepared, scene, _known_words)
+		if view.is_empty():
+			return
+		view = view.duplicate(true)
+		var rows: Array = view.items.values()
+		var visible := {}
+		var words := _known_words
+		var known := scene.is_empty() and not words.is_empty()
+		for item: Dictionary in rows:
+			item.names.make_read_only()
+			item.tags.make_read_only()
+			item.verbs.make_read_only()
+			item.make_read_only()
+			if known:
+				if not words.has(item.label):
+					known = false
+					continue
+				visible[words[item.label]] = true
+				for alias: String in item.names:
+					if not words.has(alias):
+						known = false
+						break
+					visible[words[alias]] = true
+		visible.make_read_only()
+		rows.make_read_only()
+		view.items.make_read_only()
+		view.make_read_only()
+		var copy := {"actor":view.actor, "revision":view.revision, "items":rows}
+		copy.make_read_only()
+		_dialogue_read = {"frame":copy,"view":view,"scene":scene,"visible":visible if known else EMPTY}
+		_dialogue_read.make_read_only()
+
+
 ## Optional, after configure. Pass at most 128 deeply frozen public rows
 ## (e.g. from Perception.Catalog.prepare). Reconfigure or prepare([]) to release.
 ## No permissions are cached. Still pass a fresh, permitted list each time.
@@ -285,7 +330,23 @@ static func _view(frame: Dictionary, prepared: Dictionary = EMPTY, scene: Dictio
 		var id: Variant = row["id"]
 		if not id is String or id.length() > 64 or objects.has(id):
 			return {}
-		if expected == null:
+		if expected == null and prepared.is_empty():
+			var key: String = id
+			if not key.is_valid_ascii_identifier() and not Rules.valid_id(key, 64):
+				return {}
+			var generation: Variant = row["generation"]
+			if not generation is int or generation < 1:
+				return {}
+			var label: Variant = row["label"]
+			if not (label is String and words.has(label)) and not _plain(label, 128):
+				return {}
+			var aliases: Variant = row["names"]
+			if not aliases is Array or aliases.size() > 16:
+				return {}
+			for alias in aliases:
+				if not (alias is String and words.has(alias)) and not _plain(alias, 64):
+					return {}
+		elif expected == null:
 			var info: Variant = prepared.get(id)
 			if info == null or not is_same(info.generation, row["generation"]) or \
 					not is_same(info.label, row["label"]) or not is_same(info.search, info.label) or \
@@ -382,7 +443,11 @@ func _read(text: String, frame: Dictionary, tick: int, offered_verb: String, sco
 		var halt: RegEx = Language._patterns[0][0]
 		if halt.search(normalized) != null:
 			return _reply("cancel", "withdrawn")
-	var view := _view(frame, _prepared, _scene, _known_words)
+	var view: Dictionary
+	if not _dialogue_read.is_empty() and is_same(frame, _dialogue_read.frame) and is_same(_scene, _dialogue_read.scene):
+		view = _dialogue_read.view
+	else:
+		view = _view(frame, _prepared, _scene, _known_words)
 	if view.is_empty() and not _scene.is_empty():
 		# A missing row, permutation, bad field or changed descriptor drops the
 		# complete index. Retry the normal validation path on this same input.
@@ -431,6 +496,9 @@ func _issue(choice: Dictionary, view: Dictionary, tick: int) -> Dictionary:
 		_ledger.cancel(view.actor, observed.token, tick)
 		return _reply("clarify", "unavailable")
 	_epoch = observed.epoch
+	if not _dialogue_read.is_empty() and is_same(view, _dialogue_read.view):
+		_snapshot = view
+		return _reply("preview", choice.reason, receipt)
 	# Read-only records may be reused by a spatial index. Share only after
 	# checking all mutable descendants. A frozen dictionary with a mutable
 	# names array still needs a deep copy.
