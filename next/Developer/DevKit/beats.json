@@ -1,0 +1,14 @@
+[
+  {"id":"opening","scene":"parcel_desk","plot":"empty_shop","beat":"routine_greeting","tone":"calm","traits":["expressive","thoughtful"],"choices":["index_raise","small_nod"],"played":[],"accept":["still"]},
+  {"id":"lost","scene":"parcel_desk","plot":"lost_ticket","beat":"quiet_reassurance","tone":"gentle","traits":["expressive","thoughtful"],"choices":["index_raise","small_nod"],"played":[],"accept":["small_nod","still"]},
+  {"id":"clue","scene":"parcel_desk","plot":"owner_returns","beat":"explain_first_clue","tone":"emphatic","traits":["expressive","thoughtful"],"choices":["index_raise","small_nod"],"played":[],"accept":["index_raise"]},
+  {"id":"repeated","scene":"parcel_desk","plot":"owner_returns","beat":"explain_first_clue","tone":"emphatic","traits":["expressive","thoughtful"],"choices":["index_raise","small_nod"],"played":["index_raise","index_raise","index_raise"],"accept":["still","small_nod"]},
+  {"id":"decline","scene":"parcel_desk","plot":"item_mismatch","beat":"cannot_confirm","tone":"uncertain","traits":["expressive","thoughtful"],"choices":["index_raise","small_nod"],"played":[],"accept":["still"]},
+  {"id":"reminder","scene":"parcel_desk","plot":"item_mismatch","beat":"remind_one_detail","tone":"precise","traits":["expressive","thoughtful"],"choices":["index_raise","small_nod"],"played":[],"accept":["index_raise"]},
+  {"id":"wait","scene":"parcel_desk","plot":"long_queue","beat":"repeat_directions","tone":"flat","traits":["expressive","thoughtful"],"choices":["index_raise","small_nod"],"played":["index_raise","small_nod"],"accept":["still"]},
+  {"id":"agree","scene":"parcel_desk","plot":"ticket_matches","beat":"acknowledge_owner","tone":"grateful","traits":["expressive","thoughtful"],"choices":["index_raise","small_nod"],"played":[],"accept":["small_nod"]},
+  {"id":"proof","scene":"parcel_desk","plot":"ticket_matches","beat":"one_final_rule","tone":"emphatic","traits":["expressive","thoughtful"],"choices":["index_raise","small_nod"],"played":[],"accept":["index_raise"]},
+  {"id":"familiar","scene":"parcel_desk","plot":"friend_returns","beat":"respond_to_greeting","tone":"warm","traits":["expressive","thoughtful"],"choices":["index_raise","small_nod"],"played":["index_raise"],"accept":["small_nod","still"]},
+  {"id":"sorry","scene":"parcel_desk","plot":"lost_key","beat":"apology","tone":"subdued","traits":["expressive","thoughtful"],"choices":["index_raise","small_nod"],"played":[],"accept":["still"]},
+  {"id":"closure","scene":"parcel_desk","plot":"parcel_returned","beat":"confirm_receipt","tone":"satisfied","traits":["expressive","thoughtful"],"choices":["index_raise","small_nod"],"played":[],"accept":["small_nod"]}
+]

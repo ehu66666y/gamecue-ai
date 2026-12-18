@@ -1,0 +1,42 @@
+{
+  "bytes": 178757,
+  "classes": [
+    "request",
+    "repair",
+    "withdraw",
+    "report",
+    "ambiguous"
+  ],
+  "enabled": true,
+  "features": 19857,
+  "groups": {
+    "H": 256,
+    "I": 256,
+    "J": 256,
+    "K": 256,
+    "L": 256,
+    "M": 256,
+    "N": 256,
+    "O": 256,
+    "P": 256,
+    "Q": 256,
+    "R": 256,
+    "S": 352,
+    "T": 352,
+    "U": 352,
+    "V": 352,
+    "contrasts": 1560,
+    "desk": 353,
+    "edit_exercises": 1988,
+    "lessons": 713,
+    "order_pairs": 768,
+    "spoken_edit": 523,
+    "spoken_free": 420,
+    "spoken_offer": 311,
+    "stress": 304
+  },
+  "input": "948d505bad32f5410f593063c1b60d538bc89e81feaa2e26cd76942f9bcc2e6b",
+  "rows": 11164,
+  "scaleMilli": 53292,
+  "sha256": "87d2a6b16ea129c954581422cf6f5e02f1647acdd1a2447d6d9750519a3f2259"
+}

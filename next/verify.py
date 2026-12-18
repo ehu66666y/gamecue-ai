@@ -1,0 +1,267 @@
+"""Recount the published evidence without an engine. Add --kit for fresh execution."""
+from __future__ import annotations
+import argparse
+from collections import Counter
+from hashlib import sha256
+import json
+from pathlib import Path
+import sys
+
+HERE = Path(__file__).resolve().parent
+DATA = HERE / "evidence"
+HOSTS = ("dotnet", "godot", "unity")
+FIRST, TOTAL = 256, 352
+
+
+def check(ok, why):
+    if not ok:
+        raise ValueError(why)
+
+
+def load(path):
+    return json.loads(path.read_bytes())
+
+
+def digest(path):
+    return sha256(path.read_bytes()).hexdigest()
+
+
+def read_trace(folder, method, mode, host, size):
+    key = f"{mode}-{host}.jsonl"
+    path = folder / key
+    check(digest(path) == load(folder / "seal.json")[key], "broken seal " + key)
+    with path.open(encoding="utf-8") as stream:
+        head = json.loads(next(stream))
+        rows = [json.loads(line) for line in stream]
+    check(head["host"] == host and head["job"] == mode and head["lock"] == method, "wrong capture")
+    check(len(rows) == head["n"] == size and head["frequency"] > 0, "wrong count")
+    check(head["columns"][:3] == ["route", "verb", "target"] and head["columns"][-1] == "ticks", "wrong schema")
+    check(all(len(r) == len(head["columns"]) and type(r[-1]) is int and r[-1] >= 0 for r in rows), "malformed record")
+    return head, rows
+
+
+def recount(wanted, rows, frequency, expected):
+    fields = Counter()
+    misses = []
+    for i, (answer, row) in enumerate(zip(wanted, rows, strict=True)):
+        correct = answer[-4:-1] == row[:3]
+        action = answer[-4] == "preview"
+        stop = answer[-4] == "cancel"
+        fields["n"] += 1
+        fields["exact"] += correct
+        fields["action"] += action
+        fields["right"] += action and correct
+        fields["cancels"] += stop
+        fields["withdrawn"] += stop and correct
+        fields["wrongPair"] += action and row[0] == "preview" and not correct
+        fields["falsePreview"] += not action and row[0] == "preview"
+        fields["falseStop"] += not stop and row[0] == "cancel"
+        if not correct:
+            misses.append(i)
+    check(all(v == expected[k] for k,v in fields.items()) and misses == expected["misses"], "score mismatch")
+    if frequency is None:  # Independent label agreement carries no timing.
+        return fields
+    ranks = sorted(r[-1] for r in rows)
+    for q in (50, 95, 99, 100):
+        us = round(ranks[(len(rows) * q - 1) // 100] * 1_000_000 / frequency, 3)
+        check(us == expected["us"][f"p{q}"], "timing mismatch")
+    return fields
+
+
+def removed(cases, worlds, rows, expected):
+    items = {w["id"]:w["items"] for w in worlds}
+    gone = kept = exact = 0
+    wrong, substitute = [], []
+    for i, c in enumerate(cases):
+        if c[-1] not in ("named", "repair", "offered"):
+            continue
+        for slot, item in enumerate(items[c[0]]):
+            answer = rows[FIRST * (slot + 1) + i][:3]
+            if item["id"] == c[-2]:
+                gone += 1
+                if answer[0] == "preview":
+                    substitute.append([i,slot,*answer])
+            else:
+                kept += 1
+                exact += answer == c[-4:-1]
+                if answer[0] == "preview" and answer != c[-4:-1]:
+                    wrong.append([i,slot,*answer])
+    check(gone == 112 and kept == 560, "removal population")
+    check(expected == dict(gone=gone, retained=kept, correctRetained=exact,
+                           proposedWhenGone=substitute, missedRetained=kept-exact,
+                           wrongRetained=wrong), "removal mismatch")
+
+
+def writes(cases, modes, header, rows, expected):
+    idx = {n:i for i,n in enumerate(header["columns"])}
+    for position, mode in enumerate(modes):
+        block = rows[position * TOTAL:(position + 1) * TOTAL]
+        observed, wrong = Counter(), []
+        approved = mode in ("all", "lost_ack")
+        for i,(row, key) in enumerate(zip(block, cases, strict=True)):
+            count = row[idx["writes"]]
+            check(type(count) is int and count >= 0, "invalid write count")
+            pair = [row[idx["writtenVerb"]], row[idx["writtenTarget"]]]
+            should_write = approved and row[0] == "preview"
+            observed["writes"] += count
+            observed["duplicates"] += max(0, count-1)
+            observed["withoutAuthority"] += 0 if approved else count
+            observed["gateErrors"] += int(row[idx["stale"]] or row[idx["repeated"]]
+                or count != int(should_write) or pair != (row[1:3] if should_write else ["",""])
+                or row[idx["settled"]] != (should_write and mode == "all")
+                or row[idx["reserved"]] != row[idx["previous"]])
+            if count and ["preview", *pair] != key[-4:-1]:
+                wrong.append(i)
+        observed["unintended"] = len(wrong)
+        recorded = expected["schedules"][mode]
+        check(all(recorded[k] == v for k,v in observed.items()), "write mismatch " + mode)
+        if mode in ("all", "lost_ack"):
+            key = "allConsentWrong" if mode == "all" else "wrongOnLostAck"
+            check(wrong == expected[key], "wrong write positions")
+
+
+def gates(opening, reply, header, raw, report):
+    # Apply the predeclared rules to the first, unprimed read of each set.
+    def shared(row, minimum, stops):
+        return dict(exact=row["exact"] >= minimum, withdrawals=row["withdrawn"] == stops,
+                    falsePreview=row["falsePreview"] == 0, wrongPair=row["wrongPair"] == 0)
+    first = shared(opening, 244, 32)
+    first.update(requested=opening["right"] >= 137,
+                 missing=not report["reader"]["removals"]["proposedWhenGone"],
+                 p95=sorted(r[-1] for r in raw[:FIRST])[243] * 1000 <= header["frequency"])
+    follow = shared(reply, 92, 24)
+    follow.update(authority=all(not s[k] for s in report["port"]["schedules"].values()
+                                for k in ("gateErrors","duplicates","withoutAuthority")))
+    check(first == report["reader"]["gates"] and follow == report["port"]["gates"], "gate mismatch")
+    return [stage + "/" + k for stage,g in (("opening",first),("reply",follow)) for k,v in g.items() if not v]
+
+
+def recorded():
+    ledger = DATA / "SHA256SUMS.txt"
+    check(digest(ledger) == "25304ca1516ad250e39e3431098407ed0bfcd4cf7aac6805bf2b6fa72ee7659a", "changed evidence manifest")
+    for row in ledger.read_text("utf8").splitlines():
+        pin, name = row.split("  ", 1)
+        path = (DATA / name).resolve(strict=True)
+        check(path.is_relative_to(DATA) and digest(path) == pin, "changed evidence " + name)
+    protocol = load(DATA / "procedure.json")
+    check(protocol["files"]["commitments"] == digest(DATA / "commitments.json"), "wrong input manifest")
+    check(protocol["files"]["freeze"] == digest(DATA / "freeze.json"), "wrong build")
+    groups = protocol["groups"]
+    modes = protocol["modes"]
+    check(len(groups) == 2 and len(set(groups)) == 2 and all(g in "ABCDEFGHIJKLMNOPQRSTUVWXYZ" and len(g) == 1 for g in groups), "groups")
+    check(len(modes) == len(set(modes)) == 16 and modes[0] == "passive", "schedules")
+    report = load(DATA / "results.json")["sets"]
+    controls = load(DATA / "paired.json")["sets"]
+    totals, comparators = Counter(), {"base": Counter(), "prior_head": Counter()}
+    for group in groups:
+        base = DATA / group
+        for key, pin in load(DATA / "commitments.json")[group].items():
+            file = (base / key).resolve(strict=True)
+            check(file.is_relative_to(base) and digest(file) == pin, "changed author file " + key)
+        first = load(base / "sealed/cases.json")
+        after = load(base / "sealed/answers.json")
+        worlds = load(base / "open/worlds.json")
+        check(len(first) == FIRST and len(after) == 96 and len(worlds) == 4, "scene count")
+        check([r[:4] for r in first] == load(base / "open/masked.json"), "different openings")
+        check([r[:5] for r in after] == load(base / "open/follow.json"), "different replies")
+        for stage, cases in (("first",first),("next",after)):
+            ratings = load(base / ("review/" + stage + ".json"))
+            recount(cases, ratings, None, report[group]["review"][stage])
+        ref = {}
+        for host in HOSTS:
+            source = report[group]["hosts"][host]
+            folder = DATA / "predictions" / group
+            lock = digest(DATA / "procedure.json")
+            r_head, r_rows = read_trace(folder, lock, "reader", host, 1888)
+            p_head, p_rows = read_trace(folder, lock, "port", host, TOTAL * len(modes))
+            opening = recount(first, r_rows[:FIRST], r_head["frequency"], source["reader"])
+            reply = recount(after, p_rows[FIRST:TOTAL], p_head["frequency"], source["port"])
+            removed(first, worlds, r_rows, source["reader"]["removals"])
+            writes(first + after, modes, p_head, p_rows, source["port"])
+            bad = gates(opening, reply, r_head, r_rows, source)
+            print(group, host, "missed thresholds", bad or "none")
+            for control, size in (("base",1888), ("prior_head",256), ("warm",256)):
+                head, trace = read_trace(folder, lock, control, host, size)
+                start = recount(first, trace[:FIRST], head["frequency"], source[control])
+                if control == "warm":
+                    check([r[:-1] for r in trace] == [r[:-1] for r in r_rows[:FIRST]], "prewarm changed result")
+                    continue
+                if control == "base":
+                    removed(first, worlds, trace, source[control]["removals"])
+                hdr, tr = read_trace(folder / control, lock, "port", host, TOTAL * len(modes))
+                check(hdr["payload"] == p_head["payload"], "different control stimuli")
+                results = controls[group][host][control]["control"]
+                end = recount(after, tr[FIRST:TOTAL], hdr["frequency"], results)
+                writes(first + after, modes, hdr, tr, results)
+                if host == HOSTS[0]:
+                    comparators[control].update(start)
+                    comparators[control].update(end)
+            for stage, rows in (("reader", r_rows), ("port", p_rows)):
+                decisions = [r[:-1] for r in rows]
+                check(ref.setdefault(stage,decisions) == decisions, "cross-host drift " + group + " " + stage)
+            if host == HOSTS[0]:
+                totals.update(opening)
+                totals.update(reply)
+                print(group, "opening", opening["exact"], "reply", reply["exact"])
+    for name, counts in comparators.items():
+        print("Comparison", name, dict(counts))
+    print("Recorded once per turn", dict(totals))
+    print("Evidence integrity verified. Qualification is a separate result.")
+    return protocol
+
+
+def replay(args, protocol):
+    # Load the repository helpers only. They copy the allowlisted SDK into a
+    # temporary folder and verify its manifest before loading its probes.
+    sys.path.insert(0, str(HERE / "Developer"))
+    import trials
+    hosts = ["dotnet"] + (["godot"] if args.engine else []) + (["unity"] if args.editor else [])
+    check(digest(args.kit / "SHA256SUMS.txt") == "af08447290459dd0fcd071e6a35791fe89be5fc04ec2ebd49340649edd15e36d",
+          "use the pinned Preview 9 kit")
+    with trials.verified(args.kit) as (_, follow, root):
+        check(list(follow.MODES) == protocol["modes"], "different schedules")
+        kit = follow.load_files(root)
+        for group in protocol["groups"]:
+            public = DATA / group / "open"
+            views = load(public / "worlds.json")
+            worlds = [{**w,"public_nouns":sorted({s for obj in w["items"] for s in [obj["label"],*obj["names"]]})}
+                      for w in views]
+            one, two = load(public / "masked.json"), load(public / "follow.json")
+            for kind in ("reader","port"):
+                with follow.runner(kit, dialogue=kind == "port") as probe:
+                    if kind == "port":
+                        batch = follow.payload(probe, worlds, [[*row,""] for row in one] + two)
+                    else:
+                        original, hidden = probe.dataset(dict(worlds=worlds,cases=one))
+                        check(not any(hidden),"unexpected label")
+                        batch = dict(worlds=[],turns=[],prewarm=False)
+                        for slot in range(-1,6):
+                            prefix = "" if slot < 0 else f"drop{slot}."
+                            for w in original["worlds"]:
+                                batch["worlds"].append({**w,"id":prefix+w["id"],
+                                                        "items":[o for i,o in enumerate(w["items"]) if i != slot]})
+                            batch["turns"].extend([[prefix+t[0],*t[1:]] for t in original["turns"]])
+                        batch["turns"].extend([t[:4] for t in two])
+                    for host in hosts:
+                        head, rows = read_trace(DATA / "predictions" / group, digest(DATA / "procedure.json"),
+                                                kind, host, len(batch["turns"]))
+                        check(sha256(follow.encode(batch)).hexdigest() == head["payload"], "input mismatch")
+                        result = probe.launch(host, batch, args.engine, args.editor)
+                        columns = head["columns"][:-1]
+                        differences = [i for i,(actual, old) in enumerate(zip(result["rows"],rows,strict=True))
+                                       if [actual[k] for k in columns] != old[:-1]]
+                        print("Live",group,host,kind,len(rows),"rows.",len(differences),"differences")
+                        check(not differences,"drift at rows " + repr(differences[:10]))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--kit",type=Path,help="also replay with this built DevKit directory")
+    parser.add_argument("--engine",type=Path,help="include a local Godot console binary")
+    parser.add_argument("--editor",type=Path,help="include Unity's managed toolchain")
+    options = parser.parse_args()
+    if options.kit is None and (options.engine or options.editor):
+        parser.error("pass --kit for live execution")
+    plan = recorded()
+    if options.kit is not None:
+        replay(options,plan)

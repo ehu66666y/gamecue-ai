@@ -1,0 +1,94 @@
+using System;
+using System.Diagnostics;
+using System.Globalization;
+using System.IO;
+using System.Text.Json;
+using System.Threading;
+using LSM.GameAI;
+
+// A row is a fresh synthetic actor. Supply previously confirmed cosmetic
+// gestures as receipts. Never send the expected decisions to the provider.
+static class Beats
+{
+    static string Index(int value) => "{\"choice\":" + value.ToString(CultureInfo.InvariantCulture) + "}";
+
+    sealed class Beat
+    {
+        public string scene { get; set; }
+        public string plot { get; set; }
+        public string beat { get; set; }
+        public string tone { get; set; }
+        public string[] choices { get; set; }
+        public string[] traits { get; set; }
+        public string[] played { get; set; }
+    }
+
+    static void Check(bool ok)
+    {
+        if (!ok) throw new InvalidOperationException("Unusable beat");
+    }
+
+    static void RunOne(StoryWorker worker, Beat row, int budget)
+    {
+        var actor = new StoryAdvisor("lab","probe","npc",row.choices,true,row.traits);
+        long now = 0;
+        foreach (string prior in row.played)
+        {
+            Check(actor.Update(now,row.scene,row.plot,row.beat,row.tone));
+            var ticket = actor.Request(now);
+            int i = Array.IndexOf(ticket.Choices,prior);
+            Check(i>=0 && actor.Resolve(ticket,now,Index(i+1),true)==prior && actor.Report(ticket,now,true));
+            now += 5000;
+        }
+        Check(actor.Update(now,row.scene,row.plot,row.beat,row.tone));
+        var ask = actor.Request(now,budget);
+        Check(ask!=null);
+        var watch = Stopwatch.StartNew();
+        void Record(string status,string decision="")
+        {
+            watch.Stop();
+            Console.WriteLine(JsonSerializer.Serialize(new {status,decision,ms=watch.ElapsedMilliseconds}));
+        }
+        while (!worker.Ready && watch.ElapsedMilliseconds < budget) Thread.Sleep(1);
+        int left = budget-(int)watch.ElapsedMilliseconds;
+        if (!worker.Ready || left <= 0)
+        {
+            actor.Interrupt();
+            Record("timeout");
+            return;
+        }
+        int job = worker.Submit(StoryAdvisor.Instructions,ask.Prompt,ask.Choices.Length,left);
+        if (job <= 0) { actor.Interrupt(); Record("busy"); return; }
+        StoryWorker.Reply reply;
+        while ((reply=worker.Poll())==null && watch.ElapsedMilliseconds<budget) Thread.Sleep(1);
+        long elapsed=watch.ElapsedMilliseconds;
+        if (reply==null || elapsed>=budget)
+        {
+            worker.Cancel();
+            actor.Interrupt();
+            Record("timeout");
+            return;
+        }
+        if (reply.Job!=job || reply.Error!="")
+        {
+            actor.Interrupt();
+            Record(reply.Job==job && reply.Error=="timeout" ? "timeout" : "invalid");
+            return;
+        }
+        string picked=actor.Resolve(ask,now+elapsed,reply.Wire,true);
+        if (picked=="" && reply.Wire!=Index(0)) { Record("invalid"); return; }
+        if (picked!="") Check(actor.Report(ask,now+elapsed,false));
+        Check(actor.Resolve(ask,now+elapsed,reply.Wire,true)=="");
+        Record("ok",picked=="" ? "still" : picked);
+    }
+
+    public static int Main(string[] args)
+    {
+        int budget=int.Parse(args[2],CultureInfo.InvariantCulture);
+        Beat[] rows=JsonSerializer.Deserialize<Beat[]>(File.ReadAllBytes("markers.json"));
+        using var worker=new StoryWorker();
+        Check(LocalStory.Start(worker,int.Parse(args[0],CultureInfo.InvariantCulture),args[1]));
+        foreach (Beat row in rows) RunOne(worker,row,budget);
+        return 0;
+    }
+}

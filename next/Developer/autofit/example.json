@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "environment": "birch-station",
+  "tasks": [
+    {
+      "id": "station.ask",
+      "kind": "answer",
+      "fallback": "unknown",
+      "sources": {
+        "zh-CN": "example/desk.json",
+        "en": "example/desk.en.json"
+      },
+      "train": "example/train.json",
+      "validation": "example/validation.json"
+    }
+  ]
+}

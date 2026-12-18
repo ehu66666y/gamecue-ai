@@ -1,0 +1,8 @@
+[
+  {"id":"a1","role":"usher","plot":"opens_hall","beat":"welcome","tone":"polite","traits":["sociable"],"choices":["Palm.Turn","visor_dip"],"played":[]},
+  {"id":"a2","role":"usher","plot":"explains_route","beat":"offers_map","tone":"helpful","words":["wayfinding"],"choices":["Palm.Turn","visor_dip"],"played":["visor_dip"]},
+  {"id":"b1","role":"pilot","plot":"opens_airlock","beat":"welcome","tone":"polite","traits":["steady"],"choices":["visor_dip","Palm.Turn"],"played":[]},
+  {"id":"b2","role":"pilot","plot":"takes_watch","beat":"confirms_clearance","tone":"crisp","words":["radio"],"choices":["visor_dip","Palm.Turn"],"played":[]},
+  {"id":"c1","role":"usher","plot":"holds_door","beat":"waits_for_music","tone":"hushed","choices":["Palm.Turn","visor_dip"],"played":[]},
+  {"id":"c2","role":"pilot","plot":"checks_weather","beat":"listens_for_static","tone":"hushed","choices":["Palm.Turn","visor_dip"],"played":["visor_dip","visor_dip"]}
+]

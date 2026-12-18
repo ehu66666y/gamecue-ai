@@ -1,0 +1,496 @@
+{
+  "scope": "Development only. Previously disclosed labels informed feature selection.",
+  "training": {
+    "files": {
+      "dialogue.tsv": {
+        "rows": 240,
+        "intents": {
+          "small_nod": 80,
+          "index_raise": 80,
+          "still": 80
+        },
+        "sha256": "31b28ec388c4a6dfdda3443c78fd6fb3bf3b32b827508c2f0c0a1a6a6d4b7483"
+      },
+      "situations.tsv": {
+        "rows": 180,
+        "intents": {
+          "still": 60,
+          "index_raise": 60,
+          "small_nod": 60
+        },
+        "sha256": "779f0f96b1b4bd5aec94b0641a3e75c55f3f89d42df31a452ea06a49746ae3bc"
+      }
+    },
+    "rows": 420,
+    "distinctBeats": 418,
+    "distinctTones": 150,
+    "toneVariants": {
+      "count_the_beats_before_entry": {
+        "rhythmic": "index_raise",
+        "precise": "index_raise"
+      },
+      "hold_back_a_complaint": {
+        "tactful": "still",
+        "restrained": "still"
+      }
+    }
+  },
+  "model": {
+    "bytes": 34481,
+    "sha256": "1b5dd4763ed6e879bdf9103a2e1166f271c2559895f499577f1025377670dc72",
+    "features": 1548,
+    "repeat": 2,
+    "margin": 100
+  },
+  "oldSceneBeatsReused": 0,
+  "oldIntents": {
+    "index_raise": 19,
+    "still": 21,
+    "small_nod": 20
+  },
+  "comparisons": {
+    "legacyLeaveSceneOut": {
+      "match": 27,
+      "unwanted": 1,
+      "missed": 32,
+      "other": 0,
+      "error": 0
+    },
+    "raw420": {
+      "match": 33,
+      "unwanted": 4,
+      "missed": 22,
+      "other": 1,
+      "error": 0
+    },
+    "studio420": {
+      "match": 42,
+      "unwanted": 1,
+      "missed": 17,
+      "other": 0,
+      "error": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "cue_001",
+      "intent": "index_raise",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "index_raise",
+      "studio420": "index_raise"
+    },
+    {
+      "id": "cue_002",
+      "intent": "still",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "still",
+      "studio420": "still"
+    },
+    {
+      "id": "cue_003",
+      "intent": "small_nod",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "small_nod",
+      "studio420": "small_nod"
+    },
+    {
+      "id": "cue_004",
+      "intent": "still",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "still",
+      "studio420": "still"
+    },
+    {
+      "id": "cue_005",
+      "intent": "still",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "still",
+      "studio420": "still"
+    },
+    {
+      "id": "cue_006",
+      "intent": "small_nod",
+      "legacyLeaveSceneOut": "small_nod",
+      "raw420": "small_nod",
+      "studio420": "small_nod"
+    },
+    {
+      "id": "cue_007",
+      "intent": "index_raise",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "index_raise",
+      "studio420": "index_raise"
+    },
+    {
+      "id": "cue_008",
+      "intent": "still",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "still",
+      "studio420": "still"
+    },
+    {
+      "id": "cue_009",
+      "intent": "small_nod",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "still",
+      "studio420": "small_nod"
+    },
+    {
+      "id": "cue_010",
+      "intent": "index_raise",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "still",
+      "studio420": "still"
+    },
+    {
+      "id": "cue_011",
+      "intent": "still",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "still",
+      "studio420": "still"
+    },
+    {
+      "id": "cue_012",
+      "intent": "small_nod",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "small_nod",
+      "studio420": "small_nod"
+    },
+    {
+      "id": "cue_013",
+      "intent": "small_nod",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "still",
+      "studio420": "still"
+    },
+    {
+      "id": "cue_014",
+      "intent": "small_nod",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "still",
+      "studio420": "still"
+    },
+    {
+      "id": "cue_015",
+      "intent": "index_raise",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "still",
+      "studio420": "index_raise"
+    },
+    {
+      "id": "cue_016",
+      "intent": "still",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "still",
+      "studio420": "still"
+    },
+    {
+      "id": "cue_017",
+      "intent": "still",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "still",
+      "studio420": "still"
+    },
+    {
+      "id": "cue_018",
+      "intent": "small_nod",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "small_nod",
+      "studio420": "small_nod"
+    },
+    {
+      "id": "cue_019",
+      "intent": "index_raise",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "still",
+      "studio420": "still"
+    },
+    {
+      "id": "cue_020",
+      "intent": "still",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "still",
+      "studio420": "still"
+    },
+    {
+      "id": "cue_021",
+      "intent": "small_nod",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "small_nod",
+      "studio420": "small_nod"
+    },
+    {
+      "id": "cue_022",
+      "intent": "still",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "small_nod",
+      "studio420": "still"
+    },
+    {
+      "id": "cue_023",
+      "intent": "index_raise",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "still",
+      "studio420": "still"
+    },
+    {
+      "id": "cue_024",
+      "intent": "small_nod",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "small_nod",
+      "studio420": "small_nod"
+    },
+    {
+      "id": "cue_025",
+      "intent": "small_nod",
+      "legacyLeaveSceneOut": "small_nod",
+      "raw420": "still",
+      "studio420": "still"
+    },
+    {
+      "id": "cue_026",
+      "intent": "still",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "still",
+      "studio420": "still"
+    },
+    {
+      "id": "cue_027",
+      "intent": "index_raise",
+      "legacyLeaveSceneOut": "index_raise",
+      "raw420": "still",
+      "studio420": "still"
+    },
+    {
+      "id": "cue_028",
+      "intent": "index_raise",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "still",
+      "studio420": "still"
+    },
+    {
+      "id": "cue_029",
+      "intent": "still",
+      "legacyLeaveSceneOut": "index_raise",
+      "raw420": "index_raise",
+      "studio420": "index_raise"
+    },
+    {
+      "id": "cue_030",
+      "intent": "small_nod",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "still",
+      "studio420": "still"
+    },
+    {
+      "id": "cue_031",
+      "intent": "index_raise",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "still",
+      "studio420": "still"
+    },
+    {
+      "id": "cue_032",
+      "intent": "still",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "still",
+      "studio420": "still"
+    },
+    {
+      "id": "cue_033",
+      "intent": "small_nod",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "still",
+      "studio420": "still"
+    },
+    {
+      "id": "cue_034",
+      "intent": "still",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "still",
+      "studio420": "still"
+    },
+    {
+      "id": "cue_035",
+      "intent": "index_raise",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "still",
+      "studio420": "still"
+    },
+    {
+      "id": "cue_036",
+      "intent": "small_nod",
+      "legacyLeaveSceneOut": "small_nod",
+      "raw420": "still",
+      "studio420": "still"
+    },
+    {
+      "id": "cue_037",
+      "intent": "index_raise",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "index_raise",
+      "studio420": "index_raise"
+    },
+    {
+      "id": "cue_038",
+      "intent": "small_nod",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "still",
+      "studio420": "still"
+    },
+    {
+      "id": "cue_039",
+      "intent": "small_nod",
+      "legacyLeaveSceneOut": "small_nod",
+      "raw420": "index_raise",
+      "studio420": "small_nod"
+    },
+    {
+      "id": "cue_040",
+      "intent": "still",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "index_raise",
+      "studio420": "still"
+    },
+    {
+      "id": "cue_041",
+      "intent": "still",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "still",
+      "studio420": "still"
+    },
+    {
+      "id": "cue_042",
+      "intent": "index_raise",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "index_raise",
+      "studio420": "index_raise"
+    },
+    {
+      "id": "cue_043",
+      "intent": "small_nod",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "small_nod",
+      "studio420": "small_nod"
+    },
+    {
+      "id": "cue_044",
+      "intent": "index_raise",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "index_raise",
+      "studio420": "index_raise"
+    },
+    {
+      "id": "cue_045",
+      "intent": "still",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "still",
+      "studio420": "still"
+    },
+    {
+      "id": "cue_046",
+      "intent": "small_nod",
+      "legacyLeaveSceneOut": "small_nod",
+      "raw420": "still",
+      "studio420": "small_nod"
+    },
+    {
+      "id": "cue_047",
+      "intent": "index_raise",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "index_raise",
+      "studio420": "index_raise"
+    },
+    {
+      "id": "cue_048",
+      "intent": "still",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "index_raise",
+      "studio420": "still"
+    },
+    {
+      "id": "cue_049",
+      "intent": "index_raise",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "index_raise",
+      "studio420": "index_raise"
+    },
+    {
+      "id": "cue_050",
+      "intent": "still",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "still",
+      "studio420": "still"
+    },
+    {
+      "id": "cue_051",
+      "intent": "small_nod",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "still",
+      "studio420": "still"
+    },
+    {
+      "id": "cue_052",
+      "intent": "index_raise",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "still",
+      "studio420": "still"
+    },
+    {
+      "id": "cue_053",
+      "intent": "still",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "still",
+      "studio420": "still"
+    },
+    {
+      "id": "cue_054",
+      "intent": "index_raise",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "index_raise",
+      "studio420": "index_raise"
+    },
+    {
+      "id": "cue_055",
+      "intent": "small_nod",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "still",
+      "studio420": "still"
+    },
+    {
+      "id": "cue_056",
+      "intent": "still",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "still",
+      "studio420": "still"
+    },
+    {
+      "id": "cue_057",
+      "intent": "index_raise",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "still",
+      "studio420": "index_raise"
+    },
+    {
+      "id": "cue_058",
+      "intent": "small_nod",
+      "legacyLeaveSceneOut": "small_nod",
+      "raw420": "small_nod",
+      "studio420": "small_nod"
+    },
+    {
+      "id": "cue_059",
+      "intent": "still",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "still",
+      "studio420": "still"
+    },
+    {
+      "id": "cue_060",
+      "intent": "index_raise",
+      "legacyLeaveSceneOut": "still",
+      "raw420": "still",
+      "studio420": "index_raise"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "cues": [
+    {
+      "id": "station.ask",
+      "kind": "dialogue",
+      "language": "en",
+      "input": "Where can I get a trail map?",
+      "routes": [
+        {"id": "map", "label": "Find a map or get directions", "text": "The map hangs behind the door. Mark the forks in red before you head up."},
+        {"id": "repair", "label": "Get a bike fixed", "text": "Wheel it into the yard and ring the bell. The mechanic will come out."}
+      ],
+      "fallback": "I couldn't tell you. Try the station master when she gets back."
+    }
+  ]
+}

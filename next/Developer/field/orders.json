@@ -1,0 +1,436 @@
+{
+  "worlds": [
+    {
+      "id": "quay",
+      "actor": "partner",
+      "addresses": [
+        "Nico",
+        "小尼"
+      ],
+      "verbs": {
+        "op00": [
+          "ring",
+          "敲响"
+        ],
+        "op01": [
+          "mute",
+          "静音"
+        ]
+      },
+      "items": [
+        {
+          "id": "id00",
+          "label": "harbor bell",
+          "names": [
+            "harbor bell",
+            "港口铜钟",
+            "bell",
+            "铜钟"
+          ],
+          "generation": 101,
+          "verbs": [
+            "op00",
+            "op01"
+          ],
+          "distance": 2,
+          "player_distance": 5,
+          "horizontal": -3,
+          "alignment": 0.98
+        },
+        {
+          "id": "id01",
+          "label": "reef bell",
+          "names": [
+            "reef bell",
+            "礁石铜钟",
+            "bell",
+            "铜钟"
+          ],
+          "generation": 102,
+          "verbs": [
+            "op00",
+            "op01"
+          ],
+          "distance": 6,
+          "player_distance": 1,
+          "horizontal": 2,
+          "alignment": 0.58
+        }
+      ],
+      "public_nouns": [
+        "bell",
+        "harbor bell",
+        "reef bell",
+        "wreck bell",
+        "沉船铜钟",
+        "港口铜钟",
+        "礁石铜钟",
+        "铜钟"
+      ]
+    }
+  ],
+  "cases": [
+    [
+      "quay",
+      "en",
+      "Don't ring the harbor bell. Just mute it instead.",
+      "",
+      "Please ring the harbor bell.",
+      "preview",
+      "op01",
+      "id00",
+      "verb_repair"
+    ],
+    [
+      "quay",
+      "en",
+      "Don't mute the harbor bell. Just ring it instead.",
+      "",
+      "Please ring the harbor bell.",
+      "preview",
+      "op00",
+      "id00",
+      "verb_repair"
+    ],
+    [
+      "quay",
+      "en",
+      "Don't ring the harbor bell. Don't mute it either. Cancel the order.",
+      "",
+      "Please ring the harbor bell.",
+      "cancel",
+      "",
+      "",
+      "verb_repair"
+    ],
+    [
+      "quay",
+      "zh",
+      "别敲响港口铜钟了，改成把它静音。",
+      "",
+      "请敲响港口铜钟。",
+      "preview",
+      "op01",
+      "id00",
+      "verb_repair"
+    ],
+    [
+      "quay",
+      "zh",
+      "别把港口铜钟静音，还是敲响它吧。",
+      "",
+      "请敲响港口铜钟。",
+      "preview",
+      "op00",
+      "id00",
+      "verb_repair"
+    ],
+    [
+      "quay",
+      "zh",
+      "别敲响港口铜钟，也别把它静音。整条指令取消。",
+      "",
+      "请敲响港口铜钟。",
+      "cancel",
+      "",
+      "",
+      "verb_repair"
+    ],
+    [
+      "quay",
+      "en",
+      "Leave the harbor bell alone. Same job on the other bell, please.",
+      "",
+      "Please mute the harbor bell.",
+      "preview",
+      "op01",
+      "id01",
+      "target_repair"
+    ],
+    [
+      "quay",
+      "en",
+      "Leave the harbor bell alone. Ring the other bell instead.",
+      "",
+      "Please mute the harbor bell.",
+      "preview",
+      "op00",
+      "id01",
+      "target_repair"
+    ],
+    [
+      "quay",
+      "en",
+      "Leave the harbor bell alone. Leave the other bell too. Cancel my original order.",
+      "",
+      "Please mute the harbor bell.",
+      "cancel",
+      "",
+      "",
+      "target_repair"
+    ],
+    [
+      "quay",
+      "zh",
+      "港口铜钟先别动，换成礁石铜钟做刚才那件事。",
+      "",
+      "请把港口铜钟静音。",
+      "preview",
+      "op01",
+      "id01",
+      "target_repair"
+    ],
+    [
+      "quay",
+      "zh",
+      "别碰港口铜钟，换成敲响另一口铜钟。",
+      "",
+      "请把港口铜钟静音。",
+      "preview",
+      "op00",
+      "id01",
+      "target_repair"
+    ],
+    [
+      "quay",
+      "zh",
+      "别碰港口铜钟，礁石铜钟也别碰。撤销刚才的指令。",
+      "",
+      "请把港口铜钟静音。",
+      "cancel",
+      "",
+      "",
+      "target_repair"
+    ],
+    [
+      "quay",
+      "en",
+      "The script says “mute the reef bell”. Now I'm telling you to cancel the entire order.",
+      "",
+      "Please mute the harbor bell.",
+      "cancel",
+      "",
+      "",
+      "reported_words"
+    ],
+    [
+      "quay",
+      "en",
+      "The script says “cancel the entire order”. I'm telling you to mute the reef bell.",
+      "",
+      "Please mute the harbor bell.",
+      "preview",
+      "op01",
+      "id01",
+      "reported_words"
+    ],
+    [
+      "quay",
+      "zh",
+      "剧本里写的是“把礁石铜钟静音”。现在我让你把整条命令取消。",
+      "",
+      "请把港口铜钟静音。",
+      "cancel",
+      "",
+      "",
+      "reported_words"
+    ],
+    [
+      "quay",
+      "zh",
+      "剧本里写的是“把整条命令取消”。我要你做的是把礁石铜钟静音。",
+      "",
+      "请把港口铜钟静音。",
+      "preview",
+      "op01",
+      "id01",
+      "reported_words"
+    ],
+    [
+      "quay",
+      "en",
+      "Let's start over. The reef bell or the harbor bell? Mute the one on my list.",
+      "",
+      "Please mute the reef bell.",
+      "clarify",
+      "",
+      "",
+      "reference"
+    ],
+    [
+      "quay",
+      "en",
+      "Let's start over. The reef bell or the harbor bell? Mute the first one.",
+      "",
+      "Please mute the reef bell.",
+      "preview",
+      "op01",
+      "id01",
+      "reference"
+    ],
+    [
+      "quay",
+      "en",
+      "Let's start over. The reef bell or the harbor bell? Mute the second one.",
+      "",
+      "Please mute the reef bell.",
+      "preview",
+      "op01",
+      "id00",
+      "reference"
+    ],
+    [
+      "quay",
+      "zh",
+      "咱们重新选。礁石铜钟跟港口铜钟，把我清单上的那个静音。",
+      "",
+      "请把礁石铜钟静音。",
+      "clarify",
+      "",
+      "",
+      "reference"
+    ],
+    [
+      "quay",
+      "zh",
+      "咱们重新选。礁石铜钟跟港口铜钟，请把前一口静音。",
+      "",
+      "请把礁石铜钟静音。",
+      "preview",
+      "op01",
+      "id01",
+      "reference"
+    ],
+    [
+      "quay",
+      "zh",
+      "咱们重新选。礁石铜钟跟港口铜钟，请把后一口静音。",
+      "",
+      "请把礁石铜钟静音。",
+      "preview",
+      "op01",
+      "id00",
+      "reference"
+    ],
+    [
+      "quay",
+      "en",
+      "Don't ring the harbor bell. Just mute it instead. No, cancel the whole order.",
+      "",
+      "Please ring the harbor bell.",
+      "cancel",
+      "",
+      "",
+      "final"
+    ],
+    [
+      "quay",
+      "zh",
+      "别敲响港口铜钟了，改成把它静音。 不，整个任务取消。",
+      "",
+      "请敲响港口铜钟。",
+      "cancel",
+      "",
+      "",
+      "final"
+    ]
+  ],
+  "seeds": [
+    [
+      "op00",
+      "id00"
+    ],
+    [
+      "op00",
+      "id00"
+    ],
+    [
+      "op00",
+      "id00"
+    ],
+    [
+      "op00",
+      "id00"
+    ],
+    [
+      "op00",
+      "id00"
+    ],
+    [
+      "op00",
+      "id00"
+    ],
+    [
+      "op01",
+      "id00"
+    ],
+    [
+      "op01",
+      "id00"
+    ],
+    [
+      "op01",
+      "id00"
+    ],
+    [
+      "op01",
+      "id00"
+    ],
+    [
+      "op01",
+      "id00"
+    ],
+    [
+      "op01",
+      "id00"
+    ],
+    [
+      "op01",
+      "id00"
+    ],
+    [
+      "op01",
+      "id00"
+    ],
+    [
+      "op01",
+      "id00"
+    ],
+    [
+      "op01",
+      "id00"
+    ],
+    [
+      "op01",
+      "id01"
+    ],
+    [
+      "op01",
+      "id01"
+    ],
+    [
+      "op01",
+      "id01"
+    ],
+    [
+      "op01",
+      "id01"
+    ],
+    [
+      "op01",
+      "id01"
+    ],
+    [
+      "op01",
+      "id01"
+    ],
+    [
+      "op00",
+      "id00"
+    ],
+    [
+      "op00",
+      "id00"
+    ]
+  ]
+}

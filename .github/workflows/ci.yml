@@ -39,6 +39,16 @@ jobs:
         run: python -I -B -S preview/build.py --out .artifacts/preview095
       - name: Replay the 420 three-turn corrections and cancellations on .NET
         run: python -I -B -S .artifacts/preview095/DevKit/turns/sequences.py --kit .artifacts/preview095/DevKit --out .artifacts/turns095.json
+      - name: Rebuild the 1.0 development kit from the pinned sources
+        run: python -I -B -S -X utf8 next/build.py --out .artifacts/edge10
+      - name: Verify the Preview 9 records and compare a fresh .NET replay
+        run: python -I -B -S -X utf8 next/verify.py --kit .artifacts/edge10/DevKit
+      - name: Check the English and Chinese charts against the same records
+        run: python -I -B -S -X utf8 next/charts.py --check
+      - name: Check stock and adapted story bindings without running a model
+        run: python -I -B -S -X utf8 next/test_stage_story.py --kit .artifacts/edge10
+      - name: Check both turns and all 16 host schedules in the bilingual bell tutorial
+        run: python -I -B -S -X utf8 .artifacts/edge10/order_check.py --out .artifacts/edge10-orders.json
       - run: dotnet tests/perception/bin/Release/net10.0/Perception.Tests.dll
       - run: dotnet tests/coordination/bin/Release/net10.0/Coordination.Tests.dll
       - run: dotnet tests/GameAI.Review.Tests/bin/Release/net10.0/GameAI.Review.Tests.dll
@@ -129,5 +139,13 @@ jobs:
         with:
           name: GameCueAI-Developer-Kits
           path: dist/0.8.0/
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: matrix.os == 'ubuntu-latest' && github.event_name != 'pull_request'
+        with:
+          name: GameCueAI-1.0-Development
+          path: .artifacts/edge10/
+          include-hidden-files: true
           if-no-files-found: error
           retention-days: 7

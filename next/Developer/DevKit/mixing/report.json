@@ -1,0 +1,122 @@
+{
+  "scene": "Night Mix",
+  "engine": "Godot 4.8.stable.official.6b1d9928d",
+  "renderer": "OpenGL 3 compatibility",
+  "audio_driver": "Dummy",
+  "headless": {
+    "checks": 187,
+    "failures": 0
+  },
+  "offscreen_windows": [
+    {
+      "checks": 199,
+      "failures": 0,
+      "size": [
+        960,
+        540
+      ],
+      "frames": [
+        "01-studio-cn.png",
+        "02-preview-cn.png",
+        "03-preview-en.png",
+        "04-verified-en.png",
+        "05-undo-en.png",
+        "06-finish-cn.png"
+      ]
+    },
+    {
+      "checks": 199,
+      "failures": 0,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": [
+        "01-studio-cn.png",
+        "02-preview-cn.png",
+        "03-preview-en.png",
+        "04-verified-en.png",
+        "05-undo-en.png",
+        "06-finish-cn.png"
+      ]
+    },
+    {
+      "checks": 199,
+      "failures": 0,
+      "size": [
+        1440,
+        810
+      ],
+      "frames": [
+        "01-studio-cn.png",
+        "02-preview-cn.png",
+        "03-preview-en.png",
+        "04-verified-en.png",
+        "05-undo-en.png",
+        "06-finish-cn.png"
+      ]
+    },
+    {
+      "checks": 199,
+      "failures": 0,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": [
+        "01-studio-cn.png",
+        "02-preview-cn.png",
+        "03-preview-en.png",
+        "04-verified-en.png",
+        "05-undo-en.png",
+        "06-finish-cn.png"
+      ]
+    }
+  ],
+  "source_sha256_lf": {
+    "night_mix.tscn": "6baf02949b5cb63d4ff7f837caea3c526436d0f5c4dd7a18f99d6fad9e57b7c9",
+    "night_mix.gd": "f1df1aa1dd977a7209cca8cc6b43076aec38560ac8ca505960fb4585fe6ae452",
+    "night_mix_board.gd": "342dea2c706bb34f3e335682856cd3d1d519fb196ef4cbd35921842d12e59e9e",
+    "night_mix_skin.gd": "eb7ebf16e55d366fdf5056b6cfc59d0325ec3350de2a672e856aaa79e2df4438",
+    "night_mix_checks.gd": "9fe115d171e9fc3da8b0dad6714548864c2a694ab3b84e3f110757c1b75b5977",
+    "check.py": "32d32e27309484de4c8ca49fe87921701d0d63affbf0578edcfa871f8cf4b4f7"
+  },
+  "reader_sha256": {
+    "attention.gd": "910dc8e3168c12924b1c9b1920b134958bba6ce720d6c4d605d2746ec182936e",
+    "burst_budget.gd": "42c1a4139e9e5a1ffdd4b7ce4f5d5c548a175842c70e3d3606a5faaa0101cf2e",
+    "claim_board.gd": "a1212fabf600cd09e9b4ea2d9e9eb24623686dbf6e3d9142416e18dc2d36451c",
+    "claim_room.gd": "9ec2386d304d7a3a5d3fd31794652af5ef4f2df2cd0708b2fbf02336bfe195a0",
+    "clue_journal.gd": "dfbbf6b73f87bf12b9c3631c013ea6f38a8357d6a88fed5868515066925c0a05",
+    "command_language.gd": "668a7d84289277b2e70ff7be8d0ef82b0d209382a2a10584a706144e524423bb",
+    "command_port.gd": "85dae7fb065dbf66ce72548104eae183d5bc82e681a907363c4921a054f6cdc9",
+    "commitment_head.gd": "9a5e287a8e1e00d8b530d4be6a2ecf2398db09914ce23cb346fdbc48da130fcc",
+    "dialogue_port.gd": "9f77daecea6dafd988368e83e46670c9924043d31f67e7d337fb72ea80344695",
+    "edit_model.gd": "fe77e90a6d0bfaf89c57e737e1e328fdd14078d10113428b3a9976f1851f8491",
+    "explanation_head.gd": "c7f278b305d31ccc7f357c70265242753bcc4ef92bc3b6eb91ccc60176ce41ae",
+    "gesture_player.gd": "b300e81622e707756af1462e9790a0994a06ac550046a622eef43182e0a64d62",
+    "gesture_recollection.gd": "47a83ec2536fd6caf0ea5418377e6c3dc127b8e1a00a17812ade496ea2dd96ff",
+    "gesture_weights.gd": "75ad416afff770b499fa59b4f67ec941946669be52fa99e8b6fcae49c12a55d9",
+    "local_story.gd": "e0e012e414b2196ef083a6ef0da8d61d978f227c770b1c2c0217113e93d30c57",
+    "local_story_wire.gd": "8baaf8c0d035619df97a8dc35e8bda2de32c3c3d0f75c2f03f033c15088e1549",
+    "mention_head.gd": "ae0ddaf86722172f037e992635727bbb3f8af59dc633cb840116d6491b006a9a",
+    "motion_port.gd": "9c36ab760262f8e679b5f357a8e7cf015d4ee32ab52aca5b8291ef67c3daa063",
+    "observation_budget.gd": "69427b6f7453f63a93f8da788ab7e2d9b9360aa54f8242f81c8b1c12b78f7a3b",
+    "reader_warmup.gd": "ff28f536f39ff8a45b7241d23ca517f0a0457510eeceb507130d3be509d0112a",
+    "reference_frame.gd": "908221edc3e9d14e5985040bb41235488efeff10c6a1e62db62d9c63fc2d0d74",
+    "reference_port.gd": "5f4f250599b962dc1e55b4c1c157661fd0714e0fad4bc9a37005f739b99fdef5",
+    "role_model.gd": "5910b256ec7fc12695ca04304159bc8609de7026cd182ba44be9829a3cbd3955",
+    "scene_lexicon.gd": "278495ab5d9c74acd551078b45f5b5d47cf8c89b468ad1ddf455b34f81fe874b",
+    "segment_head.gd": "299a07f3fa6b348694cbad98c7ec999f1220a0a77c63127d1d8380e5ec31d352",
+    "speech.bin": "6d1a4f83398d41954428ab3c4410544a521dca09659c55b6f42516ec43c3025c",
+    "speech_act_head.gd": "50269b9298ce98b15e31e670c6c0527b394a0ee9c18e90f38a0b31488e902a89",
+    "speech_glossary.gd": "321002cd8672b9ba1f5f4eeb05ba0c6ecf9afbec5ae9b97f36d7fd0b22595acd",
+    "speech_head.gd": "823620e51446c69481d6b0959cac784f2d1c7c1020e9405afcf8c7e5627c76d5",
+    "speech_reader.gd": "67d891788fc9a8189adc942bcddd6d3684c7306f64c86ad6425f671690d6e39a",
+    "speech_signals.gd": "f2293c97b6089ccbefbfb069e11620609679f42f086dde59dd55091b381e1f0c",
+    "stance_model.gd": "1f8f74dd13220332d7123f16388624bb80a39731e5c420ad3499d80858b45d8f",
+    "story_advisor.gd": "15cb21f6c4a4cf33197b6818c2156f1a6520e03bc8cdcdaf279330627d32b73a",
+    "story_cast.gd": "175d10c2552adb485f2d576b9a5f651a73817d8c8e4932f3cde191f4ea8c6a97",
+    "story_worker.gd": "261a6884be281c40ba64fec16897dfe9ab8449dace416077f2bb81a50597de5c",
+    "undo_port.gd": "8afe4dcd442d5df5b0aced621df791a91c4f2a987082f1f10d5a3a5bb623e80c"
+  }
+}

@@ -1,0 +1,993 @@
+[
+  {
+    "id": "firefly_press",
+    "actor": "nib",
+    "addresses": [
+      "Nib",
+      "笔头"
+    ],
+    "verbs": {
+      "ink": [
+        "ink",
+        "reink",
+        "roll ink onto",
+        "apply ink to",
+        "上墨",
+        "补墨",
+        "刷墨",
+        "滚墨",
+        "涂墨",
+        "蘸墨",
+        "补点墨",
+        "上一遍墨",
+        "上点墨",
+        "刷层墨"
+      ],
+      "press": [
+        "press",
+        "run through the press",
+        "take a print from",
+        "pull a print from",
+        "压印",
+        "上机压印",
+        "压一张",
+        "印一份",
+        "印一张",
+        "压一份",
+        "压一版"
+      ],
+      "rinse": [
+        "rinse",
+        "rinse off",
+        "wash",
+        "wash off",
+        "clean",
+        "洗",
+        "水洗",
+        "冲洗",
+        "洗一下",
+        "洗净",
+        "冲一下",
+        "冲一冲",
+        "洗一洗"
+      ],
+      "shelve": [
+        "shelve",
+        "put away",
+        "put back",
+        "store",
+        "pack away",
+        "收起来",
+        "归位",
+        "放回去",
+        "收好",
+        "收回去",
+        "放回架子",
+        "放回架上",
+        "收了",
+        "收进柜子",
+        "收一下",
+        "收"
+      ]
+    },
+    "items": [
+      {
+        "id": "fox_cut",
+        "label": "Fox block",
+        "names": [
+          "Fox block",
+          "fox woodblock",
+          "fox carving",
+          "fox",
+          "block",
+          "woodblock",
+          "狐狸木版",
+          "狐狸版",
+          "小狐狸",
+          "狐狸",
+          "木版",
+          "木刻版",
+          "版"
+        ],
+        "verbs": [
+          "ink",
+          "press",
+          "rinse",
+          "shelve"
+        ],
+        "generation": 2,
+        "distance": 0.1409,
+        "player_distance": 1.4157,
+        "horizontal": 0.63158,
+        "alignment": 0.845489
+      },
+      {
+        "id": "pine_cut",
+        "label": "Pine block",
+        "names": [
+          "Pine block",
+          "pine woodblock",
+          "pine tree",
+          "pine carving",
+          "block",
+          "woodblock",
+          "松树木版",
+          "松树版",
+          "青松版",
+          "青松",
+          "松树",
+          "木版",
+          "木刻版",
+          "版"
+        ],
+        "verbs": [
+          "ink",
+          "press",
+          "rinse",
+          "shelve"
+        ],
+        "generation": 1,
+        "distance": 2.4336,
+        "player_distance": 3.2769,
+        "horizontal": -0.28667,
+        "alignment": 0.961282
+      },
+      {
+        "id": "comet_copper",
+        "label": "Comet plate",
+        "names": [
+          "Comet plate",
+          "comet copperplate",
+          "comet",
+          "copperplate",
+          "plate",
+          "彗星铜版",
+          "彗星版",
+          "彗星",
+          "铜版",
+          "版"
+        ],
+        "verbs": [
+          "ink",
+          "press",
+          "rinse",
+          "shelve"
+        ],
+        "generation": 6,
+        "distance": 0.841,
+        "player_distance": 1.9637,
+        "horizontal": 1.12903,
+        "alignment": 0.663035
+      },
+      {
+        "id": "sail_copper",
+        "label": "Sailboat plate",
+        "names": [
+          "Sailboat plate",
+          "boat plate",
+          "sailboat",
+          "copperplate",
+          "plate",
+          "帆船铜版",
+          "帆船版",
+          "帆船",
+          "小船版",
+          "铜版",
+          "版"
+        ],
+        "verbs": [
+          "ink",
+          "press",
+          "rinse",
+          "shelve"
+        ],
+        "generation": 3,
+        "distance": 0.6317,
+        "player_distance": 1.4282,
+        "horizontal": 0.01471,
+        "alignment": 0.999892
+      },
+      {
+        "id": "wheat_seal",
+        "label": "Wheat stamp",
+        "names": [
+          "Wheat stamp",
+          "wheat seal",
+          "wheat",
+          "stamp",
+          "seal",
+          "麦穗章",
+          "小麦印章",
+          "麦穗印章",
+          "麦穗",
+          "印章",
+          "章"
+        ],
+        "verbs": [
+          "ink",
+          "rinse",
+          "shelve"
+        ],
+        "generation": 4,
+        "distance": 2.1853,
+        "player_distance": 2.4534,
+        "horizontal": -0.71579,
+        "alignment": 0.813155
+      },
+      {
+        "id": "pomelo_seal",
+        "label": "Pomelo stamp",
+        "names": [
+          "Pomelo stamp",
+          "citrus stamp",
+          "pomelo seal",
+          "pomelo",
+          "stamp",
+          "seal",
+          "柚子章",
+          "柚子印章",
+          "柚子",
+          "印章",
+          "章"
+        ],
+        "verbs": [
+          "ink",
+          "rinse",
+          "shelve"
+        ],
+        "generation": 2,
+        "distance": 1.1649,
+        "player_distance": 0.6955,
+        "horizontal": -0.55172,
+        "alignment": 0.875578
+      }
+    ]
+  },
+  {
+    "id": "brinewing_refuge",
+    "actor": "tansy",
+    "addresses": [
+      "Tansy",
+      "小菊"
+    ],
+    "verbs": {
+      "weigh": [
+        "weigh",
+        "check the weight of",
+        "checking the weight of",
+        "weigh in",
+        "get a weight on",
+        "put on the scale",
+        "称重",
+        "过秤",
+        "称一下",
+        "称一称",
+        "称称",
+        "称个重",
+        "量体重",
+        "称体重",
+        "上秤",
+        "称下体重"
+      ],
+      "band": [
+        "band",
+        "ring",
+        "put a band on",
+        "get a band on",
+        "tag",
+        "fit a ring on",
+        "戴脚环",
+        "套脚环",
+        "戴个脚环",
+        "套环",
+        "环志",
+        "套上脚环",
+        "戴上脚环",
+        "套个环",
+        "戴环",
+        "套个脚环"
+      ],
+      "feed": [
+        "feed",
+        "give food to",
+        "offer food to",
+        "get some food to",
+        "喂",
+        "投喂",
+        "喂食",
+        "喂点",
+        "喂一下",
+        "开饭",
+        "喂饱",
+        "喂一喂"
+      ],
+      "release": [
+        "release",
+        "set free",
+        "free",
+        "let go",
+        "let out",
+        "return to the wild",
+        "放归",
+        "放走",
+        "放飞",
+        "放生",
+        "放回野外",
+        "放回去",
+        "放回大海",
+        "放了",
+        "放它走"
+      ]
+    },
+    "items": [
+      {
+        "id": "snow_owl",
+        "label": "Snowy owl",
+        "names": [
+          "Snowy owl",
+          "Snowball",
+          "owl",
+          "bird",
+          "雪鸮",
+          "雪团",
+          "白猫头鹰",
+          "猫头鹰",
+          "鸟"
+        ],
+        "verbs": [
+          "weigh",
+          "band",
+          "feed",
+          "release"
+        ],
+        "generation": 8,
+        "distance": 6.1315,
+        "player_distance": 14.1601,
+        "horizontal": -0.00339,
+        "alignment": 0.999994
+      },
+      {
+        "id": "barn_owl",
+        "label": "Barn owl",
+        "names": [
+          "Barn owl",
+          "Barney",
+          "owl",
+          "bird",
+          "仓鸮",
+          "谷子",
+          "猴面鹰",
+          "猫头鹰",
+          "鸟"
+        ],
+        "verbs": [
+          "weigh",
+          "band",
+          "feed",
+          "release"
+        ],
+        "generation": 5,
+        "distance": 9.7673,
+        "player_distance": 10.2514,
+        "horizontal": 0.79104,
+        "alignment": 0.784283
+      },
+      {
+        "id": "blue_crane",
+        "label": "Blue crane",
+        "names": [
+          "Blue crane",
+          "Indigo",
+          "crane",
+          "bird",
+          "蓝鹤",
+          "小靛",
+          "鹤",
+          "鸟"
+        ],
+        "verbs": [
+          "weigh",
+          "band",
+          "feed",
+          "release"
+        ],
+        "generation": 2,
+        "distance": 4.0249,
+        "player_distance": 10.0141,
+        "horizontal": -0.96667,
+        "alignment": 0.718988
+      },
+      {
+        "id": "red_crane",
+        "label": "Red-crowned crane",
+        "names": [
+          "Red-crowned crane",
+          "red crowned crane",
+          "Ruby",
+          "crane",
+          "bird",
+          "丹顶鹤",
+          "胭脂",
+          "鹤",
+          "鸟"
+        ],
+        "verbs": [
+          "weigh",
+          "band",
+          "feed",
+          "release"
+        ],
+        "generation": 3,
+        "distance": 7.3825,
+        "player_distance": 3.3096,
+        "horizontal": 0.35385,
+        "alignment": 0.942722
+      },
+      {
+        "id": "blue_penguin",
+        "label": "Little penguin",
+        "names": [
+          "Little penguin",
+          "little blue penguin",
+          "Pip",
+          "penguin",
+          "bird",
+          "小蓝企鹅",
+          "蓝企鹅",
+          "豆豆",
+          "企鹅",
+          "鸟"
+        ],
+        "verbs": [
+          "weigh",
+          "feed",
+          "release"
+        ],
+        "generation": 1,
+        "distance": 12.1485,
+        "player_distance": 18.629,
+        "horizontal": 0.26667,
+        "alignment": 0.966235
+      },
+      {
+        "id": "king_penguin",
+        "label": "King penguin",
+        "names": [
+          "King penguin",
+          "Regal",
+          "penguin",
+          "bird",
+          "王企鹅",
+          "老金",
+          "企鹅",
+          "鸟"
+        ],
+        "verbs": [
+          "weigh",
+          "feed",
+          "release"
+        ],
+        "generation": 4,
+        "distance": 1.1819,
+        "player_distance": 10.4834,
+        "horizontal": -0.28571,
+        "alignment": 0.961524
+      }
+    ]
+  },
+  {
+    "id": "undertow_radio",
+    "actor": "dax",
+    "addresses": [
+      "Dax",
+      "阿岱"
+    ],
+    "verbs": {
+      "mute": [
+        "mute",
+        "cut",
+        "silence",
+        "kill",
+        "shut off",
+        "静音",
+        "关掉",
+        "消音",
+        "关了",
+        "关一下",
+        "切掉",
+        "掐掉",
+        "关声音",
+        "关掉声音",
+        "关掉它",
+        "关了声音"
+      ],
+      "solo": [
+        "solo",
+        "isolate",
+        "listen to just",
+        "let me hear only",
+        "play just",
+        "独奏",
+        "单听",
+        "只听",
+        "单放",
+        "单独放",
+        "单独听",
+        "独听",
+        "只放",
+        "单独播",
+        "单独给我放"
+      ],
+      "loop": [
+        "loop",
+        "repeat",
+        "put on repeat",
+        "on repeat",
+        "keep repeating",
+        "循环",
+        "循环播放",
+        "循环一下",
+        "重复播放",
+        "循环放",
+        "循环起来",
+        "反复放",
+        "单曲循环"
+      ],
+      "echo": [
+        "echo",
+        "add echo to",
+        "add an echo to",
+        "put echo on",
+        "some echo",
+        "give an echo to",
+        "加回声",
+        "加点回声",
+        "加个回声",
+        "加上回声",
+        "加一点回声",
+        "上回声",
+        "加些回声",
+        "挂回声",
+        "挂个回声",
+        "回声效果",
+        "来点回声"
+      ]
+    },
+    "items": [
+      {
+        "id": "canyon_voices",
+        "label": "Canyon choir",
+        "names": [
+          "Canyon choir",
+          "canyon vocals",
+          "canyon",
+          "choir",
+          "vocals",
+          "track",
+          "峡谷合唱",
+          "峡谷人声",
+          "峡谷",
+          "合唱",
+          "人声",
+          "音轨"
+        ],
+        "verbs": [
+          "mute",
+          "solo",
+          "loop",
+          "echo"
+        ],
+        "generation": 4,
+        "distance": 0.896,
+        "player_distance": 0.8959,
+        "horizontal": -1.01111,
+        "alignment": 0.703189
+      },
+      {
+        "id": "mirror_voices",
+        "label": "Mirror choir",
+        "names": [
+          "Mirror choir",
+          "mirror vocals",
+          "mirror",
+          "choir",
+          "vocals",
+          "track",
+          "镜面合唱",
+          "镜面人声",
+          "镜面",
+          "合唱",
+          "人声",
+          "音轨"
+        ],
+        "verbs": [
+          "mute",
+          "solo",
+          "loop",
+          "echo"
+        ],
+        "generation": 7,
+        "distance": 0.0757,
+        "player_distance": 0.8065,
+        "horizontal": 0.24107,
+        "alignment": 0.97215
+      },
+      {
+        "id": "rain_kit",
+        "label": "Rain drums",
+        "names": [
+          "Rain drums",
+          "rain kit",
+          "rain beat",
+          "drums",
+          "kit",
+          "beat",
+          "track",
+          "雨鼓",
+          "雨点鼓组",
+          "雨点鼓",
+          "鼓组",
+          "鼓",
+          "音轨"
+        ],
+        "verbs": [
+          "mute",
+          "solo",
+          "loop",
+          "echo"
+        ],
+        "generation": 1,
+        "distance": 0.6843,
+        "player_distance": 1.3777,
+        "horizontal": 0.76923,
+        "alignment": 0.792624
+      },
+      {
+        "id": "parade_kit",
+        "label": "Parade drums",
+        "names": [
+          "Parade drums",
+          "parade kit",
+          "parade beat",
+          "drums",
+          "kit",
+          "beat",
+          "track",
+          "游行鼓",
+          "巡游鼓组",
+          "巡游鼓",
+          "鼓组",
+          "鼓",
+          "音轨"
+        ],
+        "verbs": [
+          "mute",
+          "solo",
+          "loop",
+          "echo"
+        ],
+        "generation": 3,
+        "distance": 0.3187,
+        "player_distance": 0.938,
+        "horizontal": 0.00075,
+        "alignment": 1.0
+      },
+      {
+        "id": "ember_line",
+        "label": "Ember bass",
+        "names": [
+          "Ember bass",
+          "ember line",
+          "ember",
+          "bass",
+          "bass line",
+          "track",
+          "余烬贝斯",
+          "余烬低音",
+          "余烬",
+          "低音",
+          "贝斯",
+          "音轨"
+        ],
+        "verbs": [
+          "mute",
+          "solo",
+          "loop",
+          "echo"
+        ],
+        "generation": 3,
+        "distance": 1.2148,
+        "player_distance": 1.8459,
+        "horizontal": -0.16923,
+        "alignment": 0.985981
+      },
+      {
+        "id": "kelp_line",
+        "label": "Kelp bass",
+        "names": [
+          "Kelp bass",
+          "kelp line",
+          "kelp",
+          "bass",
+          "bass line",
+          "track",
+          "海藻贝斯",
+          "海藻低音",
+          "海藻",
+          "低音",
+          "贝斯",
+          "音轨"
+        ],
+        "verbs": [
+          "mute",
+          "solo",
+          "loop",
+          "echo"
+        ],
+        "generation": 2,
+        "distance": 0.5734,
+        "player_distance": 0.4057,
+        "horizontal": -0.49231,
+        "alignment": 0.897171
+      }
+    ]
+  },
+  {
+    "id": "zephyr_patisserie",
+    "actor": "millie",
+    "addresses": [
+      "Millie",
+      "米粒"
+    ],
+    "verbs": {
+      "glaze": [
+        "glaze",
+        "brush glaze on",
+        "give a glaze to",
+        "coat",
+        "glaze on",
+        "刷糖浆",
+        "刷上糖浆",
+        "淋糖浆",
+        "淋面",
+        "刷层糖浆",
+        "浇糖浆",
+        "抹糖浆",
+        "刷点糖浆",
+        "淋上糖浆",
+        "淋点糖浆",
+        "上糖浆",
+        "刷一层糖浆"
+      ],
+      "dust": [
+        "dust",
+        "sprinkle",
+        "powder",
+        "dusting",
+        "icing sugar on",
+        "powdered sugar on",
+        "撒糖粉",
+        "撒点糖粉",
+        "筛糖粉",
+        "撒层糖粉",
+        "撒上糖粉",
+        "筛点糖粉",
+        "扑糖粉",
+        "筛层糖粉",
+        "撒一层糖粉",
+        "加糖粉",
+        "来点糖粉"
+      ],
+      "box": [
+        "box",
+        "pack",
+        "box up",
+        "pack up",
+        "put in a box",
+        "wrap up",
+        "装盒",
+        "打包",
+        "装进盒子",
+        "装盒子",
+        "包起来",
+        "装到盒里",
+        "装起来",
+        "装个盒",
+        "装好带走",
+        "放进盒子"
+      ],
+      "slice": [
+        "slice",
+        "cut",
+        "portion",
+        "divide",
+        "切",
+        "切开",
+        "切片",
+        "切一下",
+        "分切",
+        "切块",
+        "切好",
+        "切两半",
+        "切成",
+        "切几块",
+        "对半切"
+      ]
+    },
+    "items": [
+      {
+        "id": "plum_tart",
+        "label": "Plum tart",
+        "names": [
+          "Plum tart",
+          "plum pastry",
+          "plum",
+          "tart",
+          "pastry",
+          "李子挞",
+          "李子塔",
+          "李子馅饼",
+          "李子",
+          "挞",
+          "馅饼",
+          "点心"
+        ],
+        "verbs": [
+          "glaze",
+          "dust",
+          "box",
+          "slice"
+        ],
+        "generation": 6,
+        "distance": 0.9628,
+        "player_distance": 1.0449,
+        "horizontal": 0.90698,
+        "alignment": 0.740719
+      },
+      {
+        "id": "lemon_tart",
+        "label": "Lemon tart",
+        "names": [
+          "Lemon tart",
+          "lemon pastry",
+          "lemon",
+          "tart",
+          "pastry",
+          "柠檬挞",
+          "柠檬塔",
+          "柠檬馅饼",
+          "柠檬",
+          "挞",
+          "馅饼",
+          "点心"
+        ],
+        "verbs": [
+          "glaze",
+          "dust",
+          "box",
+          "slice"
+        ],
+        "generation": 8,
+        "distance": 0.166,
+        "player_distance": 1.0362,
+        "horizontal": -0.30909,
+        "alignment": 0.955403
+      },
+      {
+        "id": "cocoa_roll",
+        "label": "Cocoa roll",
+        "names": [
+          "Cocoa roll",
+          "chocolate roll",
+          "cocoa",
+          "roll",
+          "pastry",
+          "可可卷",
+          "巧克力卷",
+          "可可",
+          "巧克力",
+          "卷",
+          "蛋糕卷",
+          "点心"
+        ],
+        "verbs": [
+          "glaze",
+          "dust",
+          "box",
+          "slice"
+        ],
+        "generation": 2,
+        "distance": 0.4276,
+        "player_distance": 1.494,
+        "horizontal": 0.0012,
+        "alignment": 0.999999
+      },
+      {
+        "id": "coconut_roll",
+        "label": "Coconut roll",
+        "names": [
+          "Coconut roll",
+          "coconut swirl",
+          "coconut",
+          "roll",
+          "pastry",
+          "椰蓉卷",
+          "椰子卷",
+          "椰蓉",
+          "椰子",
+          "卷",
+          "蛋糕卷",
+          "点心"
+        ],
+        "verbs": [
+          "glaze",
+          "dust",
+          "box",
+          "slice"
+        ],
+        "generation": 5,
+        "distance": 0.7057,
+        "player_distance": 1.4904,
+        "horizontal": -0.75758,
+        "alignment": 0.797092
+      },
+      {
+        "id": "peach_puff",
+        "label": "Peach puff",
+        "names": [
+          "Peach puff",
+          "peach choux",
+          "peach",
+          "puff",
+          "choux",
+          "pastry",
+          "蜜桃泡芙",
+          "水蜜桃泡芙",
+          "桃子泡芙",
+          "蜜桃",
+          "桃子",
+          "泡芙",
+          "点心"
+        ],
+        "verbs": [
+          "glaze",
+          "dust",
+          "box"
+        ],
+        "generation": 9,
+        "distance": 1.3605,
+        "player_distance": 2.3733,
+        "horizontal": 0.16923,
+        "alignment": 0.985981
+      },
+      {
+        "id": "cream_puff",
+        "label": "Cream puff",
+        "names": [
+          "Cream puff",
+          "vanilla puff",
+          "vanilla choux",
+          "puff",
+          "choux",
+          "pastry",
+          "奶油泡芙",
+          "香草泡芙",
+          "奶油",
+          "香草",
+          "泡芙",
+          "点心"
+        ],
+        "verbs": [
+          "glaze",
+          "dust",
+          "box"
+        ],
+        "generation": 3,
+        "distance": 0.6861,
+        "player_distance": 0.4554,
+        "horizontal": -0.33333,
+        "alignment": 0.948683
+      }
+    ]
+  }
+]

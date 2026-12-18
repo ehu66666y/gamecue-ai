@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="618" viewBox="0 0 1040 618" role="img">
+<title>八个新场景</title><desc>依次显示首句、跟进和各运行环境的 P95。只计首次采集。</desc>
+<rect width="1040" height="618" fill="#f9f8f3"/>
+<g font-family="system-ui,Segoe UI,Microsoft YaHei,sans-serif">
+<text x="36" y="46" text-anchor="start" font-size="30" font-weight="700" fill="#112f38">八个新场景</text>
+<text x="1002" y="45" text-anchor="end" font-size="16" font-weight="600" fill="#385867">GAMECUE AI   /   PREVIEW 9</text>
+<text x="36" y="80" text-anchor="start" font-size="18" font-weight="400" fill="#385867">路由、动作和物体必须同时正确。三个环境重复执行，每条只计一次。</text>
+<path d="M36 102 L1002 102" stroke="#cedbd7" stroke-width="1"/>
+<text x="36" y="137" text-anchor="start" font-size="22" font-weight="700" fill="#112f38">首句</text>
+<text x="36" y="187" text-anchor="start" font-size="21" font-weight="700" fill="#112f38">Q</text>
+<text x="79" y="169" text-anchor="start" font-size="15" font-weight="400" fill="#385867">P8</text>
+<rect x="118" y="156" width="262.00" height="13" fill="#e0e8e4"/>
+<rect x="118" y="156" width="254.84" height="13" fill="#648295"/>
+<text x="396" y="169" text-anchor="start" font-size="17" font-weight="650" fill="#648295">249/256</text>
+<text x="79" y="195" text-anchor="start" font-size="15" font-weight="400" fill="#385867">P9</text>
+<rect x="118" y="182" width="262.00" height="13" fill="#e0e8e4"/>
+<rect x="118" y="182" width="254.84" height="13" fill="#007263"/>
+<text x="396" y="195" text-anchor="start" font-size="17" font-weight="650" fill="#007263">249/256</text>
+<text x="36" y="260" text-anchor="start" font-size="21" font-weight="700" fill="#112f38">R</text>
+<text x="79" y="242" text-anchor="start" font-size="15" font-weight="400" fill="#385867">P8</text>
+<rect x="118" y="229" width="262.00" height="13" fill="#e0e8e4"/>
+<rect x="118" y="229" width="246.65" height="13" fill="#648295"/>
+<text x="396" y="242" text-anchor="start" font-size="17" font-weight="650" fill="#648295">241/256</text>
+<text x="79" y="268" text-anchor="start" font-size="15" font-weight="400" fill="#385867">P9</text>
+<rect x="118" y="255" width="262.00" height="13" fill="#e0e8e4"/>
+<rect x="118" y="255" width="246.65" height="13" fill="#007263"/>
+<text x="396" y="268" text-anchor="start" font-size="17" font-weight="650" fill="#007263">241/256</text>
+<text x="533" y="137" text-anchor="start" font-size="22" font-weight="700" fill="#112f38">跟进</text>
+<text x="533" y="187" text-anchor="start" font-size="21" font-weight="700" fill="#112f38">Q</text>
+<text x="576" y="169" text-anchor="start" font-size="15" font-weight="400" fill="#385867">P8</text>
+<rect x="615" y="156" width="262.00" height="13" fill="#e0e8e4"/>
+<rect x="615" y="156" width="248.35" height="13" fill="#648295"/>
+<text x="893" y="169" text-anchor="start" font-size="17" font-weight="650" fill="#648295">91/96</text>
+<text x="576" y="195" text-anchor="start" font-size="15" font-weight="400" fill="#385867">P9</text>
+<rect x="615" y="182" width="262.00" height="13" fill="#e0e8e4"/>
+<rect x="615" y="182" width="248.35" height="13" fill="#007263"/>
+<text x="893" y="195" text-anchor="start" font-size="17" font-weight="650" fill="#007263">91/96</text>
+<text x="533" y="260" text-anchor="start" font-size="21" font-weight="700" fill="#112f38">R</text>
+<text x="576" y="242" text-anchor="start" font-size="15" font-weight="400" fill="#385867">P8</text>
+<rect x="615" y="229" width="262.00" height="13" fill="#e0e8e4"/>
+<rect x="615" y="229" width="242.90" height="13" fill="#648295"/>
+<text x="893" y="242" text-anchor="start" font-size="17" font-weight="650" fill="#648295">89/96</text>
+<text x="576" y="268" text-anchor="start" font-size="15" font-weight="400" fill="#385867">P9</text>
+<rect x="615" y="255" width="262.00" height="13" fill="#e0e8e4"/>
+<rect x="615" y="255" width="242.90" height="13" fill="#007263"/>
+<text x="893" y="268" text-anchor="start" font-size="17" font-weight="650" fill="#007263">89/96</text>
+<text x="36" y="308" text-anchor="start" font-size="16" font-weight="400" fill="#385867">P8 和 P9 使用同一批输入。条形从零开始。</text>
+<path d="M36 327 L1002 327" stroke="#cedbd7" stroke-width="1"/>
+<text x="36" y="366" text-anchor="start" font-size="23" font-weight="700" fill="#112f38">首句 P95，单位为毫秒</text>
+<text x="1002" y="364" text-anchor="end" font-size="16" font-weight="400" fill="#385867">P9   /   每组在各环境单独启动</text>
+<text x="36" y="404" text-anchor="start" font-size="19" font-weight="700" fill="#112f38">Q</text>
+<text x="36" y="439" text-anchor="start" font-size="17" font-weight="400" fill="#385867">.NET 10</text>
+<rect x="156" y="425" width="242.00" height="14" fill="#e0e8e4"/>
+<rect x="156" y="425" width="105.05" height="14" fill="#007263"/>
+<text x="411" y="439" text-anchor="start" font-size="17" font-weight="650" fill="#007263">0.5426</text>
+<text x="36" y="476" text-anchor="start" font-size="17" font-weight="400" fill="#385867">Godot 4.8</text>
+<rect x="156" y="462" width="242.00" height="14" fill="#e0e8e4"/>
+<rect x="156" y="462" width="160.30" height="14" fill="#007263"/>
+<text x="411" y="476" text-anchor="start" font-size="17" font-weight="650" fill="#007263">0.8280</text>
+<text x="36" y="513" text-anchor="start" font-size="17" font-weight="400" fill="#385867">Unity Mono</text>
+<rect x="156" y="499" width="242.00" height="14" fill="#e0e8e4"/>
+<rect x="156" y="499" width="149.50" height="14" fill="#007263"/>
+<text x="411" y="513" text-anchor="start" font-size="17" font-weight="650" fill="#007263">0.7722</text>
+<path d="M350 414 L350 521" stroke="#112f38" stroke-width="1.6" stroke-dasharray="4 5"/>
+<text x="350" y="404" text-anchor="middle" font-size="15" font-weight="400" fill="#112f38">1 ms</text>
+<text x="533" y="404" text-anchor="start" font-size="19" font-weight="700" fill="#112f38">R</text>
+<text x="533" y="439" text-anchor="start" font-size="17" font-weight="400" fill="#385867">.NET 10</text>
+<rect x="653" y="425" width="242.00" height="14" fill="#e0e8e4"/>
+<rect x="653" y="425" width="107.41" height="14" fill="#007263"/>
+<text x="908" y="439" text-anchor="start" font-size="17" font-weight="650" fill="#007263">0.5548</text>
+<text x="533" y="476" text-anchor="start" font-size="17" font-weight="400" fill="#385867">Godot 4.8</text>
+<rect x="653" y="462" width="242.00" height="14" fill="#e0e8e4"/>
+<rect x="653" y="462" width="173.08" height="14" fill="#007263"/>
+<text x="908" y="476" text-anchor="start" font-size="17" font-weight="650" fill="#007263">0.8940</text>
+<text x="533" y="513" text-anchor="start" font-size="17" font-weight="400" fill="#385867">Unity Mono</text>
+<rect x="653" y="499" width="242.00" height="14" fill="#e0e8e4"/>
+<rect x="653" y="499" width="151.84" height="14" fill="#007263"/>
+<text x="908" y="513" text-anchor="start" font-size="17" font-weight="650" fill="#007263">0.7843</text>
+<path d="M847 414 L847 521" stroke="#112f38" stroke-width="1.6" stroke-dasharray="4 5"/>
+<text x="847" y="404" text-anchor="middle" font-size="15" font-weight="400" fill="#112f38">1 ms</text>
+<path d="M36 540 L1002 540" stroke="#cedbd7" stroke-width="1"/>
+<text x="36" y="570" text-anchor="start" font-size="17" font-weight="400" fill="#385867">含第一次读句。初始化、渲染和剧情模型推理单独计时。</text>
+<text x="36" y="596" text-anchor="start" font-size="17" font-weight="400" fill="#385867">中英合成对话。1 毫秒虚线只代表延迟要求，误建议与执行权限另计。</text>
+</g>
+</svg>

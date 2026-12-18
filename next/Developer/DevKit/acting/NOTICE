@@ -1,0 +1,11 @@
+GameCue AI - Lantern Lane
+Copyright 2026 LSM
+
+Developed by LSM with AI assistance under the project's Apache 2.0 license.
+The original clerk, room, props, dialogue, UI, timing and articulated pose
+are authored in project code. The scene uses the host's available fonts.
+No font, image, recording or external animation is bundled in this sample.
+
+The included gesture profile was trained on synthetic data. See gesture/NOTICE.
+The optional GameCueStory runtime and Qwen model have separate notices and
+licenses in their own distribution. No model files are embedded in the scene.

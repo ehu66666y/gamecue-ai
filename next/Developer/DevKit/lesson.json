@@ -1,0 +1,250 @@
+{
+  "worlds": [
+    {
+      "id": "desk",
+      "actor": "keeper",
+      "addresses": [
+        "May",
+        "小梅"
+      ],
+      "verbs": {
+        "label": [
+          "label",
+          "贴签"
+        ]
+      },
+      "public_nouns": [
+        "spool",
+        "spool rack",
+        "lantern",
+        "线轴",
+        "线轴架",
+        "灯笼"
+      ],
+      "items": [
+        {
+          "id": "spool",
+          "label": "spool",
+          "names": [
+            "线轴"
+          ],
+          "verbs": [
+            "label"
+          ],
+          "distance": 1,
+          "player_distance": 3,
+          "horizontal": -0.35,
+          "alignment": 0.4
+        },
+        {
+          "id": "lantern",
+          "label": "lantern",
+          "names": [
+            "灯笼"
+          ],
+          "verbs": [
+            "label"
+          ],
+          "distance": 3,
+          "player_distance": 1,
+          "horizontal": 0.21,
+          "alignment": 0.8
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "actor": "keeper",
+      "addresses": [
+        "May",
+        "小梅"
+      ],
+      "verbs": {
+        "label": [
+          "label",
+          "贴签"
+        ]
+      },
+      "public_nouns": [
+        "spool",
+        "spool rack",
+        "lantern",
+        "线轴",
+        "线轴架",
+        "灯笼"
+      ],
+      "items": [
+        {
+          "id": "spool",
+          "label": "spool",
+          "names": [
+            "线轴"
+          ],
+          "verbs": [
+            "label"
+          ],
+          "distance": 1,
+          "player_distance": 3,
+          "horizontal": -0.35,
+          "alignment": 0.4
+        },
+        {
+          "id": "lantern",
+          "label": "lantern",
+          "names": [
+            "灯笼"
+          ],
+          "verbs": [
+            "label"
+          ],
+          "distance": 3,
+          "player_distance": 1,
+          "horizontal": 0.21,
+          "alignment": 0.8
+        },
+        {
+          "id": "rack",
+          "label": "spool rack",
+          "names": [
+            "线轴架"
+          ],
+          "verbs": [
+            "label"
+          ],
+          "distance": 2,
+          "player_distance": 2,
+          "horizontal": 0.14,
+          "alignment": 0.8
+        }
+      ]
+    }
+  ],
+  "cases": [
+    [
+      "desk",
+      "zh",
+      "给线轴贴签。",
+      "",
+      "preview",
+      "label",
+      "spool"
+    ],
+    [
+      "desk",
+      "en",
+      "Label the lantern.",
+      "",
+      "preview",
+      "label",
+      "lantern"
+    ],
+    [
+      "desk",
+      "zh",
+      "线轴。",
+      "label",
+      "preview",
+      "label",
+      "spool"
+    ],
+    [
+      "desk",
+      "en",
+      "The lantern, please.",
+      "label",
+      "preview",
+      "label",
+      "lantern"
+    ],
+    [
+      "desk",
+      "zh",
+      "给线轴架贴签。",
+      "",
+      "clarify",
+      "",
+      ""
+    ],
+    [
+      "desk",
+      "en",
+      "Label the spool rack.",
+      "",
+      "clarify",
+      "",
+      ""
+    ],
+    [
+      "open",
+      "zh",
+      "给线轴架贴签。",
+      "",
+      "preview",
+      "label",
+      "rack"
+    ],
+    [
+      "open",
+      "en",
+      "Label the spool rack.",
+      "",
+      "preview",
+      "label",
+      "rack"
+    ],
+    [
+      "desk",
+      "zh",
+      "取消。",
+      "label",
+      "cancel",
+      "",
+      ""
+    ],
+    [
+      "desk",
+      "en",
+      "Stop!",
+      "label",
+      "cancel",
+      "",
+      ""
+    ],
+    [
+      "desk",
+      "zh",
+      "明天早餐吃啥？",
+      "label",
+      "none",
+      "",
+      ""
+    ],
+    [
+      "desk",
+      "en",
+      "Do you have to label the spool every time?",
+      "",
+      "none",
+      "",
+      ""
+    ],
+    [
+      "desk",
+      "zh",
+      "给离你最近的那个贴签。",
+      "",
+      "preview",
+      "label",
+      "spool"
+    ],
+    [
+      "desk",
+      "en",
+      "The one closest to me.",
+      "label",
+      "preview",
+      "label",
+      "lantern"
+    ]
+  ]
+}

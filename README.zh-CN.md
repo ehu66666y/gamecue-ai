@@ -1,8 +1,10 @@
 # GameCue AI
 
-> **[v0.9.5 · 1.0 提前测试版](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.9.5)**　仅供提前测试，后续会发布更完善的 **1.0 正式版**。试试改口、撤销和本地换模型。[测试指南](preview/README.zh-CN.md) · [已知问题和测试数据](preview/TESTING.zh-CN.md)。下文仍为稳定版 0.8.0。
-
 [English](README.md) · [v0.8.0](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.8.0) · [![构建与验证](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml) · [Apache-2.0](LICENSE) · [作者 LSM](https://github.com/ehu66666y)
+
+> **[1.0 开发者预览 9](next/README.zh-CN.md)** · [24 段接入示例](next/Developer/ORDER.zh-CN.md) · [八个新场景的测试与失误](next/TESTING.zh-CN.md)
+>
+> [v0.9.5](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.9.5) 仍是 1.0 的提前测试版。[测试指南](preview/README.zh-CN.md) · [测试记录](preview/TESTING.zh-CN.md)。下文介绍稳定版 0.8.0。
 
 **[离线试玩](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.8.0/GameCueAI-Playground-0.8.0.zip)　[接入 Godot](docs/GODOT-QUICKSTART.md)　[接入 Unity](packages/com.lsm.gameai/README.md)　[接入 Skill](skills/gamecue-integrate/SKILL.md)　[模型复核 Skill](skills/gamecue-review/SKILL.md)　[具身智能](docs/EMBODIED.zh-CN.md)**
 

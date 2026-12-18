@@ -1,5 +1,17 @@
 # 更新记录
 
+## 1.0 Developer Preview 9 · 2026-12-18 · Source preview
+
+[接入开发包](next/README.zh-CN.md) · [盲测与失败案例](next/TESTING.zh-CN.md)
+
+- 可以从公开源码构建开发包，试用中英文改口、指代与撤销。新增 24 段对话的快速检查和剧情工作进程校验工具。宿主保留确认和最终执行权。
+- 八个新场景共 670/704 条符合预期，撤销 111/112，出现两次误建议。预览 8 在同一批输入上的结果相同。预览 9 首句 P95 在六组对照中有五组变短。仍未达到正式发布标准。稳定版和提前测试版下载保持原样。
+
+[Build the development kit](next/README.md) · [Transfer results and misses](next/TESTING.md)
+
+- Build from the repository, try 24 bilingual conversations and bind sample projects to a verified local story worker. Review and execution stay with the host.
+- Eight new scenes yielded 670/704 exact decisions, 111/112 withdrawals and two unsolicited previews. Preview 8 gave the same answers. Opening P95 fell in five of six comparisons. This source preview missed the release criteria. Existing stable and test downloads are unchanged.
+
 ## [0.9.5](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.9.5) · 2026-12-15 · Pre-release
 
 **0.9.5 仅为 1.0 的提前测试版，后续会发布更完善的 1.0 正式版。** 稳定渠道仍为 0.8.0。

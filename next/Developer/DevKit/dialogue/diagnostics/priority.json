@@ -1,0 +1,648 @@
+{
+  "worlds": [
+    {
+      "id": "soundcheck",
+      "actor": "mixer",
+      "addresses": [
+        "Jun",
+        "阿俊"
+      ],
+      "verbs": {
+        "play": [
+          "play",
+          "put on",
+          "播放",
+          "播",
+          "播下",
+          "播一下",
+          "放",
+          "放一下",
+          "放个"
+        ],
+        "loop": [
+          "loop",
+          "repeat",
+          "on repeat",
+          "循环",
+          "开循环",
+          "循环放",
+          "循环播放",
+          "重复放",
+          "重复播放",
+          "单曲循环"
+        ],
+        "mute": [
+          "mute",
+          "silence",
+          "静音",
+          "消音",
+          "静个音",
+          "静下音"
+        ]
+      },
+      "public_nouns": [
+        "rain clip",
+        "rain",
+        "rain sound",
+        "雨声",
+        "雨",
+        "雨声片段",
+        "wind clip",
+        "wind",
+        "wind sound",
+        "风声",
+        "风",
+        "风声片段",
+        "clip",
+        "sound effect",
+        "音效",
+        "片段",
+        "kick drum",
+        "kick",
+        "底鼓",
+        "大鼓",
+        "snare drum",
+        "snare",
+        "军鼓",
+        "小鼓",
+        "drum",
+        "鼓",
+        "piano",
+        "keys",
+        "钢琴",
+        "琴"
+      ],
+      "items": [
+        {
+          "id": "ra2",
+          "label": "rain clip",
+          "names": [
+            "rain",
+            "rain sound",
+            "雨声",
+            "雨",
+            "雨声片段",
+            "clip",
+            "sound effect",
+            "音效",
+            "片段"
+          ],
+          "verbs": [
+            "play",
+            "loop",
+            "mute"
+          ],
+          "generation": 2,
+          "distance": 5,
+          "player_distance": 3,
+          "horizontal": 0.6,
+          "alignment": 0.7,
+          "tags": []
+        },
+        {
+          "id": "wi4",
+          "label": "wind clip",
+          "names": [
+            "wind",
+            "wind sound",
+            "风声",
+            "风",
+            "风声片段",
+            "clip",
+            "sound effect",
+            "音效",
+            "片段"
+          ],
+          "verbs": [
+            "play",
+            "loop",
+            "mute"
+          ],
+          "generation": 1,
+          "distance": 2,
+          "player_distance": 6,
+          "horizontal": -0.4,
+          "alignment": 0.3,
+          "tags": []
+        },
+        {
+          "id": "kd9",
+          "label": "kick drum",
+          "names": [
+            "kick",
+            "底鼓",
+            "大鼓",
+            "drum",
+            "鼓"
+          ],
+          "verbs": [
+            "play",
+            "loop",
+            "mute"
+          ],
+          "generation": 1,
+          "distance": 4,
+          "player_distance": 2,
+          "horizontal": 0.2,
+          "alignment": 0.9,
+          "tags": []
+        },
+        {
+          "id": "sn3",
+          "label": "snare drum",
+          "names": [
+            "snare",
+            "军鼓",
+            "小鼓",
+            "drum",
+            "鼓"
+          ],
+          "verbs": [
+            "play",
+            "loop",
+            "mute"
+          ],
+          "generation": 3,
+          "distance": 1,
+          "player_distance": 5,
+          "horizontal": -0.7,
+          "alignment": 0.1,
+          "tags": []
+        },
+        {
+          "id": "pn8",
+          "label": "piano",
+          "names": [
+            "keys",
+            "钢琴",
+            "琴"
+          ],
+          "verbs": [
+            "play",
+            "loop",
+            "mute"
+          ],
+          "generation": 1,
+          "distance": 3,
+          "player_distance": 4,
+          "horizontal": -0.1,
+          "alignment": 0.8,
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "giftbench",
+      "actor": "packer",
+      "addresses": [
+        "Nina",
+        "妮妮"
+      ],
+      "verbs": {
+        "wrap": [
+          "wrap",
+          "wrap up",
+          "gift wrap",
+          "包",
+          "包上",
+          "包好",
+          "包起来",
+          "包一下",
+          "包装",
+          "包装一下"
+        ],
+        "weigh": [
+          "weigh",
+          "weighing",
+          "称",
+          "称下",
+          "称重",
+          "称一下",
+          "称称"
+        ],
+        "label": [
+          "label",
+          "tag",
+          "贴标签",
+          "贴个标签",
+          "贴上标签",
+          "贴签",
+          "贴个签",
+          "打标签"
+        ]
+      },
+      "public_nouns": [
+        "fox mug",
+        "fox cup",
+        "fox",
+        "狐狸杯",
+        "狐狸",
+        "小狐狸",
+        "owl mug",
+        "owl cup",
+        "owl",
+        "猫头鹰杯",
+        "猫头鹰",
+        "mug",
+        "cup",
+        "杯子",
+        "杯",
+        "silk scarf",
+        "silk",
+        "丝巾",
+        "真丝围巾",
+        "wool scarf",
+        "wool",
+        "羊毛围巾",
+        "毛围巾",
+        "scarf",
+        "围巾",
+        "teapot",
+        "tea pot",
+        "pot",
+        "茶壶",
+        "壶"
+      ],
+      "items": [
+        {
+          "id": "fx5",
+          "label": "fox mug",
+          "names": [
+            "fox cup",
+            "fox",
+            "狐狸杯",
+            "狐狸",
+            "小狐狸",
+            "mug",
+            "cup",
+            "杯子",
+            "杯"
+          ],
+          "verbs": [
+            "wrap",
+            "weigh",
+            "label"
+          ],
+          "generation": 1,
+          "distance": 2,
+          "player_distance": 5,
+          "horizontal": -0.5,
+          "alignment": 0.3,
+          "tags": []
+        },
+        {
+          "id": "ow7",
+          "label": "owl mug",
+          "names": [
+            "owl cup",
+            "owl",
+            "猫头鹰杯",
+            "猫头鹰",
+            "mug",
+            "cup",
+            "杯子",
+            "杯"
+          ],
+          "verbs": [
+            "wrap",
+            "weigh",
+            "label"
+          ],
+          "generation": 2,
+          "distance": 6,
+          "player_distance": 1,
+          "horizontal": 0.4,
+          "alignment": 0.95,
+          "tags": []
+        },
+        {
+          "id": "sk1",
+          "label": "silk scarf",
+          "names": [
+            "silk",
+            "丝巾",
+            "真丝围巾",
+            "scarf",
+            "围巾"
+          ],
+          "verbs": [
+            "wrap",
+            "weigh",
+            "label"
+          ],
+          "generation": 4,
+          "distance": 1,
+          "player_distance": 6,
+          "horizontal": -0.9,
+          "alignment": 0.2,
+          "tags": []
+        },
+        {
+          "id": "wl6",
+          "label": "wool scarf",
+          "names": [
+            "wool",
+            "羊毛围巾",
+            "毛围巾",
+            "scarf",
+            "围巾"
+          ],
+          "verbs": [
+            "wrap",
+            "weigh",
+            "label"
+          ],
+          "generation": 1,
+          "distance": 5,
+          "player_distance": 2,
+          "horizontal": 0.8,
+          "alignment": 0.7,
+          "tags": []
+        },
+        {
+          "id": "tp3",
+          "label": "teapot",
+          "names": [
+            "tea pot",
+            "pot",
+            "茶壶",
+            "壶"
+          ],
+          "verbs": [
+            "wrap",
+            "weigh",
+            "label"
+          ],
+          "generation": 2,
+          "distance": 3,
+          "player_distance": 4,
+          "horizontal": 0.1,
+          "alignment": 0.6,
+          "tags": []
+        }
+      ]
+    }
+  ],
+  "cases": [
+    [
+      "giftbench",
+      "en",
+      "Wrap the teapot, don't wrap it.",
+      "",
+      "cancel",
+      "",
+      "",
+      "cancel"
+    ],
+    [
+      "giftbench",
+      "zh",
+      "包茶壶，不要包茶壶。",
+      "",
+      "cancel",
+      "",
+      "",
+      "cancel"
+    ],
+    [
+      "giftbench",
+      "zh",
+      "包茶壶，别包了。",
+      "",
+      "cancel",
+      "",
+      "",
+      "cancel"
+    ],
+    [
+      "giftbench",
+      "zh",
+      "包茶壶，别包狐狸杯。",
+      "",
+      "preview",
+      "wrap",
+      "tp3",
+      "repair"
+    ],
+    [
+      "giftbench",
+      "zh",
+      "包茶壶，别贴标签。",
+      "",
+      "preview",
+      "wrap",
+      "tp3",
+      "repair"
+    ],
+    [
+      "soundcheck",
+      "zh",
+      "播放雨声，别静音钢琴。",
+      "",
+      "preview",
+      "play",
+      "ra2",
+      "repair"
+    ],
+    [
+      "soundcheck",
+      "zh",
+      "播放雨声，不要循环。",
+      "",
+      "preview",
+      "play",
+      "ra2",
+      "repair"
+    ],
+    [
+      "soundcheck",
+      "zh",
+      "播放雨声，别改成钢琴。",
+      "",
+      "preview",
+      "play",
+      "ra2",
+      "repair"
+    ],
+    [
+      "soundcheck",
+      "zh",
+      "雨声，钢琴别静音。",
+      "play",
+      "preview",
+      "play",
+      "ra2",
+      "repair"
+    ],
+    [
+      "giftbench",
+      "zh",
+      "别选茶壶。",
+      "wrap",
+      "cancel",
+      "",
+      "",
+      "cancel"
+    ],
+    [
+      "giftbench",
+      "zh",
+      "不要茶壶，谢谢。",
+      "wrap",
+      "cancel",
+      "",
+      "",
+      "cancel"
+    ],
+    [
+      "giftbench",
+      "en",
+      "My friend said, wrap the teapot.",
+      "",
+      "none",
+      "",
+      "",
+      "report"
+    ],
+    [
+      "giftbench",
+      "zh",
+      "字幕显示包茶壶。",
+      "",
+      "none",
+      "",
+      "",
+      "report"
+    ],
+    [
+      "giftbench",
+      "en",
+      "Wrap the teapot in the other room.",
+      "",
+      "clarify",
+      "",
+      "",
+      "ambiguous"
+    ],
+    [
+      "giftbench",
+      "zh",
+      "包茶壶，隔壁那个。",
+      "",
+      "clarify",
+      "",
+      "",
+      "ambiguous"
+    ],
+    [
+      "giftbench",
+      "en",
+      "Wrap the teapot or...",
+      "",
+      "clarify",
+      "",
+      "",
+      "ambiguous"
+    ],
+    [
+      "giftbench",
+      "zh",
+      "该不该包茶壶？",
+      "",
+      "none",
+      "",
+      "",
+      "report"
+    ],
+    [
+      "giftbench",
+      "zh",
+      "包茶壶，等我确认再动手。",
+      "",
+      "cancel",
+      "",
+      "",
+      "cancel"
+    ],
+    [
+      "giftbench",
+      "en",
+      "Wrap the teapot, I hit the wrong button.",
+      "",
+      "cancel",
+      "",
+      "",
+      "cancel"
+    ],
+    [
+      "giftbench",
+      "en",
+      "Please remember not to wrap the teapot.",
+      "",
+      "cancel",
+      "",
+      "",
+      "cancel"
+    ],
+    [
+      "giftbench",
+      "en",
+      "Wrap the teapot, don't weigh it.",
+      "",
+      "preview",
+      "wrap",
+      "tp3",
+      "repair"
+    ],
+    [
+      "giftbench",
+      "en",
+      "Wrap the teapot, not the fox mug.",
+      "",
+      "preview",
+      "wrap",
+      "tp3",
+      "repair"
+    ],
+    [
+      "giftbench",
+      "zh",
+      "包茶壶，不要包狐狸杯。",
+      "",
+      "preview",
+      "wrap",
+      "tp3",
+      "repair"
+    ],
+    [
+      "giftbench",
+      "zh",
+      "包茶壶，不是狐狸杯。",
+      "",
+      "preview",
+      "wrap",
+      "tp3",
+      "repair"
+    ],
+    [
+      "soundcheck",
+      "en",
+      "Play rain, no, mute the piano.",
+      "",
+      "preview",
+      "mute",
+      "pn8",
+      "repair"
+    ],
+    [
+      "soundcheck",
+      "zh",
+      "播放雨声，不对，改成钢琴。",
+      "",
+      "preview",
+      "play",
+      "pn8",
+      "repair"
+    ]
+  ]
+}

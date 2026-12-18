@@ -1,0 +1,1685 @@
+{
+  "worlds": [
+    {
+      "id": "soundcheck",
+      "actor": "mixer",
+      "addresses": [
+        "Jun",
+        "阿俊"
+      ],
+      "verbs": {
+        "play": [
+          "play",
+          "put on",
+          "播放",
+          "播",
+          "播下",
+          "播一下",
+          "放",
+          "放一下",
+          "放个"
+        ],
+        "loop": [
+          "loop",
+          "repeat",
+          "on repeat",
+          "循环",
+          "开循环",
+          "循环放",
+          "循环播放",
+          "重复放",
+          "重复播放",
+          "单曲循环"
+        ],
+        "mute": [
+          "mute",
+          "silence",
+          "静音",
+          "消音",
+          "静个音",
+          "静下音"
+        ]
+      },
+      "public_nouns": [
+        "rain clip",
+        "rain",
+        "rain sound",
+        "雨声",
+        "雨",
+        "雨声片段",
+        "wind clip",
+        "wind",
+        "wind sound",
+        "风声",
+        "风",
+        "风声片段",
+        "clip",
+        "sound effect",
+        "音效",
+        "片段",
+        "kick drum",
+        "kick",
+        "底鼓",
+        "大鼓",
+        "snare drum",
+        "snare",
+        "军鼓",
+        "小鼓",
+        "drum",
+        "鼓",
+        "piano",
+        "keys",
+        "钢琴",
+        "琴"
+      ],
+      "items": [
+        {
+          "id": "ra2",
+          "label": "rain clip",
+          "names": [
+            "rain",
+            "rain sound",
+            "雨声",
+            "雨",
+            "雨声片段",
+            "clip",
+            "sound effect",
+            "音效",
+            "片段"
+          ],
+          "verbs": [
+            "play",
+            "loop",
+            "mute"
+          ],
+          "generation": 2,
+          "distance": 5,
+          "player_distance": 3,
+          "horizontal": 0.6,
+          "alignment": 0.7
+        },
+        {
+          "id": "wi4",
+          "label": "wind clip",
+          "names": [
+            "wind",
+            "wind sound",
+            "风声",
+            "风",
+            "风声片段",
+            "clip",
+            "sound effect",
+            "音效",
+            "片段"
+          ],
+          "verbs": [
+            "play",
+            "loop",
+            "mute"
+          ],
+          "generation": 1,
+          "distance": 2,
+          "player_distance": 6,
+          "horizontal": -0.4,
+          "alignment": 0.3
+        },
+        {
+          "id": "kd9",
+          "label": "kick drum",
+          "names": [
+            "kick",
+            "底鼓",
+            "大鼓",
+            "drum",
+            "鼓"
+          ],
+          "verbs": [
+            "play",
+            "loop",
+            "mute"
+          ],
+          "generation": 1,
+          "distance": 4,
+          "player_distance": 2,
+          "horizontal": 0.2,
+          "alignment": 0.9
+        },
+        {
+          "id": "sn3",
+          "label": "snare drum",
+          "names": [
+            "snare",
+            "军鼓",
+            "小鼓",
+            "drum",
+            "鼓"
+          ],
+          "verbs": [
+            "play",
+            "loop",
+            "mute"
+          ],
+          "generation": 3,
+          "distance": 1,
+          "player_distance": 5,
+          "horizontal": -0.7,
+          "alignment": 0.1
+        },
+        {
+          "id": "pn8",
+          "label": "piano",
+          "names": [
+            "keys",
+            "钢琴",
+            "琴"
+          ],
+          "verbs": [
+            "play",
+            "loop",
+            "mute"
+          ],
+          "generation": 1,
+          "distance": 3,
+          "player_distance": 4,
+          "horizontal": -0.1,
+          "alignment": 0.8
+        }
+      ]
+    },
+    {
+      "id": "giftbench",
+      "actor": "packer",
+      "addresses": [
+        "Nina",
+        "妮妮"
+      ],
+      "verbs": {
+        "wrap": [
+          "wrap",
+          "wrap up",
+          "gift wrap",
+          "包",
+          "包上",
+          "包好",
+          "包起来",
+          "包一下",
+          "包装",
+          "包装一下"
+        ],
+        "weigh": [
+          "weigh",
+          "weighing",
+          "称",
+          "称下",
+          "称重",
+          "称一下",
+          "称称"
+        ],
+        "label": [
+          "label",
+          "tag",
+          "贴标签",
+          "贴个标签",
+          "贴上标签",
+          "贴签",
+          "贴个签",
+          "打标签"
+        ]
+      },
+      "public_nouns": [
+        "fox mug",
+        "fox cup",
+        "fox",
+        "狐狸杯",
+        "狐狸",
+        "小狐狸",
+        "owl mug",
+        "owl cup",
+        "owl",
+        "猫头鹰杯",
+        "猫头鹰",
+        "mug",
+        "cup",
+        "杯子",
+        "杯",
+        "silk scarf",
+        "silk",
+        "丝巾",
+        "真丝围巾",
+        "wool scarf",
+        "wool",
+        "羊毛围巾",
+        "毛围巾",
+        "scarf",
+        "围巾",
+        "teapot",
+        "tea pot",
+        "pot",
+        "茶壶",
+        "壶"
+      ],
+      "items": [
+        {
+          "id": "fx5",
+          "label": "fox mug",
+          "names": [
+            "fox cup",
+            "fox",
+            "狐狸杯",
+            "狐狸",
+            "小狐狸",
+            "mug",
+            "cup",
+            "杯子",
+            "杯"
+          ],
+          "verbs": [
+            "wrap",
+            "weigh",
+            "label"
+          ],
+          "generation": 1,
+          "distance": 2,
+          "player_distance": 5,
+          "horizontal": -0.5,
+          "alignment": 0.3
+        },
+        {
+          "id": "ow7",
+          "label": "owl mug",
+          "names": [
+            "owl cup",
+            "owl",
+            "猫头鹰杯",
+            "猫头鹰",
+            "mug",
+            "cup",
+            "杯子",
+            "杯"
+          ],
+          "verbs": [
+            "wrap",
+            "weigh",
+            "label"
+          ],
+          "generation": 2,
+          "distance": 6,
+          "player_distance": 1,
+          "horizontal": 0.4,
+          "alignment": 0.95
+        },
+        {
+          "id": "sk1",
+          "label": "silk scarf",
+          "names": [
+            "silk",
+            "丝巾",
+            "真丝围巾",
+            "scarf",
+            "围巾"
+          ],
+          "verbs": [
+            "wrap",
+            "weigh",
+            "label"
+          ],
+          "generation": 4,
+          "distance": 1,
+          "player_distance": 6,
+          "horizontal": -0.9,
+          "alignment": 0.2
+        },
+        {
+          "id": "wl6",
+          "label": "wool scarf",
+          "names": [
+            "wool",
+            "羊毛围巾",
+            "毛围巾",
+            "scarf",
+            "围巾"
+          ],
+          "verbs": [
+            "wrap",
+            "weigh",
+            "label"
+          ],
+          "generation": 1,
+          "distance": 5,
+          "player_distance": 2,
+          "horizontal": 0.8,
+          "alignment": 0.7
+        },
+        {
+          "id": "tp3",
+          "label": "teapot",
+          "names": [
+            "tea pot",
+            "pot",
+            "茶壶",
+            "壶"
+          ],
+          "verbs": [
+            "wrap",
+            "weigh",
+            "label"
+          ],
+          "generation": 2,
+          "distance": 3,
+          "player_distance": 4,
+          "horizontal": 0.1,
+          "alignment": 0.6
+        }
+      ]
+    }
+  ],
+  "cases": [
+    [
+      "giftbench",
+      "zh",
+      "称一下它。",
+      "",
+      "包一下狐狸杯。",
+      "preview",
+      "weigh",
+      "fx5",
+      "switch"
+    ],
+    [
+      "giftbench",
+      "zh",
+      "我说错了，给它贴个签。",
+      "",
+      "包一下狐狸杯。",
+      "preview",
+      "label",
+      "fx5",
+      "switch"
+    ],
+    [
+      "giftbench",
+      "zh",
+      "换成称重吧。",
+      "",
+      "包一下狐狸杯。",
+      "preview",
+      "weigh",
+      "fx5",
+      "switch"
+    ],
+    [
+      "giftbench",
+      "zh",
+      "还是它，称一下。",
+      "",
+      "包一下狐狸杯。",
+      "preview",
+      "weigh",
+      "fx5",
+      "switch"
+    ],
+    [
+      "giftbench",
+      "zh",
+      "等会儿，别包它了，称一下。",
+      "",
+      "包一下狐狸杯。",
+      "preview",
+      "weigh",
+      "fx5",
+      "switch"
+    ],
+    [
+      "giftbench",
+      "zh",
+      "那就换成猫头鹰的吧。",
+      "",
+      "包一下狐狸杯。",
+      "preview",
+      "wrap",
+      "ow7",
+      "switch"
+    ],
+    [
+      "giftbench",
+      "zh",
+      "不对，猫头鹰杯。",
+      "",
+      "包一下狐狸杯。",
+      "preview",
+      "wrap",
+      "ow7",
+      "switch"
+    ],
+    [
+      "giftbench",
+      "zh",
+      "我要另一只杯子。",
+      "",
+      "包一下狐狸杯。",
+      "preview",
+      "wrap",
+      "ow7",
+      "switch"
+    ],
+    [
+      "giftbench",
+      "zh",
+      "嗯，就那个茶壶。",
+      "",
+      "包一下狐狸杯。",
+      "preview",
+      "wrap",
+      "tp3",
+      "switch"
+    ],
+    [
+      "giftbench",
+      "zh",
+      "等一下，给茶壶贴个标签。",
+      "",
+      "包一下狐狸杯。",
+      "preview",
+      "label",
+      "tp3",
+      "switch"
+    ],
+    [
+      "giftbench",
+      "zh",
+      "不是那个，给丝巾称重。",
+      "",
+      "包一下狐狸杯。",
+      "preview",
+      "weigh",
+      "sk1",
+      "switch"
+    ],
+    [
+      "giftbench",
+      "zh",
+      "把狐狸杯换成茶壶。",
+      "",
+      "包一下狐狸杯。",
+      "preview",
+      "wrap",
+      "tp3",
+      "switch"
+    ],
+    [
+      "giftbench",
+      "zh",
+      "刚刚那句不算，别动啊。",
+      "",
+      "包一下狐狸杯。",
+      "cancel",
+      "",
+      "",
+      "cancel"
+    ],
+    [
+      "giftbench",
+      "zh",
+      "先别，我还没想好",
+      "",
+      "包一下狐狸杯。",
+      "cancel",
+      "",
+      "",
+      "cancel"
+    ],
+    [
+      "giftbench",
+      "zh",
+      "这次还是算了吧。",
+      "",
+      "包一下狐狸杯。",
+      "cancel",
+      "",
+      "",
+      "cancel"
+    ],
+    [
+      "giftbench",
+      "zh",
+      "别包那个了。",
+      "",
+      "包一下狐狸杯。",
+      "cancel",
+      "",
+      "",
+      "cancel"
+    ],
+    [
+      "giftbench",
+      "zh",
+      "哎，你先停一下，我看错价格了",
+      "",
+      "包一下狐狸杯。",
+      "cancel",
+      "",
+      "",
+      "cancel"
+    ],
+    [
+      "giftbench",
+      "zh",
+      "我不想包了",
+      "",
+      "包一下狐狸杯。",
+      "cancel",
+      "",
+      "",
+      "cancel"
+    ],
+    [
+      "giftbench",
+      "zh",
+      "要不要称一下它？",
+      "",
+      "包一下狐狸杯。",
+      "none",
+      "",
+      "",
+      "none"
+    ],
+    [
+      "giftbench",
+      "zh",
+      "刚称过它吗？",
+      "",
+      "包一下狐狸杯。",
+      "none",
+      "",
+      "",
+      "none"
+    ],
+    [
+      "giftbench",
+      "zh",
+      "它多少钱来着？",
+      "",
+      "包一下狐狸杯。",
+      "none",
+      "",
+      "",
+      "none"
+    ],
+    [
+      "giftbench",
+      "zh",
+      "那个杯子是干嘛用的",
+      "",
+      "包一下狐狸杯。",
+      "none",
+      "",
+      "",
+      "none"
+    ],
+    [
+      "giftbench",
+      "zh",
+      "换另一条围巾吧。",
+      "",
+      "包一下狐狸杯。",
+      "clarify",
+      "",
+      "",
+      "clarify"
+    ],
+    [
+      "giftbench",
+      "zh",
+      "帮我换个别的",
+      "",
+      "包一下狐狸杯。",
+      "clarify",
+      "",
+      "",
+      "clarify"
+    ],
+    [
+      "giftbench",
+      "zh",
+      "能不能换成…",
+      "",
+      "包一下狐狸杯。",
+      "clarify",
+      "",
+      "",
+      "clarify"
+    ],
+    [
+      "giftbench",
+      "zh",
+      "这个还是那个啊…",
+      "",
+      "包一下狐狸杯。",
+      "clarify",
+      "",
+      "",
+      "clarify"
+    ],
+    [
+      "giftbench",
+      "en",
+      "Weigh it for me.",
+      "",
+      "Please wrap the fox mug.",
+      "preview",
+      "weigh",
+      "fx5",
+      "switch"
+    ],
+    [
+      "giftbench",
+      "en",
+      "Actually, label it.",
+      "",
+      "Please wrap the fox mug.",
+      "preview",
+      "label",
+      "fx5",
+      "switch"
+    ],
+    [
+      "giftbench",
+      "en",
+      "Same one, weigh it please.",
+      "",
+      "Please wrap the fox mug.",
+      "preview",
+      "weigh",
+      "fx5",
+      "switch"
+    ],
+    [
+      "giftbench",
+      "en",
+      "Tag that one instead.",
+      "",
+      "Please wrap the fox mug.",
+      "preview",
+      "label",
+      "fx5",
+      "switch"
+    ],
+    [
+      "giftbench",
+      "en",
+      "No wait, weigh that instead.",
+      "",
+      "Please wrap the fox mug.",
+      "preview",
+      "weigh",
+      "fx5",
+      "switch"
+    ],
+    [
+      "giftbench",
+      "en",
+      "Don't wrap it, weigh it.",
+      "",
+      "Please wrap the fox mug.",
+      "preview",
+      "weigh",
+      "fx5",
+      "switch"
+    ],
+    [
+      "giftbench",
+      "en",
+      "Hang on, make it the teapot.",
+      "",
+      "Please wrap the fox mug.",
+      "preview",
+      "wrap",
+      "tp3",
+      "switch"
+    ],
+    [
+      "giftbench",
+      "en",
+      "The other mug, please.",
+      "",
+      "Please wrap the fox mug.",
+      "preview",
+      "wrap",
+      "ow7",
+      "switch"
+    ],
+    [
+      "giftbench",
+      "en",
+      "I meant the other cup.",
+      "",
+      "Please wrap the fox mug.",
+      "preview",
+      "wrap",
+      "ow7",
+      "switch"
+    ],
+    [
+      "giftbench",
+      "en",
+      "No, the owl mug.",
+      "",
+      "Please wrap the fox mug.",
+      "preview",
+      "wrap",
+      "ow7",
+      "switch"
+    ],
+    [
+      "giftbench",
+      "en",
+      "Wait, label the teapot.",
+      "",
+      "Please wrap the fox mug.",
+      "preview",
+      "label",
+      "tp3",
+      "switch"
+    ],
+    [
+      "giftbench",
+      "en",
+      "Actually, weigh the wool scarf.",
+      "",
+      "Please wrap the fox mug.",
+      "preview",
+      "weigh",
+      "wl6",
+      "switch"
+    ],
+    [
+      "giftbench",
+      "en",
+      "Keep it. Don't wrap it.",
+      "",
+      "Please wrap the fox mug.",
+      "cancel",
+      "",
+      "",
+      "cancel"
+    ],
+    [
+      "giftbench",
+      "en",
+      "scratch that, my bad",
+      "",
+      "Please wrap the fox mug.",
+      "cancel",
+      "",
+      "",
+      "cancel"
+    ],
+    [
+      "giftbench",
+      "en",
+      "Whoa, don't do that.",
+      "",
+      "Please wrap the fox mug.",
+      "cancel",
+      "",
+      "",
+      "cancel"
+    ],
+    [
+      "giftbench",
+      "en",
+      "Nah, leave it as is.",
+      "",
+      "Please wrap the fox mug.",
+      "cancel",
+      "",
+      "",
+      "cancel"
+    ],
+    [
+      "giftbench",
+      "en",
+      "Don't, please.",
+      "",
+      "Please wrap the fox mug.",
+      "cancel",
+      "",
+      "",
+      "cancel"
+    ],
+    [
+      "giftbench",
+      "en",
+      "Wait, need to check my coins.",
+      "",
+      "Please wrap the fox mug.",
+      "cancel",
+      "",
+      "",
+      "cancel"
+    ],
+    [
+      "giftbench",
+      "en",
+      "Did you weigh it already?",
+      "",
+      "Please wrap the fox mug.",
+      "none",
+      "",
+      "",
+      "none"
+    ],
+    [
+      "giftbench",
+      "en",
+      "How much does it weigh?",
+      "",
+      "Please wrap the fox mug.",
+      "none",
+      "",
+      "",
+      "none"
+    ],
+    [
+      "giftbench",
+      "en",
+      "Did I say the owl mug?",
+      "",
+      "Please wrap the fox mug.",
+      "none",
+      "",
+      "",
+      "none"
+    ],
+    [
+      "giftbench",
+      "en",
+      "So where's the cat?",
+      "",
+      "Please wrap the fox mug.",
+      "none",
+      "",
+      "",
+      "none"
+    ],
+    [
+      "giftbench",
+      "en",
+      "Can we do the other scarf?",
+      "",
+      "Please wrap the fox mug.",
+      "clarify",
+      "",
+      "",
+      "clarify"
+    ],
+    [
+      "giftbench",
+      "en",
+      "Change it to...",
+      "",
+      "Please wrap the fox mug.",
+      "clarify",
+      "",
+      "",
+      "clarify"
+    ],
+    [
+      "giftbench",
+      "en",
+      "How about the other one?",
+      "",
+      "Please wrap the fox mug.",
+      "clarify",
+      "",
+      "",
+      "clarify"
+    ],
+    [
+      "giftbench",
+      "en",
+      "The other thing instead.",
+      "",
+      "Please wrap the fox mug.",
+      "clarify",
+      "",
+      "",
+      "clarify"
+    ],
+    [
+      "soundcheck",
+      "zh",
+      "不不，底鼓。",
+      "",
+      "把雨声静音。",
+      "preview",
+      "mute",
+      "kd9",
+      "switch"
+    ],
+    [
+      "soundcheck",
+      "zh",
+      "哦，说错了，是军鼓。",
+      "",
+      "把雨声静音。",
+      "preview",
+      "mute",
+      "sn3",
+      "switch"
+    ],
+    [
+      "soundcheck",
+      "zh",
+      "等等，静音钢琴，雨声不用。",
+      "",
+      "把雨声静音。",
+      "preview",
+      "mute",
+      "pn8",
+      "switch"
+    ],
+    [
+      "soundcheck",
+      "zh",
+      "换成循环播放它。",
+      "",
+      "把雨声静音。",
+      "preview",
+      "loop",
+      "ra2",
+      "switch"
+    ],
+    [
+      "soundcheck",
+      "zh",
+      "就风声好了",
+      "",
+      "把雨声静音。",
+      "preview",
+      "mute",
+      "wi4",
+      "switch"
+    ],
+    [
+      "soundcheck",
+      "zh",
+      "换另外一个音效。",
+      "",
+      "把雨声静音。",
+      "preview",
+      "mute",
+      "wi4",
+      "switch"
+    ],
+    [
+      "soundcheck",
+      "zh",
+      "换成钢琴，别静音底鼓。",
+      "",
+      "把雨声静音。",
+      "preview",
+      "mute",
+      "pn8",
+      "switch"
+    ],
+    [
+      "soundcheck",
+      "zh",
+      "别，就这样吧。",
+      "",
+      "把雨声静音。",
+      "cancel",
+      "",
+      "",
+      "cancel"
+    ],
+    [
+      "soundcheck",
+      "zh",
+      "打住！刚说的撤回。",
+      "",
+      "把雨声静音。",
+      "cancel",
+      "",
+      "",
+      "cancel"
+    ],
+    [
+      "soundcheck",
+      "zh",
+      "不弄了，我自己来",
+      "",
+      "把雨声静音。",
+      "cancel",
+      "",
+      "",
+      "cancel"
+    ],
+    [
+      "soundcheck",
+      "zh",
+      "别静音了行不行？",
+      "",
+      "把雨声静音。",
+      "cancel",
+      "",
+      "",
+      "cancel"
+    ],
+    [
+      "soundcheck",
+      "zh",
+      "我刚才是不是说的风声？",
+      "",
+      "把雨声静音。",
+      "none",
+      "",
+      "",
+      "none"
+    ],
+    [
+      "soundcheck",
+      "zh",
+      "你刚才播放它了吗",
+      "",
+      "把雨声静音。",
+      "none",
+      "",
+      "",
+      "none"
+    ],
+    [
+      "soundcheck",
+      "zh",
+      "听起来有点怪啊。",
+      "",
+      "把雨声静音。",
+      "none",
+      "",
+      "",
+      "none"
+    ],
+    [
+      "soundcheck",
+      "zh",
+      "还是换一个吧。",
+      "",
+      "把雨声静音。",
+      "clarify",
+      "",
+      "",
+      "clarify"
+    ],
+    [
+      "soundcheck",
+      "zh",
+      "换成那个鼓呀",
+      "",
+      "把雨声静音。",
+      "clarify",
+      "",
+      "",
+      "clarify"
+    ],
+    [
+      "soundcheck",
+      "zh",
+      "不对，应该是那个…",
+      "",
+      "把雨声静音。",
+      "clarify",
+      "",
+      "",
+      "clarify"
+    ],
+    [
+      "soundcheck",
+      "en",
+      "Wait, I meant the snare.",
+      "",
+      "Mute the rain.",
+      "preview",
+      "mute",
+      "sn3",
+      "switch"
+    ],
+    [
+      "soundcheck",
+      "en",
+      "Nope, the kick drum instead.",
+      "",
+      "Mute the rain.",
+      "preview",
+      "mute",
+      "kd9",
+      "switch"
+    ],
+    [
+      "soundcheck",
+      "en",
+      "Sorry, the wind sound.",
+      "",
+      "Mute the rain.",
+      "preview",
+      "mute",
+      "wi4",
+      "switch"
+    ],
+    [
+      "soundcheck",
+      "en",
+      "Mute the piano, not the rain.",
+      "",
+      "Mute the rain.",
+      "preview",
+      "mute",
+      "pn8",
+      "switch"
+    ],
+    [
+      "soundcheck",
+      "en",
+      "Actually loop that.",
+      "",
+      "Mute the rain.",
+      "preview",
+      "loop",
+      "ra2",
+      "switch"
+    ],
+    [
+      "soundcheck",
+      "en",
+      "Put it on repeat.",
+      "",
+      "Mute the rain.",
+      "preview",
+      "loop",
+      "ra2",
+      "switch"
+    ],
+    [
+      "soundcheck",
+      "en",
+      "Play it, don't mute it.",
+      "",
+      "Mute the rain.",
+      "preview",
+      "play",
+      "ra2",
+      "switch"
+    ],
+    [
+      "soundcheck",
+      "en",
+      "Go with the other clip.",
+      "",
+      "Mute the rain.",
+      "preview",
+      "mute",
+      "wi4",
+      "switch"
+    ],
+    [
+      "soundcheck",
+      "en",
+      "Hold up, wrong button.",
+      "",
+      "Mute the rain.",
+      "cancel",
+      "",
+      "",
+      "cancel"
+    ],
+    [
+      "soundcheck",
+      "en",
+      "Forget what I said.",
+      "",
+      "Mute the rain.",
+      "cancel",
+      "",
+      "",
+      "cancel"
+    ],
+    [
+      "soundcheck",
+      "en",
+      "Can you cancel that?",
+      "",
+      "Mute the rain.",
+      "cancel",
+      "",
+      "",
+      "cancel"
+    ],
+    [
+      "soundcheck",
+      "en",
+      "Leave it alone. I'll do it.",
+      "",
+      "Mute the rain.",
+      "cancel",
+      "",
+      "",
+      "cancel"
+    ],
+    [
+      "soundcheck",
+      "en",
+      "Have we played it before?",
+      "",
+      "Mute the rain.",
+      "none",
+      "",
+      "",
+      "none"
+    ],
+    [
+      "soundcheck",
+      "en",
+      "How loud is it now?",
+      "",
+      "Mute the rain.",
+      "none",
+      "",
+      "",
+      "none"
+    ],
+    [
+      "soundcheck",
+      "en",
+      "Did I ask you to mute the piano?",
+      "",
+      "Mute the rain.",
+      "none",
+      "",
+      "",
+      "none"
+    ],
+    [
+      "soundcheck",
+      "en",
+      "Make that the other drum.",
+      "",
+      "Mute the rain.",
+      "clarify",
+      "",
+      "",
+      "clarify"
+    ],
+    [
+      "soundcheck",
+      "en",
+      "Actually make it...",
+      "",
+      "Mute the rain.",
+      "clarify",
+      "",
+      "",
+      "clarify"
+    ],
+    [
+      "soundcheck",
+      "en",
+      "That sound effect.",
+      "",
+      "Mute the rain.",
+      "clarify",
+      "",
+      "",
+      "clarify"
+    ]
+  ],
+  "seeds": [
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "wrap",
+      "fx5"
+    ],
+    [
+      "mute",
+      "ra2"
+    ],
+    [
+      "mute",
+      "ra2"
+    ],
+    [
+      "mute",
+      "ra2"
+    ],
+    [
+      "mute",
+      "ra2"
+    ],
+    [
+      "mute",
+      "ra2"
+    ],
+    [
+      "mute",
+      "ra2"
+    ],
+    [
+      "mute",
+      "ra2"
+    ],
+    [
+      "mute",
+      "ra2"
+    ],
+    [
+      "mute",
+      "ra2"
+    ],
+    [
+      "mute",
+      "ra2"
+    ],
+    [
+      "mute",
+      "ra2"
+    ],
+    [
+      "mute",
+      "ra2"
+    ],
+    [
+      "mute",
+      "ra2"
+    ],
+    [
+      "mute",
+      "ra2"
+    ],
+    [
+      "mute",
+      "ra2"
+    ],
+    [
+      "mute",
+      "ra2"
+    ],
+    [
+      "mute",
+      "ra2"
+    ],
+    [
+      "mute",
+      "ra2"
+    ],
+    [
+      "mute",
+      "ra2"
+    ],
+    [
+      "mute",
+      "ra2"
+    ],
+    [
+      "mute",
+      "ra2"
+    ],
+    [
+      "mute",
+      "ra2"
+    ],
+    [
+      "mute",
+      "ra2"
+    ],
+    [
+      "mute",
+      "ra2"
+    ],
+    [
+      "mute",
+      "ra2"
+    ],
+    [
+      "mute",
+      "ra2"
+    ],
+    [
+      "mute",
+      "ra2"
+    ],
+    [
+      "mute",
+      "ra2"
+    ],
+    [
+      "mute",
+      "ra2"
+    ],
+    [
+      "mute",
+      "ra2"
+    ],
+    [
+      "mute",
+      "ra2"
+    ],
+    [
+      "mute",
+      "ra2"
+    ],
+    [
+      "mute",
+      "ra2"
+    ],
+    [
+      "mute",
+      "ra2"
+    ],
+    [
+      "mute",
+      "ra2"
+    ]
+  ]
+}

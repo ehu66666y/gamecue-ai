@@ -1,0 +1,8 @@
+[
+  {"id":"a1","intent":"Palm.Turn"},
+  {"id":"a2","intent":"Palm.Turn"},
+  {"id":"b1","intent":"visor_dip"},
+  {"id":"b2","intent":"visor_dip"},
+  {"id":"c1","intent":"still"},
+  {"id":"c2","intent":"still"}
+]

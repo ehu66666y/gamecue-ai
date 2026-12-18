@@ -1,0 +1,896 @@
+[
+  {
+    "id": "breeze_pier",
+    "actor": "nori",
+    "addresses": [
+      "Nori",
+      "诺里"
+    ],
+    "verbs": {
+      "launch": [
+        "launch",
+        "fly",
+        "send up",
+        "put up",
+        "get airborne",
+        "放飞",
+        "放上去",
+        "放起来",
+        "放到天上",
+        "升空"
+      ],
+      "patch": [
+        "patch",
+        "mend",
+        "repair",
+        "fix",
+        "补",
+        "修补",
+        "补好",
+        "补一补",
+        "补上",
+        "修一下"
+      ],
+      "light": [
+        "light",
+        "ignite",
+        "kindle",
+        "点亮",
+        "点燃",
+        "点上",
+        "点着",
+        "点起来"
+      ],
+      "fold": [
+        "fold",
+        "collapse",
+        "fold up",
+        "flatten",
+        "折",
+        "折起",
+        "折起来",
+        "叠",
+        "叠好",
+        "收拢",
+        "叠起来"
+      ]
+    },
+    "items": [
+      {
+        "id": "ibis_kite",
+        "label": "Ibis Kite",
+        "names": [
+          "Ibis Kite",
+          "ibis",
+          "bird kite",
+          "kite",
+          "朱鹭风筝",
+          "朱鹭",
+          "鸟风筝",
+          "风筝",
+          "纸鸢"
+        ],
+        "generation": 16,
+        "verbs": [
+          "launch",
+          "patch",
+          "fold"
+        ],
+        "distance": 5.166,
+        "player_distance": 5.166,
+        "horizontal": -0.6775,
+        "alignment": 0.7355
+      },
+      {
+        "id": "eel_kite",
+        "label": "Eel Kite",
+        "names": [
+          "Eel Kite",
+          "eel",
+          "long eel",
+          "kite",
+          "鳗鱼风筝",
+          "鳗鱼",
+          "长鳗",
+          "风筝",
+          "纸鸢"
+        ],
+        "generation": 13,
+        "verbs": [
+          "launch",
+          "patch",
+          "fold"
+        ],
+        "distance": 1.852,
+        "player_distance": 1.303,
+        "horizontal": 0.0691,
+        "alignment": 0.9976
+      },
+      {
+        "id": "manta_kite",
+        "label": "Manta Kite",
+        "names": [
+          "Manta Kite",
+          "manta",
+          "manta ray",
+          "ray kite",
+          "kite",
+          "魔鬼鱼风筝",
+          "魔鬼鱼",
+          "蝠鲼风筝",
+          "蝠鲼",
+          "风筝",
+          "纸鸢"
+        ],
+        "generation": 28,
+        "verbs": [
+          "launch",
+          "patch",
+          "fold"
+        ],
+        "distance": 0.474,
+        "player_distance": 3.29,
+        "horizontal": 0.5927,
+        "alignment": 0.8054
+      },
+      {
+        "id": "walnut_lantern",
+        "label": "Walnut Lantern",
+        "names": [
+          "Walnut Lantern",
+          "walnut",
+          "nut lantern",
+          "lantern",
+          "核桃灯",
+          "核桃灯笼",
+          "核桃",
+          "灯",
+          "灯笼",
+          "花灯"
+        ],
+        "generation": 9,
+        "verbs": [
+          "patch",
+          "light",
+          "fold"
+        ],
+        "distance": 2.915,
+        "player_distance": 2.608,
+        "horizontal": -0.5369,
+        "alignment": 0.8437
+      },
+      {
+        "id": "ruby_lantern",
+        "label": "Pomegranate Lantern",
+        "names": [
+          "Pomegranate Lantern",
+          "pomegranate",
+          "seed lantern",
+          "lantern",
+          "石榴灯",
+          "石榴灯笼",
+          "石榴",
+          "灯",
+          "灯笼",
+          "花灯"
+        ],
+        "generation": 22,
+        "verbs": [
+          "patch",
+          "light",
+          "fold"
+        ],
+        "distance": 3.748,
+        "player_distance": 5.315,
+        "horizontal": -0.207,
+        "alignment": 0.9783
+      },
+      {
+        "id": "gourd_lantern",
+        "label": "Gourd Lantern",
+        "names": [
+          "Gourd Lantern",
+          "gourd",
+          "bottle gourd",
+          "lantern",
+          "葫芦灯",
+          "葫芦灯笼",
+          "葫芦",
+          "灯",
+          "灯笼",
+          "花灯"
+        ],
+        "generation": 19,
+        "verbs": [
+          "patch",
+          "light",
+          "fold"
+        ],
+        "distance": 2.247,
+        "player_distance": 3.981,
+        "horizontal": 0.9042,
+        "alignment": 0.427
+      }
+    ]
+  },
+  {
+    "id": "midnight_crumb",
+    "actor": "pip",
+    "addresses": [
+      "Pip",
+      "皮普"
+    ],
+    "verbs": {
+      "box": [
+        "box",
+        "box up",
+        "pack",
+        "put in a box",
+        "装盒",
+        "装进盒",
+        "装到盒",
+        "打包",
+        "装个盒",
+        "装一盒"
+      ],
+      "slice": [
+        "slice",
+        "cut",
+        "portion",
+        "切",
+        "切片",
+        "切开",
+        "分切",
+        "切成片"
+      ],
+      "dust": [
+        "dust",
+        "sprinkle",
+        "sift sugar over",
+        "powder",
+        "撒糖粉",
+        "筛糖粉",
+        "撒点糖粉",
+        "撒上糖粉",
+        "筛点糖粉",
+        "撒一层糖粉",
+        "撒",
+        "筛"
+      ],
+      "toast": [
+        "toast",
+        "crisp up",
+        "brown",
+        "烤脆",
+        "烤一下",
+        "烤一烤",
+        "烤香",
+        "烤",
+        "烘脆",
+        "烘一下"
+      ]
+    },
+    "items": [
+      {
+        "id": "rye_loaf",
+        "label": "Rye Loaf",
+        "names": [
+          "Rye Loaf",
+          "rye",
+          "rye bread",
+          "loaf",
+          "bread",
+          "黑麦面包",
+          "黑麦吐司",
+          "黑麦",
+          "面包",
+          "吐司"
+        ],
+        "generation": 55,
+        "verbs": [
+          "box",
+          "slice",
+          "toast"
+        ],
+        "distance": 2.941,
+        "player_distance": 4.801,
+        "horizontal": -0.0208,
+        "alignment": 0.9998
+      },
+      {
+        "id": "olive_loaf",
+        "label": "Olive Loaf",
+        "names": [
+          "Olive Loaf",
+          "olive bread",
+          "olive",
+          "loaf",
+          "bread",
+          "橄榄面包",
+          "橄榄吐司",
+          "橄榄",
+          "面包",
+          "吐司"
+        ],
+        "generation": 12,
+        "verbs": [
+          "box",
+          "slice",
+          "toast"
+        ],
+        "distance": 1.565,
+        "player_distance": 3.624,
+        "horizontal": -0.8831,
+        "alignment": 0.4692
+      },
+      {
+        "id": "plum_tart",
+        "label": "Plum Tart",
+        "names": [
+          "Plum Tart",
+          "plum",
+          "tart",
+          "fruit tart",
+          "李子挞",
+          "李子塔",
+          "李子",
+          "挞",
+          "果挞",
+          "水果挞"
+        ],
+        "generation": 80,
+        "verbs": [
+          "box",
+          "slice",
+          "dust"
+        ],
+        "distance": 4.1,
+        "player_distance": 2.663,
+        "horizontal": 0.8262,
+        "alignment": 0.5633
+      },
+      {
+        "id": "lemon_tart",
+        "label": "Lemon Tart",
+        "names": [
+          "Lemon Tart",
+          "lemon",
+          "tart",
+          "fruit tart",
+          "柠檬挞",
+          "柠檬塔",
+          "柠檬",
+          "挞",
+          "果挞",
+          "水果挞"
+        ],
+        "generation": 47,
+        "verbs": [
+          "box",
+          "slice",
+          "dust"
+        ],
+        "distance": 0.361,
+        "player_distance": 3.002,
+        "horizontal": -0.4997,
+        "alignment": 0.8662
+      },
+      {
+        "id": "sesame_bun",
+        "label": "Sesame Bun",
+        "names": [
+          "Sesame Bun",
+          "sesame",
+          "black sesame bun",
+          "bun",
+          "sweet bun",
+          "芝麻包",
+          "黑芝麻包",
+          "芝麻",
+          "甜包",
+          "小餐包",
+          "餐包"
+        ],
+        "generation": 94,
+        "verbs": [
+          "box",
+          "dust",
+          "toast"
+        ],
+        "distance": 2.857,
+        "player_distance": 1.04,
+        "horizontal": 0.5767,
+        "alignment": 0.817
+      },
+      {
+        "id": "bean_bun",
+        "label": "Red Bean Bun",
+        "names": [
+          "Red Bean Bun",
+          "bean bun",
+          "red bean",
+          "bun",
+          "sweet bun",
+          "红豆包",
+          "豆沙包",
+          "红豆",
+          "豆沙",
+          "甜包",
+          "小餐包",
+          "餐包"
+        ],
+        "generation": 72,
+        "verbs": [
+          "box",
+          "dust",
+          "toast"
+        ],
+        "distance": 3.585,
+        "player_distance": 4.085,
+        "horizontal": 0.3672,
+        "alignment": 0.9302
+      }
+    ]
+  },
+  {
+    "id": "phantom_foley",
+    "actor": "riff",
+    "addresses": [
+      "Riff",
+      "里夫"
+    ],
+    "verbs": {
+      "strike": [
+        "strike",
+        "hit",
+        "tap",
+        "ring",
+        "beat",
+        "play",
+        "sound",
+        "敲",
+        "敲响",
+        "敲一下",
+        "敲一声",
+        "敲两下",
+        "打",
+        "打一下",
+        "摇响"
+      ],
+      "mute": [
+        "mute",
+        "dampen",
+        "muffle",
+        "damp",
+        "deaden",
+        "silence",
+        "止音",
+        "消音",
+        "闷住",
+        "捂",
+        "捂住",
+        "按住",
+        "按停",
+        "让它停"
+      ],
+      "sample": [
+        "sample",
+        "record",
+        "capture",
+        "get a recording of",
+        "录",
+        "录音",
+        "录下",
+        "录一段",
+        "录个音",
+        "收音",
+        "采样",
+        "录个样"
+      ],
+      "tighten": [
+        "tighten",
+        "crank up the tension",
+        "tension",
+        "snug up",
+        "收紧",
+        "绷紧",
+        "调紧",
+        "拧紧",
+        "紧一紧",
+        "调得紧",
+        "绷",
+        "紧点"
+      ]
+    },
+    "items": [
+      {
+        "id": "rain_drum",
+        "label": "Rain Drum",
+        "names": [
+          "Rain Drum",
+          "rainmaker drum",
+          "rain",
+          "drum",
+          "雨鼓",
+          "雨声鼓",
+          "雨点鼓",
+          "鼓"
+        ],
+        "generation": 7,
+        "verbs": [
+          "strike",
+          "mute",
+          "sample",
+          "tighten"
+        ],
+        "distance": 1.677,
+        "player_distance": 1.521,
+        "horizontal": -0.4603,
+        "alignment": 0.8878
+      },
+      {
+        "id": "thunder_drum",
+        "label": "Thunder Drum",
+        "names": [
+          "Thunder Drum",
+          "thunder",
+          "storm drum",
+          "drum",
+          "雷鼓",
+          "雷声鼓",
+          "打雷鼓",
+          "鼓"
+        ],
+        "generation": 45,
+        "verbs": [
+          "strike",
+          "mute",
+          "sample",
+          "tighten"
+        ],
+        "distance": 3.655,
+        "player_distance": 4.155,
+        "horizontal": 0.6378,
+        "alignment": 0.7702
+      },
+      {
+        "id": "wave_drum",
+        "label": "Wave Drum",
+        "names": [
+          "Wave Drum",
+          "sea drum",
+          "surf drum",
+          "wave",
+          "drum",
+          "海浪鼓",
+          "海潮鼓",
+          "浪鼓",
+          "鼓"
+        ],
+        "generation": 33,
+        "verbs": [
+          "strike",
+          "mute",
+          "sample",
+          "tighten"
+        ],
+        "distance": 5.836,
+        "player_distance": 5.344,
+        "horizontal": 0.8981,
+        "alignment": 0.4397
+      },
+      {
+        "id": "glass_bell",
+        "label": "Glass Bell",
+        "names": [
+          "Glass Bell",
+          "glass chime",
+          "glass",
+          "bell",
+          "chime",
+          "玻璃铃",
+          "玻璃响铃",
+          "玻璃",
+          "铃",
+          "铃铛",
+          "响铃"
+        ],
+        "generation": 30,
+        "verbs": [
+          "strike",
+          "mute",
+          "sample"
+        ],
+        "distance": 3.52,
+        "player_distance": 5.009,
+        "horizontal": -0.8884,
+        "alignment": 0.4592
+      },
+      {
+        "id": "brass_bell",
+        "label": "Brass Bell",
+        "names": [
+          "Brass Bell",
+          "brass chime",
+          "brass",
+          "bell",
+          "chime",
+          "黄铜铃",
+          "黄铜铃铛",
+          "铜铃",
+          "黄铜",
+          "铃",
+          "铃铛",
+          "响铃"
+        ],
+        "generation": 18,
+        "verbs": [
+          "strike",
+          "mute",
+          "sample"
+        ],
+        "distance": 1.45,
+        "player_distance": 4.0,
+        "horizontal": 0.0125,
+        "alignment": 0.9999
+      },
+      {
+        "id": "china_bell",
+        "label": "Porcelain Bell",
+        "names": [
+          "Porcelain Bell",
+          "china bell",
+          "porcelain chime",
+          "porcelain",
+          "bell",
+          "chime",
+          "瓷铃",
+          "瓷铃铛",
+          "白瓷铃",
+          "白瓷",
+          "铃",
+          "铃铛",
+          "响铃"
+        ],
+        "generation": 41,
+        "verbs": [
+          "strike",
+          "mute",
+          "sample"
+        ],
+        "distance": 0.351,
+        "player_distance": 3.272,
+        "horizontal": -0.4127,
+        "alignment": 0.9109
+      }
+    ]
+  },
+  {
+    "id": "mire_haven",
+    "actor": "luma",
+    "addresses": [
+      "Luma",
+      "露玛"
+    ],
+    "verbs": {
+      "feed": [
+        "feed",
+        "give food to",
+        "offer food to",
+        "give a snack to",
+        "喂",
+        "喂食",
+        "喂点",
+        "喂给",
+        "投喂",
+        "给吃的"
+      ],
+      "groom": [
+        "groom",
+        "brush",
+        "comb",
+        "preen",
+        "tidy the feathers",
+        "梳理",
+        "梳",
+        "理毛",
+        "梳毛",
+        "理理毛",
+        "整理羽毛",
+        "刷毛",
+        "刷一刷",
+        "理顺"
+      ],
+      "release": [
+        "release",
+        "free",
+        "set free",
+        "let out",
+        "let go",
+        "turn loose",
+        "放生",
+        "放归",
+        "放走",
+        "放出去",
+        "放回",
+        "放了",
+        "放它走"
+      ],
+      "tag": [
+        "tag",
+        "mark",
+        "band",
+        "fit a tag on",
+        "put a tag on",
+        "挂牌",
+        "挂上号牌",
+        "上号牌",
+        "戴牌",
+        "打标",
+        "标记",
+        "挂个牌",
+        "挂号牌",
+        "戴上脚环",
+        "戴个脚环"
+      ]
+    },
+    "items": [
+      {
+        "id": "moon_fox",
+        "label": "Moon Fox",
+        "names": [
+          "Moon Fox",
+          "moon fox kit",
+          "lunar fox",
+          "moon",
+          "fox",
+          "月狐",
+          "月亮狐",
+          "月光狐",
+          "狐狸",
+          "狐"
+        ],
+        "generation": 10,
+        "verbs": [
+          "feed",
+          "groom",
+          "release",
+          "tag"
+        ],
+        "distance": 2.266,
+        "player_distance": 2.401,
+        "horizontal": 0.0333,
+        "alignment": 0.9994
+      },
+      {
+        "id": "ember_fox",
+        "label": "Ember Fox",
+        "names": [
+          "Ember Fox",
+          "fire fox",
+          "ember",
+          "fox",
+          "焰狐",
+          "火狐",
+          "火焰狐",
+          "狐狸",
+          "狐"
+        ],
+        "generation": 23,
+        "verbs": [
+          "feed",
+          "groom",
+          "release",
+          "tag"
+        ],
+        "distance": 5.189,
+        "player_distance": 4.549,
+        "horizontal": -0.5496,
+        "alignment": 0.8354
+      },
+      {
+        "id": "orchid_heron",
+        "label": "Orchid Heron",
+        "names": [
+          "Orchid Heron",
+          "orchid",
+          "heron",
+          "wading bird",
+          "bird",
+          "兰花鹭",
+          "兰鹭",
+          "兰花",
+          "鹭鸟",
+          "鹭",
+          "鸟"
+        ],
+        "generation": 52,
+        "verbs": [
+          "feed",
+          "groom",
+          "release",
+          "tag"
+        ],
+        "distance": 2.04,
+        "player_distance": 4.368,
+        "horizontal": 0.9615,
+        "alignment": 0.2747
+      },
+      {
+        "id": "frost_heron",
+        "label": "Frost Heron",
+        "names": [
+          "Frost Heron",
+          "frost",
+          "heron",
+          "wading bird",
+          "bird",
+          "霜鹭",
+          "寒霜鹭",
+          "鹭鸟",
+          "鹭",
+          "鸟"
+        ],
+        "generation": 44,
+        "verbs": [
+          "feed",
+          "groom",
+          "release",
+          "tag"
+        ],
+        "distance": 2.729,
+        "player_distance": 1.051,
+        "horizontal": -0.4281,
+        "alignment": 0.9037
+      },
+      {
+        "id": "fern_turtle",
+        "label": "Fern Turtle",
+        "names": [
+          "Fern Turtle",
+          "fern",
+          "turtle",
+          "蕨龟",
+          "蕨叶龟",
+          "蕨",
+          "乌龟",
+          "龟"
+        ],
+        "generation": 58,
+        "verbs": [
+          "feed",
+          "release",
+          "tag"
+        ],
+        "distance": 0.18,
+        "player_distance": 2.552,
+        "horizontal": 0.8229,
+        "alignment": 0.5682
+      },
+      {
+        "id": "comet_turtle",
+        "label": "Comet Turtle",
+        "names": [
+          "Comet Turtle",
+          "comet",
+          "turtle",
+          "彗星龟",
+          "小彗星",
+          "彗星",
+          "乌龟",
+          "龟"
+        ],
+        "generation": 31,
+        "verbs": [
+          "feed",
+          "release",
+          "tag"
+        ],
+        "distance": 6.297,
+        "player_distance": 4.826,
+        "horizontal": -0.8288,
+        "alignment": 0.5595
+      }
+    ]
+  }
+]

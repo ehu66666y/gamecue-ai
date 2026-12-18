@@ -1,0 +1,302 @@
+[
+  {
+    "id": "cue_001",
+    "intent": "index_raise",
+    "reason": "The revised hour needs a clear accent above the harbor bustle."
+  },
+  {
+    "id": "cue_002",
+    "intent": "still",
+    "reason": "Three quick emphases have spent their force, so let the corrected hour carry the stress."
+  },
+  {
+    "id": "cue_003",
+    "intent": "small_nod",
+    "reason": "A quiet assurance lets the parent relax about the fare."
+  },
+  {
+    "id": "cue_004",
+    "intent": "still",
+    "reason": "A fourth identical courtesy would make the welcome feel automatic."
+  },
+  {
+    "id": "cue_005",
+    "intent": "still",
+    "reason": "The clerk needs a moment to take in the impossible date."
+  },
+  {
+    "id": "cue_006",
+    "intent": "small_nod",
+    "reason": "A brief acknowledgment thanks the traveler for spelling it out."
+  },
+  {
+    "id": "cue_007",
+    "intent": "index_raise",
+    "reason": "The exception is the one detail that could change the booking."
+  },
+  {
+    "id": "cue_008",
+    "intent": "still",
+    "reason": "Give the passenger room to finish a difficult story."
+  },
+  {
+    "id": "cue_009",
+    "intent": "small_nod",
+    "reason": "The promise needs a visible sign of commitment."
+  },
+  {
+    "id": "cue_010",
+    "intent": "index_raise",
+    "reason": "Let the sudden solution register a beat before the words."
+  },
+  {
+    "id": "cue_011",
+    "intent": "still",
+    "reason": "The clerk is briefly caught up in the private message."
+  },
+  {
+    "id": "cue_012",
+    "intent": "small_nod",
+    "reason": "A modest farewell matches the passenger's gratitude."
+  },
+  {
+    "id": "cue_013",
+    "intent": "small_nod",
+    "reason": "A small deliberate assent makes the judge's choice visible to the panel."
+  },
+  {
+    "id": "cue_014",
+    "intent": "small_nod",
+    "reason": "The chair still needs an unmistakable vote on this particular entry."
+  },
+  {
+    "id": "cue_015",
+    "intent": "index_raise",
+    "reason": "Claim a brief turn to offer a way through the deadlock."
+  },
+  {
+    "id": "cue_016",
+    "intent": "still",
+    "reason": "Another bid for emphasis could sound impatient when the judge wants a fair hearing."
+  },
+  {
+    "id": "cue_017",
+    "intent": "still",
+    "reason": "Keep attention on the fragile surface under inspection."
+  },
+  {
+    "id": "cue_018",
+    "intent": "small_nod",
+    "reason": "The apprentice deserves a discreet sign of respect."
+  },
+  {
+    "id": "cue_019",
+    "intent": "index_raise",
+    "reason": "Single out the disputed mark before the tally moves on."
+  },
+  {
+    "id": "cue_020",
+    "intent": "still",
+    "reason": "Let the dissenter speak without suggesting a verdict."
+  },
+  {
+    "id": "cue_021",
+    "intent": "small_nod",
+    "reason": "A plain concession lets the disagreement end comfortably."
+  },
+  {
+    "id": "cue_022",
+    "intent": "still",
+    "reason": "Composure gives the result its ceremonial weight."
+  },
+  {
+    "id": "cue_023",
+    "intent": "index_raise",
+    "reason": "Signal that the audience should stay for one more distinction."
+  },
+  {
+    "id": "cue_024",
+    "intent": "small_nod",
+    "reason": "Keep the congratulations personal while the room applauds."
+  },
+  {
+    "id": "cue_025",
+    "intent": "small_nod",
+    "reason": "Offer the smallest concession the sibling can read."
+  },
+  {
+    "id": "cue_026",
+    "intent": "still",
+    "reason": "Repeated agreement risks suggesting the heir has already agreed to the sale."
+  },
+  {
+    "id": "cue_027",
+    "intent": "index_raise",
+    "reason": "The heir needs a clear opening in a tense exchange."
+  },
+  {
+    "id": "cue_028",
+    "intent": "index_raise",
+    "reason": "The interruptions continue, so the renewed request for the floor feels earned."
+  },
+  {
+    "id": "cue_029",
+    "intent": "still",
+    "reason": "Let the figure sound strange in the heir's own voice."
+  },
+  {
+    "id": "cue_030",
+    "intent": "small_nod",
+    "reason": "A tired assent accepts the practical task without inviting more debate."
+  },
+  {
+    "id": "cue_031",
+    "intent": "index_raise",
+    "reason": "The forgotten debt interrupts the family's optimistic arithmetic."
+  },
+  {
+    "id": "cue_032",
+    "intent": "still",
+    "reason": "Allow the familiar scent to interrupt the conversation for a moment."
+  },
+  {
+    "id": "cue_033",
+    "intent": "small_nod",
+    "reason": "A private acknowledgment tells the sibling the memory is shared."
+  },
+  {
+    "id": "cue_034",
+    "intent": "still",
+    "reason": "The effort of saying this aloud is enough to hold the moment."
+  },
+  {
+    "id": "cue_035",
+    "intent": "index_raise",
+    "reason": "The compromise is a fresh possibility that deserves a little lift."
+  },
+  {
+    "id": "cue_036",
+    "intent": "small_nod",
+    "reason": "Seal the truce gently before either sibling reopens the argument."
+  },
+  {
+    "id": "cue_037",
+    "intent": "index_raise",
+    "reason": "Catch the instant the missing ending comes together."
+  },
+  {
+    "id": "cue_038",
+    "intent": "small_nod",
+    "reason": "After three conspicuous ideas, a quick satisfied assent makes this one feel settled."
+  },
+  {
+    "id": "cue_039",
+    "intent": "small_nod",
+    "reason": "A compact approval keeps the actor in the flow of the scene."
+  },
+  {
+    "id": "cue_040",
+    "intent": "still",
+    "reason": "Let the actor enjoy the laugh without another visible cue from the booth."
+  },
+  {
+    "id": "cue_041",
+    "intent": "still",
+    "reason": "Focus on the faint effect at the edge of the recording."
+  },
+  {
+    "id": "cue_042",
+    "intent": "index_raise",
+    "reason": "Give the whole cast a crisp reason to stay ready."
+  },
+  {
+    "id": "cue_043",
+    "intent": "small_nod",
+    "reason": "A little recognition helps the newcomer feel included."
+  },
+  {
+    "id": "cue_044",
+    "intent": "index_raise",
+    "reason": "Catch the reader's attention through the glass before the next line."
+  },
+  {
+    "id": "cue_045",
+    "intent": "still",
+    "reason": "Any extra cue could send the cast into the next line too soon."
+  },
+  {
+    "id": "cue_046",
+    "intent": "small_nod",
+    "reason": "Confirm the engineer can keep these levels."
+  },
+  {
+    "id": "cue_047",
+    "intent": "index_raise",
+    "reason": "The playful twist benefits from a moment of anticipation."
+  },
+  {
+    "id": "cue_048",
+    "intent": "still",
+    "reason": "Let the finished performance have the director's full attention."
+  },
+  {
+    "id": "cue_049",
+    "intent": "index_raise",
+    "reason": "Mark the single condition that determines who gets credit."
+  },
+  {
+    "id": "cue_050",
+    "intent": "still",
+    "reason": "After a run of emphatic explanations, a plain delivery keeps the intern approachable."
+  },
+  {
+    "id": "cue_051",
+    "intent": "small_nod",
+    "reason": "A quick affirmative answer releases the team's suspense."
+  },
+  {
+    "id": "cue_052",
+    "intent": "index_raise",
+    "reason": "Break the rhythm of routine confirmations to mark the discovery everyone was waiting for."
+  },
+  {
+    "id": "cue_053",
+    "intent": "still",
+    "reason": "Preserve the doubt while the image is still hard to read."
+  },
+  {
+    "id": "cue_054",
+    "intent": "index_raise",
+    "reason": "Stop the calculation long enough to correct the observation time."
+  },
+  {
+    "id": "cue_055",
+    "intent": "small_nod",
+    "reason": "A quiet sign of understanding lets the mentor continue."
+  },
+  {
+    "id": "cue_056",
+    "intent": "still",
+    "reason": "Hold the tension until the technician gives an answer."
+  },
+  {
+    "id": "cue_057",
+    "intent": "index_raise",
+    "reason": "Separate the new hypothesis clearly from the first one."
+  },
+  {
+    "id": "cue_058",
+    "intent": "small_nod",
+    "reason": "A restrained acknowledgment shares the credit around the room."
+  },
+  {
+    "id": "cue_059",
+    "intent": "still",
+    "reason": "The tentative name should hang in the quiet of the dome."
+  },
+  {
+    "id": "cue_060",
+    "intent": "index_raise",
+    "reason": "Bring the celebrating team back to one last essential task."
+  }
+]

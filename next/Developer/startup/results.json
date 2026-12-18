@@ -1,0 +1,380 @@
+{
+  "dotnet_sdk": "10.0.303",
+  "hosts": {
+    "dotnet": {
+      "checks": [
+        "cancel_corrupt_retry",
+        "blocking_reentry"
+      ],
+      "cold_processes": [
+        {
+          "ask_ticks": 1287791,
+          "begin_ticks": 99705,
+          "connect_ticks": 80547,
+          "frequency": 10000000,
+          "max_poll_ticks": 0,
+          "misses": 0,
+          "mode": "direct",
+          "ready_ticks": 99735,
+          "take_ticks": 0
+        },
+        {
+          "ask_ticks": 6583,
+          "begin_ticks": 14694,
+          "connect_ticks": 6988,
+          "frequency": 10000000,
+          "max_poll_ticks": 587,
+          "misses": 15,
+          "mode": "worker",
+          "ready_ticks": 2235212,
+          "take_ticks": 3
+        },
+        {
+          "ask_ticks": 4324,
+          "begin_ticks": 1959735,
+          "connect_ticks": 2571,
+          "frequency": 10000000,
+          "max_poll_ticks": 464,
+          "misses": 0,
+          "mode": "blocking",
+          "ready_ticks": 1965147,
+          "take_ticks": 464
+        },
+        {
+          "ask_ticks": 3671,
+          "begin_ticks": 17659,
+          "connect_ticks": 3036,
+          "frequency": 10000000,
+          "max_poll_ticks": 1287,
+          "misses": 12,
+          "mode": "worker",
+          "ready_ticks": 1844761,
+          "take_ticks": 1
+        },
+        {
+          "ask_ticks": 5039,
+          "begin_ticks": 1797424,
+          "connect_ticks": 2945,
+          "frequency": 10000000,
+          "max_poll_ticks": 438,
+          "misses": 0,
+          "mode": "blocking",
+          "ready_ticks": 1802190,
+          "take_ticks": 438
+        },
+        {
+          "ask_ticks": 1457839,
+          "begin_ticks": 100023,
+          "connect_ticks": 71840,
+          "frequency": 10000000,
+          "max_poll_ticks": 0,
+          "misses": 0,
+          "mode": "direct",
+          "ready_ticks": 100051,
+          "take_ticks": 0
+        },
+        {
+          "ask_ticks": 5113,
+          "begin_ticks": 2190203,
+          "connect_ticks": 2736,
+          "frequency": 10000000,
+          "max_poll_ticks": 459,
+          "misses": 0,
+          "mode": "blocking",
+          "ready_ticks": 2196476,
+          "take_ticks": 459
+        },
+        {
+          "ask_ticks": 1618242,
+          "begin_ticks": 124880,
+          "connect_ticks": 97551,
+          "frequency": 10000000,
+          "max_poll_ticks": 0,
+          "misses": 0,
+          "mode": "direct",
+          "ready_ticks": 124910,
+          "take_ticks": 0
+        },
+        {
+          "ask_ticks": 8852,
+          "begin_ticks": 15728,
+          "connect_ticks": 6068,
+          "frequency": 10000000,
+          "max_poll_ticks": 500,
+          "misses": 13,
+          "mode": "worker",
+          "ready_ticks": 2029959,
+          "take_ticks": 3
+        }
+      ],
+      "interleavings": {
+        "cancel_during_warm": {
+          "new_build": 0,
+          "new_lines": 0,
+          "new_read": 0,
+          "old_build": 6,
+          "old_lines": 1,
+          "old_read": 6,
+          "owner": 2
+        },
+        "late_failure": {
+          "new_build": 2,
+          "new_lines": 15,
+          "new_read": 2,
+          "old_build": 6,
+          "old_lines": 0,
+          "old_read": 0,
+          "owner": 2
+        },
+        "late_success": {
+          "new_build": 2,
+          "new_lines": 15,
+          "new_read": 2,
+          "old_build": 6,
+          "old_lines": 15,
+          "old_read": 6,
+          "owner": 2
+        },
+        "reload_during_warm": {
+          "new_build": 4,
+          "new_lines": 15,
+          "new_read": 4,
+          "old_build": 6,
+          "old_lines": 1,
+          "old_read": 6,
+          "owner": 2
+        }
+      },
+      "median_ms": {
+        "blocking": {
+          "ask": 0.5039,
+          "begin": 195.9735,
+          "connect": 0.2736,
+          "max_poll": 0.0459,
+          "ready": 196.5147,
+          "take": 0.0459
+        },
+        "direct": {
+          "ask": 145.7839,
+          "begin": 10.0023,
+          "connect": 8.0547,
+          "max_poll": 0.0,
+          "ready": 10.0051,
+          "take": 0.0
+        },
+        "worker": {
+          "ask": 0.6583,
+          "begin": 1.5728,
+          "connect": 0.6068,
+          "max_poll": 0.0587,
+          "ready": 202.9959,
+          "take": 0.0003
+        }
+      },
+      "preview": [
+        "preview",
+        "label",
+        "spool"
+      ]
+    },
+    "unity_mono": {
+      "checks": [
+        "cancel_corrupt_retry",
+        "blocking_reentry"
+      ],
+      "cold_processes": [
+        {
+          "ask_ticks": 857203,
+          "begin_ticks": 158727,
+          "connect_ticks": 959964,
+          "frequency": 10000000,
+          "max_poll_ticks": 0,
+          "misses": 0,
+          "mode": "direct",
+          "ready_ticks": 158740,
+          "take_ticks": 0
+        },
+        {
+          "ask_ticks": 8525,
+          "begin_ticks": 15822,
+          "connect_ticks": 5892,
+          "frequency": 10000000,
+          "max_poll_ticks": 344,
+          "misses": 23,
+          "mode": "worker",
+          "ready_ticks": 2057077,
+          "take_ticks": 2
+        },
+        {
+          "ask_ticks": 3150,
+          "begin_ticks": 1849233,
+          "connect_ticks": 2208,
+          "frequency": 10000000,
+          "max_poll_ticks": 230,
+          "misses": 0,
+          "mode": "blocking",
+          "ready_ticks": 1850411,
+          "take_ticks": 230
+        },
+        {
+          "ask_ticks": 4727,
+          "begin_ticks": 11157,
+          "connect_ticks": 5952,
+          "frequency": 10000000,
+          "max_poll_ticks": 383,
+          "misses": 22,
+          "mode": "worker",
+          "ready_ticks": 1956640,
+          "take_ticks": 2
+        },
+        {
+          "ask_ticks": 4118,
+          "begin_ticks": 2266687,
+          "connect_ticks": 2914,
+          "frequency": 10000000,
+          "max_poll_ticks": 301,
+          "misses": 0,
+          "mode": "blocking",
+          "ready_ticks": 2268206,
+          "take_ticks": 301
+        },
+        {
+          "ask_ticks": 846630,
+          "begin_ticks": 158143,
+          "connect_ticks": 1050710,
+          "frequency": 10000000,
+          "max_poll_ticks": 0,
+          "misses": 0,
+          "mode": "direct",
+          "ready_ticks": 158155,
+          "take_ticks": 0
+        },
+        {
+          "ask_ticks": 4096,
+          "begin_ticks": 2084198,
+          "connect_ticks": 2934,
+          "frequency": 10000000,
+          "max_poll_ticks": 316,
+          "misses": 0,
+          "mode": "blocking",
+          "ready_ticks": 2085750,
+          "take_ticks": 316
+        },
+        {
+          "ask_ticks": 896114,
+          "begin_ticks": 123103,
+          "connect_ticks": 821630,
+          "frequency": 10000000,
+          "max_poll_ticks": 0,
+          "misses": 0,
+          "mode": "direct",
+          "ready_ticks": 123112,
+          "take_ticks": 0
+        },
+        {
+          "ask_ticks": 4285,
+          "begin_ticks": 13946,
+          "connect_ticks": 5519,
+          "frequency": 10000000,
+          "max_poll_ticks": 342,
+          "misses": 22,
+          "mode": "worker",
+          "ready_ticks": 1861707,
+          "take_ticks": 2
+        }
+      ],
+      "interleavings": {
+        "cancel_during_warm": {
+          "new_build": 0,
+          "new_lines": 0,
+          "new_read": 0,
+          "old_build": 7,
+          "old_lines": 1,
+          "old_read": 7,
+          "owner": 1
+        },
+        "late_failure": {
+          "new_build": 1,
+          "new_lines": 15,
+          "new_read": 1,
+          "old_build": 6,
+          "old_lines": 0,
+          "old_read": 0,
+          "owner": 1
+        },
+        "late_success": {
+          "new_build": 1,
+          "new_lines": 15,
+          "new_read": 1,
+          "old_build": 4,
+          "old_lines": 15,
+          "old_read": 4,
+          "owner": 1
+        },
+        "reload_during_warm": {
+          "new_build": 6,
+          "new_lines": 15,
+          "new_read": 6,
+          "old_build": 5,
+          "old_lines": 1,
+          "old_read": 5,
+          "owner": 1
+        }
+      },
+      "median_ms": {
+        "blocking": {
+          "ask": 0.4096,
+          "begin": 208.4198,
+          "connect": 0.2914,
+          "max_poll": 0.0301,
+          "ready": 208.575,
+          "take": 0.0301
+        },
+        "direct": {
+          "ask": 85.7203,
+          "begin": 15.8143,
+          "connect": 95.9964,
+          "max_poll": 0.0,
+          "ready": 15.8155,
+          "take": 0.0
+        },
+        "worker": {
+          "ask": 0.4727,
+          "begin": 1.3946,
+          "connect": 0.5892,
+          "max_poll": 0.0344,
+          "ready": 195.664,
+          "take": 0.0002
+        }
+      },
+      "preview": [
+        "preview",
+        "label",
+        "spool"
+      ]
+    }
+  },
+  "sources": {
+    "files_sha256": {
+      "GameCueLab.bytes": "6d1a4f83398d41954428ab3c4410544a521dca09659c55b6f42516ec43c3025c",
+      "GameCueStartup.cs": "1c1e168cd2bc79024d3f5f3714f9eaf9f2e5d8b1efda4089f4dc4b2417cbc1cb",
+      "LabelDesk.cs": "97ed21adbeb64b43c06aecaeecd1be5379f7c3e0ae1ff681967b33dd7bd45692",
+      "ReaderPrelude.cs": "4299f6410b48d0327eb880a809d358388ab46de6dfb9ca357356b25c6505260a",
+      "ReaderStartup.cs": "1f581abc94c0c88e6cb8d55f870024fa050848985da9c702b32bc3ff90944876",
+      "StartupChecks.cs": "0b84ae4a10d14098783e5ebbea8ddc6fca6ef18557f3e575c61c0423e2422b77"
+    },
+    "runtime_files": 86,
+    "runtime_sha256": "6cde79c37586dba87fbb71330d1b72be21ecfc2a30066b2ad09bebe7e1c7eeca"
+  },
+  "unity": {
+    "mono": "6.13.0",
+    "play_mode": false,
+    "player_build": false,
+    "profile": "C# 8 / .NET Standard 2.1",
+    "sample_compile": [
+      "UNITY_STANDALONE_WIN",
+      "UNITY_WEBGL"
+    ],
+    "version": "2022.3.62f2c1"
+  }
+}

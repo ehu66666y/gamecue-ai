@@ -1,0 +1,6 @@
+[
+  {"id":"thanks","scene":"ferry_deck","plot":"crossing","beat":"thanks_the_cloud_ferryman","tone":"grateful","traits":["polite","direct"],"choices":["index_raise","small_nod"],"played":[]},
+  {"id":"again","scene":"ferry_deck","plot":"crossing","beat":"thanks_the_cloud_ferryman","tone":"grateful","traits":["polite","direct"],"choices":["index_raise","small_nod"],"played":["small_nod","small_nod"]},
+  {"id":"rule","scene":"ferry_deck","plot":"crossing","beat":"explains_the_mooring_rule","tone":"clear","traits":["polite","direct"],"choices":["index_raise","small_nod"],"played":["small_nod","small_nod"]},
+  {"id":"listen","scene":"ferry_deck","plot":"crossing","beat":"listens_for_the_tide_bell","tone":"intent","traits":["polite","direct"],"choices":["index_raise","small_nod"],"played":[]}
+]

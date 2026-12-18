@@ -1,0 +1,1075 @@
+[
+  {
+    "id": "cue_001",
+    "scene": "harbor_ticket_desk",
+    "plot": "clerk_sells_last_ferry_seat",
+    "beat": "corrects_the_departure_time",
+    "tone": "brisk",
+    "traits": [
+      "methodical",
+      "hospitable"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": []
+  },
+  {
+    "id": "cue_002",
+    "scene": "harbor_ticket_desk",
+    "plot": "clerk_sells_last_ferry_seat",
+    "beat": "corrects_the_departure_time",
+    "tone": "brisk",
+    "traits": [
+      "methodical",
+      "hospitable"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": [
+      "index_raise",
+      "index_raise",
+      "index_raise"
+    ]
+  },
+  {
+    "id": "cue_003",
+    "scene": "harbor_ticket_desk",
+    "plot": "clerk_sells_last_ferry_seat",
+    "beat": "confirms_a_child_rides_free",
+    "tone": "warm",
+    "traits": [
+      "methodical",
+      "hospitable"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": []
+  },
+  {
+    "id": "cue_004",
+    "scene": "harbor_ticket_desk",
+    "plot": "clerk_sells_last_ferry_seat",
+    "beat": "confirms_a_child_rides_free",
+    "tone": "warm",
+    "traits": [
+      "methodical",
+      "hospitable"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": [
+      "small_nod",
+      "small_nod",
+      "small_nod"
+    ]
+  },
+  {
+    "id": "cue_005",
+    "scene": "harbor_ticket_desk",
+    "plot": "clerk_sells_last_ferry_seat",
+    "beat": "spots_a_misprinted_ticket",
+    "tone": "puzzled",
+    "traits": [
+      "methodical",
+      "hospitable"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": [
+      "small_nod"
+    ]
+  },
+  {
+    "id": "cue_006",
+    "scene": "harbor_ticket_desk",
+    "plot": "clerk_sells_last_ferry_seat",
+    "beat": "accepts_a_name_correction",
+    "tone": "grateful",
+    "traits": [
+      "methodical",
+      "hospitable"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": []
+  },
+  {
+    "id": "cue_007",
+    "scene": "harbor_ticket_desk",
+    "plot": "clerk_sells_last_ferry_seat",
+    "beat": "explains_the_bicycle_exception",
+    "tone": "careful",
+    "traits": [
+      "methodical",
+      "hospitable"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": [
+      "small_nod",
+      "small_nod"
+    ]
+  },
+  {
+    "id": "cue_008",
+    "scene": "harbor_ticket_desk",
+    "plot": "clerk_sells_last_ferry_seat",
+    "beat": "hears_why_the_trip_matters",
+    "tone": "sympathetic",
+    "traits": [
+      "methodical",
+      "hospitable"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": [
+      "index_raise"
+    ]
+  },
+  {
+    "id": "cue_009",
+    "scene": "harbor_ticket_desk",
+    "plot": "clerk_sells_last_ferry_seat",
+    "beat": "agrees_to_hold_the_seat",
+    "tone": "reassuring",
+    "traits": [
+      "methodical",
+      "hospitable"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": [
+      "index_raise",
+      "small_nod"
+    ]
+  },
+  {
+    "id": "cue_010",
+    "scene": "harbor_ticket_desk",
+    "plot": "clerk_sells_last_ferry_seat",
+    "beat": "remembers_a_spare_pass",
+    "tone": "delighted",
+    "traits": [
+      "methodical",
+      "hospitable"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": []
+  },
+  {
+    "id": "cue_011",
+    "scene": "harbor_ticket_desk",
+    "plot": "clerk_sells_last_ferry_seat",
+    "beat": "reads_a_personal_dedication",
+    "tone": "moved",
+    "traits": [
+      "methodical",
+      "hospitable"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": [
+      "small_nod",
+      "index_raise"
+    ]
+  },
+  {
+    "id": "cue_012",
+    "scene": "harbor_ticket_desk",
+    "plot": "clerk_sells_last_ferry_seat",
+    "beat": "returns_a_quiet_thank_you",
+    "tone": "gentle",
+    "traits": [
+      "methodical",
+      "hospitable"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": []
+  },
+  {
+    "id": "cue_013",
+    "scene": "pottery_guild_jury",
+    "plot": "judge_awards_the_kiln_prize",
+    "beat": "casts_the_deciding_vote",
+    "tone": "solemn",
+    "traits": [
+      "reserved",
+      "fair"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": []
+  },
+  {
+    "id": "cue_014",
+    "scene": "pottery_guild_jury",
+    "plot": "judge_awards_the_kiln_prize",
+    "beat": "casts_the_deciding_vote",
+    "tone": "solemn",
+    "traits": [
+      "reserved",
+      "fair"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": [
+      "small_nod",
+      "small_nod",
+      "small_nod"
+    ]
+  },
+  {
+    "id": "cue_015",
+    "scene": "pottery_guild_jury",
+    "plot": "judge_awards_the_kiln_prize",
+    "beat": "proposes_a_tiebreak",
+    "tone": "deliberate",
+    "traits": [
+      "reserved",
+      "fair"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": []
+  },
+  {
+    "id": "cue_016",
+    "scene": "pottery_guild_jury",
+    "plot": "judge_awards_the_kiln_prize",
+    "beat": "proposes_a_tiebreak",
+    "tone": "deliberate",
+    "traits": [
+      "reserved",
+      "fair"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": [
+      "index_raise",
+      "index_raise",
+      "index_raise"
+    ]
+  },
+  {
+    "id": "cue_017",
+    "scene": "pottery_guild_jury",
+    "plot": "judge_awards_the_kiln_prize",
+    "beat": "examines_a_hairline_crack",
+    "tone": "intent",
+    "traits": [
+      "reserved",
+      "fair"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": [
+      "index_raise",
+      "index_raise"
+    ]
+  },
+  {
+    "id": "cue_018",
+    "scene": "pottery_guild_jury",
+    "plot": "judge_awards_the_kiln_prize",
+    "beat": "credits_the_young_potter",
+    "tone": "approving",
+    "traits": [
+      "reserved",
+      "fair"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": [
+      "index_raise"
+    ]
+  },
+  {
+    "id": "cue_019",
+    "scene": "pottery_guild_jury",
+    "plot": "judge_awards_the_kiln_prize",
+    "beat": "questions_the_glaze_score",
+    "tone": "skeptical",
+    "traits": [
+      "reserved",
+      "fair"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": []
+  },
+  {
+    "id": "cue_020",
+    "scene": "pottery_guild_jury",
+    "plot": "judge_awards_the_kiln_prize",
+    "beat": "waits_for_a_dissenting_view",
+    "tone": "patient",
+    "traits": [
+      "reserved",
+      "fair"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": [
+      "small_nod"
+    ]
+  },
+  {
+    "id": "cue_021",
+    "scene": "pottery_guild_jury",
+    "plot": "judge_awards_the_kiln_prize",
+    "beat": "concedes_a_colleagues_point",
+    "tone": "gracious",
+    "traits": [
+      "reserved",
+      "fair"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": [
+      "small_nod",
+      "index_raise"
+    ]
+  },
+  {
+    "id": "cue_022",
+    "scene": "pottery_guild_jury",
+    "plot": "judge_awards_the_kiln_prize",
+    "beat": "announces_a_unanimous_result",
+    "tone": "formal",
+    "traits": [
+      "reserved",
+      "fair"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": []
+  },
+  {
+    "id": "cue_023",
+    "scene": "pottery_guild_jury",
+    "plot": "judge_awards_the_kiln_prize",
+    "beat": "adds_a_special_commendation",
+    "tone": "pleased",
+    "traits": [
+      "reserved",
+      "fair"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": [
+      "small_nod"
+    ]
+  },
+  {
+    "id": "cue_024",
+    "scene": "pottery_guild_jury",
+    "plot": "judge_awards_the_kiln_prize",
+    "beat": "acknowledges_the_winner",
+    "tone": "proud",
+    "traits": [
+      "reserved",
+      "fair"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": [
+      "index_raise",
+      "small_nod"
+    ]
+  },
+  {
+    "id": "cue_025",
+    "scene": "family_laundromat",
+    "plot": "heir_considers_selling_up",
+    "beat": "concedes_the_rent_is_too_high",
+    "tone": "reluctant",
+    "traits": [
+      "loyal",
+      "guarded"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": []
+  },
+  {
+    "id": "cue_026",
+    "scene": "family_laundromat",
+    "plot": "heir_considers_selling_up",
+    "beat": "concedes_the_rent_is_too_high",
+    "tone": "reluctant",
+    "traits": [
+      "loyal",
+      "guarded"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": [
+      "small_nod",
+      "small_nod",
+      "small_nod"
+    ]
+  },
+  {
+    "id": "cue_027",
+    "scene": "family_laundromat",
+    "plot": "heir_considers_selling_up",
+    "beat": "asks_to_finish_a_thought",
+    "tone": "insistent",
+    "traits": [
+      "loyal",
+      "guarded"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": []
+  },
+  {
+    "id": "cue_028",
+    "scene": "family_laundromat",
+    "plot": "heir_considers_selling_up",
+    "beat": "asks_to_finish_a_thought",
+    "tone": "insistent",
+    "traits": [
+      "loyal",
+      "guarded"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": [
+      "index_raise",
+      "index_raise",
+      "index_raise"
+    ]
+  },
+  {
+    "id": "cue_029",
+    "scene": "family_laundromat",
+    "plot": "heir_considers_selling_up",
+    "beat": "repeats_the_buyers_offer",
+    "tone": "numb",
+    "traits": [
+      "loyal",
+      "guarded"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": []
+  },
+  {
+    "id": "cue_030",
+    "scene": "family_laundromat",
+    "plot": "heir_considers_selling_up",
+    "beat": "agrees_to_check_the_books",
+    "tone": "weary",
+    "traits": [
+      "loyal",
+      "guarded"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": [
+      "small_nod"
+    ]
+  },
+  {
+    "id": "cue_031",
+    "scene": "family_laundromat",
+    "plot": "heir_considers_selling_up",
+    "beat": "recalls_an_unpaid_invoice",
+    "tone": "uneasy",
+    "traits": [
+      "loyal",
+      "guarded"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": [
+      "small_nod",
+      "small_nod"
+    ]
+  },
+  {
+    "id": "cue_032",
+    "scene": "family_laundromat",
+    "plot": "heir_considers_selling_up",
+    "beat": "smells_the_old_soap",
+    "tone": "wistful",
+    "traits": [
+      "loyal",
+      "guarded"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": [
+      "index_raise"
+    ]
+  },
+  {
+    "id": "cue_033",
+    "scene": "family_laundromat",
+    "plot": "heir_considers_selling_up",
+    "beat": "hears_a_story_about_mum",
+    "tone": "tender",
+    "traits": [
+      "loyal",
+      "guarded"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": []
+  },
+  {
+    "id": "cue_034",
+    "scene": "family_laundromat",
+    "plot": "heir_considers_selling_up",
+    "beat": "admits_a_fear_of_leaving",
+    "tone": "vulnerable",
+    "traits": [
+      "loyal",
+      "guarded"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": [
+      "small_nod",
+      "index_raise"
+    ]
+  },
+  {
+    "id": "cue_035",
+    "scene": "family_laundromat",
+    "plot": "heir_considers_selling_up",
+    "beat": "suggests_a_trial_lease",
+    "tone": "hopeful",
+    "traits": [
+      "loyal",
+      "guarded"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": [
+      "small_nod"
+    ]
+  },
+  {
+    "id": "cue_036",
+    "scene": "family_laundromat",
+    "plot": "heir_considers_selling_up",
+    "beat": "accepts_a_night_to_think",
+    "tone": "relieved",
+    "traits": [
+      "loyal",
+      "guarded"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": [
+      "index_raise"
+    ]
+  },
+  {
+    "id": "cue_037",
+    "scene": "radio_drama_rehearsal",
+    "plot": "director_loses_the_last_page",
+    "beat": "finds_a_closing_line",
+    "tone": "excited",
+    "traits": [
+      "inventive",
+      "animated"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": []
+  },
+  {
+    "id": "cue_038",
+    "scene": "radio_drama_rehearsal",
+    "plot": "director_loses_the_last_page",
+    "beat": "finds_a_closing_line",
+    "tone": "excited",
+    "traits": [
+      "inventive",
+      "animated"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": [
+      "index_raise",
+      "index_raise",
+      "index_raise"
+    ]
+  },
+  {
+    "id": "cue_039",
+    "scene": "radio_drama_rehearsal",
+    "plot": "director_loses_the_last_page",
+    "beat": "approves_the_leads_ad_lib",
+    "tone": "amused",
+    "traits": [
+      "inventive",
+      "animated"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": []
+  },
+  {
+    "id": "cue_040",
+    "scene": "radio_drama_rehearsal",
+    "plot": "director_loses_the_last_page",
+    "beat": "approves_the_leads_ad_lib",
+    "tone": "amused",
+    "traits": [
+      "inventive",
+      "animated"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": [
+      "small_nod",
+      "small_nod",
+      "small_nod"
+    ]
+  },
+  {
+    "id": "cue_041",
+    "scene": "radio_drama_rehearsal",
+    "plot": "director_loses_the_last_page",
+    "beat": "listens_for_the_door_creak",
+    "tone": "absorbed",
+    "traits": [
+      "inventive",
+      "animated"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": [
+      "index_raise",
+      "small_nod"
+    ]
+  },
+  {
+    "id": "cue_042",
+    "scene": "radio_drama_rehearsal",
+    "plot": "director_loses_the_last_page",
+    "beat": "calls_for_one_more_take",
+    "tone": "energetic",
+    "traits": [
+      "inventive",
+      "animated"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": [
+      "small_nod"
+    ]
+  },
+  {
+    "id": "cue_043",
+    "scene": "radio_drama_rehearsal",
+    "plot": "director_loses_the_last_page",
+    "beat": "welcomes_the_new_understudy",
+    "tone": "friendly",
+    "traits": [
+      "inventive",
+      "animated"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": []
+  },
+  {
+    "id": "cue_044",
+    "scene": "radio_drama_rehearsal",
+    "plot": "director_loses_the_last_page",
+    "beat": "interrupts_a_rushed_reading",
+    "tone": "urgent",
+    "traits": [
+      "inventive",
+      "animated"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": [
+      "small_nod",
+      "index_raise"
+    ]
+  },
+  {
+    "id": "cue_045",
+    "scene": "radio_drama_rehearsal",
+    "plot": "director_loses_the_last_page",
+    "beat": "holds_a_dramatic_pause",
+    "tone": "expectant",
+    "traits": [
+      "inventive",
+      "animated"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": [
+      "index_raise"
+    ]
+  },
+  {
+    "id": "cue_046",
+    "scene": "radio_drama_rehearsal",
+    "plot": "director_loses_the_last_page",
+    "beat": "accepts_the_sound_mix",
+    "tone": "satisfied",
+    "traits": [
+      "inventive",
+      "animated"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": [
+      "index_raise",
+      "index_raise"
+    ]
+  },
+  {
+    "id": "cue_047",
+    "scene": "radio_drama_rehearsal",
+    "plot": "director_loses_the_last_page",
+    "beat": "pitches_a_false_ending",
+    "tone": "mischievous",
+    "traits": [
+      "inventive",
+      "animated"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": []
+  },
+  {
+    "id": "cue_048",
+    "scene": "radio_drama_rehearsal",
+    "plot": "director_loses_the_last_page",
+    "beat": "hears_the_final_playback",
+    "tone": "spellbound",
+    "traits": [
+      "inventive",
+      "animated"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": [
+      "small_nod",
+      "small_nod"
+    ]
+  },
+  {
+    "id": "cue_049",
+    "scene": "hilltop_observatory",
+    "plot": "intern_spots_a_new_comet",
+    "beat": "explains_the_naming_rule",
+    "tone": "earnest",
+    "traits": [
+      "curious",
+      "conscientious"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": []
+  },
+  {
+    "id": "cue_050",
+    "scene": "hilltop_observatory",
+    "plot": "intern_spots_a_new_comet",
+    "beat": "explains_the_naming_rule",
+    "tone": "earnest",
+    "traits": [
+      "curious",
+      "conscientious"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": [
+      "index_raise",
+      "index_raise",
+      "index_raise"
+    ]
+  },
+  {
+    "id": "cue_051",
+    "scene": "hilltop_observatory",
+    "plot": "intern_spots_a_new_comet",
+    "beat": "confirms_the_comet_match",
+    "tone": "thrilled",
+    "traits": [
+      "curious",
+      "conscientious"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": []
+  },
+  {
+    "id": "cue_052",
+    "scene": "hilltop_observatory",
+    "plot": "intern_spots_a_new_comet",
+    "beat": "confirms_the_comet_match",
+    "tone": "thrilled",
+    "traits": [
+      "curious",
+      "conscientious"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": [
+      "small_nod",
+      "small_nod",
+      "small_nod"
+    ]
+  },
+  {
+    "id": "cue_053",
+    "scene": "hilltop_observatory",
+    "plot": "intern_spots_a_new_comet",
+    "beat": "studies_a_blurred_exposure",
+    "tone": "uncertain",
+    "traits": [
+      "curious",
+      "conscientious"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": []
+  },
+  {
+    "id": "cue_054",
+    "scene": "hilltop_observatory",
+    "plot": "intern_spots_a_new_comet",
+    "beat": "flags_a_timestamp_error",
+    "tone": "alert",
+    "traits": [
+      "curious",
+      "conscientious"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": [
+      "small_nod"
+    ]
+  },
+  {
+    "id": "cue_055",
+    "scene": "hilltop_observatory",
+    "plot": "intern_spots_a_new_comet",
+    "beat": "accepts_a_mentors_advice",
+    "tone": "attentive",
+    "traits": [
+      "curious",
+      "conscientious"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": [
+      "index_raise",
+      "small_nod"
+    ]
+  },
+  {
+    "id": "cue_056",
+    "scene": "hilltop_observatory",
+    "plot": "intern_spots_a_new_comet",
+    "beat": "waits_for_the_focus_check",
+    "tone": "anxious",
+    "traits": [
+      "curious",
+      "conscientious"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": [
+      "small_nod"
+    ]
+  },
+  {
+    "id": "cue_057",
+    "scene": "hilltop_observatory",
+    "plot": "intern_spots_a_new_comet",
+    "beat": "offers_a_second_explanation",
+    "tone": "thoughtful",
+    "traits": [
+      "curious",
+      "conscientious"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": [
+      "small_nod",
+      "small_nod"
+    ]
+  },
+  {
+    "id": "cue_058",
+    "scene": "hilltop_observatory",
+    "plot": "intern_spots_a_new_comet",
+    "beat": "thanks_the_night_crew",
+    "tone": "sincere",
+    "traits": [
+      "curious",
+      "conscientious"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": []
+  },
+  {
+    "id": "cue_059",
+    "scene": "hilltop_observatory",
+    "plot": "intern_spots_a_new_comet",
+    "beat": "whispers_the_proposed_name",
+    "tone": "awestruck",
+    "traits": [
+      "curious",
+      "conscientious"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": [
+      "index_raise"
+    ]
+  },
+  {
+    "id": "cue_060",
+    "scene": "hilltop_observatory",
+    "plot": "intern_spots_a_new_comet",
+    "beat": "reminds_them_to_log_the_find",
+    "tone": "practical",
+    "traits": [
+      "curious",
+      "conscientious"
+    ],
+    "choices": [
+      "index_raise",
+      "small_nod"
+    ],
+    "played": [
+      "small_nod",
+      "index_raise"
+    ]
+  }
+]

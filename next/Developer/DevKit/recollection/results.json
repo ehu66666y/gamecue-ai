@@ -1,0 +1,56 @@
+{
+  "calls_per_host": 46001,
+  "session_receipts": 12000,
+  "malformed_save_pairs": 42,
+  "host_versions": {
+    "godot": "v4.8.stable.official.6b1d9928d",
+    "unity_mono": "6.13.0",
+    "dotnet": "10.0.303"
+  },
+  "trace_sha256": {
+    "godot": "9a8be7b3287c5fe157c28e1fdb7207508f2382d474bb11d23cfaf3154529ae56",
+    "unity_mono": "9a8be7b3287c5fe157c28e1fdb7207508f2382d474bb11d23cfaf3154529ae56",
+    "dotnet": "9a8be7b3287c5fe157c28e1fdb7207508f2382d474bb11d23cfaf3154529ae56"
+  },
+  "runtime_sha256": {
+    "story_advisor.gd": "15cb21f6c4a4cf33197b6818c2156f1a6520e03bc8cdcdaf279330627d32b73a",
+    "gesture_recollection.gd": "47a83ec2536fd6caf0ea5418377e6c3dc127b8e1a00a17812ade496ea2dd96ff",
+    "StoryAdvisor.cs": "d8493ddca3bc2f7a3a970e7f334c967e7e429f26032d3c9a47f4de7d2f7cfbb7",
+    "GestureRecollection.cs": "e12a867daeb09377fe4e5685d5a9f35317af4fc0be8e59548ba1e4b5d2c08930"
+  },
+  "largest_tested_bytes": {
+    "prompt": 3150,
+    "trends": 3311
+  },
+  "cpu": {
+    "transport": "native_pipe",
+    "decision_clock_days": 8,
+    "prior_receipts_per_nonempty_case": 24,
+    "worker_sha256": "5762f14f6b56dea77043cc6dc40983cd87a1bbf78a5993b0fec6aae5b9096ef2",
+    "model": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "input_sha256": "2068fea889ac1f7578437236beadb00185731a7921c59266acbe67e8336d7258",
+    "choices": {
+      "proof/empty": 0,
+      "proof/still": 0,
+      "proof/index": 0,
+      "proof/nod": 0,
+      "arrival/empty": 0,
+      "arrival/still": 0,
+      "arrival/index": 0,
+      "arrival/nod": 0,
+      "doubt/empty": 0,
+      "doubt/still": 0,
+      "doubt/index": 0,
+      "doubt/nod": 0,
+      "shop_explain/empty": 1,
+      "shop_explain/still": 0,
+      "shop_explain/index": 0,
+      "shop_explain/balanced": 1,
+      "shop_clue/empty": 1,
+      "shop_clue/still": 1,
+      "shop_clue/index": 0,
+      "shop_clue/balanced": 0
+    }
+  }
+}

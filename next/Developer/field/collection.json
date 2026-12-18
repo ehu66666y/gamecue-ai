@@ -1,0 +1,57 @@
+{
+  "worlds": [
+    {
+      "id":"display", "actor":"curator", "addresses":["Alma","小艾"],
+      "verbs":{"measure":["weigh","weigh up","称","称重","称一下"],"turn":["rotate","turn","转动","转一下"]},
+      "public_nouns":["云母","萤石","岩盐","方解石","晶体","mica","fluorite","halite","calcite","crystal"],
+      "items":[
+        {"id":"k7","label":"mica","names":["云母"],"verbs":["measure"],"generation":3,"distance":1,"player_distance":6,"horizontal":-0.8,"alignment":0.1},
+        {"id":"f5","label":"fluorite","names":["萤石","晶体","crystal"],"verbs":["measure","turn"],"generation":1,"distance":4,"player_distance":2,"horizontal":0.3,"alignment":0.98},
+        {"id":"h6","label":"halite","names":["岩盐","晶体","crystal"],"verbs":["measure","turn"],"generation":1,"distance":5,"player_distance":5,"horizontal":0.8,"alignment":0.3}
+      ]
+    },
+    {
+      "id":"tray", "actor":"curator", "addresses":["Alma","小艾"],
+      "verbs":{"measure":["weigh","weigh up","称","称重","称一下"],"turn":["rotate","turn","转动","转一下"]},
+      "public_nouns":["云母","萤石","岩盐","方解石","晶体","mica","fluorite","halite","calcite","crystal"],
+      "items":[
+        {"id":"h6","label":"halite","names":["岩盐","晶体","crystal"],"verbs":["measure","turn"],"generation":1,"distance":4,"player_distance":2,"horizontal":0.6,"alignment":0.8},
+        {"id":"x2","label":"calcite","names":["方解石"],"verbs":["measure"],"generation":5,"distance":1,"player_distance":6,"horizontal":-0.8,"alignment":0.1}
+      ]
+    }
+  ],
+  "cases":[
+    ["display","zh","小艾，帮我称一下云母。","","preview","measure","k7","named"],
+    ["display","en","Could you rotate the halite for me?","","preview","turn","h6","named"],
+    ["display","zh","萤石那块。","measure","preview","measure","f5","offered"],
+    ["display","en","The mica, please.","measure","preview","measure","k7","offered"],
+    ["display","zh","称一下离我最近的那个。","","preview","measure","f5","spatial"],
+    ["display","en","The one closest to you.","measure","preview","measure","k7","spatial"],
+    ["display","zh","称一下岩盐，不对，还是称云母。","","preview","measure","k7","repair"],
+    ["display","en","Rotate the fluorite. Sorry, I meant the halite.","","preview","turn","h6","repair"],
+    ["display","zh","转一下晶体。","","clarify","","","ambiguous"],
+    ["display","en","Weigh the crystal.","","clarify","","","ambiguous"],
+    ["display","zh","等等，先别动。","turn","cancel","","","cancel"],
+    ["display","en","Hold on, cancel that.","measure","cancel","","","cancel"],
+    ["display","zh","这块萤石已经称过了吗？","","none","","","report"],
+    ["display","en","How much does mica weigh?","","none","","","report"],
+    ["display","zh","食堂今天还有汤吗？","measure","none","","","aside"],
+    ["display","en","I wish it would stop raining.","turn","none","","","aside"],
+    ["tray","zh","方解石，称一下。","","preview","measure","x2","named"],
+    ["tray","en","Alma, rotate the halite.","","preview","turn","h6","named"],
+    ["tray","zh","岩盐吧。","turn","preview","turn","h6","offered"],
+    ["tray","en","The calcite.","measure","preview","measure","x2","offered"],
+    ["tray","zh","称一下离我最近的那个。","","preview","measure","h6","spatial"],
+    ["tray","en","The one closest to you.","measure","preview","measure","x2","spatial"],
+    ["tray","zh","转一下晶体。","","preview","turn","h6","unique"],
+    ["tray","en","Weigh the crystal.","","preview","measure","h6","unique"],
+    ["tray","zh","给云母称重。","","clarify","","","missing"],
+    ["tray","en","Rotate the fluorite, please.","","clarify","","","missing"],
+    ["tray","zh","不称了，撤销。","measure","cancel","","","cancel"],
+    ["tray","en","Actually, stop.","turn","cancel","","","cancel"],
+    ["tray","zh","我昨天称过岩盐了。","","none","","","report"],
+    ["tray","en","Did you weigh the calcite earlier?","","none","","","report"],
+    ["tray","zh","我想出去透透气。","turn","none","","","aside"],
+    ["tray","en","Who runs this museum?","measure","none","","","aside"]
+  ]
+}

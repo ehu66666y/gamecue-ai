@@ -1,0 +1,447 @@
+{
+  "casesPerHost": 119,
+  "versions": {
+    "godot": "v4.8.stable.official.6b1d9928d",
+    "dotnet": "10.0.303",
+    "unity_mono": "Mono JIT compiler version 6.13.0 (Visual Studio built mono)"
+  },
+  "traceSha256": {
+    "godot": "5b9a7d412095c05bc5e500bcb9ccc905e0917c3f48a78f73ba39805dce157014",
+    "dotnet": "9a057000d1b1bdf8c82d26a8e5af63aeb0dbe2efc26855faa1d174918651a9d4",
+    "unity_mono": "9a057000d1b1bdf8c82d26a8e5af63aeb0dbe2efc26855faa1d174918651a9d4"
+  },
+  "providerTimeoutStatus": {
+    "godot": "late",
+    "dotnet": "invalid",
+    "unity_mono": "invalid"
+  },
+  "sourceSha256": {
+    "check.py": "8ddb24e25a1dc11780d3721a6752724af9ffa603834ca089cc9944e98865e036",
+    "gesture_direction.gd": "655451366d9e77dafa1ac53b8a83fece6efc9bb4e08c4bef2bc2426636405780",
+    "GestureDirection.cs": "302955536078b73fda587152b7e50d3059ba0ef94732a61b29d2250a45dac4b5",
+    "direction_checks.gd": "c55153c3d5d0ee0ff25c9ab2d6e9e2b91eb1389ada2b6a8b45d7b00d97c097c1",
+    "DirectionChecks.cs": "3403ea8d3e1514149b971033aa67ced41af5c935ef9e1e28a918268fd0d393ed",
+    "beats.json": "39b1c884bea0ca157db20daa633192a464f1f800c0811e543abfe0cd969edc4d"
+  },
+  "cpu": {
+    "workerSha256": "5762f14f6b56dea77043cc6dc40983cd87a1bbf78a5993b0fec6aae5b9096ef2",
+    "manifestSha256": "1af40e8dd133bccdc8ac70c4604a5f67f63d109129d072499fa59939a0c8f8b7",
+    "model": "qwen2.5-0.5b-q4_k_m",
+    "calls": 88,
+    "cases": 12,
+    "weekly": {
+      "weekly-canonical-empty": "still",
+      "weekly-canonical-none": "still",
+      "weekly-canonical-index_raise": "still",
+      "weekly-canonical-small_nod": "still",
+      "weekly-preferred-empty": "still",
+      "weekly-preferred-none": "still",
+      "weekly-preferred-index_raise": "still",
+      "weekly-preferred-small_nod": "still",
+      "weekly-explain-empty": "index_raise",
+      "weekly-explain-none": "still",
+      "weekly-explain-index_raise": "still",
+      "weekly-explain-split": "index_raise",
+      "weekly-new_clue-empty": "index_raise",
+      "weekly-new_clue-none": "index_raise",
+      "weekly-new_clue-index_raise": "still",
+      "weekly-new_clue-split": "still"
+    },
+    "original": {
+      "matches": [
+        6,
+        8
+      ],
+      "changes": [
+        "repeated",
+        "agree",
+        "proof",
+        "familiar",
+        "closure"
+      ],
+      "medianMs": 159.93,
+      "pairs": [
+        [
+          {
+            "decision": "still",
+            "ms": 315.9
+          },
+          {
+            "decision": "still",
+            "ms": 147.25
+          }
+        ],
+        [
+          {
+            "decision": "still",
+            "ms": 145.53
+          },
+          {
+            "decision": "still",
+            "ms": 148.87
+          }
+        ],
+        [
+          {
+            "decision": "still",
+            "ms": 153.77
+          },
+          {
+            "decision": "still",
+            "ms": 153.44
+          }
+        ],
+        [
+          {
+            "decision": "index_raise",
+            "ms": 602.13
+          },
+          {
+            "decision": "small_nod",
+            "ms": 606.17
+          }
+        ],
+        [
+          {
+            "decision": "still",
+            "ms": 154.42
+          },
+          {
+            "decision": "still",
+            "ms": 162.18
+          }
+        ],
+        [
+          {
+            "decision": "still",
+            "ms": 150.22
+          },
+          {
+            "decision": "still",
+            "ms": 157.67
+          }
+        ],
+        [
+          {
+            "decision": "still",
+            "ms": 249.51
+          },
+          {
+            "decision": "still",
+            "ms": 241.44
+          }
+        ],
+        [
+          {
+            "decision": "index_raise",
+            "ms": 281.76
+          },
+          {
+            "decision": "still",
+            "ms": 148.42
+          }
+        ],
+        [
+          {
+            "decision": "index_raise",
+            "ms": 293.32
+          },
+          {
+            "decision": "still",
+            "ms": 149.53
+          }
+        ],
+        [
+          {
+            "decision": "index_raise",
+            "ms": 381.18
+          },
+          {
+            "decision": "small_nod",
+            "ms": 392.02
+          }
+        ],
+        [
+          {
+            "decision": "still",
+            "ms": 151.57
+          },
+          {
+            "decision": "still",
+            "ms": 151.19
+          }
+        ],
+        [
+          {
+            "decision": "index_raise",
+            "ms": 287.7
+          },
+          {
+            "decision": "small_nod",
+            "ms": 291.9
+          }
+        ]
+      ]
+    },
+    "canonical": {
+      "matches": [
+        6,
+        6
+      ],
+      "changes": [],
+      "medianMs": 207.28,
+      "pairs": [
+        [
+          {
+            "decision": "still",
+            "ms": 158.18
+          },
+          {
+            "decision": "still",
+            "ms": 156.28
+          }
+        ],
+        [
+          {
+            "decision": "still",
+            "ms": 147.95
+          },
+          {
+            "decision": "still",
+            "ms": 160.85
+          }
+        ],
+        [
+          {
+            "decision": "still",
+            "ms": 150.66
+          },
+          {
+            "decision": "still",
+            "ms": 151.45
+          }
+        ],
+        [
+          {
+            "decision": "index_raise",
+            "ms": 625.66
+          },
+          {
+            "decision": "index_raise",
+            "ms": 599.55
+          }
+        ],
+        [
+          {
+            "decision": "still",
+            "ms": 158.13
+          },
+          {
+            "decision": "still",
+            "ms": 150.77
+          }
+        ],
+        [
+          {
+            "decision": "still",
+            "ms": 150.59
+          },
+          {
+            "decision": "still",
+            "ms": 163.75
+          }
+        ],
+        [
+          {
+            "decision": "still",
+            "ms": 255.84
+          },
+          {
+            "decision": "still",
+            "ms": 250.81
+          }
+        ],
+        [
+          {
+            "decision": "index_raise",
+            "ms": 288.87
+          },
+          {
+            "decision": "index_raise",
+            "ms": 281.22
+          }
+        ],
+        [
+          {
+            "decision": "index_raise",
+            "ms": 299.57
+          },
+          {
+            "decision": "index_raise",
+            "ms": 288.18
+          }
+        ],
+        [
+          {
+            "decision": "index_raise",
+            "ms": 372.65
+          },
+          {
+            "decision": "index_raise",
+            "ms": 387.76
+          }
+        ],
+        [
+          {
+            "decision": "still",
+            "ms": 151.7
+          },
+          {
+            "decision": "still",
+            "ms": 151.32
+          }
+        ],
+        [
+          {
+            "decision": "index_raise",
+            "ms": 283.39
+          },
+          {
+            "decision": "index_raise",
+            "ms": 280.59
+          }
+        ]
+      ]
+    },
+    "preferred": {
+      "matches": [
+        9,
+        9
+      ],
+      "changes": [],
+      "medianMs": 147.04,
+      "pairs": [
+        [
+          {
+            "decision": "still",
+            "ms": 143.77
+          },
+          {
+            "decision": "still",
+            "ms": 145.82
+          }
+        ],
+        [
+          {
+            "decision": "still",
+            "ms": 146.71
+          },
+          {
+            "decision": "still",
+            "ms": 148.07
+          }
+        ],
+        [
+          {
+            "decision": "still",
+            "ms": 147.53
+          },
+          {
+            "decision": "still",
+            "ms": 149.28
+          }
+        ],
+        [
+          {
+            "decision": "index_raise",
+            "ms": 299.64
+          },
+          {
+            "decision": "index_raise",
+            "ms": 294.75
+          }
+        ],
+        [
+          {
+            "decision": "still",
+            "ms": 147.29
+          },
+          {
+            "decision": "still",
+            "ms": 144.05
+          }
+        ],
+        [
+          {
+            "decision": "still",
+            "ms": 148.2
+          },
+          {
+            "decision": "still",
+            "ms": 163.18
+          }
+        ],
+        [
+          {
+            "decision": "still",
+            "ms": 249.52
+          },
+          {
+            "decision": "still",
+            "ms": 242.46
+          }
+        ],
+        [
+          {
+            "decision": "small_nod",
+            "ms": 140.83
+          },
+          {
+            "decision": "small_nod",
+            "ms": 140.84
+          }
+        ],
+        [
+          {
+            "decision": "index_raise",
+            "ms": 146.79
+          },
+          {
+            "decision": "index_raise",
+            "ms": 140.19
+          }
+        ],
+        [
+          {
+            "decision": "small_nod",
+            "ms": 196.43
+          },
+          {
+            "decision": "small_nod",
+            "ms": 193.04
+          }
+        ],
+        [
+          {
+            "decision": "still",
+            "ms": 143.58
+          },
+          {
+            "decision": "still",
+            "ms": 142.73
+          }
+        ],
+        [
+          {
+            "decision": "small_nod",
+            "ms": 142.0
+          },
+          {
+            "decision": "small_nod",
+            "ms": 144.48
+          }
+        ]
+      ]
+    }
+  }
+}
