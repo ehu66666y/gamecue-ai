@@ -23,6 +23,8 @@ PANEL = (
      48, dict(hold=569, preview=176, cancel=34, none=82)),
     ("revisions", "e2b51dacc859eb987a7851b0d0f5f88742b56fe151a0258f1fca0942c80eb489",
      25, dict(hold=484, preview=238, cancel=70, none=118, clarify=22)),
+    ("authorization", "c81004039531281fb3ad22f5aed4968a37defbb0cf6e2ac07b59599db2ba6d87",
+     22, dict(hold=638, preview=222, cancel=80, none=126, clarify=144)),
 )
 
 

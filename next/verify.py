@@ -15,8 +15,9 @@ RECORDS = {
     "transfer/3ef": "82913afaae407ff7621d3b4e50a1536ee2c766e34426db66adb2906192e92bd9",
     "transfer/3gh": "aef369e975f7f47dac403bca0ba66acec6917d394109d8940c7a1ea34c3a731a",
     "transfer/3ij": "039ef0d004defc956a795e5a0388964ce38e28e21e86ababc875655d8eb5aaf1",
+    "transfer/3kl": "2f1312c155952a39543bf830e1fb0cbb630a7d3ba15647fd4dff6492afd6edb8",
 }
-DATA = HERE / "transfer/3ij"
+DATA = HERE / "transfer/3kl"
 HOSTS = ("dotnet", "godot", "unity")
 FIRST, TOTAL = 256, 352
 
@@ -218,14 +219,36 @@ def recorded(directory, ledger_pin):
     return protocol
 
 
+def compare_decisions(group, host, kind, head, recorded_rows, result, modes):
+    """Compare all non-timing fields. Only print public schedule IDs and safe diagnostics."""
+    columns = head["columns"][:-1]
+    check(head["columns"][-1] == "ticks" and result["frequency"] > 0, "invalid clock")
+    failures = []
+    for i, (live, old) in enumerate(zip(result["rows"], recorded_rows, strict=True)):
+        changed = [key for key, value in zip(columns, old[:-1], strict=True)
+                   if type(live[key]) is not type(value) or live[key] != value]
+        if not changed:
+            continue
+        failures.append(i)
+        if len(failures) <= 10:
+            mode = modes[i // TOTAL] if kind == "port" else "read"
+            # Never dump a raw prompt, game state or local path in a CI failure.
+            fields = {key: [old[columns.index(key)], live[key]] for key in ("route", "reason") if key in changed}
+            print("Mismatch", group, host, kind, "row", i, "schedule", mode, "fields", changed,
+                  "expected/observed", json.dumps(fields, ensure_ascii=True),
+                  "elapsed_us", round(live["ticks"] * 1e6 / result["frequency"], 2), flush=True)
+    print("Live", group, host, kind, len(recorded_rows), "rows.", len(failures), "differences", flush=True)
+    check(not failures, "drift at rows " + repr(failures[:10]))
+
+
 def replay(args, protocol):
     # Load the repository helpers only. They copy the allowlisted SDK into a
     # temporary folder and verify its manifest before loading its probes.
     sys.path.insert(0, str(HERE / "Developer"))
     import trials
     hosts = ["dotnet"] + (["godot"] if args.engine else []) + (["unity"] if args.editor else [])
-    check(digest(args.kit / "SHA256SUMS.txt") == "94dc8653378f09e9623ff98bec45926d8913abf9dbba54734063009f1a2a41c0",
-          "use the pinned Preview 14 kit")
+    check(digest(args.kit / "SHA256SUMS.txt") == "4a059a3ca1f29e0945b132c4a8536b627ce74acbf2a177ec7cf24872c4ff04bd",
+          "use the pinned Preview 15 kit")
     with trials.verified(args.kit) as (_, follow, root):
         check(list(follow.MODES) == protocol["modes"], "different schedules")
         kit = follow.load_files(root)
@@ -255,11 +278,7 @@ def replay(args, protocol):
                                                 kind, host, len(batch["turns"]))
                         check(sha256(follow.encode(batch)).hexdigest() == head["payload"], "input mismatch")
                         result = probe.launch(host, batch, args.engine, args.editor)
-                        columns = head["columns"][:-1]
-                        differences = [i for i,(actual, old) in enumerate(zip(result["rows"],rows,strict=True))
-                                       if [actual[k] for k in columns] != old[:-1]]
-                        print("Live",group,host,kind,len(rows),"rows.",len(differences),"differences")
-                        check(not differences,"drift at rows " + repr(differences[:10]))
+                        compare_decisions(group, host, kind, head, rows, result, protocol["modes"])
 
 
 if __name__ == "__main__":

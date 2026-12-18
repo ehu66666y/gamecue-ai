@@ -14,6 +14,7 @@ TRIALS = (
     (12, "ac885a0fd0f3d4b5605f7d88aed147d5a3e8bd51ea789676e1a38fff0a4ac1b6", 3360, 116),
     (13, "c46ec642cd6aea5df578a46f65b8891949c305ef39cfb2e1385deaee38523edd", 3584, 116),
     (14, "73b59864bf2aed1cf9584a7364b6cd00e5543d9a43a0d34c48275c2a895477c6", 3808, 116),
+    (15, "f9af46850f21bd16ebc566450a780d903a9927d2c7a7b0345a4f4e4ebfc6ce18", 4032, 116),
 )
 HOSTS = ("dotnet", "godot", "unity")
 NAMES = (".NET", "Godot", "Unity Mono")
@@ -109,6 +110,10 @@ RESULTS = {
              density="a2fb722cc10d877a87f4db53691f5f83e904c5d801000e698a8c011c9fc2a2e7",
              totals=dict(scored=28893, exact=28679, hold=23338, withdrawn=9284, positive=14582, matched=14393),
              retained=19040, misses=515, panels=("3G", "3H"), prior=703, inputs=52231, scenes=648, sets=34),
+    15: dict(kit="4a059a3ca1f29e0945b132c4a8536b627ce74acbf2a177ec7cf24872c4ff04bd",
+             density="a2fb722cc10d877a87f4db53691f5f83e904c5d801000e698a8c011c9fc2a2e7",
+             totals=dict(scored=30169, exact=29952, hold=23976, withdrawn=9476, positive=15188, matched=14995),
+             retained=20160, misses=533, panels=("3I", "3J"), prior=700, inputs=54145, scenes=678, sets=36),
 }
 
 

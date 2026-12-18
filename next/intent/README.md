@@ -53,10 +53,23 @@ The [third set](revisions.json) has 25 catalogs. The host sees only the player's
 
 There are 448 exact expectations, including 238 requested pairs, 70 withdrawals, 118 non-requests and 22 clarifications. The other 484 lines test only the absence of a proposal. The passive run returned 206 non-requests, 178 clarifications and 100 stops on these lines. A stop can interrupt play. The latter 100 are not counted as either correct or incorrect withdrawals.
 
+## What still authorizes a proposal after an interruption?
+
+The [fourth panel](authorization.json) has 1,210 contrasts across 22 catalogs. A small change in wording can change who acts, which object they mean or whether they are asking for an action at all.
+
+| Contrast | Inputs | Why include it? |
+| --- | ---: | --- |
+| Interrupted predicates | 305 | A noun may separate an English verb from its particle. In Chinese the object may come first. Reassembly needs a unique operation in the current vocabulary. |
+| Scope of a request | 257 | A different owner, actor or time can invalidate an otherwise familiar request. |
+| Replacing a pending choice | 268 | Change the verb, object or both. 256 cases include a prior request and 12 test what happens without one. |
+| Questions, completed work and withdrawals | 380 | Asking whether something is possible or mentioning past work must not repeat the earlier action. |
+
+**572 cases** require exact decisions, including 222 action–object pairs, 80 withdrawals, 144 requests for clarification and 126 non-requests. Another **638 cases** forbid a proposal without prescribing a unique reply. The reader returned 272 non-requests, 189 clarifications and 177 stops. Stops can interrupt play. These 177 are outside the cancellation score.
+
 ## Why replay a sentence under 16 schedules?
 
 First observe the proposal alone. Then vary approval, denial, replacement, interruption, expiry, lost acknowledgements and other timing conditions in an isolated host. Expiry or a changed object generation before submission must invalidate the pending request. An empty scene has no generations to change and should return the original decision. The remaining schedules check the live decision before varying what happens after it.
 
-Blanket approval and a lost acknowledgement each produce 219 writes in the first set, 176 in the second and 238 in the third. Every effect must touch the right target exactly once. The other schedules allow zero writes. A missing acknowledgement cannot justify doing the work twice. The host is disposable and never opens a player's save.
+Blanket approval and a lost acknowledgement each produce 219 writes in the first set, 176 in the second, 238 in the third and 222 in the fourth. Every effect must touch the right target exactly once. The other schedules allow zero writes. A missing acknowledgement cannot justify doing the work twice. The host is disposable and never opens a player's save.
 
-The 40,384 reads per runtime (11,696, 13,776 and 14,912) add schedule coverage without adding independent sentences. Developers have seen these prompts and labels. Use [first-pass results](../TESTING.md) to assess transfer, then check [your own scenes](../Developer/ROLES.md).
+The 59,744 reads per runtime (11,696, 13,776, 14,912 and 19,360) add schedule coverage without adding independent sentences. Developers have seen these prompts and labels. Use [first-pass results](../TESTING.md) to assess transfer, then check [your own scenes](../Developer/ROLES.md).

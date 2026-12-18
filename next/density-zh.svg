@@ -14,37 +14,37 @@
 <path d="M85 377.0H946" stroke="#cddbd9"/>
 <text x="70" y="382.0" font-size="15" fill="#385867" text-anchor="end" font-weight="500">0.00</text>
 <path d="M85 157.0H946" stroke="#cddbd9"/>
-<text x="70" y="162.0" font-size="15" fill="#385867" text-anchor="end" font-weight="500">2.00</text>
-<rect x="104" y="357.0" width="40" height="20.0" fill="#486580"/>
-<text x="124" y="348" font-size="15" fill="#486580" text-anchor="middle" font-weight="620">0.182</text>
-<rect x="167" y="319.8" width="40" height="57.2" fill="#007263"/>
-<text x="187" y="311" font-size="15" fill="#007263" text-anchor="middle" font-weight="620">0.520</text>
-<rect x="230" y="358.8" width="40" height="18.2" fill="#ae491f"/>
-<text x="250" y="350" font-size="15" fill="#ae491f" text-anchor="middle" font-weight="620">0.165</text>
+<text x="70" y="162.0" font-size="15" fill="#385867" text-anchor="end" font-weight="500">2.50</text>
+<rect x="104" y="359.9" width="40" height="17.1" fill="#486580"/>
+<text x="124" y="351" font-size="15" fill="#486580" text-anchor="middle" font-weight="620">0.194</text>
+<rect x="167" y="324.3" width="40" height="52.7" fill="#007263"/>
+<text x="187" y="315" font-size="15" fill="#007263" text-anchor="middle" font-weight="620">0.599</text>
+<rect x="230" y="360.1" width="40" height="16.9" fill="#ae491f"/>
+<text x="250" y="351" font-size="15" fill="#ae491f" text-anchor="middle" font-weight="620">0.192</text>
 <text x="187" y="407" font-size="19" fill="#112f38" text-anchor="middle" font-weight="680">4</text>
-<rect x="319" y="359.9" width="40" height="17.1" fill="#486580"/>
-<text x="339" y="351" font-size="15" fill="#486580" text-anchor="middle" font-weight="620">0.155</text>
-<rect x="382" y="312.9" width="40" height="64.1" fill="#007263"/>
-<text x="402" y="304" font-size="15" fill="#007263" text-anchor="middle" font-weight="620">0.583</text>
-<rect x="445" y="359.2" width="40" height="17.8" fill="#ae491f"/>
-<text x="465" y="350" font-size="15" fill="#ae491f" text-anchor="middle" font-weight="620">0.162</text>
+<rect x="319" y="361.3" width="40" height="15.7" fill="#486580"/>
+<text x="339" y="352" font-size="15" fill="#486580" text-anchor="middle" font-weight="620">0.178</text>
+<rect x="382" y="319.1" width="40" height="57.9" fill="#007263"/>
+<text x="402" y="310" font-size="15" fill="#007263" text-anchor="middle" font-weight="620">0.658</text>
+<rect x="445" y="361.4" width="40" height="15.6" fill="#ae491f"/>
+<text x="465" y="352" font-size="15" fill="#ae491f" text-anchor="middle" font-weight="620">0.177</text>
 <text x="402" y="407" font-size="19" fill="#112f38" text-anchor="middle" font-weight="680">16</text>
-<rect x="534" y="355.2" width="40" height="21.8" fill="#486580"/>
-<text x="554" y="346" font-size="15" fill="#486580" text-anchor="middle" font-weight="620">0.198</text>
-<rect x="597" y="267.9" width="40" height="109.1" fill="#007263"/>
-<text x="617" y="259" font-size="15" fill="#007263" text-anchor="middle" font-weight="620">0.992</text>
-<rect x="660" y="355.9" width="40" height="21.1" fill="#ae491f"/>
-<text x="680" y="347" font-size="15" fill="#ae491f" text-anchor="middle" font-weight="620">0.192</text>
+<rect x="534" y="357.6" width="40" height="19.4" fill="#486580"/>
+<text x="554" y="349" font-size="15" fill="#486580" text-anchor="middle" font-weight="620">0.221</text>
+<rect x="597" y="268.1" width="40" height="108.9" fill="#007263"/>
+<text x="617" y="259" font-size="15" fill="#007263" text-anchor="middle" font-weight="620">1.238</text>
+<rect x="660" y="355.2" width="40" height="21.8" fill="#ae491f"/>
+<text x="680" y="346" font-size="15" fill="#ae491f" text-anchor="middle" font-weight="620">0.247</text>
 <text x="617" y="407" font-size="19" fill="#112f38" text-anchor="middle" font-weight="680">64</text>
-<rect x="749" y="346.7" width="40" height="30.3" fill="#486580"/>
-<text x="769" y="338" font-size="15" fill="#486580" text-anchor="middle" font-weight="620">0.275</text>
-<rect x="812" y="204.8" width="40" height="172.2" fill="#007263"/>
-<text x="832" y="196" font-size="15" fill="#007263" text-anchor="middle" font-weight="620">1.565</text>
-<rect x="875" y="344.2" width="40" height="32.8" fill="#ae491f"/>
-<text x="895" y="335" font-size="15" fill="#ae491f" text-anchor="middle" font-weight="620">0.298</text>
+<rect x="749" y="349.7" width="40" height="27.3" fill="#486580"/>
+<text x="769" y="341" font-size="15" fill="#486580" text-anchor="middle" font-weight="620">0.311</text>
+<rect x="812" y="196.2" width="40" height="180.8" fill="#007263"/>
+<text x="832" y="187" font-size="15" fill="#007263" text-anchor="middle" font-weight="620">2.054</text>
+<rect x="875" y="349.3" width="40" height="27.7" fill="#ae491f"/>
+<text x="895" y="340" font-size="15" fill="#ae491f" text-anchor="middle" font-weight="620">0.314</text>
 <text x="832" y="407" font-size="19" fill="#112f38" text-anchor="middle" font-weight="680">128</text>
-<path d="M85 267.00H946" stroke="#112f38" stroke-dasharray="5 5"/>
-<text x="70" y="272.0" font-size="15" fill="#112f38" text-anchor="end" font-weight="680">1 ms</text>
+<path d="M85 289.00H946" stroke="#112f38" stroke-dasharray="5 5"/>
+<text x="70" y="294.0" font-size="15" fill="#112f38" text-anchor="end" font-weight="680">1 ms</text>
 <text x="490" y="445" font-size="16" fill="#385867" text-anchor="middle" font-weight="500">横轴为可感知物体数，纵轴为本地读取 P95（毫秒）</text>
 </g>
 </svg>

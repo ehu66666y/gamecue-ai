@@ -1,14 +1,24 @@
 # 更新记录
 
+## 1.0 Developer Preview 15 · 2026-12-18 · Source preview
+
+An interrupted verb can still refer to a named object. A change of owner, a question about suitability or a past action can invalidate that reading. [Replay 3,734 known cases](next/intent/README.md) across 16 schedules. With 128 visible items the measured P95 values were 0.3107 ms on .NET, 2.0540 ms on Godot and 0.3144 ms on Unity Mono.
+
+[Eight new scenes](next/TESTING.md) · 637/704 correct (90.48%), with 111/112 withdrawals recognized. Eight unsafe proposals block promotion. Preview 14 scored 634/704 on the same inputs. [Engine packages](next/engines/README.md) include a Godot add-on, a standalone Godot example and one Unity tarball with optional samples. Their desk tests cover a hidden rack, withdrawal after reservation, replacement and duplicate settlement.
+
+[3,734 个开发用例](next/intent/README.zh-CN.md)在 16 种时序下复测。重点检查口令中被物体名隔开的动作、物主改变、追问用途和对已完成事件的描述。128 件可见物体时，.NET、Godot 和 Unity Mono 的 P95 分别为 0.3107、2.0540、0.3144 毫秒。
+
+[八个新场景](next/TESTING.zh-CN.md) · 637/704（90.48%），识别 111/112 次撤销。8 个错误提议阻止了正式发布。预览 14 同题答对 634 条。[引擎安装包](next/engines/README.zh-CN.md)提供 Godot 插件、独立示例和附带可选示例的 Unity 包。两端物料台都要在物体不可见、预留后撤回、实例被替换或收到重复提交时阻止错误写入。
+
 ## 1.0 Developer Preview 14 · 2026-12-18 · Source preview
 
 Keep the current question live only while the actor can still observe the same situation. A timeout leaves the player free to choose manually. Test [2,524 known lines](next/intent/README.md) across 16 event schedules, including reported instructions, amendments, two viewpoints and leading negatives. With 128 visible items the recorded P95 values were 0.2753 ms on .NET, 1.5650 ms on Godot and 0.2978 ms on Unity Mono.
 
-[Eight unseen scenes](next/TESTING.md) · 637/704 exact decisions (90.48%), including 110/112 withdrawals. Four wrong proposals block stable release. Preview 13 scored 637/704 on the same inputs. In a separate [gesture experiment](next/gesture/README.md), a curator with explicit traits gestured on three of six lines. The unprofiled actor never gestured. Both dropped the interrupted seventh cue.
+[Eight unseen scenes](next/history/preview14.md) · 637/704 exact decisions (90.48%), including 110/112 withdrawals. Four wrong proposals block stable release. Preview 13 scored 637/704 on the same inputs. In a separate [gesture experiment](next/gesture/README.md), a curator with explicit traits gestured on three of six lines. The unprofiled actor never gestured. Both dropped the interrupted seventh cue.
 
 模型超时仍可手选，角色观察到的现场变化后旧菜单失效。新增回忆、改口、两人视角和否定客套话检查。[2,524 条开发用例](next/intent/README.zh-CN.md)按 16 种时序回放。可见物体增至 128 件时，.NET、Godot 和 Unity Mono 的 P95 分别为 0.2753、1.5650、0.2978 毫秒。
 
-[八个新场景](next/TESTING.zh-CN.md) · 637/704（90.48%），识别 110/112 次撤销。4 个错误提议足以阻止正式发布。预览 13 同题答对 637 条。[馆员对照](next/gesture/README.zh-CN.md)单独检查剧情与动作。设定性格后六句里有三句做出小动作，对照角色始终静止。第七句被打断后，两边都没有演出旧动作。
+[八个新场景](next/history/preview14.zh-CN.md) · 637/704（90.48%），识别 110/112 次撤销。4 个错误提议足以阻止正式发布。预览 13 同题答对 637 条。[馆员对照](next/gesture/README.zh-CN.md)单独检查剧情与动作。设定性格后六句里有三句做出小动作，对照角色始终静止。第七句被打断后，两边都没有演出旧动作。
 
 ## 1.0 Developer Preview 13 · 2026-12-18 · Source preview
 

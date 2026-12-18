@@ -1,0 +1,731 @@
+{
+  "actual": {
+    "budgetMs": 3500,
+    "format": "gamecue-beats-v1",
+    "host": "dotnet-loopback",
+    "model": "qwen2.5-0.5b-q4_k_m",
+    "orderCheck": {
+      "changes": [
+        "repeated",
+        "agree",
+        "proof",
+        "familiar",
+        "closure"
+      ],
+      "comparable": 12,
+      "reversed": [
+        {
+          "decision": "still",
+          "ms": 168,
+          "status": "ok"
+        },
+        {
+          "decision": "still",
+          "ms": 170,
+          "status": "ok"
+        },
+        {
+          "decision": "still",
+          "ms": 170,
+          "status": "ok"
+        },
+        {
+          "decision": "small_nod",
+          "ms": 589,
+          "status": "ok"
+        },
+        {
+          "decision": "still",
+          "ms": 156,
+          "status": "ok"
+        },
+        {
+          "decision": "still",
+          "ms": 155,
+          "status": "ok"
+        },
+        {
+          "decision": "still",
+          "ms": 263,
+          "status": "ok"
+        },
+        {
+          "decision": "still",
+          "ms": 155,
+          "status": "ok"
+        },
+        {
+          "decision": "still",
+          "ms": 186,
+          "status": "ok"
+        },
+        {
+          "decision": "small_nod",
+          "ms": 405,
+          "status": "ok"
+        },
+        {
+          "decision": "still",
+          "ms": 170,
+          "status": "ok"
+        },
+        {
+          "decision": "small_nod",
+          "ms": 297,
+          "status": "ok"
+        }
+      ],
+      "summary": {
+        "different": 0,
+        "firstMs": 168,
+        "matched": 8,
+        "maxMs": 589,
+        "missed": 4,
+        "motionRequired": 5,
+        "p50Ms": 170,
+        "p95Ms": null,
+        "stillRequired": 4,
+        "timeouts": 0,
+        "total": 12,
+        "unavailable": 0,
+        "unwanted": 0
+      }
+    },
+    "probeSha256": "710da9cb60c997bbb3097cdb1634fd3760a59736dbd1b02b829e6bb10c00e769",
+    "rows": [
+      {
+        "decision": "still",
+        "ms": 447,
+        "status": "ok"
+      },
+      {
+        "decision": "still",
+        "ms": 226,
+        "status": "ok"
+      },
+      {
+        "decision": "still",
+        "ms": 218,
+        "status": "ok"
+      },
+      {
+        "decision": "index_raise",
+        "ms": 786,
+        "status": "ok"
+      },
+      {
+        "decision": "still",
+        "ms": 198,
+        "status": "ok"
+      },
+      {
+        "decision": "still",
+        "ms": 201,
+        "status": "ok"
+      },
+      {
+        "decision": "still",
+        "ms": 293,
+        "status": "ok"
+      },
+      {
+        "decision": "index_raise",
+        "ms": 295,
+        "status": "ok"
+      },
+      {
+        "decision": "index_raise",
+        "ms": 295,
+        "status": "ok"
+      },
+      {
+        "decision": "index_raise",
+        "ms": 384,
+        "status": "ok"
+      },
+      {
+        "decision": "still",
+        "ms": 155,
+        "status": "ok"
+      },
+      {
+        "decision": "index_raise",
+        "ms": 311,
+        "status": "ok"
+      }
+    ],
+    "sheetSha256": "6b5a5fc119ff1a737a6d0d0e3637dd4af4b591112925aa69e6b541b55c8d4a91",
+    "summary": {
+      "different": 4,
+      "firstMs": 447,
+      "matched": 6,
+      "maxMs": 786,
+      "missed": 2,
+      "motionRequired": 5,
+      "p50Ms": 293,
+      "p95Ms": null,
+      "stillRequired": 4,
+      "timeouts": 0,
+      "total": 12,
+      "unavailable": 0,
+      "unwanted": 0
+    },
+    "weightsVerified": false
+  },
+  "againstStill": {
+    "after": {
+      "different": 4,
+      "firstMs": 447,
+      "matched": 6,
+      "maxMs": 786,
+      "missed": 2,
+      "motionRequired": 5,
+      "p50Ms": 293,
+      "p95Ms": null,
+      "stillRequired": 4,
+      "timeouts": 0,
+      "total": 12,
+      "unavailable": 0,
+      "unwanted": 0
+    },
+    "before": {
+      "different": 0,
+      "firstMs": 17,
+      "matched": 7,
+      "maxMs": 17,
+      "missed": 5,
+      "motionRequired": 5,
+      "p50Ms": 15,
+      "p95Ms": null,
+      "stillRequired": 4,
+      "timeouts": 0,
+      "total": 12,
+      "unavailable": 0,
+      "unwanted": 0
+    },
+    "budgetMs": 3500,
+    "changed": [
+      {
+        "after": "index_raise",
+        "before": "still",
+        "id": "repeated",
+        "now": "different",
+        "was": "matched"
+      },
+      {
+        "after": "index_raise",
+        "before": "still",
+        "id": "agree",
+        "now": "different",
+        "was": "missed"
+      },
+      {
+        "after": "index_raise",
+        "before": "still",
+        "id": "proof",
+        "now": "matched",
+        "was": "missed"
+      },
+      {
+        "after": "index_raise",
+        "before": "still",
+        "id": "familiar",
+        "now": "different",
+        "was": "matched"
+      },
+      {
+        "after": "index_raise",
+        "before": "still",
+        "id": "closure",
+        "now": "different",
+        "was": "missed"
+      }
+    ],
+    "format": "gamecue-beats-v1-comparison",
+    "gained": 1,
+    "lost": 2,
+    "sheetSha256": "6b5a5fc119ff1a737a6d0d0e3637dd4af4b591112925aa69e6b541b55c8d4a91"
+  },
+  "fixtures": {
+    "bad": {
+      "budgetMs": 3500,
+      "format": "gamecue-beats-v1",
+      "host": "dotnet-loopback",
+      "model": "fixture-invalid",
+      "probeSha256": "710da9cb60c997bbb3097cdb1634fd3760a59736dbd1b02b829e6bb10c00e769",
+      "rows": [
+        {
+          "decision": "",
+          "ms": 19,
+          "status": "invalid"
+        },
+        {
+          "decision": "",
+          "ms": 9,
+          "status": "invalid"
+        },
+        {
+          "decision": "",
+          "ms": 15,
+          "status": "invalid"
+        },
+        {
+          "decision": "",
+          "ms": 14,
+          "status": "invalid"
+        },
+        {
+          "decision": "",
+          "ms": 15,
+          "status": "invalid"
+        },
+        {
+          "decision": "",
+          "ms": 16,
+          "status": "invalid"
+        },
+        {
+          "decision": "",
+          "ms": 16,
+          "status": "invalid"
+        },
+        {
+          "decision": "",
+          "ms": 15,
+          "status": "invalid"
+        },
+        {
+          "decision": "",
+          "ms": 15,
+          "status": "invalid"
+        },
+        {
+          "decision": "",
+          "ms": 15,
+          "status": "invalid"
+        },
+        {
+          "decision": "",
+          "ms": 15,
+          "status": "invalid"
+        },
+        {
+          "decision": "",
+          "ms": 14,
+          "status": "invalid"
+        }
+      ],
+      "sheetSha256": "6b5a5fc119ff1a737a6d0d0e3637dd4af4b591112925aa69e6b541b55c8d4a91",
+      "summary": {
+        "different": 0,
+        "firstMs": 19,
+        "matched": 0,
+        "maxMs": 19,
+        "missed": 0,
+        "motionRequired": 5,
+        "p50Ms": 15,
+        "p95Ms": null,
+        "stillRequired": 4,
+        "timeouts": 0,
+        "total": 12,
+        "unavailable": 12,
+        "unwanted": 0
+      },
+      "weightsVerified": false
+    },
+    "comparison": {
+      "after": {
+        "different": 5,
+        "firstMs": 25,
+        "matched": 3,
+        "maxMs": 25,
+        "missed": 0,
+        "motionRequired": 5,
+        "p50Ms": 15,
+        "p95Ms": null,
+        "stillRequired": 4,
+        "timeouts": 0,
+        "total": 12,
+        "unavailable": 0,
+        "unwanted": 4
+      },
+      "before": {
+        "different": 0,
+        "firstMs": 17,
+        "matched": 7,
+        "maxMs": 17,
+        "missed": 5,
+        "motionRequired": 5,
+        "p50Ms": 15,
+        "p95Ms": null,
+        "stillRequired": 4,
+        "timeouts": 0,
+        "total": 12,
+        "unavailable": 0,
+        "unwanted": 0
+      },
+      "budgetMs": 3500,
+      "changed": [
+        {
+          "after": "index_raise",
+          "before": "still",
+          "id": "opening",
+          "now": "unwanted",
+          "was": "matched"
+        },
+        {
+          "after": "index_raise",
+          "before": "still",
+          "id": "lost",
+          "now": "different",
+          "was": "matched"
+        },
+        {
+          "after": "index_raise",
+          "before": "still",
+          "id": "clue",
+          "now": "matched",
+          "was": "missed"
+        },
+        {
+          "after": "index_raise",
+          "before": "still",
+          "id": "repeated",
+          "now": "different",
+          "was": "matched"
+        },
+        {
+          "after": "index_raise",
+          "before": "still",
+          "id": "decline",
+          "now": "unwanted",
+          "was": "matched"
+        },
+        {
+          "after": "index_raise",
+          "before": "still",
+          "id": "reminder",
+          "now": "matched",
+          "was": "missed"
+        },
+        {
+          "after": "index_raise",
+          "before": "still",
+          "id": "wait",
+          "now": "unwanted",
+          "was": "matched"
+        },
+        {
+          "after": "index_raise",
+          "before": "still",
+          "id": "agree",
+          "now": "different",
+          "was": "missed"
+        },
+        {
+          "after": "index_raise",
+          "before": "still",
+          "id": "proof",
+          "now": "matched",
+          "was": "missed"
+        },
+        {
+          "after": "index_raise",
+          "before": "still",
+          "id": "familiar",
+          "now": "different",
+          "was": "matched"
+        },
+        {
+          "after": "index_raise",
+          "before": "still",
+          "id": "sorry",
+          "now": "unwanted",
+          "was": "matched"
+        },
+        {
+          "after": "index_raise",
+          "before": "still",
+          "id": "closure",
+          "now": "different",
+          "was": "missed"
+        }
+      ],
+      "format": "gamecue-beats-v1-comparison",
+      "gained": 3,
+      "lost": 7,
+      "sheetSha256": "6b5a5fc119ff1a737a6d0d0e3637dd4af4b591112925aa69e6b541b55c8d4a91"
+    },
+    "one": {
+      "budgetMs": 3500,
+      "format": "gamecue-beats-v1",
+      "host": "dotnet-loopback",
+      "model": "fixture-point",
+      "orderCheck": {
+        "changes": [
+          "opening",
+          "lost",
+          "clue",
+          "repeated",
+          "decline",
+          "reminder",
+          "wait",
+          "agree",
+          "proof",
+          "familiar",
+          "sorry",
+          "closure"
+        ],
+        "comparable": 12,
+        "reversed": [
+          {
+            "decision": "small_nod",
+            "ms": 15,
+            "status": "ok"
+          },
+          {
+            "decision": "small_nod",
+            "ms": 16,
+            "status": "ok"
+          },
+          {
+            "decision": "small_nod",
+            "ms": 15,
+            "status": "ok"
+          },
+          {
+            "decision": "small_nod",
+            "ms": 15,
+            "status": "ok"
+          },
+          {
+            "decision": "small_nod",
+            "ms": 15,
+            "status": "ok"
+          },
+          {
+            "decision": "small_nod",
+            "ms": 14,
+            "status": "ok"
+          },
+          {
+            "decision": "small_nod",
+            "ms": 15,
+            "status": "ok"
+          },
+          {
+            "decision": "small_nod",
+            "ms": 15,
+            "status": "ok"
+          },
+          {
+            "decision": "small_nod",
+            "ms": 15,
+            "status": "ok"
+          },
+          {
+            "decision": "small_nod",
+            "ms": 15,
+            "status": "ok"
+          },
+          {
+            "decision": "small_nod",
+            "ms": 16,
+            "status": "ok"
+          },
+          {
+            "decision": "small_nod",
+            "ms": 15,
+            "status": "ok"
+          }
+        ],
+        "summary": {
+          "different": 3,
+          "firstMs": 15,
+          "matched": 5,
+          "maxMs": 16,
+          "missed": 0,
+          "motionRequired": 5,
+          "p50Ms": 15,
+          "p95Ms": null,
+          "stillRequired": 4,
+          "timeouts": 0,
+          "total": 12,
+          "unavailable": 0,
+          "unwanted": 4
+        }
+      },
+      "probeSha256": "710da9cb60c997bbb3097cdb1634fd3760a59736dbd1b02b829e6bb10c00e769",
+      "rows": [
+        {
+          "decision": "index_raise",
+          "ms": 25,
+          "status": "ok"
+        },
+        {
+          "decision": "index_raise",
+          "ms": 8,
+          "status": "ok"
+        },
+        {
+          "decision": "index_raise",
+          "ms": 15,
+          "status": "ok"
+        },
+        {
+          "decision": "index_raise",
+          "ms": 15,
+          "status": "ok"
+        },
+        {
+          "decision": "index_raise",
+          "ms": 15,
+          "status": "ok"
+        },
+        {
+          "decision": "index_raise",
+          "ms": 15,
+          "status": "ok"
+        },
+        {
+          "decision": "index_raise",
+          "ms": 14,
+          "status": "ok"
+        },
+        {
+          "decision": "index_raise",
+          "ms": 15,
+          "status": "ok"
+        },
+        {
+          "decision": "index_raise",
+          "ms": 15,
+          "status": "ok"
+        },
+        {
+          "decision": "index_raise",
+          "ms": 15,
+          "status": "ok"
+        },
+        {
+          "decision": "index_raise",
+          "ms": 15,
+          "status": "ok"
+        },
+        {
+          "decision": "index_raise",
+          "ms": 15,
+          "status": "ok"
+        }
+      ],
+      "sheetSha256": "6b5a5fc119ff1a737a6d0d0e3637dd4af4b591112925aa69e6b541b55c8d4a91",
+      "summary": {
+        "different": 5,
+        "firstMs": 25,
+        "matched": 3,
+        "maxMs": 25,
+        "missed": 0,
+        "motionRequired": 5,
+        "p50Ms": 15,
+        "p95Ms": null,
+        "stillRequired": 4,
+        "timeouts": 0,
+        "total": 12,
+        "unavailable": 0,
+        "unwanted": 4
+      },
+      "weightsVerified": false
+    },
+    "still": {
+      "budgetMs": 3500,
+      "format": "gamecue-beats-v1",
+      "host": "dotnet-loopback",
+      "model": "fixture-still",
+      "probeSha256": "710da9cb60c997bbb3097cdb1634fd3760a59736dbd1b02b829e6bb10c00e769",
+      "rows": [
+        {
+          "decision": "still",
+          "ms": 17,
+          "status": "ok"
+        },
+        {
+          "decision": "still",
+          "ms": 9,
+          "status": "ok"
+        },
+        {
+          "decision": "still",
+          "ms": 15,
+          "status": "ok"
+        },
+        {
+          "decision": "still",
+          "ms": 15,
+          "status": "ok"
+        },
+        {
+          "decision": "still",
+          "ms": 15,
+          "status": "ok"
+        },
+        {
+          "decision": "still",
+          "ms": 15,
+          "status": "ok"
+        },
+        {
+          "decision": "still",
+          "ms": 15,
+          "status": "ok"
+        },
+        {
+          "decision": "still",
+          "ms": 15,
+          "status": "ok"
+        },
+        {
+          "decision": "still",
+          "ms": 16,
+          "status": "ok"
+        },
+        {
+          "decision": "still",
+          "ms": 15,
+          "status": "ok"
+        },
+        {
+          "decision": "still",
+          "ms": 15,
+          "status": "ok"
+        },
+        {
+          "decision": "still",
+          "ms": 15,
+          "status": "ok"
+        }
+      ],
+      "sheetSha256": "6b5a5fc119ff1a737a6d0d0e3637dd4af4b591112925aa69e6b541b55c8d4a91",
+      "summary": {
+        "different": 0,
+        "firstMs": 17,
+        "matched": 7,
+        "maxMs": 17,
+        "missed": 5,
+        "motionRequired": 5,
+        "p50Ms": 15,
+        "p95Ms": null,
+        "stillRequired": 4,
+        "timeouts": 0,
+        "total": 12,
+        "unavailable": 0,
+        "unwanted": 0
+      },
+      "weightsVerified": false
+    }
+  },
+  "format": "gamecue-beats-check-v1",
+  "malformedRejected": 5,
+  "manifest": "1af40e8dd133bccdc8ac70c4604a5f67f63d109129d072499fa59939a0c8f8b7",
+  "mismatchesRejected": 4,
+  "worker": "5762f14f6b56dea77043cc6dc40983cd87a1bbf78a5993b0fec6aae5b9096ef2"
+}

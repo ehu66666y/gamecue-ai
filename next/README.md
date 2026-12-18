@@ -6,15 +6,17 @@
 
 The actor sees two bells. The new preview should name the reef bell, even when the harbor bell is closer. If the actor sees three bells with the same alias, ask which one. A later “No, cancel the whole order” retires the pending preview. Only the host may commit a change.
 
-This is **Developer Preview 14**, built alongside [v0.9.5](../preview/README.md). Use a separate project to avoid duplicate assemblies and add-ons.
+This is **Developer Preview 15**, built alongside [v0.9.5](../preview/README.md). Use a separate project to avoid duplicate assemblies and add-ons.
 
-> **637/704 (90.48%)** across eight new scenes, including 110/112 withdrawals. Four wrong proposals block stable release. Keep player confirmation.
+> Across eight new scenes, **637/704 correct (90.48%)** and 111/112 withdrawals recognized. Five unwanted proposals and three wrong actions or targets remain. Keep player confirmation enabled.
 
 [Check requests and withdrawn actions](intent/README.md) · [See what five encoder files reused](Developer/checks/GATE.md) · [Remember gestures in Lantern Lane](Developer/DevKit/acting/README.md)
 
 [Distinguish a part from its owner](Developer/parts/README.md) · [Ask for a reference hint](advice/README.md) · [Review Skill](../skills/gamecue-review/SKILL.md)
 
 [When does the curator gesture?](gesture/README.md) · [Set gesture permissions and timing](Developer/tendency/README.md)
+
+[Install the packages or try the sample](engines/README.md) · [Rebuild both packages](export_engines.py)
 
 ## Try 24 conversations
 
@@ -41,8 +43,8 @@ Import `DevKit/Godot/project.godot` from the built kit in Godot 4.8. Press **F5*
 
 | [Night Mix](Developer/DevKit/mixing/README.md) | [Lantern Lane](Developer/DevKit/stage/README.md) |
 | --- | --- |
-| [![Piano remains at 60 while a restoration to 40 awaits confirmation](studio14/with-worker/studio-undo.png)](studio14/with-worker/studio-undo.png) | [![The local story model picked a small gesture while the host tracked the performance](studio14/with-worker/studio-lantern.png)](studio14/with-worker/studio-lantern.png) |
-| The rehearsal leaves device volume alone. [See a change before confirmation](studio14/with-worker/studio-mixing.png) | The actor can gesture or stay still. [See the shop without the story worker](studio14/no-worker/studio-lantern.png) |
+| [![Piano remains at 60 while a restoration to 40 awaits confirmation](studio15/with-worker/studio-undo.png)](studio15/with-worker/studio-undo.png) | [![The local story model picked a small gesture while the host tracked the performance](studio15/with-worker/studio-lantern.png)](studio15/with-worker/studio-lantern.png) |
+| The rehearsal leaves device volume alone. [See a change before confirmation](studio15/with-worker/studio-mixing.png) | The actor can gesture or stay still. [See the shop without the story worker](studio15/no-worker/studio-lantern.png) |
 
 Both images are from a Windows playtest. The source build omits external story models. Optional setup is below.
 

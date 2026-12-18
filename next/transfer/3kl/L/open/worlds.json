@@ -1,0 +1,995 @@
+[
+  {
+    "id": "sadenuk",
+    "actor": "gekicaj",
+    "addresses": [
+      "Nina",
+      "妮娜"
+    ],
+    "verbs": {
+      "zezisuk": [
+        "ink",
+        "ink up",
+        "apply ink",
+        "roll ink on",
+        "roll on ink",
+        "coat with ink",
+        "reink",
+        "上墨",
+        "滚墨",
+        "刷墨",
+        "上油墨",
+        "补墨",
+        "蘸墨",
+        "涂墨",
+        "上点墨",
+        "补点墨",
+        "刷点墨",
+        "滚点墨"
+      ],
+      "nakaril": [
+        "proof",
+        "pull a proof",
+        "take a proof",
+        "run a proof",
+        "make a proof",
+        "print a proof",
+        "test print",
+        "pull a test print",
+        "make a test print",
+        "试印",
+        "打样",
+        "打个样",
+        "印样",
+        "印个样",
+        "试版",
+        "试印一张",
+        "印张样"
+      ],
+      "givevuf": [
+        "wash",
+        "rinse",
+        "clean",
+        "wash off",
+        "rinse off",
+        "wash up",
+        "clean off",
+        "wash down",
+        "洗",
+        "冲",
+        "清洗",
+        "冲洗",
+        "洗净",
+        "洗一下",
+        "冲一下",
+        "洗干净",
+        "洗掉",
+        "冲干净"
+      ],
+      "kavadis": [
+        "shelve",
+        "shelving",
+        "rack",
+        "put away",
+        "put back",
+        "put on the rack",
+        "put on the shelf",
+        "return to the rack",
+        "stow",
+        "收好",
+        "收起来",
+        "收回去",
+        "收起",
+        "归位",
+        "放回去",
+        "放回架上",
+        "上架",
+        "收进柜子",
+        "放回架子上",
+        "收一下"
+      ]
+    },
+    "items": [
+      {
+        "id": "huzumuf",
+        "label": "hare block / 野兔版",
+        "names": [
+          "hare block",
+          "野兔版",
+          "hare",
+          "hare woodblock",
+          "rabbit block",
+          "rabbit",
+          "兔子版",
+          "兔子",
+          "野兔",
+          "兔版",
+          "野兔木版"
+        ],
+        "generation": 8,
+        "verbs": [
+          "zezisuk",
+          "nakaril",
+          "givevuf",
+          "kavadis"
+        ],
+        "distance": 1.0409,
+        "player_distance": 1.1607,
+        "horizontal": 0.04,
+        "alignment": 0.99941
+      },
+      {
+        "id": "letaqab",
+        "label": "eel block / 鳗鱼版",
+        "names": [
+          "eel block",
+          "鳗鱼版",
+          "eel",
+          "eel woodblock",
+          "鳗鱼",
+          "鳗版",
+          "鳗鱼木版"
+        ],
+        "generation": 13,
+        "verbs": [
+          "zezisuk",
+          "nakaril",
+          "givevuf",
+          "kavadis"
+        ],
+        "distance": 0.3622,
+        "player_distance": 1.9621,
+        "horizontal": -1.03,
+        "alignment": 0.85113
+      },
+      {
+        "id": "jigeriw",
+        "label": "fern block / 蕨叶版",
+        "names": [
+          "fern block",
+          "蕨叶版",
+          "fern",
+          "fern frond",
+          "fern woodblock",
+          "蕨叶",
+          "蕨版",
+          "蕨草版",
+          "蕨叶木版"
+        ],
+        "generation": 4,
+        "verbs": [
+          "zezisuk",
+          "nakaril",
+          "givevuf",
+          "kavadis"
+        ],
+        "distance": 2.451,
+        "player_distance": 1.9155,
+        "horizontal": 1.46,
+        "alignment": 0.64735
+      },
+      {
+        "id": "furikos",
+        "label": "crescent block / 月牙版",
+        "names": [
+          "crescent block",
+          "月牙版",
+          "crescent",
+          "crescent moon",
+          "moon block",
+          "moon",
+          "crescent moon block",
+          "月牙",
+          "弯月版",
+          "弯月",
+          "月亮版",
+          "月亮"
+        ],
+        "generation": 17,
+        "verbs": [
+          "zezisuk",
+          "nakaril",
+          "givevuf",
+          "kavadis"
+        ],
+        "distance": 0.927,
+        "player_distance": 2.1071,
+        "horizontal": -1.86,
+        "alignment": 0.46985
+      },
+      {
+        "id": "kuzusar",
+        "label": "sponge roller / 海绵滚筒",
+        "names": [
+          "sponge roller",
+          "海绵滚筒",
+          "sponge brayer",
+          "foam roller",
+          "foam brayer",
+          "soft roller",
+          "sponge ink roller",
+          "海绵辊",
+          "海绵墨辊",
+          "泡棉滚筒",
+          "泡沫辊",
+          "海绵滚子"
+        ],
+        "generation": 3,
+        "verbs": [
+          "zezisuk",
+          "givevuf",
+          "kavadis"
+        ],
+        "distance": 1.6891,
+        "player_distance": 0.5664,
+        "horizontal": 0.42,
+        "alignment": 0.67091
+      },
+      {
+        "id": "loqoqim",
+        "label": "steel roller / 钢压辊",
+        "names": [
+          "steel roller",
+          "钢压辊",
+          "metal roller",
+          "steel press roller",
+          "steel print roller",
+          "steel cylinder",
+          "钢辊",
+          "金属辊",
+          "压辊",
+          "钢滚筒",
+          "钢制压辊"
+        ],
+        "generation": 6,
+        "verbs": [
+          "givevuf",
+          "kavadis"
+        ],
+        "distance": 1.9203,
+        "player_distance": 1.3232,
+        "horizontal": 0.9,
+        "alignment": 0.73306
+      }
+    ]
+  },
+  {
+    "id": "hobinug",
+    "actor": "fufalik",
+    "addresses": [
+      "Rafi",
+      "拉菲"
+    ],
+    "verbs": {
+      "silaken": [
+        "feed",
+        "give food to",
+        "give some food to",
+        "offer food to",
+        "give a meal to",
+        "give a snack to",
+        "get food to",
+        "get some food to",
+        "喂",
+        "喂食",
+        "投喂",
+        "给吃的",
+        "喂点吃的",
+        "加餐",
+        "加个餐",
+        "喂饭",
+        "开饭"
+      ],
+      "geratut": [
+        "weigh",
+        "weigh in",
+        "check the weight of",
+        "get a weight on",
+        "get the weight of",
+        "put on the scale",
+        "on the scale",
+        "称",
+        "称重",
+        "称一称",
+        "称一下",
+        "称体重",
+        "量体重",
+        "过秤",
+        "过个秤",
+        "上秤",
+        "称个重",
+        "称一遍"
+      ],
+      "pecovin": [
+        "band",
+        "ring",
+        "fit a band on",
+        "fit a ring on",
+        "put a band on",
+        "put a ring on",
+        "attach a leg band to",
+        "加脚环",
+        "上脚环",
+        "戴脚环",
+        "戴环",
+        "套环",
+        "环志",
+        "套上脚环",
+        "上环",
+        "戴个脚环",
+        "加个脚环",
+        "套个脚环",
+        "套脚环",
+        "佩戴脚环",
+        "扣脚环"
+      ],
+      "veseqog": [
+        "release",
+        "free",
+        "let go",
+        "set free",
+        "let out",
+        "send back into the wild",
+        "turn loose",
+        "放生",
+        "放飞",
+        "野放",
+        "放归",
+        "放走",
+        "放回野外",
+        "放回去",
+        "放归野外",
+        "放出去"
+      ]
+    },
+    "items": [
+      {
+        "id": "mozowor",
+        "label": "kestrel / 红隼",
+        "names": [
+          "kestrel",
+          "红隼",
+          "common kestrel",
+          "falcon",
+          "隼",
+          "小红隼"
+        ],
+        "generation": 21,
+        "verbs": [
+          "geratut",
+          "silaken",
+          "pecovin",
+          "veseqog"
+        ],
+        "distance": 7.0065,
+        "player_distance": 5.855,
+        "horizontal": -4.85,
+        "alignment": 0.56021
+      },
+      {
+        "id": "tereked",
+        "label": "little egret / 小白鹭",
+        "names": [
+          "little egret",
+          "小白鹭",
+          "egret",
+          "white egret",
+          "白鹭",
+          "鹭鸶"
+        ],
+        "generation": 17,
+        "verbs": [
+          "geratut",
+          "pecovin",
+          "veseqog"
+        ],
+        "distance": 2.6446,
+        "player_distance": 6.1191,
+        "horizontal": 3.16,
+        "alignment": 0.85634
+      },
+      {
+        "id": "welimiz",
+        "label": "Oriental magpie / 东方喜鹊",
+        "names": [
+          "Oriental magpie",
+          "东方喜鹊",
+          "magpie",
+          "喜鹊",
+          "花喜鹊"
+        ],
+        "generation": 7,
+        "verbs": [
+          "silaken",
+          "geratut",
+          "pecovin"
+        ],
+        "distance": 3.7137,
+        "player_distance": 1.2042,
+        "horizontal": -0.95,
+        "alignment": 0.61452
+      },
+      {
+        "id": "gosetus",
+        "label": "hoopoe / 戴胜",
+        "names": [
+          "hoopoe",
+          "戴胜",
+          "common hoopoe",
+          "crested hoopoe",
+          "戴胜鸟",
+          "小戴胜"
+        ],
+        "generation": 16,
+        "verbs": [
+          "silaken",
+          "geratut",
+          "pecovin",
+          "veseqog"
+        ],
+        "distance": 2.0967,
+        "player_distance": 3.2412,
+        "horizontal": 0.09,
+        "alignment": 0.99961
+      },
+      {
+        "id": "zuceper",
+        "label": "barn owl / 仓鸮",
+        "names": [
+          "barn owl",
+          "仓鸮",
+          "owl",
+          "猫头鹰",
+          "猴面鹰",
+          "猴面猫头鹰"
+        ],
+        "generation": 9,
+        "verbs": [
+          "silaken",
+          "geratut"
+        ],
+        "distance": 0.7501,
+        "player_distance": 2.9707,
+        "horizontal": 2.15,
+        "alignment": 0.69008
+      },
+      {
+        "id": "kumofic",
+        "label": "rock pigeon / 原鸽",
+        "names": [
+          "rock pigeon",
+          "原鸽",
+          "pigeon",
+          "rock dove",
+          "鸽子",
+          "岩鸽",
+          "鸽"
+        ],
+        "generation": 12,
+        "verbs": [
+          "silaken",
+          "geratut",
+          "veseqog"
+        ],
+        "distance": 3.2164,
+        "player_distance": 5.2486,
+        "horizontal": 5.05,
+        "alignment": 0.27246
+      }
+    ]
+  },
+  {
+    "id": "sukokew",
+    "actor": "matifab",
+    "addresses": [
+      "Luca",
+      "卢卡"
+    ],
+    "verbs": {
+      "fitiwim": [
+        "solo",
+        "isolate",
+        "play on its own",
+        "play alone",
+        "hear on its own",
+        "play by itself",
+        "on their own",
+        "on its own",
+        "by itself",
+        "by themselves",
+        "独奏",
+        "独听",
+        "单放",
+        "单独放",
+        "只听",
+        "单听",
+        "单独播放",
+        "单独听",
+        "单独播",
+        "只放"
+      ],
+      "sonujan": [
+        "loop",
+        "repeat",
+        "put on repeat",
+        "set to repeat",
+        "play on repeat",
+        "keep repeating",
+        "play in a loop",
+        "循环",
+        "循环播放",
+        "循环放",
+        "打循环",
+        "反复放",
+        "重复播放",
+        "循环播",
+        "单曲循环"
+      ],
+      "qisoleb": [
+        "mute",
+        "silence",
+        "kill",
+        "cut",
+        "turn off",
+        "shut off",
+        "静音",
+        "关掉",
+        "消音",
+        "消声",
+        "掐掉",
+        "关",
+        "切掉",
+        "闭麦",
+        "消掉",
+        "关了",
+        "静掉"
+      ],
+      "beluqij": [
+        "reverse",
+        "play backwards",
+        "play backward",
+        "play in reverse",
+        "backmask",
+        "run backwards",
+        "run in reverse",
+        "backwards",
+        "backward",
+        "in reverse",
+        "倒放",
+        "反放",
+        "倒着放",
+        "反向播放",
+        "倒着播",
+        "逆放",
+        "倒过来放"
+      ]
+    },
+    "items": [
+      {
+        "id": "merotad",
+        "label": "rain on tin / 铁皮雨声",
+        "names": [
+          "rain on tin",
+          "铁皮雨声",
+          "rain",
+          "rain track",
+          "roof rain",
+          "rain on the roof",
+          "rain on a tin roof",
+          "雨声",
+          "铁皮雨",
+          "屋顶雨声",
+          "雨轨",
+          "雨打铁皮"
+        ],
+        "generation": 29,
+        "verbs": [
+          "beluqij",
+          "sonujan",
+          "fitiwim",
+          "qisoleb"
+        ],
+        "distance": 2.0125,
+        "player_distance": 1.3962,
+        "horizontal": -1.27,
+        "alignment": 0.41542
+      },
+      {
+        "id": "nirurim",
+        "label": "tram bell / 电车铃声",
+        "names": [
+          "tram bell",
+          "电车铃声",
+          "tram",
+          "tram chime",
+          "bell",
+          "streetcar bell",
+          "trolley bell",
+          "电车铃",
+          "车铃",
+          "电车声",
+          "叮当车",
+          "电车的铃声"
+        ],
+        "generation": 4,
+        "verbs": [
+          "fitiwim",
+          "sonujan",
+          "qisoleb",
+          "beluqij"
+        ],
+        "distance": 0.6742,
+        "player_distance": 0.4751,
+        "horizontal": 0.36,
+        "alignment": 0.65252
+      },
+      {
+        "id": "kohesad",
+        "label": "frog chorus / 蛙鸣",
+        "names": [
+          "frog chorus",
+          "蛙鸣",
+          "frogs",
+          "frog track",
+          "frog calls",
+          "pond frogs",
+          "croaking",
+          "蛙声",
+          "青蛙",
+          "蛙叫",
+          "池塘蛙声",
+          "蛙鸣声"
+        ],
+        "generation": 15,
+        "verbs": [
+          "fitiwim",
+          "sonujan",
+          "beluqij",
+          "qisoleb"
+        ],
+        "distance": 0.2332,
+        "player_distance": 1.0807,
+        "horizontal": 0.84,
+        "alignment": 0.6292
+      },
+      {
+        "id": "rotokuj",
+        "label": "footsteps / 脚步声",
+        "names": [
+          "footsteps",
+          "脚步声",
+          "steps",
+          "footfalls",
+          "walking track",
+          "footstep track",
+          "脚步",
+          "走路声",
+          "脚步音",
+          "走路的声音"
+        ],
+        "generation": 8,
+        "verbs": [
+          "sonujan",
+          "qisoleb",
+          "fitiwim",
+          "beluqij"
+        ],
+        "distance": 0.7553,
+        "player_distance": 0.8607,
+        "horizontal": -0.035,
+        "alignment": 0.99917
+      },
+      {
+        "id": "nopoluw",
+        "label": "wind chimes / 风铃声",
+        "names": [
+          "wind chimes",
+          "风铃声",
+          "chimes",
+          "wind chime",
+          "porch chimes",
+          "风铃",
+          "檐铃",
+          "檐下风铃"
+        ],
+        "generation": 11,
+        "verbs": [
+          "fitiwim",
+          "qisoleb",
+          "sonujan"
+        ],
+        "distance": 1.3618,
+        "player_distance": 1.1455,
+        "horizontal": -0.64,
+        "alignment": 0.82935
+      },
+      {
+        "id": "pibalof",
+        "label": "room mic / 现场话筒",
+        "names": [
+          "room mic",
+          "现场话筒",
+          "room microphone",
+          "live mic",
+          "ambient mic",
+          "house mic",
+          "floor mic",
+          "mic",
+          "microphone",
+          "现场麦",
+          "环境麦",
+          "场地话筒",
+          "话筒",
+          "麦克风",
+          "环境话筒"
+        ],
+        "generation": 2,
+        "verbs": [
+          "fitiwim",
+          "qisoleb"
+        ],
+        "distance": 0.5859,
+        "player_distance": 1.3819,
+        "horizontal": 1.24,
+        "alignment": 0.44142
+      }
+    ]
+  },
+  {
+    "id": "berelet",
+    "actor": "mokatur",
+    "addresses": [
+      "Suki",
+      "小葵"
+    ],
+    "verbs": {
+      "navahok": [
+        "raise",
+        "lift",
+        "hoist",
+        "fly in the air",
+        "fly out",
+        "move up",
+        "bring up",
+        "send up",
+        "take up",
+        "pull up",
+        "升",
+        "升高",
+        "升起",
+        "升上去",
+        "吊起",
+        "吊起来",
+        "拉高",
+        "往上提",
+        "提起来",
+        "往上升",
+        "吊高",
+        "升起来",
+        "拉上去",
+        "往上拉"
+      ],
+      "mubaqaq": [
+        "lower",
+        "drop",
+        "bring down",
+        "let down",
+        "move down",
+        "fly in",
+        "take down",
+        "send down",
+        "ease down",
+        "降",
+        "降下",
+        "下降",
+        "放下",
+        "放下来",
+        "降下来",
+        "落下",
+        "往下放",
+        "往下降",
+        "放低",
+        "落下来",
+        "往下落",
+        "降一点"
+      ],
+      "henadog": [
+        "light",
+        "illuminate",
+        "light up",
+        "switch on the lights for",
+        "turn the lights on for",
+        "turn on the lights for",
+        "put a light on",
+        "bring up the lights on",
+        "点亮",
+        "亮灯",
+        "打光",
+        "开灯",
+        "把灯打开",
+        "点灯",
+        "照亮",
+        "开一下灯",
+        "开灯光",
+        "打上光"
+      ],
+      "guqekok": [
+        "spin",
+        "rotate",
+        "spinning",
+        "turning",
+        "start turning",
+        "set spinning",
+        "start spinning",
+        "turn",
+        "start rotating",
+        "get turning",
+        "转动",
+        "旋转",
+        "转",
+        "转起来",
+        "转一下",
+        "开转",
+        "启动旋转",
+        "动起来"
+      ]
+    },
+    "items": [
+      {
+        "id": "zihelij",
+        "label": "paper sun / 纸太阳",
+        "names": [
+          "paper sun",
+          "纸太阳",
+          "sun",
+          "sun disk",
+          "sun disc",
+          "paper sunshine",
+          "太阳",
+          "太阳盘",
+          "太阳道具",
+          "纸扎太阳"
+        ],
+        "generation": 5,
+        "verbs": [
+          "navahok",
+          "mubaqaq",
+          "henadog",
+          "guqekok"
+        ],
+        "distance": 6.5028,
+        "player_distance": 4.3157,
+        "horizontal": 2.95,
+        "alignment": 0.7299
+      },
+      {
+        "id": "cavenes",
+        "label": "clock dial / 大钟盘",
+        "names": [
+          "clock dial",
+          "大钟盘",
+          "clock face",
+          "clock",
+          "dial",
+          "giant clock",
+          "钟面",
+          "钟盘",
+          "大钟",
+          "时钟",
+          "钟表",
+          "大钟面"
+        ],
+        "generation": 3,
+        "verbs": [
+          "navahok",
+          "mubaqaq",
+          "guqekok",
+          "henadog"
+        ],
+        "distance": 1.1146,
+        "player_distance": 4.7451,
+        "horizontal": -3.66,
+        "alignment": 0.63645
+      },
+      {
+        "id": "lolilet",
+        "label": "blue cloud / 蓝云片",
+        "names": [
+          "blue cloud",
+          "蓝云片",
+          "cloud",
+          "cloud cutout",
+          "blue cloud flat",
+          "cloud flat",
+          "蓝云",
+          "云片",
+          "云朵",
+          "云彩",
+          "蓝色云朵"
+        ],
+        "generation": 18,
+        "verbs": [
+          "navahok",
+          "mubaqaq",
+          "henadog"
+        ],
+        "distance": 2.9612,
+        "player_distance": 8.2134,
+        "horizontal": -6.1,
+        "alignment": 0.66964
+      },
+      {
+        "id": "kelikud",
+        "label": "windmill / 风车",
+        "names": [
+          "windmill",
+          "风车",
+          "windmill blades",
+          "mill",
+          "大风车",
+          "风车叶片",
+          "风车叶子"
+        ],
+        "generation": 11,
+        "verbs": [
+          "guqekok",
+          "henadog"
+        ],
+        "distance": 4.2008,
+        "player_distance": 6.3505,
+        "horizontal": 0.08,
+        "alignment": 0.99992
+      },
+      {
+        "id": "waveqos",
+        "label": "carousel / 旋转木马",
+        "names": [
+          "carousel",
+          "旋转木马",
+          "merry-go-round",
+          "carousel horses",
+          "roundabout",
+          "木马",
+          "木马台",
+          "木马转盘"
+        ],
+        "generation": 9,
+        "verbs": [
+          "guqekok",
+          "henadog"
+        ],
+        "distance": 9.8316,
+        "player_distance": 7.6689,
+        "horizontal": 6.35,
+        "alignment": 0.5607
+      },
+      {
+        "id": "guratag",
+        "label": "silk falls / 绸瀑",
+        "names": [
+          "silk falls",
+          "绸瀑",
+          "waterfall",
+          "falls",
+          "silk waterfall",
+          "fabric waterfall",
+          "瀑布",
+          "丝绸瀑布",
+          "布瀑布",
+          "绸布瀑布",
+          "流水布"
+        ],
+        "generation": 12,
+        "verbs": [
+          "mubaqaq",
+          "navahok",
+          "henadog"
+        ],
+        "distance": 3.5137,
+        "player_distance": 1.8822,
+        "horizontal": -1.15,
+        "alignment": 0.79164
+      }
+    ]
+  }
+]
