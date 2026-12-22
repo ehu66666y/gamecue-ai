@@ -16,7 +16,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        # Verify Intel macOS on main. Tags and pull requests use Apple
+        # Silicon, with the same commands and deadlines on both architectures.
+        os:
+          - ubuntu-latest
+          - windows-latest
+          - ${{ github.ref == 'refs/heads/main' && 'macos-26-intel' || 'macos-latest' }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
     env:
