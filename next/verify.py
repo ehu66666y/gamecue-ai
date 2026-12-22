@@ -275,6 +275,9 @@ def replay(args, protocol):
     # temporary folder and verify its manifest before loading its probes.
     sys.path.insert(0, str(HERE / "Developer"))
     import trials
+    if args.audit_deadlines:
+        sys.path.insert(0, str(HERE))
+        from ci_deadlines import complete_batch
     hosts = ["dotnet"] + (["godot"] if args.engine else []) + (["unity"] if args.editor else [])
     check(digest(args.kit / "SHA256SUMS.txt") == "5562c9c2ca6628d755bc8b48d14d32131c84e46bd7961edd53924840a5d97036",
           "use the pinned Preview 17 kit")
@@ -311,7 +314,12 @@ def replay(args, protocol):
                         head, rows = read_trace(DATA / "predictions" / group, digest(DATA / "procedure.json"),
                                                 kind, host, len(batch["turns"]))
                         check(sha256(follow.encode(batch)).hexdigest() == head["payload"], "input mismatch")
-                        result = probe.launch(host, batch, args.engine, args.editor)
+                        if args.audit_deadlines and kind == "port" and host == "dotnet":
+                            result = complete_batch(
+                                lambda: probe.launch("dotnet", batch, args.engine, args.editor),
+                                TOTAL, len(protocol["modes"]))
+                        else:
+                            result = probe.launch(host, batch, args.engine, args.editor)
                         compare_decisions(group, host, kind, head, rows, result, protocol["modes"])
 
 
@@ -320,6 +328,8 @@ if __name__ == "__main__":
     parser.add_argument("--kit",type=Path,help="also replay with this built DevKit directory")
     parser.add_argument("--engine",type=Path,help="include a local Godot console binary")
     parser.add_argument("--editor",type=Path,help="include Unity's managed toolchain")
+    parser.add_argument("--audit-deadlines", action="store_true",
+                        help="audit isolated .NET timeouts and require a complete fresh pass")
     options = parser.parse_args()
     if options.kit is None and (options.engine or options.editor):
         parser.error("pass --kit for live execution")

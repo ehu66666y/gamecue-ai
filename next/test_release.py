@@ -86,7 +86,13 @@ def main():
     cli.add_argument("--kit", type=Path, required=True, help="0.9.7 DevKit directory")
     cli.add_argument("--engine", type=Path)
     cli.add_argument("--editor", type=Path)
+    cli.add_argument("--audit-deadlines", action="store_true",
+                     help="audit isolated .NET timeouts and require a complete fresh pass")
     args = cli.parse_args()
+    if args.audit_deadlines:
+        sys.path.insert(0, str(HERE))
+        from ci_deadlines import complete_batch
+        from verify import observe_lead
     receipt = load(EVIDENCE / "receipt.json")
     worlds, cases = inputs()
     hosts = ["dotnet"] + (["godot"] if args.engine else []) + (["unity"] if args.editor else [])
@@ -95,9 +101,16 @@ def main():
               "test cases changed")
         check(trials.field.KIT == receipt["kit"], "version changed")
         with follow.runner(follow.load_files(folder), dialogue=True) as probe:
+            if args.audit_deadlines:
+                observe_lead(probe)
             batch = follow.payload(probe, worlds, [t[:5] for t in cases])
             for host in hosts:
-                trace = probe.launch(host, batch, args.engine, args.editor)
+                if args.audit_deadlines and host == "dotnet":
+                    trace = complete_batch(
+                        lambda: probe.launch("dotnet", batch, args.engine, args.editor),
+                        len(cases), len(follow.MODES))
+                else:
+                    trace = probe.launch(host, batch, args.engine, args.editor)
                 observed = summarize(follow, cases, trace)
                 print(host, observed, flush=True)
                 check(observed == receipt["result"], "non-timing fields differ")

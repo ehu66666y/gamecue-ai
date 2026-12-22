@@ -43,18 +43,21 @@ jobs:
         run: python -I -B -S -X utf8 next/build.py --out .artifacts/edge10
       - name: Package both engines and run the UPM desk in a blank .NET project
         run: python -I -B -S -X utf8 next/test_engines.py --kit .artifacts/edge10 --out .artifacts/edge10-engines
+      - name: Reject recurring timeouts, unsafe effects and partial replay results
+        run: python -I -B -S -X utf8 next/test_ci_deadlines.py
+      # On hosted macOS, record isolated matcher deadlines and require a
+      # complete fresh process to match every row. No traces are spliced.
       - name: Replay 1,740 known release cases across 16 permission and lifecycle schedules
         env:
           DOTNET_TieredCompilation: '0'
-        run: python -I -B -S -X utf8 next/test_release.py --kit .artifacts/edge10/DevKit
+        run: python -I -B -S -X utf8 next/test_release.py --kit .artifacts/edge10/DevKit ${{ runner.os == 'macOS' && '--audit-deadlines' || '' }}
       - name: Reconstruct the original reader used in the sealed blind study
         run: python -I -B -S -X utf8 next/build.py --study17 --out .artifacts/study17
       - name: Verify archived trials against the reader that made the first predictions
-        # Keep the archived replay on one compilation tier. A timed-out
-        # decision still fails the comparison. Shipping defaults are unchanged.
+        # Keep the same clock, matcher budget and pinned study reader.
         env:
           DOTNET_TieredCompilation: '0'
-        run: python -I -B -S -X utf8 next/verify.py --kit .artifacts/study17/DevKit
+        run: python -I -B -S -X utf8 next/verify.py --kit .artifacts/study17/DevKit ${{ runner.os == 'macOS' && '--audit-deadlines' || '' }}
       - name: Exercise the installed SDK lesson and reference, lifecycle and glossary probes
         run: python -I -B -S -X utf8 .artifacts/edge10/DevKit/run.py --check
       - name: Force matcher timeouts and verify withdrawal and recovery on a temporary SDK copy
