@@ -1,11 +1,11 @@
 {
   "different": {
     "DevKit/LESSON.md": {
-      "measured": "946e96192747e9e5ac60e03c8a2fc71c44c55592b8f6171e97eae6f39e02ee74",
+      "measured": "72180d4c6bef06aad36038b6c590f228c4828b0735c5158d3fde32055bad66d1",
       "published": "a805d3d8f06361c61c2f2848cb922462d10cf3147870b6ff470694834ee6e227"
     },
     "DevKit/LESSON.zh-CN.md": {
-      "measured": "c2fbc0fe42faa9a6b15cc625fa07ae659e49180909de7c4e4f6d756cfbcd4163",
+      "measured": "99612c6d64bed824012864a7b4764c9fc5ff4f21aed728668536d7870361b1fb",
       "published": "a475f20575da9ecd19d7bac7c504601f5db39fa30e73865b13ccafd869c457c3"
     },
     "DevKit/perturb/README.md": {
@@ -25,12 +25,12 @@
       "published": "b2a2e0ad8716318285e5cf745957f18c492bb643f8cf84292fc32c25cb2ff3d8"
     },
     "README.md": {
-      "measured": "3f86cfb288dee29c50dfa891dd1bf1292c25effc0a08da837df9b65ec14cae07",
-      "published": "e579c636810a14299bf0d73ae7ae4682ad3bb07132e22de8497d656bf5eef4a4"
+      "measured": "6a7e11364ed857eb764e04911ad8e3f74ecba682580c70047d32dfcaf554df00",
+      "published": "ca280b8d002b85927a7d37346d2dae55bf994b11b97b7b72bcf042d8d2dd147d"
     },
     "README.zh-CN.md": {
-      "measured": "ce754cada6f1f1e378f32d76247185fce8c28ff459e2911fe75979734bd9b625",
-      "published": "b1dfa2d864453ee94d4c08e3ba8b5da6b76b2773c347008279b7edaa919a6508"
+      "measured": "a71cf3721be785d7db32b6f690471f2df4a00378ae629c10528682a548deaf4a",
+      "published": "35fd8fb4942d68651ffca9982ac183bc622c0d2a9d7cf2c35e0edb9b7f982d18"
     },
     "autostory/README.md": {
       "measured": "e5191f81a950ad1171523512fc998a7cc385b722ad6dc205e1f7a313f2b00e2d",
@@ -49,8 +49,8 @@
       "published": "f86781d9fac8a47be2abaecf67bdae748d4e6eded487fda526feacc1c0949392"
     },
     "field.py": {
-      "measured": "4e096c5095e6b1b705a75538cf5b60daffc4e43775bf1124c9bf6705004512bc",
-      "published": "83340c48a935dc9a0de93d1b50983277b95a7e2283d06e2d15fd25291d1614e3"
+      "measured": "5d3bdb1f362ab48494138030aa09fc4270e630f0b0c4a6da040cf45c5a73af4b",
+      "published": "d843ffecc86c06d703255f5075f8018306fdaed19aef218d09b132fb94315a48"
     },
     "habits/retention/README.md": {
       "measured": "cbfc33b5dfbdc68001215057c1f644f786b68d9dd4d106cd481a62a6aaa3d644",
@@ -62,9 +62,9 @@
     }
   },
   "format": "gamecue-doc-update-v1",
-  "measuredDeveloper": "6c62e4557f3ae590be780f591f2939bde034b031c889b97354a91f572036ba03",
-  "measuredKit": "6193bb8f30e2dea12b6bbb6180afe764f1f4907f52d739ed83f848acf489dbe3",
-  "publicDeveloper": "9e87398e00f3746f6588fd85a37cc45eda6b11487dfaa87d0bede8b952116877",
-  "publicKit": "2dc30e7e19f2c071750587317f58b1e3d830997ef4395953aaecd51a3d445ff2",
+  "measuredDeveloper": "0fa244e50d0247d7b531a16b95647edd94fb7f96f1bf361a59f285fd103e389e",
+  "measuredKit": "638e2314f4940e14cc5f3c9987e2bd654a97b9d9c6af8e0ab4a2b86efc83cc5b",
+  "publicDeveloper": "08aa691398168d5d43c13b58191f7666857dc367359986e5b91dcfd6dc14647a",
+  "publicKit": "5562c9c2ca6628d755bc8b48d14d32131c84e46bd7961edd53924840a5d97036",
   "unchangedRuntime": 140
 }

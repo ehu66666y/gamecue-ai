@@ -1,0 +1,941 @@
+[
+  {
+    "id": "zxxulutc",
+    "actor": "hyhexxkh",
+    "addresses": [
+      "Tilda",
+      "蒂尔达"
+    ],
+    "verbs": {
+      "amfmmagw": [
+        "release",
+        "let out",
+        "turn loose",
+        "let loose",
+        "free",
+        "set free",
+        "let go",
+        "let fly",
+        "放",
+        "放走",
+        "放出去",
+        "放飞",
+        "放出来",
+        "放了",
+        "放生",
+        "放开"
+      ],
+      "zqjnzrfy": [
+        "brush",
+        "groom",
+        "brush down",
+        "comb",
+        "brush out",
+        "梳毛",
+        "梳",
+        "理毛",
+        "梳理",
+        "刷毛",
+        "刷",
+        "打理羽毛"
+      ],
+      "vbigajmc": [
+        "saddle",
+        "saddle up",
+        "saddled up",
+        "tack up",
+        "put a saddle on",
+        "fit a saddle to",
+        "上鞍",
+        "装鞍",
+        "备鞍",
+        "套鞍",
+        "配鞍",
+        "装上鞍",
+        "套上鞍",
+        "备好鞍"
+      ],
+      "hqqdlyrd": [
+        "feed",
+        "give food to",
+        "give a treat to",
+        "offer food to",
+        "give treats to",
+        "喂",
+        "喂食",
+        "投喂",
+        "喂点",
+        "喂一口",
+        "喂饱"
+      ]
+    },
+    "items": [
+      {
+        "id": "uknelqci",
+        "label": "Snow Moth",
+        "names": [
+          "Snow Moth",
+          "snowy moth",
+          "frost moth",
+          "moth",
+          "雪绒蛾",
+          "雪蛾",
+          "白蛾子",
+          "蛾子",
+          "飞蛾"
+        ],
+        "generation": 13,
+        "verbs": [
+          "amfmmagw",
+          "hqqdlyrd"
+        ],
+        "distance": 3.749,
+        "player_distance": 5.438,
+        "horizontal": 0.295,
+        "alignment": 0.9985
+      },
+      {
+        "id": "msxrlyjb",
+        "label": "Woolly Jackalope",
+        "names": [
+          "Woolly Jackalope",
+          "jackalope",
+          "woolly hare",
+          "antlered rabbit",
+          "antlered bunny",
+          "horned hare",
+          "长毛角兔",
+          "角兔",
+          "长毛兔",
+          "兔子",
+          "长角兔",
+          "小兔子"
+        ],
+        "generation": 7,
+        "verbs": [
+          "hqqdlyrd",
+          "amfmmagw",
+          "zqjnzrfy"
+        ],
+        "distance": 7.298,
+        "player_distance": 2.203,
+        "horizontal": -1.683,
+        "alignment": 0.6451
+      },
+      {
+        "id": "kmpxygmi",
+        "label": "Dusk Wyvern",
+        "names": [
+          "Dusk Wyvern",
+          "twilight wyvern",
+          "dusk dragon",
+          "wyvern",
+          "暮影飞龙",
+          "暮影龙",
+          "暮影",
+          "黄昏飞龙",
+          "飞龙"
+        ],
+        "generation": 14,
+        "verbs": [
+          "hqqdlyrd",
+          "vbigajmc",
+          "amfmmagw"
+        ],
+        "distance": 6.106,
+        "player_distance": 13.314,
+        "horizontal": 7.162,
+        "alignment": 0.843
+      },
+      {
+        "id": "smmqgukc",
+        "label": "Ember Griffin",
+        "names": [
+          "Ember Griffin",
+          "Ember Gryphon",
+          "red griffin",
+          "red gryphon",
+          "fiery griffin",
+          "griffin",
+          "gryphon",
+          "烬羽狮鹫",
+          "红狮鹫",
+          "红毛狮鹫",
+          "烬羽",
+          "狮鹫"
+        ],
+        "generation": 16,
+        "verbs": [
+          "hqqdlyrd",
+          "vbigajmc",
+          "zqjnzrfy",
+          "amfmmagw"
+        ],
+        "distance": 0.977,
+        "player_distance": 6.67,
+        "horizontal": 4.324,
+        "alignment": 0.7614
+      },
+      {
+        "id": "psfkgket",
+        "label": "Moss Griffin",
+        "names": [
+          "Moss Griffin",
+          "Moss Gryphon",
+          "green griffin",
+          "green gryphon",
+          "mossy griffin",
+          "griffin",
+          "gryphon",
+          "苔羽狮鹫",
+          "绿狮鹫",
+          "绿毛狮鹫",
+          "苔羽",
+          "狮鹫"
+        ],
+        "generation": 6,
+        "verbs": [
+          "amfmmagw",
+          "hqqdlyrd",
+          "vbigajmc",
+          "zqjnzrfy"
+        ],
+        "distance": 13.764,
+        "player_distance": 9.137,
+        "horizontal": -9.011,
+        "alignment": 0.1654
+      },
+      {
+        "id": "akntepli",
+        "label": "Glass Wyvern",
+        "names": [
+          "Glass Wyvern",
+          "crystal wyvern",
+          "glass dragon",
+          "wyvern",
+          "琉璃飞龙",
+          "琉璃龙",
+          "琉璃",
+          "水晶飞龙",
+          "飞龙"
+        ],
+        "generation": 8,
+        "verbs": [
+          "vbigajmc",
+          "amfmmagw",
+          "hqqdlyrd"
+        ],
+        "distance": 8.65,
+        "player_distance": 10.531,
+        "horizontal": 10.526,
+        "alignment": 0.0306
+      }
+    ]
+  },
+  {
+    "id": "vcxfkpux",
+    "actor": "vprvhdcw",
+    "addresses": [
+      "Ori",
+      "奥里"
+    ],
+    "verbs": {
+      "lqgbasfe": [
+        "mute",
+        "dampen",
+        "damp",
+        "silence",
+        "hush",
+        "quiet",
+        "stop the ringing of",
+        "静音",
+        "消音",
+        "止音",
+        "止一下音",
+        "消个音",
+        "按住",
+        "闷住",
+        "制音",
+        "消声"
+      ],
+      "nqeyjsrg": [
+        "polish",
+        "buff",
+        "buff up",
+        "shine",
+        "shine up",
+        "擦亮",
+        "擦一擦",
+        "擦",
+        "抛光",
+        "打磨",
+        "擦干净",
+        "擦到发亮",
+        "抛个光"
+      ],
+      "rujdeilb": [
+        "tune",
+        "retune",
+        "tune up",
+        "check the tuning on",
+        "get in tune",
+        "调音",
+        "调调音",
+        "调弦",
+        "校音",
+        "校个音",
+        "调准",
+        "定弦",
+        "重新调音"
+      ],
+      "ucytlblb": [
+        "play",
+        "sound",
+        "ring",
+        "strike",
+        "hit",
+        "bang on",
+        "pluck",
+        "strum",
+        "beat",
+        "tap",
+        "演奏",
+        "弹",
+        "弹奏",
+        "拨",
+        "奏响",
+        "敲",
+        "敲响",
+        "敲一下",
+        "打",
+        "击",
+        "敲一声"
+      ]
+    },
+    "items": [
+      {
+        "id": "xajrniyl",
+        "label": "Bronze Bell",
+        "names": [
+          "Bronze Bell",
+          "old bronze bell",
+          "old bell",
+          "bell",
+          "青铜钟",
+          "铜钟",
+          "老铜钟",
+          "古铜钟",
+          "钟"
+        ],
+        "generation": 10,
+        "verbs": [
+          "ucytlblb",
+          "nqeyjsrg",
+          "lqgbasfe"
+        ],
+        "distance": 6.228,
+        "player_distance": 10.084,
+        "horizontal": -4.731,
+        "alignment": 0.8831
+      },
+      {
+        "id": "uykibahd",
+        "label": "Coral Bell",
+        "names": [
+          "Coral Bell",
+          "reef bell",
+          "pink bell",
+          "bell",
+          "珊瑚钟",
+          "珊瑚铃",
+          "粉钟",
+          "粉色的钟",
+          "钟"
+        ],
+        "generation": 15,
+        "verbs": [
+          "ucytlblb",
+          "nqeyjsrg",
+          "lqgbasfe"
+        ],
+        "distance": 9.482,
+        "player_distance": 5.718,
+        "horizontal": 5.697,
+        "alignment": 0.086
+      },
+      {
+        "id": "rgyngrcj",
+        "label": "Shell Lute",
+        "names": [
+          "Shell Lute",
+          "seashell lute",
+          "lute",
+          "海螺琵琶",
+          "贝壳琵琶",
+          "琵琶",
+          "螺壳琵琶"
+        ],
+        "generation": 4,
+        "verbs": [
+          "nqeyjsrg",
+          "lqgbasfe",
+          "ucytlblb",
+          "rujdeilb"
+        ],
+        "distance": 1.254,
+        "player_distance": 4.727,
+        "horizontal": -2.778,
+        "alignment": 0.8091
+      },
+      {
+        "id": "zpfmmakm",
+        "label": "Storm Gong",
+        "names": [
+          "Storm Gong",
+          "thunder gong",
+          "gong",
+          "风暴锣",
+          "雷锣",
+          "响雷锣",
+          "铜锣",
+          "锣"
+        ],
+        "generation": 9,
+        "verbs": [
+          "ucytlblb",
+          "nqeyjsrg",
+          "lqgbasfe"
+        ],
+        "distance": 5.112,
+        "player_distance": 2.2,
+        "horizontal": 1.477,
+        "alignment": 0.7412
+      },
+      {
+        "id": "krfdeizx",
+        "label": "Whale Drum",
+        "names": [
+          "Whale Drum",
+          "whalebone drum",
+          "drum",
+          "鲸骨鼓",
+          "鲸鼓",
+          "大鼓",
+          "鼓"
+        ],
+        "generation": 18,
+        "verbs": [
+          "rujdeilb",
+          "ucytlblb",
+          "lqgbasfe"
+        ],
+        "distance": 2.631,
+        "player_distance": 6.775,
+        "horizontal": -6.13,
+        "alignment": 0.426
+      },
+      {
+        "id": "jlaejnga",
+        "label": "Tide Harp",
+        "names": [
+          "Tide Harp",
+          "tidal harp",
+          "harp",
+          "潮汐竖琴",
+          "潮音琴",
+          "潮汐琴",
+          "竖琴"
+        ],
+        "generation": 18,
+        "verbs": [
+          "lqgbasfe",
+          "rujdeilb",
+          "ucytlblb"
+        ],
+        "distance": 3.441,
+        "player_distance": 3.79,
+        "horizontal": -0.203,
+        "alignment": 0.9986
+      }
+    ]
+  },
+  {
+    "id": "nyqhhjve",
+    "actor": "xhfezgup",
+    "addresses": [
+      "Pippa",
+      "皮帕"
+    ],
+    "verbs": {
+      "nwfkynuz": [
+        "pollinate",
+        "hand pollinate",
+        "hand-pollinate",
+        "dust with pollen",
+        "brush pollen onto",
+        "授粉",
+        "传粉",
+        "点花",
+        "人工授粉",
+        "授个粉",
+        "补粉"
+      ],
+      "xyyacnok": [
+        "water",
+        "give water to",
+        "irrigate",
+        "soak",
+        "sprinkle",
+        "wet",
+        "浇水",
+        "浇",
+        "补水",
+        "洒水",
+        "灌溉",
+        "淋水",
+        "浇透"
+      ],
+      "nsbouzsx": [
+        "prune",
+        "trim",
+        "cut back",
+        "clip",
+        "trim back",
+        "thin out",
+        "修剪",
+        "剪枝",
+        "修枝",
+        "疏枝",
+        "剪",
+        "修一修",
+        "疏疏枝",
+        "剪掉",
+        "打枝"
+      ],
+      "nqgbdazk": [
+        "harvest",
+        "pick",
+        "gather",
+        "collect",
+        "bring in the crop",
+        "摘",
+        "采摘",
+        "摘下",
+        "收",
+        "收获",
+        "采收",
+        "采",
+        "摘取",
+        "收一下"
+      ]
+    },
+    "items": [
+      {
+        "id": "wnhdlkeh",
+        "label": "Dream Lotus",
+        "names": [
+          "Dream Lotus",
+          "sleeping lotus",
+          "dream lotus seeds",
+          "lotus",
+          "眠莲",
+          "睡梦莲",
+          "梦莲",
+          "莲花",
+          "莲蓬",
+          "莲子"
+        ],
+        "generation": 17,
+        "verbs": [
+          "nqgbdazk",
+          "nwfkynuz"
+        ],
+        "distance": 4.52,
+        "player_distance": 10.467,
+        "horizontal": 10.328,
+        "alignment": 0.1622
+      },
+      {
+        "id": "phfqbrpb",
+        "label": "Whisper Pear Tree",
+        "names": [
+          "Whisper Pear Tree",
+          "whispering pear",
+          "pear tree",
+          "whisper pears",
+          "pears",
+          "fruit tree",
+          "低语梨树",
+          "低语梨",
+          "梨树",
+          "梨子",
+          "果树"
+        ],
+        "generation": 18,
+        "verbs": [
+          "xyyacnok",
+          "nwfkynuz",
+          "nsbouzsx",
+          "nqgbdazk"
+        ],
+        "distance": 1.226,
+        "player_distance": 6.544,
+        "horizontal": 5.22,
+        "alignment": 0.603
+      },
+      {
+        "id": "pnqnzzod",
+        "label": "Moonberry Vine",
+        "names": [
+          "Moonberry Vine",
+          "moonberry plant",
+          "moonberry",
+          "moonberries",
+          "moon berry vine",
+          "vine",
+          "月莓藤",
+          "月莓",
+          "月光莓",
+          "月光莓藤",
+          "藤蔓",
+          "藤"
+        ],
+        "generation": 28,
+        "verbs": [
+          "nqgbdazk",
+          "nsbouzsx",
+          "xyyacnok",
+          "nwfkynuz"
+        ],
+        "distance": 14.147,
+        "player_distance": 8.836,
+        "horizontal": -8.14,
+        "alignment": 0.389
+      },
+      {
+        "id": "iikvfbof",
+        "label": "Lantern Mushroom",
+        "names": [
+          "Lantern Mushroom",
+          "lantern cap",
+          "glowcap",
+          "mushroom",
+          "灯伞菇",
+          "灯笼菇",
+          "发光菇",
+          "蘑菇",
+          "小灯菇"
+        ],
+        "generation": 11,
+        "verbs": [
+          "nqgbdazk",
+          "xyyacnok"
+        ],
+        "distance": 6.119,
+        "player_distance": 5.229,
+        "horizontal": 0.298,
+        "alignment": 0.9984
+      },
+      {
+        "id": "eealxxpb",
+        "label": "Glass Plum Tree",
+        "names": [
+          "Glass Plum Tree",
+          "glass plum",
+          "plum tree",
+          "glass plums",
+          "plums",
+          "fruit tree",
+          "水晶梅树",
+          "水晶梅",
+          "琉璃梅",
+          "梅树",
+          "梅子",
+          "果树"
+        ],
+        "generation": 25,
+        "verbs": [
+          "nwfkynuz",
+          "nqgbdazk",
+          "xyyacnok",
+          "nsbouzsx"
+        ],
+        "distance": 8.208,
+        "player_distance": 3.205,
+        "horizontal": -2.182,
+        "alignment": 0.7325
+      },
+      {
+        "id": "qgnzjpzt",
+        "label": "Cinder Vine",
+        "names": [
+          "Cinder Vine",
+          "ember vine",
+          "fire vine",
+          "cinder pods",
+          "vine",
+          "炭火藤",
+          "炭藤",
+          "火藤",
+          "炭火果",
+          "藤蔓",
+          "藤"
+        ],
+        "generation": 23,
+        "verbs": [
+          "nwfkynuz",
+          "xyyacnok",
+          "nqgbdazk",
+          "nsbouzsx"
+        ],
+        "distance": 9.408,
+        "player_distance": 14.186,
+        "horizontal": 6.965,
+        "alignment": 0.8712
+      }
+    ]
+  },
+  {
+    "id": "eyhzoabu",
+    "actor": "ooovkzkm",
+    "addresses": [
+      "Mica",
+      "米卡"
+    ],
+    "verbs": {
+      "sxavrlsb": [
+        "shrink",
+        "miniaturize",
+        "scale down",
+        "reduce the size of",
+        "cast shrink on",
+        "make smaller",
+        "缩小",
+        "变小",
+        "缩小术",
+        "缩一缩",
+        "缩一圈",
+        "缩小咒",
+        "缩小点"
+      ],
+      "dxqonkya": [
+        "ward",
+        "protect",
+        "enchant with protection",
+        "cast a ward on",
+        "put a ward on",
+        "put a protective charm on",
+        "shield",
+        "施加防护",
+        "加护",
+        "保护",
+        "施保护咒",
+        "加防护",
+        "加保护咒",
+        "上保护咒",
+        "加个保护咒",
+        "上个保护咒",
+        "施防护咒",
+        "上防护",
+        "加一道防护"
+      ],
+      "seywmrsb": [
+        "send",
+        "dispatch",
+        "mail",
+        "post",
+        "ship",
+        "send off",
+        "send out",
+        "forward",
+        "寄",
+        "寄出",
+        "寄出去",
+        "发出",
+        "投递",
+        "送出",
+        "寄走",
+        "发走",
+        "送走"
+      ],
+      "mtxqhaqb": [
+        "stamp",
+        "postmark",
+        "frank",
+        "put a stamp on",
+        "apply the postmark to",
+        "mark with a stamp",
+        "盖邮戳",
+        "盖个邮戳",
+        "盖戳",
+        "盖章",
+        "盖个章",
+        "打邮戳",
+        "敲个戳",
+        "敲戳"
+      ]
+    },
+    "items": [
+      {
+        "id": "vpnewwhs",
+        "label": "Star Atlas",
+        "names": [
+          "Star Atlas",
+          "star chart book",
+          "atlas of stars",
+          "atlas",
+          "星图册",
+          "星空图册",
+          "星图集",
+          "星图",
+          "图册"
+        ],
+        "generation": 18,
+        "verbs": [
+          "dxqonkya",
+          "sxavrlsb",
+          "seywmrsb",
+          "mtxqhaqb"
+        ],
+        "distance": 2.79,
+        "player_distance": 1.176,
+        "horizontal": 0.901,
+        "alignment": 0.6423
+      },
+      {
+        "id": "ekscdmcr",
+        "label": "Frost Court Letter",
+        "names": [
+          "Frost Court Letter",
+          "ice court letter",
+          "royal letter",
+          "letter to the frost court",
+          "letter",
+          "霜庭信函",
+          "霜庭的信",
+          "霜庭信",
+          "冰宫信函",
+          "王室信函",
+          "信",
+          "信件"
+        ],
+        "generation": 27,
+        "verbs": [
+          "mtxqhaqb",
+          "seywmrsb",
+          "dxqonkya"
+        ],
+        "distance": 1.37,
+        "player_distance": 2.306,
+        "horizontal": 0.093,
+        "alignment": 0.9992
+      },
+      {
+        "id": "sgzgzfwg",
+        "label": "Raven Letter",
+        "names": [
+          "Raven Letter",
+          "raven’s letter",
+          "raven mail",
+          "letter from the raven",
+          "letter",
+          "渡鸦信",
+          "渡鸦的信",
+          "乌鸦信",
+          "鸦信",
+          "信",
+          "信件"
+        ],
+        "generation": 22,
+        "verbs": [
+          "seywmrsb",
+          "mtxqhaqb",
+          "dxqonkya"
+        ],
+        "distance": 3.843,
+        "player_distance": 4.394,
+        "horizontal": -4.385,
+        "alignment": 0.0646
+      },
+      {
+        "id": "shlrwmdu",
+        "label": "Moon Parcel",
+        "names": [
+          "Moon Parcel",
+          "moonlight parcel",
+          "moon package",
+          "lunar parcel",
+          "moon box",
+          "parcel",
+          "package",
+          "月光包裹",
+          "月亮包裹",
+          "月光包",
+          "装月光的包裹",
+          "包裹"
+        ],
+        "generation": 13,
+        "verbs": [
+          "dxqonkya",
+          "seywmrsb",
+          "sxavrlsb",
+          "mtxqhaqb"
+        ],
+        "distance": 0.515,
+        "player_distance": 2.842,
+        "horizontal": -1.71,
+        "alignment": 0.7987
+      },
+      {
+        "id": "xpwhumbr",
+        "label": "Comet Postcard",
+        "names": [
+          "Comet Postcard",
+          "comet card",
+          "postcard",
+          "彗星明信片",
+          "彗星卡",
+          "明信片"
+        ],
+        "generation": 3,
+        "verbs": [
+          "seywmrsb",
+          "mtxqhaqb"
+        ],
+        "distance": 3.304,
+        "player_distance": 6.119,
+        "horizontal": -2.886,
+        "alignment": 0.8818
+      },
+      {
+        "id": "dulosrdc",
+        "label": "Dragon Egg Parcel",
+        "names": [
+          "Dragon Egg Parcel",
+          "dragon egg package",
+          "egg parcel",
+          "egg package",
+          "dragon egg box",
+          "parcel",
+          "package",
+          "龙蛋包裹",
+          "龙蛋包",
+          "装龙蛋的包裹",
+          "龙蛋箱",
+          "包裹"
+        ],
+        "generation": 11,
+        "verbs": [
+          "seywmrsb",
+          "sxavrlsb",
+          "mtxqhaqb",
+          "dxqonkya"
+        ],
+        "distance": 5.276,
+        "player_distance": 3.959,
+        "horizontal": 3.812,
+        "alignment": 0.2698
+      }
+    ]
+  }
+]

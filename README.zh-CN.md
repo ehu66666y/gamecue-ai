@@ -2,11 +2,11 @@
 
 [English](README.md) · [v0.8.0](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.8.0) · [![构建与验证](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml) · [Apache-2.0](LICENSE) · [作者 LSM](https://github.com/ehu66666y)
 
-> **[1.0 开发者预览 16](next/README.zh-CN.md) · [Godot 与 Unity 安装包](next/engines/README.zh-CN.md)** · [试跑 24 段对话](next/Developer/ORDER.zh-CN.md) · [检查自己的关卡](next/Developer/ROLES.zh-CN.md) · [八个新场景的成绩与失误](next/TESTING.zh-CN.md)
+> **[1.0 开发者预览 17](next/README.zh-CN.md) · [Godot 与 Unity 安装包](next/engines/README.zh-CN.md)** · [试跑 24 段对话](next/Developer/ORDER.zh-CN.md) · [检查自己的关卡](next/Developer/ROLES.zh-CN.md) · [八个新场景的成绩与失误](next/TESTING.zh-CN.md)
 >
 > [AI 接入 Skill](next/Developer/skills/gamecue-field/SKILL.md) · [换模型 Skill](next/Developer/skills/gamecue-models/SKILL.md) · [把外部预测接入局部感知](next/Developer/forecast/README.zh-CN.md) · [指代复核](next/advice/README.zh-CN.md)
 >
-> 八个新场景中答对 **639/704（90.77%）**，识别 109/112 次撤销。首句 P95 为 0.5686～0.9048 毫秒。有 1 次误提议、4 次选错动作或目标，请保留确认。
+> 八个陌生场景中答对 **656/704（93.18%）**，识别 111/112 次撤销。首句 P95 为 0.474～0.848 毫秒。两次改口后仍建议旧动作或旧目标，请保留玩家确认。
 >
 > [v0.9.5](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.9.5) 仍是 1.0 的提前测试版。[测试指南](preview/README.zh-CN.md) · [测试记录](preview/TESTING.zh-CN.md)。下文介绍稳定版 0.8.0。
 

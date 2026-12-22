@@ -6,9 +6,9 @@
 
 The actor sees two bells. The new preview should name the reef bell, even when the harbor bell is closer. If the actor sees three bells with the same alias, ask which one. A later “No, cancel the whole order” retires the pending preview. Only the host may commit a change.
 
-This is **Developer Preview 16**, built alongside [v0.9.5](../preview/README.md). Use a separate project to avoid duplicate assemblies and add-ons.
+This is **Developer Preview 17**, built alongside [v0.9.5](../preview/README.md). Use a separate project to avoid duplicate assemblies and add-ons.
 
-> The reader got **639/704 (90.77%)** right across eight new scenes and recognized 109/112 withdrawals. Opening P95 ranged from 0.5686 to 0.9048 ms. One unsolicited proposal and four wrong pairs make confirmation important.
+> Across eight unseen scenes the reader matched **656/704 (93.18%)** and caught 111/112 withdrawals. Opening P95 ranged from 0.474 to 0.848 ms. Two edits kept the old verb or target. Keep player confirmation enabled.
 
 [Check requests and withdrawn actions](intent/README.md) · [See what five encoder files reused](Developer/checks/GATE.md) · [Remember gestures in Lantern Lane](Developer/DevKit/acting/README.md)
 
@@ -16,7 +16,7 @@ This is **Developer Preview 16**, built alongside [v0.9.5](../preview/README.md)
 
 [When does the curator gesture?](gesture/README.md) · [Set gesture permissions and timing](Developer/tendency/README.md)
 
-[Install the packages or try the sample](engines/README.md) · [Rebuild both packages](export_engines.py) · [Detect changes from partial observations](Developer/latent/README.md)
+[Install the packages or try the sample](engines/README.md) · [Rebuild both packages](export_engines.py) · [Detect changes from partial observations](Developer/latent/README.md) · [Rank suggestions for review](Developer/review/README.md)
 
 ## Try 24 conversations
 
@@ -43,8 +43,8 @@ Import `DevKit/Godot/project.godot` from the built kit in Godot 4.8. Press **F5*
 
 | [Night Mix](Developer/DevKit/mixing/README.md) | [Lantern Lane](Developer/DevKit/stage/README.md) |
 | --- | --- |
-| [![Piano remains at 60 while a restoration to 40 awaits confirmation](studio16/with-worker/studio-undo.png)](studio16/with-worker/studio-undo.png) | [![The local story model picked a small gesture while the host tracked the performance](studio16/with-worker/studio-lantern.png)](studio16/with-worker/studio-lantern.png) |
-| The rehearsal leaves device volume alone. [See a change before confirmation](studio16/with-worker/studio-mixing.png) | The actor can gesture or stay still. [See the shop without the story worker](studio16/no-worker/studio-lantern.png) |
+| [![Piano remains at 60 while a restoration to 40 awaits confirmation](studio17/with-worker/studio-undo.png)](studio17/with-worker/studio-undo.png) | [![The local story model picked a small gesture while the host tracked the performance](studio17/with-worker/studio-lantern.png)](studio17/with-worker/studio-lantern.png) |
+| The rehearsal leaves device volume alone. [See a change before confirmation](studio17/with-worker/studio-mixing.png) | The actor can gesture or stay still. [See the shop without the story worker](studio17/no-worker/studio-lantern.png) |
 
 Both images are from a Windows playtest. The source build omits external story models. Optional setup is below.
 

@@ -20,7 +20,7 @@ static func _add(terms: Dictionary, visible: Dictionary, raw: String, key: Strin
 	visible[folded] = true
 
 
-static func compile_frame(source: Dictionary, epoch: int, words: Dictionary = {}) -> Dictionary:
+static func compile_frame(source: Dictionary, epoch: int, words: Dictionary = {}, prefixes: bool = false) -> Dictionary:
 	var rows := []
 	var terms := {}
 	var visible := {}
@@ -44,9 +44,32 @@ static func compile_frame(source: Dictionary, epoch: int, words: Dictionary = {}
 		bucket.make_read_only()
 	terms.make_read_only()
 	visible.make_read_only()
+	# The pre-existing small automatic registration keeps its original
+	# representation. Only prepare_scene requests the extra prefix map.
+	if not prefixes:
+		rows.make_read_only()
+		var plain := {"actor": source.actor, "epoch": epoch, "rows": rows, "terms": terms,
+			"visible": visible, "count": count}
+		plain.make_read_only()
+		return plain
+	# Index by a necessary leading pair, preserving same-spelling order.
+	var starts := {}
+	for term: String in visible:
+		if term.is_empty():
+			starts.clear()
+			break
+		var key := term.unicode_at(0)
+		if term.length() > 1:
+			key = ((key+1)<<21) | term.unicode_at(1)
+		if not starts.has(key):
+			starts[key] = []
+		starts[key].append(term)
+	for words_in_group: Array in starts.values():
+		words_in_group.make_read_only()
+	starts.make_read_only()
 	rows.make_read_only()
 	var result := {"actor": source.actor, "epoch": epoch, "rows": rows, "terms": terms,
-		"visible": visible, "count": count}
+		"visible": visible, "count": count, "starts":starts}
 	result.make_read_only()
 	return result
 

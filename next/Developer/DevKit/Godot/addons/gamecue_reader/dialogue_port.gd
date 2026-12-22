@@ -200,7 +200,7 @@ func _finish_input(handle: Draft, text: String, tick: int) -> Dictionary:
 	var live := _reader._live
 	# External callbacks and custom components retain the original mutable
 	# input. The built-in synchronous path can own a single immutable copy.
-	var owned: bool = not live._in_callback and _reading.get("items") is Array and _reading.items.size() > 6 and \
+	var owned: bool = not live._in_callback and _reading.get("items") is Array and _reading.items.size() > 0 and \
 			get_script().get_base_script() == null and is_same(_commands.get_script(), Command) and \
 			_commands._observe == _current_frame and _commands._reader == _reader and \
 			is_same(_reader.get_script(), Reader) and is_same(live.get_script(), Reader.Live) and \

@@ -1,14 +1,24 @@
 # 更新记录
 
+## 1.0 Developer Preview 17 · 2026-12-18 · Source preview
+
+The reader now distinguishes actions the player reserves for themselves, checks the final clause for a withdrawal or delay and prepares a scene glossary on request. Across 5,184 constructed endings it caught all 4,032 withdrawals and issued no preview for 1,152 delays. With 128 visible items, P95 measured 0.5457 ms on .NET, 3.6640 ms on Godot and 0.4740 ms on Unity Mono.
+
+[Eight new scenes](next/TESTING.md) · 656/704 correct (93.18%) with 111/112 withdrawals recognized. Two corrections retained the old action or item. This preview did not qualify for release. Preview 16 matched 654 of the same inputs. The optional [review queue](next/Developer/review/README.md) found both wrong pairs among 36 of 355 recorded suggestions. It has no control over the actor.
+
+角色会区分玩家要亲自做的事，并检查句尾的撤销和延迟条件。开发者可提前登记场景词表。5,184 条组合测试中识别 4,032 次撤销，1,152 条延迟请求均未触发动作提议。128 件可见物体时，.NET、Godot 和 Unity Mono 的 P95 分别为 0.5457、3.6640、0.4740 毫秒。
+
+[八个新场景](next/TESTING.zh-CN.md) · 656/704（93.18%），识别 111/112 次撤销。两次改口后仍建议原动作或原目标，未通过正式版验收。预览 16 同题答对 654 条。按[离线工具](next/Developer/review/README.zh-CN.md)的排序检查 355 条提议中的 36 条，找到了两处错误。工具只供开发期复核。
+
 ## 1.0 Developer Preview 16 · 2026-12-18 · Source preview
 
 A complete new command can follow a quotation. A question about cost, a revoked instruction or an unmet condition cannot authorize the action. The relative reference adapter again resolves requests measured from another object. [Replay 4,476 known cases](next/intent/README.md) across 16 schedules. With 128 visible items the measured P95 values were 0.3640 ms on .NET, 2.2970 ms on Godot and 0.4181 ms on Unity Mono.
 
-[Eight new scenes](next/TESTING.md) · 639/704 correct (90.77%), including 109/112 withdrawals. Five unsafe proposals block promotion. Preview 15 scored 639/704 on the same inputs. [Engine packages](next/engines/README.md) include a Godot add-on, a standalone Godot example and one Unity tarball with optional samples. Both engine packages include an optional [predictor for partial observations](next/Developer/latent/README.md). Tests inject timeouts at four decision points and verify that a withdrawal cannot leave a pending action behind.
+[Eight new scenes](next/history/preview16.md) · 639/704 correct (90.77%), including 109/112 withdrawals. Five unsafe proposals block promotion. Preview 15 scored 639/704 on the same inputs. [Engine packages](next/engines/README.md) include a Godot add-on, a standalone Godot example and one Unity tarball with optional samples. Both engine packages include an optional [predictor for partial observations](next/Developer/latent/README.md). Tests inject timeouts at four decision points and verify that a withdrawal cannot leave a pending action behind.
 
 [4,476 个开发用例](next/intent/README.zh-CN.md)在 16 种时序下复测。重点检查转述后接新命令、询价、撤销整组动作和未满足的前提。恢复以另一物体为参照的相对位置请求。128 件可见物体时，.NET、Godot 和 Unity Mono 的 P95 分别为 0.3640、2.2970、0.4181 毫秒。
 
-[八个新场景](next/TESTING.zh-CN.md) · 639/704（90.77%），识别 109/112 次撤销。5 次错误提议，未通过正式版验收。预览 15 同题答对 639 条。[引擎安装包](next/engines/README.zh-CN.md)提供 Godot 插件、独立示例和附带可选示例的 Unity 包。两个引擎包都附带可选的[有限观测预测器](next/Developer/latent/README.zh-CN.md)。在四个判断环节主动触发超时，检查撤销后有没有遗留待执行动作。
+[八个新场景](next/history/preview16.zh-CN.md) · 639/704（90.77%），识别 109/112 次撤销。5 次错误提议，未通过正式版验收。预览 15 同题答对 639 条。[引擎安装包](next/engines/README.zh-CN.md)提供 Godot 插件、独立示例和附带可选示例的 Unity 包。两个引擎包都附带可选的[有限观测预测器](next/Developer/latent/README.zh-CN.md)。在四个判断环节主动触发超时，检查撤销后有没有遗留待执行动作。
 
 ## 1.0 Developer Preview 15 · 2026-12-18 · Source preview
 

@@ -16,6 +16,7 @@ TRIALS = (
     (14, "73b59864bf2aed1cf9584a7364b6cd00e5543d9a43a0d34c48275c2a895477c6", 3808, 116),
     (15, "f9af46850f21bd16ebc566450a780d903a9927d2c7a7b0345a4f4e4ebfc6ce18", 4032, 116),
     (16, "d39954e5775364bbf6b3c1da9571696de05f7ba36fa1a510b8e0a41b1b77d878", 4256, 116),
+    (17, "8ecbeabac8769001b9a89637693a2224ff726ae44bbbb86deadac4e0eea0341d", 4480, 116),
 )
 HOSTS = ("dotnet", "godot", "unity")
 NAMES = (".NET", "Godot", "Unity Mono")
@@ -115,6 +116,10 @@ RESULTS = {
              density="a2fb722cc10d877a87f4db53691f5f83e904c5d801000e698a8c011c9fc2a2e7",
              totals=dict(scored=30169, exact=29952, hold=23976, withdrawn=9476, positive=15188, matched=14995),
              retained=20160, misses=533, panels=("3I", "3J"), prior=700, inputs=54145, scenes=678, sets=36),
+    17: dict(kit="5562c9c2ca6628d755bc8b48d14d32131c84e46bd7961edd53924840a5d97036",
+             density="a2fb722cc10d877a87f4db53691f5f83e904c5d801000e698a8c011c9fc2a2e7",
+             totals=dict(scored=36055, exact=35824, hold=25836, withdrawn=13783, positive=16296, matched=16089),
+             retained=22400, misses=589, panels=("3M", "3N"), prior=701, inputs=61891, scenes=765, sets=40),
     16: dict(kit="2dc30e7e19f2c071750587317f58b1e3d830997ef4395953aaecd51a3d445ff2",
              density="a2fb722cc10d877a87f4db53691f5f83e904c5d801000e698a8c011c9fc2a2e7",
              totals=dict(scored=31134, exact=30904, hold=24457, withdrawn=9624, positive=15745, matched=15539),
@@ -345,15 +350,15 @@ def density_chart(series, zh):
     return "\n".join([*svg, "</g>", "</svg>", ""])
 
 
-def check_launches():
+def check_launches(version, pin):
     """The supplementary replay cannot replace the original score."""
     import runpy
-    d = HERE / "launch16"
-    initial = load(HERE / "proof16", "field")
+    d = HERE / f"launch{version}"
+    initial = load(HERE / f"proof{version}", "field")
     expect(sha256((d / "first.json").read_bytes()).hexdigest() == initial["capture"],
            "Original 32-turn capture differs")
     expect(sha256((d / "later.json").read_bytes()).hexdigest() ==
-           "b3e68ef6fd6b7e3dbdf149ccbb3b8e722421efb9f5bf301100a7bd9ac7833dfa", "Changed launch replay")
+           pin, "Changed launch replay")
     timings = runpy.run_path(str(d / "compare.py"))["verify"]()
     for host, pair in timings.items():
         expect(pair[0] == initial["hosts"][host]["time"]["p95Us"], "First launch timing")
@@ -402,7 +407,8 @@ def main():
     parser.add_argument("--write", action="store_true", help="rebuild the current timing charts")
     args = parser.parse_args()
     check_plain_control()
-    check_launches()
+    check_launches(16, "b3e68ef6fd6b7e3dbdf149ccbb3b8e722421efb9f5bf301100a7bd9ac7833dfa")
+    check_launches(17, "0df36e9835b3623c49a141035840374db132290f6db365a8434bd069d5122dce")
     for version, pin, targets, checks in TRIALS:
         data = HERE / f"proof{version}"
         verify_files(data, pin)

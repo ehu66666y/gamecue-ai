@@ -219,6 +219,16 @@ func mark_absent(text: String, hits: Dictionary) -> void:
 
 # Only a veto. Check that a hidden different public spelling cannot
 # silently break a tie. At most 256 nodes are visited per candidate.
+func _directed_head(head: String, names: Dictionary) -> bool:
+	if _registered == null or head == "" or _require_full_name.has(head):
+		return false
+	var suffix := " "+head if _word(head.unicode_at(0)) else head
+	for term: String in _registered:
+		if term != head and term.ends_with(suffix) and not names.has(term):
+			return false
+	return true
+
+
 func confirms_prefix(prefix: String, names: Dictionary) -> bool:
 	if _nodes.is_empty():
 		return false

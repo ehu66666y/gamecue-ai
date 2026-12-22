@@ -1,0 +1,989 @@
+[
+  {
+    "id": "scapbfb",
+    "actor": "rrckkpu",
+    "addresses": [
+      "June",
+      "小君"
+    ],
+    "verbs": {
+      "wjwztlv": [
+        "water",
+        "give a drink",
+        "a drink",
+        "watering",
+        "soak",
+        "浇水",
+        "浇",
+        "浇点水",
+        "浇透",
+        "浇一浇",
+        "浇一下",
+        "补水",
+        "补点水"
+      ],
+      "xtuivtz": [
+        "prune",
+        "trim",
+        "snip",
+        "cut",
+        "cut back",
+        "clip",
+        "修剪",
+        "修枝",
+        "剪",
+        "剪一剪",
+        "修一修",
+        "剪短",
+        "修短",
+        "剪枝",
+        "打顶",
+        "打个顶"
+      ],
+      "imbnyhc": [
+        "mist",
+        "spray",
+        "spritz",
+        "give a spritz",
+        "喷雾",
+        "喷",
+        "喷水",
+        "喷点水",
+        "喷一喷",
+        "喷一下",
+        "喷湿"
+      ],
+      "nnplgxm": [
+        "turn",
+        "rotate",
+        "turn around",
+        "give a turn",
+        "转盆",
+        "转",
+        "转动",
+        "转一转",
+        "转个向",
+        "转一下",
+        "换个朝向",
+        "转个面"
+      ]
+    },
+    "items": [
+      {
+        "id": "anbxywi",
+        "label": "Lemon tree / 柠檬树",
+        "names": [
+          "lemon tree",
+          "lemon",
+          "potted lemon",
+          "citrus tree",
+          "citrus",
+          "tree",
+          "plant",
+          "柠檬树",
+          "柠檬",
+          "盆栽柠檬",
+          "果树",
+          "盆栽"
+        ],
+        "generation": 2,
+        "verbs": [
+          "wjwztlv",
+          "xtuivtz",
+          "imbnyhc"
+        ],
+        "distance": 0.6986,
+        "player_distance": 2.3712,
+        "horizontal": 1.52,
+        "alignment": 0.7675
+      },
+      {
+        "id": "exysuwy",
+        "label": "Boston fern / 波士顿蕨",
+        "names": [
+          "Boston fern",
+          "Boston",
+          "sword fern",
+          "hanging fern",
+          "fern",
+          "plant",
+          "波士顿蕨",
+          "肾蕨",
+          "吊蕨",
+          "蕨",
+          "蕨类",
+          "盆栽"
+        ],
+        "generation": 4,
+        "verbs": [
+          "wjwztlv",
+          "imbnyhc",
+          "xtuivtz",
+          "nnplgxm"
+        ],
+        "distance": 5.4286,
+        "player_distance": 3.9349,
+        "horizontal": -3.65,
+        "alignment": 0.3736
+      },
+      {
+        "id": "scbrcui",
+        "label": "Bird’s nest fern / 鸟巢蕨",
+        "names": [
+          "bird’s nest fern",
+          "bird's nest fern",
+          "birds nest fern",
+          "nest fern",
+          "bird's nest",
+          "bird’s nest",
+          "fern",
+          "plant",
+          "鸟巢蕨",
+          "巢蕨",
+          "山苏",
+          "蕨",
+          "蕨类",
+          "盆栽"
+        ],
+        "generation": 5,
+        "verbs": [
+          "wjwztlv",
+          "imbnyhc",
+          "nnplgxm"
+        ],
+        "distance": 1.4994,
+        "player_distance": 3.0221,
+        "horizontal": 0.27,
+        "alignment": 0.996
+      },
+      {
+        "id": "befirhb",
+        "label": "Rosemary / 迷迭香",
+        "names": [
+          "rosemary",
+          "rosemary bush",
+          "rosemary plant",
+          "herb",
+          "plant",
+          "迷迭香",
+          "迷迭香盆栽",
+          "香草",
+          "盆栽"
+        ],
+        "generation": 2,
+        "verbs": [
+          "wjwztlv",
+          "xtuivtz",
+          "nnplgxm"
+        ],
+        "distance": 4.4048,
+        "player_distance": 4.8027,
+        "horizontal": -2.4,
+        "alignment": 0.8662
+      },
+      {
+        "id": "fbyrjet",
+        "label": "Jade plant / 玉树",
+        "names": [
+          "jade plant",
+          "jade",
+          "money plant",
+          "succulent",
+          "plant",
+          "玉树",
+          "燕子掌",
+          "多肉",
+          "盆栽"
+        ],
+        "generation": 1,
+        "verbs": [
+          "wjwztlv",
+          "xtuivtz",
+          "nnplgxm"
+        ],
+        "distance": 2.8446,
+        "player_distance": 1.05,
+        "horizontal": -0.63,
+        "alignment": 0.8
+      },
+      {
+        "id": "wdkgxrb",
+        "label": "Mint / 薄荷",
+        "names": [
+          "mint",
+          "mint plant",
+          "spearmint",
+          "herb",
+          "plant",
+          "薄荷",
+          "留兰香",
+          "薄荷盆栽",
+          "香草",
+          "盆栽"
+        ],
+        "generation": 3,
+        "verbs": [
+          "wjwztlv",
+          "xtuivtz",
+          "nnplgxm"
+        ],
+        "distance": 2.4113,
+        "player_distance": 3.4952,
+        "horizontal": 3.4,
+        "alignment": 0.2317
+      }
+    ]
+  },
+  {
+    "id": "camvcfp",
+    "actor": "plnydfe",
+    "addresses": [
+      "Rafi",
+      "阿飞"
+    ],
+    "verbs": {
+      "qlsjdjc": [
+        "inflate",
+        "pump up",
+        "pump",
+        "air up",
+        "put air in",
+        "put some air in",
+        "top up",
+        "打气",
+        "充气",
+        "打足",
+        "补气",
+        "补点气",
+        "打点气",
+        "打个气",
+        "充点气",
+        "打足气"
+      ],
+      "wctktfh": [
+        "oil",
+        "lube",
+        "lubricate",
+        "oil the chain",
+        "lube the chain",
+        "上油",
+        "润滑",
+        "给链条上油",
+        "加链条油",
+        "滴油",
+        "加点油",
+        "上点油"
+      ],
+      "aixlrrz": [
+        "lock",
+        "lock up",
+        "secure",
+        "上锁",
+        "锁车",
+        "锁",
+        "锁好",
+        "锁上",
+        "上把锁"
+      ],
+      "gbuomal": [
+        "wipe",
+        "wipe down",
+        "wipe off",
+        "clean",
+        "clean up",
+        "擦车",
+        "擦",
+        "擦干净",
+        "擦一擦",
+        "擦一下",
+        "擦干",
+        "抹一下"
+      ]
+    },
+    "items": [
+      {
+        "id": "jknsbrf",
+        "label": "Orange cargo bike / 橙色货运车",
+        "names": [
+          "orange cargo bike",
+          "orange bike",
+          "orange one",
+          "cargo bike",
+          "cargo bicycle",
+          "cargo",
+          "bike",
+          "bicycle",
+          "橙色货运车",
+          "橙色车",
+          "货运车",
+          "载货车",
+          "货运自行车",
+          "单车",
+          "自行车",
+          "车"
+        ],
+        "generation": 2,
+        "verbs": [
+          "qlsjdjc",
+          "wctktfh",
+          "aixlrrz",
+          "gbuomal"
+        ],
+        "distance": 2.4739,
+        "player_distance": 5.9298,
+        "horizontal": -5.65,
+        "alignment": 0.3036
+      },
+      {
+        "id": "azzllwq",
+        "label": "Yellow tandem / 黄色双人车",
+        "names": [
+          "yellow tandem",
+          "yellow bike",
+          "yellow one",
+          "tandem",
+          "tandem bike",
+          "two-seater",
+          "bike",
+          "bicycle",
+          "黄色双人车",
+          "黄色车",
+          "双人车",
+          "双人自行车",
+          "双人单车",
+          "单车",
+          "自行车",
+          "车"
+        ],
+        "generation": 5,
+        "verbs": [
+          "qlsjdjc",
+          "wctktfh",
+          "aixlrrz",
+          "gbuomal"
+        ],
+        "distance": 1.7357,
+        "player_distance": 3.1567,
+        "horizontal": -1.55,
+        "alignment": 0.8712
+      },
+      {
+        "id": "qsvtdij",
+        "label": "Green mountain bike / 绿色山地车",
+        "names": [
+          "green mountain bike",
+          "green bike",
+          "green one",
+          "mountain bike",
+          "MTB",
+          "trail bike",
+          "bike",
+          "bicycle",
+          "绿色山地车",
+          "绿车",
+          "山地车",
+          "山地自行车",
+          "越野车",
+          "单车",
+          "自行车",
+          "车"
+        ],
+        "generation": 4,
+        "verbs": [
+          "qlsjdjc",
+          "aixlrrz",
+          "gbuomal"
+        ],
+        "distance": 7.8959,
+        "player_distance": 5.6323,
+        "horizontal": 4.6,
+        "alignment": 0.577
+      },
+      {
+        "id": "kdwcjjm",
+        "label": "Silver road bike / 银色公路车",
+        "names": [
+          "silver road bike",
+          "silver bike",
+          "silver one",
+          "road bike",
+          "racing bike",
+          "racer",
+          "bike",
+          "bicycle",
+          "银色公路车",
+          "公路自行车",
+          "银色车",
+          "公路车",
+          "赛车",
+          "单车",
+          "自行车",
+          "车"
+        ],
+        "generation": 3,
+        "verbs": [
+          "qlsjdjc",
+          "wctktfh",
+          "gbuomal"
+        ],
+        "distance": 6.1495,
+        "player_distance": 7.4074,
+        "horizontal": 0.33,
+        "alignment": 0.999
+      },
+      {
+        "id": "uvgcyoi",
+        "label": "Blue folding bike / 蓝色折叠车",
+        "names": [
+          "blue folding bike",
+          "blue folder",
+          "blue bike",
+          "blue one",
+          "folding bike",
+          "folder",
+          "bike",
+          "bicycle",
+          "蓝色折叠车",
+          "蓝色折叠",
+          "蓝色车",
+          "蓝车",
+          "折叠车",
+          "单车",
+          "自行车",
+          "车"
+        ],
+        "generation": 1,
+        "verbs": [
+          "qlsjdjc",
+          "wctktfh",
+          "aixlrrz",
+          "gbuomal"
+        ],
+        "distance": 4.963,
+        "player_distance": 1.5921,
+        "horizontal": 1.42,
+        "alignment": 0.4522
+      },
+      {
+        "id": "hecduzl",
+        "label": "Black folding bike / 黑色折叠车",
+        "names": [
+          "black folding bike",
+          "black folder",
+          "black bike",
+          "black one",
+          "folding bike",
+          "folder",
+          "bike",
+          "bicycle",
+          "黑色折叠车",
+          "黑色车",
+          "黑车",
+          "黑色折叠",
+          "折叠车",
+          "单车",
+          "自行车",
+          "车"
+        ],
+        "generation": 1,
+        "verbs": [
+          "qlsjdjc",
+          "wctktfh",
+          "gbuomal"
+        ],
+        "distance": 0.7908,
+        "player_distance": 4.455,
+        "horizontal": -3.12,
+        "alignment": 0.7138
+      }
+    ]
+  },
+  {
+    "id": "bdoyxph",
+    "actor": "kowhmjj",
+    "addresses": [
+      "Nadia",
+      "娜姐"
+    ],
+    "verbs": {
+      "vdznnfc": [
+        "fold",
+        "folded",
+        "fold up",
+        "fold away",
+        "叠",
+        "叠好",
+        "折叠",
+        "叠起来",
+        "叠一下",
+        "叠一叠",
+        "折好"
+      ],
+      "ovnguig": [
+        "hang",
+        "hang up",
+        "put on a hanger",
+        "on a hanger",
+        "put up",
+        "挂",
+        "挂好",
+        "挂起来",
+        "挂上",
+        "挂衣架",
+        "挂一下",
+        "吊起来"
+      ],
+      "yuajcut": [
+        "iron",
+        "press",
+        "smooth out",
+        "press out",
+        "熨",
+        "熨烫",
+        "烫",
+        "熨平",
+        "熨一下",
+        "熨一熨",
+        "烫平",
+        "烫一下"
+      ],
+      "wrcwazb": [
+        "mend",
+        "sew",
+        "stitch",
+        "patch",
+        "stitch up",
+        "repair",
+        "sew up",
+        "缝",
+        "缝补",
+        "补",
+        "补好",
+        "缝好",
+        "缝一下",
+        "补一下",
+        "补一补",
+        "缝上"
+      ]
+    },
+    "items": [
+      {
+        "id": "donecvi",
+        "label": "Plaid skirt / 格子裙",
+        "names": [
+          "plaid skirt",
+          "checked skirt",
+          "tartan skirt",
+          "skirt",
+          "garment",
+          "格子裙",
+          "格纹裙",
+          "格子半裙",
+          "半身裙",
+          "裙子",
+          "衣服"
+        ],
+        "generation": 4,
+        "verbs": [
+          "vdznnfc",
+          "ovnguig",
+          "yuajcut"
+        ],
+        "distance": 3.6939,
+        "player_distance": 3.2311,
+        "horizontal": 1.68,
+        "alignment": 0.8542
+      },
+      {
+        "id": "eqxpijm",
+        "label": "Striped shirt / 条纹衬衫",
+        "names": [
+          "striped shirt",
+          "striped one",
+          "striped button-down",
+          "stripey shirt",
+          "shirt",
+          "garment",
+          "条纹衬衫",
+          "条纹衬衣",
+          "条纹的",
+          "条纹",
+          "衬衫",
+          "衬衣",
+          "衣服"
+        ],
+        "generation": 3,
+        "verbs": [
+          "vdznnfc",
+          "ovnguig",
+          "yuajcut"
+        ],
+        "distance": 1.6224,
+        "player_distance": 3.7385,
+        "horizontal": -3.45,
+        "alignment": 0.3852
+      },
+      {
+        "id": "obyjgwl",
+        "label": "Denim jacket / 牛仔外套",
+        "names": [
+          "denim jacket",
+          "jean jacket",
+          "denim",
+          "jacket",
+          "garment",
+          "牛仔外套",
+          "牛仔夹克",
+          "牛仔衣",
+          "夹克",
+          "外套",
+          "衣服"
+        ],
+        "generation": 1,
+        "verbs": [
+          "ovnguig",
+          "yuajcut",
+          "wrcwazb"
+        ],
+        "distance": 0.6007,
+        "player_distance": 2.8799,
+        "horizontal": -1.81,
+        "alignment": 0.7778
+      },
+      {
+        "id": "qghzlqs",
+        "label": "Wool cape / 羊毛斗篷",
+        "names": [
+          "wool cape",
+          "woolen cape",
+          "woollen cape",
+          "cape",
+          "cloak",
+          "garment",
+          "羊毛斗篷",
+          "毛呢斗篷",
+          "羊毛披风",
+          "斗篷",
+          "披风",
+          "衣服"
+        ],
+        "generation": 2,
+        "verbs": [
+          "ovnguig",
+          "wrcwazb"
+        ],
+        "distance": 3.5688,
+        "player_distance": 4.836,
+        "horizontal": -0.24,
+        "alignment": 0.9988
+      },
+      {
+        "id": "smcfmus",
+        "label": "White shirt / 白衬衫",
+        "names": [
+          "white shirt",
+          "white one",
+          "white button-down",
+          "shirt",
+          "garment",
+          "白衬衫",
+          "白衬衣",
+          "白色衬衫",
+          "白色衬衣",
+          "白的",
+          "衬衫",
+          "衬衣",
+          "衣服"
+        ],
+        "generation": 1,
+        "verbs": [
+          "vdznnfc",
+          "yuajcut",
+          "ovnguig",
+          "wrcwazb"
+        ],
+        "distance": 2.6181,
+        "player_distance": 1.1521,
+        "horizontal": 0.68,
+        "alignment": 0.8072
+      },
+      {
+        "id": "mfrpway",
+        "label": "Silk scarf / 真丝围巾",
+        "names": [
+          "silk scarf",
+          "scarf",
+          "silk wrap",
+          "neck scarf",
+          "garment",
+          "真丝围巾",
+          "真丝丝巾",
+          "围巾",
+          "丝巾",
+          "丝质围巾",
+          "衣服"
+        ],
+        "generation": 6,
+        "verbs": [
+          "vdznnfc",
+          "ovnguig"
+        ],
+        "distance": 5.2062,
+        "player_distance": 3.9275,
+        "horizontal": 3.35,
+        "alignment": 0.522
+      }
+    ]
+  },
+  {
+    "id": "frsemiu",
+    "actor": "vmlucnp",
+    "addresses": [
+      "Owen",
+      "阿文"
+    ],
+    "verbs": {
+      "ciltbgt": [
+        "brush",
+        "comb",
+        "brush out",
+        "groom",
+        "梳毛",
+        "梳",
+        "梳一梳",
+        "梳一下",
+        "梳理",
+        "理毛",
+        "梳梳毛"
+      ],
+      "drdjnsp": [
+        "photograph",
+        "take a photo",
+        "take a picture",
+        "take a shot",
+        "get a shot",
+        "snap",
+        "snap a photo",
+        "get a photo",
+        "get a picture",
+        "photo",
+        "picture",
+        "拍照",
+        "拍",
+        "拍个照",
+        "照相",
+        "拍一张",
+        "拍张照",
+        "拍照片",
+        "拍张照片",
+        "照张相"
+      ],
+      "ucjpqkm": [
+        "feed",
+        "give food",
+        "serve dinner",
+        "give dinner",
+        "give breakfast",
+        "喂",
+        "喂食",
+        "喂饭",
+        "添粮",
+        "喂点吃的",
+        "开饭",
+        "喂一下",
+        "喂一喂"
+      ],
+      "gfaabgf": [
+        "pet",
+        "pat",
+        "stroke",
+        "give a pat",
+        "scratch",
+        "摸",
+        "抚摸",
+        "摸摸",
+        "摸一下",
+        "摸一摸",
+        "撸",
+        "撸一下",
+        "挠挠",
+        "摸两下"
+      ]
+    },
+    "items": [
+      {
+        "id": "kqbcgbl",
+        "label": "Shadow, black cat / 墨墨，黑猫",
+        "names": [
+          "Shadow",
+          "black cat",
+          "black kitty",
+          "cat",
+          "kitty",
+          "pet",
+          "墨墨",
+          "黑猫",
+          "小黑猫",
+          "猫咪",
+          "猫",
+          "宠物"
+        ],
+        "generation": 4,
+        "verbs": [
+          "ciltbgt",
+          "drdjnsp",
+          "ucjpqkm",
+          "gfaabgf"
+        ],
+        "distance": 0.6435,
+        "player_distance": 5.3235,
+        "horizontal": -2.5,
+        "alignment": 0.8829
+      },
+      {
+        "id": "cgqwzyq",
+        "label": "Pip, beagle / 豆包，比格犬",
+        "names": [
+          "Pip",
+          "beagle",
+          "hound",
+          "dog",
+          "pup",
+          "pet",
+          "豆包",
+          "比格犬",
+          "比格",
+          "小猎犬",
+          "狗狗",
+          "狗",
+          "宠物"
+        ],
+        "generation": 2,
+        "verbs": [
+          "drdjnsp",
+          "ucjpqkm",
+          "gfaabgf"
+        ],
+        "distance": 3.2192,
+        "player_distance": 3.3682,
+        "horizontal": -3.18,
+        "alignment": 0.3296
+      },
+      {
+        "id": "glqeukg",
+        "label": "Ruby, collie / 红枣，柯利犬",
+        "names": [
+          "Ruby",
+          "collie",
+          "rough collie",
+          "dog",
+          "pup",
+          "pet",
+          "红枣",
+          "柯利犬",
+          "苏格兰牧羊犬",
+          "苏牧",
+          "牧羊犬",
+          "狗狗",
+          "狗",
+          "宠物"
+        ],
+        "generation": 1,
+        "verbs": [
+          "ciltbgt",
+          "drdjnsp",
+          "ucjpqkm",
+          "gfaabgf"
+        ],
+        "distance": 6.6292,
+        "player_distance": 7.5754,
+        "horizontal": 4.1,
+        "alignment": 0.8409
+      },
+      {
+        "id": "dysvhna",
+        "label": "Clover, white rabbit / 棉花，白兔",
+        "names": [
+          "Clover",
+          "white rabbit",
+          "white bunny",
+          "rabbit",
+          "bunny",
+          "bunny rabbit",
+          "pet",
+          "棉花",
+          "小白兔",
+          "白兔",
+          "兔子",
+          "兔兔",
+          "宠物"
+        ],
+        "generation": 1,
+        "verbs": [
+          "ciltbgt",
+          "drdjnsp",
+          "ucjpqkm",
+          "gfaabgf"
+        ],
+        "distance": 2.7319,
+        "player_distance": 6.042,
+        "horizontal": -4.83,
+        "alignment": 0.6008
+      },
+      {
+        "id": "yguocel",
+        "label": "Toffee, guinea pig / 太妃，豚鼠",
+        "names": [
+          "Toffee",
+          "guinea pig",
+          "cavy",
+          "pet",
+          "太妃",
+          "豚鼠",
+          "荷兰猪",
+          "天竺鼠",
+          "宠物"
+        ],
+        "generation": 3,
+        "verbs": [
+          "drdjnsp",
+          "ucjpqkm"
+        ],
+        "distance": 2.8644,
+        "player_distance": 2.4858,
+        "horizontal": 0.17,
+        "alignment": 0.9977
+      },
+      {
+        "id": "qyeempx",
+        "label": "Sunny, ginger cat / 橘子，橘猫",
+        "names": [
+          "Sunny",
+          "ginger cat",
+          "orange cat",
+          "ginger kitty",
+          "cat",
+          "kitty",
+          "pet",
+          "橘子",
+          "橘猫",
+          "小橘猫",
+          "大橘",
+          "猫咪",
+          "猫",
+          "宠物"
+        ],
+        "generation": 6,
+        "verbs": [
+          "drdjnsp",
+          "ucjpqkm",
+          "gfaabgf"
+        ],
+        "distance": 8.442,
+        "player_distance": 5.9483,
+        "horizontal": 5.8,
+        "alignment": 0.2219
+      }
+    ]
+  }
+]

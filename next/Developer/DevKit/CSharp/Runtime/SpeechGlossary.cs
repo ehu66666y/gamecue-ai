@@ -50,7 +50,11 @@ namespace LSM.GameAI.Cooperation
                         node.Next[c] = next = new Node();
                     node = next;
                 }
-                if (node.Term == null) ++Count;
+                if (node.Term == null)
+                {
+                    ++Count;
+                    if (Count<=256) directedTerms.Add(term);
+                }
                 node.Term = term;
             }
             if (Count == 0) throw new ArgumentException("Provide a public noun or disable this option.");
@@ -154,6 +158,22 @@ namespace LSM.GameAI.Cooperation
         // Veto only. No labels or instance identifiers leave the glossary.
         // An off-screen term with the same modifier must not make the
         // remaining candidate appear unique. Bound the traversal as well.
+        readonly List<string> directedTerms = new List<string>();
+        internal bool DirectedHead(string head,IReadOnlyList<string> names)
+        {
+            if (Count>256 || head=="" || requireFullName.Contains(head)) return false;
+            string suffix=Word(head[0]) ? " "+head : head;
+            foreach (string term in directedTerms)
+            {
+                if (term==head || !term.EndsWith(suffix,StringComparison.Ordinal)) continue;
+                bool known=false;
+                foreach (string name in names)
+                    if (term==name) { known=true; break; }
+                if (!known) return false;
+            }
+            return true;
+        }
+
         internal bool ConfirmsPrefix(string prefix, IReadOnlyList<string> names)
         {
             Node node=root;

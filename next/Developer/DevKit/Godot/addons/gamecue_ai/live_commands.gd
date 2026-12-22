@@ -72,12 +72,13 @@ var _prepared: Dictionary = EMPTY:
 const Lexicon := preload("res://addons/gamecue_reader/scene_lexicon.gd")
 # The only assignment accepted here is a full, validated live frame.
 # Object.set cannot inject a manufactured index or a permission grant.
+var _register_prefixes := false
 var _scene: Dictionary = EMPTY:
 	set(source):
 		_scene = EMPTY
 		if not source.is_empty() and not _in_callback and _language != null and _ledger != null and \
 				not _view(source, EMPTY, EMPTY, _known_words).is_empty():
-			_scene = Lexicon.compile_frame(source, _ledger._epoch, _known_words)
+			_scene = Lexicon.compile_frame(source, _ledger._epoch, _known_words, _register_prefixes)
 # Negative after an explicit choice or after one build. A changing roster
 # must never force a rebuild on every input. Stale entries are dropped before use.
 var _auto_reads := 0

@@ -12,7 +12,7 @@ import tarfile
 import zipfile
 
 HERE = Path(__file__).resolve().parent
-VERSION = "1.0.0-preview.16"
+VERSION = "1.0.0-preview.17"
 PACKAGE = "com.lsm.gameai"
 GODOT = f"GameCue-Godot-{VERSION}.zip"
 EXAMPLE = f"GameCue-Godot-Example-{VERSION}.zip"

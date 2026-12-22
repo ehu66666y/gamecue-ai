@@ -3651,6 +3651,32 @@ func _parse_catalog(text: String, items: Array, offered_verb: String,
 
 
 static func _nouns(text: String, items: Array, hits: Dictionary, scene: Dictionary, words: Dictionary = {}) -> void:
+	if not scene.is_empty() and scene.has("starts") and not scene.starts.is_empty() and scene.count >= 50:
+		var starts: Dictionary = scene.starts
+		var seen := {}
+		var prior := -1
+		for i in text.length():
+			var unit := text.unicode_at(i)
+			if starts.has(unit) and not seen.has(unit):
+				seen[unit] = true
+				for term: String in starts[unit]:
+					for entry: Array in scene.terms[term.length()][term]:
+						if entry[0] == term:
+							_match_alias(text,hits,term,NOUN,entry[1])
+						else:
+							_noun(text,hits,entry[0],entry[1])
+			var pair := ((prior+1)<<21) | unit
+			if prior >= 0 and starts.has(pair) and not seen.has(pair):
+				seen[pair] = true
+				for term: String in starts[pair]:
+					if text.contains(term):
+						for entry: Array in scene.terms[term.length()][term]:
+							if entry[0] == term:
+								_match_alias(text,hits,term,NOUN,entry[1])
+							else:
+								_noun(text,hits,entry[0],entry[1])
+			prior = unit
+		return
 	if not scene.is_empty() and scene.count <= 256 and scene.has("visible"):
 		for term: String in scene.visible:
 			if text.contains(term):

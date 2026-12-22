@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="466" viewBox="0 0 980 466" role="img">
+<title>How long does a selection take as the scene fills up?</title><desc>Visible objects on the horizontal axis. Local P95 in milliseconds on the vertical axis.</desc>
+<rect width="980" height="466" fill="#f9f8f3"/>
+<g font-family="Segoe UI, Noto Sans CJK SC, sans-serif" fill="#112f38">
+<text x="32" y="44" font-size="27" fill="#112f38" text-anchor="start" font-weight="680">How long does a selection take as the scene fills up?</text>
+<text x="32" y="76" font-size="17" fill="#385867" text-anchor="start" font-weight="500">Same prompts and permissions. 188 reads at each size. Dashes mark 1 ms.</text>
+<rect x="103" y="100" width="16" height="16" fill="#486580"/>
+<text x="126" y="114" font-size="16" fill="#112f38" text-anchor="start" font-weight="500">.NET</text>
+<rect x="265" y="100" width="16" height="16" fill="#007263"/>
+<text x="288" y="114" font-size="16" fill="#112f38" text-anchor="start" font-weight="500">Godot</text>
+<rect x="434" y="100" width="16" height="16" fill="#ae491f"/>
+<text x="457" y="114" font-size="16" fill="#112f38" text-anchor="start" font-weight="500">Unity Mono</text>
+<text x="954" y="114" font-size="16" fill="#385867" text-anchor="end" font-weight="500">P95  /  ms</text>
+<path d="M85 377.0H946" stroke="#cddbd9"/>
+<text x="70" y="382.0" font-size="15" fill="#385867" text-anchor="end" font-weight="500">0.00</text>
+<path d="M85 267.0H946" stroke="#cddbd9"/>
+<text x="70" y="272.0" font-size="15" fill="#385867" text-anchor="end" font-weight="500">1.50</text>
+<path d="M85 157.0H946" stroke="#cddbd9"/>
+<text x="70" y="162.0" font-size="15" fill="#385867" text-anchor="end" font-weight="500">3.00</text>
+<rect x="104" y="357.9" width="40" height="19.1" fill="#486580"/>
+<text x="124" y="349" font-size="15" fill="#486580" text-anchor="middle" font-weight="620">0.261</text>
+<rect x="167" y="321.9" width="40" height="55.1" fill="#007263"/>
+<text x="187" y="313" font-size="15" fill="#007263" text-anchor="middle" font-weight="620">0.751</text>
+<rect x="230" y="357.0" width="40" height="20.0" fill="#ae491f"/>
+<text x="250" y="348" font-size="15" fill="#ae491f" text-anchor="middle" font-weight="620">0.272</text>
+<text x="187" y="407" font-size="19" fill="#112f38" text-anchor="middle" font-weight="680">4</text>
+<rect x="319" y="357.2" width="40" height="19.8" fill="#486580"/>
+<text x="339" y="348" font-size="15" fill="#486580" text-anchor="middle" font-weight="620">0.269</text>
+<rect x="382" y="313.3" width="40" height="63.7" fill="#007263"/>
+<text x="402" y="304" font-size="15" fill="#007263" text-anchor="middle" font-weight="620">0.868</text>
+<rect x="445" y="360.2" width="40" height="16.8" fill="#ae491f"/>
+<text x="465" y="351" font-size="15" fill="#ae491f" text-anchor="middle" font-weight="620">0.229</text>
+<text x="402" y="407" font-size="19" fill="#112f38" text-anchor="middle" font-weight="680">16</text>
+<rect x="534" y="355.1" width="40" height="21.9" fill="#486580"/>
+<text x="554" y="346" font-size="15" fill="#486580" text-anchor="middle" font-weight="620">0.299</text>
+<rect x="597" y="263.6" width="40" height="113.4" fill="#007263"/>
+<text x="617" y="255" font-size="15" fill="#007263" text-anchor="middle" font-weight="620">1.546</text>
+<rect x="660" y="352.6" width="40" height="24.4" fill="#ae491f"/>
+<text x="680" y="344" font-size="15" fill="#ae491f" text-anchor="middle" font-weight="620">0.332</text>
+<text x="617" y="407" font-size="19" fill="#112f38" text-anchor="middle" font-weight="680">64</text>
+<rect x="749" y="350.3" width="40" height="26.7" fill="#486580"/>
+<text x="769" y="341" font-size="15" fill="#486580" text-anchor="middle" font-weight="620">0.364</text>
+<rect x="812" y="208.6" width="40" height="168.4" fill="#007263"/>
+<text x="832" y="200" font-size="15" fill="#007263" text-anchor="middle" font-weight="620">2.297</text>
+<rect x="875" y="346.3" width="40" height="30.7" fill="#ae491f"/>
+<text x="895" y="337" font-size="15" fill="#ae491f" text-anchor="middle" font-weight="620">0.418</text>
+<text x="832" y="407" font-size="19" fill="#112f38" text-anchor="middle" font-weight="680">128</text>
+<path d="M85 303.67H946" stroke="#112f38" stroke-dasharray="5 5"/>
+<text x="70" y="308.6666666666667" font-size="15" fill="#112f38" text-anchor="end" font-weight="680">1 ms</text>
+<text x="490" y="445" font-size="16" fill="#385867" text-anchor="middle" font-weight="500">Visible objects on the horizontal axis. Local P95 in milliseconds on the vertical axis.</text>
+</g>
+</svg>

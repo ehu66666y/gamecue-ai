@@ -1,4 +1,4 @@
-# GameCue AI 1.0 · 开发预览 16
+# GameCue AI 1.0 · 开发预览 17
 
 [English](README.md) · [动手测试物品与指令](LESSON.zh-CN.md) · [在空工程接入](START.zh-CN.md) · [换模型与快速验证](SWAP.zh-CN.md) · [Agent 技能](../skills/gamecue-field/SKILL.md) · [用同一组动作对照两个剧情模型](BEATS.zh-CN.md) · [放入模型并自动适配](../ADAPT.zh-CN.md)
 

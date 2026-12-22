@@ -55,6 +55,8 @@ jobs:
         run: python -I -B -S -X utf8 next/test_expiry.py --kit .artifacts/edge10/DevKit
       - name: Fit four predictors from partial sensor observations and replay the held-out sequences
         run: python -I -B -S -X utf8 next/test_latent.py --kit .artifacts/edge10
+      - name: Refit the review ranking and check its unseen retrieval budgets
+        run: python -I -B -S -X utf8 next/test_review.py --kit .artifacts/edge10
       - name: Check the English and Chinese charts against the same records
         run: python -I -B -S -X utf8 next/charts.py --check
       - name: Recount startup timings, catalog checks and observations from raw development records

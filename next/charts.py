@@ -10,7 +10,8 @@ TRIALS = ((9, "evidence", ""), (10, "transfer/3ab", "3"), (11, "transfer/3cd", "
           (13, "transfer/3gh", "3"),
           (14, "transfer/3ij", "3"),
           (15, "transfer/3kl", "3"),
-          (16, "transfer/3mn", "3"))
+          (16, "transfer/3mn", "3"),
+          (17, "transfer/3op", "3"))
 HOSTS = (("dotnet", ".NET 10"), ("godot", "Godot 4.8"), ("unity", "Unity Mono"))
 INK, DIM = "#112f38", "#385867"
 TEAL, AMBER, GREY = "#007263", "#b94d21", "#648295"
