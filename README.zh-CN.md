@@ -1,18 +1,30 @@
 # GameCue AI
 
-[English](README.md) · [v0.8.0](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.8.0) · [![构建与验证](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml) · [Apache-2.0](LICENSE) · [作者 LSM](https://github.com/ehu66666y)
-
-> **[1.0 开发者预览 17](next/README.zh-CN.md) · [Godot 与 Unity 安装包](next/engines/README.zh-CN.md)** · [试跑 24 段对话](next/Developer/ORDER.zh-CN.md) · [检查自己的关卡](next/Developer/ROLES.zh-CN.md) · [八个新场景的成绩与失误](next/TESTING.zh-CN.md)
->
-> [AI 接入 Skill](next/Developer/skills/gamecue-field/SKILL.md) · [换模型 Skill](next/Developer/skills/gamecue-models/SKILL.md) · [把外部预测接入局部感知](next/Developer/forecast/README.zh-CN.md) · [指代复核](next/advice/README.zh-CN.md)
->
-> 八个陌生场景中答对 **656/704（93.18%）**，识别 111/112 次撤销。首句 P95 为 0.474～0.848 毫秒。两次改口后仍建议旧动作或旧目标，请保留玩家确认。
->
-> [v0.9.5](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.9.5) 仍是 1.0 的提前测试版。[测试指南](preview/README.zh-CN.md) · [测试记录](preview/TESTING.zh-CN.md)。下文介绍稳定版 0.8.0。
-
-**[离线试玩](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.8.0/GameCueAI-Playground-0.8.0.zip)　[接入 Godot](docs/GODOT-QUICKSTART.md)　[接入 Unity](packages/com.lsm.gameai/README.md)　[接入 Skill](skills/gamecue-integrate/SKILL.md)　[模型复核 Skill](skills/gamecue-review/SKILL.md)　[具身智能](docs/EMBODIED.zh-CN.md)**
+[English](README.md) · [v0.9.7](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.9.7) · [![构建与验证](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml) · [Apache-2.0](LICENSE) · [作者 LSM](https://github.com/ehu66666y)
 
 GameCue AI 面向**游戏与具身智能仿真**。我们的目标是让端侧应用在使用大模型时，仍能快速、准确地回应。角色只看得见一部分环境，拿不准时可以请更强的模型复核。玩家一接管，它就该停手。角色能看到什么、获准做什么、最后做成了什么，都由宿主核验。
+
+## 从 0.9.7 开始
+
+[Windows 离线试玩](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.9.7/GameCue-Studio-0.9.7-win-x64.zip) · [Godot 插件](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.9.7/GameCue-Godot-0.9.7.zip) · [Godot 示例](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.9.7/GameCue-Godot-Example-0.9.7.zip) · [Unity 本地包](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.9.7/com.lsm.gameai-0.9.7.tgz) · [全部下载](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.9.7)
+
+**让同伴听懂一次改口。** Windows 玩家解压后双击 `GameCueStudio.exe`，按 **F2** 打开调音台。先说“把钢琴调高”，再说“把它调低”，最后说“换成鼓组”。核对待执行的对象和动作，按取消，观察音量是否保持不变。运行 `TheThirdChime.exe` 可以看到剧情、最近动作和本地模型如何共同决定角色是否抬手。两款小场景只演示接法。
+
+| 你想做什么 | 从哪里开始 |
+| --- | --- |
+| 接进自己的游戏 | [引擎安装](next/engines/README.zh-CN.md) · [开发指南](next/README.zh-CN.md) · [轻量开发包](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.9.7/GameCue-AI-0.9.7-devkit.zip) · [Windows 完整开发包](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.9.7/GameCue-AI-0.9.7-developer-win-x64.zip) |
+| 让 AI Agent 接入 | [游戏接入 Skill](next/Developer/skills/gamecue-field/SKILL.md) · [换模型 Skill](next/Developer/skills/gamecue-models/SKILL.md) · [大模型复核 Skill](skills/gamecue-review/SKILL.md) |
+| 做具身智能仿真 | [局部感知与权限](docs/EMBODIED.zh-CN.md) · [接入状态预测](next/Developer/forecast/README.zh-CN.md) · [保留动作习惯](next/Developer/habits/retention/README.zh-CN.md) |
+| 验证一次部署 | [自己的场景](next/Developer/field/README.zh-CN.md) · [测试记录](next/release/README.zh-CN.md) · [离线图表和数据](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.9.7/GameCue-AI-0.9.7-evidence.zip) · [校验表](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.9.7/SHA256SUMS.txt) |
+
+**正式版保留玩家确认。** 初次盲测答对 656/704 条。修复后对同一批题复测，答对 **676/704**，识别 **112/112** 次撤销，未发现错提议，仍漏掉 26 次动作。复测成绩不能用来估计陌生游戏的准确率。游戏始终核验现场、权限和执行结果。
+
+[可选研究附件](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.9.7/GameCue-AI-0.9.7-research.zip)提供整数投票与动作候选排序实验，不参与正式版动作执行。根目录传统 SDK 保留 0.8.0 兼容接口。新版使用 `next/` 下的源码。请用不同工程接入两套 SDK。
+
+<details>
+<summary>0.8 兼容资源、雨亭、渡口与历史测试</summary>
+
+[下载兼容资源](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.9.7/GameCue-AI-0.9.7-compatibility.zip) · [原始版本页](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.8.0)
 
 [![竹帘后响起一声铃，玩家看得见红伞，小梅还看不见。点击查看雨亭指南。](docs/brand/shelter-zh.png)](docs/LOOKOUT.zh-CN.md)
 
@@ -48,6 +60,8 @@ GameCue AI 面向**游戏与具身智能仿真**。我们的目标是让端侧�
 ## 下载与反馈
 
 在 Windows x64 体验随游戏启动的本地模型，解压 [Intent 语义版](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.8.0/GameCueAI-Windows-Intent-0.8.0.zip)、[Review 四线程版](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.8.0/GameCueAI-Windows-Review-0.8.0.zip) 或 [Review 八线程版](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.8.0/GameCueAI-Windows-Review-8T-0.8.0.zip)，运行 `GameCueAI.exe`。[全部下载](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.8.0) · [SHA-256](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.8.0/SHA256SUMS.txt)
+
+</details>
 
 [更新记录](CHANGELOG.md) · [报告问题](https://github.com/ehu66666y/gamecue-ai/issues/new/choose) · [讨论接入](https://github.com/ehu66666y/gamecue-ai/discussions) · [贡献指南](CONTRIBUTING.md)
 

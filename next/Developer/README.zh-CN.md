@@ -1,4 +1,9 @@
-# GameCue AI · 开发者预览 17
+# GameCue AI 0.9.7 · 开发工具包
+
+[正式版下载与校验值](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.9.7) · [复现实验和修订记录](https://github.com/ehu66666y/gamecue-ai/blob/v0.9.7/next/release/README.zh-CN.md)
+
+动作与目标必须一起预览。玩家确认后，宿主仍需核验物体、权限和场景版本。切勿将手势、检索或模型建议直接连接到执行器。
+
 
 [在你自己的场景中试验](ROLES.zh-CN.md) · [改口、指代与撤销](ORDER.zh-CN.md) · [English](README.md) · [自动适配](ADAPT.zh-CN.md) · [换模型 Skill](skills/gamecue-models/SKILL.md) · [按功能选示例](DevKit/README.zh-CN.md) · [给 AI 助手的 Skill](skills/gamecue-field/SKILL.md) · [用自己的关卡验收](field/README.zh-CN.md) · [只跑新模型](REFERENCE.zh-CN.md) · [检查物体叫法](CATALOG.zh-CN.md) · [改口与撤回验收](TURNS.zh-CN.md) · [新场景中的目标选择](BINDING.zh-CN.md) · [撤销与误触测试](SPEECH.zh-CN.md) · [分清命令与转述](SCOPE.zh-CN.md) · [让角色记住动作](habits/retention/README.zh-CN.md) · [Godot 抬手示例](habits/play/README.zh-CN.md) · [Unity 骨骼示例](habits/unity/README.zh-CN.md) · [接入预测表征](forecast/README.zh-CN.md) · [检查真实权重的复用](checks/GATE.zh-CN.md) · [把部件和物主分开](parts/README.zh-CN.md) · [让角色偶尔做出习惯动作](tendency/README.zh-CN.md) · [在选项中提示，但不替人选择](advice/README.zh-CN.md)
 

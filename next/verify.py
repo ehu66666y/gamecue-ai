@@ -278,6 +278,9 @@ def replay(args, protocol):
     hosts = ["dotnet"] + (["godot"] if args.engine else []) + (["unity"] if args.editor else [])
     check(digest(args.kit / "SHA256SUMS.txt") == "5562c9c2ca6628d755bc8b48d14d32131c84e46bd7961edd53924840a5d97036",
           "use the pinned Preview 17 kit")
+    # This process is dedicated to the archived experiment. Pin its field
+    # runner to the original manifest, including all executable helper hashes.
+    trials.field.KIT = "5562c9c2ca6628d755bc8b48d14d32131c84e46bd7961edd53924840a5d97036"
     with trials.verified(args.kit) as (_, follow, root):
         check(list(follow.MODES) == protocol["modes"], "different schedules")
         kit = follow.load_files(root)

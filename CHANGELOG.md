@@ -1,5 +1,19 @@
 # 更新记录
 
+## 0.9.7 · 2026-12-22
+
+[Release and downloads](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.9.7) · [English verification](next/release/README.md) · [中文验收记录](next/release/README.zh-CN.md)
+
+- Ship the [developer kit](next/README.md), Windows offline player, Godot add-on and example, Unity package, and downloadable test evidence. The 0.8 SDK remains available separately.
+- Revoke the previous suggestion when the speaker changes their mind. A new target requires a current match. Conflicting pronouns and near-tied horizontal positions keep the action unconfirmed.
+- Support scene vocabulary preparation, model reuse checks, partial observations, optional gesture memory, and offline ranking of suggestions for developer review.
+- The original reader matched 656 of 704 unseen inputs. After repair this release matched 676 of those same inputs, including 112 of 112 withdrawals. It missed 26 requests and produced no wrong suggestions in this replay. Keep player confirmation and host checks enabled.
+
+- 发布[开发工具包](next/README.zh-CN.md)、Windows 离线试玩、Godot 插件与独立示例、Unity 安装包和测试数据。0.8 兼容组件单独提供。
+- 改口后撤销旧提议，替换目标须重新核验。代词指向冲突或两个物体的横坐标过于接近时保留追问。
+- 支持提前登记场景词表、检查模型复用、局部感知、手势记忆，以及供开发者离线复核的提议排序。
+- 原始盲测答对 656/704。修订后复测同一批输入，答对 676/704，识别 112/112 次撤销。仍有 26 次请求漏判，未观察到错误提议。请保留玩家确认和宿主核验。
+
 ## 1.0 Developer Preview 17 · 2026-12-18 · Source preview
 
 The reader now distinguishes actions the player reserves for themselves, checks the final clause for a withdrawal or delay and prepares a scene glossary on request. Across 5,184 constructed endings it caught all 4,032 withdrawals and issued no preview for 1,152 delays. With 128 visible items, P95 measured 0.5457 ms on .NET, 3.6640 ms on Godot and 0.4740 ms on Unity Mono.

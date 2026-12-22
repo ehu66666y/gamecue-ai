@@ -39,16 +39,22 @@ jobs:
         run: python -I -B -S preview/build.py --out .artifacts/preview095
       - name: Replay the 420 three-turn corrections and cancellations on .NET
         run: python -I -B -S .artifacts/preview095/DevKit/turns/sequences.py --kit .artifacts/preview095/DevKit --out .artifacts/turns095.json
-      - name: Rebuild the 1.0 development kit from the pinned sources
+      - name: Build the 0.9.7 developer kit from its pinned sources
         run: python -I -B -S -X utf8 next/build.py --out .artifacts/edge10
       - name: Package both engines and run the UPM desk in a blank .NET project
         run: python -I -B -S -X utf8 next/test_engines.py --kit .artifacts/edge10 --out .artifacts/edge10-engines
-      - name: Verify archived trials and compare the current SDK with its first .NET predictions
+      - name: Replay 1,740 known release cases across 16 permission and lifecycle schedules
+        env:
+          DOTNET_TieredCompilation: '0'
+        run: python -I -B -S -X utf8 next/test_release.py --kit .artifacts/edge10/DevKit
+      - name: Reconstruct the original reader used in the sealed blind study
+        run: python -I -B -S -X utf8 next/build.py --study17 --out .artifacts/study17
+      - name: Verify archived trials against the reader that made the first predictions
         # Keep the archived replay on one compilation tier. A timed-out
         # decision still fails the comparison. Shipping defaults are unchanged.
         env:
           DOTNET_TieredCompilation: '0'
-        run: python -I -B -S -X utf8 next/verify.py --kit .artifacts/edge10/DevKit
+        run: python -I -B -S -X utf8 next/verify.py --kit .artifacts/study17/DevKit
       - name: Exercise the installed SDK lesson and reference, lifecycle and glossary probes
         run: python -I -B -S -X utf8 .artifacts/edge10/DevKit/run.py --check
       - name: Force matcher timeouts and verify withdrawal and recovery on a temporary SDK copy
@@ -192,7 +198,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: matrix.os == 'ubuntu-latest' && github.event_name != 'pull_request'
         with:
-          name: GameCueAI-1.0-Development
+          name: GameCueAI-0.9.7-Development
           path: .artifacts/edge10/
           include-hidden-files: true
           if-no-files-found: error
@@ -200,7 +206,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: matrix.os == 'ubuntu-latest' && github.event_name != 'pull_request'
         with:
-          name: GameCueAI-1.0-Engines
+          name: GameCueAI-0.9.7-Engines
           path: .artifacts/edge10-engines/
           if-no-files-found: error
           retention-days: 7

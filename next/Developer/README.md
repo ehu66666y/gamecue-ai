@@ -1,4 +1,9 @@
-# GameCue AI · Developer Preview 17
+# GameCue AI 0.9.7 · Developer kit
+
+[Downloads and checksums](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.9.7) · [Replays and changes](https://github.com/ehu66666y/gamecue-ai/blob/v0.9.7/next/release/README.md)
+
+Show both the action and the target. After confirmation, the host still checks the object, permission and scene revision. Never wire a gesture, retrieval result or model suggestion directly to an actuator.
+
 
 [Check your own scene](ROLES.md) · [Corrections and cancellations](ORDER.md) · [简体中文](README.zh-CN.md) · [Prepare a model](ADAPT.md) · [Model skill](skills/gamecue-models/SKILL.md) · [Browse by feature](DevKit/README.md) · [Integration skill](skills/gamecue-field/SKILL.md) · [Evaluate your own scenes](field/README.md) · [Test only the new model](REFERENCE.md) · [Check new vocabulary](CATALOG.md) · [Check edits and withdrawals](TURNS.md) · [Select targets in your own scene](BINDING.md) · [Test cancelled and unintended actions](SPEECH.md) · [Separate commands from comments](SCOPE.md) · [Save gesture history](habits/retention/README.md) · [Godot gestures](habits/play/README.md) · [Unity rig](habits/unity/README.md) · [Connect predicted features](forecast/README.md) · [Check five real encoder files](checks/GATE.md) · [Distinguish objects, parts and owners](parts/README.md) · [Choose when an actor might gesture](tendency/README.md) · [Highlight an option without choosing it](advice/README.md)
 

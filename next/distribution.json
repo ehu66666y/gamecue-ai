@@ -1,70 +1,37 @@
 {
-  "different": {
-    "DevKit/LESSON.md": {
-      "measured": "72180d4c6bef06aad36038b6c590f228c4828b0735c5158d3fde32055bad66d1",
-      "published": "a805d3d8f06361c61c2f2848cb922462d10cf3147870b6ff470694834ee6e227"
+  "baseline": "5562c9c2ca6628d755bc8b48d14d32131c84e46bd7961edd53924840a5d97036",
+  "changes": {
+    "DevKit/CSharp/Runtime/Decision.cs": {
+      "after": "d65a051f4a5b2c2dd71ed7691eca5e8cd2727ba4c35c61b807e30b1a996b36d9",
+      "before": "4172d47e6807b728940e0da80d11fe6dde86badfcdfcacdbd9f84491b30d63ad"
     },
-    "DevKit/LESSON.zh-CN.md": {
-      "measured": "99612c6d64bed824012864a7b4764c9fc5ff4f21aed728668536d7870361b1fb",
-      "published": "a475f20575da9ecd19d7bac7c504601f5db39fa30e73865b13ccafd869c457c3"
+    "DevKit/Godot/addons/gamecue_reader/speech_reader.gd": {
+      "after": "0a70f6783fa1e4b746644287dc4a3f4d93d4659c3dbc7f25c0c82e2966d81a3c",
+      "before": "f6020029fa91a276b5fd119db7c813d7faa10f067163d92af45b270b589efa4d"
     },
-    "DevKit/perturb/README.md": {
-      "measured": "821cbaad3f39e7e93e05f1c7f3b145a84780a391b02aec4a7b9ea2de183d1395",
-      "published": "15214a5a4b68d1ba912dc1fd0af6d03dd16215d968650f8b0ed45ba1347e2238"
+    "DevKit/README.md": {
+      "after": "292b6f15238f25b723152f342e8824bfa41ba8ba0824557d547f443878d7f4d9",
+      "before": "cd5eb77600c6c42c75d0f8fbbdc21d93f293a98d4322af47d693f48a6ae1cfcc"
     },
-    "DevKit/perturb/README.zh-CN.md": {
-      "measured": "ee28b4656f45c27055496cb64c2f84194fda2e9130844314002bb020c7e84a7a",
-      "published": "b52620156e0b127e51ac006be772103722894afe22bd8ff2c23220b8d990317c"
-    },
-    "DevKit/stage/README.md": {
-      "measured": "ef82a7c7ffe8a9dcce7ec1ec5d4b13c97372be25f967ab9f0fee104a06ff9a63",
-      "published": "7ac7b73d428c0325c27aa833266804abaf5c65519bee7d8a0efcbe99a0d74c03"
-    },
-    "DevKit/stage/README.zh-CN.md": {
-      "measured": "fb08dd3ff0d46a1153be8185e0cf2f450033063fb8a2a08e405dd2b9d5d76955",
-      "published": "b2a2e0ad8716318285e5cf745957f18c492bb643f8cf84292fc32c25cb2ff3d8"
+    "DevKit/README.zh-CN.md": {
+      "after": "71b21ac1ad51f7a8cc9112f3131c7b869f5ed8f0f45aea1d05781e275501ad38",
+      "before": "0d5859d4c0f0949c150b8713afdc077cd9caaed1c2227ce7e167b3a4f0bcb802"
     },
     "README.md": {
-      "measured": "6a7e11364ed857eb764e04911ad8e3f74ecba682580c70047d32dfcaf554df00",
-      "published": "ca280b8d002b85927a7d37346d2dae55bf994b11b97b7b72bcf042d8d2dd147d"
+      "after": "74d5658ba9cec77a8e43e3cdb4b54930dddfddab68e60c2aa96d6211babb7828",
+      "before": "ca280b8d002b85927a7d37346d2dae55bf994b11b97b7b72bcf042d8d2dd147d"
     },
     "README.zh-CN.md": {
-      "measured": "a71cf3721be785d7db32b6f690471f2df4a00378ae629c10528682a548deaf4a",
-      "published": "35fd8fb4942d68651ffca9982ac183bc622c0d2a9d7cf2c35e0edb9b7f982d18"
-    },
-    "autostory/README.md": {
-      "measured": "e5191f81a950ad1171523512fc998a7cc385b722ad6dc205e1f7a313f2b00e2d",
-      "published": "c726085685ffada4853b59d20bd9a8d7a53ae059bff401ca67eb8210d148feb3"
-    },
-    "autostory/README.zh-CN.md": {
-      "measured": "416a01227c54350db9ecdd75f2a651aae7ed915b452dc19673d99f183c1eba17",
-      "published": "075407c4dc7291abd70368bc42e4aecad20c268f48eda6b73ee6c6dc449cc1bf"
-    },
-    "direction/README.md": {
-      "measured": "e9dcd1827a7dd977ec386cf89f913bd495d13c5286643b04aab69153c1a48e94",
-      "published": "1a4196c2f1b98692e07ac248a4f29bf8d6f7a70ab7b59f8c315c199fba7c9125"
-    },
-    "direction/README.zh-CN.md": {
-      "measured": "6422cdac1139fe5b7fafe118f6476ed0f064877af1d3acff9b5dd268351eb74c",
-      "published": "f86781d9fac8a47be2abaecf67bdae748d4e6eded487fda526feacc1c0949392"
+      "after": "48605fc238b089290068a7d24cd2d2c1fb81a1f2cf2abfd904731848bef7263a",
+      "before": "35fd8fb4942d68651ffca9982ac183bc622c0d2a9d7cf2c35e0edb9b7f982d18"
     },
     "field.py": {
-      "measured": "5d3bdb1f362ab48494138030aa09fc4270e630f0b0c4a6da040cf45c5a73af4b",
-      "published": "d843ffecc86c06d703255f5075f8018306fdaed19aef218d09b132fb94315a48"
-    },
-    "habits/retention/README.md": {
-      "measured": "cbfc33b5dfbdc68001215057c1f644f786b68d9dd4d106cd481a62a6aaa3d644",
-      "published": "e5c9a3c9bd84fa4ccb72d4ef3fc2d5213dcf517b5b83a75d294596aab3b1afd4"
-    },
-    "habits/retention/README.zh-CN.md": {
-      "measured": "f1e6756e23b2b15d104aca3105fe94972ad5306ed84bc421da7b0549cf4c78a2",
-      "published": "c2d1b4e8e39dab93987ce9c473adfc0164cafa5777768007ab72695b636d6eda"
+      "after": "6816bc413ed103166125b17dd433eff038831ce8ca068de890e4aec436da1b6c",
+      "before": "d843ffecc86c06d703255f5075f8018306fdaed19aef218d09b132fb94315a48"
     }
   },
-  "format": "gamecue-doc-update-v1",
-  "measuredDeveloper": "0fa244e50d0247d7b531a16b95647edd94fb7f96f1bf361a59f285fd103e389e",
-  "measuredKit": "638e2314f4940e14cc5f3c9987e2bd654a97b9d9c6af8e0ab4a2b86efc83cc5b",
-  "publicDeveloper": "08aa691398168d5d43c13b58191f7666857dc367359986e5b91dcfd6dc14647a",
-  "publicKit": "5562c9c2ca6628d755bc8b48d14d32131c84e46bd7961edd53924840a5d97036",
-  "unchangedRuntime": 140
+  "format": "gamecue-release-v1",
+  "publicDeveloper": "a1985404ecbf96612ce8a6346bbd68a463a6a7dfc81680131bba627739b46566",
+  "publicKit": "513245aa3e025ac23bd39f17fd0f3bd2de02a0bc4d145bb20317637f045b1a75",
+  "version": "0.9.7"
 }

@@ -1,4 +1,4 @@
-# GameCue AI · 1.0 development kit
+# GameCue AI 0.9.7 · Developer kit
 
 [简体中文](README.zh-CN.md) · [Integration skill](Developer/skills/gamecue-field/SKILL.md) · [Model skill](Developer/skills/gamecue-models/SKILL.md) · [Test record](TESTING.md) · [Stable SDK](../README.md)
 
@@ -6,9 +6,9 @@
 
 The actor sees two bells. The new preview should name the reef bell, even when the harbor bell is closer. If the actor sees three bells with the same alias, ask which one. A later “No, cancel the whole order” retires the pending preview. Only the host may commit a change.
 
-This is **Developer Preview 17**, built alongside [v0.9.5](../preview/README.md). Use a separate project to avoid duplicate assemblies and add-ons.
+[GameCue AI 0.9.7](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.9.7) · [Engine packages](engines/README.md) · [Results and limits](release/README.md). Use a blank project or a copy to prevent duplicate assemblies and add-ons.
 
-> Across eight unseen scenes the reader matched **656/704 (93.18%)** and caught 111/112 withdrawals. Opening P95 ranged from 0.474 to 0.848 ms. Two edits kept the old verb or target. Keep player confirmation enabled.
+> The original blind reader matched 656/704. After repair, 0.9.7 matched 676/704 on those same inputs and recognized all 112 withdrawals. [Results and data](release/README.md)
 
 [Check requests and withdrawn actions](intent/README.md) · [See what five encoder files reused](Developer/checks/GATE.md) · [Remember gestures in Lantern Lane](Developer/DevKit/acting/README.md)
 

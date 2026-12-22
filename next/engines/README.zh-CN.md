@@ -1,10 +1,10 @@
-# 把 GameCue AI 放进自己的项目
+# 把 GameCue AI 0.9.7 放进自己的项目
 
-[English](README.md) · [换模型](https://github.com/ehu66666y/gamecue-ai/blob/main/next/Developer/ADAPT.zh-CN.md) · [用自己的关卡测试](https://github.com/ehu66666y/gamecue-ai/blob/main/next/Developer/ROLES.zh-CN.md)
+[English](README.md) · [换模型](https://github.com/ehu66666y/gamecue-ai/blob/v0.9.7/next/Developer/ADAPT.zh-CN.md) · [用自己的关卡测试](https://github.com/ehu66666y/gamecue-ai/blob/v0.9.7/next/Developer/ROLES.zh-CN.md)
 
-在 [GitHub Actions](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml?query=branch%3Amain) 打开本次版本通过的构建。登录后可在 Artifacts 下载 **GameCueAI-1.0-Engines**，先解开外层压缩包。内含两个 Godot ZIP、一个 Unity TGZ 和 SHA256SUMS.txt。构建产物保存 7 天。也可按文末命令从源码重建。
+[Godot 插件](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.9.7/GameCue-Godot-0.9.7.zip) · [Godot 独立示例](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.9.7/GameCue-Godot-Example-0.9.7.zip) · [Unity 本地包](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.9.7/com.lsm.gameai-0.9.7.tgz) · [SHA-256 校验表](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.9.7/SHA256SUMS.txt)
 
-先在空工程或副本里试。两个引擎使用同一份本地口令分类器。只需安装对应引擎的一个包。已有 0.8 插件、旧的 LSM.GameAI 程序集或手动复制的脚本时，请先在副本上核对迁移范围。同名程序集或旧脚本不能并存。预览包不包含 0.8 的全部组件。
+先在空工程或副本里试。两个引擎使用同一份本地口令分类器。只需安装对应引擎的一个包。已有 0.8 插件、旧的 LSM.GameAI 程序集或手动复制的脚本时，请先在副本上核对迁移范围。同名程序集或旧脚本不能并存。0.8 的工具和旧示例另放在[兼容资源包](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.9.7/GameCue-AI-0.9.7-compatibility.zip)。
 
 ## Godot 4.8
 
@@ -28,7 +28,7 @@
 
 两个引擎包都已包含 `TideProbe` 和 `ObservationForecast`。在源码的 `next/Developer` 目录运行 `python -I -B -S latent/run.py --verify --model paired --export tide.bin`，将得到的文件作为字节数组交给角色。Godot 从 `res://addons/gamecue_reader/tide_probe.gd` 加载脚本，Unity 使用 `LSM.GameAI.Cooperation.TideProbe`。若在 Unity 中通过 `TextAsset` 读取，把文件改名为 `tide.bytes` 后再导入，使用 `TextAsset.bytes`。
 
-[航标灯示例](https://github.com/ehu66666y/gamecue-ai/blob/main/next/Developer/latent/README.zh-CN.md)里，角色只能看到部分灯光。先传入这次能看到的方向和读数，下一次实际采样后再检查变化。游戏可以让角色回头看一眼。灯光被遮挡时，角色不会凭空得知背后发生了什么。这个小模型只适用于示例中定义的传感器，其他场景须先验证自己的观测规律。
+[航标灯示例](https://github.com/ehu66666y/gamecue-ai/blob/v0.9.7/next/Developer/latent/README.zh-CN.md)里，角色只能看到部分灯光。先传入这次能看到的方向和读数，下一次实际采样后再检查变化。游戏可以让角色回头看一眼。灯光被遮挡时，角色不会凭空得知背后发生了什么。这个小模型只适用于示例中定义的传感器，其他场景须先验证自己的观测规律。
 
 ## 从仓库打包
 

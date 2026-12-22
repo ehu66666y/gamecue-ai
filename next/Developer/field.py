@@ -12,7 +12,7 @@ from tempfile import TemporaryDirectory
 import unicodedata
 
 HERE = Path(__file__).resolve().parent
-KIT = "5562c9c2ca6628d755bc8b48d14d32131c84e46bd7961edd53924840a5d97036"
+KIT = "513245aa3e025ac23bd39f17fd0f3bd2de02a0bc4d145bb20317637f045b1a75"
 HOSTS = ("dotnet", "godot", "unity")
 SEMANTIC = ("route", "verb", "target", "reason", "hasToken", "canConfirm")
 ROUTES = ("preview", "clarify", "cancel", "none")
@@ -58,7 +58,7 @@ def identity():
 def checked_kit(source):
     """Execute only the pinned teaching kit. Extra project files never enter the compiler."""
     manifest = (source/"SHA256SUMS.txt").read_bytes()
-    require(pin(manifest) == KIT, "This command requires the original preview DevKit. Edit a scene copy only.")
+    require(pin(manifest) == KIT, "This command requires the original 0.9.7 DevKit. Edit a scene copy only.")
     with TemporaryDirectory(prefix="gamecue-field-") as td:
         root = Path(td)
         for entry in manifest.decode().splitlines():

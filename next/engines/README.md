@@ -1,10 +1,10 @@
-# Add GameCue AI to your project
+# Add GameCue AI 0.9.7 to your project
 
-[简体中文](README.zh-CN.md) · [Swap a model](https://github.com/ehu66666y/gamecue-ai/blob/main/next/Developer/ADAPT.md) · [Check a custom scene](https://github.com/ehu66666y/gamecue-ai/blob/main/next/Developer/ROLES.md)
+[简体中文](README.zh-CN.md) · [Swap a model](https://github.com/ehu66666y/gamecue-ai/blob/v0.9.7/next/Developer/ADAPT.md) · [Check a custom scene](https://github.com/ehu66666y/gamecue-ai/blob/v0.9.7/next/Developer/ROLES.md)
 
-Open the successful build for this edition in [GitHub Actions](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml?query=branch%3Amain). Sign in and download **GameCueAI-1.0-Engines** under Artifacts. Unzip the outer file to find two Godot ZIP files, one Unity TGZ and SHA256SUMS.txt. Artifacts have a seven-day retention period. You can also build them from source below.
+[Godot add-on](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.9.7/GameCue-Godot-0.9.7.zip) · [Godot sample project](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.9.7/GameCue-Godot-Example-0.9.7.zip) · [Unity package](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.9.7/com.lsm.gameai-0.9.7.tgz) · [SHA-256 checksums](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.9.7/SHA256SUMS.txt)
 
-Start with a blank project or a copy. Both engines use the same local command classifier. Choose one package for your engine. Check for an older 0.8 installation, a second LSM.GameAI assembly or manually copied scripts before upgrading. Avoid duplicate runtime files. This preview covers only part of the 0.8 component set.
+Start with a blank project or a copy. Both engines use the same local command classifier. Choose one package for your engine. Check for an older 0.8 installation, a second LSM.GameAI assembly or manually copied scripts before upgrading. Avoid duplicate runtime files. The 0.8 tools and older samples have a separate [compatibility archive](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.9.7/GameCue-AI-0.9.7-compatibility.zip).
 
 ## Godot 4.8
 
@@ -28,7 +28,7 @@ This is a deliberately small teaching example. Your game still checks permission
 
 Both engine packages include `TideProbe` and `ObservationForecast`. In the repository's `next/Developer` folder, run `python -I -B -S latent/run.py --verify --model paired --export tide.bin`. Pass the resulting bytes to each observer. Load `res://addons/gamecue_reader/tide_probe.gd` in Godot or use `LSM.GameAI.Cooperation.TideProbe` in Unity. To use a Unity `TextAsset`, rename the file to `tide.bytes` before importing it and read `TextAsset.bytes`.
 
-In the [beacon example](https://github.com/ehu66666y/gamecue-ai/blob/main/next/Developer/latent/README.md), the observer sees only some of the lights. Supply the visible directions and readings, then check the change when a new sample actually arrives. The game can have the companion look again. Occlusion keeps hidden events out of the observation. The tiny fit assumes the example's sensor layout. Test the relationships between your own sensors before using this in another setting.
+In the [beacon example](https://github.com/ehu66666y/gamecue-ai/blob/v0.9.7/next/Developer/latent/README.md), the observer sees only some of the lights. Supply the visible directions and readings, then check the change when a new sample actually arrives. The game can have the companion look again. Occlusion keeps hidden events out of the observation. The tiny fit assumes the example's sensor layout. Test the relationships between your own sensors before using this in another setting.
 
 ## Build from source
 

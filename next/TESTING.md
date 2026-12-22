@@ -1,5 +1,7 @@
 # Testing Preview 17 in eight unfamiliar scenes
 
+> This is the original blind run. Rebuild it with `--study17`. See the [0.9.7 regression report](release/README.md) for the repaired reader.
+
 [简体中文](TESTING.zh-CN.md) · [Integration](README.md) · [First outputs and data](transfer/3op) · [Development checks](proof17) · [Preview 16](history/preview16.md)
 
 **656/704 correct (93.18%) with 111/112 withdrawals recognized. Two corrections retained the old action or item. This preview did not qualify for release.** Two independent AI sessions wrote these English and Chinese lines. Each developed four scenes with six objects and four actions apiece. This tests transfer to unfamiliar vocabulary and dialogue. It cannot establish accuracy for all players or games.
@@ -182,7 +184,7 @@ Run at the repository root with Python 3.11 or newer. The first three commands v
 python -X utf8 -I -B -S next/verify.py
 python -X utf8 -I -B -S next/charts.py --check
 python -X utf8 -I -B -S next/check_measurements.py
-python -X utf8 -I -B -S next/build.py --out .artifacts/verify17
+python -X utf8 -I -B -S next/build.py --study17 --out .artifacts/verify17
 python -X utf8 -I -B -S next/verify.py --kit .artifacts/verify17/DevKit
 python -X utf8 -I -B -S next/test_review.py --kit .artifacts/verify17
 ```

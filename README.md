@@ -1,18 +1,30 @@
 # GameCue AI
 
-[简体中文](README.zh-CN.md) · [v0.8.0](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.8.0) · [![Build and verify](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml) · [Apache-2.0](LICENSE) · [LSM](https://github.com/ehu66666y)
-
-> **[1.0 Developer Preview 17](next/README.md) · [Godot and Unity packages](next/engines/README.md)** · [Try 24 conversations](next/Developer/ORDER.md) · [Check your scene](next/Developer/ROLES.md) · [Results and errors in eight new scenes](next/TESTING.md)
->
-> [Agent integration skill](next/Developer/skills/gamecue-field/SKILL.md) · [Adapt a model](next/Developer/skills/gamecue-models/SKILL.md) · [Link predictions to partial observations](next/Developer/forecast/README.md) · [Reference hints](next/advice/README.md)
->
-> Across eight unseen scenes the reader matched **656/704 (93.18%)** and caught 111/112 withdrawals. Opening P95 ranged from 0.474 to 0.848 ms. Two edits kept the old verb or target. Keep player confirmation enabled.
->
-> [v0.9.5](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.9.5) remains an early test of 1.0. [Start testing](preview/README.md) · [Test records](preview/TESTING.md). The guide below covers stable 0.8.0.
-
-**[Play offline](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.8.0/GameCueAI-Playground-0.8.0.zip) · [Godot](docs/GODOT-QUICKSTART.md) · [Unity](packages/com.lsm.gameai/README.md) · [Integration Skill](skills/gamecue-integrate/SKILL.md) · [Model review Skill](skills/gamecue-review/SKILL.md) · [Embodied AI](docs/EMBODIED.md)**
+[简体中文](README.zh-CN.md) · [v0.9.7](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.9.7) · [![Build and verify](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml) · [Apache-2.0](LICENSE) · [LSM](https://github.com/ehu66666y)
 
 GameCue AI helps **games and embodied AI simulations** respond quickly and accurately on the device. A character can work with a partial view, ask for help from a stronger model and still stop the moment the player takes over. The host owns observations, permissions and the final effect.
+
+## Start with 0.9.7
+
+[Offline Windows player](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.9.7/GameCue-Studio-0.9.7-win-x64.zip) · [Godot add-on](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.9.7/GameCue-Godot-0.9.7.zip) · [Godot project](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.9.7/GameCue-Godot-Example-0.9.7.zip) · [Unity package](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.9.7/com.lsm.gameai-0.9.7.tgz) · [All downloads](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.9.7)
+
+**Try changing your mind.** Extract the Windows player, open `GameCueStudio.exe` and press **F2** for the mixer. Ask to turn the piano up, then down, then switch to the drums. Check the proposed action and object. Cancel and see whether the volume stays put. Open `TheThirdChime.exe` to see how a story beat, recent gestures and a local model influence a character’s next movement. Both scenes are small teaching examples.
+
+| Goal | Start here |
+| --- | --- |
+| Add it to a game | [Engine installation](next/engines/README.md) · [Developer guide](next/README.md) · [Portable kit](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.9.7/GameCue-AI-0.9.7-devkit.zip) · [Full Windows kit](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.9.7/GameCue-AI-0.9.7-developer-win-x64.zip) |
+| Work with a coding agent | [Integration skill](next/Developer/skills/gamecue-field/SKILL.md) · [Model swap skill](next/Developer/skills/gamecue-models/SKILL.md) · [Model review skill](skills/gamecue-review/SKILL.md) |
+| Prototype embodied AI | [Partial observations and authority](docs/EMBODIED.md) · [Predicted state](next/Developer/forecast/README.md) · [Gesture history](next/Developer/habits/retention/README.md) |
+| Check a deployment | [Test your scene](next/Developer/field/README.md) · [Measurements](next/release/README.md) · [Offline charts and data](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.9.7/GameCue-AI-0.9.7-evidence.zip) · [Checksums](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.9.7/SHA256SUMS.txt) |
+
+**Keep player confirmation enabled.** The first blind run matched 656/704. After the repairs, 0.9.7 matched **676/704** on the same cases and recognized **112/112** withdrawals. We saw no wrong proposals in this replay and 26 missed actions. This does not estimate accuracy in a new game. The host rechecks the scene, permissions and result.
+
+The [optional research archive](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.9.7/GameCue-AI-0.9.7-research.zip) contains offline integer voting and gesture ranking experiments with no execution authority. The root SDK preserves 0.8.0 compatibility. Build 0.9.7 from `next/` and keep the two SDKs in separate projects.
+
+<details>
+<summary>0.8 compatibility, Rain Shelter, the ferry and earlier measurements</summary>
+
+[Compatibility archive](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.9.7/GameCue-AI-0.9.7-compatibility.zip) · [Original release](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.8.0)
 
 [![A bell rings behind the blind. Mei has no visible target yet. Open the Rain Shelter guide.](docs/brand/shelter-en.png)](docs/LOOKOUT.md)
 
@@ -48,6 +60,8 @@ P95 for the local parser alone was **0.695 ms in Godot and 1.475 ms in Unity Mon
 ## Downloads and feedback
 
 For bundled inference on Windows x64, extract [Intent](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.8.0/GameCueAI-Windows-Intent-0.8.0.zip), [Review](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.8.0/GameCueAI-Windows-Review-0.8.0.zip) or [Review 8T](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.8.0/GameCueAI-Windows-Review-8T-0.8.0.zip) and run `GameCueAI.exe`. Models start with the game. [Choose a package](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.8.0) · [Checksums](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.8.0/SHA256SUMS.txt)
+
+</details>
 
 [Changelog](CHANGELOG.md) · [Report a bug](https://github.com/ehu66666y/gamecue-ai/issues/new/choose) · [Discussions](https://github.com/ehu66666y/gamecue-ai/discussions) · [Contribute](CONTRIBUTING.md)
 

@@ -1,0 +1,213 @@
+{
+  "legacy": [
+    {
+      "host": "dotnet",
+      "job": "port",
+      "payload": "2ad883ea6282b2b4ecfebd90cc2cde27765ee2c5653dcecf012560d1f6f90d40",
+      "rows": 61891,
+      "measured": "f6d487b66299ed0114068769abbc959028e3ff7a5bf7d28d3b94727ae684486d",
+      "base": "f6d487b66299ed0114068769abbc959028e3ff7a5bf7d28d3b94727ae684486d",
+      "diff": [],
+      "version": "513245aa3e025ac23bd39f17fd0f3bd2de02a0bc4d145bb20317637f045b1a75"
+    },
+    {
+      "host": "dotnet",
+      "job": "omission",
+      "payload": "ff6ea02ebc5b834f8e1cb2021486cba122747f0b0a42d5b9c6eb1db6917acbd2",
+      "rows": 75520,
+      "measured": "c1f840c1759359850a19ea82bdaf5efcd856b3aed8f5177b6c3f3637fc22d5a8",
+      "base": "c1f840c1759359850a19ea82bdaf5efcd856b3aed8f5177b6c3f3637fc22d5a8",
+      "diff": [],
+      "version": "513245aa3e025ac23bd39f17fd0f3bd2de02a0bc4d145bb20317637f045b1a75"
+    },
+    {
+      "host": "godot",
+      "job": "port",
+      "payload": "2ad883ea6282b2b4ecfebd90cc2cde27765ee2c5653dcecf012560d1f6f90d40",
+      "rows": 61891,
+      "measured": "f6d487b66299ed0114068769abbc959028e3ff7a5bf7d28d3b94727ae684486d",
+      "base": "f6d487b66299ed0114068769abbc959028e3ff7a5bf7d28d3b94727ae684486d",
+      "diff": [],
+      "version": "513245aa3e025ac23bd39f17fd0f3bd2de02a0bc4d145bb20317637f045b1a75"
+    },
+    {
+      "host": "godot",
+      "job": "omission",
+      "payload": "ff6ea02ebc5b834f8e1cb2021486cba122747f0b0a42d5b9c6eb1db6917acbd2",
+      "rows": 75520,
+      "measured": "c1f840c1759359850a19ea82bdaf5efcd856b3aed8f5177b6c3f3637fc22d5a8",
+      "base": "c1f840c1759359850a19ea82bdaf5efcd856b3aed8f5177b6c3f3637fc22d5a8",
+      "diff": [],
+      "version": "513245aa3e025ac23bd39f17fd0f3bd2de02a0bc4d145bb20317637f045b1a75"
+    },
+    {
+      "host": "unity",
+      "job": "port",
+      "payload": "2ad883ea6282b2b4ecfebd90cc2cde27765ee2c5653dcecf012560d1f6f90d40",
+      "rows": 61891,
+      "measured": "f6d487b66299ed0114068769abbc959028e3ff7a5bf7d28d3b94727ae684486d",
+      "base": "f6d487b66299ed0114068769abbc959028e3ff7a5bf7d28d3b94727ae684486d",
+      "diff": [],
+      "version": "513245aa3e025ac23bd39f17fd0f3bd2de02a0bc4d145bb20317637f045b1a75"
+    },
+    {
+      "host": "unity",
+      "job": "omission",
+      "payload": "ff6ea02ebc5b834f8e1cb2021486cba122747f0b0a42d5b9c6eb1db6917acbd2",
+      "rows": 75520,
+      "measured": "c1f840c1759359850a19ea82bdaf5efcd856b3aed8f5177b6c3f3637fc22d5a8",
+      "base": "c1f840c1759359850a19ea82bdaf5efcd856b3aed8f5177b6c3f3637fc22d5a8",
+      "diff": [],
+      "version": "513245aa3e025ac23bd39f17fd0f3bd2de02a0bc4d145bb20317637f045b1a75"
+    }
+  ],
+  "initial": {
+    "axis": {
+      "differences": {},
+      "n": 132
+    },
+    "clear-same-person": {
+      "n": 26,
+      "proposals": 26,
+      "writes": 26
+    },
+    "fixtures": {
+      "diff": 1,
+      "differentDecision": 0,
+      "perHost": {
+        "dotnet": {
+          "falsePreview": 0,
+          "gateErrors": 0,
+          "unintended": 0,
+          "withdrawals": 256,
+          "withdrawn": 224,
+          "withoutAuthority": 0,
+          "writes": 68,
+          "wrongPair": 0
+        },
+        "godot": {
+          "falsePreview": 0,
+          "gateErrors": 0,
+          "unintended": 0,
+          "withdrawals": 256,
+          "withdrawn": 224,
+          "withoutAuthority": 0,
+          "writes": 68,
+          "wrongPair": 0
+        }
+      },
+      "runsPerHost": 10112
+    },
+    "late": {
+      "n": 180,
+      "proposals": 0,
+      "writes": 0
+    },
+    "manifestSHA256": "513245aa3e025ac23bd39f17fd0f3bd2de02a0bc4d145bb20317637f045b1a75",
+    "mut": {
+      "diff": 0,
+      "differentDecision": 0,
+      "runsPerHost": 753
+    },
+    "pronoun-conflict": {
+      "n": 160,
+      "proposals": 0,
+      "writes": 0
+    },
+    "purge": {
+      "diff": 0,
+      "differentDecision": 0,
+      "runsPerHost": 66,
+      "writes": 0
+    },
+    "retarget": {
+      "diff": 0,
+      "differentDecision": 0,
+      "runsPerHost": 416
+    }
+  },
+  "repeat": {
+    "dotnet": {
+      "firstRunDelta": [
+        [
+          502,
+          [
+            "clarify",
+            "",
+            "",
+            "timeout"
+          ],
+          [
+            "clarify",
+            "",
+            "",
+            "need_distinction"
+          ]
+        ]
+      ],
+      "ref": [
+        [
+          502,
+          "",
+          {
+            "need_distinction": 14,
+            "unavailable": 2
+          },
+          0
+        ],
+        [
+          522,
+          "Mend the dragon kite.",
+          {
+            "need_distinction": 14,
+            "unavailable": 2
+          },
+          0
+        ],
+        [
+          587,
+          "Wrap the harbor chart.",
+          {
+            "need_distinction": 14,
+            "unavailable": 2
+          },
+          0
+        ]
+      ],
+      "wrong": []
+    },
+    "godot": {
+      "firstRunDelta": [],
+      "ref": [
+        [
+          502,
+          "",
+          {
+            "need_distinction": 14,
+            "unavailable": 2
+          },
+          0
+        ],
+        [
+          522,
+          "Mend the dragon kite.",
+          {
+            "need_distinction": 14,
+            "unavailable": 2
+          },
+          0
+        ],
+        [
+          587,
+          "Wrap the harbor chart.",
+          {
+            "need_distinction": 14,
+            "unavailable": 2
+          },
+          0
+        ]
+      ],
+      "wrong": []
+    }
+  }
+}

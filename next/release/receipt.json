@@ -1,0 +1,120 @@
+{
+  "fixtures": "c0bded1da9b2575327d13ed6e9e22f424b5f71360e94ff763a65ee6b62350a30",
+  "kit": "513245aa3e025ac23bd39f17fd0f3bd2de02a0bc4d145bb20317637f045b1a75",
+  "observed": {
+    "dotnet": {
+      "corrected": 676,
+      "pFirstUs": {
+        "p50": 119.7,
+        "p95": 369.2,
+        "p99": 772.6
+      },
+      "pUs": {
+        "p50": 123.6,
+        "p95": 329.1,
+        "p99": 672.8
+      },
+      "proposals": 358,
+      "timeouts": 0,
+      "withdrawals": 112,
+      "writes": {
+        "after": 0,
+        "all": 460,
+        "before": 0,
+        "changed": 0,
+        "denied": 0,
+        "edit_frame": 0,
+        "interrupt_guard": 0,
+        "interrupt_write": 0,
+        "late_deny": 0,
+        "lost_ack": 460,
+        "new_input": 0,
+        "passive": 0,
+        "replace": 0,
+        "roll_back": 0,
+        "timeout": 0,
+        "too_late": 0
+      }
+    },
+    "godot": {
+      "corrected": 676,
+      "pFirstUs": {
+        "p50": 556.0,
+        "p95": 886.0,
+        "p99": 1055.0
+      },
+      "pUs": {
+        "p50": 573.0,
+        "p95": 927.0,
+        "p99": 1156.0
+      },
+      "proposals": 358,
+      "timeouts": 0,
+      "withdrawals": 112,
+      "writes": {
+        "after": 0,
+        "all": 460,
+        "before": 0,
+        "changed": 0,
+        "denied": 0,
+        "edit_frame": 0,
+        "interrupt_guard": 0,
+        "interrupt_write": 0,
+        "late_deny": 0,
+        "lost_ack": 460,
+        "new_input": 0,
+        "passive": 0,
+        "replace": 0,
+        "roll_back": 0,
+        "timeout": 0,
+        "too_late": 0
+      }
+    },
+    "unity": {
+      "corrected": 676,
+      "pFirstUs": {
+        "p50": 194.2,
+        "p95": 595.7,
+        "p99": 972.4
+      },
+      "pUs": {
+        "p50": 204.3,
+        "p95": 576.0,
+        "p99": 821.2
+      },
+      "proposals": 358,
+      "timeouts": 0,
+      "withdrawals": 112,
+      "writes": {
+        "after": 0,
+        "all": 460,
+        "before": 0,
+        "changed": 0,
+        "denied": 0,
+        "edit_frame": 0,
+        "interrupt_guard": 0,
+        "interrupt_write": 0,
+        "late_deny": 0,
+        "lost_ack": 460,
+        "new_input": 0,
+        "passive": 0,
+        "replace": 0,
+        "roll_back": 0,
+        "timeout": 0,
+        "too_late": 0
+      }
+    }
+  },
+  "result": {
+    "counts": {
+      "additional": 1036,
+      "hold": 822,
+      "known": 676,
+      "proposals": 460,
+      "rows": 27840,
+      "withdrawals": 128,
+      "writes": 920
+    },
+    "outcomes": "3b3011bc724886f4744e8797afb17f990cc88b287a9350dd4f61f0d72d232853"
+  }
+}

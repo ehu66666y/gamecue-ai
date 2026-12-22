@@ -1,4 +1,4 @@
-# GameCue AI · 1.0 开发工具包
+# GameCue AI 0.9.7 · 开发工具包
 
 [English](README.md) · [AI 接入技能](Developer/skills/gamecue-field/SKILL.md) · [换模型技能](Developer/skills/gamecue-models/SKILL.md) · [验收记录](TESTING.zh-CN.md) · [稳定版 SDK](../README.zh-CN.md)
 
@@ -6,9 +6,9 @@
 
 角色只看得到两口钟时，即使港口铜钟更近，也应预览敲响礁石铜钟。如果有三口同名的钟，应当先问清楚。玩家随后说“不，整个任务取消”，刚才的提案就应撤下。只有游戏能提交世界状态的变更。
 
-这里是 **1.0 开发者预览 17**，与 [v0.9.5](../preview/README.zh-CN.md) 分开维护。请用空项目接入，避免重复加载程序集和插件。
+[0.9.7 正式版](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.9.7) · [安装包与接入](engines/README.zh-CN.md) · [回归与限制](release/README.zh-CN.md)。请用空工程或项目副本接入，避免与旧版同名程序集和脚本混装。
 
-> 八个陌生场景中答对 **656/704（93.18%）**，识别 111/112 次撤销。首句 P95 为 0.474～0.848 毫秒。两次改口后仍建议旧动作或旧目标，请保留玩家确认。
+> 八个场景首次盲测答对 656/704。0.9.7 修复后在相同输入上答对 676/704，112 次撤销均已识别。[检查结果和原始记录](release/README.zh-CN.md)
 
 [检查说话者、改口与误执行](intent/README.zh-CN.md) · [五份编码器的增量适配记录](Developer/checks/GATE.zh-CN.md) · [灯下拾遗的动作记忆](Developer/DevKit/acting/README.zh-CN.md)
 

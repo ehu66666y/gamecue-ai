@@ -1,5 +1,7 @@
 # 预览 17 在八个陌生场景中的表现
 
+> 这里保留修订前的首次盲测，复现时须指定 `--study17`。[0.9.7 的回归记录](release/README.zh-CN.md)另列。
+
 [English](TESTING.md) · [接入方法](README.zh-CN.md) · [首次输出与原始材料](transfer/3op) · [开发回归](proof17) · [预览 16](history/preview16.zh-CN.md)
 
 **656/704（93.18%），识别 111/112 次撤销。两次改口后仍建议原动作或原目标，未通过正式版验收。** 这批中英文输入来自两次独立的 AI 出题会话，每组四个场景。每个场景有六件物体和四个动作。它们检验迁移到陌生词表和对话的能力，无法代表所有玩家或游戏。
@@ -182,7 +184,7 @@
 python -X utf8 -I -B -S next/verify.py
 python -X utf8 -I -B -S next/charts.py --check
 python -X utf8 -I -B -S next/check_measurements.py
-python -X utf8 -I -B -S next/build.py --out .artifacts/verify17
+python -X utf8 -I -B -S next/build.py --study17 --out .artifacts/verify17
 python -X utf8 -I -B -S next/verify.py --kit .artifacts/verify17/DevKit
 python -X utf8 -I -B -S next/test_review.py --kit .artifacts/verify17
 ```
