@@ -50,6 +50,9 @@ def main():
     check("performance/context_study/study.py", "verify", "--study", HERE / "evidence/acting/a2",
           "--pin", "0f995734f428c3051f35505f2e7f6f8edcf282c0eb069a211aa618805a872e7c")
     check("performance/context_study/chart.py")
+    check("performance/context_study/transfer.py", "verify", "--study", HERE / "evidence/acting/a3",
+          "--pin", "150ddd5cf8c02ae26386746e085ac48eff11c4262ffb25c784663d3e5c426232")
+    check("performance/context_study/transfer_chart.py")
     for name, pin in MEASUREMENTS.items():
         record = HERE / "evidence" / name
         check("series.py", name, "overview", "--study", record / "study", "--pin", pin,

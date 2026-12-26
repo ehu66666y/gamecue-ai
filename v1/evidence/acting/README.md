@@ -1,6 +1,6 @@
 # A2 · Would the same speaker gesture on the same line?
 
-[中文](README.zh-CN.md) · [Scoring protocol](../../performance/context_study/PROTOCOL.md) · [All counts](a2/summary.json) · [64 situations](a2/contexts.tsv) · [A1 comparison](a1/summary.json)
+[中文](README.zh-CN.md) · [Scoring protocol](../../performance/context_study/PROTOCOL.md) · [All counts](a2/summary.json) · [64 situations](a2/contexts.tsv) · [Next blind comparison · A3](TRANSFER.md) · [A1 comparison](a1/summary.json)
 
 **The tone table helped when delivery changed. It missed changes in the story.** When only the plot or an observation changed, the directed worker gave the same answer on both sides of all 16 pairs. Half the individual answers were correct, yet the worker distinguished none of these situations. When only the tone changed, 14 out of 16 pairs matched the author.
 

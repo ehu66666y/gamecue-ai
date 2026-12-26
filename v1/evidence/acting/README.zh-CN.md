@@ -1,6 +1,6 @@
 # A2 · 用同一句台词分开测剧情、目击事件和语气
 
-[English](README.md) · [事先确定的计分规则](../../performance/context_study/PROTOCOL.zh-CN.md) · [全部统计](a2/summary.json) · [64 条情境](a2/contexts.tsv) · [A1 对照](a1/summary.json)
+[English](README.md) · [事先确定的计分规则](../../performance/context_study/PROTOCOL.zh-CN.md) · [全部统计](a2/summary.json) · [64 条情境](a2/contexts.tsv) · [下一轮盲测 · A3](TRANSFER.zh-CN.md) · [A1 对照](a1/summary.json)
 
 **只给语气提示，角色很难根据剧情决定要不要抬手。** 在 16 对仅改变剧情或目击事件的情境里，加语气表后角色每次都重复了上一种选择。单条统计看似答对一半，实际上没有一对能区分两种处境。相比之下，只改语气时有 14/16 对符合作者预期。
 

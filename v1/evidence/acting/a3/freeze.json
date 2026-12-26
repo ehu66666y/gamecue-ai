@@ -1,0 +1,152 @@
+{
+  "at": "2026-12-26T09:53:21.380556+00:00",
+  "plan": {
+    "exclude": "662d3dbfb22a58e0eae52fec2cdb6b3b88ceac3adffe19d9eb67941108b87ffc",
+    "imports": {
+      "arms": [
+        "nominated",
+        "nominated-compact",
+        "nominated-directed"
+      ],
+      "encoders": [
+        "b6a17ea36a2961f946861c805c5e94e2726ca3eb943868d79ee3f9cb75eef14a",
+        "ea7ff2c98912f3d021b6b76ae7a0f6df055f4fb36d09c5ccc10b165da62265e2"
+      ],
+      "libraries": {
+        "evaluate.py": "d5a812849fb3363bab5cf5179fec8167d4e1a5d67e2cfc3b14349ce52a40f1af",
+        "form.py": "4c889a657d0be969e2fd91990724dd8c2763fb532fd9f9fdb9ad1bf59b909b21",
+        "replay.py": "ccf0ff254b0128b50d728010525e4d7a418588d99633afbb1269b117398993f8"
+      },
+      "method": {
+        "PROTOCOL.md": "91f849ec47d52640172f9e4d0f7116a58acbf2ce58b5b2037368b5626af03a74",
+        "PROTOCOL.zh-CN.md": "d25fe3b34ba8758042a9466a842b0cc452652f76bd2c9b3f6dfb3c7551120161",
+        "ballot.py": "607efdc91f64a9db240cbf3fc84388ab8ed8024d0cda1fd5560aaa10cff4e2fd",
+        "study.py": "5b4c95df5c4da2c8315d85d618882ea21105626b00bbb4a5d0840777fedf204d"
+      },
+      "prefixes": {
+        "ea7ff2c98912f3d021b6b76ae7a0f6df055f4fb36d09c5ccc10b165da62265e2": "clustering: "
+      },
+      "threads": 4
+    },
+    "method": {
+      "TRANSFER.md": "6ff5e423eb64b7bfbf1014f2cc9bd9b09c62316709f8ce7824f489b7d68d36f3",
+      "TRANSFER.zh-CN.md": "2c28a36bc732ca43789a939bd50430a05bdbc4cce478806e7713499d09efcabc",
+      "transfer.py": "db612e78aca2f2b62021521d68cf0f608e394c512f481f47a9fa6d18b9e4ea7f"
+    },
+    "order": [
+      [
+        "two",
+        "voice"
+      ],
+      [
+        "two",
+        "prompt"
+      ],
+      [
+        "two",
+        "context"
+      ],
+      [
+        "three",
+        "prompt"
+      ],
+      [
+        "three",
+        "context"
+      ],
+      [
+        "three",
+        "voice"
+      ],
+      [
+        "transfer",
+        "context"
+      ],
+      [
+        "transfer",
+        "voice"
+      ],
+      [
+        "transfer",
+        "prompt"
+      ]
+    ],
+    "sets": {
+      "three": [
+        "b6a17ea36a2961f946861c805c5e94e2726ca3eb943868d79ee3f9cb75eef14a",
+        "ea7ff2c98912f3d021b6b76ae7a0f6df055f4fb36d09c5ccc10b165da62265e2",
+        "faf21cebcff4e4df96edcc79780f63ee31aaea76252317801642f4f23e7823c3"
+      ],
+      "transfer": [
+        "06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439"
+      ],
+      "two": [
+        "b6a17ea36a2961f946861c805c5e94e2726ca3eb943868d79ee3f9cb75eef14a",
+        "ea7ff2c98912f3d021b6b76ae7a0f6df055f4fb36d09c5ccc10b165da62265e2"
+      ]
+    }
+  },
+  "runtime": {
+    "arms": [
+      "nominated",
+      "nominated-compact",
+      "nominated-directed"
+    ],
+    "blocked": "73a5b60dc4709e52a71717b8b684b307304f05aa79c70da94a6e6505455eeb08",
+    "developer": "1a15216cfda2ba4d8a430cc52fa79057eebde2c094383bf48dfdd6ed6dd37c1e",
+    "encoders": [
+      "b6a17ea36a2961f946861c805c5e94e2726ca3eb943868d79ee3f9cb75eef14a",
+      "ea7ff2c98912f3d021b6b76ae7a0f6df055f4fb36d09c5ccc10b165da62265e2"
+    ],
+    "engine": "ed6b4ff9746751385a42427bc2000307002a220d3672a9aed9c0fea44669527e",
+    "libraries": {
+      "evaluate.py": "d5a812849fb3363bab5cf5179fec8167d4e1a5d67e2cfc3b14349ce52a40f1af",
+      "form.py": "4c889a657d0be969e2fd91990724dd8c2763fb532fd9f9fdb9ad1bf59b909b21",
+      "replay.py": "ccf0ff254b0128b50d728010525e4d7a418588d99633afbb1269b117398993f8"
+    },
+    "manifest": "67d6cbc599d1da21c1a16662cd1d24c741cd1a6a5995583d19983302396bac87",
+    "method": {
+      "PROTOCOL.md": "91f849ec47d52640172f9e4d0f7116a58acbf2ce58b5b2037368b5626af03a74",
+      "PROTOCOL.zh-CN.md": "d25fe3b34ba8758042a9466a842b0cc452652f76bd2c9b3f6dfb3c7551120161",
+      "ballot.py": "607efdc91f64a9db240cbf3fc84388ab8ed8024d0cda1fd5560aaa10cff4e2fd",
+      "study.py": "5b4c95df5c4da2c8315d85d618882ea21105626b00bbb4a5d0840777fedf204d"
+    },
+    "model": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "native": {
+      "LICENSE-LLVM-OpenMP": "fdad1758a9e1f9d5a81e18879b3406772115edc92c24bfa36b70c654f325e8e4",
+      "gamecue.dll": "9efb7b4d90b8562ceaf27b7f91d50d677aa65047162719e6d71bbfe97ff0924c",
+      "gamecue.gdextension": "975d0731d45abe95ad483b57672366fce8e8d686d35d4adb51b82ecf691d793f",
+      "ggml-base.dll": "98b61e5f1fa447c1805d7599ab1ddcccd70251c82079d5c3f27f7fbef0a7cac9",
+      "ggml-cpu-alderlake.dll": "a549250affa980778027b7111c26324e6e68e53caf3c57ca28e32f6b97c07686",
+      "ggml-cpu-cannonlake.dll": "906ba35ce7df2ab5b47a387229c1ebc69caaf5d1d025ddcdf8f8abeac6dd5740",
+      "ggml-cpu-cascadelake.dll": "b8d527157d9e842aba89430868cd6b6d27b24cc2a6d30fdf56cba7761ef214ba",
+      "ggml-cpu-cooperlake.dll": "a1c0213789442dcf66f43755a73bcbc42354adef2a545de2b5fb38c2d9c0c508",
+      "ggml-cpu-haswell.dll": "e1be941ade1082d8b04b3aedc382348d9be19ce0d21f505c12596bc9d200670d",
+      "ggml-cpu-icelake.dll": "94ec674c20a8cae73b556791fdcf557a9d801de0c7575c51a1dc92c2e057050a",
+      "ggml-cpu-ivybridge.dll": "0ad30830ba11692cbc985875037a1600b892aec90380782e71430f5c3157e17f",
+      "ggml-cpu-piledriver.dll": "b6904559a6e1cd644557bd0e6047aa88f1fa3105c9de74c058461e6929f00aac",
+      "ggml-cpu-sandybridge.dll": "6ca06a8b28d010af5880e3ee9f7214974281b79f94de7aaf562ac5ca3d602fd5",
+      "ggml-cpu-sapphirerapids.dll": "8e24c7977d6252b2271c9f27c286817241546c9654d4d60020d470fd8fbedb5c",
+      "ggml-cpu-skylakex.dll": "cae807d6d236aa286a7a4f1a6f8a411c4774561d2f3057308fd47d16d6d70acf",
+      "ggml-cpu-sse42.dll": "20529e3d659ec44e8edb0f577788e6f264d04a35a17b7bbafd0ecf8f583079f1",
+      "ggml-cpu-x64.dll": "fd4957f8306ae6fbf67282a1cad9ba0cd9a74630e7763f1296a85d8931e7bfa8",
+      "ggml-cpu-zen4.dll": "b64fe9d85be2c679e486901a8149afee27fbbaa636b49f540908c91d5f3c30bc",
+      "ggml.dll": "5287c4d70ff6b95af6fa4404657f4ecd703090b22d37edf84c3cb03860239a55",
+      "libomp.dll": "1e4222f195d84e7355109d778e751dfe3c085e42c947f7fe3d7853181329dd40",
+      "llama.dll": "487bdf111f932819f892907f4b66c0dac21a4bb8380374ed1f42b931cecd10c2",
+      "msvcp140.dll": "0f885b509a685d2bbfa652fed26b5fb31d88fbdab0a978c641d1c7b8aa460aa9",
+      "vcruntime140.dll": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066",
+      "vcruntime140_1.dll": "1f2d41c4aa5db0bc33ebf7b66d72943a817d7ce6cbe880502a9403823633093f"
+    },
+    "prefixes": {
+      "ea7ff2c98912f3d021b6b76ae7a0f6df055f4fb36d09c5ccc10b165da62265e2": "clustering: "
+    },
+    "templates": {
+      "nominated": "ec1be1e4376bbba0e8691ff9fdbe8c735197691a44031096c2767852f4c6a47a",
+      "nominated-compact": "5fb78e1d50f386e6fe825cfb7bd685de9bc01b7429bb31e1d7b66cb8a7cfe6f7",
+      "nominated-directed": "26f7d91b2bf6186a98ba1ab5a3cfabe3ea1db88b8122bab080d4c78512bd0c20"
+    },
+    "threads": 4,
+    "worker": "f9d92404184b8b11a94189d7654a7b7b4311b6a490607b65001a9c7356f25d16"
+  }
+}
