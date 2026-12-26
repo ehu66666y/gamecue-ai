@@ -76,7 +76,8 @@ def collect():
         for op, _, _, _, value in plan["steps"]:
             if op in ("ask", "submit"):
                 add(value)
-    for name in ("relay/relay_cases", "assignments/assignment_cases"):
+    for name in ("relay/relay_cases", "relay/replacement_cases", "relay/scope_cases",
+                 "assignments/assignment_cases"):
         fixture, _ = source("development/" + name).freeze()
         feed(fixture["worlds"], (row["inputs"] for row in fixture["rows"]))
 

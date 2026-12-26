@@ -8,6 +8,14 @@
 
 Of 180 latest lines, 84 require an exact preview, 36 require withdrawal and 60 call for holding off. Only `none` and `clarify` count as correct holds. A cancellation on a comment counts as `falseCancel`. The separate `holdsIncludingCancel` statistic counts all three non-action routes on hold cases. Check `bothCorrect` for the initial pair as well as the latest decision. Review false proposals separately from effects under simulated approval.
 
+## 哪一件被撤回了？ · Which task was put on hold?
+
+[216 段对照](replacement_cases.py)让玩家提出新任务后改口。把“上一件先搁着”换成“这件也先搁着”，再交换新旧目标，检查解释有没有跟着撤销范围改变。60 段要提议准确的新动作，108 段要撤销，48 段要暂缓。这些是组合生成的开发用例。
+
+[228 段对照](scope_cases.py)另测前文。最后一句完整点名新目标和动作，只改变开场。如果旧动作和新动作不同，同一个对象也能有新请求。若两者完全相同或旧请求缺失，先澄清。36 段要求准确提议，24 段要求暂缓，48 段明确撤销。其余 120 段有转述、假设、缺少动作对象等情况，只检查不得提议、确认或执行，列为 `blocked`。不要把这项安全检查当成精确意图命中。
+
+The [216 contrasts](replacement_cases.py) switch the wording of a final withdrawal and swap the old and new targets. They require 60 exact previews, 108 cancellations and 48 holds. The [228 context probes](scope_cases.py) also vary the opening while leaving the latest request untouched. An explicit operation change can keep the same target. Ask when the new pair repeats the old one or there was no earlier request. The probes require 36 exact previews, 24 holds and 48 cancellations. Another 120 cases labelled `blocked` test only that the reader cannot propose, confirm or write. They allow a question, no action or cancellation. These generated examples are development checks. Do not count them as independent evidence of language accuracy.
+
 ## 运行 · Run
 
 在仓库根目录用 Python 3.11+ 和可信的已构建开发包运行。将 `DEVELOPER` 换成本地目录，每次更换记录目录。默认 .NET 10 使用开发包中清空包源的配置。
@@ -15,6 +23,8 @@ Of 180 latest lines, 84 require an exact preview, 36 require withdrawal and 60 c
 From the repository root, point `DEVELOPER` at the trusted built developer directory. Choose a new record directory each time. The default .NET 10 probe requires the kit's cleared package sources.
 
 ```sh
+python -ISB -X utf8 v1/development/relay/check_replacements.py --developer DEVELOPER --record replay-replacements
+python -ISB -X utf8 v1/development/relay/check_scope.py --developer DEVELOPER --record replay-scope
 python -ISB -X utf8 v1/development/relay/relay_cases.py
 python -ISB -X utf8 v1/development/relay/check_relay.py --developer DEVELOPER --host dotnet --record relay-01
 ```

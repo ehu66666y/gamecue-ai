@@ -34,7 +34,6 @@ namespace LSM.GameAI.Cooperation
         internal Result Answer(string input, TurnContext context, long tick, string offeredVerb, string subject)
         {
             var reply = ReadCandidate(input, context, tick, offeredVerb, subject, out var parsed, out var normalized, out var boundary);
-            if (SealedTurn(boundary) && boundary != "resolved" && boundary != "reported_turn") return reply;
             if (input == null || context == null || input.Length > 256 || input.Length == 0 ||
                 reply.Reason == "invalid" || reply.Reason == "timeout" || reply.Reason == "stale" ||
                 (reply.Route != "preview" && reply.Route != "none" && reply.Route != "clarify" && reply.Route != "cancel"))
@@ -43,6 +42,29 @@ namespace LSM.GameAI.Cooperation
             {
                 var text = normalized ?? Normalize(input);
                 if (boundary == null) boundary = CheckBoundary(text);
+                // A postponed previous task cannot grant permission for a
+                // replacement. Prove a complete new request on the live turn
+                // before overriding a stop that belongs to the previous one.
+                if ((boundary == "" || boundary == "closing_withdrawal" || boundary == "resolved") &&
+                    text.Length <= 192 && Clause.EarlierTask.IsMatch(text))
+                {
+                    var choice = parsed ?? Mark(text,context);
+                    if (!choice.Collision && choice.Actions.Count == 1 && choice.Names.Count == 1 &&
+                        choice.Verbs.Count == 1 && choice.Targets.Count == 1 &&
+                        Clause.NewRequest.IsMatch(choice.Line))
+                    {
+                        var id = choice.Targets.First();
+                        var verb = choice.Verbs.First();
+                        if (string.IsNullOrEmpty(offeredVerb) || string.IsNullOrEmpty(subject) ||
+                            (id == subject && verb == offeredVerb) || reply.Reason == "alias_collision")
+                            return Current = Hold("unclear_prior_scope");
+                        return Current = BindEditPair(verb,id,"replaces_deferred",text,context,tick);
+                    }
+                    if (choice.Collision || reply.Reason == "alias_collision" ||
+                        (glossary != null && glossary.Missing(text,context)))
+                        return Current = Hold("unresolved_replacement");
+                    if (reply.Route == "preview") return Current = Hold("unclear_prior_scope");
+                }
                 if ((boundary == "" || boundary == "reported_turn" || boundary == "resolved") &&
                     normalized != null && text.Length <= 192 && Clause.QuoteHint.IsMatch(text))
                 {

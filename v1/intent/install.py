@@ -27,6 +27,7 @@ def install(files, cs, gd, replace, component):
     rules.update(component("pragmatics/transitions").patterns(grammar))
     rules.update(component("pragmatics/restart").patterns(grammar))
     rules.update(component("pragmatics/background").patterns(grammar))
+    rules.update(component("pragmatics/withdrawal").patterns(grammar))
     slot_cs, slot_gd = slots.sources()
     hints = component("speed/hints")
     for name, pattern in rules.items():

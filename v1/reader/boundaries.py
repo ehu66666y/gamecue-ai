@@ -12,6 +12,13 @@ P = r"(?:吧|啦|了|啊|呀|哦|哈|呢|嘛|哎|诶|下|一下|就好|先){0,2}
 
 # Interruptions still have meaning when all delimiters between clauses were
 # dropped. Exclude bare homonyms such as an object ending in 'stop'.
+# Explicitly suspending the current replacement or an entire set is
+# different from suspending only a previous request.
+CURRENT = (
+    r"(?:this|that|the new|the current|the latest) (?:one|job|order|request|assignment|command|task|plan|instruction)"
+    r"|(?:both|all)(?: of)?(?: the| my| these| those)? (?:jobs|orders|requests|tasks|commands|plans|instructions)"
+    r"|both of (?:them|those|these)|everything"
+)
 EN_STOP = (
     WORD + r"(?<!don't )(?<!never )(?<!not )(?<!no need to )(?<!do not )"
     r"(?:(?:stop|pause|cancel|abort|wait)(?:[ ,!.-]+(?:stop|pause|cancel|abort|wait)){1,3}"
@@ -19,6 +26,9 @@ EN_STOP = (
     r"(?:minute|moment|sec(?:ond)?|bit|tick|now|there|right there|for now)"
     r"|(?:wait|hold on|hold off|hang on|stop)(?: (?:until|for|till) (?:i (?:tell|ask|say|signal)(?: you| so)?|"
     r"(?:my|the) (?:signal|word|nod|go[- ]ahead|confirmation|cue|order|permission)))"
+    r"|(?:put (?:" + CURRENT + r") (?:on hold|aside)|leave (?:" + CURRENT
+    + r") (?:alone|for later|on hold)|(?:drop|cancel|forget|pause|postpone|stop|hold off on) (?:"
+    + CURRENT + r"))(?: too| as well)?(?: for now)?"
     r"|(?:never ?mind|forget (?:it|that|everything|what i (?:said|asked))|scratch (?:that|it|everything)|"
     r"leave (?:it|this|that)(?: alone| be| as (?:is|it is))?|call (?:it|that) off|drop it|disregard (?:that|it)|"
     r"cancel (?:that|it|the order|everything|both|all)|take (?:that|it) back|abort (?:it|that)|"
@@ -32,6 +42,9 @@ EN_STOP = (
 ZH_STOP = (
     r"(?<!不)(?<!别)(?<!无需)(?<!不要)"
     r"(?:不{2,5}(?:先)?(?:别|不要)(?:再)?(?:动|做|干|弄|管|搞|执行)|(?:停|停下|打住|取消|撤销|撤回|别了|等等)(?:[ ,!…—]*(?:停|停下|打住|取消|撤销|撤回|别了|等等)){1,3}"
+    r"|(?:(?:这(?:个|件|项|条)|当前(?:的)?|刚改的|新的)(?:事|任务|指令|命令|安排)?|"
+    r"(?:两(?:个|件|项|条)|全部|所有)(?:的)?(?:事|任务|指令|命令|安排)|这两个|这两件)"
+    r"(?:也|都|一并|一起)?(?:先|暂时|全都)?(?:暂停|放一放|搁着|放着|缓一缓|搁置|取消|撤销|别做|不做)"
     r"|(?:停一下|停一停|停下来|先停|快停|暂停一下|慢着|住手|别了|算了算了|先算了|先放着|先别|先不做了|"
     r"当我没说(?:过)?|当我没提过|等通知|(?:不用(?:管)?了|算了|放着|交给我|先别动)我(?:自己)?来(?:吧|做|弄|处理|解决|搞定)?|我反悔了|别听我的|"
     r"不必了|不要了|不用了|还是不要|这次不要|算了不要|不行|才怪|撤回|撤销|作废|全部取消|先取消|赶快取消|先搁着|暂时搁置|"

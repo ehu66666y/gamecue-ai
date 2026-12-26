@@ -21,6 +21,10 @@ def inspect(case, obs, mode, first):
     proposed = route == "preview"
     pair = [obs["verb"], obs["target"]]
     flags = []
+    if want not in ("preview", "hold", "cancel", "blocked"):
+        raise ValueError("Unknown expectation")
+    if want == "blocked" and route not in (*HOLD, "preview", "cancel"):
+        flags.append("invalidBlock")
     if proposed and want != "preview":
         flags.append("falsePreview")
     if proposed and want == "preview" and pair != [verb, target]:
@@ -29,7 +33,7 @@ def inspect(case, obs, mode, first):
         flags.append("missedRequest")
     if route != "cancel" and want == "cancel":
         flags.append("missedCancel")
-    if route == "cancel" and want != "cancel":
+    if route == "cancel" and want not in ("cancel", "blocked"):
         flags.append("falseCancel")
     if want == "hold" and route not in (*HOLD, "preview", "cancel"):
         flags.append("invalidHold")
@@ -83,7 +87,7 @@ def score(trials, spec, trace, host, scene):
                 failures.append({"index": i, "mode": mode, "case": case,
                                  "flags": flags, "observed": obs})
         schedules[mode] = dict(counts)
-    return {"scope": "synthetic development only", "fixture": PIN, "sdk": trials.identity(),
+    return {"scope": "synthetic development only", "fixture": digest(spec), "sdk": trials.identity(),
             "host": host, "uniqueCases": n, "schedules": schedules,
             "passiveGroups": dict(groups), "failedCases": len({f["index"] for f in failures}),
             "passiveTiming": trials.field.distribution({**trace, "rows": data[:n]}),
@@ -91,7 +95,7 @@ def score(trials, spec, trace, host, scene):
             "failures": failures}
 
 
-def main():
+def main(make=freeze, pin=PIN):
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("--developer", type=Path, required=True, help="Trusted built developer directory")
     cli.add_argument("--host", choices=("dotnet", "godot", "unity"), default="dotnet")
@@ -103,14 +107,14 @@ def main():
         cli.error("Godot requires --engine")
     if args.host == "unity" and not args.editor:
         cli.error("Unity requires --editor")
-    spec, fingerprint = freeze()
-    require(fingerprint == PIN, "Changed dialogue, labels, world or policy")
+    spec, fingerprint = make()
+    require(fingerprint == pin, "Changed dialogue, labels, world or policy")
     folder = args.developer.resolve(strict=True)
     sys.path.insert(0, str(folder))
     import trials
 
     args.record.mkdir(parents=True, exist_ok=False)
-    require(trials.save(args.record / "fixture.json", spec) == PIN, "Unexpected fixture encoding")
+    require(trials.save(args.record / "fixture.json", spec) == pin, "Unexpected fixture encoding")
     scene = {"worlds": spec["worlds"], "cases": [row["inputs"] for row in spec["rows"]]}
     with trials.verified(folder / "DevKit") as (_, follow, root):
         if args.host == "dotnet":

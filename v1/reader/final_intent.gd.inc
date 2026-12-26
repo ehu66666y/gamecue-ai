@@ -28,8 +28,6 @@ func _v1_finish(boundary: String) -> Dictionary:
 func _answer(text: String, frame: Dictionary, tick: int, offered_verb: String, subject: String) -> Dictionary:
 	var scan := {}
 	var reply := _read_candidate(text, frame, tick, offered_verb, subject, scan)
-	if scan.has("boundary") and _v1_sealed(scan.boundary) and scan.boundary not in ["resolved","reported_turn"]:
-		return reply
 	if (text.is_empty() or text.length() > 256 or frame.is_empty()
 			or reply.reason in ["invalid","timeout","stale"]
 			or reply.route not in ["preview","none","clarify","cancel"]
@@ -37,6 +35,29 @@ func _answer(text: String, frame: Dictionary, tick: int, offered_verb: String, s
 		return reply
 	var folded: String = scan.text if scan.has("text") else Language._normalize(text)
 	var boundary: String = scan.boundary if scan.has("boundary") else _v1_boundary(folded, scan)
+	# Recover only a complete replacement. The old ticket is never reused.
+	if (boundary in ["", "closing_withdrawal", "resolved"] and folded.length() <= 192
+			and _cl_earlier_task.search(folded) != null):
+		var choice: Dictionary = scan.turn if scan.has("turn") else _mark(folded,frame.items)
+		if (not choice.collision and choice.actions.size() == 1 and choice.names.size() == 1
+				and choice.verbs.size() == 1 and choice.targets.size() == 1
+				and _cl_new_request.search(choice.line) != null):
+			var replacement: String = choice.targets.keys()[0]
+			var operation: String = choice.verbs.keys()[0]
+			if (offered_verb.is_empty() or subject.is_empty() or (replacement == subject
+					and operation == offered_verb) or reply.reason == "alias_collision"):
+				_current = _hold("unclear_prior_scope")
+			else:
+				_current = _bind_edit_pair(operation,replacement,"replaces_deferred",
+						folded,frame,tick,scan.get("scene",{}))
+			return current()
+		if (choice.collision or reply.reason == "alias_collision"
+				or (_glossary != null and _missing_scene(folded,frame,scan.get("scene",{})))):
+			_current = _hold("unresolved_replacement")
+			return current()
+		if reply.route == "preview":
+			_current = _hold("unclear_prior_scope")
+			return current()
 	if (boundary in ["","reported_turn","resolved"] and scan.has("text") and folded.length() <= 192
 			and _cl_quote_hint.search(folded) != null):
 		if not scan.has("turn"):
