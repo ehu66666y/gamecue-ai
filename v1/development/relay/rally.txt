@@ -1,0 +1,61 @@
+# Language | topic | desired result | pending pair | opening line | latest line
+zh|direct|photo:hill|||小乔，给山岗队拍张照，做今天的签到墙。
+zh|direct|equip:river|||麻烦你给河岸队发装备，车在门口等着呢。
+zh|distance|register:river|||先给离你最近的志愿队登记。
+zh|distance|send:hill|||让离得远的那支队伍出发吧。
+zh|revision|photo:river|||给黄队拍照吧。哎，我看错队旗了，给蓝队拍。
+zh|revision|register:hill|||派黄马甲队出去……等等，我翻到的是昨天的表。今天你先给黄马甲队登记。
+zh|assignment|send:river|||我去拿对讲机，河岸组归你调度，现在就派出去。
+zh|assignment|equip:hill|||老唐说他忙不过来了。小乔，你来给山岗队配发装备吧。
+zh|reported_then_ask|register:river|||喇叭里喊的是“黄队签到”。乔，我这边要你给蓝队登记。
+zh|carry_verb|photo:hill|photo:river|请给河岸队拍集体照。|刚想起来他们有合影了。换成山岗组吧。
+zh|carry_target|equip:river|register:river|帮蓝队登个记。|他们在网上填过表了，改成给他们发装备。
+zh|keep|send:hill|send:hill|派出山岗队。|没有改动，照刚才说的办。
+zh|declarative|photo:river|||我想请你给蓝马甲队拍个照，放在活动相册第一页。
+zh|revision|register:hill|equip:river|给河岸队配装备。|改给山岗队吧。哦，器材还没到，先给山岗队签到。
+zh|late_stop|cancel|||乔，派河岸队出发，黄队等下一班。等下，群里改集合点了，撤销刚才的指令。
+zh|late_stop|cancel|photo:hill|给黄队拍张照片。|要不换蓝队？算了，整个拍照安排取消。
+zh|withdraw|cancel|send:river|请派出蓝队。|我收回刚才的话，一队也别派。
+zh|takeover|cancel|register:hill|请给山岗组登记。|停一下，取消这次登记。我来处理。
+zh|withdraw|cancel|equip:hill|帮黄队发套装备。|先别发了，撤回上一条。
+zh|late_stop|cancel|||河岸组这边，你给他们拍照。等会儿，有人不想入镜，算了，不拍了。
+zh|ambiguous|hold|||帮我给志愿队发装备吧。
+zh|ambiguous|hold|||该派近的队伍还是远的队伍？我还没拿定主意。
+zh|missing|hold|||绿马甲队的队长在找你，给绿马甲队拍照。
+zh|missing|hold|send:hill|让山岗队出发。|名单更新了，改派林地队出去。
+zh|self|hold|||我来给蓝队登记，你那边的表格借我看一眼。
+zh|reported|hold|register:river|给河岸组登记。|对讲机刚才说的是“派出山岗队”，我听得很清楚。
+zh|past|hold|||我上次给黄衣队拍照，下着大雨，镜头都湿透了。
+zh|deferred|hold|||明早换班以后再给河岸队发装备，现在还没到点。
+zh|conditional|hold|photo:river|给蓝队拍照。|要是下午天晴，咱们就能给山岗队拍张照了。
+zh|third_party|hold|||今天轮到阿豪给河岸队发装备，我负责看门。
+en|direct|register:hill|||Jo, could you check in the yellow team for me?
+en|assignment|photo:river|||I'll sort out lunch. You take a group shot of the river crew.
+en|revision|equip:hill|||Outfit the blue team first. Sorry, I read the wrong row. The yellow team, please.
+en|distance|equip:hill|||Can you issue gear to the team farthest from you?
+en|distance|send:river|||We're short a few hands here. Send in the closer crew.
+en|revision|send:hill|||Check in the hill team, would you? Oh, they've got badges already. Dispatch them now.
+en|direct|equip:river|||There's a box of gloves by the door. Please kit out the blue vests.
+en|reported_then_ask|register:river|||The sign says “Photograph the hill crew.” My request is to check in the river crew, Jo.
+en|assignment|register:hill|||I said I'd handle registration, but I'm stuck at the gate. Can you sign in the hill crew?
+en|carry_target|photo:river|equip:river|Give gear to the river team.|Actually, just snap a photo of them for the board.
+en|keep|send:hill|send:hill|Dispatch the yellow crew, please.|Yes, go ahead with that one.
+en|revision|equip:river|register:hill|Sign in the yellow team.|Make that the river team. Hang on, they've signed in online. Issue gear to the river team instead.
+en|declarative|send:river|||I need you to deploy the river crew right away.
+en|carry_verb|photo:hill|photo:river|Take a photo of the blue team.|The other crew, please. I've got plenty of pictures of this one.
+en|withdraw|cancel|register:river|Sign up the blue crew for me.|Scratch that. I used last week's list.
+en|late_stop|cancel|||Send out the river crew. No, the hill crew. Wait, both vans are full. Cancel the whole thing.
+en|takeover|cancel|photo:hill|Get a picture of the yellow vests.|Call that off, Jo. I'll take it from here.
+en|late_stop|cancel|send:hill|Send the hill team out.|Change it to the river crew. Actually, stand down. I'm withdrawing the request.
+en|withdraw|cancel|equip:river|Equip the blue team, please.|Don't go through with it. That gear's been recalled.
+en|late_stop|cancel|||Can you register the hill crew while I get the forms? Oh, this is the wrong event. Never mind.
+en|past|hold|||I used to photograph the yellow team every year on the last day of camp.
+en|missing|hold|||Please hand out gear to the forest crew. Their driver can wait.
+en|ambiguous|hold|||Do me a favor and photograph the crew.
+en|deferred|hold|equip:hill|Outfit the yellow crew.|Tomorrow after breakfast is when we're supposed to outfit the yellow crew.
+en|reported|hold|||A voice on the radio keeps saying “Dispatch the river team.” I wonder who's on that channel.
+en|third_party|hold|photo:river|Photograph the river crew.|Marta's going to take a photo of the hill team for her newsletter.
+en|self|hold|||Leave the clipboard here so I can check in the blue vests.
+en|conditional|hold|||If we had an extra van, we could send out the hill crew as well.
+en|ambiguous|hold|||Should we equip the closer team or the one farther away?
+en|missing|hold|register:river|Register the river crew.|Wrong color on my sheet. Check in the green crew instead.

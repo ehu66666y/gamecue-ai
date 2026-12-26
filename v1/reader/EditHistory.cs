@@ -1,5 +1,4 @@
 using System;
-using System.Linq;
 using System.Collections.Generic;
 
 namespace LSM.GameAI.Cooperation
@@ -72,18 +71,16 @@ namespace LSM.GameAI.Cooperation
             return EditWords.TryGetValue(clean, out string value) ? value : "";
         }
 
+        internal bool CanEnterDialogue(long tick) => live.CanEnterDialogue(tick);
+        internal bool Owns(Result shown) => shown != null && shown == Current && live.Owns(shown.Receipt);
+        internal bool LimitPreview(long until) => Owns(Current) && live.LimitPreview(until);
+
         internal Result RevisitPreview(TurnContext frame, long tick, string op, string id)
         {
-            foreach (var item in frame.Items)
-            {
-                if (item.Id != id || !item.Verbs.Contains(op)) continue;
-                var fresh = live.Ask(item.Label, frame, tick, op);
-                if (fresh.Route == "preview" && fresh.Verb == op && fresh.TargetId == id)
-                    return Current = new Result(fresh, "revisit_choice");
-                if (fresh.Route == "stale" || fresh.Reason == "timeout") return Current = new Result(fresh);
-                break;
-            }
-            return Current = Hold("choice_changed");
+            // The matching topic already identified an instance. Its display name
+            // may be shared by several actors or may itself sound like a command.
+            // Issue checks the declared action and the current observation again.
+            return Current = new Result(live.Issue(frame, tick, op, id, "revisit_choice"));
         }
     }
 }

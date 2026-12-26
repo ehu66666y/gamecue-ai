@@ -5,14 +5,26 @@ import re
 import unittest
 
 if __package__:
-    from . import install
+    from . import hints, install
 else:
     import sys
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-    import install
+    import hints, install
 
 
 class ReaderCompiler(unittest.TestCase):
+    def test_grouped_boolean_search(self):
+        terms = ["r", "ra", "he", "hello", "hello ", "hel", "held", "help", "hello",
+                 "你", "他俩", "他", "我们", "一会儿", "we'll", " and ", "、"]
+        compact = re.compile(hints.words(terms))
+        for sample in terms + ["x", "a", "🚪", "还没", "we", " others ", "你们先走"]:
+            for prefix, tail in product(("", "a", " ", "我", "🚪"), ("", "x", ".", "先")):
+                line = prefix + sample + tail
+                self.assertEqual(any(s in line for s in terms), bool(compact.search(line)), line)
+        for invalid in ([], [""], ["he?"], ["a|b"], ["(a)"], ["[ik]"], [r"w\d"]):
+            with self.assertRaises(ValueError):
+                hints.words(invalid)
+
     def test_unproved_branches_do_not_filter(self):
         for pattern in (r"(?i)stop", r"(?i:go)", r"\p{Letter}", r"(go)\1",
                         r"(?:stop|.*)", r"(?:ab)?", r"(?=test)", r"(?!never)"):

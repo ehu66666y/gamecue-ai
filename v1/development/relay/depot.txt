@@ -1,0 +1,61 @@
+# Language | topic | desired result | pending pair | opening line | latest line
+zh|declarative|seal:pear|||我想让你先把香梨那箱封好，卡车已经进院了。
+zh|direct|wrap:lemon|||小奇，柠檬木箱帮忙缠膜，车门还开着。
+zh|assignment|stamp:lemon|||你来给柠檬箱盖章，我负责核对运单。
+zh|distance|seal:pear|||离我远一点的那个货箱，你给封好吧。
+zh|revision|seal:lemon|||把梨箱封起来。不对，梨还没数完，封好柠檬箱就行。
+zh|distance|weigh:lemon|||拿离你最近的木箱称一下，看看超重没有。
+zh|reported_then_ask|wrap:pear|||“给柠檬箱盖戳”是我在念便签。阿奇，麻烦给香梨箱裹膜。
+zh|carry_target|stamp:pear|seal:pear|请把香梨木箱封上。|胶带已经贴了，你改成给它盖章。
+zh|carry_verb|weigh:lemon|weigh:pear|给梨箱称个重。|看错单子了，换成柠檬那箱。
+zh|direct|stamp:pear|||劳驾，帮香梨箱子盖个章，司机要走了。
+zh|revision|weigh:pear|||给香梨那箱裹膜吧。哦，秤空出来了，改成先给香梨箱称重。
+zh|keep|stamp:lemon|stamp:lemon|帮柠檬箱打戳。|没让你改，还是照刚才那样做。
+zh|assignment|seal:lemon|||封箱原来是老陈的活儿，今天他休息。你来把柠檬那一箱封严。
+zh|revision|wrap:pear|stamp:lemon|给柠檬箱盖印。|是梨箱，我报错了。章也不急，你只要给梨箱缠膜就好。
+zh|withdraw|cancel|seal:lemon|把柠檬箱封住。|这单撤销，箱子别动。
+zh|late_stop|cancel|||小奇，给梨箱上秤。哎等等，底下还垫了板子，这个要求取消。
+zh|withdraw|cancel|weigh:lemon|麻烦称一下柠檬箱。|我找到称重单了，当我没提。
+zh|takeover|cancel|stamp:pear|香梨箱给我盖个戳。|停，别盖了，我自己来。
+zh|late_stop|cancel|wrap:pear|香梨木箱请你裹上膜。|柠檬箱才对。哎，司机说这趟不拉货了，前面的要求都作废。
+zh|late_stop|cancel|||把柠檬箱封好，我去叫车。等等，退货单来了，这事取消。
+zh|past|hold|stamp:lemon|给柠檬木箱盖个章。|昨天是谁把香梨箱封起来的？
+zh|ambiguous|hold|||阿奇，帮我把那个货箱包起来。
+zh|missing|hold|||给李子木箱称一下，我好算运费。
+zh|reported|hold|||清单上“给梨箱盖章”这几个字被雨淋花了。
+zh|third_party|hold|seal:pear|把梨箱封好。|小吴说要给柠檬箱过秤，你见过她的记事本吗？
+zh|missing|hold|wrap:lemon|请给柠檬箱包膜。|改一下，要裹膜的是李子箱，柠檬是下一车。
+zh|conditional|hold|||要是给柠檬箱再包一层膜，运费会涨吗？
+zh|self|hold|||梨箱我自己过秤。谁把秤挪到门后去了？
+zh|deferred|hold|||明天下午来提货的时候再把柠檬箱封上。
+zh|ambiguous|hold|||近处和远处的木箱，哪一个要先盖章来着？
+en|assignment|seal:pear|||You seal the pear box and I'll finish counting the lemons.
+en|direct|weigh:lemon|||Kit, get the weight of the lemon crate for the driver, please.
+en|distance|stamp:pear|||Stamp the crate that's farther away from us.
+en|direct|wrap:pear|||Could you shrink-wrap the box of pears? The truck's ready.
+en|revision|wrap:lemon|||Wrap up the pears. Hang on, those stay here. Wrap the crate of lemons instead.
+en|carry_target|weigh:pear|stamp:pear|Stamp the pear crate for me.|Actually I'd rather you weigh it. The invoice looks off.
+en|declarative|seal:lemon|||I want you to seal the box of lemons now, while the lid's still dry.
+en|reported_then_ask|stamp:lemon|||That's Dad's handwriting where it says “seal the pears.” Kit, put a stamp on the lemon box for me.
+en|keep|weigh:pear|weigh:pear|Weigh the box of pears.|You've got it right. Go ahead as planned.
+en|distance|wrap:lemon|||The roll's nearly empty. Just wrap the nearest fruit crate.
+en|assignment|weigh:lemon|||I'll take care of the pears. Can you weigh the lemons?
+en|revision|seal:pear|||Stamp the pear box for pickup. Sorry, wrong job. I need you to seal the pear box.
+en|carry_verb|stamp:pear|stamp:lemon|Apply a stamp to the lemon crate.|Sorry, I meant the other box.
+en|revision|wrap:lemon|seal:pear|Seal the crate of pears.|Switch to the lemon crate. In fact, skip the tape and just shrink-wrap the lemon crate.
+en|late_stop|cancel|stamp:lemon|Stamp the lemon box, please.|Make it the pear box. Wait a second, that stamp has yesterday's date. Cancel both requests.
+en|takeover|cancel|wrap:pear|Wrap the pear box.|Stop, please. I'll do the wrapping myself.
+en|withdraw|cancel|weigh:pear|Check the weight of the pears.|Disregard my last request. I found the ticket.
+en|late_stop|cancel|||Seal the crate of lemons so we can load up. Oh, they're checking it at the dock. Never mind, don't seal it.
+en|late_stop|cancel|||Put a stamp on the pear crate. Actually the lemon crate. You know what? Forget the whole thing.
+en|withdraw|cancel|seal:lemon|Seal the lemon box.|I take that back. Don't touch it.
+en|ambiguous|hold|||Please weigh the box with the shipping label.
+en|reported|hold|weigh:lemon|Weigh the lemon box.|The packing slip says “Wrap the pear crate twice.” That's new.
+en|past|hold|||Who told you to stamp the lemon crate yesterday?
+en|deferred|hold|||Seal the box of pears tomorrow morning, just before the truck leaves.
+en|missing|hold|stamp:pear|Stamp the crate of pears.|Correction, stamp the plum crate instead.
+en|self|hold|||I'm going to wrap the lemons myself. Where's the film?
+en|ambiguous|hold|||I can't tell whether we're meant to seal the closer crate or the farther one.
+en|third_party|hold|||The driver volunteered to weigh the pear crate on her way out.
+en|conditional|hold|seal:lemon|Seal up the box of lemons.|Would the pears keep any longer if we were to wrap the pear box?
+en|missing|hold|||Kit, can you weigh that box of plums for me?

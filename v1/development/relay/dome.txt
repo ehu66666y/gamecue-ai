@@ -1,0 +1,61 @@
+# Language | topic | desired result | pending pair | opening line | latest line
+zh|revision|inspect:copper|||小林，银筒帮我检查一下。唉，又叫反了，麻烦检查铜筒。
+zh|distance|clean:silver|||你把远处的望远镜擦一擦，近处的我负责。
+zh|direct|cap:silver|||银色望远镜，劳驾给它盖上镜盖。
+zh|assignment|focus:copper|||本来该我对焦的，偏偏眼镜起雾了。林工，请你给铜镜对焦。
+zh|distance|focus:copper|||帮我调一下焦，就离你近的那台天文望远镜。
+zh|direct|clean:copper|||铜色镜筒上有两枚指印，帮我擦干净吧。
+zh|revision|cap:silver|||给银镜调焦。噢，外面全起雾了，还是给银镜盖镜盖吧。
+zh|reported_then_ask|inspect:silver|||“盖好铜镜”是前一班留的字。林工，我要你检查银镜。
+zh|carry_target|clean:copper|cap:copper|给铜镜盖好镜盖。|先改成擦一下它，镜布就在手边。
+zh|keep|inspect:silver|inspect:silver|检查一下银色镜筒。|不是让你停，按上一个要求继续。
+zh|carry_verb|focus:silver|focus:copper|给铜色望远镜调焦。|我指错了，是另外那台。
+zh|assignment|cap:copper|||银镜这边我收尾。铜色那台请你盖起来。
+zh|revision|cap:copper|inspect:silver|小林，检查银镜。|我改主意了，你检查铜镜。等一下，检查报告有了，你帮我盖好铜镜就行。
+zh|declarative|focus:silver|||我需要你现在就给银色望远镜对好焦，月亮快出云层了。
+zh|withdraw|cancel|focus:silver|给银镜调焦。|别继续了，我撤回那条要求。
+zh|late_stop|cancel|||检查铜筒。还有刚才交班时提到的……哎，先停，取消我刚说的全部操作。
+zh|late_stop|cancel|clean:silver|请擦拭银镜。|换成擦铜镜。等等，布上沾了沙子！都别擦了。
+zh|takeover|cancel|cap:copper|把铜色镜筒盖好。|取消吧，我自己来盖。
+zh|withdraw|cancel|inspect:copper|帮我查看铜色望远镜。|不用查了，刚才那条作废。
+zh|late_stop|cancel|||小林，你给银镜对焦，我来拍。啊，目标已经移到山背后了，当我没说。
+zh|missing|hold|inspect:silver|麻烦检查银筒。|改成检查黑色望远镜，银色那台在清单的下一页。
+zh|third_party|hold|||值班表上写着，小简负责给银镜盖镜盖，我管钥匙。
+zh|ambiguous|hold|||小林，把镜筒擦一下好吗？
+zh|self|hold|clean:copper|清洁铜色镜筒。|我打算给银色那台调焦，今晚想看看木星。
+zh|reported|hold|||“给铜镜对焦”这句台词念起来有点绕。
+zh|deferred|hold|||等今晚参观的人全走了，你再给银色望远镜盖上镜盖。
+zh|past|hold|||上周有人检查铜镜的时候发现了一道划痕。
+zh|ambiguous|hold|||要对焦的是近处的望远镜，还是远处的那台？我看不清编号。
+zh|missing|hold|||请你把黑色镜筒擦干净。
+zh|conditional|hold|focus:silver|给银色那台对焦。|如果我是馆长，我会每晚都检查一下铜镜。
+en|direct|clean:silver|||Lin, would you wipe down the silver tube now? The tour's about to start.
+en|distance|inspect:copper|||I heard a click. Check the telescope nearest to you.
+en|revision|cap:copper|||Cap the silver scope, please. Did I say silver? Sorry, put the cap on the copper one.
+en|direct|focus:silver|||Would you mind adjusting the focus on the silver telescope for me now?
+en|assignment|clean:copper|||I'll deal with the visitors. You clean the copper scope.
+en|distance|cap:silver|||Put the lens cap on the more distant telescope, please.
+en|declarative|inspect:silver|||I'd like you to look over the silver instrument, if you have a second.
+en|revision|focus:copper|||Cover the copper telescope. Oh, there's a break in the clouds! Focus the copper scope instead.
+en|reported_then_ask|clean:silver|||The checklist starts with “focus the copper scope.” What I want you to do right now is clean the silver scope.
+en|keep|cap:copper|cap:copper|Cap the copper tube.|That's still what I want. Go ahead.
+en|carry_verb|inspect:silver|inspect:copper|Examine the copper telescope.|Not that one, Lin. The silver one.
+en|revision|clean:copper|focus:silver|Focus the silver scope.|Try the copper one. Actually, there's a smudge across the whole lens. Just clean the copper one.
+en|assignment|focus:silver|||I thought Sam could do it, but she's downstairs. Lin, can you focus the silver scope?
+en|carry_target|inspect:copper|clean:copper|Dust off the copper scope.|On second thought, inspect it instead. That might be a scratch.
+en|late_stop|cancel|||Take a look at the silver telescope for me, and bring your notes. Oh, the tour's already here. Forget I asked.
+en|withdraw|cancel|clean:copper|Wipe down the copper tube.|Belay that. Leave it alone.
+en|withdraw|cancel|cap:silver|Cover the silver telescope.|Cancel my last instruction, please.
+en|late_stop|cancel|focus:silver|Set the focus on the silver instrument.|Switch to the copper scope. No, wait, the roof's closing. Call the whole thing off.
+en|late_stop|cancel|||Please clean the copper tube while you've got the cloth. Hold on, that's a polishing rag. Stop. Don't clean anything.
+en|takeover|cancel|inspect:silver|Check the silver scope.|Stop there. I'm taking over the inspection myself.
+en|missing|hold|||We've got a school group coming. Focus the black scope for me.
+en|past|hold|cap:copper|Put the cap on the copper scope.|Did you clean the silver telescope last night?
+en|self|hold|||I'll put the cover on the copper telescope on my way downstairs.
+en|conditional|hold|||If I ever get a night to myself, I might try to focus the silver scope by hand.
+en|reported|hold|inspect:copper|Inspect the copper scope.|I said the label reads “cap the silver tube.” I'm practicing the audio guide.
+en|ambiguous|hold|||Can you check the telescope that keeps sticking?
+en|missing|hold|clean:silver|Clean the silver tube.|Actually, it's the black telescope that needs a wipe. Clean that one instead.
+en|deferred|hold|||Once the last guests have left tonight, please cover the silver scope.
+en|third_party|hold|||Maya offered to check the copper telescope. Does she still have a key?
+en|ambiguous|hold|||Do we need to focus the nearer scope or the farther one for this?

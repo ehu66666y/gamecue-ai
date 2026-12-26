@@ -87,6 +87,9 @@ func _operand_guard(text: String, frame: Dictionary, tick: int, offered: String,
 	if u.names.is_empty() and u.actions.is_empty():
 		return {}
 	var line: String = u.line
+	if (u.names.size() == 2 and u.actions.size() == 2 and not u.collision
+			and u.verbs.size() == 2 and _cl_fresh_pair.search(line) != null):
+		return _bind_edit_pair(u.actions[1].ids.keys()[0],u.names[1].ids.keys()[0],"replacement_instruction",text,frame,tick,scene)
 	if _cl_exception.search(line) != null:
 		return _hold("excluded_operand")
 	if _cl_declined_edit.search(line) != null:
@@ -133,6 +136,9 @@ func _read_scope(text: String, frame: Dictionary, tick: int, offered: String, su
 		return reply if reply.route == "cancel" else _hold("unmet_condition")
 	if n > 0 and _cl_reported.search(line) != null:
 		return _hold("observed_event","none")
+	var exchange := _exchange(u,text,frame,tick,offered,subject,reply,scene)
+	if not exchange.is_empty():
+		return exchange
 	if n > 0 and _cl_confusable.search(line) != null:
 		if a == 1 and n == 2 and not u.collision and u.targets.size() == 2 and _cl_exclude.search(line) != null:
 			return _bind_edit_pair(u.actions[0].ids.keys()[0],u.names[0].ids.keys()[0],
@@ -176,6 +182,11 @@ func _read_scope(text: String, frame: Dictionary, tick: int, offered: String, su
 			"pending_authorization", "unavailable", "not_available", "unseen_landmark",
 			"missing_selection", "condition_unverified"]):
 		return {}
+
+	if n == 1 and line.contains(" "):
+		var filled := _read_slots(u,text,frame,tick,scene)
+		if not filled.is_empty():
+			return filled
 
 	var reason := ""
 	if n == 1 and a > 0:

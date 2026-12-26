@@ -34,7 +34,7 @@ namespace LSM.GameAI.Cooperation
         internal Result Answer(string input, TurnContext context, long tick, string offeredVerb, string subject)
         {
             var reply = ReadCandidate(input, context, tick, offeredVerb, subject, out var parsed, out var normalized, out var boundary);
-            if (SealedTurn(boundary) && boundary != "resolved") return reply;
+            if (SealedTurn(boundary) && boundary != "resolved" && boundary != "reported_turn") return reply;
             if (input == null || context == null || input.Length > 256 || input.Length == 0 ||
                 reply.Reason == "invalid" || reply.Reason == "timeout" || reply.Reason == "stale" ||
                 (reply.Route != "preview" && reply.Route != "none" && reply.Route != "clarify" && reply.Route != "cancel"))
@@ -43,13 +43,53 @@ namespace LSM.GameAI.Cooperation
             {
                 var text = normalized ?? Normalize(input);
                 if (boundary == null) boundary = CheckBoundary(text);
+                if ((boundary == "" || boundary == "reported_turn" || boundary == "resolved") &&
+                    normalized != null && text.Length <= 192 && Clause.QuoteHint.IsMatch(text))
+                {
+                    if (parsed == null) parsed = Mark(text,context);
+                    var fresh = AfterQuote(parsed,text,context,tick,reply);
+                    if (fresh != null) return Current = fresh;
+                }
                 if (SealedTurn(boundary) && boundary != "resolved") return Current = FinishBoundary(boundary);
                 if (boundary == "await_signal")
+                {
+                    if (reply.Reason == "deferred" && string.IsNullOrEmpty(subject) &&
+                        string.IsNullOrEmpty(offeredVerb) && Clause.LaterTask.IsMatch(text))
+                        return Current = Hold(boundary);
                     return reply.Route == "preview" ? Current = Hold(boundary) : reply;
+                }
+                if (Clause.StanceHint.IsMatch(text))
+                {
+                    if (Clause.NoAuthority.IsMatch(text)) return Current = Hold("withheld_permission","cancel");
+                    // A withdrawal is already binding. Do not let a later
+                    // clause recovery resurrect speech the speaker disowned.
+                    if (Clause.Framing.IsMatch(text))
+                        return Current = reply.Route == "cancel" ? reply : Hold("staged_speech","none");
+                    if (Clause.Undecided.IsMatch(text))
+                        return Current = reply.Route == "cancel" ? reply : Hold("speaker_undecided");
+                }
+                if (Clause.RolesHint.IsMatch(text) || Clause.AllocationHint.IsMatch(text) || Clause.BackgroundHint.IsMatch(text))
+                {
+                    if (parsed == null) parsed = Mark(text,context);
+                    var role = ReadRoles(parsed,text,context,tick,offeredVerb ?? "",subject ?? "",reply);
+                    if (role != null) return Current = role;
+                }
+                if (!string.IsNullOrEmpty(subject) && !string.IsNullOrEmpty(offeredVerb) &&
+                    Clause.CarryHint.IsMatch(text))
+                {
+                    if (parsed == null) parsed = Mark(text,context);
+                    var change = ChangeChoice(parsed,text,context,tick,offeredVerb,subject,reply);
+                    if (change != null) return Current = change;
+                }
                 if (Clause.RejectCue.IsMatch(text))
                 {
                     var guarded = OperandGuard(text, context, tick, offeredVerb ?? "", reply, ref parsed);
                     if (guarded != null) return Current = guarded;
+                }
+                if (Clause.Reconsider.IsMatch(text))
+                {
+                    var corrected = Reconsider(text, context, tick, offeredVerb ?? "", subject ?? "", reply, ref parsed);
+                    if (corrected != null) return Current = corrected;
                 }
                 if (boundary == "resolved" || glossary == null || text.Length > 192) return reply;
                 if (Latest.Pivot.IsMatch(text) && !Latest.Indirect.IsMatch(text))

@@ -17,7 +17,22 @@ def install(files, cs, gd, replace, component):
     rules.update(component("intent/closure").patterns(grammar))
     rules.update(component("intent/polarity").patterns(grammar))
     rules.update(component("intent/direct").patterns(grammar))
+    rules.update(component("pragmatics/grammar").patterns(grammar))
+    slots = component("pragmatics/constructions")
+    rules.update(slots.patterns(grammar))
+    rules.update(component("pragmatics/exchange").patterns(grammar))
+    rules.update(component("pragmatics/stance").patterns(grammar))
+    rules.update(component("pragmatics/roles").patterns(grammar))
+    rules.update(component("pragmatics/allocation").patterns(grammar))
+    rules.update(component("pragmatics/transitions").patterns(grammar))
+    rules.update(component("pragmatics/restart").patterns(grammar))
+    rules.update(component("pragmatics/background").patterns(grammar))
+    slot_cs, slot_gd = slots.sources()
+    hints = component("speed/hints")
     for name, pattern in rules.items():
+        probe = pattern if isinstance(pattern, grammar.Presence) else None
+        if probe is not None:
+            pattern = probe.pattern()
         # PCRE2 (Godot) rejects backslash-u escapes in regex source.
         pattern = pattern.replace(r"\u3400-\u9fff", "\u3400-\u9fff")
         if r"\u" in pattern or r"\U" in pattern:
@@ -27,8 +42,15 @@ def install(files, cs, gd, replace, component):
         terms = json.dumps(scopes.literals(expression, compiler), ensure_ascii=False)
         field = name.title().replace("_", "")
         csharp.append(f"            internal static readonly LiteralGuard {field} = new LiteralGuard({literal}, 40, {terms});")
+        if probe is not None:
+            literal = json.dumps(hints.compile_boolean(probe), ensure_ascii=False)
         godot.append(f"static var _cl_{name} := RegEx.create_from_string({literal})")
     source = (HERE / "Discourse.cs").read_text("utf8")
+    revision = HERE.parent / "pragmatics"
+    source = source.replace("// REPAIRS", (revision / "Repair.cs.inc").read_text("utf8") + "\n" + slot_cs + "\n" +
+                            (revision / "Exchange.cs.inc").read_text("utf8") + "\n" +
+                            (revision / "Roles.cs.inc").read_text("utf8") + "\n" +
+                            (revision / "Transitions.cs.inc").read_text("utf8"))
     files[cs + "ClauseReading.cs"] = source.replace("// PATTERNS", "\n".join(csharp)).encode()
     name = gd + "speech_reader.gd"
     # A fully spelled positive operand may be present in a live-only
@@ -41,6 +63,10 @@ def install(files, cs, gd, replace, component):
                 "\t\ttick: int, scene: Dictionary) -> Dictionary:\n\tif _missing_scene(text,frame,scene):")
     replace(files, name, gd_guard, gd_guard.replace("if _missing_scene", "if _glossary != null and _missing_scene"))
     files[name] += ("\n\n" + "\n".join(godot) + "\n\n" + (HERE / "discourse.gd.inc").read_text("utf8")).encode()
+    files[name] += ("\n\n" + (revision / "repair.gd.inc").read_text("utf8") + "\n\n" + slot_gd + "\n\n" +
+                    (revision / "exchange.gd.inc").read_text("utf8") + "\n\n" +
+                    (revision / "roles.gd.inc").read_text("utf8") + "\n\n" +
+                    (revision / "transitions.gd.inc").read_text("utf8")).encode()
     spot = "                if (Latest.Pivot.IsMatch(text) && !Latest.Indirect.IsMatch(text))"
     replace(files, cs+"FinalIntent.cs", spot,
             """                var scopedReply = ReadScope(text, context, tick, offeredVerb ?? "", subject ?? "", reply, ref parsed);

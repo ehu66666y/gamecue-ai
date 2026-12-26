@@ -3,6 +3,16 @@
 @ = registered operation, # = observed item, ~ = addressee. All matches
 run against the current turn. Syntactic repair never grants permission.
 """
+class Presence:
+    """A yes/no search. Keep special patterns separate from literal words."""
+    def __init__(self, terms, *expressions):
+        self.literals = terms.split("|")
+        self.expressions = expressions
+
+    def pattern(self):
+        return "|".join([*self.literals, *self.expressions])
+
+
 START = r"\A(?:~[,! ]{0,3})?"
 END = r"(?:,? (?:please|thanks))?[ .!…]{0,5}\z"
 SEP = r"[ ,.;!?…—-]{1,6}"

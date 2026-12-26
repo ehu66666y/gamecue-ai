@@ -10,6 +10,8 @@ namespace LSM.GameAI.Cooperation
 // PATTERNS
         }
 
+// REPAIRS
+
         // "A ... actually the B one". Both the shared noun and the
         // distinguishing prefix have to be attested by the application.
         string ResolveChineseEllipsis(TurnContext frame, string from, string prefix)
@@ -212,6 +214,9 @@ namespace LSM.GameAI.Cooperation
             var u = parsed ?? (parsed = Mark(text,frame));
             if (u.Names.Count == 0 && u.Actions.Count == 0) return null;
             var line = u.Line;
+            if (u.Names.Count == 2 && u.Actions.Count == 2 && !u.Collision &&
+                u.Verbs.Count == 2 && Clause.FreshPair.IsMatch(line))
+                return BindEditPair(u.Actions[1].Ids.First(),u.Names[1].Ids.First(),"replacement_instruction",text,frame,tick);
             if (Clause.Exception.IsMatch(line))
                 return Hold("excluded_operand");
             if (Clause.DeclinedEdit.IsMatch(line))
@@ -260,6 +265,8 @@ namespace LSM.GameAI.Cooperation
                 return reply.Route == "cancel" ? reply : Hold("unmet_condition");
             if (n > 0 && Clause.Reported.IsMatch(line))
                 return Hold("observed_event","none");
+            var exchange = Exchange(u,text,frame,tick,offered,subject,reply);
+            if (exchange != null) return exchange;
             if (n > 0 && Clause.Confusable.IsMatch(line))
             {
                 if (a == 1 && n == 2 && !u.Collision && u.Targets.Count == 2 && Clause.Exclude.IsMatch(line))
@@ -315,6 +322,12 @@ namespace LSM.GameAI.Cooperation
                 reply.Reason == "unavailable" || reply.Reason == "not_available" ||
                 reply.Reason == "unseen_landmark" || reply.Reason == "missing_selection" ||
                 reply.Reason == "condition_unverified") return null;
+
+            if (n == 1 && line.IndexOf(' ') >= 0)
+            {
+                var filled = ReadSlots(u,text,frame,tick);
+                if (filled != null) return filled;
+            }
 
             // Resolve the entire request before substituting a subject from
             // history. An operation or name in a separate caution cannot

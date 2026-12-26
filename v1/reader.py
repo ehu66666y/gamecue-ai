@@ -128,17 +128,7 @@ def screen_boundaries(files, gd, replace):
         raise ValueError("Colliding filter bits")
     replace(files, name, "\tif _v1_detached.search(folded) != null:",
             '\tvar proof: int = scan.get("_raw_proof", -1)\n\tif _v1_detached.search(folded) != null:')
-    for shift, key in enumerate(("interrupt","partial","deferred","detached","veto"), first):
-        evidence = compiler._proof(rules[key], True)
-        if not evidence or shift > 61:
-            continue
-        mask = 1 << shift
-        for _, _, part in evidence:
-            table.setdefault(part, [0, 0, 0])[2] |= mask
-        search = f"_v1_{key}.search(folded)"
-        # A missing proof only bypasses a provably negative search. Match
-        # offsets for reported speech still come from the original expression.
-        replace(files, name, search, f"({search} if (proof & {mask}) != 0 else null)")
+    component("speed/partition").render(files, name, rules, replace, compiler, table, first)
     rows = "".join(f"\t{k}: {json.dumps(row)},\n" for k,row in sorted(table.items()))
     replace(files, name, old, "const SURFACE_TESTS := {\n" + rows + "}")
 
@@ -193,3 +183,9 @@ def install(files, cs, gd, replace):
     component("speed/install").scope_filters(files, gd, replace)
     component("gd_lexical/install").install(files, cs, gd, replace)
     component("sessions/epoch/install").install(files, cs, gd, replace)
+    component("grounding/install").install(files, cs, gd, replace, component)
+    component("morphology/install").install(files, cs, gd, replace, component)
+    component("aspect/install").install(files, cs, gd, replace, component)
+    component("read_cost/install").install(files, cs, gd, replace, component)
+    component("sessions/reservations/install").install(files, cs, gd, replace)
+    component("speed/observation").install(files, gd, replace)

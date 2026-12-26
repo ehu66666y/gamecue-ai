@@ -28,7 +28,7 @@ func _v1_finish(boundary: String) -> Dictionary:
 func _answer(text: String, frame: Dictionary, tick: int, offered_verb: String, subject: String) -> Dictionary:
 	var scan := {}
 	var reply := _read_candidate(text, frame, tick, offered_verb, subject, scan)
-	if scan.has("boundary") and _v1_sealed(scan.boundary) and scan.boundary != "resolved":
+	if scan.has("boundary") and _v1_sealed(scan.boundary) and scan.boundary not in ["resolved","reported_turn"]:
 		return reply
 	if (text.is_empty() or text.length() > 256 or frame.is_empty()
 			or reply.reason in ["invalid","timeout","stale"]
@@ -37,20 +37,61 @@ func _answer(text: String, frame: Dictionary, tick: int, offered_verb: String, s
 		return reply
 	var folded: String = scan.text if scan.has("text") else Language._normalize(text)
 	var boundary: String = scan.boundary if scan.has("boundary") else _v1_boundary(folded, scan)
+	if (boundary in ["","reported_turn","resolved"] and scan.has("text") and folded.length() <= 192
+			and _cl_quote_hint.search(folded) != null):
+		if not scan.has("turn"):
+			scan.turn = _mark(folded,frame.items)
+		var fresh := _after_quote(scan.turn,folded,frame,tick,reply,scan.get("scene",{}))
+		if not fresh.is_empty():
+			_current = fresh
+			return current()
 	if _v1_sealed(boundary) and boundary != "resolved":
 		return _v1_finish(boundary)
 	if boundary == "await_signal":
-		if reply.route == "preview":
+		if (reply.route == "preview" or (reply.reason == "deferred" and subject == ""
+				and offered_verb == "" and _cl_later_task.search(folded) != null)):
 			_current = _hold(boundary)
 			return current()
 		return reply
 	var marked: Dictionary = scan.get("turn", {})
+	if _cl_stance_hint.search(folded) != null:
+		if _cl_no_authority.search(folded) != null:
+			_current = _hold("withheld_permission","cancel")
+			return current()
+		if _cl_framing.search(folded) != null:
+			_current = reply if reply.route == "cancel" else _hold("staged_speech","none")
+			return current()
+		if _cl_undecided.search(folded) != null:
+			_current = reply if reply.route == "cancel" else _hold("speaker_undecided")
+			return current()
+	if (_cl_roles_hint.search(folded) != null or _cl_allocation_hint.search(folded) != null
+			or _cl_background_hint.search(folded) != null):
+		if marked.is_empty():
+			marked = _mark(folded,frame.items)
+		var role := _read_roles(marked,folded,frame,tick,offered_verb,subject,reply,scan.get("scene",{}))
+		if not role.is_empty():
+			_current = role
+			return current()
+	if subject != "" and offered_verb != "" and _cl_carry_hint.search(folded) != null:
+		if marked.is_empty():
+			marked = _mark(folded,frame.items)
+		var change := _change_choice(marked,folded,frame,tick,offered_verb,subject,reply,scan.get("scene",{}))
+		if not change.is_empty():
+			_current = change
+			return current()
 	if _cl_reject_cue.search(folded) != null:
 		if marked.is_empty():
 			marked = _mark(folded, frame.items)
 		var guarded := _operand_guard(folded,frame,tick,offered_verb,reply,marked,scan.get("scene",{}))
 		if not guarded.is_empty():
 			_current = guarded
+			return current()
+	if _cl_reconsider.search(folded) != null:
+		if marked.is_empty():
+			marked = _mark(folded,frame.items)
+		var corrected := _reconsider(folded,frame,tick,offered_verb,subject,reply,marked,scan.get("scene",{}))
+		if not corrected.is_empty():
+			_current = corrected
 			return current()
 	if (boundary == "resolved" or _glossary == null or folded.length() > 192
 			or (folded.length() > 96 and folded.to_utf16_buffer().size() > 384)):

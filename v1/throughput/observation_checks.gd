@@ -149,5 +149,43 @@ func _init() -> void:
 	check(port.submit(superseded,"open amber lamp", tick+2).route == "stale", "superseded draft")
 	check(port.submit(current,"open amber lamp", tick+3).route == "preview", "latest draft")
 	port.stop()
+	direct_checks(pristine)
 	print("OBSERVATION_CHECKS ",checks," failed=",failures)
 	quit(1 if failures else 0)
+
+
+# Consult the same mutable observation twice, then alter it *between* calls.
+# An internal re-read may share prior validation only for the same input.
+func direct_checks(pristine: Dictionary) -> void:
+	frame = pristine.duplicate(true)
+	frame.items.resize(3)
+	frame.items[0].label = "amber lamp"
+	frame.items[1].label = "blue lamp"
+	frame.items[1].names = ["blue lamp"]
+	tick += 5
+	var turn := reader.ask("Open the blue lamp. No, the amber lamp instead.",frame,tick)
+	check(turn.route == "preview" and turn.target == "slot_0","repaired pair")
+	check(reader._live._one_read == null, "no input after direct call")
+	var token: String = turn.token
+	check(not token.is_empty(), "preview token")
+	frame.items[0].generation += 1
+	check(not reader.confirm(token,frame,tick+1,gate), "generation changed before approval")
+	turn = reader.ask("open amber lamp",frame,tick+2)
+	check(not turn.token.is_empty() and turn.token != token, "fresh generation has a new ticket")
+	check(reader.confirm(turn.token,frame,tick+3,gate),"fresh generation approved")
+	frame.items[2].verbs.erase("open")
+	check(not reader.settle(turn.token,frame,tick+4,gate,apply),"different candidate changed before commit")
+	frame.items[1].names.append("amber lamp")
+	turn = reader.ask("open amber lamp",frame,tick+5)
+	check(turn.route == "clarify" and turn.token == "", "new ambiguity")
+	frame.items[1].names.pop_back()
+	frame.items[0].verbs.erase("open")
+	turn = reader.ask("Open the blue lamp. No, the amber lamp instead.",frame,tick+6)
+	check(turn.route != "preview" and turn.token == "", "forbidden correction does not revert")
+	frame.items[0].verbs.append("open")
+	turn = reader.ask("open amber lamp",frame,tick+7)
+	check(reader.confirm(turn.token,frame,tick+8,gate), "recovered after denial")
+	frame.items.back().names.append("amber lamp")
+	check(not reader.settle(turn.token,frame,tick+9,gate,apply),"changed alias at settlement")
+	check(reader._live._one_read == null and writes == 1,"no stale effect or retained read")
+	reader.invalidate()

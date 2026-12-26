@@ -33,6 +33,8 @@ STOP_ZH = (
     r"(?:(?:啊|哎|哦|唉|哎呀|不对|不行|还是|等等|等一下|算了|先|那就|哎算了|那啥|改主意了)[ ,!…—]*){0,3}"
     r"(?:(?:这|那|刚才那|刚刚那|之前那|前面那)(?:条|句|个|件事|一步|个操作|个要求)"
     r"(?:话|指令|命令|请求)?(?:就|先)?(?:算了|当我没说|不算(?:数)?|作废|撤销|撤回|取消|不用了)"
+    r"|我(?:现在|决定|要|想|已经|这就)?(?:撤销|撤回|收回|取消|作废)(?:我)?(?:刚才的?|刚刚的?|之前的?|上一个|这(?:一)?[个条次]|那(?:一)?[个条次])?"
+    r"(?:要求|指令|命令|请求|决定|说的话|安排|授权)(?:了)?"
     r"|(?:全部|全都|都|刚才说的都|刚刚说的都|前面说的都|刚才的都)?(?:取消|撤回|撤销|作废)(?:一下|了|上一步)?"
     r"|(?:什么都|啥都|都)?(?:先)?(?:别|不要|不用|不必)(?:再|去)?"
     r"(?:做|动|弄|干|管|碰|搞|执行|继续|操作|处理|麻烦|忙活|折腾)(?:了|它了|这个了)?"
@@ -52,6 +54,9 @@ STOP_EN = (
     r"|(?:scratch|cancel|scrap|disregard|undo|retract|withdraw|ignore|forget|drop|abort|skip)"
     r" (?:all (?:of )?(?:it|that|this)|(?:the |my )?(?:whole thing|last (?:order|request|instruction|change|step)|"
     r"previous (?:order|request|instruction|change))|that|it|everything|both|what i (?:just )?said|i (?:ever )?said anything)"
+    r"|(?:i(?:'m| am) (?:withdrawing|retracting|cancelling|canceling|taking back|revoking)|"
+    r"i (?:withdraw|retract|cancel|take back|revoke)|(?:i've|i have) (?:withdrawn|retracted|cancelled|canceled|revoked))"
+    r" (?:it|that|(?:my|the|that|this) (?:last |previous |whole |entire )?(?:request|order|instruction|command|plan|decision|permission))"
     r"|call (?:it|that|the whole thing) off|i(?:'ll| will) (?:take (?:care of|over)|handle|do) (?:it|that)(?: myself)?)"
     r"(?:,? please)?"
 )
