@@ -68,5 +68,49 @@ class ReaderCompiler(unittest.TestCase):
         self.assertEqual(new.count("_hear_result(text,frame,tick,offered_verb,subject,scan,shown)"), 1)
 
 
+    @unittest.skipIf(install.tree is None, "No optional regex syntax tree")
+    def test_clause_proof_uses_only_the_original_marked_line(self):
+        sample = '''const MASK_WORDS := {
+}
+const LETTERS4 := {
+}
+const LETTERS5 := {
+}
+static var _cl_retract := RegEx.create_from_string("(?:cancel|停下)")
+static var _cl_future := RegEx.create_from_string("(?i)notyet")
+func _passes():
+	turn._required = required
+func _read_scope():
+	var line: String = u.line
+	if _cl_retract.search(line) != null:
+		return _cl_retract.search(text)
+	return _cl_future.search(line)
+func _complement():
+	var line: String = u.line
+	line = "new"
+	return _cl_retract.search(line)
+'''
+
+        def patch(source):
+            files = {"speech_reader.gd": source.encode()}
+
+            def replace(table, key, before, after):
+                self.assertEqual(table[key].count(before.encode()), 1)
+                table[key] = table[key].replace(before.encode(), after.encode())
+
+            install.scope_filters(files, "", replace)
+            return files["speech_reader.gd"].decode()
+
+        result = patch(sample)
+        self.assertEqual(result.count("if (hints &"), 1)
+        self.assertIn('u.get("_required", -1)', result)
+        self.assertIn("return _cl_future.search(line)", result)
+        self.assertIn("return _cl_retract.search(text)", result)
+        self.assertIn("return _cl_retract.search(line)", result)
+        self.assertEqual(patch(sample.replace("turn._required", "unknown")), sample.replace("turn._required", "unknown"))
+        with self.assertRaisesRegex(ValueError, "Recheck clause subject"):
+            patch(sample.replace("if _cl_retract", 'line = "other"\n\tif _cl_retract'))
+
+
 if __name__ == "__main__":
     unittest.main()

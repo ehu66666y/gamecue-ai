@@ -16,6 +16,7 @@ def install(files, cs, gd, replace, component):
     rules.update(component("intent/commitments").patterns(grammar,frames))
     rules.update(component("intent/closure").patterns(grammar))
     rules.update(component("intent/polarity").patterns(grammar))
+    rules.update(component("intent/direct").patterns(grammar))
     for name, pattern in rules.items():
         # PCRE2 (Godot) rejects backslash-u escapes in regex source.
         pattern = pattern.replace(r"\u3400-\u9fff", "\u3400-\u9fff")

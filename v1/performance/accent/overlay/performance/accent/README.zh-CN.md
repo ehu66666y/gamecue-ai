@@ -38,6 +38,28 @@ func submit_ticket(ticket: Advisor.Ticket, remaining_ms: int) -> int:
 
 单独复制运行时代码时，应同时包含 `StoryAdvisor`、`StoryWorker` 和 `LocalStoryWire`。对应的 Godot 文件是 `story_advisor.gd`、`story_worker.gd` 和 `local_story_wire.gd`。
 
+## 用 GesturePerformance 指定一个手势
+
+如果游戏已经知道角色习惯用哪个动作，就用 `BeginCue`。例如，向导解释规则时习惯抬起食指，审阅器可以否决抬指，但不能临时换成点头。需要习惯评分器挑选候选时，继续使用 `Begin`。
+
+```csharp
+var priority = new System.Collections.Generic.Dictionary<string, int> {
+    { "index_raise", handBusy ? 0 : 900 }, { "small_nod", 1000 }
+};
+var ticket = actor.BeginCue(worker, nowMs, frame, "index_raise", priority, remainingMs, "two_beats");
+```
+
+```gdscript
+var priority := {"index_raise": 0 if hand_busy else 900, "small_nod": 1000}
+var ticket := actor.begin_cue(worker, now_ms, frame, "index_raise", priority, remaining_ms, "two_beats")
+```
+
+最后一个参数是可省略的观察标记。动作标识必须在角色目录中，且区分大小写。指定动作只会替换提名分数，游戏还须把这个动作的优先级设为 1 到 1000。缺失或为零时返回 `blocked`，动作标识或优先级表无效时返回 `invalid`。剩余时长、动作资格和冷却照常检查。满足这些条件后，如果 `LocalOnly` 为真或审阅器尚未就绪，返回空票据，状态为 `unavailable`。可使用普通后台实例、自定义提供方或 Windows Accent 模式。只有 `StartAccent` 会改写指令和提示词。
+
+表演控制器会自行提交审阅。保留原票据用于 `Tick` 和 `ConfirmVisible`。同一修订重复调用会返回空值，仍在执行的原票据继续有效，截止时间不变。如果在该修订内换动作、撤销许可，或在 `Begin` 和 `BeginCue` 之间切换，正在等待的任务或播放中的动作都会中断。即使本次跳过，下次请求也要增加修订号。旧修订和其他说话者都不能接管票据。
+
+每次采样和绘制时都要检查当前动作许可。审阅通过后由原有动作模型计算幅度，只有本次采样确实影响了可见姿势，才确认对应画面。若审阅器否决，角色保持静止。游戏确认观察到静止时，才可记入 `none` 记录。
+
 ## 发给本地程序的内容
 
 游戏仍提交原始指令和 JSON。只有一个候选时，后台线程先用原有 `LocalStoryWire` 校验指令、字段、数量、取值范围及重复键。校验或转换失败返回 `invalid`，不会把原文补发给程序。提交阶段也可能提前拒绝格式不合规的数据。转换时间计入原有截止时间。
@@ -60,4 +82,6 @@ Gesture: palm out. Scene: roof. wind rises. Speaking: look up. Tone: Quiet-2.0.
 python -I -B -S .\performance\accent\check.py --scratch "$env:TEMP" --dotnet (Get-Command dotnet).Source --engine "$godot"
 ```
 
-只测 C# 可省略 `--engine`。两端会对照同一份期望字节，并检查自定义提供方收到的原始内容。Windows 上的 `pipe=1` 表示还会从 [AccentChecks.cs](AccentChecks.cs) 临时编译本地测试程序，实际检查两种启动方式发出的数据、无效输入、超时、取消和恢复。其他平台显示 `pipe=0`。这些检查只验证传输行为，不加载模型，也不测模型判断效果。
+只测 C# 可省略 `--engine`。两端会对照同一份期望字节，并检查自定义提供方收到的原始内容。Windows 上的 `pipe=1` 表示还会从 [AccentChecks.cs](AccentChecks.cs) 临时编译本地测试程序，实际检查两种启动方式发出的数据、无效输入、超时、取消和恢复。其他平台显示 `pipe=0`。
+
+[C# 测试](CueChecks.cs)和 [Godot 测试](cue_checks.gd)使用预设答复验证指定动作、撤权和可见记录。同时测试两端时还会对比存档摘要。测试不加载语言模型，也不评估模型的判断质量。

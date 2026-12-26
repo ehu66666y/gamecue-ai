@@ -190,5 +190,6 @@ def install(files, cs, gd, replace):
     component("managed_speed/install").install(files, cs, gd, replace)
     component("intent/install").install(files, cs, gd, replace, component)
     component("intent/single_pass").install(files, cs, gd, replace)
+    component("speed/install").scope_filters(files, gd, replace)
     component("gd_lexical/install").install(files, cs, gd, replace)
     component("sessions/epoch/install").install(files, cs, gd, replace)

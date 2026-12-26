@@ -30,10 +30,12 @@
   ],
   "performance/accent": [
     "performance/accent/AccentChecks.cs",
+    "performance/accent/CueChecks.cs",
     "performance/accent/README.md",
     "performance/accent/README.zh-CN.md",
     "performance/accent/accent_checks.gd",
-    "performance/accent/check.py"
+    "performance/accent/check.py",
+    "performance/accent/cue_checks.gd"
   ],
   "sessions": [
     "sessions/README.md",

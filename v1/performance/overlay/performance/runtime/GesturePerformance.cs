@@ -37,7 +37,7 @@ namespace LSM.GameAI
         GesturePlayer _player;
         long _clock, _deadline, _end, _reportUntil, _sampleAt;
         int _revision = -1, _job, _index, _ttl;
-        bool _speaking, _approved;
+        bool _speaking, _approved, _nominated;
         float _gain;
 
         public bool Ready { get; private set; }
@@ -164,27 +164,52 @@ namespace LSM.GameAI
             if (!f.Allowed || !SameBeat(f) || _frame.Speaking && !f.Speaking ||
                 remainingMs <= 0 || priority == null || priority.Count > _catalog.Length) return false;
             // Match GestureTendency's ordinal IDs, even with a case-insensitive host dictionary.
+            bool permitted = false;
             foreach (var pair in priority)
-                if (pair.Key == Candidate) return pair.Value > 0 && pair.Value <= 1000;
-            return false;
+            {
+                if (_nominated && (Array.IndexOf(_catalog, pair.Key) < 0 || pair.Value < 0 || pair.Value > 1000))
+                    return false;
+                if (pair.Key != Candidate) continue;
+                permitted = pair.Value > 0 && pair.Value <= 1000;
+                if (!_nominated) return permitted;
+            }
+            return permitted;
         }
 
         /// <summary>Increasing line revision. Missing/zero priorities forbid the pose. Null scores use GCH1.</summary>
         public StoryAdvisor.Ticket Begin(StoryWorker worker, long nowMs, GestureDirection.Frame frame,
             IReadOnlyDictionary<string, int> priority, int remainingMs, string observation = "",
-            string role = "", string[] words = null, IReadOnlyDictionary<string, int> scores = null)
+            string role = "", string[] words = null, IReadOnlyDictionary<string, int> scores = null) =>
+            BeginLine(worker, nowMs, frame, priority, remainingMs, observation, role, words, scores, null);
+
+        /// <summary>Nominate one authorized pose for review. Local-only settings skip this request.</summary>
+        public StoryAdvisor.Ticket BeginCue(StoryWorker worker, long nowMs, GestureDirection.Frame frame,
+            string cue, IReadOnlyDictionary<string, int> priority, int remainingMs, string observation = "") =>
+            BeginLine(worker, nowMs, frame, priority, remainingMs, observation, "", null, null, cue ?? "");
+
+        // A null cue is reserved for Begin. Invalid nominations retire the revision like any other skip.
+        StoryAdvisor.Ticket BeginLine(StoryWorker worker, long nowMs, GestureDirection.Frame frame,
+            IReadOnlyDictionary<string, int> priority, int remainingMs, string observation,
+            string role, string[] words, IReadOnlyDictionary<string, int> scores, string cue)
         {
             // An old onset does not own the active clock or ticket. Never resubmit a revision.
             if (!Ready || frame.Speaker != _speaker || frame.Revision < _revision) return null;
+            bool nominated = cue != null;
             if (frame.Revision == _revision)
             {
-                if (_turn != null && !StillPermitted(frame, priority, remainingMs)) Cut("interrupted");
+                if (_turn != null && (_nominated != nominated || nominated && cue != Candidate ||
+                    !StillPermitted(frame, priority, remainingMs))) Cut("interrupted");
                 return null;
             }
             if (!Advance(nowMs)) return null;
             Cut("guarded");
             ReviewChoice = -1;
             _revision = frame.Revision; // Busy, declined and skipped lines also retire the revision.
+            if (nominated)
+            {
+                if (Array.IndexOf(_catalog, cue) < 0) { Status = "invalid"; return null; }
+                scores = new Dictionary<string, int>(StringComparer.Ordinal) { { cue, 1000 } };
+            }
             if (!frame.Allowed || !Refresh(frame) ||
                 observation != "" && !_actor.Observe(nowMs, observation)) return null;
 
@@ -196,7 +221,11 @@ namespace LSM.GameAI
             int last = _ids.LastIndexOf(plan.Candidate);
             long age = last < 0 ? Recovery : Math.Min(Recovery, nowMs - _times[last]);
             if (age < _settings.CooldownMs) { Status = "cooldown"; return null; }
-            if (!_settings.LocalOnly && (worker == null || !worker.Ready)) { Status = "unavailable"; return null; }
+            if (nominated && _settings.LocalOnly || !_settings.LocalOnly && (worker == null || !worker.Ready))
+            {
+                Status = "unavailable";
+                return null;
+            }
 
             _wall.Restart();
             _ttl = plan.TtlMs;
@@ -206,6 +235,7 @@ namespace LSM.GameAI
             _index = 1 + Array.IndexOf(choices, plan.Candidate);
             if (_index == 0) { Cut("cooldown"); return null; }
             Candidate = plan.Candidate;
+            _nominated = nominated;
             _frame = frame;
             _speaking = frame.Speaking;
             _deadline = nowMs + _ttl;

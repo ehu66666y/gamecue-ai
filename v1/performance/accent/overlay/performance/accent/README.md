@@ -38,6 +38,28 @@ A successful launch starts the thread. Readiness follows loading. Submit only a 
 
 When copying individual runtime sources, include `StoryAdvisor`, `StoryWorker` and `LocalStoryWire` together. In Godot the corresponding files are `story_advisor.gd`, `story_worker.gd` and `local_story_wire.gd`.
 
+## Nominate one pose with GesturePerformance
+
+Use `BeginCue` when the game knows which gesture fits the actor. For example, a guide may raise one finger when explaining a rule. The reviewer can decline that gesture. It cannot substitute a nod. Use the normal `Begin` if the habit scorer should choose the candidate.
+
+```csharp
+var priority = new System.Collections.Generic.Dictionary<string, int> {
+    { "index_raise", handBusy ? 0 : 900 }, { "small_nod", 1000 }
+};
+var ticket = actor.BeginCue(worker, nowMs, frame, "index_raise", priority, remainingMs, "two_beats");
+```
+
+```gdscript
+var priority := {"index_raise": 0 if hand_busy else 900, "small_nod": 1000}
+var ticket := actor.begin_cue(worker, now_ms, frame, "index_raise", priority, remaining_ms, "two_beats")
+```
+
+The last parameter is an optional observation marker. A cue is a case-sensitive catalog ID. It replaces only the proposal scores. The host must also grant the cue a priority of 1–1000. Missing or zero permission yields `blocked`. A malformed ID or priority map yields `invalid`. Duration limits, eligibility and cooldowns still apply. `LocalOnly` must be false and the reviewer must be ready. Otherwise an eligible cue returns no ticket with `unavailable`. You can use a normal worker, a provider or the Windows Accent worker. Only `StartAccent` changes the instructions and prompt.
+
+The controller submits the offer itself. Keep the original ticket for `Tick` and `ConfirmVisible`. A repeated onset returns null and never extends the deadline. Keep the first ticket while its status is active. Changing the cue, revoking permission or switching between `Begin` and `BeginCue` on that revision interrupts the active pose or pending job. Use a higher revision for the next request, even after a skip. Older revisions and other speakers cannot take over the ticket.
+
+Continue checking the pose permission on every sample and at draw time. A Yes vote lets the normal motion model compute the weight. Only confirm the exact frame that actually contributed to a visible pose. A No vote leaves the actor still. Only witnessed stillness can create a `none` receipt.
+
 ## What crosses the pipe
 
 The game submits the original instructions and JSON unchanged. For one candidate the background thread first checks the original `LocalStoryWire` policy, including exact instructions, field names, counts, bounds and duplicate keys. Invalid input yields `invalid` without sending a fallback to the executable. The existing submission limits can reject malformed frames earlier. Conversion spends the original deadline.
@@ -60,4 +82,6 @@ From the developer package root, point `$godot` at the Godot 4.8 console executa
 python -I -B -S .\performance\accent\check.py --scratch "$env:TEMP" --dotnet (Get-Command dotnet).Source --engine "$godot"
 ```
 
-Omit `--engine` for C# only. Both hosts check the same byte expectations and provider passthrough. On Windows, `pipe=1` also exercises both startup modes with a disposable local test executable built from [AccentChecks.cs](AccentChecks.cs). It verifies frames and checks invalid input, timeout, cancellation and recovery without opening a model. Other platforms report `pipe=0`. These tests measure transport correctness only.
+Omit `--engine` for C# only. Both hosts check the same byte expectations and provider passthrough. On Windows, `pipe=1` also exercises both startup modes with a disposable local test executable built from [AccentChecks.cs](AccentChecks.cs). It verifies frames and checks invalid input, timeout, cancellation and recovery. Other platforms report `pipe=0`.
+
+[C# cue checks](CueChecks.cs) and [Godot cue checks](cue_checks.gd) use a scripted reviewer to test nomination, revocation and visible receipts. With both hosts enabled the command compares their save digests. It does not load a language model or assess the quality of its votes.

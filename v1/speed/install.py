@@ -53,6 +53,16 @@ def _parse(pattern):
     return nodes if nodes.state.flags == re.UNICODE else None
 
 
+# Prefer stems over grammatical fragments when a branch has several
+# witnesses. Any choice is a necessary condition on the original RegEx.
+# This list only changes work done on misses. It has no action vocabulary.
+_COMMON = frozenset("""
+the and you not for can any one all his her let but how get was thi hat
+wit don ave ing are had she its him our has hey her ver
+""".split())
+_PARTICLES = frozenset("我的你了是他就和人个在有行吗它不还这那要着把给先说来对们一最等下")
+
+
 @lru_cache(maxsize=8192)
 def _fragment(word, surface):
     """Choose one necessary lookup. Ranking affects cost only, never acceptance."""
@@ -79,6 +89,12 @@ def _fragment(word, surface):
                 cost = 5
             elif not part.strip(" \ue000\ue001\ue002,.?!'"):
                 cost = 1200
+            if width == 1 and part in _PARTICLES:
+                cost = 180
+            elif width == 3 and (part[0] == " " or part[-1] == " "):
+                cost *= 4
+            elif width == 3 and part in _COMMON:
+                cost *= 5
             options.append((cost, table, key))
     return min(options)
 
@@ -243,6 +259,66 @@ def _filters(files, gd, replace):
         return SEARCH.sub(guard, body)
 
     files[key] = METHOD.sub(method, files[key].decode()).encode()
+
+
+def scope_filters(files, gd, replace):
+    """Use free lanes in the same scan for the later, masked-clause passes.
+
+    Operate on the final patterns. A test on a substring, a raw utterance,
+    or an edited slot must never borrow a proof for the original line.
+    """
+    if tree is None:
+        return
+    key = gd + "speech_reader.gd"
+    source = files[key].decode()
+    names = ("MASK_WORDS", "LETTERS4", "LETTERS5")
+    if "turn._required = required" not in source:
+        return
+    tables = [_table(source, name) for name in names]
+    initial = len(MARKED)
+    selected = """
+        narrated retract future reported confusable uncertain title
+        interrupted resume corrected supplement part exception declined_edit
+        refusal joint_denial retained_op exclude
+    """.split()
+    if initial + len(selected) > 56 or any(
+            n >> 56 == 20 and (n & ((1 << 56)-1)) >> initial
+            for _, table in tables for row in table.values() for n in row):
+        raise ValueError("Overlapping marked clause filters")
+    masks = {}
+    for bit, name in enumerate(selected, initial):
+        tag = "_cl_" + name
+        match = re.search(r"^static var " + tag + r" := RegEx.create_from_string\(("+QUOTED+r")\)$", source, re.M)
+        proof = _proof(json.loads(match[1]), False) if match else None
+        if not proof:
+            continue
+        masks[tag] = 1 << bit
+        for _, table, code in proof:
+            row = tables[table][1].setdefault(code, [])
+            if not row or row[-1] >> 56 != 20:
+                row.append(20 << 56)
+            row[-1] |= 1 << bit
+    if not masks:
+        return
+    for name, (old, table) in zip(names, tables):
+        entries = "".join(f"\t{k}: {json.dumps(row)},\n" for k, row in sorted(table.items()))
+        replace(files, key, old, "const "+name+" := {\n"+entries+"}")
+
+    def scope(match):
+        body = match[0]
+        if match[1] not in ("_operand_guard", "_read_scope"):
+            return body
+        binding = "\tvar line: String = u.line"
+        if body.count(binding) != 1 or re.search(r"^\s*(?:line|u|u\.line)\s*[+:]?=[^=]", body, re.M):
+            raise ValueError("Recheck clause subject " + match[1])
+        body = body.replace(binding, binding + '\n\tvar hints: int = u.get("_required", -1)')
+
+        def guarded(hit):
+            mask = masks.get(hit[1])
+            return f"({hit[0]} if (hints & {mask}) != 0 else null)" if mask else hit[0]
+        return re.sub(r"(_cl_\w+)\.search\(line\)", guarded, body)
+
+    files[key] = METHOD.sub(scope, files[key].decode()).encode()
 
 
 def _ledger(files, gd, replace):

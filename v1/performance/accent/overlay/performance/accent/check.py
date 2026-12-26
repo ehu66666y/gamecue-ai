@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import tempfile
@@ -97,11 +98,7 @@ def run(root, *args):
     return log
 
 
-def dotnet(root, sdk, dev):
-    runtime = dev / "DevKit/CSharp/Runtime"
-    for script in ("LocalStoryWire.cs", "StoryWorker.cs", "StoryAdvisor.cs"):
-        shutil.copyfile(runtime / script, root / script)
-    shutil.copyfile(HERE / "AccentChecks.cs", root / "AccentChecks.cs")
+def compile_project(root, sdk):
     (root / "NuGet.Config").write_text("<configuration><packageSources><clear/></packageSources></configuration>")
     (root / "StoryWorker.csproj").write_text("""<Project Sdk="Microsoft.NET.Sdk">
 <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework>
@@ -111,7 +108,15 @@ def dotnet(root, sdk, dev):
             "-p:UseSharedCompilation=false", "-p:NuGetAudit=false"]
     run(root, sdk, "restore", "StoryWorker.csproj", "--configfile", "NuGet.Config", *opts)
     run(root, sdk, "build", "StoryWorker.csproj", "-c", "Release", "--no-restore", *opts)
-    output = root / "bin/Release/net10.0"
+    return root / "bin/Release/net10.0"
+
+
+def dotnet(root, sdk, dev):
+    runtime = dev / "DevKit/CSharp/Runtime"
+    for script in ("LocalStoryWire.cs", "StoryWorker.cs", "StoryAdvisor.cs"):
+        shutil.copyfile(runtime / script, root / script)
+    shutil.copyfile(HERE / "AccentChecks.cs", root / "AccentChecks.cs")
+    output = compile_project(root, sdk)
     if os.name == "nt":
         for mode in ("accent", "standard"):
             shutil.copytree(output, root / mode)
@@ -129,6 +134,34 @@ def godot(root, exe, dev):
                "--script", "res://accent_checks.gd")
 
 
+def cue_checks(root, tool, dev, gd):
+    # Keep the three-file transport check independent of the performance controller.
+    root.mkdir()
+    sdk = dev / "DevKit" / ("Godot/addons/gamecue_reader" if gd else "CSharp/Runtime")
+    sources = {name: sdk for name in ("StoryAdvisor", "StoryWorker", "LocalStoryWire", "GesturePlayer",
+                                     "GestureWeights", "GestureRecollection")}
+    for stem, module in (("GestureDirection", "direction"), ("GestureTendency", "tendency"),
+                         ("GestureHabits", "habits"), ("GestureRetention", "habits/retention"),
+                         ("GesturePerformance", "performance")):
+        sources[stem] = dev / module / "runtime"
+    for stem, folder in sources.items():
+        name = re.sub(r"(?<!^)([A-Z])", r"_\1", stem).lower() + ".gd" if gd else stem + ".cs"
+        shutil.copyfile(folder / name, root / name)
+    shutil.copyfile(dev / "habits/studio/studio.gch", root / "studio.gch")
+    if gd:
+        shutil.copyfile(HERE / "cue_checks.gd", root / "cue_checks.gd")
+        (root / "project.godot").write_text('config_version=5\n[application]\nconfig/name="Cue"\n')
+        log = run(root, tool, "--headless", "--path", root, "--log-file", root / "checks.log",
+                  "--script", "res://cue_checks.gd")
+    else:
+        shutil.copyfile(HERE / "CueChecks.cs", root / "CueChecks.cs")
+        log = run(root, tool, compile_project(root, tool) / "StoryWorker.dll")
+    match = re.findall(r"^CUE PASS ([0-9a-f]{64})\r*$", log, re.MULTILINE)
+    if len(match) != 1:
+        raise ValueError(log[-1800:])
+    return match[0]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--developer", type=Path, default=HERE.parents[1])
@@ -141,13 +174,21 @@ def main():
         root = Path(temp)
         data = vectors()
         (root / "vectors.tsv").write_text(data, encoding="ascii", newline="\n")
+        receipts = set()
         for run_host, tool in ((dotnet, args.dotnet), (godot, args.engine)):
             if tool:
-                log = run_host(root, tool.resolve(strict=True), args.developer.resolve(strict=True))
+                exe = tool.resolve(strict=True)
+                dev = args.developer.resolve(strict=True)
+                log = run_host(root, exe, dev)
                 expected = f"ACCENT PASS {len(data.splitlines())} pipe={int(os.name == 'nt')}"
                 if log.splitlines().count(expected) != 1:
                     raise ValueError(log[-1800:])
                 print(run_host.__name__, expected)
+                receipt = cue_checks(root / ("cue-" + run_host.__name__), exe, dev, run_host is godot)
+                receipts.add(receipt)
+                print(run_host.__name__, "CUE PASS", receipt)
+        if len(receipts) != 1:
+            raise ValueError("BeginCue visible receipts differ between hosts")
 
 
 if __name__ == "__main__":

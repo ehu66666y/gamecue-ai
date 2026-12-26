@@ -71,6 +71,7 @@ var _job := 0
 var _index := 0
 var _speaking := false
 var _approved := false
+var _nominated := false
 var _gain := 0.0
 
 
@@ -209,22 +210,46 @@ func _still_permitted(f: Frame, priority: Variant, remaining_ms: Variant) -> boo
 			or _frame.speaking and not f.speaking or not remaining_ms is int or remaining_ms <= 0
 			or not priority is Dictionary or priority.size() > _catalog.size()):
 		return false
+	var permitted := false
 	for id in priority:
+		if _nominated and (not id is String or id not in _catalog):
+			return false
+		if not _nominated and not is_same(id, _candidate):
+			continue
+		var value: Variant = priority[id]
+		if _nominated and (not value is int or value < 0 or value > 1000):
+			return false
 		if is_same(id, _candidate):
-			var value: Variant = priority[id]
-			return value is int and value > 0 and value <= 1000
-	return false
+			permitted = value is int and value > 0 and value <= 1000
+			if not _nominated:
+				return permitted
+	return permitted
 
 
 ## Increasing line revision. Missing/zero priorities forbid the pose. Null scores use GCH1.
 func begin(worker: Worker, now_ms: Variant, frame: Frame, priority: Variant, remaining_ms: Variant,
 		observation: Variant = "", role: Variant = "", words: Variant = [], scores: Variant = null) -> Advisor.Ticket:
+	return _begin_line(worker, now_ms, frame, priority, remaining_ms, observation, role, words, scores, null)
+
+
+## Nominate one authorized pose for review. Local-only settings skip this request.
+func begin_cue(worker: Worker, now_ms: Variant, frame: Frame, cue: Variant, priority: Variant,
+		remaining_ms: Variant, observation: Variant = "") -> Advisor.Ticket:
+	return _begin_line(worker, now_ms, frame, priority, remaining_ms, observation, "", [], null,
+			cue if cue is String else "")
+
+
+# A null cue is reserved for begin. Invalid nominations retire the revision like any other skip.
+func _begin_line(worker: Worker, now_ms: Variant, frame: Frame, priority: Variant, remaining_ms: Variant,
+		observation: Variant, role: Variant, words: Variant, scores: Variant, cue: Variant) -> Advisor.Ticket:
 	# An old onset does not own the active clock or ticket. Never resubmit a revision.
 	if (not _ready or frame == null or not is_same(frame.speaker, _speaker) or not frame.revision is int
 			or frame.revision < _revision or frame.revision > Player.MAX_ID):
 		return null
+	var nominated: bool = cue != null
 	if frame.revision == _revision:
-		if _turn != null and not _still_permitted(frame, priority, remaining_ms):
+		if _turn != null and (_nominated != nominated or nominated and not is_same(cue, _candidate)
+				or not _still_permitted(frame, priority, remaining_ms)):
 			_cut("interrupted")
 		return null
 	if not _advance(now_ms):
@@ -232,6 +257,11 @@ func begin(worker: Worker, now_ms: Variant, frame: Frame, priority: Variant, rem
 	_cut("guarded")
 	_review_choice = -1
 	_revision = frame.revision
+	if nominated:
+		if cue not in _catalog:
+			_status = "invalid"
+			return null
+		scores = {cue: 1000}
 	if (not is_same(frame.allowed, true) or not _refresh(frame) or not observation is String
 			or not observation.is_empty() and not _actor.observe(now_ms, observation)):
 		return null
@@ -248,7 +278,7 @@ func begin(worker: Worker, now_ms: Variant, frame: Frame, priority: Variant, rem
 	if age < _settings.cooldown_ms:
 		_status = "cooldown"
 		return null
-	if not _settings.local_only and (worker == null or not worker.ready):
+	if (nominated and _settings.local_only) or (not _settings.local_only and (worker == null or not worker.ready)):
 		_status = "unavailable"
 		return null
 	_wall_deadline = Time.get_ticks_msec() + plan.ttl_ms
@@ -263,6 +293,7 @@ func begin(worker: Worker, now_ms: Variant, frame: Frame, priority: Variant, rem
 		_cut("cooldown")
 		return null
 	_candidate = plan.candidate
+	_nominated = nominated
 	_frame = Frame.new(frame.speaker, frame.scene, frame.plot, frame.beat, frame.tone,
 		frame.revision, frame.allowed, frame.speaking)
 	_speaking = frame.speaking
