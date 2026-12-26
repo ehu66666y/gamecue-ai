@@ -10,7 +10,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 BASE = HERE.parent / "next"
-VERSION = "1.0.0-rc.2"
+VERSION = "1.0.0"
 LEGACY = "513245aa3e025ac23bd39f17fd0f3bd2de02a0bc4d145bb20317637f045b1a75"
 SDK = "DevKit/"
 CS = SDK + "CSharp/Runtime/"

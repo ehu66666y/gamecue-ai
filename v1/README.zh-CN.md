@@ -1,10 +1,17 @@
-# GameCue AI 1.0 开发版
+# GameCue AI 1.0.0
 
-[English](README.md) · [引擎接入](engines/README.zh-CN.md) · [首次新场景盲测](evidence/4ab/charts/INDEX.zh-CN.md) · [验收协议](assessment/PROTOCOL.zh-CN.md)
+[English](README.md) · [引擎接入](engines/README.zh-CN.md) · [首次盲测](evidence/4ab/charts/INDEX.zh-CN.md) · [验收协议](assessment/PROTOCOL.zh-CN.md)
 
 让角色及时回应，允许玩家中途改口，让宿主保留最后决定权。小模型在端侧解释当前输入，场景只提供可感知的对象。更慢的剧情模型可以在后台判断一次表演是否合适。游戏演示只用于理解接口，接入新的关卡、模拟环境或设备后需要重新验收。
 
-**RC1 未通过发布验收。** 八个新场景共 704 条合成对话，三端各答对 657 条，识别 112/112 次撤销，出现 5 次错提议。不能据此开启自动确认。正式版下载仍指向 [0.9.7](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.9.7)。
+**[下载开发包](https://github.com/ehu66666y/gamecue-ai/releases/download/v1.0.0/GameCue-AI-1.0.0-developer.zip)** · [Windows x64 完整开发包](https://github.com/ehu66666y/gamecue-ai/releases/download/v1.0.0/GameCue-AI-1.0.0-developer-win-x64.zip) · [试玩与全部下载](https://github.com/ehu66666y/gamecue-ai/releases/tag/v1.0.0)
+
+## 先选一个入口
+
+- 在 Godot 或 Unity 里接收玩家请求，先看[接入指南](engines/README.zh-CN.md)。输入开始时撤销旧票，提交时生成预览，确认时重新核对权限。
+- 让编程助手协助接入，先解压任一开发包，再把整个 `Developer` 目录交给它。`skills/gamecue-field/SKILL.md` 负责关卡接入和回放，`skills/gamecue-models/SKILL.md` 负责换模，`skills/gamecue-acting/SKILL.md` 负责剧情和手势。
+- 需要本地转换工具时，下载 Windows x64 完整版。它不含可任意分发的模型库。把自己有权使用的模型放进 `Models`，先运行 `swap.cmd` 查看计划。[四份固定权重的记录](evidence/model-swap/README.zh-CN.md)
+- 想了解效果，查看[1.0.0 回放报告](release/README.zh-CN.md)。两组早期候选版盲测均未通过。正式版在同一批已知数据上复测，部分计时超过目标，尚无新的独立盲测结果。
 
 ## 从源码开始
 
@@ -16,7 +23,7 @@ python -I -B -S -X utf8 v1/check_kit.py --developer .artifacts/Developer --dotne
 python -I -B -S -X utf8 v1/export.py --developer .artifacts/Developer --out .artifacts/packs --smoke
 ```
 
-打开生成目录的 `GUIDE.zh-CN.md`。让开发助手读取 `skills/gamecue-field/SKILL.md`，需要换模型时读取 `skills/gamecue-models/SKILL.md`，需要接入角色动作时读取 `skills/gamecue-acting/SKILL.md`。三个入口都依赖同一目录内的文档，建议保留整个开发包。
+解压后先读开发包内的 `GUIDE.zh-CN.md`。要从源代码重建带原生工具的版本，请参考[故事进程](worker/README.zh-CN.md)与 `v1/export.py --help`。
 
 | 要解决的问题 | 入口 |
 |---|---|

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="374" viewBox="0 0 1000 374" role="img" aria-labelledby="caption">
+<title id="caption">正式包首轮口令解析耗时，P95，毫秒</title>
+<rect width="1000" height="374" rx="12" fill="#f7f6ef"/>
+<g font-family="system-ui, sans-serif" font-size="16" fill="#142f36">
+<text x="32" y="42" font-size="25" font-weight="700">首轮口令解析时间  ·  P95</text>
+<text x="965" y="40" text-anchor="end" fill="#476167">GameCue AI 1.0.0   /   Windows x64   /   ms</text>
+<text x="32" y="70" fill="#476167">每个面板、每种环境各 256 条。虚线标出 1 毫秒目标。</text>
+<text x="189" y="112" font-size="21" font-weight="700">4A</text>
+<path d="M242 124v193" stroke="#9a5d24" stroke-dasharray="5 4" stroke-width="1.6"/>
+<text x="32" y="158" font-weight="600">.NET 10</text>
+<rect x="189" y="146" width="55.17" height="14" fill="#a4421d"/>
+<text x="249.173" y="158" font-size="15" fill="#a4421d" font-weight="600">1.041</text>
+<text x="32" y="226" font-weight="600">Godot 4.8</text>
+<rect x="189" y="214" width="98.42" height="14" fill="#a4421d"/>
+<text x="292.421" y="226" font-size="15" fill="#a4421d" font-weight="600">1.857</text>
+<text x="32" y="294" font-weight="600">Unity Mono</text>
+<rect x="189" y="282" width="38.49" height="14" fill="#177169"/>
+<text x="232.4939" y="294" font-size="15" fill="#177169" font-weight="600">0.726</text>
+<text x="388" y="112" font-size="21" font-weight="700">4B</text>
+<path d="M441 124v193" stroke="#9a5d24" stroke-dasharray="5 4" stroke-width="1.6"/>
+<rect x="388" y="146" width="42.41" height="14" fill="#177169"/>
+<text x="435.4106" y="158" font-size="15" fill="#177169" font-weight="600">0.800</text>
+<rect x="388" y="214" width="133.24" height="14" fill="#a4421d"/>
+<text x="526.242" y="226" font-size="15" fill="#a4421d" font-weight="600">2.514</text>
+<rect x="388" y="282" width="57.19" height="14" fill="#a4421d"/>
+<text x="450.187" y="294" font-size="15" fill="#a4421d" font-weight="600">1.079</text>
+<text x="587" y="112" font-size="21" font-weight="700">4C</text>
+<path d="M640 124v193" stroke="#9a5d24" stroke-dasharray="5 4" stroke-width="1.6"/>
+<rect x="587" y="146" width="38.36" height="14" fill="#177169"/>
+<text x="630.3561" y="158" font-size="15" fill="#177169" font-weight="600">0.724</text>
+<rect x="587" y="214" width="49.40" height="14" fill="#177169"/>
+<text x="641.396" y="226" font-size="15" fill="#177169" font-weight="600">0.932</text>
+<rect x="587" y="282" width="39.82" height="14" fill="#177169"/>
+<text x="631.8242" y="294" font-size="15" fill="#177169" font-weight="600">0.751</text>
+<text x="786" y="112" font-size="21" font-weight="700">4D</text>
+<path d="M839 124v193" stroke="#9a5d24" stroke-dasharray="5 4" stroke-width="1.6"/>
+<rect x="786" y="146" width="34.64" height="14" fill="#177169"/>
+<text x="825.6408" y="158" font-size="15" fill="#177169" font-weight="600">0.654</text>
+<rect x="786" y="214" width="50.03" height="14" fill="#177169"/>
+<text x="841.032" y="226" font-size="15" fill="#177169" font-weight="600">0.944</text>
+<rect x="786" y="282" width="41.87" height="14" fill="#177169"/>
+<text x="832.87" y="294" font-size="15" fill="#177169" font-weight="600">0.790</text>
+<text x="32" y="351" fill="#476167">仅含本地读取。启动、后台生成与玩家确认另计。</text>
+</g>
+</svg>

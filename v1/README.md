@@ -1,10 +1,17 @@
-# GameCue AI 1.0 development
+# GameCue AI 1.0.0
 
 [简体中文](README.zh-CN.md) · [Engine setup](engines/README.md) · [First unseen scenes](evidence/4ab/charts/INDEX.md) · [Protocol](assessment/PROTOCOL.md)
 
 Handle a change of mind while a player is still speaking. A small on-device reader works with a list of things the character can perceive. The host checks permissions and commits the action. A slower model can review an optional gesture in the background. The games illustrate the interfaces. New levels, simulations and devices need their own evaluation.
 
-**RC1 missed the release criteria.** Each runtime matched 657 of 704 synthetic turns across eight new scenes and caught 112 of 112 withdrawals. Five proposals were wrong. Keep explicit confirmation in place. The published download remains [0.9.7](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.9.7).
+**[Download the developer kit](https://github.com/ehu66666y/gamecue-ai/releases/download/v1.0.0/GameCue-AI-1.0.0-developer.zip)** · [Windows x64 with tools](https://github.com/ehu66666y/gamecue-ai/releases/download/v1.0.0/GameCue-AI-1.0.0-developer-win-x64.zip) · [Player builds and all downloads](https://github.com/ehu66666y/gamecue-ai/releases/tag/v1.0.0)
+
+## Pick a starting point
+
+- Read the [engine guide](engines/README.md) for Godot or Unity. Revoke the old ticket on input onset, preview the new request on submission and check authority again on confirmation.
+- For a coding agent, extract either kit and give it the complete `Developer` directory. Start with `skills/gamecue-field/SKILL.md` for integration and replay, `skills/gamecue-models/SKILL.md` for model changes, or `skills/gamecue-acting/SKILL.md` for optional character gestures.
+- For local conversion, use the Windows x64 kit. Supply your own authorized models under `Models` and run `swap.cmd` to see the plan. [Four fixed model trials](evidence/model-swap/README.md)
+- For accuracy, read the [1.0.0 replay report](release/README.md). Both earlier candidates failed their blind trials. The release revisits those known sets and exceeds the latency budget on some panels. A new independent blind trial is pending.
 
 ## Build from source
 
@@ -16,7 +23,7 @@ python -I -B -S -X utf8 v1/check_kit.py --developer .artifacts/Developer --dotne
 python -I -B -S -X utf8 v1/export.py --developer .artifacts/Developer --out .artifacts/packs --smoke
 ```
 
-Start with `GUIDE.md` in the assembled kit. Point your assistant at `skills/gamecue-field/SKILL.md` for integration, `skills/gamecue-models/SKILL.md` for a model change or `skills/gamecue-acting/SKILL.md` for gestures. Keep the kit intact so the three skills can find their local references.
+Open `GUIDE.md` inside the generated kit. For the Windows build with native tools, see the [worker build](worker/README.md) and `v1/export.py --help`.
 
 | Task | Start here |
 |---|---|

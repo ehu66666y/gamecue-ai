@@ -1,25 +1,30 @@
 # GameCue AI
 
-[English](README.md) · [v0.9.7](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.9.7) · [![构建与验证](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml) · [Apache-2.0](LICENSE) · [作者 LSM](https://github.com/ehu66666y) · [1.0 开发与实测](v1/README.zh-CN.md)
+[English](README.md) · [v1.0.0](https://github.com/ehu66666y/gamecue-ai/releases/tag/v1.0.0) · [![构建与验证](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml) · [Apache-2.0](LICENSE) · [作者 LSM](https://github.com/ehu66666y)
 
-GameCue AI 面向**游戏与具身智能仿真**。我们的目标是让端侧应用在使用大模型时，仍能快速、准确地回应。角色只看得见一部分环境，拿不准时可以请更强的模型复核。玩家一接管，它就该停手。角色能看到什么、获准做什么、最后做成了什么，都由宿主核验。
+“帮我拿红杯子……等等，改拿蓝的。”玩家一开口改主意，旧预览就失效。要是角色已经看不见蓝杯子，可以先追问。**GameCue AI** 为游戏与具身智能仿真提供端侧动作预览，尽量缩短响应时间、减少误选。宿主决定角色看得见什么、能做什么，以及动作是否真正生效。
 
-## 从 0.9.7 开始
+## 体验 1.0
 
-[Windows 离线试玩](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.9.7/GameCue-Studio-0.9.7-win-x64.zip) · [Godot 插件](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.9.7/GameCue-Godot-0.9.7.zip) · [Godot 示例](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.9.7/GameCue-Godot-Example-0.9.7.zip) · [Unity 本地包](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.9.7/com.lsm.gameai-0.9.7.tgz) · [全部下载](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.9.7)
+**[离线试玩《第三声铃》](https://github.com/ehu66666y/gamecue-ai/releases/download/v1.0.0/GameCueAI-1.0.0-ThirdChime-Windows-x64-Local.zip)** · [自带通义千问的剧情版](https://github.com/ehu66666y/gamecue-ai/releases/download/v1.0.0/GameCueAI-1.0.0-ThirdChime-Windows-x64-Story.zip) · [Godot 示例](https://github.com/ehu66666y/gamecue-ai/releases/download/v1.0.0/GameCue-Godot-Example-1.0.0.zip) · [Unity 包](https://github.com/ehu66666y/gamecue-ai/releases/download/v1.0.0/com.lsm.gameai-1.0.0.tgz) · [全部下载](https://github.com/ehu66666y/gamecue-ai/releases/tag/v1.0.0)
 
-**让同伴听懂一次改口。** Windows 玩家解压后双击 `GameCueStudio.exe`，按 **F2** 打开调音台。先说“把钢琴调高”，再说“把它调低”，最后说“换成鼓组”。核对待执行的对象和动作，按取消，观察音量是否保持不变。运行 `TheThirdChime.exe` 可以看到剧情、最近动作和本地模型如何共同决定角色是否抬手。两款小场景只演示接法。
+把 Windows x64 压缩包完整解压，双击 `ThirdChime.exe`，按**空格**开场。留意阿翎说话时抬手的时机。按 **H** 占用右手，再按 **1** 重说台词，观察动作变化。剧情版会让本地 CPU 模型在后台判断这一次是否适合做手势。[按键说明](v1/chime/PLAY.zh-CN.md)
 
-| 你想做什么 | 从哪里开始 |
-| --- | --- |
-| 接进自己的游戏 | [引擎安装](next/engines/README.zh-CN.md) · [开发指南](next/README.zh-CN.md) · [轻量开发包](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.9.7/GameCue-AI-0.9.7-devkit.zip) · [Windows 完整开发包](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.9.7/GameCue-AI-0.9.7-developer-win-x64.zip) |
-| 让 AI Agent 接入 | [游戏接入 Skill](next/Developer/skills/gamecue-field/SKILL.md) · [换模型 Skill](next/Developer/skills/gamecue-models/SKILL.md) · [大模型复核 Skill](skills/gamecue-review/SKILL.md) |
-| 做具身智能仿真 | [局部感知与权限](docs/EMBODIED.zh-CN.md) · [接入状态预测](next/Developer/forecast/README.zh-CN.md) · [保留动作习惯](next/Developer/habits/retention/README.zh-CN.md) |
-| 验证一次部署 | [自己的场景](next/Developer/field/README.zh-CN.md) · [测试记录](next/release/README.zh-CN.md) · [离线图表和数据](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.9.7/GameCue-AI-0.9.7-evidence.zip) · [校验表](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.9.7/SHA256SUMS.txt) |
+| 想做什么 | 从这里开始 |
+|---|---|
+| 接入自己的游戏 | [Godot 4.8 插件](https://github.com/ehu66666y/gamecue-ai/releases/download/v1.0.0/GameCue-Godot-1.0.0.zip) · [Unity 2022.3 与 Godot 接入](v1/engines/README.zh-CN.md) · [改口和撤销](v1/sessions/overlay/sessions/README.zh-CN.md) |
+| 让 AI 编程助手协助接入 | [含三个 Skills 的开发包](https://github.com/ehu66666y/gamecue-ai/releases/download/v1.0.0/GameCue-AI-1.0.0-developer.zip) · [如何选择 Skill](v1/README.zh-CN.md) |
+| 替换本地模型 | [Windows x64 完整开发包](https://github.com/ehu66666y/gamecue-ai/releases/download/v1.0.0/GameCue-AI-1.0.0-developer-win-x64.zip) · [哪些能复用，哪些要重训](v1/adaptation/overlay/SWAP.zh-CN.md) · [四个模型的实测](v1/evidence/model-swap/README.zh-CN.md) |
+| 模拟视野受限的角色 | [感知与决策边界](docs/EMBODIED.zh-CN.md) · [密集场景](v1/density/README.zh-CN.md) · [手势记忆](v1/evidence/acting/EPISODES.zh-CN.md) |
+| 核查实测结果 | [报告与图表](v1/release/README.zh-CN.md) · [离线数据附件](https://github.com/ehu66666y/gamecue-ai/releases/download/v1.0.0/GameCue-AI-1.0.0-evidence.zip) · [SHA-256 校验表](https://github.com/ehu66666y/gamecue-ai/releases/download/v1.0.0/SHA256SUMS.txt) |
 
-**正式版保留玩家确认。** 初次盲测答对 656/704 条。修复后对同一批题复测，答对 **676/704**，识别 **112/112** 次撤销，未发现错提议，仍漏掉 26 次动作。复测成绩不能用来估计陌生游戏的准确率。游戏始终核验现场、权限和执行结果。
+这些演示只用来帮助理解一个简单交互。接入大型关卡时，请用实际物体密度、遮挡和中途打断重新测试。接入实体设备时，运动限幅和紧急停止仍由独立控制器负责。
 
-[可选研究附件](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.9.7/GameCue-AI-0.9.7-research.zip)提供整数投票与动作候选排序实验，不参与正式版动作执行。根目录传统 SDK 保留 0.8.0 兼容接口。新版使用 `next/` 下的源码。请用不同工程接入两套 SDK。
+## 能听懂玩家最后一句吗？
+
+1.0.0 在两批已用于开发的合成对话中答对 **1,388/1,408 条（98.58%）**，识别了 224/224 次撤销，未发现错误提议或模拟误写。两批题首次作为盲测时，早期候选版分别答对 657/704、609/704。1.0.0 尚未做新一轮盲测。
+
+**请保留玩家确认。** 这些用例里没出现的错误，在陌生关卡里仍可能发生。Godot 部分测试的 P95 超过了 1 毫秒目标。[测试协议](v1/assessment/PROTOCOL.zh-CN.md) · [上个正式版 0.9.7](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.9.7)
 
 <details>
 <summary>0.8 兼容资源、雨亭、渡口与历史测试</summary>

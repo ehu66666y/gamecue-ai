@@ -1,25 +1,30 @@
 # GameCue AI
 
-[简体中文](README.zh-CN.md) · [v0.9.7](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.9.7) · [![Build and verify](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml) · [Apache-2.0](LICENSE) · [LSM](https://github.com/ehu66666y) · [1.0 development and results](v1/README.md)
+[简体中文](README.zh-CN.md) · [v1.0.0](https://github.com/ehu66666y/gamecue-ai/releases/tag/v1.0.0) · [![Build and verify](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml) · [Apache-2.0](LICENSE) · [LSM](https://github.com/ehu66666y)
 
-GameCue AI helps **games and embodied AI simulations** respond quickly and accurately on the device. A character can work with a partial view, ask for help from a stronger model and still stop the moment the player takes over. The host owns observations, permissions and the final effect.
+GameCue AI helps **games and embodied AI simulations** turn player requests into low-latency, on-device action previews. “Get the red cup. Wait, the blue one.” The first preview expires as the player starts speaking again. If the blue cup is missing, the host can ask for clarification. It still owns perception, permission and execution.
 
-## Start with 0.9.7
+## Try 1.0
 
-[Offline Windows player](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.9.7/GameCue-Studio-0.9.7-win-x64.zip) · [Godot add-on](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.9.7/GameCue-Godot-0.9.7.zip) · [Godot project](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.9.7/GameCue-Godot-Example-0.9.7.zip) · [Unity package](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.9.7/com.lsm.gameai-0.9.7.tgz) · [All downloads](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.9.7)
+**[Play The Third Chime offline](https://github.com/ehu66666y/gamecue-ai/releases/download/v1.0.0/GameCueAI-1.0.0-ThirdChime-Windows-x64-Local.zip)** · [With bundled Qwen](https://github.com/ehu66666y/gamecue-ai/releases/download/v1.0.0/GameCueAI-1.0.0-ThirdChime-Windows-x64-Story.zip) · [Godot example](https://github.com/ehu66666y/gamecue-ai/releases/download/v1.0.0/GameCue-Godot-Example-1.0.0.zip) · [Unity package](https://github.com/ehu66666y/gamecue-ai/releases/download/v1.0.0/com.lsm.gameai-1.0.0.tgz) · [All downloads](https://github.com/ehu66666y/gamecue-ai/releases/tag/v1.0.0)
 
-**Try changing your mind.** Extract the Windows player, open `GameCueStudio.exe` and press **F2** for the mixer. Ask to turn the piano up, then down, then switch to the drums. Check the proposed action and object. Cancel and see whether the volume stays put. Open `TheThirdChime.exe` to see how a story beat, recent gestures and a local model influence a character’s next movement. Both scenes are small teaching examples.
+Extract either Windows x64 ZIP and start `ThirdChime.exe`. Press **M** for English and **Space** to start. Watch the counter clerk's hand as she speaks. Press **H** to occupy it, then **1** to repeat a line. The Story edition lets a local CPU model review optional gestures in the background. [Controls](v1/chime/PLAY.md)
 
-| Goal | Start here |
-| --- | --- |
-| Add it to a game | [Engine installation](next/engines/README.md) · [Developer guide](next/README.md) · [Portable kit](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.9.7/GameCue-AI-0.9.7-devkit.zip) · [Full Windows kit](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.9.7/GameCue-AI-0.9.7-developer-win-x64.zip) |
-| Work with a coding agent | [Integration skill](next/Developer/skills/gamecue-field/SKILL.md) · [Model swap skill](next/Developer/skills/gamecue-models/SKILL.md) · [Model review skill](skills/gamecue-review/SKILL.md) |
-| Prototype embodied AI | [Partial observations and authority](docs/EMBODIED.md) · [Predicted state](next/Developer/forecast/README.md) · [Gesture history](next/Developer/habits/retention/README.md) |
-| Check a deployment | [Test your scene](next/Developer/field/README.md) · [Measurements](next/release/README.md) · [Offline charts and data](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.9.7/GameCue-AI-0.9.7-evidence.zip) · [Checksums](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.9.7/SHA256SUMS.txt) |
+| I want to… | Start here |
+|---|---|
+| Connect a game | [Godot 4.8 add-on](https://github.com/ehu66666y/gamecue-ai/releases/download/v1.0.0/GameCue-Godot-1.0.0.zip) · [Unity 2022.3 and Godot guide](v1/engines/README.md) · [Dialogue sessions](v1/sessions/overlay/sessions/README.md) |
+| Give my coding agent the integration steps | [Developer kit with three Skills](https://github.com/ehu66666y/gamecue-ai/releases/download/v1.0.0/GameCue-AI-1.0.0-developer.zip) · [How to pick a Skill](v1/README.md) |
+| Replace a local model | [Windows x64 developer kit](https://github.com/ehu66666y/gamecue-ai/releases/download/v1.0.0/GameCue-AI-1.0.0-developer-win-x64.zip) · [Reuse and retraining](v1/adaptation/overlay/SWAP.md) · [Four-model trial](v1/evidence/model-swap/README.md) |
+| Simulate a character with a partial view | [Perception and host authority](docs/EMBODIED.md) · [Dense scenes](v1/density/README.md) · [Gesture memory](v1/evidence/acting/EPISODES.md) |
+| Check the measurements | [Report and charts](v1/release/README.md) · [Offline evidence](https://github.com/ehu66666y/gamecue-ai/releases/download/v1.0.0/GameCue-AI-1.0.0-evidence.zip) · [SHA-256](https://github.com/ehu66666y/gamecue-ai/releases/download/v1.0.0/SHA256SUMS.txt) |
 
-**Keep player confirmation enabled.** The first blind run matched 656/704. After the repairs, 0.9.7 matched **676/704** on the same cases and recognized **112/112** withdrawals. We saw no wrong proposals in this replay and 26 missed actions. This does not estimate accuracy in a new game. The host rechecks the scene, permissions and result.
+The samples isolate small decisions. Test the object density, interruptions and visibility rules of your own world. For physical hardware, keep an independent controller responsible for motion limits and stopping.
 
-The [optional research archive](https://github.com/ehu66666y/gamecue-ai/releases/download/v0.9.7/GameCue-AI-0.9.7-research.zip) contains offline integer voting and gesture ranking experiments with no execution authority. The root SDK preserves 0.8.0 compatibility. Build 0.9.7 from `next/` and keep the two SDKs in separate projects.
+## How often did it get the last request right?
+
+Version 1.0.0 matched **1,388/1,408 (98.58%)** synthetic conversations on two sets used during development. It recognized 224/224 cancellations, with zero wrong previews or unintended simulated writes. On first exposure to the same sets, two earlier candidates scored 657/704 and 609/704. No fresh blind study has run on 1.0.0.
+
+**Keep confirmation enabled.** A zero count on these cases cannot establish safety on new scenes. Some Godot runs exceeded our 1 ms P95 target. [Test protocol](v1/assessment/PROTOCOL.md) · [Prior release 0.9.7](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.9.7)
 
 <details>
 <summary>0.8 compatibility, Rain Shelter, the ferry and earlier measurements</summary>

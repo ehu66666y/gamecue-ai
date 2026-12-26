@@ -1,5 +1,16 @@
 # 更新记录
 
+## 1.0.0 · 2026-12-26
+
+[Release and downloads](https://github.com/ehu66666y/gamecue-ai/releases/tag/v1.0.0) · [Measurements](v1/release/README.md) · [实测与限制](v1/release/README.zh-CN.md)
+
+- Change a target, switch operations, revisit a prior preview or cancel without reusing the old confirmation. Recheck capabilities and current scene identity before the host commits.
+- Inspect local model changes before rebuilding vectors and calibrated heads. Add optional background gesture review, memory of witnessed events and two offline Windows editions of The Third Chime.
+- Ship Godot and Unity packages, portable and Windows developer kits, three integration skills and a separate evidence archive. Fix local story workers running from Unicode directories.
+- Replaying two previously seen sets yielded 1,388/1,408 matches per host, 224/224 cancellations, no wrong previews and no unintended simulated writes. Some P95 readings exceeded 1 ms. No new blind trial was run for this release.
+
+1.0.0 提供中文和英文开发手册、引擎接入、按需换模、连续改口与撤销、可选的手势记忆和两版《第三声铃》。两批旧题复测 98.58%，部分环境的 P95 超过目标。上线前请用自己的场景和权限策略验收。
+
 ## 0.9.7 · 2026-12-22
 
 [Release and downloads](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.9.7) · [English verification](next/release/README.md) · [中文验收记录](next/release/README.zh-CN.md)

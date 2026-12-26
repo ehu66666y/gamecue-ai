@@ -4,6 +4,14 @@
 
 GameCue AI is licensed under [Apache-2.0](LICENSE). Only submit work you have the right to contribute. Section 5 governs contributions intentionally submitted for inclusion unless expressly stated otherwise. Retain applicable notices and document third-party sources.
 
+## GameCue AI 1.0.0
+
+[Build 1.0 from source](v1/README.md) · [从源码构建 1.0](v1/README.zh-CN.md) · [Replay methodology](v1/release/README.md)
+
+Use `v1/build.py` and `v1/export.py` to produce the current engine packages. The `next` directory is the pinned 0.9.7 input. The root solution and `scripts/package.py` still check the 0.8 compatibility tree. Keep earlier measurements intact.
+
+1.0 的源码组装和导出入口在 `v1` 下。`next` 提供固定的 0.9.7 输入，根目录解决方案和旧打包脚本继续验证 0.8 兼容接口。请保留原始测试记录。
+
 ## 从干净的检出目录开始
 
 使用 .NET 10 SDK 与 Python 3.11 或更高版本。NuGet.Config 清空外部包源，项目只使用 SDK、共享框架与 Python 标准库。测试会短暂启动隔离的回环服务，使用随机可用端口和固定测试数据，不访问外部模型服务。
