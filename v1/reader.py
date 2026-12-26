@@ -195,6 +195,7 @@ def install(files, cs, gd, replace):
     component("intent/single_pass").install(files, cs, gd, replace)
     component("speed/install").scope_filters(files, gd, replace)
     component("gd_lexical/install").install(files, cs, gd, replace)
+    component("gd_lexical/short_scores").install(files, gd)
     component("sessions/epoch/install").install(files, cs, gd, replace)
     component("grounding/install").install(files, cs, gd, replace, component)
     component("morphology/install").install(files, cs, gd, replace, component)

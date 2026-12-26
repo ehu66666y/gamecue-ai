@@ -32,6 +32,7 @@ def main():
     for test in ("test_kit.py", "speed/test_install.py", "density/test_density.py",
                  "read_cost/test_install.py", "development/assignments/test_assignments.py"):
         check(test)
+    check("gd_lexical/check_scores.py", "--base", base / "DevKit", "--kit", kit / "DevKit")
     check("spatial/test_spatial.py", "--kit", base / "DevKit", "--candidate", kit / "DevKit")
     check("exclusions.py", "--out", folder / "exclusions.json")
     check("grounding/test_grounding.py", "--developer", kit, "--host", "dotnet")
