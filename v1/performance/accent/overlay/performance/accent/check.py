@@ -129,6 +129,63 @@ def context_vectors():
     return "\n".join(rows) + "\n"
 
 
+def change_vectors():
+    """The older event is intentionally absent from the projected text."""
+    rows = []
+    style = {"": "", "+": " This moment calls for a clear, emphatic delivery.",
+             "-": " The speaker needs quiet restraint here, without emphasis."}
+
+    def seen(name, age=0, scene="roof", plot="before", tone="plain", beat="watch"):
+        return dict(kind="observed", id=name, age_s=age, scene=scene, plot=plot, beat=beat, tone=tone)
+
+    def line(want, *recent, tone="plain", plot="before", visible="dust"):
+        data = dict(v=1, scene="roof", plot=plot, beat="watch", tone=tone, choices=["palm_out"],
+                    traits=[], recent=list(recent), habits=[dict(id=s, count=0, weight=0) for s in ("none","palm_out")])
+        payload = json.dumps(data, ensure_ascii=True, separators=(",", ":"))
+        shown = ("Gesture: palm out. Scene: roof. " + plot + ". " + (visible + ". " if visible else "") +
+                 "Speaking: watch. Tone: " + tone + "." + style[want])
+        rows.append("\t".join(("1", "story", payload, shown, "vote")))
+
+    latest, prior = seen("dust"), seen("ash", 2)
+    line("", visible="")
+    line("", latest)
+    line("+", latest, prior)
+    line("-", latest, seen("fire", 2))
+    line("", latest, seen("fade", 2))                 # 29 is below the 30-unit floor
+    line("+", latest, seen("ash", 60))                # inclusive horizon
+    line("", latest, seen("ash", 61))
+    line("", latest, seen("ash", 2, scene="pier"))
+    line("", latest, seen("ash", 2, beat="toast"))
+    line("", latest, seen("stranger", 1), prior)      # missing newest key shadows an older match
+    line("", latest, seen("dust", 1), prior)
+    line("", latest, seen("ash", 1, beat="toast"), prior)
+    line("", latest, seen("ash", 1, scene="bay"), prior)
+    line("", latest, prior, seen("fire", 2))          # same-second historical tie
+    line("", latest, latest, prior)                   # same-second current tie
+    line("", latest, prior, seen("ash", 1))           # unordered
+    line("", latest, prior, seen("ash", 3), seen("ash", 1))
+    line("+", latest, prior, seen("fire", 3))        # never include the third observation
+    line("", seen("dust", 1), prior)
+    line("", seen("dust", tone="cool"), prior)       # event belongs to another delivery
+    line("", seen("dust", beat="toast"), prior)
+    line("", seen("dust", plot="after"), prior, visible="")
+    line("", seen("dust", scene="pier"), prior, visible="")
+    line("", latest, seen("ash", 2, tone="missing"))
+    line("", latest, seen("ash", 2, plot="missing"))
+    line("+", latest, seen("dust", 2, plot="after"))
+    line("-", latest, seen("dust", 2, plot="call"))
+    line("+", latest, seen("dust", 2, tone="dull"))
+    line("-", latest, seen("dust", 2, tone="bold"))
+    line("", latest, seen("ash", 2, tone="bold"))    # voice and witness pull apart
+    line("+", latest, seen("ash", 2, plot="after", tone="dull"))
+    line("-", seen("dust", tone="cool"), seen("ash", 1, tone="bold"), tone="cool")
+    line("+", seen("dust", tone="cool"), seen("ash", 1, tone="cool"), tone="cool")
+    line("-", seen("dust", tone="cool"), seen("dust", 1, tone="dull"), tone="cool")
+    line("+", seen("alert"), seen("peak", 1), visible="alert")
+    line("-", seen("alert", plot="loss"), seen("ash", 1, plot="loss"), visible="alert", plot="loss")
+    return "\n".join(rows) + "\n"
+
+
 def run(root, *args):
     env = dict(os.environ, TMP=str(root), TEMP=str(root), TMPDIR=str(root), HOME=str(root),
                USERPROFILE=str(root), APPDATA=str(root), LOCALAPPDATA=str(root),
@@ -165,9 +222,9 @@ def dotnet(root, sdk, dev):
     shutil.copyfile(HERE / "AccentChecks.cs", root / "AccentChecks.cs")
     output = compile_project(root, sdk)
     if os.name == "nt":
-        for mode in ("accent", "standard", "directed", "context"):
+        for mode in ("accent", "standard", "directed", "context", "change"):
             shutil.copytree(output, root / mode)
-            shutil.copyfile(root / ("context.tsv" if mode == "context" else "vectors.tsv"), root / mode / "vectors.tsv")
+            shutil.copyfile(root / (mode + ".tsv" if mode in ("context", "change") else "vectors.tsv"), root / mode / "vectors.tsv")
     return run(root, sdk, output / "StoryWorker.dll")
 
 
@@ -223,6 +280,8 @@ def main():
         (root / "vectors.tsv").write_text(data, encoding="ascii", newline="\n")
         extra = context_vectors()
         (root / "context.tsv").write_text(extra, encoding="ascii", newline="\n")
+        change = change_vectors()
+        (root / "change.tsv").write_text(change, encoding="ascii", newline="\n")
         receipts = set()
         for run_host, tool in ((dotnet, args.dotnet), (godot, args.engine)):
             if tool:
@@ -232,7 +291,8 @@ def main():
                 expected = f"ACCENT PASS {len(data.splitlines())} pipe={int(os.name == 'nt')}"
                 if log.splitlines().count(expected) != 1:
                     raise ValueError(log[-1800:])
-                print(run_host.__name__, expected, "context", len(extra.splitlines()))
+                print(run_host.__name__, expected, "context", len(extra.splitlines()),
+                      "change", len(change.splitlines()))
                 receipt = cue_checks(root / ("cue-" + run_host.__name__), exe, dev, run_host is godot)
                 receipts.add(receipt)
                 print(run_host.__name__, "CUE PASS", receipt)

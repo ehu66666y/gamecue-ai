@@ -226,6 +226,29 @@ func _still_permitted(f: Frame, priority: Variant, remaining_ms: Variant) -> boo
 	return permitted
 
 
+## Consume an observation-only revision. A new revision retires any pending pose.
+## Pass only facts perceived by this speaker. Never starts a worker or a gesture.
+func witness(now_ms: Variant, frame: Frame, marker: Variant) -> bool:
+	if (not _ready or frame == null or not is_same(frame.speaker, _speaker) or not frame.revision is int
+			or frame.revision < _revision or frame.revision > Player.MAX_ID):
+		return false
+	if frame.revision == _revision:
+		if (_turn != null and (not is_same(frame.allowed, true) or not _same_beat(frame)
+				or _speaking and not is_same(frame.speaking, true))):
+			_cut("interrupted")
+		return false
+	if not _advance(now_ms):
+		return false
+	_cut("guarded")
+	_review_choice = -1
+	_revision = frame.revision
+	if (not is_same(frame.allowed, true) or not marker is String or marker.is_empty()
+			or not _refresh(frame) or not _actor.observe(now_ms, marker)):
+		return false
+	_status = "observed"
+	return true
+
+
 ## Increasing line revision. Missing/zero priorities forbid the pose. Null scores use GCH1.
 func begin(worker: Worker, now_ms: Variant, frame: Frame, priority: Variant, remaining_ms: Variant,
 		observation: Variant = "", role: Variant = "", words: Variant = [], scores: Variant = null) -> Advisor.Ticket:

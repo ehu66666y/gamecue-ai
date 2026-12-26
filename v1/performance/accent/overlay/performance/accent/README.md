@@ -60,6 +60,8 @@ The controller submits the offer itself. Keep the original ticket for `Tick` and
 
 Continue checking the pose permission on every sample and at draw time. A Yes vote lets the normal motion model compute the weight. Only confirm the exact frame that actually contributed to a visible pose. A No vote leaves the actor still. Only witnessed stillness can create a `none` receipt.
 
+Use [`Witness` for a separate, earlier observation](../delivery/README.md#remember-a-change-the-actor-actually-witnessed). It updates the actor’s own save and retires the current revision without starting a worker.
+
 ## What crosses the pipe
 
 The game submits the original instructions and JSON unchanged. For one candidate the background thread first checks the original `LocalStoryWire` policy, including exact instructions, field names, counts, bounds and duplicate keys. Invalid input yields `invalid` without sending a fallback to the executable. The existing submission limits can reject malformed frames earlier. Conversion spends the original deadline.

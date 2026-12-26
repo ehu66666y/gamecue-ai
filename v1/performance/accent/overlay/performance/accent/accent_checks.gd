@@ -15,6 +15,42 @@ const LOUD := " The speaker sounds emphatic and lively."
 const CONTEXT := "GCVM2\no:alert\t+\no:grief\t-\no:wind\t?\np:deal\t+\np:funeral\t-\nt:bold\t++\nt:bright\t+\nt:calm\t-\nt:plain\t?\nt:subdued\t--\n"
 
 
+const CHANGE := "GCVM3\t30\t60\no:alert\t+\t80\no:ash\t?\t-30\no:dust\t?\t0\no:fade\t?\t-29\no:faint\t?\t-61\no:fire\t?\t30\no:flame\t?\t65\no:grief\t-\t-100\no:peak\t+\t2000\np:after\t?\t-45\np:before\t?\t0\np:call\t+\t60\np:loss\t-\t-80\nt:bold\t++\t110\nt:cool\t-\t-16\nt:dull\t--\t-50\nt:plain\t?\t0\n"
+
+
+func _check_change(rows: PackedStringArray) -> bool:
+	var table := Wire.read_delivery(CHANGE, CHANGE.sha256_text())
+	if not table.is_read_only() or table.get(":shift") != 30 or table.get(":seconds") != 60 or \
+			table.get(":t:dull") != -50 or table.get("t:dull") != -2:
+		return false
+	for line in rows:
+		var row := line.split("\t")
+		if Wire.new().accent(_instructions(row), row[2], table) != row[3]:
+			print("Change projection mismatch ", row[2])
+			return false
+	for bad: String in [
+		"GCVM3\t0\t60\nt:x\t+\t1\n",
+		"GCVM3\t30\t0\nt:x\t?\t0\n",
+		"GCVM3\t30\t301\nt:x\t?\t0\n",
+		"GCVM3\t4001\t1\nt:x\t?\t0\n",
+		"GCVM3\t30\t1\t2\nt:x\t?\t0\n",
+		"GCVM3\t1\t1\nt:x\t?\n",
+		"GCVM2\nt:x\t?\t0\n",
+		"GCVM3\t1\t1\nt:x\t?\t-0\n",
+		"GCVM3\t1\t1\nt:x\t?\t0.0\n",
+		"GCVM3\t1\t1\nt:x\t?\t+1\n",
+		"GCVM3\t1\t1\nt:x\t?\t010\n",
+		"GCVM3\t1\t1\nt:x\t?\t-2001\n",
+		"GCVM3\t1\t1\nt:x\t?\t2001\n",
+		"GCVM3\t1\t1\nt:x\t?\t1\t-\n",
+		"GCVM3\t1\t1\nt:x\t?\t1 \n",
+		"GCVM3\t1\t1\nt:x\t?\t-\n",
+		"GCVM3\t1\t1\nt:x\t?\thello\n"]:
+		if not Wire.read_delivery(bad, bad.sha256_text()).is_empty():
+			return false
+	return Wire.read_delivery(CHANGE.replace("-61", "-62"), CHANGE.sha256_text()).is_empty()
+
+
 func _check_context(rows: PackedStringArray) -> bool:
 	var table := Wire.read_delivery(CONTEXT, CONTEXT.sha256_text())
 	if not table.is_read_only() or table.size() != 11 or table.get("t:subdued") != -2:
@@ -88,8 +124,8 @@ func _reply(worker: Worker, job: int) -> Worker.Reply:
 
 func _exercise(worker: Worker, rows: PackedStringArray, mode: String) -> bool:
 	var accent := mode != "standard"
-	var directed := mode in ["directed", "context"]
-	var table := CONTEXT if mode == "context" else DELIVERY
+	var directed := mode in ["directed", "context", "change"]
+	var table := CHANGE if mode == "change" else (CONTEXT if mode == "context" else DELIVERY)
 	var path := ProjectSettings.globalize_path("res://" + mode)
 	var pin := FileAccess.get_sha256(path.path_join("StoryWorker.exe"))
 	if accent:
@@ -148,7 +184,8 @@ func _passthrough(worker: Worker) -> bool:
 
 func _check(rows: PackedStringArray) -> bool:
 	var context := FileAccess.get_file_as_string("res://context.tsv").split("\n", false)
-	if not _check_context(context) or not _check_delivery(rows[0].split("\t")):
+	var change := FileAccess.get_file_as_string("res://change.tsv").split("\n", false)
+	if not _check_change(change) or not _check_context(context) or not _check_delivery(rows[0].split("\t")):
 		return false
 	if Wire.ACCENT_INSTRUCTIONS != EXPECTED or Wire.new().accent(Advisor.INSTRUCTIONS, "") != "":
 		return false
@@ -166,9 +203,9 @@ func _check(rows: PackedStringArray) -> bool:
 	if not ok:
 		return false
 	if OS.get_name() == "Windows":
-		for mode in ["accent", "standard", "directed", "context"]:
+		for mode in ["accent", "standard", "directed", "context", "change"]:
 			var worker := Worker.new()
-			ok = _exercise(worker, context if mode == "context" else rows, mode)
+			ok = _exercise(worker, change if mode == "change" else (context if mode == "context" else rows), mode)
 			worker.close()
 			if not ok:
 				return false

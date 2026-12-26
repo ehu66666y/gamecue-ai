@@ -84,6 +84,31 @@ static class CueChecks
             local.Status == "prepared" && local.Candidate == Nod, "ordinary local behavior");
     }
 
+    static void Observations()
+    {
+        var a = Make();
+        Check(a.Witness(0, Line(0, "pier", false), "fog_lifts") && a.Status == "observed" &&
+            a.Played.Length == 0 && a.Weight == 0 && Worker.Ready, "silent witness");
+        Check(!a.Witness(9000, Line(0), "duplicate") && !a.Witness(9000, Line(1, who: "other"), "foreign") &&
+            !a.Witness(1, Line(1, allowed: false), "forbidden") && !a.Witness(1, Line(1), "retry") &&
+            !a.Witness(2, Line(2), "not a marker"), "invalid witness");
+        string save = a.Capture(4, 17);
+        Check(save.Contains("|fog_lifts") && !save.Contains("foreign") && !save.Contains("forbidden") &&
+            !save.Contains("duplicate") && !save.Contains("retry"), "only observed");
+        var b = Make();
+        Check(b.Restore(save, 4, 17) && b.Capture(4, 17) == save, "observation round trip");
+        var f = Line(4, "wait");
+        var t = b.BeginCue(Worker, 2000, f, Lift, Hands, 3000);
+        Check(t != null && t.Prompt.Contains("fog_lifts") && !b.Witness(9000, Line(3), "old") &&
+            b.Status == "waiting", "stale witness");
+        Check(b.Witness(2010, Line(5), "gull") && b.Status == "observed" && b.Candidate == "" &&
+            Tick(b, t, 2011, f) == 0 && b.Played.Length == 0, "new witness revokes prior");
+        Ready();
+        Check(b.BeginCue(Worker, 2020, Line(5), Lift, Hands, 3000) == null, "retired witness");
+        Check(b.Clear(2021) && !b.Capture(2021, 18).Contains("fog_lifts"), "forget witness");
+        Check(!b.Witness(1, Line(7), "time") && !b.Ready, "witness clock reversal");
+    }
+
     static void Interruptions()
     {
         var f = Line(3, "wait");
@@ -166,6 +191,7 @@ static class CueChecks
             Check(Worker.StartProvider(Decide), "startup");
             Ready();
             Gates();
+            Observations();
             Interruptions();
             for (int i = 0; i < 3; ++i)
             {

@@ -10,7 +10,7 @@
 
 - The primary comparison used English BGE Small and Nomic v1.5. With the prompt held constant, adding plot and observation cues cut complete pairs from 15 to 14. It fixed one pair and lost two. Extra lifts rose from one to three and observations stayed at 0/8.
 - Adding Chinese BGE Small left all plot and observation pairs unresolved. Using Qwen3 Embedding 0.6B on its own to build the table raised complete pairs from 15 to 17. Extra lifts also rose from three to six. That tradeoff does not support enabling scene cues by default.
-- Information went missing before the background decision. The two encoders left 34 of 40 observation tags and 26 of 40 plot tags undecided. The background model saw cues from [that table](a3/two-context.tsv). It never saw the descriptions shown to the raters. Changing the prompt alone cannot recover those details.
+- Information went missing before the background decision. The two encoders left 34 of 40 observation tags and 26 of 40 plot tags undecided. The worker still saw the words in the markers. A question mark in [the table](a3/two-context.tsv) means that particular cue supplied no direction. The full vignette was only available to the raters. This comparison cannot isolate whether the problem lies in the markers, their compilation, or the worker.
 
 ## Raw records and timing
 

@@ -2,13 +2,67 @@
 
         internal const string ContextInstructions = "@CONTEXT@";
 
+        // Compare only adjacent observations in this speaker's existing ticket.
+        // A missing or ambiguous observation must not expose an older one.
+        static int ObservedChange(Map p, Dictionary<string, int> cues)
+        {
+            Map current = null, previous = null;
+            int lastAge = -1, previousAge = -1;
+            foreach (Map e in (Items)p["recent"])
+            {
+                int age = (int)(long)e["age_s"];
+                if (age < lastAge) return 0;
+                lastAge = age;
+                if (previous != null && age > previousAge) continue;
+                if ((string)e["scene"] != (string)p["scene"] || (string)e["beat"] != (string)p["beat"])
+                    return 0;
+                if ((string)e["kind"] != "observed") continue;
+                if (current == null)
+                {
+                    if (age != 0 || (string)e["plot"] != (string)p["plot"] ||
+                        (string)e["tone"] != (string)p["tone"]) return 0;
+                    current = e;
+                }
+                else
+                {
+                    if (previous != null || age == 0 || age > cues[":seconds"]) return 0;
+                    previous = e;
+                    previousAge = age;
+                }
+            }
+            if (previous == null) return 0;
+
+            int direction = 0;
+            foreach (string field in new[] { "plot", "id", "tone" })
+            {
+                string channel = field == "id" ? "o:" : field == "plot" ? "p:" : "t:";
+                string key = channel + current[field];
+                if (!cues.TryGetValue(":" + key, out int now) ||
+                    !cues.TryGetValue(":" + channel + previous[field], out int before)) return 0;
+                int change = now - before;
+                if (Math.Abs(change) < cues[":shift"]) continue;
+                int sign = Math.Sign(change);
+                // Still in the opposite register, or competing changes. Keep the cold decision.
+                if (sign * cues[key] < 0 || direction * sign < 0) return 0;
+                direction = sign;
+            }
+            return direction;
+        }
+
         // Only the most recent visible facts in *this* scene and plot can
         // supply an observation. Conflicting strong signals favor restraint.
         static int DeliveryDirection(Map p, Dictionary<string,int> cues, List<string> observed)
         {
             cues.TryGetValue("t:" + p["tone"], out int voice);
             cues.TryGetValue("p:" + p["plot"], out int plot);
+            bool compare = cues[":"] == 3;
             int nearest = 5, witness = 0;
+            // A newer fact in another scene or plot closes the old window,
+            // even when its marker is unusable here. Never revive the prior cue.
+            if (compare)
+                foreach (Map e in (Items)p["recent"])
+                    if ((string)e["kind"] == "observed")
+                        nearest = Math.Min(nearest, (int)(long)e["age_s"]);
             bool conflict = false;
             foreach (Map e in (Items)p["recent"])
             {
@@ -31,6 +85,11 @@
                 witness = signal;
             }
             if (conflict || witness * plot < 0) return -1;
+            if (compare)
+            {
+                int shift = ObservedChange(p, cues);
+                if (shift != 0 && shift * witness >= 0 && shift * plot >= 0) return shift;
+            }
             if (witness != 0) return witness;
             // A plot alone can give a matter-of-fact line some weight. Keep
             // an expressive delivery or an explicitly quiet one intact.

@@ -213,23 +213,55 @@ def measure(models, work, backend, threads, by_key, banks, prefixes, votes, deci
     return {key: decide(key, panel[by_key[key]]) for key in sorted(by_key)}, sources
 
 
+def transition_profile(spec):
+    """Reuse the same anchors and channels. Only the packaging decision changes."""
+    require(type(spec) is dict and type(spec.get("version")) is int and spec["version"] == 3,
+            "invalid-transition-profile")
+    normalized = dict(spec, version=2)
+    shift = normalized.pop("shiftMilli", normalized.get("contextMilli", 30))
+    horizon = normalized.pop("lookbackSeconds", 60)
+    require(type(shift) is int and 1 <= shift <= 4000 and
+            type(horizon) is int and 1 <= horizon <= 300, "invalid-comparison-window")
+    return context_profile(normalized), shift, horizon
+
+
 def compile_context(spec, models, work, backend, threads):
-    items, banks, prefixes, minimum, votes, threshold, strong = context_profile(spec)
+    compare = spec.get("version") == 3
+    if compare:
+        fields, shift, horizon = transition_profile(spec)
+    else:
+        fields = context_profile(spec)
+    items, banks, prefixes, minimum, votes, threshold, strong = fields
+    margins = {}
+
     def direct(key, scores):
+        if compare:
+            # Use the unthresholded signed mean, in thousandths of cosine
+            # separation. Keep the absolute vote as the cold-start fallback.
+            mean = round(math.fsum(scores) / len(scores))
+            require(-2000 <= mean <= 2000, "invalid-margin")
+            margins[key] = mean
         return context_vote(key[0], scores, minimum, votes, threshold, strong)
 
     by_key = {key: ("t" if key[0] == "t" else "p", value) for key, value in items.items()}
     decisions, sources = measure(models, work, backend, threads, by_key, banks, prefixes, votes, direct)
-    blob = ("GCVM2\n" + "".join(k + "\t" + val + "\n" for k, val in decisions.items())).encode("ascii")
+    if compare:
+        header = f"GCVM3\t{shift}\t{horizon}\n"
+        blob = (header + "".join(f"{k}\t{val}\t{margins[k]}\n" for k, val in decisions.items())).encode("ascii")
+    else:
+        blob = ("GCVM2\n" + "".join(k + "\t" + val + "\n" for k, val in decisions.items())).encode("ascii")
     counts = {tag: {choice: sum(k[0] == tag and x == choice for k, x in decisions.items())
                     for choice in ("++", "+", "?", "-", "--")} for tag in sorted({key[0] for key in decisions})}
-    return blob, dict(sha256=sha256(blob).hexdigest(), bytes=len(blob), sources=sources, counts=counts,
-                      rule="context-consensus-v2", profile=host.fingerprint([spec, banks]),
-                      contextMilli=threshold, strongToneMilli=strong)
+    report = dict(sha256=sha256(blob).hexdigest(), bytes=len(blob), sources=sources, counts=counts,
+                  rule="context-consensus-v2", profile=host.fingerprint([spec, banks]),
+                  contextMilli=threshold, strongToneMilli=strong)
+    if compare:
+        report.update(rule="observed-change-v3", shiftMilli=shift, lookbackSeconds=horizon)
+    return blob, report
 
 
 def compile_hints(spec, models, work, backend, threads):
-    if isinstance(spec, dict) and spec.get("version") == 2:
+    if isinstance(spec, dict) and spec.get("version") in (2, 3):
         return compile_context(spec, models, work, backend, threads)
     tones, banks, prefixes, minimum, votes = read_profile(spec)
     by_key = {key: ("t", value) for key, value in tones.items()}
@@ -269,7 +301,9 @@ def main():
     args = cli.parse_args()
     try:
         spec = storage.read(local(args.profile))
-        if isinstance(spec, dict) and spec.get("version") == 2:
+        if isinstance(spec, dict) and spec.get("version") == 3:
+            transition_profile(spec)
+        elif isinstance(spec, dict) and spec.get("version") == 2:
             context_profile(spec)
         else:
             read_profile(spec)

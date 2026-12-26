@@ -4,11 +4,63 @@ const ACCENT_INSTRUCTIONS := "@INSTRUCTIONS@"
 const CONTEXT_INSTRUCTIONS := "@CONTEXT@"
 
 
+# Compare adjacent observations already visible to this speaker. Never skip a gap.
+static func _observed_change(p: Dictionary, cues: Dictionary) -> int:
+	var current := {}
+	var previous := {}
+	var last_age := -1
+	var previous_age := -1
+	for e: Dictionary in p.recent:
+		var age: int = e.age_s
+		if age < last_age:
+			return 0
+		last_age = age
+		if not previous.is_empty() and age > previous_age:
+			continue
+		if e.scene != p.scene or e.beat != p.beat:
+			return 0
+		if e.kind != "observed":
+			continue
+		if current.is_empty():
+			if age != 0 or e.plot != p.plot or e.tone != p.tone:
+				return 0
+			current = e
+		else:
+			if not previous.is_empty() or age == 0 or age > cues[":seconds"]:
+				return 0
+			previous = e
+			previous_age = age
+	if previous.is_empty():
+		return 0
+
+	var direction := 0
+	for field: String in ["plot", "id", "tone"]:
+		var channel := "o:" if field == "id" else ("p:" if field == "plot" else "t:")
+		var key: String = channel + current[field]
+		var prior: String = channel + previous[field]
+		if not cues.has(":" + key) or not cues.has(":" + prior):
+			return 0
+		var change: int = cues[":" + key] - cues[":" + prior]
+		if absi(change) < cues[":shift"]:
+			continue
+		var tendency := signi(change)
+		if tendency * cues[key] < 0 or direction * tendency < 0:
+			return 0
+		direction = tendency
+	return direction
+
+
 # Match the newest same-scene and same-plot observations in the C# projection.
 static func _delivery_direction(p: Dictionary, cues: Dictionary, observed: PackedStringArray) -> int:
 	var voice: int = cues.get("t:" + p.tone, 0)
 	var plot: int = cues.get("p:" + p.plot, 0)
+	var compare: bool = cues[":"] == 3
 	var nearest := 5
+	# The latest observation also closes the old window across scene cuts.
+	if compare:
+		for e: Dictionary in p.recent:
+			if e.kind == "observed":
+				nearest = mini(nearest, e.age_s)
 	var witness := 0
 	var conflict := false
 	for e in p.recent:
@@ -29,6 +81,10 @@ static func _delivery_direction(p: Dictionary, cues: Dictionary, observed: Packe
 			witness = signal_value
 	if conflict or witness * plot < 0:
 		return -1
+	if compare:
+		var shift := _observed_change(p, cues)
+		if shift != 0 and shift * witness >= 0 and shift * plot >= 0:
+			return shift
 	if witness != 0:
 		return witness
 	if voice > 0 or voice == -2:

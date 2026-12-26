@@ -119,6 +119,27 @@ class DeliveryChecks(unittest.TestCase):
         self.assertTrue(all(m["encoded"] == 1 for m in fresh["sources"]))
         self.assertTrue(table.context_profile(storage.read(table.HERE / "context.json")))
 
+    def test_observed_change(self):
+        spec = dict(profile(), version=3, observations={"firm": "低声", "high": "urgent"},
+                    plots={"firm": "matter of fact"}, situations=profile()["anchors"])
+        old, _ = self.run_table(dict(spec, version=2))
+        data, report = self.run_table(spec)
+        self.assertEqual(data, b"GCVM3\t30\t60\no:firm\t-\t-2000\no:high\t+\t2000\np:firm\t?\t0\n"
+                               b"t:dry\t?\t0\nt:firm\t++\t2000\nt:shy\t--\t-2000\n")
+        self.assertEqual(report["rule"], "observed-change-v3")
+        self.assertTrue(all(m["encoded"] == 0 for m in report["sources"]))
+        self.assertEqual(self.run_table(dict(spec, version=2))[0], old)
+        changed, warm = self.run_table(dict(spec, shiftMilli=17, lookbackSeconds=15))
+        self.assertEqual(changed, data.replace(b"30\t60", b"17\t15"))
+        self.assertTrue(all(m["encoded"] == 0 for m in warm["sources"]))
+        self.assertNotEqual(report["profile"], warm["profile"])
+        self.assertEqual(report["counts"], warm["counts"])
+        for fields in ({"shiftMilli": True}, {"shiftMilli": 4001}, {"shiftMilli": 0},
+                       {"lookbackSeconds": 301}, {"lookbackSeconds": -1}, {"lookbackSeconds": 3.0},
+                       {"shiftMilli": "1"}, {"extra": {}}, {"version": 3.0}):
+            with self.assertRaises(ValueError):
+                table.transition_profile(dict(spec, **fields))
+
     def test_context_salience(self):
         cue = table.context_vote
         for slot in ("o", "p"):

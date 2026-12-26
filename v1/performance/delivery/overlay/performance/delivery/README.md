@@ -26,6 +26,28 @@ Replace `example.json` in the compile command with [context.json](context.json) 
 - Only the newest observations in the same scene and plot over the last five seconds are eligible. A newer unknown event supersedes an older hint. Conflicting simultaneous events or a disagreement between plot and observation suggest restraint. Otherwise a clear observation takes priority. Preserve emphatic delivery and strongly subdued delivery (`strongToneMilli` defaults to 50), then use the plot to inform a weak cue. Thresholds are similarity differences in thousandths.
 - Use the same `StartDirected` or `start_directed` call below. Unknown entries supply no extra hint. The worker can disagree. The host can drop a pose on stale input, interruption or a busy hand. Upgrade the parser and worker integration together. Older clients reject `GCVM2`. Existing `GCVM1` tables keep their original interpretation.
 
+## Remember a change the actor actually witnessed
+
+`GCVM3` is an opt-in experiment. Copy [context.json](context.json), set `"version": 3` and add `"lookbackSeconds": 60` and `"shiftMilli": 30`. Use a different output filename. Publish the resulting table and its new digest together. The old tables keep their old behavior. For comparisons, describe all three channels. A marker with no entry cannot contribute a relative vote.
+
+A speaker notices a guest trying to keep their composure. Six seconds later an alarm rings. The line and its tone might stay the same. To let that change inform the decision, keep the same actor, scene and beat. Use distinct increasing revisions and a clock in milliseconds. `frame0` is a silent permitted observation. `frame1` is a permitted line. Its priority map comes from the host.
+
+```csharp
+bool seen = actor.Witness(nowMs, frame0, "pause");
+// In the later game event, when the alarm is actually perceived
+var ticket = actor.BeginCue(worker, laterMs, frame1, "index_raise", priority, remainingMs, "signal");
+```
+
+```gdscript
+var seen := actor.witness(now_ms, frame0, "pause")
+# In the later game event, when the alarm is actually perceived
+var ticket := actor.begin_cue(worker, later_ms, frame1, "index_raise", priority, remaining_ms, "signal")
+```
+
+`Witness` consumes its own revision and interrupts a pending pose. It records a fact without starting inference or playing anything. Do not call it every frame. For an observation on the same line use the last argument of `BeginCue` itself. Capture, restore and clear work through the existing actor save. Never add hidden world state.
+
+The compiler stores one rounded mean margin per marker alongside the original absolute vote. A unit is one thousandth of the cosine gap. The model never receives the scores. The comparison uses at most the six recent events in the ticket. It needs a current observation in the same second, an unambiguous preceding observation one or more whole seconds earlier and no intervening scene or beat change. The default horizon is 60 seconds (1–300). The shift floor defaults to `contextMilli` (1–4000 allowed for `shiftMilli`). All significant changes must agree. A cue that still points clearly the other way keeps the absolute decision. Old, incomplete, tied or unordered observations cannot create a relative vote. A newer event in a different scene closes the previous observation window. The model still decides about one pose and the game still owns playback.
+
 ## Bind at launch
 
 Use an already verified native Windows worker folder, its executable pin, the table decoded as ASCII with LF line ends intact and the separate trusted table pin.

@@ -91,6 +91,30 @@ func _gates() -> void:
 		and local.status == "prepared" and local.candidate == NOD, "ordinary local behavior")
 
 
+func _observations() -> void:
+	var a := _make()
+	_check(a.witness(0, _line(0, "pier", false), "fog_lifts") and a.status == "observed"
+			and a.played.is_empty() and a.weight == 0 and _worker.ready, "silent witness")
+	_check(not a.witness(9000, _line(0), "duplicate") and not a.witness(9000, _line(1, "x", true, "other"), "foreign")
+			and not a.witness(1, _line(1, "x", true, "lin", false), "forbidden") and not a.witness(1, _line(1), "retry")
+			and not a.witness(2, _line(2), "not a marker") and not a.witness(3, _line(3), 3), "invalid witness")
+	var save := a.capture(4, 17)
+	_check(save.contains("|fog_lifts") and not save.contains("foreign") and not save.contains("forbidden")
+			and not save.contains("duplicate") and not save.contains("retry"), "only observed")
+	var b := _make()
+	_check(b.restore(save, 4, 17) and b.capture(4, 17) == save, "observation round trip")
+	var f := _line(4, "wait")
+	var t := b.begin_cue(_worker, 2000, f, LIFT, HANDS, 3000)
+	_check(t != null and t.prompt.contains("fog_lifts") and not b.witness(9000, _line(3), "old")
+			and b.status == "waiting", "stale witness")
+	_check(b.witness(2010, _line(5), "gull") and b.status == "observed" and b.candidate.is_empty()
+			and _tick(b, t, 2011, f) == 0 and b.played.is_empty(), "new witness revokes prior")
+	_ready_worker()
+	_check(b.begin_cue(_worker, 2020, _line(5), LIFT, HANDS, 3000) == null, "retired witness")
+	_check(b.clear(2021) and not b.capture(2021, 18).contains("fog_lifts"), "forget witness")
+	_check(not b.witness(1, _line(7), "time") and not b.is_ready(), "witness clock reversal")
+
+
 func _interruptions() -> void:
 	var f := _line(3, "wait")
 	var score := {LIFT: 1000}
@@ -165,6 +189,7 @@ func _initialize() -> void:
 	_check(_worker.start_provider(_decide), "startup")
 	_ready_worker()
 	_gates()
+	_observations()
 	_interruptions()
 	for i in 3:
 		var a := _make()

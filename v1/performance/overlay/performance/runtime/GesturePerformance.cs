@@ -176,6 +176,27 @@ namespace LSM.GameAI
             return permitted;
         }
 
+        /// <summary>Consume an observation-only revision without asking a model or playing a pose.
+        /// A new revision retires the previous performance. Only use actor-visible facts.</summary>
+        public bool Witness(long nowMs, GestureDirection.Frame frame, string marker)
+        {
+            if (!Ready || frame.Speaker != _speaker || frame.Revision < _revision) return false;
+            if (frame.Revision == _revision)
+            {
+                if (_turn != null && (!frame.Allowed || !SameBeat(frame) || _speaking && !frame.Speaking))
+                    Cut("interrupted");
+                return false;
+            }
+            if (!Advance(nowMs)) return false;
+            Cut("guarded");
+            ReviewChoice = -1;
+            _revision = frame.Revision;
+            if (!frame.Allowed || string.IsNullOrEmpty(marker) || !Refresh(frame) ||
+                !_actor.Observe(nowMs, marker)) return false;
+            Status = "observed";
+            return true;
+        }
+
         /// <summary>Increasing line revision. Missing/zero priorities forbid the pose. Null scores use GCH1.</summary>
         public StoryAdvisor.Ticket Begin(StoryWorker worker, long nowMs, GestureDirection.Frame frame,
             IReadOnlyDictionary<string, int> priority, int remainingMs, string observation = "",
