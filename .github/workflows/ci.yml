@@ -16,14 +16,17 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Exercise two Apple Silicon OS generations with the same tests.
-        # Main covers macOS 15. Tags and pull requests use the latest image.
+        # Run the same suite on both Mac architectures. Keep main on the
+        # Intel pool when Apple Silicon capacity is scarce. Tags and PRs
+        # exercise the latest Apple Silicon image.
         os:
           - ubuntu-latest
           - windows-latest
-          - ${{ github.ref == 'refs/heads/main' && 'macos-15' || 'macos-latest' }}
+          - ${{ github.ref == 'refs/heads/main' && 'macos-15-intel' || 'macos-latest' }}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 25
+    # 1.0 adds a full replay alongside the archived SDK checks. Allow
+    # compilation time on Mac VMs without changing any matcher deadlines.
+    timeout-minutes: ${{ startsWith(matrix.os, 'macos-') && 40 || 25 }}
     env:
       DOTNET_CLI_TELEMETRY_OPTOUT: '1'
       PYTHONUTF8: '1'
