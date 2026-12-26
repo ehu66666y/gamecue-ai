@@ -1,0 +1,97 @@
+lang	topic	expected	prior	lead	text
+zh	polite_direct	rinse:vase			米娜，麻烦把青釉花瓶过遍水。
+zh	object_first	dry:mug			白瓷杯上的水，帮我用布擦干吧。
+zh	reason_first	photograph:bowl			我想留个底，给斑点汤碗拍张照片呗。
+zh	entrusted_task	wrap:teapot			棕色茶壶就拜托你包好了。
+zh	polite_question	rinse:bowl			那个带斑点的碗，能帮忙冲一冲吗？
+zh	avoid_drips	dry:vase			花瓶别让它滴水，劳驾你擦干一下。
+zh	request_with_purpose	photograph:teapot			米娜，把茶壶拍下来给我看看。
+zh	split_roles	wrap:mug			我来包碗，你只管把白马克杯裹好。
+zh	trailing_address	rinse:mug			拿白瓷马克杯过一下水就行，米娜。
+zh	casual_request	dry:bowl			能不能帮我把点点碗抹干？
+zh	limit_shots	photograph:vase			给花瓶拍张照吧，米娜，就拍一张。
+zh	material_named	wrap:bowl			劳驾把汤碗用纸包起来。
+zh	repair_target	rinse:teapot			那个花瓶……哎，说岔了，我说的是茶壶，给它冲一下。
+zh	repair_action	dry:teapot			把棕色茶壶包起……先别包，擦干就行。
+zh	afterthought	photograph:mug			我差点忘了，白色马克杯也帮我照张相。
+zh	unfinished_verb	wrap:vase			那只青釉瓶帮我擦……哎不，直接包起来。
+zh	add_target	rinse:vase	rinse:mug	米娜，把白杯子冲干净吧。	青釉瓶也一样，麻烦你了。
+zh	next_action	dry:mug	photograph:mug	麻烦给白马克杯拍个照。	接着帮我把它擦干吧。
+zh	ellipsis_photo	photograph:bowl	photograph:vase	帮我给青釉花瓶拍一张。	再来一张斑点碗的。
+zh	continue_pronoun	wrap:teapot	dry:teapot	棕色的茶壶，劳烦你抹干。	好，接下来就把它包好。
+zh	defer_old_action	rinse:bowl	photograph:bowl	帮我把汤碗拍下来。	等等，先给它过遍水，拍照的事以后再说。
+zh	replace_target	dry:vase	dry:bowl	把带斑点的碗用布擦干。	我说错了，换成花瓶。
+zh	replace_action	photograph:teapot	wrap:teapot	棕色茶壶请用纸包起来。	还没包吧？改主意了，给它拍张照就好。
+zh	replace_named	wrap:mug	wrap:bowl	帮我把斑点汤碗打包吧。	米娜，刚才那件换成白瓷杯。
+zh	urgent_stop	cancel	rinse:teapot	米娜，帮我把茶壶涮一涮。	停停停！手上的活先停下！
+zh	retract_last	cancel	dry:bowl	斑点碗麻烦你擦干。	刚那句我收回，别动手了。
+zh	cancel_specific	cancel	photograph:mug	白色的马克杯给我拍个特写。	算了，杯子不用拍了。
+zh	take_over	cancel	wrap:vase	能帮忙把花瓶包一下吗？	哎，打住，这个我自己来。
+zh	cut_off	cancel	wrap:mug	请把白瓷马克杯包严实。	再包一……不不，别包了，停。
+zh	wrong_request	cancel	rinse:bowl	拿汤碗去冲洗一下吧。	等下，我弄错了，刚才那事取消。
+zh	withdraw_consent	cancel	photograph:teapot	棕色茶壶给我照张相吧。	我又不想拍了，别拍啊。
+zh	discard_request	cancel	dry:vase	小米娜，把青釉瓶擦干水分吧。	当我刚才没说，不用做了。
+zh	stop_in_progress	cancel	rinse:mug	请把白杯用水冲一下。	米娜，马上停手，别再冲了。
+zh	undo_order	cancel	wrap:bowl	带点的碗你给包好。	我撤回刚才那句话，别包了。
+zh	stop_all	cancel			米娜，手里在做的全停了吧。
+zh	immediate_halt	cancel			打住！我说停，立刻停下。
+zh	reported_speech	hold			有人问我是不是说过“给花瓶拍张照”。
+zh	deliberation	hold			我还没想好白瓷杯是冲洗一下还是直接打包。
+zh	future_condition	hold			等我点头以后，你才可以给汤碗拍照。
+zh	missing_item	hold			米娜，把蓝色瓷盘用纸包起来。
+zh	own_plan	hold			棕色茶壶我自己会擦干的。
+zh	small_talk	hold			米娜，你平常也喜欢做陶艺吗？
+zh	technique_query	hold			给斑点碗拍照时，怎么才能让那些小点看得清？
+zh	quote_stop	hold	wrap:mug	白瓷杯请你帮我裹起来。	刚才我听见有人喊“停”，你也听见了吗？
+zh	status_question	hold	rinse:vase	帮忙把青色花瓶冲洗一下。	这个你已经冲过了吗？
+zh	hypothetical_cancel	hold	photograph:bowl	对着汤碗拍张照片吧。	假如我中途说算了，你会停手吗？
+zh	other_person	hold	dry:teapot	米娜，麻烦擦干茶壶。	我让学徒把花瓶打包，他答应了。
+zh	name_question	hold	photograph:vase	给青釉瓶拍个照留念吧。	你觉得它叫青釉花瓶合适吗？
+en	simple_favor	wrap:vase			Would you wrap the celadon vase for me, Mina?
+en	catalogue_photo	photograph:mug			I need a picture for my records. Get a shot of the white mug, would you?
+en	short_imperative	dry:bowl			Towel-dry the soup bowl, please.
+en	gentle_request	rinse:teapot			Mina, could you give the brown teapot a quick rinse?
+en	close_up	photograph:teapot			Take a close-up of the tea pot so I can see the glaze.
+en	omit_preamble	dry:vase			One last favor, dry off the flower vase for me.
+en	packing_choice	wrap:bowl			For the speckled bowl, go ahead and gift-wrap it.
+en	contrast_task	rinse:mug			No need to dry the coffee mug. Just rinse it out.
+en	correct_verb	rinse:vase			Dry the celadon vase. Actually, a quick rinse will do.
+en	cutoff_target	wrap:mug			Pack up the tea... sorry, the porcelain mug, please.
+en	care_instruction	dry:teapot			Towel dry the brown tea pot gently for me.
+en	address_midway	photograph:bowl			Before I forget, Mina, snap a picture of the spotted bowl.
+en	negated_target	rinse:bowl			It's the soup bowl I'd like you to rinse, not the mug.
+en	action_restart	photograph:vase			Could you pack the vase fo— hang on, take a photo of it instead.
+en	final_choice	dry:mug			The white cup can skip the rinse. Please dry it, though.
+en	role_assignment	wrap:teapot			I'll wrap the vase. Can you pack up the teapot?
+en	extra_shot	photograph:teapot	photograph:mug	Get a photo of the coffee mug.	A shot of the brown pot too, please.
+en	followup_pronoun	wrap:bowl	photograph:bowl	Photograph the dotted bowl for me.	Great, now wrap it in paper.
+en	substitute_item	rinse:mug	rinse:bowl	Rinse out the spotted soup bowl.	Sorry, I meant the white mug.
+en	pronoun_followup	dry:vase	rinse:vase	Run water over the celadon vase.	Now dry it off, if you would.
+en	change_of_plan	photograph:bowl	wrap:bowl	Wrap up the soup bowl.	Scratch that. Just snap a photo of it.
+en	repeat_task	wrap:vase	wrap:teapot	Pack the teapot for me, please.	Do the same for the flower vase.
+en	new_action	rinse:teapot	dry:teapot	Dry the brown pot with a towel.	Actually, give it a rinse instead.
+en	one_more_item	dry:mug	dry:bowl	Please dry off the speckled bowl.	Same treatment for the porcelain mug, please.
+en	revoke	cancel	photograph:vase	Take a picture of the vase.	I'm taking that back. Put the camera away.
+en	drop_task	cancel	rinse:bowl	Wash the soup bowl for me.	You know what? Let's drop that whole idea.
+en	interrupt	cancel	wrap:teapot	Wrap up the brown teapot, please.	Whoa, stop right there, Mina!
+en	cancel_wrapping	cancel	wrap:mug	Gift-wrap the white cup.	Leave it unwrapped after all.
+en	belay	cancel	dry:mug	Could you dry the coffee mug?	Belay that, I'll take care of it.
+en	caught_midway	cancel	photograph:teapot	Get a close-up of the brown pot.	And get one of the— wait, no pictures. Stop.
+en	end_task	cancel	dry:bowl	Dry the soup bowl for me, Mina.	That's enough. You can stop now.
+en	explicit_cancel	cancel	rinse:vase	Would you rinse the flower vase?	Cancel that last request, please.
+en	retract_reason	cancel	wrap:bowl	Pack up the speckled soup bowl.	Never mind, I'm keeping it out. Don't pack it.
+en	pause_work	cancel	dry:vase	Towel off the celadon vase.	Hold it! Hands off the vase for now.
+en	global_stop	cancel			Mina, call everything off.
+en	stand_down	cancel			Whatever you're doing, stop immediately.
+en	quoted_order	hold			Does "wrap the vase" sound too abrupt to you?
+en	self_directed	hold			I promised I'd rinse the teapot myself.
+en	absent_dish	hold			Get a picture of the blue dinner plate, please.
+en	possible_plan	hold			Maybe a photo of the mug would help. I'm still on the fence.
+en	conditional	hold			Only pack the porcelain mug if I give the go-ahead.
+en	permission_query	hold			Do I have your permission to photograph the bowl?
+en	unrelated	hold			Mina, what's your favorite part of working with clay?
+en	false_stop	hold	rinse:mug	Please rinse the white mug.	I can't stop thinking about that celadon glaze.
+en	question_on_task	hold	wrap:vase	Mina, wrap the vase in paper.	How long does that usually take?
+en	reported_change	hold	dry:teapot	Please towel-dry the teapot.	Someone suggested we cancel the workshop.
+en	what_if	hold	photograph:bowl	Snap a photo of the soup bowl.	Would the vase have been easier to photograph?
+en	no_new_order	hold	wrap:teapot	Please pack the brown pot.	There's no rush on that.

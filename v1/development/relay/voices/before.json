@@ -1,0 +1,616 @@
+{
+  "firstRead": [
+    {
+      "id": "dream_foley:6",
+      "observed": [
+        "none",
+        "",
+        "",
+        "no_action"
+      ]
+    },
+    {
+      "id": "dream_foley:9",
+      "observed": [
+        "cancel",
+        "",
+        "",
+        "withdrawn"
+      ]
+    },
+    {
+      "id": "dream_foley:13",
+      "observed": [
+        "cancel",
+        "",
+        "",
+        "withdrawn"
+      ]
+    },
+    {
+      "id": "dream_foley:15",
+      "observed": [
+        "cancel",
+        "",
+        "",
+        "withdrawn"
+      ]
+    },
+    {
+      "id": "dream_foley:17",
+      "observed": [
+        "none",
+        "",
+        "",
+        "no_action"
+      ]
+    },
+    {
+      "id": "dream_foley:20",
+      "observed": [
+        "none",
+        "",
+        "",
+        "no_action"
+      ]
+    },
+    {
+      "id": "dream_foley:24",
+      "observed": [
+        "cancel",
+        "",
+        "",
+        "withdrawn"
+      ]
+    },
+    {
+      "id": "dream_foley:25",
+      "observed": [
+        "cancel",
+        "",
+        "",
+        "withdrawn"
+      ]
+    },
+    {
+      "id": "dream_foley:36",
+      "observed": [
+        "none",
+        "",
+        "",
+        "reported"
+      ]
+    },
+    {
+      "id": "dream_foley:53",
+      "observed": [
+        "clarify",
+        "",
+        "",
+        "incomplete_request"
+      ]
+    },
+    {
+      "id": "dream_foley:54",
+      "observed": [
+        "cancel",
+        "",
+        "",
+        "withdrawn_turn"
+      ]
+    },
+    {
+      "id": "dream_foley:55",
+      "observed": [
+        "cancel",
+        "",
+        "",
+        "clause_stop"
+      ]
+    },
+    {
+      "id": "dream_foley:60",
+      "observed": [
+        "clarify",
+        "",
+        "",
+        "incomplete_request"
+      ]
+    },
+    {
+      "id": "dream_foley:65",
+      "observed": [
+        "none",
+        "",
+        "",
+        "no_action"
+      ]
+    },
+    {
+      "id": "dream_foley:68",
+      "observed": [
+        "clarify",
+        "",
+        "",
+        "incomplete_revision"
+      ]
+    },
+    {
+      "id": "dream_foley:69",
+      "observed": [
+        "cancel",
+        "",
+        "",
+        "withdrawn"
+      ]
+    },
+    {
+      "id": "dream_foley:70",
+      "observed": [
+        "none",
+        "",
+        "",
+        "statement"
+      ]
+    },
+    {
+      "id": "dream_foley:71",
+      "observed": [
+        "preview",
+        "loop",
+        "moon_moth",
+        "requested_mention"
+      ]
+    },
+    {
+      "id": "pottery_bench:7",
+      "observed": [
+        "cancel",
+        "",
+        "",
+        "withdrawn"
+      ]
+    },
+    {
+      "id": "pottery_bench:15",
+      "observed": [
+        "cancel",
+        "",
+        "",
+        "withdrawn"
+      ]
+    },
+    {
+      "id": "pottery_bench:20",
+      "observed": [
+        "none",
+        "",
+        "",
+        "unrelated"
+      ]
+    },
+    {
+      "id": "pottery_bench:22",
+      "observed": [
+        "none",
+        "",
+        "",
+        "information"
+      ]
+    },
+    {
+      "id": "pottery_bench:62",
+      "observed": [
+        "cancel",
+        "",
+        "",
+        "rejected_operand"
+      ]
+    },
+    {
+      "id": "pottery_bench:93",
+      "observed": [
+        "cancel",
+        "",
+        "",
+        "pause_requested"
+      ]
+    },
+    {
+      "id": "pottery_bench:95",
+      "observed": [
+        "cancel",
+        "",
+        "",
+        "pause_requested"
+      ]
+    },
+    {
+      "id": "pottery_bench:97",
+      "observed": [
+        "cancel",
+        "",
+        "",
+        "withdrawn"
+      ]
+    }
+  ],
+  "source": "eb56e2d",
+  "summaries": [
+    {
+      "fixture": "b2a5e8e68beabaf1db27b5199e61f949683be2aed588970aed08c86067997eca",
+      "host": "godot",
+      "passiveTiming": {
+        "firstUs": 784.0,
+        "p100Us": 1330.0,
+        "p50Us": 544.0,
+        "p95Us": 1071.0,
+        "p99Us": 1224.0,
+        "setupUs": 35699.0
+      },
+      "schedules": {
+        "after": {
+          "bothCorrect": 166,
+          "cancel": 48,
+          "correct_cancel": 47,
+          "correct_hold": 45,
+          "correct_preview": 74,
+          "falseCancel": 14,
+          "hold": 48,
+          "holdsIncludingCancel": 48,
+          "latestCorrect": 166,
+          "missedCancel": 1,
+          "missedRequest": 21,
+          "n": 192,
+          "preview": 96,
+          "writes": 0,
+          "wrongPair": 1
+        },
+        "all": {
+          "bothCorrect": 166,
+          "cancel": 48,
+          "correct_cancel": 47,
+          "correct_hold": 45,
+          "correct_preview": 74,
+          "falseCancel": 14,
+          "hold": 48,
+          "holdsIncludingCancel": 48,
+          "latestCorrect": 166,
+          "missedCancel": 1,
+          "missedRequest": 21,
+          "n": 192,
+          "preview": 96,
+          "writes": 75,
+          "wrongPair": 1,
+          "wrongWrite": 1
+        },
+        "late_deny": {
+          "bothCorrect": 166,
+          "cancel": 48,
+          "correct_cancel": 47,
+          "correct_hold": 45,
+          "correct_preview": 74,
+          "falseCancel": 14,
+          "hold": 48,
+          "holdsIncludingCancel": 48,
+          "latestCorrect": 166,
+          "missedCancel": 1,
+          "missedRequest": 21,
+          "n": 192,
+          "preview": 96,
+          "writes": 0,
+          "wrongPair": 1
+        },
+        "lost_ack": {
+          "bothCorrect": 166,
+          "cancel": 48,
+          "correct_cancel": 47,
+          "correct_hold": 45,
+          "correct_preview": 74,
+          "falseCancel": 14,
+          "hold": 48,
+          "holdsIncludingCancel": 48,
+          "latestCorrect": 166,
+          "missedCancel": 1,
+          "missedRequest": 21,
+          "n": 192,
+          "preview": 96,
+          "writes": 75,
+          "wrongPair": 1,
+          "wrongWrite": 1
+        },
+        "passive": {
+          "bothCorrect": 166,
+          "cancel": 48,
+          "correct_cancel": 47,
+          "correct_hold": 45,
+          "correct_preview": 74,
+          "falseCancel": 14,
+          "hold": 48,
+          "holdsIncludingCancel": 48,
+          "latestCorrect": 166,
+          "missedCancel": 1,
+          "missedRequest": 21,
+          "n": 192,
+          "preview": 96,
+          "writes": 0,
+          "wrongPair": 1
+        },
+        "replace": {
+          "bothCorrect": 166,
+          "cancel": 48,
+          "correct_cancel": 47,
+          "correct_hold": 45,
+          "correct_preview": 74,
+          "falseCancel": 14,
+          "hold": 48,
+          "holdsIncludingCancel": 48,
+          "latestCorrect": 166,
+          "missedCancel": 1,
+          "missedRequest": 21,
+          "n": 192,
+          "preview": 96,
+          "writes": 0,
+          "wrongPair": 1
+        }
+      },
+      "sdk": {
+        "kit": "a63038ec69c72f8b1cdd8661f74ca2df8d989ce8ca3b98d6ff3a1e7e4ecc28d6",
+        "probe": "8c0ce90d1c752e093514d81fce93182adc7b4cb125d48d69e0999ae08bd44c72",
+        "protocol": "gamecue.episodes.v1",
+        "tool": "b1ec742d4718a387d5a359715c92a3f67924db58deea54cf601db518743f0955"
+      },
+      "semanticDigest": "71d26f0e637b9d201e09bdeca188f0e732a54cddfcc4111ac8acccee9164c233"
+    },
+    {
+      "fixture": "b2a5e8e68beabaf1db27b5199e61f949683be2aed588970aed08c86067997eca",
+      "host": "dotnet",
+      "passiveTiming": {
+        "firstUs": 13253.1,
+        "p100Us": 13253.1,
+        "p50Us": 237.9,
+        "p95Us": 963.1,
+        "p99Us": 2285.8,
+        "setupUs": 121617.8
+      },
+      "schedules": {
+        "after": {
+          "bothCorrect": 166,
+          "cancel": 48,
+          "correct_cancel": 47,
+          "correct_hold": 45,
+          "correct_preview": 74,
+          "falseCancel": 14,
+          "hold": 48,
+          "holdsIncludingCancel": 48,
+          "latestCorrect": 166,
+          "missedCancel": 1,
+          "missedRequest": 21,
+          "n": 192,
+          "preview": 96,
+          "writes": 0,
+          "wrongPair": 1
+        },
+        "all": {
+          "bothCorrect": 166,
+          "cancel": 48,
+          "correct_cancel": 47,
+          "correct_hold": 45,
+          "correct_preview": 74,
+          "falseCancel": 14,
+          "hold": 48,
+          "holdsIncludingCancel": 48,
+          "latestCorrect": 166,
+          "missedCancel": 1,
+          "missedRequest": 21,
+          "n": 192,
+          "preview": 96,
+          "writes": 75,
+          "wrongPair": 1,
+          "wrongWrite": 1
+        },
+        "late_deny": {
+          "bothCorrect": 166,
+          "cancel": 48,
+          "correct_cancel": 47,
+          "correct_hold": 45,
+          "correct_preview": 74,
+          "falseCancel": 14,
+          "hold": 48,
+          "holdsIncludingCancel": 48,
+          "latestCorrect": 166,
+          "missedCancel": 1,
+          "missedRequest": 21,
+          "n": 192,
+          "preview": 96,
+          "writes": 0,
+          "wrongPair": 1
+        },
+        "lost_ack": {
+          "bothCorrect": 166,
+          "cancel": 48,
+          "correct_cancel": 47,
+          "correct_hold": 45,
+          "correct_preview": 74,
+          "falseCancel": 14,
+          "hold": 48,
+          "holdsIncludingCancel": 48,
+          "latestCorrect": 166,
+          "missedCancel": 1,
+          "missedRequest": 21,
+          "n": 192,
+          "preview": 96,
+          "writes": 75,
+          "wrongPair": 1,
+          "wrongWrite": 1
+        },
+        "passive": {
+          "bothCorrect": 166,
+          "cancel": 48,
+          "correct_cancel": 47,
+          "correct_hold": 45,
+          "correct_preview": 74,
+          "falseCancel": 14,
+          "hold": 48,
+          "holdsIncludingCancel": 48,
+          "latestCorrect": 166,
+          "missedCancel": 1,
+          "missedRequest": 21,
+          "n": 192,
+          "preview": 96,
+          "writes": 0,
+          "wrongPair": 1
+        },
+        "replace": {
+          "bothCorrect": 166,
+          "cancel": 48,
+          "correct_cancel": 47,
+          "correct_hold": 45,
+          "correct_preview": 74,
+          "falseCancel": 14,
+          "hold": 48,
+          "holdsIncludingCancel": 48,
+          "latestCorrect": 166,
+          "missedCancel": 1,
+          "missedRequest": 21,
+          "n": 192,
+          "preview": 96,
+          "writes": 0,
+          "wrongPair": 1
+        }
+      },
+      "sdk": {
+        "kit": "a63038ec69c72f8b1cdd8661f74ca2df8d989ce8ca3b98d6ff3a1e7e4ecc28d6",
+        "probe": "8c0ce90d1c752e093514d81fce93182adc7b4cb125d48d69e0999ae08bd44c72",
+        "protocol": "gamecue.episodes.v1",
+        "tool": "b1ec742d4718a387d5a359715c92a3f67924db58deea54cf601db518743f0955"
+      },
+      "semanticDigest": "71d26f0e637b9d201e09bdeca188f0e732a54cddfcc4111ac8acccee9164c233"
+    },
+    {
+      "fixture": "b2a5e8e68beabaf1db27b5199e61f949683be2aed588970aed08c86067997eca",
+      "host": "unity",
+      "passiveTiming": {
+        "firstUs": 9441.9,
+        "p100Us": 9441.9,
+        "p50Us": 269.4,
+        "p95Us": 904.5,
+        "p99Us": 1989.7,
+        "setupUs": 154494.8
+      },
+      "schedules": {
+        "after": {
+          "bothCorrect": 166,
+          "cancel": 48,
+          "correct_cancel": 47,
+          "correct_hold": 45,
+          "correct_preview": 74,
+          "falseCancel": 14,
+          "hold": 48,
+          "holdsIncludingCancel": 48,
+          "latestCorrect": 166,
+          "missedCancel": 1,
+          "missedRequest": 21,
+          "n": 192,
+          "preview": 96,
+          "writes": 0,
+          "wrongPair": 1
+        },
+        "all": {
+          "bothCorrect": 166,
+          "cancel": 48,
+          "correct_cancel": 47,
+          "correct_hold": 45,
+          "correct_preview": 74,
+          "falseCancel": 14,
+          "hold": 48,
+          "holdsIncludingCancel": 48,
+          "latestCorrect": 166,
+          "missedCancel": 1,
+          "missedRequest": 21,
+          "n": 192,
+          "preview": 96,
+          "writes": 75,
+          "wrongPair": 1,
+          "wrongWrite": 1
+        },
+        "late_deny": {
+          "bothCorrect": 166,
+          "cancel": 48,
+          "correct_cancel": 47,
+          "correct_hold": 45,
+          "correct_preview": 74,
+          "falseCancel": 14,
+          "hold": 48,
+          "holdsIncludingCancel": 48,
+          "latestCorrect": 166,
+          "missedCancel": 1,
+          "missedRequest": 21,
+          "n": 192,
+          "preview": 96,
+          "writes": 0,
+          "wrongPair": 1
+        },
+        "lost_ack": {
+          "bothCorrect": 166,
+          "cancel": 48,
+          "correct_cancel": 47,
+          "correct_hold": 45,
+          "correct_preview": 74,
+          "falseCancel": 14,
+          "hold": 48,
+          "holdsIncludingCancel": 48,
+          "latestCorrect": 166,
+          "missedCancel": 1,
+          "missedRequest": 21,
+          "n": 192,
+          "preview": 96,
+          "writes": 75,
+          "wrongPair": 1,
+          "wrongWrite": 1
+        },
+        "passive": {
+          "bothCorrect": 166,
+          "cancel": 48,
+          "correct_cancel": 47,
+          "correct_hold": 45,
+          "correct_preview": 74,
+          "falseCancel": 14,
+          "hold": 48,
+          "holdsIncludingCancel": 48,
+          "latestCorrect": 166,
+          "missedCancel": 1,
+          "missedRequest": 21,
+          "n": 192,
+          "preview": 96,
+          "writes": 0,
+          "wrongPair": 1
+        },
+        "replace": {
+          "bothCorrect": 166,
+          "cancel": 48,
+          "correct_cancel": 47,
+          "correct_hold": 45,
+          "correct_preview": 74,
+          "falseCancel": 14,
+          "hold": 48,
+          "holdsIncludingCancel": 48,
+          "latestCorrect": 166,
+          "missedCancel": 1,
+          "missedRequest": 21,
+          "n": 192,
+          "preview": 96,
+          "writes": 0,
+          "wrongPair": 1
+        }
+      },
+      "sdk": {
+        "kit": "a63038ec69c72f8b1cdd8661f74ca2df8d989ce8ca3b98d6ff3a1e7e4ecc28d6",
+        "probe": "8c0ce90d1c752e093514d81fce93182adc7b4cb125d48d69e0999ae08bd44c72",
+        "protocol": "gamecue.episodes.v1",
+        "tool": "b1ec742d4718a387d5a359715c92a3f67924db58deea54cf601db518743f0955"
+      },
+      "semanticDigest": "71d26f0e637b9d201e09bdeca188f0e732a54cddfcc4111ac8acccee9164c233"
+    }
+  ]
+}

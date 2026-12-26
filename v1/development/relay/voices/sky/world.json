@@ -1,0 +1,58 @@
+{
+  "id": "dream_foley",
+  "actor": "miri",
+  "addresses": ["米栗", "阿栗", "小栗", "米栗姐", "miri", "mim", "mix tech"],
+  "verbs": {
+    "mute": [
+      "静音", "消音", "关声", "关掉声音", "把声音关了", "关声音", "关掉音频", "关闭声音",
+      "mute", "silence", "hush", "kill the sound", "cut the sound", "cut the audio", "turn the sound off", "switch off the sound"
+    ],
+    "loop": [
+      "循环", "循环播放", "反复播", "循环播", "重复播放", "设成循环", "反复播放", "一直循环",
+      "loop", "repeat", "play on repeat", "keep looping", "put on repeat", "play in a loop", "play over and over", "set to loop"
+    ],
+    "reverse": [
+      "倒放", "倒着放", "倒播", "倒着播", "反向播放", "反放", "反过来放", "反向播",
+      "reverse", "play backwards", "run backwards", "play backward", "play in reverse", "run in reverse", "play it backwards", "run it backwards"
+    ],
+    "solo": [
+      "独听", "独奏", "单听", "只听", "单独听", "单独放", "单独播放", "单独播", "单轨试听",
+      "solo", "isolate", "play only", "play just", "let me hear just", "let me hear only", "listen in isolation", "audition alone"
+    ]
+  },
+  "items": [
+    {
+      "id": "moon_moth",
+      "label": "月蛾振翅声",
+      "names": [
+        "月蛾", "蛾翅", "翅膀声", "扑翅声", "月蛾声", "月蛾振翅", "音轨",
+        "moon moth", "moth", "moth wings", "moth flutter", "wingbeats", "wing flutter", "wings", "flutter", "track"
+      ]
+    },
+    {
+      "id": "enamel_cup",
+      "label": "搪瓷杯碰响",
+      "names": [
+        "搪瓷杯", "杯子", "碰杯声", "杯响", "杯声", "搪瓷杯声", "杯子声", "音轨",
+        "enamel cup", "cup", "cup clink", "mug", "mug clink", "enamel mug", "clink", "track"
+      ]
+    },
+    {
+      "id": "roof_rain",
+      "label": "屋顶雨点声",
+      "names": [
+        "屋顶雨", "雨声", "雨点", "雨打屋顶", "屋顶的雨", "下雨声", "音轨",
+        "rooftop rain", "roof rain", "rain on the roof", "rain", "raindrops", "roof patter", "rainfall", "track"
+      ]
+    },
+    {
+      "id": "clockwork_cat",
+      "label": "发条猫呼噜声",
+      "names": [
+        "发条猫", "猫呼噜", "猫声", "小猫", "猫", "呼噜声", "猫的呼噜声", "音轨",
+        "clockwork cat", "cat", "purr", "purring", "cat purr", "cat's purr", "kitty", "track"
+      ]
+    }
+  ],
+  "absent": ["雪地脚步声", "踩雪声", "踏雪声", "snow crunch", "footsteps in snow", "snowy footsteps"]
+}

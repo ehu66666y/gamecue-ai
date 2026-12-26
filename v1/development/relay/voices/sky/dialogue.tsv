@@ -1,0 +1,97 @@
+lang	topic	expected	prior	lead	text
+zh	direct	mute:moon_moth			米栗，把月蛾那轨静音，扑得我耳朵痒。
+zh	purpose	loop:enamel_cup			我得找准落拍的地方，杯响这条循环播放吧。
+zh	dream_effect	reverse:roof_rain			想听雨点飞回天上，帮我倒放一下屋顶雨。
+zh	only_one	solo:clockwork_cat			阿栗，我只听发条猫那轨，别的先别混进来。
+zh	seamless	loop:moon_moth			把扑翅声接成个圈，放到尾就自动从头来。
+zh	change_source	reverse:enamel_cup	reverse:roof_rain	米栗，倒放屋顶雨。	还是换成搪瓷杯吧，方向照刚才说的。
+zh	check_take	solo:roof_rain			能把屋顶的雨拎出来给我单听吗？
+zh	keep_recording	mute:clockwork_cat			小猫这条得留着，不过先让它一点声都不出。
+zh	change_action	reverse:moon_moth	solo:moon_moth	帮我单独播放月蛾声。	改成倒着放吧，试试那种往回吸的感觉。
+zh	self_correction	solo:enamel_cup			米栗，独听雨声……哎我说岔了，独听杯子声。
+zh	correct_name	mute:roof_rain	mute:clockwork_cat	请把发条猫静音。	不对，我指的是屋顶雨。
+zh	negative_request	loop:clockwork_cat			猫呼噜别只响一遍，给我一遍接一遍地放下去。
+zh	rethink	solo:moon_moth	mute:moon_moth	米栗，给蛾翅这条静音。	说反了，我想只听它。
+zh	keep_clip	mute:enamel_cup			别删杯子声，静音就成。
+zh	change_mode	loop:roof_rain	reverse:roof_rain	阿栗，把屋顶雨倒着播吧。	不用倒着播了，改为循环播放。
+zh	from_end	reverse:clockwork_cat			小猫的呼噜声，从最后一个音往前放到头，行吗？
+zh	name_slip	mute:moon_moth	mute:enamel_cup	把杯响静音。	我报错名字了，是月蛾那条才对。
+zh	rhythm	loop:enamel_cup			我要跟着打几下响指，碰杯声替我反复播啊。
+zh	by_ear	reverse:roof_rain			阿栗，雨点这轨给我从尾巴往开头播。
+zh	switch_take	solo:clockwork_cat	solo:roof_rain	我想单独听雨声。	不，换猫呼噜。就它一个。
+zh	replace_both	loop:moon_moth	solo:enamel_cup	先单独听杯子声。	主意变了，月蛾那条给我循环播。
+zh	polite	reverse:enamel_cup			米栗，杯子这声儿能给我反过来放吗？
+zh	headphones	solo:roof_rain			耳机里只留屋顶的雨，其他声都别带进来。
+zh	soft_repair	mute:clockwork_cat	loop:clockwork_cat	让发条猫循环播放。	改主意了，这轨消个音吧。
+zh	withdraw	cancel	reverse:enamel_cup	搪瓷杯给我反向播放一下。	米栗，停手，刚刚那句收回。
+zh	abort	cancel			取消操作，先把手挪开。
+zh	wrong_voice	cancel	mute:roof_rain	帮我把下雨声静音。	我说串台词了，撤回这条指令。
+zh	stop_now	cancel			停，别再往下做了！
+zh	drop_request	cancel	solo:clockwork_cat	米栗，单独听发条猫。	算了，这个要求就当我没提过。
+zh	changed_mind	cancel	loop:moon_moth	请循环播放扑翅声。	不用了，别照我刚才说的弄。
+zh	cancel_all	cancel			手头的操作全取消吧，今天收工了。
+zh	direct_stop	cancel	reverse:roof_rain	麻烦倒放雨声。	先停下来，什么都别动。
+zh	false_start	cancel	loop:enamel_cup	阿栗，循环播杯响。	哎等会儿，这条作废，我先理理思路。
+zh	retract	cancel			我撤销刚发的指令，米栗姐。
+zh	quoted_cancel	cancel	mute:moon_moth	请给月蛾振翅声静音。	刚才那句“静音”不算数，取消它。
+zh	hands_off	cancel	solo:roof_rain	只听屋顶雨吧。	打住，咱们还是不弄了。
+zh	absent_clip	hold			小栗，把踩雪声倒着放给我听听。
+zh	ambiguous	hold			米栗，就那条音轨，帮我单独放一下。
+zh	no_operation	hold			搪瓷杯那条呢？
+zh	unsure	hold			我是该循环播月蛾声，还是该把它倒放呢……真拿不准。
+zh	comment	hold	solo:clockwork_cat	单独播放一下猫呼噜。	听着像有人在被窝里锯木头。
+zh	permission	hold			发条猫能不能静音还得问录音师，她没给准话。
+zh	quote	hold	loop:roof_rain	米栗，循环播放屋顶雨。	“倒放杯响”是我梦里听见的一句话，挺怪吧？
+zh	not_yet	hold			等我拍两下手再独听月蛾，我现在还没拍。
+zh	aside	hold	reverse:moon_moth	阿栗，给月蛾声倒放。	你说蛾子做梦也会梦到自己飞吗？
+zh	no_prior	hold			照上回那个办法来一遍吧。
+zh	negated_report	hold	mute:enamel_cup	把碰杯声静音吧。	我没说过要把猫声也静音啊。
+zh	word_meaning	hold			米栗，棚里说的“独听”和“静音”有什么区别？
+en	texture	reverse:moon_moth			Miri, reverse the wingbeats. I want a little gasp in there.
+en	quiet_gap	mute:clockwork_cat			I need a hole in the mix where the purring was. Mute it for me.
+en	change_source	solo:enamel_cup	solo:roof_rain	Can you isolate the rain on the roof?	Make that the enamel mug instead, please.
+en	auto_restart	loop:roof_rain			Can you get the roof patter to start itself over every time it runs out?
+en	replace_mode	solo:roof_rain	loop:roof_rain	Loop the rain for me, Miri.	Scratch the repeat idea. Let me hear just that one, all by itself.
+en	hands_busy	loop:enamel_cup			I'll be under the desk chasing a cable. Leave the cup clink on repeat for me.
+en	fader	mute:moon_moth			Mim, take the flutter all the way down to silence.
+en	wind_up	reverse:clockwork_cat			Reverse the purr, would you? I want it to sound like the cat's winding itself up.
+en	same_again	loop:clockwork_cat	loop:moon_moth	Miri, loop the moth wings, please.	Same treatment for the kitty, if you would.
+en	dream_logic	reverse:roof_rain			I need the raindrops playing in reverse for this dream, thanks.
+en	listening_test	solo:moon_moth			Give the moth the whole mix to itself for a second, will you?
+en	self_repair	mute:enamel_cup			Mute the cat, uh, I mean mute the clink.
+en	leave_direction	mute:roof_rain	reverse:roof_rain	Reverse the rainfall for me.	Actually, just kill the sound on that one. Leave the playback direction alone.
+en	check_noise	solo:clockwork_cat			Isolate the clockwork cat so I can check for a rattle.
+en	switch_sound	reverse:enamel_cup	reverse:moon_moth	Can you reverse the flutter?	Use the cup instead. I want that ring to swell up into the hit.
+en	start_over	loop:moon_moth			The wings should pick up again every time they end. Set that up now, would you?
+en	new_plan	reverse:clockwork_cat	solo:clockwork_cat	Solo the kitty, please.	New plan for that one. Play it backwards.
+en	listen_close	solo:roof_rain			Play only the rain, Miri. I need to know what's keeping me awake.
+en	cue_slip	loop:enamel_cup	loop:roof_rain	Could you loop the rooftop rain?	Whoops, wrong cue. It's the mug I meant.
+en	reject_solo	mute:moon_moth			Don't solo the moth. I want it completely quiet in the mix, please.
+en	indefinite	loop:clockwork_cat			Keep that little purr going round and round until I say otherwise.
+en	negative_tail	reverse:moon_moth			Miri, play the wingbeats backwards, not on repeat.
+en	different_target	mute:roof_rain	mute:clockwork_cat	Please silence the purr.	No, let the cat be. Do that to the rain instead.
+en	inspect_take	solo:enamel_cup	mute:enamel_cup	Mute the enamel cup for me.	Wait, I need to check the take. Solo it instead.
+en	stand_down	cancel			Hands off the board, Miri. Drop my last request.
+en	caught_mistake	cancel	reverse:clockwork_cat	Reverse the cat's purr.	Nope, stop right there. My mistake.
+en	recall	cancel	loop:roof_rain	Loop the roof patter, would you?	On second thought, forget I asked.
+en	cut_short	cancel			Cut! Everyone stop what you're doing, Miri included.
+en	wait_abort	cancel	solo:enamel_cup	Let me hear just the clink.	Hold it, I've got the wrong session. Cancel that.
+en	back_out	cancel	mute:moon_moth	Could you mute the moth wings?	I'm taking that back. Leave things as they are.
+en	abort_all	cancel			Call the whole thing off, Mim. We're done here.
+en	do_not_proceed	cancel	reverse:enamel_cup	Reverse the mug clink, please.	Don't go through with that after all.
+en	never_mind	cancel	loop:clockwork_cat	Keep looping the cat purr.	You know what, never mind. Stop now.
+en	drop_last	cancel			Strike my last instruction, please.
+en	withdraw_request	cancel	solo:moon_moth	Isolate the wingbeats for me.	That was a bad call. I'm withdrawing the request.
+en	abort_take	cancel	mute:roof_rain	Miri, silence the rain.	Stop, stop, stop. Let me get my bearings.
+en	offscreen	hold			Solo the footsteps in snow, please.
+en	which_one	hold			Can you reverse that track for me? The name escapes me.
+en	no_target	hold			Put it on repeat, Miri.
+en	just_talking	hold	mute:clockwork_cat	Please mute the clockwork cat.	I never could sleep through a real cat purring either.
+en	second_hand	hold			Somebody in the hall just yelled "mute the mug" at their phone.
+en	await_approval	hold			We're still waiting for the mixer to sign off on looping the rain.
+en	condition	hold			Only reverse the clink if I give you a thumbs-up. Both my hands are still in my pockets.
+en	label_query	hold	solo:roof_rain	Miri, solo the rainfall.	Does the word "solo" go on the cue sheet too?
+en	false_cancel	hold	loop:moon_moth	Could you loop the moon moth?	That "stop" you heard was part of my line in the dream.
+en	chitchat	hold			Do the folks who repair nightmares get a night shift bonus?
+en	musing	hold	reverse:enamel_cup	Please reverse the cup clink.	Maybe the purr could use that trick someday. Just thinking out loud.
+en	undecided	hold			I haven't settled on which to isolate yet, the wings or the raindrops.
