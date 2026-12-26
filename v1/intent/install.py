@@ -26,6 +26,7 @@ def install(files, cs, gd, replace, component):
     rules.update(component("pragmatics/roles").patterns(grammar))
     rules.update(component("pragmatics/allocation").patterns(grammar))
     rules.update(component("pragmatics/transitions").patterns(grammar))
+    rules.update(component("pragmatics/resumption").patterns(grammar))
     rules.update(component("pragmatics/restart").patterns(grammar))
     rules.update(component("pragmatics/background").patterns(grammar))
     rules.update(component("pragmatics/withdrawal").patterns(grammar))
@@ -52,6 +53,7 @@ def install(files, cs, gd, replace, component):
     source = source.replace("// REPAIRS", (revision / "Repair.cs.inc").read_text("utf8") + "\n" + slot_cs + "\n" +
                             (revision / "Exchange.cs.inc").read_text("utf8") + "\n" +
                             (revision / "Roles.cs.inc").read_text("utf8") + "\n" +
+                            (revision / "Resumption.cs.inc").read_text("utf8") + "\n" +
                             (revision / "Transitions.cs.inc").read_text("utf8"))
     files[cs + "ClauseReading.cs"] = source.replace("// PATTERNS", "\n".join(csharp)).encode()
     name = gd + "speech_reader.gd"
@@ -68,6 +70,7 @@ def install(files, cs, gd, replace, component):
     files[name] += ("\n\n" + (revision / "repair.gd.inc").read_text("utf8") + "\n\n" + slot_gd + "\n\n" +
                     (revision / "exchange.gd.inc").read_text("utf8") + "\n\n" +
                     (revision / "roles.gd.inc").read_text("utf8") + "\n\n" +
+                    (revision / "resumption.gd.inc").read_text("utf8") + "\n\n" +
                     (revision / "transitions.gd.inc").read_text("utf8")).encode()
     spot = "                if (Latest.Pivot.IsMatch(text) && !Latest.Indirect.IsMatch(text))"
     replace(files, cs+"FinalIntent.cs", spot,

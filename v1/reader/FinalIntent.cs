@@ -115,6 +115,12 @@ namespace LSM.GameAI.Cooperation
                         if (polarity != null) return Current = polarity;
                     }
                 }
+                if (text.Length <= 192 && glossary != null && Clause.ResumeHint.IsMatch(text))
+                {
+                    if (parsed == null) parsed = Mark(text,context);
+                    var resumed = ResumeRequest(parsed,text,context,tick,offeredVerb ?? "",subject ?? "",reply);
+                    if (resumed != null) return Current = resumed;
+                }
                 if (Clause.RolesHint.IsMatch(text) || Clause.AllocationHint.IsMatch(text) || Clause.BackgroundHint.IsMatch(text))
                 {
                     if (parsed == null) parsed = Mark(text,context);

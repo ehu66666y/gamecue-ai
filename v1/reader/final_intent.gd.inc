@@ -109,6 +109,15 @@ func _answer(text: String, frame: Dictionary, tick: int, offered_verb: String, s
 			if not polarity.is_empty():
 				_current = polarity
 				return current()
+	if (folded.length() <= 192 and _glossary != null
+			and _cl_resume_hint.search(folded) != null
+			and (folded.length() <= 96 or folded.to_utf16_buffer().size() <= 384)):
+		if marked.is_empty():
+			marked = _mark(folded,frame.items)
+		var resumed := _resume_request(marked,folded,frame,tick,offered_verb,subject,reply,scan.get("scene",{}))
+		if not resumed.is_empty():
+			_current = resumed
+			return current()
 	if (_cl_roles_hint.search(folded) != null or _cl_allocation_hint.search(folded) != null
 			or _cl_background_hint.search(folded) != null):
 		if marked.is_empty():
