@@ -77,6 +77,24 @@ def profile(rows):
             "tones": {row["tone"]: row["tone"].replace("_", " ") for row in rows}}
 
 
+def staging(api, dev, app, arm, masked, delivery):
+    # The player build uses a random save namespace. In the study only, each
+    # arm already runs beneath a fresh temporary OS profile. Keep an arm's
+    # namespace stable across builds, and seal the complete resulting file.
+    import re
+
+    project = replay.prepare(api, dev, app, arm, masked, delivery)
+    file = app / "project.godot"
+    key = sha256(("A2-" + arm).encode("ascii")).hexdigest()[:24].encode("ascii")
+    stable, matches = re.subn(
+        rb'(?m)^config/custom_user_dir_name="GameCuePerformance-[a-f0-9]{24}"$',
+        b'config/custom_user_dir_name="GameCuePerformance-' + key + b'"', file.read_bytes())
+    require(matches == 1, "Unexpected save namespace")
+    file.write_bytes(stable)
+    project["project.godot"] = ev.sha(file)
+    return project
+
+
 def probe(args):
     dev = args.developer.resolve(strict=True)
     engine = args.engine.resolve(strict=True)
@@ -94,7 +112,7 @@ def probe(args):
     with tempfile.TemporaryDirectory(dir=args.study.parent) as path:
         example = {}
         for arm in ARMS:
-            project = replay.prepare(api, dev, Path(path) / arm, arm, ev.scrub([]), b"GCVM1\nneutral\t?\n")
+            project = staging(api, dev, Path(path) / arm, arm, ev.scrub([]), b"GCVM1\nneutral\t?\n")
             example[arm] = sha256(ev.encode(project)).hexdigest()
     config = {**identity(), **runtime, "developer": ev.sha(dev / build.LEDGER),
               "templates": example, "blocked": sha256(blocked()).hexdigest(),
@@ -128,7 +146,7 @@ def prepare(args):
     put(root / "encoders.json", info)
     delivery = replay.checked_delivery(root / "delivery.tsv", info["sha256"])
     with tempfile.TemporaryDirectory(dir=root.parent) as path:
-        projects = {arm: replay.prepare(api, dev, Path(path) / arm, arm, ev.scrub(rows), delivery) for arm in ARMS}
+        projects = {arm: staging(api, dev, Path(path) / arm, arm, ev.scrub(rows), delivery) for arm in ARMS}
     put(root / "sealed.json", {"digests": pins(root, BASE[:-1]), "projects": projects,
                                "time": datetime.now(timezone.utc).isoformat()})
     print("Sealed", ev.sha(root / "sealed.json"), info["counts"])
@@ -190,7 +208,7 @@ def run(args):
     with tempfile.TemporaryDirectory(dir=root.parent) as scratch:
         for arm in ARMS:
             app = Path(scratch) / arm
-            project = replay.prepare(api, dev, app, arm, ev.scrub(rows), delivery)
+            project = staging(api, dev, app, arm, ev.scrub(rows), delivery)
             require(project == sealed["projects"][arm], "Project changed")
             print("Running", arm, flush=True)
             replay.capture(api, Path(scratch), engine, app, worker, root / (arm + ".tsv"))

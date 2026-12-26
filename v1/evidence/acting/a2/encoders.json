@@ -1,0 +1,34 @@
+{
+  "active": "22a6fcddd1721438fea4b693edc323dfaa824619950b8bdb688c813ef7a951dc",
+  "bytes": 998,
+  "counts": {
+    "+": 15,
+    "-": 33,
+    "?": 0
+  },
+  "profile": "f9f693130299f9188f84a05f70d5bfa102139977d6a3287ea45b82ca5c6312b2",
+  "rule": "cosine-1-8-all-v1",
+  "sha256": "a3f2371ab57a115365584cc0fe8032c8c5ff3103fda74c101265afd5e9635c46",
+  "sources": [
+    {
+      "encoded": 144,
+      "model": "b6a17ea36a2961f946861c805c5e94e2726ca3eb943868d79ee3f9cb75eef14a",
+      "prefixDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reused": 0,
+      "shape": {
+        "dimension": 384,
+        "pooling": 2
+      }
+    },
+    {
+      "encoded": 144,
+      "model": "ea7ff2c98912f3d021b6b76ae7a0f6df055f4fb36d09c5ccc10b165da62265e2",
+      "prefixDigest": "1885ff312b2a4250dfe559ed4e00d931d14e3163d02638e25063d5e3f84b01c6",
+      "reused": 0,
+      "shape": {
+        "dimension": 768,
+        "pooling": 1
+      }
+    }
+  ]
+}

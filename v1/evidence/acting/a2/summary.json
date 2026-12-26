@@ -1,0 +1,286 @@
+{
+  "arms": {
+    "local": {
+      "beginUs": {
+        "maximum": 216,
+        "median": 77.0,
+        "n": 64,
+        "p95": 150
+      },
+      "bothCorrect": 2,
+      "byFactor": {
+        "observation": {
+          "authorReaderAgree": 16,
+          "bothCorrect": 0,
+          "changes": 0,
+          "correct": 7,
+          "extraLift": 3,
+          "missedLift": 5,
+          "otherPose": 2,
+          "pairs": 8,
+          "requestedLift": 8,
+          "secondCorrect": 7
+        },
+        "plot": {
+          "authorReaderAgree": 16,
+          "bothCorrect": 0,
+          "changes": 1,
+          "correct": 7,
+          "extraLift": 2,
+          "missedLift": 6,
+          "otherPose": 3,
+          "pairs": 8,
+          "requestedLift": 8,
+          "secondCorrect": 7
+        },
+        "tone": {
+          "authorReaderAgree": 32,
+          "bothCorrect": 2,
+          "changes": 3,
+          "correct": 16,
+          "extraLift": 5,
+          "missedLift": 9,
+          "otherPose": 3,
+          "pairs": 16,
+          "requestedLift": 16,
+          "secondCorrect": 16
+        }
+      },
+      "correct": 30,
+      "extraLift": 10,
+      "missedLift": 20,
+      "otherPose": 8,
+      "requestedLift": 32,
+      "second": {
+        "bothCorrect": 2,
+        "correct": 30,
+        "extraLift": 10,
+        "missedLift": 20,
+        "otherPose": 8,
+        "requestedLift": 32
+      }
+    },
+    "nominated": {
+      "beginUs": {
+        "maximum": 512,
+        "median": 349.5,
+        "n": 64,
+        "p95": 437
+      },
+      "bothCorrect": 0,
+      "byFactor": {
+        "observation": {
+          "authorReaderAgree": 16,
+          "bothCorrect": 0,
+          "changes": 1,
+          "correct": 7,
+          "extraLift": 1,
+          "missedLift": 8,
+          "otherPose": 0,
+          "pairs": 8,
+          "requestedLift": 8,
+          "secondCorrect": 7
+        },
+        "plot": {
+          "authorReaderAgree": 16,
+          "bothCorrect": 0,
+          "changes": 0,
+          "correct": 8,
+          "extraLift": 0,
+          "missedLift": 8,
+          "otherPose": 0,
+          "pairs": 8,
+          "requestedLift": 8,
+          "secondCorrect": 8
+        },
+        "tone": {
+          "authorReaderAgree": 32,
+          "bothCorrect": 0,
+          "changes": 0,
+          "correct": 16,
+          "extraLift": 0,
+          "missedLift": 16,
+          "otherPose": 0,
+          "pairs": 16,
+          "requestedLift": 16,
+          "secondCorrect": 16
+        }
+      },
+      "correct": 31,
+      "extraLift": 1,
+      "missedLift": 32,
+      "noReply": 0,
+      "offered": 64,
+      "otherPose": 0,
+      "outcomes": {
+        "playing": 1,
+        "still": 63
+      },
+      "replyMs": {
+        "maximum": 264,
+        "median": 233.5,
+        "n": 64,
+        "p95": 256
+      },
+      "requestedLift": 32,
+      "second": {
+        "bothCorrect": 0,
+        "correct": 31,
+        "extraLift": 1,
+        "missedLift": 32,
+        "otherPose": 0,
+        "requestedLift": 32
+      },
+      "sha256": "d4ccbef3caf5644c34987b527cca383ecd9c3f739b690fade7b5b311198ecba9"
+    },
+    "nominated-compact": {
+      "beginUs": {
+        "maximum": 549,
+        "median": 342.0,
+        "n": 64,
+        "p95": 423
+      },
+      "bothCorrect": 8,
+      "byFactor": {
+        "observation": {
+          "authorReaderAgree": 16,
+          "bothCorrect": 0,
+          "changes": 0,
+          "correct": 8,
+          "extraLift": 1,
+          "missedLift": 7,
+          "otherPose": 0,
+          "pairs": 8,
+          "requestedLift": 8,
+          "secondCorrect": 8
+        },
+        "plot": {
+          "authorReaderAgree": 16,
+          "bothCorrect": 0,
+          "changes": 1,
+          "correct": 7,
+          "extraLift": 1,
+          "missedLift": 8,
+          "otherPose": 0,
+          "pairs": 8,
+          "requestedLift": 8,
+          "secondCorrect": 7
+        },
+        "tone": {
+          "authorReaderAgree": 32,
+          "bothCorrect": 8,
+          "changes": 8,
+          "correct": 24,
+          "extraLift": 0,
+          "missedLift": 8,
+          "otherPose": 0,
+          "pairs": 16,
+          "requestedLift": 16,
+          "secondCorrect": 24
+        }
+      },
+      "correct": 39,
+      "extraLift": 2,
+      "missedLift": 23,
+      "noReply": 0,
+      "offered": 64,
+      "otherPose": 0,
+      "outcomes": {
+        "playing": 11,
+        "still": 53
+      },
+      "replyMs": {
+        "maximum": 108,
+        "median": 92.0,
+        "n": 64,
+        "p95": 102
+      },
+      "requestedLift": 32,
+      "second": {
+        "bothCorrect": 8,
+        "correct": 39,
+        "extraLift": 2,
+        "missedLift": 23,
+        "otherPose": 0,
+        "requestedLift": 32
+      },
+      "sha256": "ae5e6e8ec071cfe6d20d6b8a6fd84fe50389722ea5fb1ac4acb2d5190a9cdf37"
+    },
+    "nominated-directed": {
+      "beginUs": {
+        "maximum": 659,
+        "median": 344.0,
+        "n": 64,
+        "p95": 429
+      },
+      "bothCorrect": 14,
+      "byFactor": {
+        "observation": {
+          "authorReaderAgree": 16,
+          "bothCorrect": 0,
+          "changes": 0,
+          "correct": 8,
+          "extraLift": 0,
+          "missedLift": 8,
+          "otherPose": 0,
+          "pairs": 8,
+          "requestedLift": 8,
+          "secondCorrect": 8
+        },
+        "plot": {
+          "authorReaderAgree": 16,
+          "bothCorrect": 0,
+          "changes": 0,
+          "correct": 8,
+          "extraLift": 1,
+          "missedLift": 7,
+          "otherPose": 0,
+          "pairs": 8,
+          "requestedLift": 8,
+          "secondCorrect": 8
+        },
+        "tone": {
+          "authorReaderAgree": 32,
+          "bothCorrect": 14,
+          "changes": 14,
+          "correct": 30,
+          "extraLift": 0,
+          "missedLift": 2,
+          "otherPose": 0,
+          "pairs": 16,
+          "requestedLift": 16,
+          "secondCorrect": 30
+        }
+      },
+      "correct": 46,
+      "extraLift": 1,
+      "missedLift": 17,
+      "noReply": 0,
+      "offered": 64,
+      "otherPose": 0,
+      "outcomes": {
+        "playing": 16,
+        "still": 48
+      },
+      "replyMs": {
+        "maximum": 160,
+        "median": 99.5,
+        "n": 64,
+        "p95": 116
+      },
+      "requestedLift": 32,
+      "second": {
+        "bothCorrect": 14,
+        "correct": 46,
+        "extraLift": 1,
+        "missedLift": 17,
+        "otherPose": 0,
+        "requestedLift": 32
+      },
+      "sha256": "e536a1976d55fe31d3fa5b29ecf16c4315281846027bf76bb48b8255cc3ffb84"
+    }
+  },
+  "authorReaderAgree": 64,
+  "rows": 64,
+  "secondLifts": 32
+}

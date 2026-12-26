@@ -46,6 +46,10 @@ def main():
           "67ca9810d19714e32d3b46394155e13530a2020daf788cb37996bcc626504f8d")
     check("performance/rehearsal/evaluate.py", "--study", HERE / "evidence/acting/a1", "--pin",
           "5078fb8f78f0c432035ef72ca9302880fc27a7038ab50a1cce72ab6ebeeb53e9")
+    check("performance/context_study/preflight.py")
+    check("performance/context_study/study.py", "verify", "--study", HERE / "evidence/acting/a2",
+          "--pin", "0f995734f428c3051f35505f2e7f6f8edcf282c0eb069a211aa618805a872e7c")
+    check("performance/context_study/chart.py")
     for name, pin in MEASUREMENTS.items():
         record = HERE / "evidence" / name
         check("series.py", name, "overview", "--study", record / "study", "--pin", pin,
