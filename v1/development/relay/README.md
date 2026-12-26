@@ -16,6 +16,10 @@ Of 180 latest lines, 84 require an exact preview, 36 require withdrawal and 60 c
 
 The [216 contrasts](replacement_cases.py) switch the wording of a final withdrawal and swap the old and new targets. They require 60 exact previews, 108 cancellations and 48 holds. The [228 context probes](scope_cases.py) also vary the opening while leaving the latest request untouched. An explicit operation change can keep the same target. Ask when the new pair repeats the old one or there was no earlier request. The probes require 36 exact previews, 24 holds and 48 cancellations. Another 120 cases labelled `blocked` test only that the reader cannot propose, confirm or write. They allow a question, no action or cancellation. These generated examples are development checks. Do not count them as independent evidence of language accuracy.
 
+[144 段单独撤销对照](previous_cases.py)区分“取消上一条指令”“别取消上一条指令”以及“如果我说取消上一条指令，你会怎么做”。72 段明确撤回，60 段只允许暂缓，另外 12 段只检查不能产生动作。说“别取消”不等于授权执行。对话端会使上一张待确认的凭据失效，仍然需要游戏重新确认。
+
+The [144 prior-only probes](previous_cases.py) separate a withdrawal from a negated withdrawal and a question about withdrawing. There are 72 cancellations, 60 holds and 12 non-action constraints. “Don't cancel” never grants permission to perform the old request. The dialogue port invalidates the old ticket. The game must still obtain fresh confirmation.
+
 ## 运行 · Run
 
 在仓库根目录用 Python 3.11+ 和可信的已构建开发包运行。将 `DEVELOPER` 换成本地目录，每次更换记录目录。默认 .NET 10 使用开发包中清空包源的配置。
@@ -25,6 +29,7 @@ From the repository root, point `DEVELOPER` at the trusted built developer direc
 ```sh
 python -ISB -X utf8 v1/development/relay/check_replacements.py --developer DEVELOPER --record replay-replacements
 python -ISB -X utf8 v1/development/relay/check_scope.py --developer DEVELOPER --record replay-scope
+python -ISB -X utf8 v1/development/relay/check_previous.py --developer DEVELOPER --record replay-previous
 python -ISB -X utf8 v1/development/relay/relay_cases.py
 python -ISB -X utf8 v1/development/relay/check_relay.py --developer DEVELOPER --host dotnet --record relay-01
 ```

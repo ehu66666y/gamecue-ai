@@ -5,6 +5,13 @@
 func _v1_boundary(folded: String, scan: Dictionary) -> String:
 	if _v1_detached.search(folded) != null:
 		return "closing_withdrawal" if _cl_disown.search(folded) != null else "reported_turn"
+	if folded.length() <= 192 and (folded.length() <= 96 or folded.to_utf16_buffer().size() <= 384):
+		if _cl_keep_prior.search(folded) != null:
+			return "prior_unconfirmed"
+		if _cl_cancel_prior.search(folded) != null:
+			return "closing_withdrawal"
+		if _cl_earlier_task.search(folded) != null:
+			return "prior_disposition"
 	var revoke := _v1_veto.search(folded)
 	if revoke == null:
 		revoke = _v1_interrupt.search(folded)
@@ -36,28 +43,26 @@ func _answer(text: String, frame: Dictionary, tick: int, offered_verb: String, s
 	var folded: String = scan.text if scan.has("text") else Language._normalize(text)
 	var boundary: String = scan.boundary if scan.has("boundary") else _v1_boundary(folded, scan)
 	# Recover only a complete replacement. The old ticket is never reused.
-	if (boundary in ["", "closing_withdrawal", "resolved"] and folded.length() <= 192
-			and _cl_earlier_task.search(folded) != null):
+	if boundary == "prior_disposition":
 		var choice: Dictionary = scan.turn if scan.has("turn") else _mark(folded,frame.items)
-		if (not choice.collision and choice.actions.size() == 1 and choice.names.size() == 1
-				and choice.verbs.size() == 1 and choice.targets.size() == 1
-				and _cl_new_request.search(choice.line) != null):
+		if _cl_reject_both.search(choice.line) != null:
+			_current = _hold("closing_withdrawal","cancel")
+		elif choice.collision or reply.reason == "alias_collision":
+			_current = _hold("unresolved_replacement")
+		elif (choice.actions.size() != 1 or choice.names.size() != 1
+				or choice.verbs.size() != 1 or choice.targets.size() != 1
+				or _cl_new_request.search(choice.line) == null):
+			_current = _hold("unclear_prior_scope")
+		else:
 			var replacement: String = choice.targets.keys()[0]
 			var operation: String = choice.verbs.keys()[0]
 			if (offered_verb.is_empty() or subject.is_empty() or (replacement == subject
-					and operation == offered_verb) or reply.reason == "alias_collision"):
+					and operation == offered_verb)):
 				_current = _hold("unclear_prior_scope")
 			else:
 				_current = _bind_edit_pair(operation,replacement,"replaces_deferred",
 						folded,frame,tick,scan.get("scene",{}))
-			return current()
-		if (choice.collision or reply.reason == "alias_collision"
-				or (_glossary != null and _missing_scene(folded,frame,scan.get("scene",{})))):
-			_current = _hold("unresolved_replacement")
-			return current()
-		if reply.route == "preview":
-			_current = _hold("unclear_prior_scope")
-			return current()
+		return current()
 	if (boundary in ["","reported_turn","resolved"] and scan.has("text") and folded.length() <= 192
 			and _cl_quote_hint.search(folded) != null):
 		if not scan.has("turn"):

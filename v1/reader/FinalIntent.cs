@@ -19,6 +19,12 @@ namespace LSM.GameAI.Cooperation
         {
             if (Latest.Detached.IsMatch(text))
                 return Clause.Disown.IsMatch(text) ? "closing_withdrawal" : "reported_turn";
+            if (text.Length <= 192)
+            {
+                if (Clause.KeepPrior.IsMatch(text)) return "prior_unconfirmed";
+                if (Clause.CancelPrior.IsMatch(text)) return "closing_withdrawal";
+                if (Clause.EarlierTask.IsMatch(text)) return "prior_disposition";
+            }
             var revoke = Latest.Veto.Match(text);
             if (!revoke.Success) revoke = Latest.Interrupt.Match(text);
             if (revoke.Success && (revoke.Index == 0 || !Latest.Reported.IsMatch(text.Substring(0,revoke.Index))))
@@ -45,25 +51,23 @@ namespace LSM.GameAI.Cooperation
                 // A postponed previous task cannot grant permission for a
                 // replacement. Prove a complete new request on the live turn
                 // before overriding a stop that belongs to the previous one.
-                if ((boundary == "" || boundary == "closing_withdrawal" || boundary == "resolved") &&
-                    text.Length <= 192 && Clause.EarlierTask.IsMatch(text))
+                if (boundary == "prior_disposition")
                 {
                     var choice = parsed ?? Mark(text,context);
-                    if (!choice.Collision && choice.Actions.Count == 1 && choice.Names.Count == 1 &&
-                        choice.Verbs.Count == 1 && choice.Targets.Count == 1 &&
-                        Clause.NewRequest.IsMatch(choice.Line))
-                    {
-                        var id = choice.Targets.First();
-                        var verb = choice.Verbs.First();
-                        if (string.IsNullOrEmpty(offeredVerb) || string.IsNullOrEmpty(subject) ||
-                            (id == subject && verb == offeredVerb) || reply.Reason == "alias_collision")
-                            return Current = Hold("unclear_prior_scope");
-                        return Current = BindEditPair(verb,id,"replaces_deferred",text,context,tick);
-                    }
-                    if (choice.Collision || reply.Reason == "alias_collision" ||
-                        (glossary != null && glossary.Missing(text,context)))
+                    if (Clause.RejectBoth.IsMatch(choice.Line))
+                        return Current = Hold("closing_withdrawal","cancel");
+                    if (choice.Collision || reply.Reason == "alias_collision")
                         return Current = Hold("unresolved_replacement");
-                    if (reply.Route == "preview") return Current = Hold("unclear_prior_scope");
+                    if (choice.Actions.Count != 1 || choice.Names.Count != 1 ||
+                        choice.Verbs.Count != 1 || choice.Targets.Count != 1 ||
+                        !Clause.NewRequest.IsMatch(choice.Line))
+                        return Current = Hold("unclear_prior_scope");
+                    var id = choice.Targets.First();
+                    var verb = choice.Verbs.First();
+                    if (string.IsNullOrEmpty(offeredVerb) || string.IsNullOrEmpty(subject) ||
+                        (id == subject && verb == offeredVerb))
+                        return Current = Hold("unclear_prior_scope");
+                    return Current = BindEditPair(verb,id,"replaces_deferred",text,context,tick);
                 }
                 if ((boundary == "" || boundary == "reported_turn" || boundary == "resolved") &&
                     normalized != null && text.Length <= 192 && Clause.QuoteHint.IsMatch(text))

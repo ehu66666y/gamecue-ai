@@ -129,6 +129,19 @@ def screen_boundaries(files, gd, replace):
     replace(files, name, "\tif _v1_detached.search(folded) != null:",
             '\tvar proof: int = scan.get("_raw_proof", -1)\n\tif _v1_detached.search(folded) != null:')
     component("speed/partition").render(files, name, rules, replace, compiler, table, first)
+    # These terminal rules inspect the original full text. A clear bit
+    # excludes every alternative. Missing proofs always run the expression.
+    prior = component("pragmatics/withdrawal").patterns(component("intent/grammar"))
+    bit = max(row[2].bit_length() for row in table.values())
+    for key in ("earlier_task", "cancel_prior", "keep_prior"):
+        proof = compiler._proof(prior[key], True)
+        if bit >= 63 or not proof or any(slot for _, slot, _ in proof):
+            continue
+        for _, _, part in proof:
+            table.setdefault(part, [0, 0, 0])[2] |= 1 << bit
+        test = f"_cl_{key}.search(folded) != null"
+        replace(files, name, test, f"(proof & {1 << bit}) != 0 and " + test)
+        bit += 1
     rows = "".join(f"\t{k}: {json.dumps(row)},\n" for k,row in sorted(table.items()))
     replace(files, name, old, "const SURFACE_TESTS := {\n" + rows + "}")
 

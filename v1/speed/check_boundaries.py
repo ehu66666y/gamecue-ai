@@ -73,6 +73,14 @@ def corpus(full):
                         interruptions.contrasts(), changes.mutate(*reversals.contrasts())):
             for row in rows:
                 seen.update([row[2],row[4]])
+    location = str(ROOT / "development/relay")
+    if location not in sys.path:
+        sys.path.insert(0, location)
+    import previous_cases, replacement_cases, scope_cases
+    for fixture in (previous_cases, replacement_cases, scope_cases):
+        sample, _ = fixture.freeze()
+        for row in sample["rows"]:
+            seen.update((row["inputs"][2], row["inputs"][4]))
     for start in ("", "I said ", "Open it, ", "Stop — ", "🧭 ", "我说，", "放这儿，", "先别动。"):
         for finish in ("stop", "not yet", "wait", "never mind", "until I say so", "no, I meant",
                        "别动", "等我回来再弄", "这只是台词", "不对，改成", "我自己来", "以后再说"):
