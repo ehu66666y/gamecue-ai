@@ -42,7 +42,7 @@ def _parse(pattern):
     # below are opaque zero-width nodes, irrespective of the final newline.
     if (tree is None or not pattern
             or any(ord(c) < 4 or ord(c) > 65535 for c in pattern)
-            or re.search(r'\\(?!x(?:\{(?:e00[0-2]|3400|9fff)\}|[0-9A-Fa-f]{2})|[swdAZzbt?.\-"*~])'
+            or re.search(r'\\(?!x(?:\{(?:e00[0-2]|3400|9fff)\}|[0-9A-Fa-f]{2})|[swWdAZzbt?.\-"*~])'
                          r'|\(\?(?![:=!]|<[=!])|\(\*|\[\[:', pattern)):
         return None
     source = re.sub(r"\\x\{(e00[0-2]|3400|9fff)\}", lambda m: chr(int(m[1], 16)), pattern)
@@ -319,6 +319,65 @@ def scope_filters(files, gd, replace):
         return re.sub(r"(_cl_\w+)\.search\(line\)", guarded, body)
 
     files[key] = METHOD.sub(scope, files[key].decode()).encode()
+
+
+# The top 11 non-sign bits in the *dialogue* column are spare. Reuse the
+# surface traversal. Do not add another pass over raw or entity-masked text.
+ANSWER = """
+_cl_stance_hint _cl_roles_hint _cl_allocation_hint _cl_background_hint
+_cl_reject_cue _cl_reconsider _v1_pivot _form_report_cue _cl_carry_hint
+_cl_resume_hint _cl_mode_hint
+""".split()
+
+
+def answer_filters(files, gd, replace):
+    if tree is None:
+        return
+    key = gd + "speech_reader.gd"
+    source = files[key].decode()
+    method = next(m[0] for m in METHOD.finditer(source) if m[1] == "_answer")
+    scan = next(m[0] for m in METHOD.finditer(source) if m[1] == "_surface_tests")
+    raw = 'var folded: String = scan.text if scan.has("text") else Language._normalize(text)'
+    if (method.count(raw) != 1 or re.search(r"\bfolded\s*[-+*/]?=(?!=)", method)
+            or re.search(r"\bline\s*[-+*/]?=(?!=)", scan)):
+        raise ValueError("Recheck final answer subject")
+    old, table = _table(source, "SURFACE_TESTS")
+    shift = 52
+    initial = int(re.search(r"\bvar dialogue := (\d+)\n", scan)[1])
+    if len(ANSWER) + shift > 63 or initial >> shift or any(row[1] >> shift for row in table.values()):
+        raise ValueError("Recheck dialogue column width")
+    patterns = {name: json.loads(value) for name, value in re.findall(
+        r"^static var (_\w+) := RegEx.create_from_string\(("+QUOTED+r")\)$", source, re.M)}
+    body = method
+    for i, name in enumerate(ANSWER):
+        expr = name + ".search(folded)"
+        if expr not in body:
+            continue
+        proof = _proof(patterns[name], True)
+        if not proof:
+            continue
+        for _, column, fragment in proof:
+            if column:
+                raise ValueError("Expected a surface proof")
+            table.setdefault(fragment, [0, 0, 0])[1] |= 1 << (shift + i)
+        body = body.replace(expr, f"({expr} if (answer_bits & {1 << i}) != 0 else null)")
+    if body == method:
+        return
+    entries = "".join(f"\t{k}: {json.dumps(row)},\n" for k, row in sorted(table.items()))
+    replace(files, key, old, "const SURFACE_TESTS := {\n"+entries+"}")
+    # For subclasses, incomplete scans (including non-BMP input) or a different
+    # string, all bits stay set and the authoritative predicates still run.
+    updated = scan.replace("scan.surface_mask = -1", 'scan.erase("_answer_line")\n\tscan.surface_mask = -1')
+    updated = updated.replace("scan._dialogue = dialogue\n",
+                              f"scan._dialogue = dialogue & {(1 << shift) - 1}\n")
+    updated = updated.replace("scan._raw_proof = surface",
+                              "scan._raw_proof = surface\n\t\tscan._answer_line = line"
+                              f"\n\t\tscan._answer_bits = dialogue >> {shift}")
+    if "_answer_bits" not in updated or "dialogue &" not in updated or "scan.erase" not in updated:
+        raise ValueError("Recheck final answer scan")
+    replace(files, key, scan, updated)
+    guard = '\n\tvar answer_bits: int = scan._answer_bits if scan.get("_answer_line") == folded else -1'
+    replace(files, key, method, body.replace(raw, raw + guard))
 
 
 def _ledger(files, gd, replace):

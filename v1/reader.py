@@ -203,3 +203,4 @@ def install(files, cs, gd, replace):
     component("read_cost/install").install(files, cs, gd, replace, component)
     component("sessions/reservations/install").install(files, cs, gd, replace)
     component("speed/observation").install(files, gd, replace)
+    component("speed/install").answer_filters(files, gd, replace)

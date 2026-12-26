@@ -1,6 +1,7 @@
 """Compare installed Godot boundary routing with unsplit, unfiltered PCRE2 rules."""
 from argparse import ArgumentParser
 import json
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -35,10 +36,20 @@ func _init() -> void:
 			print("diff: ",i," ",expected," / ",evaluated," / ",conservative)
 			quit(3)
 			return
+		if not agent._answer_covered(text, scan):
+			print("answer filter missed a match ",i)
+			quit(5)
+			return
 		if not agent._same_hints(text):
 			print("hint mismatch ",i)
 			quit(4)
 			return
+		# A later incomplete pass must forget every earlier witness.
+		if i == 0:
+			agent._surface_tests(text + "🙃",scan)
+			if scan.has("_answer_line"):
+				quit(6)
+				return
 		counts[expected] = counts.get(expected,0) + 1
 	print("PCRE_CHECK ",words.size()," ",counts)
 	quit()
@@ -110,6 +121,7 @@ def run(kit, engine, full=False):
         original = original[original.index("func _v1_boundary"):].replace("func _v1_boundary","func _oracle")
         rules = reader.component("reader/boundaries").rules()
         rules["veto"] = reader.component("reader/scope").PATTERNS["veto"]
+        source = book.read_text(encoding="utf8")
         with book.open("a",encoding="utf8",newline="\n") as output:
             for key, expression in rules.items():
                 output.write(f"\nstatic var _reference_{key} := RegEx.create_from_string({json.dumps(expression,ensure_ascii=False)})")
@@ -121,6 +133,15 @@ def run(kit, engine, full=False):
                 output.write(f"\nstatic var _plain_{key} := RegEx.create_from_string({expr})")
                 checks.append(f"(_plain_{key}.search(text) == null) == (_cl_{key}.search(text) == null)")
             output.write("\n\nfunc _same_hints(text: String) -> bool:\n\treturn " + " and ".join(checks) + "\n")
+            # Compare each emitted eligibility bit with PCRE on the very
+            # same string. No output equivalence shortcut for rare branches.
+            guards = re.findall(r"\((_\w+)\.search\(folded\) if \(answer_bits & (\d+)\)", source)
+            output.write('\nfunc _answer_covered(text: String, scan: Dictionary) -> bool:\n')
+            if guards:
+                output.write('\tif scan.get("_answer_line") != text:\n\t\treturn scan.get("_answer_line") == null\n')
+                for key, flag in sorted(set(guards)):
+                    output.write(f'\tif (scan._answer_bits & {flag}) == 0 and {key}.search(text) != null:\n\t\treturn false\n')
+            output.write('\treturn true\n')
         (root/"oracle.gd").write_text(DRIVER,encoding="utf8")
         (root/"cases.json").write_text(json.dumps(terms,ensure_ascii=False),encoding="utf8")
         run_probe(root, engine, "oracle", f"PCRE_CHECK {len(terms)} ")

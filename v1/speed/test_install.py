@@ -35,9 +35,9 @@ class ReaderCompiler(unittest.TestCase):
         examples = (
             r"(?:a|[b你])c?", r"(?:a{2,3}|你[ab]c)", r"(?=[ab])a[bc]*你",
             r"^a(?:[bc]|你)?b$", r"ab(?=c)c", r"ab[^x]c", r"(?:a你|b){2,}",
-            r"abc你a|c[ab]你ca", r"ab(?<!x)ca", r"(?:a|b).{0,2}c", r"ab[0-3]c",
+            r"abc你a|c[ab]你ca", r"ab(?<!x)ca", r"(?:a|b).{0,2}c", r"ab[0-3]c", r"(?:^|\W)ab|bc",
         )
-        alphabet = "abc你0"
+        alphabet = "abc你0!"
         subjects = ["".join(t) for n in range(1, 6) for t in product(alphabet, repeat=n)]
         for surface in (False, True):
             for pattern in examples:
@@ -122,6 +122,51 @@ func _complement():
         self.assertEqual(patch(sample.replace("turn._required", "unknown")), sample.replace("turn._required", "unknown"))
         with self.assertRaisesRegex(ValueError, "Recheck clause subject"):
             patch(sample.replace("if _cl_retract", 'line = "other"\n\tif _cl_retract'))
+
+
+    @unittest.skipIf(install.tree is None, "No optional regex syntax tree")
+    def test_answer_uses_spare_bits_same_subject_and_proved_arms_only(self):
+        sample = '''const SURFACE_TESTS := {
+	119: [1, 4, 9],
+}
+static var _cl_stance_hint := RegEx.create_from_string("try|先别")
+static var _cl_roles_hint := RegEx.create_from_string("(?:wait|.*)")
+func _surface_tests(line: String, scan: Dictionary) -> void:
+	scan.surface_mask = -1
+	var dialogue := 2
+	scan._dialogue = dialogue
+	if get_script().get_base_script() == null:
+		scan._raw_proof = surface
+
+func _answer():
+	var folded: String = scan.text if scan.has("text") else Language._normalize(text)
+	if _cl_stance_hint.search(folded) != null:
+		return _cl_stance_hint.search(other)
+	return _cl_roles_hint.search(folded)
+'''
+
+        def patch(source):
+            files = {"speech_reader.gd": source.encode()}
+
+            def replace(table, key, before, after):
+                self.assertEqual(table[key].count(before.encode()), 1)
+                table[key] = table[key].replace(before.encode(), after.encode())
+
+            install.answer_filters(files, "", replace)
+            return files["speech_reader.gd"].decode()
+
+        generated = patch(sample)
+        self.assertIn('if scan.get("_answer_line") == folded else -1', generated)
+        self.assertEqual(generated.count("if (answer_bits &"), 1)
+        self.assertIn("return _cl_roles_hint.search(folded)", generated)
+        self.assertIn("return _cl_stance_hint.search(other)", generated)
+        rows = install._table(generated, "SURFACE_TESTS")[1]
+        self.assertEqual(rows[119], [1, 4, 9])
+        self.assertEqual(sum(bool(row[1] >> 52) for row in rows.values()), 2)
+        with self.assertRaisesRegex(ValueError, "subject"):
+            patch(sample.replace("if _cl_stance_hint", 'folded = "other"\n\tif _cl_stance_hint'))
+        with self.assertRaisesRegex(ValueError, "column width"):
+            patch(sample.replace("[1, 4, 9]", f"[1, {1 << 52}, 9]"))
 
 
 if __name__ == "__main__":
