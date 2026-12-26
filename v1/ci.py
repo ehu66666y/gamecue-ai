@@ -47,6 +47,8 @@ def main():
               "--record", folder / suite)
     # A failed prospective qualification is immutable. Recompute and compare the
     # entire report here. Acceptance of a *new* reader uses a new frozen trial.
+    check("development/vote_study.py", "verify", "--out", HERE / "evidence/operator-votes",
+          "--pin", "519a578524f7ec334eb3b61046b0bce49d31c6be6a4cecace96f4aa1d2637a6f")
     check("adaptation/audit.py", "--study", HERE / "evidence/model-swap/m1", "--pin",
           "67ca9810d19714e32d3b46394155e13530a2020daf788cb37996bcc626504f8d")
     check("performance/rehearsal/evaluate.py", "--study", HERE / "evidence/acting/a1", "--pin",
