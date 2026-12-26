@@ -82,6 +82,36 @@ func _resolve_subtype(frame: Dictionary, group: Dictionary, modifier: String) ->
 
 # Negative operands are checked on the same masked spans used for the
 # positive decision. No unregistered verb or object is reconstructed.
+# Resolve the positive side independently. Never infer an operation from
+# the one registered token on the denied side.
+func _guard_predicate(u: Dictionary, text: String, frame: Dictionary, tick: int,
+		reply: Dictionary, scene: Dictionary) -> Dictionary:
+	var cut := _cl_mode_veto.search(u.line)
+	if cut == null:
+		return {}
+	if reply.route == "none" and reply.reason in ["reported","observed"]:
+		return reply
+	if (u.collision or u.names.size() != 1 or u.actions.size() > 2
+			or u.names[0].position >= cut.get_start() or reply.reason == "condition_unverified"):
+		return _hold("denied_predicate","cancel")
+	var stem: String = u.line.left(cut.get_start())
+	var op := ""
+	if u.actions.size() == 2 and _cl_mode_direct.search(stem) != null:
+		op = u.actions[0].ids.keys()[0]
+	else:
+		if u.actions.size() == 2:
+			var token: Dictionary = u.actions[0]
+			stem = stem.left(token.position) + token.term + stem.substr(token.position+1)
+		var positive := _cl_mode_split.search(stem)
+		if positive != null:
+			op = _resolve_split(positive.get_string(1),positive.get_string(2),"")
+		if u.actions.size() == 2 and not u.actions[0].ids.has(op):
+			op = ""
+	if op == "" or u.actions[-1].ids.has(op):
+		return _hold("denied_predicate","cancel")
+	return _bind_edit_pair(op,u.names[0].ids.keys()[0],"positive_predicate",text,frame,tick,scene)
+
+
 func _operand_guard(text: String, frame: Dictionary, tick: int, offered: String,
 		reply: Dictionary, u: Dictionary, scene: Dictionary) -> Dictionary:
 	if u.names.is_empty() and u.actions.is_empty():

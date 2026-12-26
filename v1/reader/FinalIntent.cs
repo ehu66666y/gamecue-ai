@@ -76,6 +76,15 @@ namespace LSM.GameAI.Cooperation
                     var fresh = AfterQuote(parsed,text,context,tick,reply);
                     if (fresh != null) return Current = fresh;
                 }
+                if (boundary == "incomplete_revision" && glossary != null && text.Length <= 192 &&
+                    !string.IsNullOrEmpty(subject) && !string.IsNullOrEmpty(offeredVerb) &&
+                    reply.Reason != "alias_collision")
+                {
+                    var corrected = parsed ?? Mark(text,context);
+                    if (!corrected.Collision && corrected.Names.Count == 1 && corrected.Actions.Count == 0 &&
+                        !corrected.Targets.Contains(subject) && Clause.CleftEdit.IsMatch(corrected.Line))
+                        return Current = BindEditPair(offeredVerb,corrected.Targets.First(),"clarified_subject",text,context,tick);
+                }
                 if (SealedTurn(boundary) && boundary != "resolved") return Current = FinishBoundary(boundary);
                 if (boundary == "await_signal")
                 {
@@ -84,6 +93,8 @@ namespace LSM.GameAI.Cooperation
                         return Current = Hold(boundary);
                     return reply.Route == "preview" ? Current = Hold(boundary) : reply;
                 }
+                if (reply.Route == "cancel" && Clause.AsideHint.IsMatch(text) && Clause.Aside.IsMatch(text))
+                    return Current = Hold("background_statement","none");
                 if (Clause.StanceHint.IsMatch(text))
                 {
                     if (Clause.NoAuthority.IsMatch(text)) return Current = Hold("withheld_permission","cancel");
@@ -93,6 +104,16 @@ namespace LSM.GameAI.Cooperation
                         return Current = reply.Route == "cancel" ? reply : Hold("staged_speech","none");
                     if (Clause.Undecided.IsMatch(text))
                         return Current = reply.Route == "cancel" ? reply : Hold("speaker_undecided");
+                }
+                if (text.IndexOf("not ",StringComparison.Ordinal) >= 0 || text.Contains("never ") ||
+                    text.Contains("no ") || text.Contains("don't "))
+                {
+                    if (parsed == null) parsed = Mark(text,context);
+                    if (parsed.Names.Count > 0 && parsed.Actions.Count > 0)
+                    {
+                        var polarity = GuardPredicate(parsed,text,context,tick,reply);
+                        if (polarity != null) return Current = polarity;
+                    }
                 }
                 if (Clause.RolesHint.IsMatch(text) || Clause.AllocationHint.IsMatch(text) || Clause.BackgroundHint.IsMatch(text))
                 {

@@ -71,6 +71,14 @@ func _answer(text: String, frame: Dictionary, tick: int, offered_verb: String, s
 		if not fresh.is_empty():
 			_current = fresh
 			return current()
+	if (boundary == "incomplete_revision" and _glossary != null and folded.length() <= 192
+			and not subject.is_empty() and not offered_verb.is_empty() and reply.reason != "alias_collision"):
+		var clarified: Dictionary = scan.turn if scan.has("turn") else _mark(folded,frame.items)
+		if (not clarified.collision and clarified.names.size() == 1 and clarified.actions.is_empty()
+				and not clarified.targets.has(subject) and _cl_cleft_edit.search(clarified.line) != null):
+			_current = _bind_edit_pair(offered_verb,clarified.targets.keys()[0],"clarified_subject",
+					folded,frame,tick,scan.get("scene",{}))
+			return current()
 	if _v1_sealed(boundary) and boundary != "resolved":
 		return _v1_finish(boundary)
 	if boundary == "await_signal":
@@ -80,6 +88,9 @@ func _answer(text: String, frame: Dictionary, tick: int, offered_verb: String, s
 			return current()
 		return reply
 	var marked: Dictionary = scan.get("turn", {})
+	if reply.route == "cancel" and _cl_aside_hint.search(folded) != null and _cl_aside.search(folded) != null:
+		_current = _hold("background_statement","none")
+		return current()
 	if _cl_stance_hint.search(folded) != null:
 		if _cl_no_authority.search(folded) != null:
 			_current = _hold("withheld_permission","cancel")
@@ -90,6 +101,14 @@ func _answer(text: String, frame: Dictionary, tick: int, offered_verb: String, s
 		if _cl_undecided.search(folded) != null:
 			_current = reply if reply.route == "cancel" else _hold("speaker_undecided")
 			return current()
+	if folded.contains("not ") or folded.contains("never ") or folded.contains("no ") or folded.contains("don't "):
+		if marked.is_empty():
+			marked = _mark(folded,frame.items)
+		if not marked.names.is_empty() and not marked.actions.is_empty():
+			var polarity := _guard_predicate(marked,folded,frame,tick,reply,scan.get("scene",{}))
+			if not polarity.is_empty():
+				_current = polarity
+				return current()
 	if (_cl_roles_hint.search(folded) != null or _cl_allocation_hint.search(folded) != null
 			or _cl_background_hint.search(folded) != null):
 		if marked.is_empty():

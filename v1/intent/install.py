@@ -16,6 +16,7 @@ def install(files, cs, gd, replace, component):
     rules.update(component("intent/commitments").patterns(grammar,frames))
     rules.update(component("intent/closure").patterns(grammar))
     rules.update(component("intent/polarity").patterns(grammar))
+    rules.update(component("intent/predicate").patterns(grammar))
     rules.update(component("intent/direct").patterns(grammar))
     rules.update(component("pragmatics/grammar").patterns(grammar))
     slots = component("pragmatics/constructions")

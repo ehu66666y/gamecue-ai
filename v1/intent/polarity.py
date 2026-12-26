@@ -60,6 +60,8 @@ def patterns(g):
     affirm = (
         r"(?:" + g.START + g.EN_DIRECT +
         r"(?:@ " + NOUN + GAP + no_en + r"(?:@ )?|" + NOUN + GAP + no_en + ")" + NOUN +
+        r"|" + g.START + r"(?:it's|it is) " + NOUN + r" i(?:'d like| would like| want) you to @" +
+        GAP + no_en + NOUN +
         r"|" + prefix + r"(?:(?:@#|#@)" + no_zh + r"@?|#" + no_zh + r")#(?:了|啊|哦|吧)?"
         r"|" + prefix + r"(?:@#|#@)(?:就行|吧|一下|啊)?" + GAP +
         r"#(?:就|也|先|暂时)?(?:不用|别|不要|不必)(?:管|碰|动|弄|理|处理|动它|@)?(?:了|吧)?)" + END

@@ -208,6 +208,38 @@ namespace LSM.GameAI.Cooperation
 
         // Reading a fresh correction cannot release a denied target. Check
         // the final, masked spans even when the optional glossary is absent.
+        // Rebuild just the affirmative phrase. A registered verb mentioned
+        // exclusively under negation must not be used as a fallback.
+        Result GuardPredicate(Utterance u, string text, TurnContext frame, long tick, Result reply)
+        {
+            var cut = Clause.ModeVeto.Match(u.Line);
+            if (!cut.Success) return null;
+            if (reply.Route == "none" && (reply.Reason == "reported" || reply.Reason == "observed"))
+                return reply;
+            if (u.Collision || u.Names.Count != 1 || u.Actions.Count > 2 ||
+                u.Names[0].Position >= cut.Index || reply.Reason == "condition_unverified")
+                return Hold("denied_predicate","cancel");
+            var stem = u.Line.Substring(0,cut.Index);
+            string op = "";
+            if (u.Actions.Count == 2 && Clause.ModeDirect.IsMatch(stem))
+                op = u.Actions[0].Ids.First();
+            else
+            {
+                if (u.Actions.Count == 2)
+                {
+                    var token = u.Actions[0];
+                    stem = stem.Substring(0,token.Position) + token.Alias + stem.Substring(token.Position+1);
+                }
+                var positive = Clause.ModeSplit.Match(stem);
+                if (positive.Success)
+                    op = ResolveSplit(positive.Groups[1].Value,positive.Groups[2].Value,"");
+                if (u.Actions.Count == 2 && !u.Actions[0].Ids.Contains(op)) op = "";
+            }
+            if (op == "" || u.Actions.Last().Ids.Contains(op))
+                return Hold("denied_predicate","cancel");
+            return BindEditPair(op,u.Names[0].Ids.First(),"positive_predicate",text,frame,tick);
+        }
+
         Result OperandGuard(string text, TurnContext frame, long tick, string offered,
             Result reply, ref Utterance parsed)
         {

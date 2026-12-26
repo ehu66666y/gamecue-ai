@@ -49,10 +49,14 @@ def patterns(g):
     return {
         "quote_hint": r'["”」』]',
         "post_quote": closed + directive + r"[. !…]{0,4}\z",
-        "quote_cancel": closed + r"(?:(?:no|actually|wait|sorry|please)[, ]{1,3})?"
+        "quote_cancel": (
+            g.START + r"(?:(?:我(?:说的?|刚才说的?)?|刚才|刚刚|之前|前面){1,2}(?:(?:那|这|上)一?(?:句|条)(?:话|指令|命令|请求)?)?)"
+            + quote + r"(?:不算数?|作废|收回|撤回|取消)(?:了|啦|吧)?(?:[,!;.] ?(?:我|现在|请|先|还是)?"
+            r"(?:撤回|取消|撤销|收回|不要执行|别执行|别做|什么也别做|什么都别做|别动)(?:它|这个|那条|吧|了)?)?"
+            r"[.!… ]{0,4}\z|" + closed + r"(?:(?:no|actually|wait|sorry|please)[, ]{1,3})?"
                         r"(?:(?:cancel|withdraw|retract|forget|scratch|disregard) (?:it|that|everything|the request|my request|my order)"
                         r"|(?:i(?:'m| am) (?:withdrawing|retracting)|i (?:withdraw|retract|cancel)) (?:it|that|my request|the request)"
                         r"|stand down|stop|do not do (?:it|that)|don't do (?:it|that)"
                         r"|(?:我|现在|我要|我现在)?(?:取消|撤回|撤销|收回|作废)(?:刚才的?|之前的?|上一个|这条)?(?:请求|指令|命令|要求)?"
-                        r"|停下|停|别动|不要执行|别执行|先不做了|算了)[.!… ]{0,4}\z",
+                        r"|停下|停|别动|不要执行|别执行|先不做了|算了)[.!… ]{0,4}\z"),
     }
