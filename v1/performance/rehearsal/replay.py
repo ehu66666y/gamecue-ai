@@ -10,6 +10,7 @@ from collections import Counter
 from hashlib import sha256
 import json
 from pathlib import Path
+import re
 import runpy
 import sys
 import tempfile
@@ -22,7 +23,8 @@ import evaluate as ev
 
 A1 = V1 / "evidence/acting/a1"
 PIN = "5078fb8f78f0c432035ef72ca9302880fc27a7038ab50a1cce72ab6ebeeb53e9"
-ARMS = ("original", "compact", "nominated", "nominated-compact")
+DEFAULT = ("original", "compact", "nominated", "nominated-compact")
+ARMS = DEFAULT + ("nominated-directed",)
 BEGIN = "a.begin(worker, 0, f, PRIORITY, 3750, cells[6])"
 REVIEW = 'a.begin_cue(worker, 0, f, "index_raise", PRIORITY, 3750, cells[6])'
 
@@ -32,10 +34,38 @@ def once(text, old, new):
     return text.replace(old, new)
 
 
-def prepare(api, dev, app, mode, masked):
+def checked_delivery(path, pin):
+    ev.require(path and pin and path.is_file() and 10 <= path.stat().st_size <= 163840,
+               "Supply --delivery and --delivery-sha256 for the directed arm")
+    content = path.read_bytes()
+    ev.require(sha256(content).hexdigest() == pin and content.startswith(b"GCVM1\n")
+               and content.endswith(b"\n"), "Untrusted delivery map")
+    previous = b""
+    rows = content.split(b"\n")[1:-1]
+    ev.require(1 <= len(rows) <= 4096, "Map size")
+    for row in rows:
+        marker, _, sign = row.partition(b"\t")
+        ev.require(re.fullmatch(rb"[A-Za-z0-9_.-]{1,32}", marker) and marker > previous
+                   and sign in {b"+", b"-", b"?"}, "Bad delivery entry")
+        previous = marker
+    return content
+
+
+def direct_sample(sample, content):
+    table = 'FileAccess.get_file_as_string("res://delivery.tsv")'
+    pin = sha256(content).hexdigest()
+    updated = once(sample.read_text("utf8"), "worker.start(directory, SEAL)",
+                   f'worker.start_directed(directory, SEAL, {table}, "{pin}")')
+    sample.write_bytes(updated.encode())
+    (sample.parent.parent / "delivery.tsv").write_bytes(content)
+
+
+def prepare(api, dev, app, mode, masked, delivery=None):
     ev.require(mode in ARMS, "Unknown arm")
     api["BUILD"]["build"](dev, app, "godot")
-    if mode.endswith("compact"):
+    if mode.endswith("directed"):
+        direct_sample(app / "samples/chime.gd", delivery)
+    elif mode.endswith("compact"):
         sample = app / "samples/chime.gd"
         updated = once(sample.read_text("utf8"), "worker.start(directory, SEAL)",
                        "worker.start_accent(directory, SEAL)")
@@ -101,6 +131,8 @@ def main():
     cli.add_argument("--developer", type=Path)
     cli.add_argument("--engine", type=Path)
     cli.add_argument("--story", type=Path)
+    cli.add_argument("--delivery", type=Path)
+    cli.add_argument("--delivery-sha256")
     cli.add_argument("--arm", choices=ARMS, action="append")
     args = cli.parse_args()
     ev.verify(A1, PIN)
@@ -108,13 +140,23 @@ def main():
     labels = ev.read_labels(A1 / "author.tsv", paired=True)
     out = args.out.resolve()
     if args.check:
+        if (out / "nominated-directed.tsv").exists():
+            record = json.loads((out / "inputs.json").read_bytes())
+            checked_delivery(out / "delivery.tsv", record["delivery"])
+            ev.require(record["delivery"] == record["projects"]["nominated-directed"]["delivery.tsv"],
+                       "Delivery changed")
         ev.require((out / "summary.json").read_bytes() == ev.encode(score(out, source, labels)),
                    "Comparison changed")
         print("A1 development comparison verified")
         return
     if not all((args.developer, args.engine, args.story)):
         cli.error("Supply --developer, --engine and --story for real inference")
-    arms = tuple(args.arm or ARMS)
+    arms = tuple(args.arm or DEFAULT)
+    delivery = None
+    if "nominated-directed" in arms:
+        delivery = checked_delivery(args.delivery, args.delivery_sha256)
+    elif args.delivery or args.delivery_sha256:
+        cli.error("Use --arm nominated-directed to supply a table")
     ev.require(len(arms) == len(set(arms)), "Duplicate arm")
     dev, engine, worker = (path.resolve(strict=True) for path in (args.developer, args.engine, args.story))
     files = build.assemble(dev / (build.GD+"speech.bin"))
@@ -130,10 +172,13 @@ def main():
         root = Path(path)
         projects = {}
         for mode in arms:
-            projects[mode] = prepare(api, dev, root / mode, mode, masked)
+            projects[mode] = prepare(api, dev, root / mode, mode, masked, delivery)
         info = {"status": "development", "panel": PIN, "developer": ev.sha(dev / build.LEDGER),
                 "worker": freeze["worker"], "engine": freeze["engine"], "manifest": freeze["manifest"],
                 "input": sha256(masked).hexdigest(), "projects": projects}
+        if delivery:
+            info["delivery"] = sha256(delivery).hexdigest()
+            (out / "delivery.tsv").write_bytes(delivery)
         (out / "inputs.json").write_bytes(ev.encode(info))
         for mode in arms:
             print("Running", mode, flush=True)

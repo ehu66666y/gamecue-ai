@@ -31,10 +31,46 @@ static class AccentChecks
         }
     }
 
+    const string Delivery = "GCVM1\nQuiet-2.0\t-\nRest\t?\nquick\t+\n";
+    const string Soft = " The speaker sounds subdued and gentle.";
+    const string Loud = " The speaker sounds emphatic and lively.";
+    static string Pin(string source) => Convert.ToHexString(SHA256.HashData(
+        Encoding.UTF8.GetBytes(source))).ToLowerInvariant();
+
+    static void CheckDelivery(string[] row)
+    {
+        var cues = LocalStoryWire.ReadDelivery(Delivery, Pin(Delivery));
+        Check(cues != null && cues.Count == 3 && cues["Quiet-2.0"] == -1 && cues["Rest"] == 0 &&
+              cues["quick"] == 1, "mapped tone");
+        foreach (string cue in new[] { "Rest", "quick", "Quick", "Quiet-2.0" })
+        {
+            var prompt = row[2].Replace("Quiet-2.0", cue);
+            string projected = row[3].Replace("Quiet-2.0", cue);
+            string suffix = cue == "quick" ? Loud : cue == "Quiet-2.0" ? Soft : "";
+            Check(LocalStoryWire.Accent(Instructions(row), prompt, cues) == projected + suffix, "hint " + cue);
+            Check(LocalStoryWire.Accent("custom", prompt, cues) == "", "provider scope");
+        }
+        foreach (string text in new[] {
+            "GCVM0\nA\t-\n", "GCVM1\n", "GCVM1\nA\t+", "GCVM1\nA\t+\nA\t-\n", "GCVM1\nB\t?\nA\t+\n",
+            "GCVM1\n中文\t+\n", "GCVM1\n\t?\n", "GCVM1\nA\t1\n", "GCVM1\nA\t+\tcmd\n",
+            "GCVM1\nA\t+\n\n", "GCVM1\nA\t+\r\n", "GCVM1\n../X\t-\n",
+            "GCVM1\n" + new string('a', 33) + "\t+\n"
+        }) Check(LocalStoryWire.ReadDelivery(text, Pin(text)) == null, "invalid map accepted");
+        var b = new StringBuilder("GCVM1\n");
+        for (int i = 0; i < 4096; ++i) b.Append($"K{i:D4}\t+\n");
+        string maximum = b.ToString();
+        Check(LocalStoryWire.ReadDelivery(maximum, Pin(maximum))?.Count == 4096, "max length");
+        string oversized = maximum + "K4096\t?\n";
+        Check(LocalStoryWire.ReadDelivery(oversized, Pin(oversized)) == null, "entry bound");
+        Check(LocalStoryWire.ReadDelivery(Delivery, Pin(Delivery).ToUpperInvariant()) == null, "pin case");
+        Check(LocalStoryWire.ReadDelivery(Delivery.Replace("\t-", "\t+"), Pin(Delivery)) == null, "tamper");
+    }
+
     static void Fixture()
     {
         string folder = AppContext.BaseDirectory;
-        bool accent = new DirectoryInfo(folder).Name == "accent";
+        string mode = new DirectoryInfo(folder).Name;
+        bool accent = mode == "accent" || mode == "directed";
         var rows = File.ReadAllLines(Path.Combine(folder, "vectors.tsv"));
         Console.OutputEncoding = new UTF8Encoding(false);
         Console.Out.NewLine = "\n";
@@ -55,7 +91,10 @@ static class AccentChecks
                   "count or deadline");
             Check(!project || row[3] != "-", "invalid ticket reached process");
             Check(fields[3] == (project ? Expected : Instructions(row)), "instructions");
-            Check(fields[4] == (project ? row[3] : row[2]), "payload");
+            string payload = project ? row[3] : row[2];
+            if (project && mode == "directed" && payload.EndsWith(" Tone: Quiet-2.0.", StringComparison.Ordinal))
+                payload += Soft;
+            Check(fields[4] == payload, "payload " + mode + " " + job);
             if (row[4] == "vote") Console.WriteLine(job + "\t{\"choice\":" + row[0] + "}");
             // Hold timeout/cancel jobs until the original cancellation fence is received.
         }
@@ -66,9 +105,9 @@ static class AccentChecks
         Check(SpinWait.SpinUntil(condition, 8000), "worker did not settle");
     }
 
-    static void WindowsPipe(string[] rows, bool accent)
+    static void WindowsPipe(string[] rows, bool accent, bool directed = false)
     {
-        string path = Path.GetFullPath(accent ? "accent" : "standard");
+        string path = Path.GetFullPath(directed ? "directed" : accent ? "accent" : "standard");
         string pin = Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(Path.Combine(path, "StoryWorker.exe"))));
         if (accent)
         {
@@ -78,7 +117,9 @@ static class AccentChecks
             Check(bad.Error == "checksum" && !bad.Ready, "seal bypassed");
         }
         using var worker = new StoryWorker();
-        Check(accent ? worker.StartAccent(path, pin) : worker.Start(path, pin), "launch");
+        Check(!worker.StartDirected(path, pin, Delivery, new string('0', 64)), "delivery pin accepted");
+        Check(directed ? worker.StartDirected(path, pin, Delivery, Pin(Delivery)) :
+              accent ? worker.StartAccent(path, pin) : worker.Start(path, pin), "launch");
         for (int i = 0; i < rows.Length; ++i)
         {
             Await(() => worker.Ready || worker.Error != "");
@@ -106,6 +147,7 @@ static class AccentChecks
     {
         if (args.Length == 1 && int.TryParse(args[0], out _)) { Fixture(); return; }
         var rows = File.ReadAllLines("vectors.tsv");
+        CheckDelivery(rows[0].Split('\t'));
         Check(LocalStoryWire.AccentInstructions == Expected, "instruction bytes");
         Check(LocalStoryWire.Accent(StoryAdvisor.Instructions, "") == "", "empty prompt");
         string tooLong = rows[0].Split('\t')[2].PadRight(4097);
@@ -131,7 +173,7 @@ static class AccentChecks
             Check(reply.Wire == "{\"choice\":0}" && reply.Error == "", "provider changed");
         }
         bool windows = OperatingSystem.IsWindows();
-        if (windows) { WindowsPipe(rows, true); WindowsPipe(rows, false); }
+        if (windows) { WindowsPipe(rows, true); WindowsPipe(rows, false); WindowsPipe(rows, true, true); }
         Console.WriteLine("ACCENT PASS " + rows.Length + " pipe=" + (windows ? "1" : "0"));
     }
 }

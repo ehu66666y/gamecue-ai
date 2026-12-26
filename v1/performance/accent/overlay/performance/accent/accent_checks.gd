@@ -7,6 +7,41 @@ const EXPECTED := ("Read the situation. Is this a strong moment for emphasis? " 
 		"The current tone of voice is the main clue. Answer only Yes or No.")
 
 
+const DELIVERY := "GCVM1\nQuiet-2.0\t-\nRest\t?\nquick\t+\n"
+const SOFT := " The speaker sounds subdued and gentle."
+const LOUD := " The speaker sounds emphatic and lively."
+
+
+func _check_delivery(row: PackedStringArray) -> bool:
+	var cues := Wire.read_delivery(DELIVERY, DELIVERY.sha256_text())
+	if not cues.is_read_only() or cues.size() != 3 or cues.get("Quiet-2.0") != -1 or cues.get("Rest") != 0 or cues.get("quick") != 1:
+		return false
+	for cue in ["Rest", "quick", "Quick", "Quiet-2.0"]:
+		var prompt := row[2].replace("Quiet-2.0", cue)
+		var projected := row[3].replace("Quiet-2.0", cue)
+		var suffix := LOUD if cue == "quick" else (SOFT if cue == "Quiet-2.0" else "")
+		if Wire.new().accent(_instructions(row), prompt, cues) != projected + suffix:
+			return false
+		if Wire.new().accent("custom", prompt, cues) != "":
+			return false
+	for value in [
+			"GCVM0\nA\t-\n", "GCVM1\n", "GCVM1\nA\t+", "GCVM1\nA\t+\nA\t-\n", "GCVM1\nB\t?\nA\t+\n",
+			"GCVM1\n中文\t+\n", "GCVM1\n\t?\n", "GCVM1\nA\t1\n", "GCVM1\nA\t+\tcmd\n",
+			"GCVM1\nA\t+\n\n", "GCVM1\nA\t+\r\n", "GCVM1\n../X\t-\n", "GCVM1\n" + "a".repeat(33) + "\t+\n"
+	]:
+		if not Wire.read_delivery(value, value.sha256_text()).is_empty():
+			return false
+	var rows := PackedStringArray(["GCVM1"])
+	for i in 4096:
+		rows.append("K%04d\t+" % i)
+	var maximum := "\n".join(rows) + "\n"
+	var oversized := maximum + "K4096\t?\n"
+	return (Wire.read_delivery(maximum, maximum.sha256_text()).size() == 4096
+			and Wire.read_delivery(oversized, oversized.sha256_text()).is_empty()
+			and Wire.read_delivery(DELIVERY, DELIVERY.sha256_text().to_upper()).is_empty()
+			and Wire.read_delivery(DELIVERY.replace("\t-", "\t+"), DELIVERY.sha256_text()).is_empty())
+
+
 func _instructions(row: PackedStringArray) -> String:
 	return Advisor.INSTRUCTIONS if row[1] == "story" else "custom"
 
@@ -28,8 +63,8 @@ func _reply(worker: Worker, job: int) -> Worker.Reply:
 	return null
 
 
-func _exercise(worker: Worker, rows: PackedStringArray, accent: bool) -> bool:
-	var path := ProjectSettings.globalize_path("res://accent" if accent else "res://standard")
+func _exercise(worker: Worker, rows: PackedStringArray, accent: bool, directed := false) -> bool:
+	var path := ProjectSettings.globalize_path("res://directed" if directed else ("res://accent" if accent else "res://standard"))
 	var pin := FileAccess.get_sha256(path.path_join("StoryWorker.exe"))
 	if accent:
 		var bad := Worker.new()
@@ -37,7 +72,12 @@ func _exercise(worker: Worker, rows: PackedStringArray, accent: bool) -> bool:
 		bad.close()
 		if not rejected:
 			return false
-	if not (worker.start_accent(path, pin) if accent else worker.start(path, pin)):
+	if worker.start_directed(path, pin, DELIVERY, "0".repeat(64)):
+		return false
+	if directed:
+		if not worker.start_directed(path, pin, DELIVERY, DELIVERY.sha256_text()):
+			return false
+	elif not (worker.start_accent(path, pin) if accent else worker.start(path, pin)):
 		return false
 	for index in rows.size():
 		if not _ready_worker(worker):
@@ -81,6 +121,8 @@ func _passthrough(worker: Worker) -> bool:
 
 
 func _check(rows: PackedStringArray) -> bool:
+	if not _check_delivery(rows[0].split("\t")):
+		return false
 	if Wire.ACCENT_INSTRUCTIONS != EXPECTED or Wire.new().accent(Advisor.INSTRUCTIONS, "") != "":
 		return false
 	if Wire.new().accent(Advisor.INSTRUCTIONS, rows[0].split("\t")[2].rpad(4097)) != "":
@@ -97,9 +139,9 @@ func _check(rows: PackedStringArray) -> bool:
 	if not ok:
 		return false
 	if OS.get_name() == "Windows":
-		for accent in [true, false]:
+		for mode in ["accent", "standard", "directed"]:
 			var worker := Worker.new()
-			ok = _exercise(worker, rows, accent)
+			ok = _exercise(worker, rows, mode != "standard", mode == "directed")
 			worker.close()
 			if not ok:
 				return false

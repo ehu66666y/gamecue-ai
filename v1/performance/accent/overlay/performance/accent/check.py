@@ -118,7 +118,7 @@ def dotnet(root, sdk, dev):
     shutil.copyfile(HERE / "AccentChecks.cs", root / "AccentChecks.cs")
     output = compile_project(root, sdk)
     if os.name == "nt":
-        for mode in ("accent", "standard"):
+        for mode in ("accent", "standard", "directed"):
             shutil.copytree(output, root / mode)
             shutil.copyfile(root / "vectors.tsv", root / mode / "vectors.tsv")
     return run(root, sdk, output / "StoryWorker.dll")

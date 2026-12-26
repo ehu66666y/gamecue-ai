@@ -55,7 +55,7 @@ def apply_overlay(files, index):
     # Never glob an inbox, an engine import directory or an experiment.
     seen = {k.casefold() for k in files}
     for group, paths in index.items():
-        if group not in ("adaptation", "performance", "performance/accent", "sessions", "handbook"):
+        if group not in ("adaptation", "performance", "performance/accent", "performance/delivery", "sessions", "handbook"):
             raise ValueError("Unknown source directory " + group)
         root = HERE / group / "overlay"
         for name in paths:
@@ -99,6 +99,8 @@ def assemble(binary=None, *, modules=None):
     if modules is None:
         modules = json.loads((HERE / "modules.json").read_bytes())
     apply_overlay(files, modules)
+    if 'adaptation' in modules:
+        module('gamecue_producer', HERE / 'adaptation/producer.py').install(files, unique_replace)
     if "handbook" in modules:
         skills(files)
     if "performance" in modules:

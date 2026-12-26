@@ -6,14 +6,14 @@ import base64
 import json
 from pathlib import Path
 import re
-import shutil
 import subprocess
 import sys
 import tempfile
 
 
 HERE = Path(__file__).resolve().parent
-BASE = HERE.parents[1] / "next/Developer"
+sys.path.insert(0, str(HERE))
+from source_kit import stage
 
 
 def check_motion(home, kit):
@@ -51,20 +51,7 @@ def main():
     opts = cli.parse_args()
     with tempfile.TemporaryDirectory(dir=opts.scratch, prefix="swap-") as temp:
         home = Path(temp).resolve() / "Developer"
-        # Never stage personal Models, Builds, Project, Tools or unrelated SDK scripts.
-        for folder, globs in {"adaptation": ("*.py", "tools.json"),
-                              "autofit": ("*.py", "*.json", "*.gd", "example/*.json", "gate/*.json",
-                                          "ENCODER*.md", "addons/gamecue_ai/specialists.gd"),
-                              "autostory": ("autostory.py",),
-                              "DevKit": ("check_swap.py", "swap/MotionProbe.cs.txt",
-                                         "CSharp/Runtime/GestureWeights.cs", "CSharp/Runtime/GesturePlayer.cs"),
-                              "checks": ("check_adapt12.py",)}.items():
-            for pattern in globs:
-                for src in (BASE / folder).glob(pattern):
-                    dest = home / src.relative_to(BASE)
-                    dest.parent.mkdir(parents=True, exist_ok=True)
-                    shutil.copyfile(src, dest)
-        shutil.copytree(HERE / "overlay", home, dirs_exist_ok=True)
+        stage(home, tests=True)
         for check in ("check_adapt12.py", "check_swap_plan.py"):
             subprocess.run([sys.executable, "-I", "-X", "utf8", "-B", "-S", home / "checks" / check,
                             "--scratch", temp], cwd=home, check=True, timeout=180)

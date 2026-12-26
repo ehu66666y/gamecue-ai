@@ -38,6 +38,7 @@ ZH = {
     "reuse_source": "使用原文件", "quantize": "需量化", "reuse_conversion": "复用量化结果",
     "cached_model": "缓存模型",
     "verified_active": "现用交付目录已校验", "check_at_build": "构建时检查交付目录",
+    "delivery_missing": "交付目录缺失，可重建", "artifact_missing": "缺少导出的分类头", "missing_shape": "需重新探测向量规格",
     "runtime_changed": "运行库已变", "builder_changed": "组装工具已变",
     "default": "默认", "project": "项目", "explicit": "指定文件", "godot": "Godot", "python": "前缀感知宿主",
     "quantizer": "量化器", "dotnet10": ".NET 10 SDK", "story": "剧情运行库",
@@ -45,6 +46,7 @@ ZH = {
 }
 
 EN = {
+    "delivery_missing": "Missing overlay", "artifact_missing": "Missing exported head", "missing_shape": "Recheck shape",
     "fit": "fit classifiers", "calibrate": "recalibrate", "reuse": "reuse",
     "probe_shape": "check dimensions and pooling first", "inspect_after_quantization": "decide after quantization",
     "converted_digest_unknown": "Selected model digest pending", "reuse_source": "original bytes",
@@ -76,7 +78,11 @@ def display(report, chinese):
         error = report.get("error")
         if error in RECOVERY:
             print(RECOVERY[error][0 if chinese else 1])
-        elif error in ("cache_busy", "build_busy"):
+        elif error == "cache_busy":
+            print("如果还有进程在构建，请等待。意外退出后请先确认没有写入进程，再用相同参数加 --cache-only 恢复，保留 SQLite 日志。"
+                  if chinese else "Wait for other builds. After a crash, confirm no writer remains, then use the "
+                  "same inputs with --cache-only to recover. Keep the SQLite journal.")
+        elif error == "build_busy":
             print("请等写入结束后重新检查。" if chinese else "Wait for the writer to finish, then inspect again.")
         elif error in ("changed_cache", "changed_active_artifact", "changed_active_head", "encoder_cache-integrity"):
             print("请保留原目录并校验，必要时在新的 --state 中重建。" if chinese else
@@ -108,6 +114,7 @@ def display(report, chinese):
                 policies = [lang + " " + label(row["reason"]) for lang, row in task["policies"].items()]
                 print("  ", name, " | ".join([label(task["head"]["reason"]), *policies]))
             for group, title in (("developmentVectors", "开发向量" if chinese else "Development"),
+                                 ("requiredVectors", "本次需要的开发向量" if chinese else "Needed for this build"),
                                  ("validation", "验证向量" if chinese else "Validation")):
                 row = item.get(group)
                 if row and "hits" in row:

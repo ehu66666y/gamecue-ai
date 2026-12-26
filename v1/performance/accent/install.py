@@ -11,7 +11,9 @@ def projection(filename):
     text = (HERE / filename).read_text(encoding="utf-8")
     if text.count("@INSTRUCTIONS@") != 1:
         raise ValueError("Missing accent instruction slot in " + filename)
-    return text.replace("@INSTRUCTIONS@", INSTRUCTIONS)
+    extra = filename.replace("projection.", "delivery.")
+    return ((HERE / extra).read_text(encoding="utf-8").rstrip() + "\n\n" +
+            text.replace("@INSTRUCTIONS@", INSTRUCTIONS))
 
 
 def install(files, cs, gd, replace):
@@ -27,18 +29,26 @@ def install(files, cs, gd, replace):
         public bool StartAccent(string directory, string expectedSha256 = "") =>
             StartNative(directory, expectedSha256, true);
 
-        bool StartNative(string directory, string expectedSha256, bool accent)''')
-    replace(files, worker, "Run(directory, expectedSha256, null)", "Run(directory, expectedSha256, null, accent)")
+        /// <summary>Load the trusted offline performance hints once, before launching the local worker.</summary>
+        public bool StartDirected(string directory, string expectedSha256, string table, string tableSha256)
+        {
+            var cues = LocalStoryWire.ReadDelivery(table, tableSha256);
+            return cues != null && StartNative(directory, expectedSha256, true, cues);
+        }
+
+        bool StartNative(string directory, string expectedSha256, bool accent,
+                System.Collections.Generic.Dictionary<string,int> delivery = null)''')
+    replace(files, worker, "Run(directory, expectedSha256, null)", "Run(directory, expectedSha256, null, accent, delivery)")
     replace(files, worker, "void Run(string directory, string seal, Provider provider)",
-            "void Run(string directory, string seal, Provider provider, bool accent = false)")
-    replace(files, worker, "Invoke(request, provider);", "Invoke(request, provider, accent);")
+            "void Run(string directory, string seal, Provider provider, bool accent = false, System.Collections.Generic.Dictionary<string,int> delivery = null)")
+    replace(files, worker, "Invoke(request, provider);", "Invoke(request, provider, accent, delivery);")
     replace(files, worker, "Reply Invoke(Request request, Provider provider)",
-            "Reply Invoke(Request request, Provider provider, bool accent)")
+            "Reply Invoke(Request request, Provider provider, bool accent, System.Collections.Generic.Dictionary<string,int> delivery)")
     anchor = "            int budget = (int)Math.Max(1L, request.Deadline - Now);"
     replace(files, worker, anchor, '''            string instructions = request.Instructions, prompt = request.Prompt;
             if (accent && provider == null && request.Count == 1)
             {
-                prompt = LocalStoryWire.Accent(instructions, prompt);
+                prompt = LocalStoryWire.Accent(instructions, prompt, delivery);
                 if (!Printable(prompt, 4096)) return request.Result("", "invalid");
                 instructions = LocalStoryWire.AccentInstructions;
                 if (Stopped(request)) return request.Result("", "timeout");
@@ -61,17 +71,23 @@ func start_accent(directory := "", expected_sha256 := "") -> bool:
 	return _start_native(directory, expected_sha256, true)
 
 
-func _start_native(directory: String, expected_sha256: String, accent: bool) -> bool:''')
+## Use a data-only delivery map compiled during authoring.
+func start_directed(directory: String, expected_sha256: String, table: String, table_sha256: String) -> bool:
+	var hints := Wire.read_delivery(table, table_sha256)
+	return not hints.is_empty() and _start_native(directory, expected_sha256, true, hints)
+
+
+func _start_native(directory: String, expected_sha256: String, accent: bool, delivery: Dictionary = {}) -> bool:''')
     replace(files, worker, "_run.bind(directory, expected_sha256, Callable())",
-            "_run.bind(directory, expected_sha256, Callable(), accent)")
+            "_run.bind(directory, expected_sha256, Callable(), accent, delivery)")
     replace(files, worker, "func _run(directory: String, seal: String, provider: Callable) -> void:",
-            "func _run(directory: String, seal: String, provider: Callable, accent := false) -> void:")
+            "func _run(directory: String, seal: String, provider: Callable, accent := false, delivery: Dictionary = {}) -> void:")
     replace(files, worker, '\t\tif not _stopped(request):',
             '''		var instructions := request.instructions
 		var prompt := request.prompt
 		var valid := true
 		if accent and not directory.is_empty() and request.count == 1 and not _stopped(request):
-			prompt = Wire.new().accent(instructions, prompt)
+			prompt = Wire.new().accent(instructions, prompt, delivery)
 			valid = _printable(prompt, 4096)
 			instructions = Wire.ACCENT_INSTRUCTIONS
 		if valid and not _stopped(request):''')

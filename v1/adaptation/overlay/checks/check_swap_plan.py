@@ -260,6 +260,147 @@ class SwapTests(unittest.TestCase):
         self.assertEqual(plan["decision"], "reuse")
         self.assertEqual(self.item(precision="q4")["decision"], "inspect_after_quantization")
 
+        # The float source and separately dropped Q8 file converge on
+        # exactly one model. Only conflicting effective settings must veto.
+        converted_pin = sha256(converted).hexdigest()
+        (self.models / "provided.gguf").write_bytes(converted)
+        for a, b in [({"pooling": "mean"}, {"pooling": 1}), ({}, {"reserveUs": 4000}),
+                     ({}, {"dimension": 2})]:
+            write(self.profile, {self.pin: {"prefix":"ask: ", **a}, converted_pin: {"prefix":"ask: ", **b}})
+            for mode in ("plan", "apply"):
+                report = self.invoke(mode, precision="auto")
+                self.assertEqual(report["duplicates"], 1)
+        write(self.profile, {self.pin: {"prefix":"ask: "}, converted_pin: {"prefix":"wrong: "}})
+        for mode in ("plan", "apply"):
+            self.invoke(mode, precision="auto", error="ambiguous_profile")
+
+    def test_missing_exports_are_recoverable_but_tamper_is_not(self):
+        built = self.invoke("apply")
+        item = built["decisions"]["encoder"][0]
+        pointer = (self.state / "active.json").read_bytes()
+        artifact = self.state / item["artifact"]
+        original = artifact.read_bytes()
+        for path, reason in ((artifact, "artifact_missing"),
+                             ((self.state / built["ready"]).parent, "delivery_missing")):
+            path.rename(self.root / reason)
+            report = self.invoke()
+            self.assertEqual(report["delivery"], {"decision": "check_at_build", "reason": reason})
+            self.assertFalse(report["decisions"]["encoder"][0]["trainingRequired"])
+            applied = self.item("apply")
+            self.assertEqual((applied["trained"], applied["calibrated"], applied["encoded"]), ([], [], 0))
+            self.assertEqual(artifact.read_bytes(), original)
+            self.assertEqual((self.state / "active.json").read_bytes(), pointer)
+            self.assertEqual(self.invoke("verify")["verified"], ["encoder"])
+        artifact.write_bytes(b"changed")
+        self.invoke(error="changed_active_head")
+        self.assertEqual((self.state / "active.json").read_bytes(), pointer)
+
+    def alter_cache(self, statement, parameters=()):
+        with closing(sqlite3.connect(self.state / "features" / encoder.cache.DATABASE)) as db, db:
+            self.assertGreater(db.execute(statement, parameters).rowcount, 0)
+
+    def test_shape_loss_recovers_without_overwriting_features(self):
+        saved = self.item("apply")
+        self.alter_cache("DELETE FROM cache WHERE kind='shape'")
+        self.assertEqual(self.item()["decision"], "probe_shape")
+        again = self.item("apply")
+        self.assertEqual(again["artifactSeal"], saved["artifactSeal"])
+        self.assertEqual(again["trained"], [])
+        self.assertEqual(again["calibrated"], [])
+        self.assertEqual(again["encoded"], 14)
+        self.assertEqual(self.item()["decision"], "reuse")
+        self.alter_cache("DELETE FROM cache WHERE kind='shape'")
+        self.alter_cache("UPDATE cache SET data=X'01' WHERE kind='vector'")
+        self.invoke("apply", error="encoder_cache-integrity")
+
+    def test_missing_unused_training_row_does_not_require_runtime(self):
+        self.item("apply")
+        text = read(self.project/"train.json")[0]["input"]
+        key = encoder.host.fingerprint([self.item()["featureSpace"], text])
+        self.alter_cache("DELETE FROM cache WHERE kind='vector' AND key=?", (key,))
+        report = self.invoke()
+        item, = report["decisions"]["encoder"]
+        self.assertEqual(item["developmentVectors"]["missing"], 1)
+        self.assertEqual(item["requiredVectors"], {"hits": 0, "missing": 0})
+        self.assertNotIn("cpuEncoder", report["prerequisites"])
+        with patch.object(SyntheticHost, "encode", side_effect=AssertionError("cold start")):
+            rebuilt = self.item("apply")
+            self.assertEqual((rebuilt["encoded"], rebuilt["vectorHits"]), (0, 19))
+            self.assertTrue(rebuilt["checkRan"])
+        self.alter_cache("DELETE FROM cache WHERE kind='heads'")
+        self.assertEqual(self.item()["requiredVectors"]["missing"], 1)
+        rebuilt = self.item("apply")
+        self.assertEqual((rebuilt["trained"], rebuilt["encoded"]), (["yard.gate"], 1))
+
+    def test_rule_upgrade_reassesses_only_affected_calibration(self):
+        first = self.item("apply")
+        with patch.object(encoder.data, "blocked", return_value=False):
+            plan = self.item()
+            self.assertEqual(plan["decision"], "calibrate")
+            self.assertEqual(plan["wouldTrain"], [])
+            self.assertIn("yard.gate", plan["wouldCalibrate"])
+            self.assertEqual(plan["requiredVectors"]["missing"], 0)
+            warm = self.item("apply")
+            self.assertEqual((warm["trained"], warm["encoded"]), ([], 0))
+            cold = self.item("apply", state=self.root/"fresh")
+            self.assertEqual(warm["artifactSeal"], cold["artifactSeal"])
+            self.assertNotEqual(first["artifactSeal"], warm["artifactSeal"])
+        self.assertEqual(self.item("apply")["artifactSeal"], first["artifactSeal"])
+
+    def test_build_time_recipe_changes_preserve_the_previous_generation(self):
+        self.item("apply")
+        pointer = (self.state / "active.json").read_bytes()
+        self.write_profile(prefix="changed: ")
+        assemble = adapt.ready.materialize
+        for path in (self.recipe, self.project/"train.json", self.project/"validation.json", self.profile):
+            original = path.read_bytes()
+            def late(*args, **kwargs):
+                folder = assemble(*args, **kwargs)
+                path.write_bytes(original + b" " if path != self.profile else b"{}")
+                return folder
+
+            with self.subTest(file=path.name), patch.object(adapt.ready, "materialize", side_effect=late):
+                self.invoke("apply", error="input_changed")
+            self.assertEqual((self.state / "active.json").read_bytes(), pointer)
+            path.write_bytes(original)
+            self.assertEqual(self.invoke("verify")["verified"], ["encoder"])
+        self.assertTrue(self.invoke("apply")["activeChanged"])
+
+    def test_warm_plan_inspects_present_tools(self):
+        self.item("apply")
+        home = self.root / "Tools"
+        (home/"native").mkdir(parents=True)
+        exe = home/"engine"/next(iter(adapt.prepare.PINS["engine"]))
+        exe.parent.mkdir()
+        exe.write_bytes(b"mock tool never executed")
+        report = self.invoke()
+        self.assertEqual(report["prerequisites"]["cpuEncoder"],
+                         {"status": "unavailable", "reason": "unapproved-engine"})
+
+    def test_ready_notices_are_part_of_the_runtime_contract(self):
+        self.write_profile(prefix="")
+        groups = {"native":{"test.txt":b"native"}, "addon":{"service.txt":b"addon"},
+                  "story":{"Licenses/llama.cpp-LICENSE.txt":b"a", "Licenses/ggml-LICENSE.txt":b"b"}}
+        pins = {}
+        for group, files in groups.items():
+            pins[group] = {}
+            for name, content in files.items():
+                target = self.root / "Tools" / group / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(content)
+                pins[group][name] = sha256(content).hexdigest()
+        with patch.dict(adapt.prepare.PINS, pins):
+            built = self.invoke("apply")
+            self.assertEqual(self.invoke()["delivery"]["decision"], "verified_active")
+            notice = "Licenses/llama.cpp-LICENSE.txt"
+            (self.root / "Tools" / "story" / notice).write_bytes(b"new")
+            pins["story"][notice] = sha256(b"new").hexdigest()
+            self.invoke("verify", error="stale_encoder_runtime")
+            self.assertEqual(self.invoke()["delivery"]["reason"], "runtime_changed")
+            new = self.invoke("apply")
+            self.assertNotEqual(new["ready"], built["ready"])
+            self.assertEqual(new["decisions"]["encoder"][0]["encoded"], 0)
+
     def test_corrupt_delivery_is_not_an_active_hit(self):
         built = self.invoke("apply")
         pointer = (self.state / "active.json").read_bytes()

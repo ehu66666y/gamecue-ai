@@ -2,7 +2,7 @@ const ACCENT_INSTRUCTIONS := "@INSTRUCTIONS@"
 
 
 # Called on a fresh parser for one request. Only the original wire can admit input.
-func accent(instructions: String, prompt: String) -> String:
+func accent(instructions: String, prompt: String, delivery: Dictionary = {}) -> String:
 	if not permitted(instructions, prompt, 1):
 		return ""
 	var p := _read(prompt)
@@ -30,5 +30,8 @@ func accent(instructions: String, prompt: String) -> String:
 	if not observations.is_empty():
 		parts.append(", ".join(observations) + ".")
 	parts.append("Speaking: %s. Tone: %s." % [p.beat, p.tone])
+	var direction: int = delivery.get(p.tone, 0)
+	if direction != 0:
+		parts.append("The speaker sounds emphatic and lively." if direction > 0 else "The speaker sounds subdued and gentle.")
 	# Markers cannot contain literal whitespace. Normalize after joining.
 	return " ".join(" ".join(parts).replace("_", " ").split(" ", false))

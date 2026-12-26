@@ -229,7 +229,7 @@ def bind_motion(files, dev, api, gd, source, pin):
 GD_BINDING = r'''extends RefCounted
 
 const MANIFEST := "@manifest@"
-const MODEL_SEAL := "@model_seal@"
+const MODEL_SEAL := "@model_seal@"@delivery@
 
 
 static func _matches(path: String, limit: int, digest: String) -> bool:
@@ -268,7 +268,7 @@ namespace GameCueSamples
     {
         public const string WorkerSha256 = "@worker@";
         public const string ManifestSha256 = "@manifest@";
-        public const string ModelSealSha256 = "@model_seal@";
+        public const string ModelSealSha256 = "@model_seal@";@delivery@
 
         static bool Matches(string path, int limit, string pin)
         {
@@ -291,7 +291,7 @@ namespace GameCueSamples
                 return Matches(Path.Combine(directory, "manifest.json"), 8192, ManifestSha256) &&
                     (string.IsNullOrEmpty(ModelSealSha256) ||
                         Matches(Path.Combine(directory, "StoryModel.sha256"), 81, ModelSealSha256)) &&
-                    worker.Start(directory, WorkerSha256);
+                    @start@;
             }
             catch (Exception e) when (e is IOException || e is UnauthorizedAccessException ||
                 e is ArgumentException || e is NotSupportedException || e is System.Security.SecurityException)
@@ -304,7 +304,24 @@ namespace GameCueSamples
 '''
 
 
-def bind_story(files, gd, api, story, pin, out):
+def read_delivery(api, source, pin):
+    """Match LocalStoryWire's GCVM1 contract before emitting any sample files."""
+    raw = api["_read"](source, 163840)
+    if sha256(raw).hexdigest() != pin:
+        raise ValueError("--delivery-sha256 does not match the delivery table")
+    lines = raw.split(b"\n", 4098)
+    if not 3 <= len(lines) <= 4098 or lines[0] != b"GCVM1" or lines[-1]:
+        raise ValueError("Expected GCVM1 with 1 to 4096 rows and a final LF")
+    previous = b""
+    for number, line in enumerate(lines[1:-1], 2):
+        row = re.fullmatch(rb"([A-Za-z0-9_.-]{1,32})\t[+?-]", line)
+        if not row or row[1] <= previous:
+            raise ValueError(f"Invalid, duplicate or unsorted GCVM1 marker at line {number}")
+        previous = row[1]
+    return raw.decode("ascii")
+
+
+def bind_story(files, gd, api, story, pin, out, accent, table, table_pin):
     folder = api["_local"](story)
     if out.resolve().is_relative_to(folder):
         raise ValueError("Keep the sample outside the verified story folder")
@@ -317,38 +334,62 @@ def bind_story(files, gd, api, story, pin, out):
             not all(re.fullmatch("[0-9a-f]{64}", item)
                     for item in [worker, result["modelSha256"], *([seal] if seal else [])])):
         raise ValueError("Unexpected story binding")
+    # Strict ASCII markers plus escaped tabs and LFs are portable to both engines.
+    declarations = ""
     if gd:
+        target, template = "samples/story_binding.gd", GD_BINDING
+        start = "worker.start_accent(directory, SEAL)" if accent else "worker.start(directory, SEAL)"
+        if table:
+            declarations = f'\nconst DELIVERY_SHA256 := "{table_pin}"\nconst DELIVERY := {json.dumps(table)}'
+            start = "worker.start_directed(directory, SEAL, StoryBinding.DELIVERY, StoryBinding.DELIVERY_SHA256)"
         scene = files["samples/chime.gd"].decode("utf-8")
         scene = once(scene, 'const SEAL := "' + api["WORKER_SHA"] + '"',
                      'const SEAL := "' + worker + '"\nconst StoryBinding := preload("story_binding.gd")')
         scene = once(scene, "if not worker.start(directory, SEAL):",
                      'if not StoryBinding.matches(directory):\n\t\t\t\tprovider_error = "checksum"\n'
-                     '\t\t\telif not worker.start(directory, SEAL):')
+                     f'\t\t\telif not {start}:')
         files["samples/chime.gd"] = scene.encode("utf-8")
-        target, template = "samples/story_binding.gd", GD_BINDING
     else:
         target, template = "GameCueStoryBinding.cs", CS_BINDING
+        start = "worker.StartAccent(directory, WorkerSha256)" if accent else "worker.Start(directory, WorkerSha256)"
+        if table:
+            declarations = (f'\n        public const string DeliverySha256 = "{table_pin}";\n'
+                            f'        internal const string Delivery = {json.dumps(table)};')
+            start = "worker.StartDirected(directory, WorkerSha256, Delivery, DeliverySha256)"
+        template = once(template, "@start@", start)
+    template = once(template, "@delivery@", declarations)
     files[target] = template.replace("@manifest@", pin).replace("@worker@", worker).replace(
         "@model_seal@", seal).encode("ascii")
     return {k: result[k] for k in ("manifestSha256", "workerSha256", "modelSha256", "modelSealSha256")
             if k in result}
 
 
-def bind(files, dev, out, engine, story, manifest_sha256, motion, motion_sha256):
+def bind(files, dev, out, engine, story, manifest_sha256, motion, motion_sha256,
+         accent, delivery, delivery_sha256):
     manifest = checked_pin(story, manifest_sha256, "--story")
     gesture = checked_pin(motion, motion_sha256, "--motion")
+    table_pin = checked_pin(delivery, delivery_sha256, "--delivery")
+    if (accent or table_pin) and not manifest:
+        raise ValueError("--accent and --delivery require --story and --manifest-sha256")
     api = kit_module(dev, "autostory/autostory.py")
     record = {"format": "gamecue.sample-binding.1", "engine": engine}
     gd = engine == "godot"
+    table = read_delivery(api, delivery, table_pin) if table_pin else None
+    if table:
+        record["review"] = "directed"
+        record["delivery"] = {"format": "GCVM1", "sha256": table_pin, "rows": table.count("\n") - 1}
+    elif accent:
+        record["review"] = "accent"
     if gesture:
         bind_motion(files, dev, api, gd, motion, gesture)
         record["motion"] = {"format": "GCG1", "sha256": gesture}
     if manifest:
-        record["story"] = bind_story(files, gd, api, story, manifest, out)
+        record["story"] = bind_story(files, gd, api, story, manifest, out, accent, table, table_pin)
     files["binding.json"] = (json.dumps(record, sort_keys=True, indent=2) + "\n").encode("ascii")
 
 
-def build(dev, out, engine, *, story=None, manifest_sha256=None, motion=None, motion_sha256=None):
+def build(dev, out, engine, *, story=None, manifest_sha256=None, motion=None, motion_sha256=None,
+          accent=False, delivery=None, delivery_sha256=None):
     gd = engine == "godot"
     if not gd and engine != "unity":
         raise ValueError("Choose godot or unity")
@@ -367,8 +408,10 @@ def build(dev, out, engine, *, story=None, manifest_sha256=None, motion=None, mo
     for part in ("acting", "gesture"):
         files[f"NOTICE-{part}.txt"] = (kit / part / "NOTICE").read_bytes()
     (chime if gd else ferry)(files, dev)
-    if any(x is not None for x in (story, manifest_sha256, motion, motion_sha256)):
-        bind(files, dev, out, engine, story, manifest_sha256, motion, motion_sha256)
+    if accent or any(x is not None for x in (story, manifest_sha256, motion, motion_sha256,
+                                             delivery, delivery_sha256)):
+        bind(files, dev, out, engine, story, manifest_sha256, motion, motion_sha256,
+             accent, delivery, delivery_sha256)
     out.mkdir(exist_ok=False, parents=True)
     for name, data in files.items():
         path = out / name
@@ -383,13 +426,18 @@ if __name__ == "__main__":
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--story", type=Path, help="Prepared local GameCueStory folder, never copied")
     p.add_argument("--manifest-sha256", help="Trusted manifest digest from the story build")
+    p.add_argument("--accent", action="store_true", help="Use one-gesture Accent review with a pinned --story")
+    p.add_argument("--delivery", type=Path, metavar="FILE",
+                   help="Embed a GCVM1 tone table with a pinned --story (implies --accent)")
+    p.add_argument("--delivery-sha256", help="Trusted digest of the exact GCVM1 bytes")
     p.add_argument("--motion", type=Path, help="GCG1 bytes or swap's generated gesture_weights.gd")
     p.add_argument("--motion-sha256", help="Trusted digest of the 141-byte GCG1 model")
     args = p.parse_args()
     try:
         build(args.developer.resolve(strict=True), args.out, args.engine,
               story=args.story, manifest_sha256=args.manifest_sha256,
-              motion=args.motion, motion_sha256=args.motion_sha256)
+              motion=args.motion, motion_sha256=args.motion_sha256,
+              accent=args.accent, delivery=args.delivery, delivery_sha256=args.delivery_sha256)
     except (OSError, ValueError) as error:
         p.error(str(error))
     print(args.out.resolve())

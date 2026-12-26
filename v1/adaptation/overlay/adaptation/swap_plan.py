@@ -72,6 +72,8 @@ def delivery(report, state, current, kit):
     """Only claim a complete active overlay hit when every ordered role and receipt still matches."""
     for role, entries in report["decisions"].items():
         if role == "encoder":
+            if any(e.get("artifactHit") is False for e in entries):
+                return {"decision": "check_at_build", "reason": "artifact_missing"}
             proposed = [(e.get("selected"), e.get("projectedSeal"), e.get("exportSeal"))
                         for e in entries if e["decision"] != "duplicate_conversion"]
             installed = [(e["source"], e["artifactSeal"], e["seal"]) for e in current.get(role, [])]
@@ -83,20 +85,26 @@ def delivery(report, state, current, kit):
     item = read(state / "active.json").get("ready")
     if not item:
         return {"decision": "check_at_build"}
+    verify(isinstance(item, dict) and isinstance(item.get("root"), str) and
+           re.fullmatch(r"Ready/[0-9a-f]{64}/files", item["root"]), "invalid_entry")
+    verify(item.get("configuration") == key(current), "wrong_ready_build")
+    # Only a completely absent generation can be safely reconstructed.
+    # Keep an existing, partially written or altered directory blocked.
+    if not adapt.under(state, item["root"]).parent.exists():
+        return {"decision": "check_at_build", "reason": "delivery_missing"}
     try:
         files = adapt.verify_entry(state, "Ready", item, kit=kit)
     except Incompatible as exc:
         if str(exc) == "stale_encoder_runtime":
             return {"decision": "check_at_build", "reason": "runtime_changed"}
         raise
-    verify(item["configuration"] == key(current), "wrong_ready_build")
     if read(files.parent / "receipt.json")["spec"]["builder"] != adapt.digest(Path(adapt.ready.__file__)):
         return {"decision": "check_at_build", "reason": "builder_changed"}
     return {"decision": "verified_active", "root": item["root"]}
 
 
 def prerequisites(report, opts, current):
-    """Only check tools needed by pending work. No executable probing, PATH search or startup."""
+    """Mirror producer tool selection without PATH search or starting any process."""
     tools = adapt.local(opts.get("tools") or adapt.HOME / "Tools")
     dirs = prepare.environment(tools)
     checks = report["prerequisites"] = {}
@@ -134,7 +142,11 @@ def prerequisites(report, opts, current):
                     check_once("storyAdapter", lambda: autostory.checked_adapter(
                         adapt.local(opts.get("adapter") or adapt.HOME / "autostory/StoryAdapter.exe")))
             elif role == "encoder":
-                if item.get("developmentVectors", {}).get("missing") or item.get("validation", {}).get("missing"):
+                if item["decision"] == "duplicate_conversion":
+                    continue
+                provided = ((dirs["engine"] / next(iter(prepare.PINS["engine"]))).exists()
+                            and dirs["native"].exists())
+                if provided or item.get("requiredVectors", {}).get("missing") or item.get("validation", {}).get("missing"):
                     check_once("cpuEncoder", engine)
     encoders = report["decisions"].get("encoder", current.get("encoder", []))
     if report["delivery"]["decision"] == "check_at_build" and any(e.get("target") == "godot" for e in encoders):

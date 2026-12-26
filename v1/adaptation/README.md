@@ -2,15 +2,15 @@
 
 [English guide](overlay/SWAP.md) · [简体中文使用说明](overlay/SWAP.zh-CN.md)
 
-Merge the **contents** of `overlay/` into the developer bundle root after staging `next/Developer` and before generating the distribution checksum list. All files are additions. Preserve `adapt.py`, `adapt.cmd`, `adaptation/`, `autofit/`, `autostory/`, `checks/check_adapt12.py` and the original SDK pins. The executable entry points in the resulting Developer directory are `swap.py` and `swap.cmd`. Keep private Models, Project, Tools and Builds directories out of source archives.
+Use the [1.0 builder](../build.py). It assembles a fixed list of modules and applies the audited encoder and model-swap changes before writing checksums.
 
-在已有 `Developer` 目录上合并 `overlay/` 内的相对路径，再生成开发包清单。原有适配工具、自动构建入口和协议摘要保持不变。源代码测试会在临时目录组合两个目录，跳过本机的模型、项目数据、缓存和工具。
+使用 [1.0 构建器](../build.py)。它会按固定清单组装模块，在生成开发包摘要前应用换模和编码器修改。
 
 ## Use the source checkout
 
-The source command resolves the trusted adapter in `next/Developer` directly. Defaults for Models, Project and Builds are relative to that Developer directory. For a separate inbox or cache, pass `--models` and `--state`.
+The source CLI stages only the required scripts in a private temporary directory. Models, Project and Builds still default to the corresponding directories under `next/Developer`. A plan leaves those directories unchanged.
 
-在仓库根目录可直接使用以下命令，不需要先打包。默认只读。源码版没有附带的原生运行库。
+在仓库根目录可直接运行。源码入口会把运行所需的程序组装到私有临时目录。模型、配置和缓存的默认位置仍在 `next/Developer` 下。预检不会改动它们。源码版没有附带原生运行库。
 
 ```powershell
 python -I -X utf8 -B -S v1/adaptation/run.py --plan --lang en

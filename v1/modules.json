@@ -37,6 +37,14 @@
     "performance/accent/check.py",
     "performance/accent/cue_checks.gd"
   ],
+  "performance/delivery": [
+    "performance/delivery/README.md",
+    "performance/delivery/README.zh-CN.md",
+    "performance/delivery/anchors.json",
+    "performance/delivery/build_table.py",
+    "performance/delivery/check.py",
+    "performance/delivery/example.json"
+  ],
   "sessions": [
     "sessions/README.md",
     "sessions/README.zh-CN.md",

@@ -1,7 +1,7 @@
         internal const string AccentInstructions = "@INSTRUCTIONS@";
 
         // This is a lossy presentation of a single cosmetic candidate, never a wire format.
-        internal static string Accent(string instructions, string prompt)
+        internal static string Accent(string instructions, string prompt, Dictionary<string,int> delivery = null)
         {
             try
             {
@@ -29,6 +29,9 @@
                 parts.Add("Gesture: " + gesture + ". Scene: " + p["scene"] + ". " + p["plot"] + ".");
                 if (observations.Count > 0) parts.Add(string.Join(", ", observations) + ".");
                 parts.Add("Speaking: " + p["beat"] + ". Tone: " + p["tone"] + ".");
+                if (delivery != null && delivery.TryGetValue((string)p["tone"], out int accent) && accent != 0)
+                    parts.Add(accent > 0 ? "The speaker sounds emphatic and lively." :
+                                           "The speaker sounds subdued and gentle.");
                 // Markers cannot contain literal whitespace. Normalize after joining.
                 return string.Join(" ", string.Join(" ", parts).Replace('_', ' ')
                     .Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries));

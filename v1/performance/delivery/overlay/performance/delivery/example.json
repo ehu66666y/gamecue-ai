@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "tones": {
+    "warning": "insisting on an urgent warning",
+    "quiet_apology": "subdued apology",
+    "cold": "restrained",
+    "tease": "teasing challenge",
+    "aside": "quiet confidence",
+    "formal": "routine address",
+    "announcement": "enthusiastic announcement",
+    "uncertain": "hesitant pause"
+  },
+  "minimumMilli": 5
+}

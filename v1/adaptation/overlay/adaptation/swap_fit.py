@@ -54,7 +54,7 @@ def snapshot(root):
 
 class Projection(fit.cache.Vectors):
     """No source path, embedding backend or training data is supplied to the dry fitter."""
-    def fetch(self, texts):
+    def fetch(self, texts, *, required=None):
         # The builder never consumes features on a classifier/policy cache hit.
         # Address capture and HitsOnly below both abort before it can train.
         return {}
@@ -116,8 +116,11 @@ def previous(root, active, pin, options, threads):
     entry = next((item for item in active if item["source"] == pin), None)
     if not entry:
         return {}, ["different_model"] if active else ["no_active_encoder"]
+    artifact = under(root, entry["artifact"])
+    if not artifact.exists():
+        return {}, ["artifact_missing"]
     try:
-        old = fit._open(under(root, entry["artifact"]), entry["artifactSeal"])
+        old = fit._open(artifact, entry["artifactSeal"])
     except ValueError as exc:
         if str(exc) == "artifact-protocol":
             return {}, ["protocol_changed"]
@@ -211,7 +214,7 @@ def inspect(root, store, inputs, meta, profile, threads, active):
     vectors = Projection(store, SimpleNamespace(identity=fit.host.identity()), None, pin, options, threads)
     observed = vectors.shape is not None
     dev = vectors.count(r["input"] for t in tasks.values() for split in ("train", "calibration") for r in t[split])
-    result = {"spaceBase": vectors.base, "changes": changes, "developmentVectors": dev,
+    result = {"spaceBase": vectors.base, "changes": changes, "developmentVectors": dev, "requiredVectors": dev,
               "target": "python" if options["prefix"] else "godot", "checkRan": False,
               "validation": {"decision": "after_seal"}}
     if not observed:
@@ -222,6 +225,10 @@ def inspect(root, store, inputs, meta, profile, threads, active):
         vectors._bind({k: options[k] for k in ("dimension", "pooling")})
     result["shape"] = "observed" if observed else "declared"
     result["featureSpace"] = vectors.space
+    if observed:
+        # Compare actual producer dependencies, not the presence of incidental training rows.
+        method = fit.host.digest(fit.HERE / "encoder_head.py")
+        result["requiredVectors"] = vectors.count(fit.required_texts(store, vectors, tasks, method))
     details = {name: task_plan(vectors, name, task, old, changes) for name, task in tasks.items()}
     train = [name for name, info in details.items() if not info["head"]["reuse"]]
     calibrate = {name: [lang for lang, p in info["policies"].items() if not p["reuse"]]
@@ -229,6 +236,8 @@ def inspect(root, store, inputs, meta, profile, threads, active):
     calibrate = {k: v for k, v in calibrate.items() if v}
     result.update(tasks=details, wouldTrain=train, wouldCalibrate=calibrate, trainingRequired=bool(train),
                   calibrationRequired=bool(calibrate), decision="fit" if train else "calibrate" if calibrate else "reuse")
+    if not observed and not train and not calibrate:
+        result.update(decision="probe_shape", reason="missing_shape")
     if not train and not calibrate and observed:
         result.update(seal_plan(root, vectors, tasks, environment, meta["bytes"], old))
         if not result["artifactHit"] or not result["exportHit"]:
