@@ -28,11 +28,16 @@ The [144 prior-only probes](previous_cases.py) separate a withdrawal from a nega
 | [check_resumption.py](check_resumption.py) | 144 | 版画工坊里先换动作、再换物体。删去上文或调换量词，检查能否拒绝不完整指代 · A print studio with missing or mismatched antecedents, counters, verb changes and object substitutions |
 | [check_afterthought.py](check_afterthought.py) | 144 | 去标点的撤销、引语和旧动作延期 · Punctuation, delayed work and final vetoes |
 | [check_mode.py](check_mode.py) | 144 | 情态否定与量词插入 · Prohibited modes and interrupted Chinese verbs |
+| [check_outcome.py](check_outcome.py) | 224 | 顺序、循环、声音和独听。交换动作编号，拆分别名，移除权限 · Direction, cycles, audibility and isolation with permuted IDs, split aliases and missing capabilities |
 | [check_voices.py](check_voices.py) | 192 | 拟音棚、陶艺工作台的中英文口语，各 96 条。含 88 条连续对话 · English and Chinese studio requests and asides, 88 with a lead |
 
 灯具和版画的四组各 144 条用例包含重复句型和成对交换的世界，统一按用例计数。拟音棚与陶艺台词已公开用于开发。[初次记录](voices/before.json)保留了错误。开发诊断遇到任何差异会退出 1 并保留跟踪数据。全量批准与回执丢失这两种情形各自最多允许一次模拟写入，不接真实游戏存档。
 
 The four groups of 144 contain systematic variations, including counterbalanced verb IDs. Treat these as cases, not independent utterances. [The first open dialogue run](voices/before.json) retains the failures. A diagnostic exits with status 1 on any mismatch and saves the trace. Approval and acknowledgement loss each allow at most one simulated write per run. No real saves are touched.
+
+[运行记录](diagnostics/README.md)单列了一次 Mono 超时、同包重放和两组最新开发对照。使用过的句子会加入下次验收的排重表。
+
+[Run records](diagnostics/README.md) retain a Mono timeout, the replay on the same build and the two development comparisons. The next assessment excludes previously used lines.
 
 ## 运行 · Run
 
@@ -48,6 +53,7 @@ python -ISB -X utf8 v1/development/relay/check_predicates.py --developer DEVELOP
 python -ISB -X utf8 v1/development/relay/check_resumption.py --developer DEVELOPER --record replay-resumption
 python -ISB -X utf8 v1/development/relay/check_afterthought.py --developer DEVELOPER --record replay-afterthought
 python -ISB -X utf8 v1/development/relay/check_mode.py --developer DEVELOPER --record replay-mode
+python -ISB -X utf8 v1/development/relay/check_outcome.py --developer DEVELOPER --record replay-outcome
 python -ISB -X utf8 v1/development/relay/check_voices.py --developer DEVELOPER --record replay-voices
 python -ISB -X utf8 v1/development/relay/relay_cases.py
 python -ISB -X utf8 v1/development/relay/check_relay.py --developer DEVELOPER --host dotnet --record relay-01

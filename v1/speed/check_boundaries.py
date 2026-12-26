@@ -58,7 +58,7 @@ func _init() -> void:
 
 def hints():
     grammar = reader.component("intent/grammar")
-    for module in ("roles", "stance", "grammar"):
+    for module in ("roles", "stance", "grammar", "outcomes"):
         for key, pattern in reader.component("pragmatics/" + module).patterns(grammar).items():
             if isinstance(pattern, grammar.Presence):
                 yield key, pattern

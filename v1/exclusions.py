@@ -79,7 +79,7 @@ def collect():
     for name in ("relay/relay_cases", "relay/replacement_cases", "relay/scope_cases",
                  "relay/previous_cases", "relay/voice_cases", "relay/predicate_cases",
                  "relay/resumption_cases", "relay/afterthought_cases", "relay/mode_cases",
-                 "assignments/assignment_cases"):
+                 "relay/outcome_cases", "assignments/assignment_cases"):
         fixture, _ = source("development/" + name).freeze()
         feed(fixture["worlds"], (row["inputs"] for row in fixture["rows"]))
 

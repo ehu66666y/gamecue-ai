@@ -86,6 +86,14 @@ namespace LSM.GameAI.Cooperation
                         return Current = BindEditPair(offeredVerb,corrected.Targets.First(),"clarified_subject",text,context,tick);
                 }
                 if (SealedTurn(boundary) && boundary != "resolved") return Current = FinishBoundary(boundary);
+                if ((boundary == "" || boundary == "await_signal") && glossary != null &&
+                    string.IsNullOrEmpty(subject) && string.IsNullOrEmpty(offeredVerb) &&
+                    text.Length <= 192 && Clause.OutcomeHint.IsMatch(text))
+                {
+                    if (parsed == null) parsed = Mark(text,context);
+                    var effect = OutcomeRequest(parsed,text,context,tick,reply,boundary == "await_signal");
+                    if (effect != null) return Current = effect;
+                }
                 if (boundary == "await_signal")
                 {
                     // Defer only the old operation when the player explicitly

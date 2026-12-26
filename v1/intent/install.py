@@ -27,6 +27,9 @@ def install(files, cs, gd, replace, component):
     rules.update(component("pragmatics/allocation").patterns(grammar))
     rules.update(component("pragmatics/transitions").patterns(grammar))
     rules.update(component("pragmatics/resumption").patterns(grammar))
+    effects = component("pragmatics/outcomes")
+    rules.update(effects.patterns(grammar))
+    outcome_cs, outcome_gd = effects.sources()
     rules.update(component("pragmatics/restart").patterns(grammar))
     rules.update(component("pragmatics/background").patterns(grammar))
     rules.update(component("pragmatics/withdrawal").patterns(grammar))
@@ -50,7 +53,7 @@ def install(files, cs, gd, replace, component):
         godot.append(f"static var _cl_{name} := RegEx.create_from_string({literal})")
     source = (HERE / "Discourse.cs").read_text("utf8")
     revision = HERE.parent / "pragmatics"
-    source = source.replace("// REPAIRS", (revision / "Repair.cs.inc").read_text("utf8") + "\n" + slot_cs + "\n" +
+    source = source.replace("// REPAIRS", (revision / "Repair.cs.inc").read_text("utf8") + "\n" + slot_cs + "\n" + outcome_cs + "\n" +
                             (revision / "Exchange.cs.inc").read_text("utf8") + "\n" +
                             (revision / "Roles.cs.inc").read_text("utf8") + "\n" +
                             (revision / "Resumption.cs.inc").read_text("utf8") + "\n" +
@@ -67,7 +70,7 @@ def install(files, cs, gd, replace, component):
                 "\t\ttick: int, scene: Dictionary) -> Dictionary:\n\tif _missing_scene(text,frame,scene):")
     replace(files, name, gd_guard, gd_guard.replace("if _missing_scene", "if _glossary != null and _missing_scene"))
     files[name] += ("\n\n" + "\n".join(godot) + "\n\n" + (HERE / "discourse.gd.inc").read_text("utf8")).encode()
-    files[name] += ("\n\n" + (revision / "repair.gd.inc").read_text("utf8") + "\n\n" + slot_gd + "\n\n" +
+    files[name] += ("\n\n" + (revision / "repair.gd.inc").read_text("utf8") + "\n\n" + slot_gd + "\n\n" + outcome_gd + "\n\n" +
                     (revision / "exchange.gd.inc").read_text("utf8") + "\n\n" +
                     (revision / "roles.gd.inc").read_text("utf8") + "\n\n" +
                     (revision / "resumption.gd.inc").read_text("utf8") + "\n\n" +

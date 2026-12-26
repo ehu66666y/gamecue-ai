@@ -81,6 +81,15 @@ func _answer(text: String, frame: Dictionary, tick: int, offered_verb: String, s
 			return current()
 	if _v1_sealed(boundary) and boundary != "resolved":
 		return _v1_finish(boundary)
+	if (boundary in ["","await_signal"] and _glossary != null and subject == "" and offered_verb == ""
+			and folded.length() <= 192 and (folded.length() <= 96 or folded.to_utf16_buffer().size() <= 384)
+			and _cl_outcome_hint.search(folded) != null):
+		if not scan.has("turn"):
+			scan.turn = _mark(folded,frame.items)
+		var effect := _outcome_request(scan.turn,folded,frame,tick,reply,scan.get("scene",{}),boundary == "await_signal")
+		if not effect.is_empty():
+			_current = effect
+			return current()
 	if boundary == "await_signal":
 		# Postpone only an explicitly identified prior operation.
 		if (_glossary != null and subject != "" and offered_verb != "" and folded.contains("再")

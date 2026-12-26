@@ -20,6 +20,12 @@ Start by turning an input into a preview the player can retract. Then decide whe
 4. Try “get the red cup… never mind” and “get the red cup, make that the blue one”. Remove the blue cup and repeat the second request. Only ever accept a target that is still available and still requested. Ask again if context is missing. Measure wrong targets, misses, cancellations and time separately in your own levels.
 5. Pass a background reviewer only a short list of possible choices and events the character knows about. If it replies too late, skip the optional gesture. Isolate memory by world, save and actor. Record a gesture only after the host verifies visibility. The sample provides replaceable pose weights. The engine owns bones, collision and inverse kinematics.
 
+### When the player describes an effect
+
+Give one operation the public names “reverse” and “run backwards”, and a different operation “loop” and “repeat”. On a named route, “run the cliff path from the end back to the start” can then preview the former. “Make the cliff path start over each time it finishes” can preview the latter. A single restart gives no evidence of an indefinite cycle.
+
+The other supported effects concern listening. For example, pair “mute” with “cut the audio”, or “solo” with “let me hear only”. A lone alias, a pair split across operations or one operation covering conflicting effects blocks this inference. It applies only to a standalone turn with no active offer. Register truthful public names and recheck generation and permissions on confirmation. The reader cannot start a repeating animation or change the mix by itself.
+
 ## What a model change touches
 
 The full Windows x64 developer kit includes offline tools. Place trusted weights in `Models`. Double-click `swap.cmd` to inspect the plan, or use these commands from the same folder.
