@@ -78,9 +78,10 @@ def closure(files, cs, gd, replace):
     # as the existing heads. Do not run queries or touch a scene to warm them.
     base = cs+"SpeechReader.cs"
     replace(files, base, "typeof(CommitmentHead),\n                };",
-            "typeof(CommitmentHead), typeof(Latest),\n                };")
+            "typeof(CommitmentHead), typeof(Latest), typeof(Clause),\n                };")
     mark = "System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(CommitmentHead).TypeHandle);"
-    replace(files, base, mark, mark + "\n                " + mark.replace("CommitmentHead","Latest"))
+    replace(files, base, mark, mark + "\n                " + mark.replace("CommitmentHead","Latest") +
+            "\n                " + mark.replace("CommitmentHead","Clause"))
     replace(files, base, "typeof(SpeechActHead),\n                })",
             "typeof(SpeechActHead), typeof(DialoguePort), typeof(CommandPort),\n                })")
     key = cs+"Decision.cs"
@@ -185,3 +186,9 @@ def install(files, cs, gd, replace):
     shortcuts(files, cs, gd, replace)
     screen_boundaries(files, gd, replace)
     preflight(files, cs, gd, replace)
+    component("throughput/install").install(files, cs, gd, replace)
+    component("managed_speed/install").install(files, cs, gd, replace)
+    component("intent/install").install(files, cs, gd, replace, component)
+    component("intent/single_pass").install(files, cs, gd, replace)
+    component("gd_lexical/install").install(files, cs, gd, replace)
+    component("sessions/epoch/install").install(files, cs, gd, replace)

@@ -22,7 +22,7 @@ EN_STOP = (
     r"|(?:never ?mind|forget (?:it|that|everything|what i (?:said|asked))|scratch (?:that|it|everything)|"
     r"leave (?:it|this|that)(?: alone| be| as (?:is|it is))?|call (?:it|that) off|drop it|disregard (?:that|it)|"
     r"cancel (?:that|it|the order|everything|both|all)|take (?:that|it) back|abort (?:it|that)|"
-    r"no need(?: (?:to|for that))?|let'?s (?:not|leave (?:it|this|that))|"
+    r"no,? (?:thanks|thank you)|no need(?: (?:to|for that))?|let'?s (?:not|leave (?:it|this|that))|"
     r"(?:do not|don'?t)(?: (?:do|touch|move|change|start|try|begin|execute|run|proceed|continue|go ahead)"
     r"(?: it| that| anything| a thing| this| any of (?:it|that))?)?"
     r"|i(?:'ll| will) (?:take over|handle (?:it|this|that)|do (?:it|this|that))(?: myself)?)"
@@ -34,7 +34,7 @@ ZH_STOP = (
     r"(?:不{2,5}(?:先)?(?:别|不要)(?:再)?(?:动|做|干|弄|管|搞|执行)|(?:停|停下|打住|取消|撤销|撤回|别了|等等)(?:[ ,!…—]*(?:停|停下|打住|取消|撤销|撤回|别了|等等)){1,3}"
     r"|(?:停一下|停一停|停下来|先停|快停|暂停一下|慢着|住手|别了|算了算了|先算了|先放着|先别|先不做了|"
     r"当我没说(?:过)?|当我没提过|等通知|(?:不用(?:管)?了|算了|放着|交给我|先别动)我(?:自己)?来(?:吧|做|弄|处理|解决|搞定)?|我反悔了|别听我的|"
-    r"不必了|不要了|不用了|撤回|撤销|作废|全部取消|先取消|赶快取消|先搁着|暂时搁置|"
+    r"不必了|不要了|不用了|还是不要|这次不要|算了不要|不行|才怪|撤回|撤销|作废|全部取消|先取消|赶快取消|先搁着|暂时搁置|"
     r"(?:这事|那事|这件事|先|暂时|还是|帮我|咱们)(?:先)?(?:放一放|搁一搁|放着|放下|缓一缓|搁着|缓缓|停下|暂停|到这))"
     r"|(?:(?:什么都|啥都|都|先|千万|还是|不不|等等|慢着|快)(?:别|不要|不用|不必|不)|先不|暂时不|不再|别(?=动手))(?:再|去|给我|急着)?"
     r"(?:动手|动|做|干|操作|管|碰|继续|弄|搞|执行|理|麻烦|折腾|忙活|往下|改|开始|处理|做下去)"
@@ -89,6 +89,11 @@ DEFERRED = (
     r"(?: first| before(?:hand)?| before you (?:do|act|start|try|go|proceed)(?: it| that)?| for permission)"
     r"|(?:queue|save|schedule|keep|leave|hold|record|note|write down|put aside) (?:it|that|this|the request)"
     r"(?: down| for (?:later|tomorrow|the morning|next time)| until later| to do later)"
+    r"|(?:wait(?:ing)?|hold(?: off)?|stand by|ask|check) for (?:(?:the|my|our|their|a|your) )?"
+    r"(?:approval|permission|confirmation|consent|authorization|authorisation|clearance|a? ?go[- ]ahead|orders?|a? ?signal)"
+    r"(?: first| before [^,;.!?]{1,80}|[, ]{1,2}(?:before|then|and only then) [^,;.!?]{1,80})?"
+    r"|(?:(?:once|when|if|only if|until|unless|after) (?:approved|authorized|authorised|confirmed|permitted|cleared)"
+    r"|(?:approval|permission|confirmation|authorization|consent|clearance) (?:is )?(?:required|needed|pending|first))"
     r"|(?:wait|hold|look|listen|stand by|don't start|do not start) (?:for|until|till) "
     r"(?:i|we|he|she|they|my|our|the|your)\b[^,;.!?]{1,48})"
     r"|(?:等(?:到)?|除非|得等|需要等|先等|得|只有|必须|要等|要等到|等着)"
@@ -96,15 +101,36 @@ DEFERRED = (
     r"(?:再|才|之后|以后|同意|允许|许可|点头|确认|批准|答应|命令|通知|口令|信号)[^,;.!?]{0,10}"
     r"|(?:先|得|必须|记得|要|请)(?:先)?(?:征求|问过?|请示|取得|得到|跟|向)"
     r"(?:我|他|她|我们|他们)(?:的)?(?:同意|允许|意见|许可|确认|批准|商量|一下)?(?:了)?(?:再[^,;.!?]{1,7})?"
-    r"|(?:回头|待会儿?|稍后|晚点|明天|以后|过一会儿?|等会儿?)(?:再|才)(?:做|动|弄|搞|执行|处理|开始)"
-    r"|等(?:口令|指令|信号|命令|通知|批准|确认)"
+    r"|(?:回头|待会儿?|稍后|晚点|明天|以后|过一会儿?|等会儿?|等等|等一下|等一等|先等等)(?:再|才)(?:做|动|动手|弄|搞|执行|处理|开始|行动)(?:吧|啊|哈)?"
+    r"|等(?:口令|指令|信号|命令|通知|批准|确认|许可)"
+    r"|(?:需要|必须|要先|还得|得先|要)(?:得到|经过|有|获得|拿到)?(?:同意|许可|允许|授权|批准|确认)(?:才行|才可以)?"
+    r"|(?:\A|[,.;!…— ])(?:先)?(?:明天|后天|下周|晚上|明早|以后|回头|等[^,.;!?]{1,16}|待会儿?|稍后|过会儿?|稍晚|晚点)(?:再说|再看|再议|再决定)"
+    r"|(?:先|只要|只是|只|就|暂时)(?:帮我|给我)?(?:记下|记住|记上|记一下|写下|记下来|记着|记录下来|做个记录)"
+    r"|仅限[㐀-鿿]{1,9}"
+    r"|[,.;!—][ ]{0,2}(?:tomorrow|next (?:week|month|year|time|monday|tuesday|wednesday|thursday|friday|saturday|sunday)|"
+    r"later|tonight|in (?:a|an|one|two|three|four|five|six|seven|eight|nine|ten|a few|a couple of|[0-9]{1,5}) "
+    r"(?:seconds?|minutes?|mins?|hours?|days?|weeks?|months?|years?))"
+    r"(?: morning| afternoon| evening| night| at [0-9:]{1,5}(?: ?[ap]m)?)?"
+    r"|(?:\A|[ ,;])(?:only (?:with|after)|subject to|pending|requires?|needs?) "
+    r"(?:(?:my|the|your|their|our|prior|explicit|final) ){0,2}(?:consent|approval|authorization|permission|confirmation)"
+    r"|(?:\A|[ ,;])(?:except|only) (?:on|at|during) [a-z0-9 -]{1,32}"
+)
+
+
+# These postposed clauses describe content, not an instruction to act.
+ATTRIBUTION = (
+    r"(?:[,.;!:…—][ ]{0,2}(?:is |was |that's |that was |it's |it was )?"
+    r"(?:(?:only |just )?(?:an? )(?:example|test|rehearsal|drill|quote|quotation|practice run|joke)"
+    r"|what (?:i|he|she|they|you|we) (?:said|asked|typed|wrote|read|heard))"
+    r"|[,.;!:…— ]+(?:(?:这|那|上面|这个|刚才|前面|以上|我){0,2}(?:只|就|不过|仅仅|只是|仅)?(?:是|在|算)?"
+    r"(?:一|个|一次|一个|一句|场|一场)?(?:演习|排练|例子|示范|举例|玩笑|测试|模拟|练习|演示|台词)))"
 )
 
 
 def rules():
     return {
         "interrupt": "(?:" + EN_STOP + "|" + ZH_STOP + ")" + END,
-        "detached": DETACHED,
+        "detached": "(?:" + DETACHED + "|" + ATTRIBUTION + END + ")",
         "partial": UNFINISHED + END,
         "deferred": "(?:" + DEFERRED + ")" + END,
     }

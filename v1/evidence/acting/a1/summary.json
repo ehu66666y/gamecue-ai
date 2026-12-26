@@ -1,0 +1,110 @@
+{
+  "agreement": 64,
+  "cases": 64,
+  "compact": {
+    "author": {
+      "bothCorrect": 4,
+      "correct": 35,
+      "extraLift": 1,
+      "missedLift": 28,
+      "otherPose": 2,
+      "requestedLift": 32
+    },
+    "beginUs": {
+      "maximum": 518,
+      "median": 328.5,
+      "n": 64,
+      "p95": 446
+    },
+    "offered": 34,
+    "outcomes": {
+      "no_candidate": 30,
+      "playing": 7,
+      "still": 27
+    },
+    "reader": {
+      "bothCorrect": 4,
+      "correct": 35,
+      "extraLift": 1,
+      "missedLift": 28,
+      "otherPose": 2,
+      "requestedLift": 32
+    },
+    "replyMs": {
+      "maximum": 119,
+      "median": 96.0,
+      "n": 34,
+      "p95": 109
+    },
+    "withoutReply": 0
+  },
+  "local": {
+    "author": {
+      "bothCorrect": 5,
+      "correct": 29,
+      "extraLift": 6,
+      "missedLift": 21,
+      "otherPose": 17,
+      "requestedLift": 32
+    },
+    "beginUs": {
+      "maximum": 126,
+      "median": 73.0,
+      "n": 64,
+      "p95": 109
+    },
+    "offered": 34,
+    "outcomes": {
+      "no_candidate": 30,
+      "playing": 34
+    },
+    "reader": {
+      "bothCorrect": 5,
+      "correct": 29,
+      "extraLift": 6,
+      "missedLift": 21,
+      "otherPose": 17,
+      "requestedLift": 32
+    },
+    "replyMs": null,
+    "withoutReply": 0
+  },
+  "original": {
+    "author": {
+      "bothCorrect": 0,
+      "correct": 31,
+      "extraLift": 0,
+      "missedLift": 32,
+      "otherPose": 1,
+      "requestedLift": 32
+    },
+    "beginUs": {
+      "maximum": 519,
+      "median": 339.0,
+      "n": 64,
+      "p95": 474
+    },
+    "offered": 34,
+    "outcomes": {
+      "no_candidate": 30,
+      "playing": 1,
+      "still": 33
+    },
+    "reader": {
+      "bothCorrect": 0,
+      "correct": 31,
+      "extraLift": 0,
+      "missedLift": 32,
+      "otherPose": 1,
+      "requestedLift": 32
+    },
+    "replyMs": {
+      "maximum": 250,
+      "median": 235.5,
+      "n": 34,
+      "p95": 249
+    },
+    "withoutReply": 0
+  },
+  "pairs": 32
+}

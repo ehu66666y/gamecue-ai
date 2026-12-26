@@ -17,7 +17,8 @@ namespace LSM.GameAI.Cooperation
         // an effect need not pass through every ranking and repair head.
         static string CheckBoundary(string text)
         {
-            if (Latest.Detached.IsMatch(text)) return "reported_turn";
+            if (Latest.Detached.IsMatch(text))
+                return Clause.Disown.IsMatch(text) ? "closing_withdrawal" : "reported_turn";
             var revoke = Latest.Veto.Match(text);
             if (!revoke.Success) revoke = Latest.Interrupt.Match(text);
             if (revoke.Success && (revoke.Index == 0 || !Latest.Reported.IsMatch(text.Substring(0,revoke.Index))))
@@ -33,7 +34,7 @@ namespace LSM.GameAI.Cooperation
         internal Result Answer(string input, TurnContext context, long tick, string offeredVerb, string subject)
         {
             var reply = ReadCandidate(input, context, tick, offeredVerb, subject, out var parsed, out var normalized, out var boundary);
-            if (SealedTurn(boundary)) return reply;
+            if (SealedTurn(boundary) && boundary != "resolved") return reply;
             if (input == null || context == null || input.Length > 256 || input.Length == 0 ||
                 reply.Reason == "invalid" || reply.Reason == "timeout" || reply.Reason == "stale" ||
                 (reply.Route != "preview" && reply.Route != "none" && reply.Route != "clarify" && reply.Route != "cancel"))
@@ -42,10 +43,15 @@ namespace LSM.GameAI.Cooperation
             {
                 var text = normalized ?? Normalize(input);
                 if (boundary == null) boundary = CheckBoundary(text);
-                if (SealedTurn(boundary)) return Current = FinishBoundary(boundary);
+                if (SealedTurn(boundary) && boundary != "resolved") return Current = FinishBoundary(boundary);
                 if (boundary == "await_signal")
                     return reply.Route == "preview" ? Current = Hold(boundary) : reply;
-                if (glossary == null || text.Length > 192) return reply;
+                if (Clause.RejectCue.IsMatch(text))
+                {
+                    var guarded = OperandGuard(text, context, tick, offeredVerb ?? "", reply, ref parsed);
+                    if (guarded != null) return Current = guarded;
+                }
+                if (boundary == "resolved" || glossary == null || text.Length > 192) return reply;
                 if (Latest.Pivot.IsMatch(text) && !Latest.Indirect.IsMatch(text))
                 {
                     var part = text;

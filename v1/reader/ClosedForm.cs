@@ -12,7 +12,7 @@ namespace LSM.GameAI.Cooperation
             if (a > 2 || n > 2 || (a == 0 && n == 0) ||
                 (a == 0 ? offered != shown.Verb : !u.Actions[a-1].Ids.Contains(shown.Verb)) ||
                 (n == 0 ? subject != shown.TargetId : !u.Names[n-1].Ids.Contains(shown.TargetId))) return false;
-            if (a > 1 || n > 1) return Latest.Correction.IsMatch(u.Line);
+            if (a > 1 || n > 1) return Latest.Correction.IsMatch(u.Line) || Clause.CorrectionEnd.IsMatch(u.Line);
             if (a == 0) return Latest.Choice.IsMatch(u.Line);
             if (n == 0) return Latest.Pronoun.IsMatch(u.Line);
             return Latest.Simple.IsMatch(u.Line);

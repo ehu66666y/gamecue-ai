@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md) · [Developer guide](../GUIDE.md) · [Scenarios](streams.json) · [Godot driver](stream.gd.inc) · [C# driver](stream.cs.inc)
 
-Preview “play rain”, then “loop the wind clip”, then “mute the rain clip”. Press **Previous** to see “loop wind” again. Press **First** to see “play rain”. Say “undo” to dismiss the whole request. The game should have applied zero changes.
+Before you start, call `port.configure_edits(6)` in Godot or `port.ConfigureEdits(6)` in C#. The default two follow-ups are too short for this example. Preview “play rain”, then “loop the wind clip”, then “mute the rain clip”. Press **Previous** to see “loop wind” again. Press **First** to see “play rain”. Say “undo” to dismiss the whole request. The game should have applied zero changes.
 
 `DialoguePort` remembers successive distinct previews for this actor, scene and time window. A choice holds an action ID and an object ID. Returning to one drops its later branch and requests a new preview from the live world. The edit trail cannot authorize a write. Undo after an actual effect belongs to the game's transaction or save system.
 

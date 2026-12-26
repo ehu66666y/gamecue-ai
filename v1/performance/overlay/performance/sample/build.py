@@ -1,7 +1,11 @@
 """Adapt the shipped Third Chime or Ferry into a fresh, self-contained sample."""
 import argparse
+import base64
+from hashlib import sha256
+import json
 from pathlib import Path
 import re
+import runpy
 import secrets
 
 HERE = Path(__file__).resolve().parent
@@ -113,6 +117,24 @@ def ferry(files, dev):
         public bool PoseAllowed => !HandBusy || _actor.Candidate != Finger;
         public string Gesture =>""")
     motion = once(motion, "Frame frame, FerryDelivery delivery)", "Frame frame, FerryDelivery delivery, int remainingMs)")
+    # Classify a repeat before releasing the current rotation or claiming a
+    # worker. Let the runtime handle revocations on a same-revision replay.
+    motion = once(motion, "        public Ticket Begin(", """        internal bool HandleRepeat(Frame frame, int remainingMs)
+        {
+            if (Line == null) return false;
+            if (_frame.Speaker != frame.Speaker || frame.Revision < _frame.Revision) return true;
+            if (frame.Revision > _frame.Revision) return false;
+            var priority = new Dictionary<string, int> { { Finger, HandBusy ? 0 : 900 }, { Nod, 700 } };
+            _actor.Begin(null, _sampleMs, frame, priority, remainingMs);
+            RetireIfDone();
+            return true;
+        }
+
+        public Ticket Begin(""")
+    motion = once(motion, "            Interrupt();\n            if (!delivery.Valid) return null;",
+                  """            if (HandleRepeat(frame, remainingMs)) return null;
+            Interrupt();
+            if (!delivery.Valid) return null;""")
     motion = once(motion, "return Line = _actor.Begin(worker, nowMs, frame);",
                   """var priority = new Dictionary<string, int> { { Finger, HandBusy ? 0 : 900 }, { Nod, 700 } };
             return Line = _actor.Begin(worker, nowMs, frame, priority, remainingMs);""")
@@ -142,13 +164,191 @@ def ferry(files, dev):
     skin = once(skin, "profile.text, allowRepeat);",
                 "profile.text, allowRepeat, localOnly) { HandBusy = _handBusy };")
     skin = once(skin, "Frame frame, FerryDelivery delivery)", "Frame frame, FerryDelivery delivery, int remainingMs)")
+    skin = once(skin, "            Interrupt();\n            StartError = !Ready",
+                """            if (Ready && _motion.HandleRepeat(frame, remainingMs))
+            {
+                if (Line == null || !CanAct()) Interrupt();
+                return null;
+            }
+            Interrupt();
+            StartError = !Ready""")
+    skin = once(skin, "A new line always replaces the old one, even on a skip.",
+                "A newer line for this speaker replaces the old one, even on a skip.")
     skin = once(skin, "_motion.Begin(worker, Now, frame, delivery);",
                 "_motion.Begin(worker, Now, frame, delivery, remainingMs);")
     files["GameCueFerry.cs"] = skin.encode("utf-8")
     files["studio.txt"] = (dev / "habits/studio/studio.gch").read_bytes()
 
 
-def build(dev, out, engine):
+def kit_module(dev, name):
+    # Load code only from the trusted assembled developer kit. The input folder
+    # and generated overlay are always data, never import paths.
+    path = dev / name
+    if path.resolve(strict=True) != path.absolute() or not path.is_file():
+        raise ValueError("Expected a regular Developer module")
+    ledger = (dev / "SHA256SUMS.txt").read_text("utf-8").splitlines()
+    if sha256(path.read_bytes()).hexdigest() + "  " + name not in ledger:
+        raise ValueError("Changed Developer module " + name)
+    return runpy.run_path(str(path))
+
+
+def checked_pin(model, pin, purpose):
+    if model is None and pin is None:
+        return None
+    if model is None or not isinstance(pin, str) or not re.fullmatch("[0-9A-Fa-f]{64}", pin):
+        raise ValueError("Supply " + purpose + " and its trusted SHA-256 together")
+    return pin.lower()
+
+
+def bind_motion(files, dev, api, gd, source, pin):
+    """Extract only GCG1 data. Do not copy or evaluate text from an overlay."""
+    raw = api["_read"](source, 512)
+    if raw.startswith(b"extends "):
+        match = re.fullmatch(rb'extends RefCounted\n## Local GCG1 ([0-9a-f]{64})\n'
+                             rb'const DATA := "([A-Za-z0-9+/]{188})"\n', raw)
+        if not match or match[1].decode("ascii") != pin:
+            raise ValueError("Expected swap's unmodified gesture_weights.gd")
+        raw = base64.b64decode(match[2], validate=True)
+    if len(raw) != 141 or sha256(raw).hexdigest() != pin:
+        raise ValueError("GCG1 digest or size mismatch")
+    if kit_module(dev, "adaptation/catalog.py")["small"](raw)["role"] != "motion":
+        raise ValueError("Expected a GCG1 motion model")
+    encoded = base64.b64encode(raw).decode("ascii")
+    if gd:
+        files["addons/gamecue_reader/gesture_weights.gd"] = (
+            f'extends RefCounted\n## Local GCG1 {pin}\nconst DATA := "{encoded}"\n').encode("ascii")
+    else:
+        files["Runtime/GestureWeights.cs"] = (
+            f"// Local GCG1 {pin}\nnamespace LSM.GameAI\n{{\n"
+            "    internal static class GestureWeights\n    {\n"
+            f'        internal const string Data = "{encoded}";\n    }}\n}}\n').encode("ascii")
+
+
+# A replacement can share an executable with many other models. Pin the small
+# manifest and GCS1 record too. The worker checks the large model off-thread.
+GD_BINDING = r'''extends RefCounted
+
+const MANIFEST := "@manifest@"
+const MODEL_SEAL := "@model_seal@"
+
+
+static func _matches(path: String, limit: int, digest: String) -> bool:
+    var file := FileAccess.open(path, FileAccess.READ)
+    if file == null or file.get_length() == 0 or file.get_length() > limit:
+        return false
+    var hasher := HashingContext.new()
+    return (hasher.start(HashingContext.HASH_SHA256) == OK
+        and hasher.update(file.get_buffer(file.get_length())) == OK and hasher.finish().hex_encode() == digest)
+
+
+static func matches(directory: String) -> bool:
+    if directory.is_empty():
+        var base := OS.get_executable_path().get_base_dir()
+        if OS.has_feature("editor"):
+            base = ProjectSettings.globalize_path("res://")
+        directory = base.path_join("GameCueStory")
+    var path := directory.replace("\\", "/")
+    if OS.get_name() != "Windows" or path.length() < 3 or path.substr(1, 2) != ":/":
+        return false
+    return (_matches(path.path_join("manifest.json"), 8192, MANIFEST)
+        and (MODEL_SEAL.is_empty() or _matches(path.path_join("StoryModel.sha256"), 81, MODEL_SEAL)))
+'''
+
+
+CS_BINDING = r'''using System;
+using System.IO;
+using System.Runtime.InteropServices;
+using System.Security.Cryptography;
+using LSM.GameAI;
+
+namespace GameCueSamples
+{
+    // Host-owned worker. Call Start once and wait for Ready before offering a line.
+    public static class GameCueStoryBinding
+    {
+        public const string WorkerSha256 = "@worker@";
+        public const string ManifestSha256 = "@manifest@";
+        public const string ModelSealSha256 = "@model_seal@";
+
+        static bool Matches(string path, int limit, string pin)
+        {
+            using (var file = File.OpenRead(path))
+            using (var sha = SHA256.Create())
+            {
+                if (file.Length < 1 || file.Length > limit) return false;
+                return string.Equals(BitConverter.ToString(sha.ComputeHash(file)).Replace("-", ""),
+                    pin, StringComparison.OrdinalIgnoreCase);
+            }
+        }
+
+        public static bool Start(StoryWorker worker, string directory)
+        {
+            if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ||
+                worker == null || string.IsNullOrEmpty(directory) || directory.Length < 3 ||
+                directory[1] != ':' || (directory[2] != '\\' && directory[2] != '/')) return false;
+            try
+            {
+                return Matches(Path.Combine(directory, "manifest.json"), 8192, ManifestSha256) &&
+                    (string.IsNullOrEmpty(ModelSealSha256) ||
+                        Matches(Path.Combine(directory, "StoryModel.sha256"), 81, ModelSealSha256)) &&
+                    worker.Start(directory, WorkerSha256);
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException ||
+                e is ArgumentException || e is NotSupportedException || e is System.Security.SecurityException)
+            {
+                return false;
+            }
+        }
+    }
+}
+'''
+
+
+def bind_story(files, gd, api, story, pin, out):
+    folder = api["_local"](story)
+    if out.resolve().is_relative_to(folder):
+        raise ValueError("Keep the sample outside the verified story folder")
+    result = api["verify_story"](folder, expected_manifest_sha256=pin)
+    worker = result["workerSha256"]
+    seal = result.get("modelSealSha256", "")
+    if (not result["verified"] or result["manifestSha256"] != pin or
+            (pin == api["MANIFEST_SHA"] and (worker != api["WORKER_SHA"] or seal)) or
+            (pin != api["MANIFEST_SHA"] and (worker != api["ADAPTER_SHA"] or not seal)) or
+            not all(re.fullmatch("[0-9a-f]{64}", item)
+                    for item in [worker, result["modelSha256"], *([seal] if seal else [])])):
+        raise ValueError("Unexpected story binding")
+    if gd:
+        scene = files["samples/chime.gd"].decode("utf-8")
+        scene = once(scene, 'const SEAL := "' + api["WORKER_SHA"] + '"',
+                     'const SEAL := "' + worker + '"\nconst StoryBinding := preload("story_binding.gd")')
+        scene = once(scene, "if not worker.start(directory, SEAL):",
+                     'if not StoryBinding.matches(directory):\n\t\t\t\tprovider_error = "checksum"\n'
+                     '\t\t\telif not worker.start(directory, SEAL):')
+        files["samples/chime.gd"] = scene.encode("utf-8")
+        target, template = "samples/story_binding.gd", GD_BINDING
+    else:
+        target, template = "GameCueStoryBinding.cs", CS_BINDING
+    files[target] = template.replace("@manifest@", pin).replace("@worker@", worker).replace(
+        "@model_seal@", seal).encode("ascii")
+    return {k: result[k] for k in ("manifestSha256", "workerSha256", "modelSha256", "modelSealSha256")
+            if k in result}
+
+
+def bind(files, dev, out, engine, story, manifest_sha256, motion, motion_sha256):
+    manifest = checked_pin(story, manifest_sha256, "--story")
+    gesture = checked_pin(motion, motion_sha256, "--motion")
+    api = kit_module(dev, "autostory/autostory.py")
+    record = {"format": "gamecue.sample-binding.1", "engine": engine}
+    gd = engine == "godot"
+    if gesture:
+        bind_motion(files, dev, api, gd, motion, gesture)
+        record["motion"] = {"format": "GCG1", "sha256": gesture}
+    if manifest:
+        record["story"] = bind_story(files, gd, api, story, manifest, out)
+    files["binding.json"] = (json.dumps(record, sort_keys=True, indent=2) + "\n").encode("ascii")
+
+
+def build(dev, out, engine, *, story=None, manifest_sha256=None, motion=None, motion_sha256=None):
     gd = engine == "godot"
     if not gd and engine != "unity":
         raise ValueError("Choose godot or unity")
@@ -167,6 +367,8 @@ def build(dev, out, engine):
     for part in ("acting", "gesture"):
         files[f"NOTICE-{part}.txt"] = (kit / part / "NOTICE").read_bytes()
     (chime if gd else ferry)(files, dev)
+    if any(x is not None for x in (story, manifest_sha256, motion, motion_sha256)):
+        bind(files, dev, out, engine, story, manifest_sha256, motion, motion_sha256)
     out.mkdir(exist_ok=False, parents=True)
     for name, data in files.items():
         path = out / name
@@ -179,9 +381,15 @@ if __name__ == "__main__":
     p.add_argument("--developer", type=Path, default=HERE.parents[1])
     p.add_argument("--engine", choices=["godot", "unity"], required=True)
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--story", type=Path, help="Prepared local GameCueStory folder, never copied")
+    p.add_argument("--manifest-sha256", help="Trusted manifest digest from the story build")
+    p.add_argument("--motion", type=Path, help="GCG1 bytes or swap's generated gesture_weights.gd")
+    p.add_argument("--motion-sha256", help="Trusted digest of the 141-byte GCG1 model")
     args = p.parse_args()
     try:
-        build(args.developer.resolve(strict=True), args.out, args.engine)
+        build(args.developer.resolve(strict=True), args.out, args.engine,
+              story=args.story, manifest_sha256=args.manifest_sha256,
+              motion=args.motion, motion_sha256=args.motion_sha256)
     except (OSError, ValueError) as error:
         p.error(str(error))
     print(args.out.resolve())

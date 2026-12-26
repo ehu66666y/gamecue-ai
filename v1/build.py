@@ -10,7 +10,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 BASE = HERE.parent / "next"
-VERSION = "1.0.0-rc.1"
+VERSION = "1.0.0-rc.2"
 LEGACY = "513245aa3e025ac23bd39f17fd0f3bd2de02a0bc4d145bb20317637f045b1a75"
 SDK = "DevKit/"
 CS = SDK + "CSharp/Runtime/"
@@ -55,7 +55,7 @@ def apply_overlay(files, index):
     # Never glob an inbox, an engine import directory or an experiment.
     seen = {k.casefold() for k in files}
     for group, paths in index.items():
-        if group not in ("adaptation", "performance", "sessions", "handbook"):
+        if group not in ("adaptation", "performance", "performance/accent", "sessions", "handbook"):
             raise ValueError("Unknown source directory " + group)
         root = HERE / group / "overlay"
         for name in paths:
@@ -103,6 +103,9 @@ def assemble(binary=None, *, modules=None):
         skills(files)
     if "performance" in modules:
         module("gamecue_workers", HERE / "worker_pins.py").install(files, module, digest, unique_replace)
+        module("gamecue_worker_scope", HERE / "performance/worker_scope.py").install(files)
+        if "performance/accent" in modules:
+            module("gamecue_accent", HERE / "performance/accent/install.py").install(files, CS, GD, unique_replace)
     for lang in ("", ".zh-CN"):
         name = "README" + lang + ".md"
         unique_replace(files, SDK + name, "# GameCue AI 0.9.7", "# GameCue AI " + VERSION)

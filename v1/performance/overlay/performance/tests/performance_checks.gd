@@ -23,17 +23,17 @@ func _check(value: bool, label: String) -> void:
 	_cases += 1
 
 
-func _line(version: int, speaking := true, plot := "lost_property") -> Frame:
-	return Frame.new("ling", "shop", plot, "explain", "emphatic", version, true, speaking)
+func _line(version: int, speaking := true, plot := "lost_property", speaker := "ling", allowed := true) -> Frame:
+	return Frame.new(speaker, "shop", plot, "explain", "emphatic", version, allowed, speaking)
 
 
-func _make(local := true, gap := 0, strength := 1000, soften := 120) -> Actor:
+func _make(local := true, gap := 0, strength := 1000, soften := 120, speaker := "ling") -> Actor:
 	var s := Actor.Settings.new()
 	s.local_only = local
 	s.cooldown_ms = gap
 	s.strength = strength
 	s.soften = soften
-	return Actor.new("fen", "leaf", "ling", CATALOG, MOMENTS, _profile, true, ["expressive"], s)
+	return Actor.new("fen", "leaf", speaker, CATALOG, MOMENTS, _profile, true, ["expressive"], s)
 
 
 func _tick(a: Actor, t: Ticket, ms: int, f: Frame, allow := true, still := false) -> float:
@@ -91,6 +91,38 @@ func _local() -> String:
 	_check(not cool.restore(FileAccess.get_file_as_string("res://invalid.gchs"), 0, 7), "resealed inconsistent save")
 	_check(cool.clear(12) and cool.capture(11, 7) == "" and not cool.is_ready() and cool.clear(1), "clock reversal")
 	return snapshot
+
+
+func _reserve_and_replays() -> void:
+	var a := _make()
+	var preview := _line(2, false)
+	var speaking := _line(2)
+	var t := a.begin(null, 0, preview, HANDS, 1000)
+	_check(t != null and _tick(a, t, 340, speaking) == 0 and a.status == "playing", "on-time accent")
+	var sample := _tick(a, t, 360, speaking)
+	_check(sample > 0 and a.status == "playing", "first visible sample inside pose reserve")
+	_check(a.begin(null, 0, preview, HANDS, 1000) == null
+		and a.begin(null, 0, _line(1, true, "lost_property", "ling", false), HANDS, 1000) == null
+		and a.begin(null, 5000, _line(3, true, "lost_property", "mei"), HANDS, 1000) == null
+		and a.is_ready() and a.weight == sample and a.status == "playing", "stale onsets leave pose and clock intact")
+	_check(a.confirm_visible(t, 360, speaking, true) and a.played.size() == 1, "receipt inside reserve")
+	speaking.allowed = false
+	_check(a.begin(null, 361, speaking, HANDS, 1000) == null and a.weight == 0
+		and a.status == "interrupted" and not a.end(t), "same revision revokes a visible pose")
+	t = a.begin(null, 2400, _line(3), HANDS, 1000, "", "", [], SCORE)
+	_check(t != null and a.begin(null, 2400, _line(3), {NOD:700}, 1000) == null
+		and a.status == "interrupted" and not a.end(t), "same revision removes candidate permission")
+	t = a.begin(null, 3000, _line(4), HANDS, 1000, "", "", [], SCORE)
+	_check(t != null and a.begin(null, 3000, _line(4, true, "changed"), HANDS, 1000) == null
+		and a.status == "interrupted" and not a.end(t), "same revision changes context")
+	t = a.begin(null, 3600, _line(5), HANDS, 1000, "", "", [], SCORE)
+	_tick(a, t, 3940, _line(5))
+	_check(_tick(a, t, 4600, _line(5)) == 0 and a.status == "late" and a.played.size() == 1,
+		"pose reserve never extends the actual line")
+	t = a.begin(null, 4800, _line(6), HANDS, 4000, "", "", [], SCORE)
+	_tick(a, t, 4800, _line(6))
+	_check(_tick(a, t, 6800, _line(6)) == 0 and a.status == "late" and a.played.size() == 1,
+		"first receipt still expires after 2000 ms")
 
 
 func _gates() -> void:
@@ -177,6 +209,78 @@ func _poll(a: Actor, t: Ticket, ms: int, f: Frame, witness := false) -> void:
 	_check(a.status != "waiting", "reply timeout")
 
 
+func _shared_jobs(snapshot: String) -> void:
+	var f := _line(1, true, "next", "mei")
+	for i in 3:
+		var waiting := _line(1, true, "decline" if i == 2 else "wait")
+		var a := _make(false)
+		var b := _make(false, 0, 1000, 120, "mei")
+		_check(not b.restore(snapshot, 0, 7) and not b.is_ready() and b.clear(0), "reject another actor's save")
+		var old := a.begin(_worker, 0, waiting, HANDS, 4000, "", "", [], SCORE)
+		_check(old != null and _worker.busy, "first borrower")
+		# A host takeover can precede the old component's last callback.
+		if i == 2:
+			var until := Time.get_ticks_msec() + 2500
+			var taken := _worker.poll()
+			while taken == null and Time.get_ticks_msec() < until:
+				OS.delay_msec(1)
+				taken = _worker.poll()
+			_check(taken != null and taken.wire == Actor.ZERO, "host collected the old veto")
+		else:
+			_worker.cancel()
+		_ready_worker()
+		var current := b.begin(_worker, 0, f, HANDS, 4000, "", "", [], SCORE)
+		_check(current != null and _worker.busy, "new borrower")
+		if i == 0:
+			_check(a.restore(snapshot, 0, 7) and _worker.busy, "old restore cannot cancel new job")
+		else:
+			_check(_tick(a, old, 1, waiting) == 0 and a.status == "interrupted"
+				and a.review_choice == -1 and _worker.busy, "old poll cannot consume new reply")
+		_poll(b, current, 3340, f)
+		_check(b.status == "playing" and b.review_choice == 1 and _tick(b, current, 3360, f) > 0
+			and b.confirm_visible(current, 3360, f, true) and b.played == [LIFT] and b.end(current),
+			"new review owns the receipt inside reserve")
+
+
+func _reload_and_revoke(snapshot: String) -> void:
+	var a := _make(false)
+	var f := _line(9, true, "wait")
+	var old := a.begin(_worker, 0, f, HANDS, 4000, "", "", [], SCORE)
+	_check(old != null and a.restore(snapshot, 0, 7) and not _worker.busy, "release pending job on restore")
+	_ready_worker()
+	var next := _line(9, true, "next")
+	var current := a.begin(_worker, 2000, next, HANDS, 4000, "", "", [], SCORE)
+	_check(current != null and not a.end(old) and _tick(a, old, 0, f) == 0
+		and a.status == "waiting" and _worker.busy, "same revision after reload has a new ticket")
+	_poll(a, current, 2000, next)
+	_check(a.review_choice == 1 and _tick(a, current, 2080, next) > 0
+		and not a.confirm_visible(old, 2080, next, true) and a.confirm_visible(current, 2080, next, true)
+		and a.played.size() == 2 and a.end(current), "only the new ticket can add a receipt")
+	f = _line(10, true, "wait")
+	current = a.begin(_worker, 4000, f, HANDS, 4000, "", "", [], SCORE)
+	var blocked := {LIFT:0, NOD:700}
+	_check(current != null and a.begin(_worker, 4000, f, blocked, 4000) == null
+		and not _worker.busy and a.status == "interrupted" and not a.end(current), "zero priority cancels pending review")
+	_ready_worker()
+	_check(a.begin(_worker, 4600, f, HANDS, 4000) == null and _worker.ready,
+		"a revoked revision cannot submit again")
+
+
+func _frozen_clock() -> void:
+	# Two 120 ms start budgets. Only the background request has a wall-clock deadline.
+	var local := _make()
+	var remote := _make(false)
+	var f := _line(1, true, "wait")
+	var pose := local.begin(null, 0, f, HANDS, 770, "", "", [], SCORE)
+	var review := remote.begin(_worker, 0, f, HANDS, 770, "", "", [], SCORE)
+	_check(pose != null and review != null, "minimum start budget")
+	OS.delay_msec(170)
+	_check(_tick(remote, review, 0, f) == 0 and remote.status == "late"
+		and remote.review_choice == -1 and not _worker.busy, "review wall timeout on a frozen clock")
+	_check(_tick(local, pose, 0, f) == 0 and _tick(local, pose, 80, f) > 0 and local.end(pose),
+		"a local pose follows simulation time")
+
+
 func _review(snapshot: String) -> void:
 	_check(_worker.start_provider(_decide), "launch")
 	_ready_worker()
@@ -186,6 +290,10 @@ func _review(snapshot: String) -> void:
 	_check(t != null and a.status == "waiting", "one offer")
 	if t == null:
 		return
+	_check(a.begin(_worker, 0, f, HANDS, 4000, "three_rings", "private", ["private"]) == null
+		and a.begin(_worker, 0, _line(0), HANDS, 4000) == null
+		and a.begin(_worker, 0, _line(8, true, "lost_property", "mei"), HANDS, 4000) == null
+		and a.status == "waiting" and _worker.busy, "duplicate, older and foreign onsets while waiting")
 	t.choices = ["small_nod"]
 	t.prompt = "forged"
 	_poll(a, t, 0, f)
@@ -221,10 +329,15 @@ func _review(snapshot: String) -> void:
 	t = slow.begin(_worker, 0, wait, HANDS, 1000, "", "", [], SCORE)
 	_check(t != null and _tick(slow, t, 350, wait) == 0 and slow.status == "late"
 		and slow.played.is_empty() and not _worker.busy, "exact deadline")
+	_ready_worker()
+	_shared_jobs(snapshot)
+	_reload_and_revoke(snapshot)
+	_frozen_clock()
 
 
 func _initialize() -> void:
 	var saved := _local()
+	_reserve_and_replays()
 	_gates()
 	_review(saved)
 	_worker.close()

@@ -9,7 +9,7 @@ static func _v1_closed_form(shown: Dictionary, u: Dictionary, offered: String, s
 			or (subject != shown.target if n == 0 else not u.names[n-1].ids.has(shown.target))):
 		return false
 	if a > 1 or n > 1:
-		return _v1_correction.search(u.line) != null
+		return _v1_correction.search(u.line) != null or _cl_correction_end.search(u.line) != null
 	if a == 0:
 		return _v1_choice.search(u.line) != null
 	if n == 0:

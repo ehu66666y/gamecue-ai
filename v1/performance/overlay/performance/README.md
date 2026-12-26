@@ -64,17 +64,23 @@ var line := actor.begin(worker, now_ms, frame, priority, 3750, "three_rings")
 3. Call `actor.confirm_visible(line, now_ms, frame, pose_allowed)` only after this exact sample contributed to a visible pose. Only the first positive receipt counts. Pass `witnessed_still=true` when resolving an explicit veto on a frame that actually showed the actor speaking. Proposals, timeouts and hidden poses add no receipts. Changed context or revoked permission interrupts the gesture. Finish with `end(line)` or `interrupt()`.
 4. The host starts and closes its `StoryWorker`. A worker handles one request at a time and becomes available to another actor as soon as the reply is collected. The prompt contains allowlisted context markers, traits, a single choice, recent events, habit statistics and any matching weekly weights. Keep dialogue text, account data and secrets out of markers. The reviewer can only return 0 or 1. It cannot change the story, write saves or run gameplay actions. `ReviewChoice` is 0 for an explicit veto, 1 for approval and −1 when there was no valid vote, including local mode. The game retains final permission.
 
+**Duplicate callbacks.** Keep the original ticket. An older revision, another actor or a repeated `Begin` returns null without replacing the current request or moving its clock. Revoking permission, dropping the candidate from the priority map, setting it to zero or changing the scene, plot, beat or tone for the current revision interrupts the pose. Use `Tick` for changes in speech and `End` when a line ends.
+
+**Shared worker.** Upgrade `GesturePerformance` and `StoryWorker` together. The actor uses `PollJob` and `CancelJob` (`poll_job` and `cancel_job` in Godot) with its own request ID. If the host has already collected or cancelled that request, a late callback cannot take a newer actor's reply. The no-argument methods still apply to whichever job is current. Leave polling and cancellation to the actor during normal playback.
+
 ### Settings
 
 | Field | Default | Effect |
 |---|---:|---|
 | LocalOnly | false | True skips the reviewer entirely. Settings are copied at construction |
-| ReserveMs / MinimumMs | 650 / 120 | Subtract the pose reserve from the remaining line. Skip if less than the minimum remains. The review deadline is capped at 15 seconds |
+| ReserveMs / MinimumMs | 650 / 120 | Subtract the pose reserve from the remaining line. Skip if less than the minimum remains. The budget to start is capped at 15 seconds |
 | CooldownMs | 0 | Additional 0–60000 ms between confirmed uses of a pose. The 500 ms request and 1800 ms decision gaps still apply. Set the constructor's allowRepeat to true to relax the usual 18 second repeat guard |
 | Strength / Soften | 1000 / 120 | Parts per thousand. Set strength to 1–1000 and recent-repeat attenuation to 0–1000. The default reduces gain by up to 12%, recovering linearly over 60 seconds |
 | Seed / Model | 0 / null | The seed and revision vary the accent reproducibly. You can replace the embedded 141-byte GCG1 motion model |
 
 `Begin` accepts integer priorities from 0 to 1000. Zero or omission forbids that pose. After remaining time, optional arguments are an observation, role, extra words and a score map. Omit the map to score GCH1 habits with confirmed history. An explicit empty map skips the gesture. Equal host scores favor priority, then the less recently seen pose. Unresolved ties skip. Train custom preferences with `habits/teach.py`.
+
+The start budget uses simulation time. Review mode also checks elapsed real time. With 1000 ms left and a 650 ms reserve, a gesture starting at 340 ms can first appear at 360 ms. A start at 350 ms is already late. The first visible receipt must arrive before the line ends and before 2000 ms of simulation time have passed since the start. Interrupting an unseen pose leaves no receipt.
 
 ### Saving and loading
 

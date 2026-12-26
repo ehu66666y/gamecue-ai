@@ -201,7 +201,7 @@ def main():
             if host == "unity" and "FERRY PASS" not in log:
                 raise ValueError("Ferry checks did not finish")
             match = re.findall(r"^PERFORMANCE PASS (\d+) ([0-9,]+)$", log, re.MULTILINE)
-            if len(match) != 1 or int(match[0][0]) < 35:
+            if len(match) != 1 or int(match[0][0]) < 100:
                 raise ValueError(host + " did not finish all checks\n" + log[-1200:])
             if log.splitlines().count("checkpoint=" + expected.replace("\n", "^")) != 1:
                 raise ValueError(host + " checkpoint mismatch")

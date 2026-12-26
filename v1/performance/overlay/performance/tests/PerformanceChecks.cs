@@ -24,11 +24,13 @@ static class PerformanceChecks
         ++_cases;
     }
 
-    static Frame Line(int version, bool speaking = true, string plot = "lost_property") =>
-        new Frame("ling", "shop", plot, "explain", "emphatic", version, true, speaking);
+    static Frame Line(int version, bool speaking = true, string plot = "lost_property",
+        string speaker = "ling", bool allowed = true) =>
+        new Frame(speaker, "shop", plot, "explain", "emphatic", version, allowed, speaking);
 
-    static Actor Make(bool local = true, int gap = 0, int strength = 1000, int soften = 120) =>
-        new Actor("fen", "leaf", "ling", Catalog, Moments, Profile, true, new[] { "expressive" },
+    static Actor Make(bool local = true, int gap = 0, int strength = 1000, int soften = 120,
+        string speaker = "ling") =>
+        new Actor("fen", "leaf", speaker, Catalog, Moments, Profile, true, new[] { "expressive" },
             new Actor.Settings { LocalOnly = local, CooldownMs = gap, Strength = strength, Soften = soften });
 
     static float Tick(Actor a, Ticket t, long ms, Frame f, bool allow = true, bool still = false) =>
@@ -89,6 +91,38 @@ static class PerformanceChecks
     }
 
     static string _trace;
+    static void ReserveAndReplays()
+    {
+        var a = Make();
+        var preview = Line(2, false);
+        var speaking = Line(2);
+        var t = a.Begin(null, 0, preview, Hands, 1000);
+        Check(t != null && Tick(a, t, 340, speaking) == 0 && a.Status == "playing", "on-time accent");
+        float sample = Tick(a, t, 360, speaking);
+        Check(sample > 0 && a.Status == "playing", "first visible sample inside pose reserve");
+        Check(a.Begin(null, 0, preview, Hands, 1000) == null &&
+            a.Begin(null, 0, Line(1, allowed: false), Hands, 1000) == null &&
+            a.Begin(null, 5000, Line(3, speaker: "mei"), Hands, 1000) == null &&
+            a.Ready && a.Weight == sample && a.Status == "playing", "stale onsets leave pose and clock intact");
+        Check(a.ConfirmVisible(t, 360, speaking, true) && a.Played.Length == 1, "receipt inside reserve");
+        Check(a.Begin(null, 361, Line(2, allowed: false), Hands, 1000) == null &&
+            a.Weight == 0 && a.Status == "interrupted" && !a.End(t), "same revision revokes a visible pose");
+        t = a.Begin(null, 2400, Line(3), Hands, 1000, scores: Score);
+        Check(t != null && a.Begin(null, 2400, Line(3), new Dictionary<string, int> { { Nod, 700 } }, 1000)
+            == null && a.Status == "interrupted" && !a.End(t), "same revision removes candidate permission");
+        t = a.Begin(null, 3000, Line(4), Hands, 1000, scores: Score);
+        Check(t != null && a.Begin(null, 3000, Line(4, true, "changed"), Hands, 1000) == null &&
+            a.Status == "interrupted" && !a.End(t), "same revision changes context");
+        t = a.Begin(null, 3600, Line(5), Hands, 1000, scores: Score);
+        Tick(a, t, 3940, Line(5));
+        Check(Tick(a, t, 4600, Line(5)) == 0 && a.Status == "late" && a.Played.Length == 1,
+            "pose reserve never extends the actual line");
+        t = a.Begin(null, 4800, Line(6), Hands, 4000, scores: Score);
+        Tick(a, t, 4800, Line(6));
+        Check(Tick(a, t, 6800, Line(6)) == 0 && a.Status == "late" && a.Played.Length == 1,
+            "first receipt still expires after 2000 ms");
+    }
+
     static void Gates()
     {
         var a = Make();
@@ -161,6 +195,81 @@ static class PerformanceChecks
         Check(done(), "worker timeout");
     }
 
+    static void SharedJobs(StoryWorker worker, string snapshot)
+    {
+        var f = Line(1, true, "next", "mei");
+        for (int i = 0; i < 3; ++i)
+        {
+            var waiting = Line(1, true, i == 2 ? "decline" : "wait");
+            var a = Make(false);
+            var b = Make(false, speaker: "mei");
+            Check(!b.Restore(snapshot, 0, 7) && !b.Ready && b.Clear(0), "reject another actor's save");
+            var old = a.Begin(worker, 0, waiting, Hands, 4000, scores: Score);
+            Check(old != null && worker.Busy, "first borrower");
+            // A host takeover can precede the old component's last callback.
+            if (i == 2)
+            {
+                StoryWorker.Reply taken = null;
+                WaitFor(() => (taken ??= worker.Poll()) != null);
+                Check(taken.Wire == "{\"choice\":0}", "host collected the old veto");
+            }
+            else worker.Cancel();
+            WaitFor(() => worker.Ready);
+            var current = b.Begin(worker, 0, f, Hands, 4000, scores: Score);
+            Check(current != null && worker.Busy, "new borrower");
+            if (i == 0)
+                Check(a.Restore(snapshot, 0, 7) && worker.Busy, "old restore cannot cancel new job");
+            else
+                Check(Tick(a, old, 1, waiting) == 0 && a.Status == "interrupted" &&
+                    a.ReviewChoice == -1 && worker.Busy, "old poll cannot consume new reply");
+            WaitFor(() => { Tick(b, current, 3340, f); return b.Status != "waiting"; });
+            Check(b.Status == "playing" && b.ReviewChoice == 1 && Tick(b, current, 3360, f) > 0 &&
+                b.ConfirmVisible(current, 3360, f, true) && b.Played.Length == 1 &&
+                b.Played[0] == Lift && b.End(current), "new review owns the receipt inside reserve");
+        }
+    }
+
+    static void ReloadAndRevoke(StoryWorker worker, string snapshot)
+    {
+        var a = Make(false);
+        var f = Line(9, true, "wait");
+        var old = a.Begin(worker, 0, f, Hands, 4000, scores: Score);
+        Check(old != null && a.Restore(snapshot, 0, 7) && !worker.Busy, "release pending job on restore");
+        WaitFor(() => worker.Ready);
+        var next = Line(9, true, "next");
+        var current = a.Begin(worker, 2000, next, Hands, 4000, scores: Score);
+        Check(current != null && !a.End(old) && Tick(a, old, 0, f) == 0 &&
+            a.Status == "waiting" && worker.Busy, "same revision after reload has a new ticket");
+        WaitFor(() => { Tick(a, current, 2000, next); return a.Status != "waiting"; });
+        Check(a.ReviewChoice == 1 && Tick(a, current, 2080, next) > 0 &&
+            !a.ConfirmVisible(old, 2080, next, true) && a.ConfirmVisible(current, 2080, next, true) &&
+            a.Played.Length == 2 && a.End(current), "only the new ticket can add a receipt");
+        f = Line(10, true, "wait");
+        current = a.Begin(worker, 4000, f, Hands, 4000, scores: Score);
+        var blocked = new Dictionary<string, int> { { Lift, 0 }, { Nod, 700 } };
+        Check(current != null && a.Begin(worker, 4000, f, blocked, 4000) == null &&
+            !worker.Busy && a.Status == "interrupted" && !a.End(current), "zero priority cancels pending review");
+        WaitFor(() => worker.Ready);
+        Check(a.Begin(worker, 4600, f, Hands, 4000) == null && worker.Ready,
+            "a revoked revision cannot submit again");
+    }
+
+    static void FrozenClock(StoryWorker worker)
+    {
+        // Two 120 ms start budgets. Only the background request has a wall-clock deadline.
+        var local = Make();
+        var remote = Make(false);
+        var f = Line(1, true, "wait");
+        var pose = local.Begin(null, 0, f, Hands, 770, scores: Score);
+        var review = remote.Begin(worker, 0, f, Hands, 770, scores: Score);
+        Check(pose != null && review != null, "minimum start budget");
+        Thread.Sleep(170);
+        Check(Tick(remote, review, 0, f) == 0 && remote.Status == "late" &&
+            remote.ReviewChoice == -1 && !worker.Busy, "review wall timeout on a frozen clock");
+        Check(Tick(local, pose, 0, f) == 0 && Tick(local, pose, 80, f) > 0 && local.End(pose),
+            "a local pose follows simulation time");
+    }
+
     static void Review(string snapshot)
     {
         using (var worker = new StoryWorker())
@@ -171,6 +280,10 @@ static class PerformanceChecks
             var f = Line(1, false);
             var t = a.Begin(worker, 0, f, Hands, 4000, "three_rings", "private", new[] { "private" });
             Check(t != null && a.Status == "waiting", "one offer");
+            Check(a.Begin(worker, 0, f, Hands, 4000, "three_rings", "private", new[] { "private" }) == null &&
+                a.Begin(worker, 0, Line(0), Hands, 4000) == null &&
+                a.Begin(worker, 0, Line(8, speaker: "mei"), Hands, 4000) == null &&
+                a.Status == "waiting" && worker.Busy, "duplicate, older and foreign onsets while waiting");
             WaitFor(() => { Tick(a, t, 0, f); return a.Status != "waiting"; });
             for (int i = 0; i < 90; ++i) Tick(a, t, i, f);
             Check(_calls == 1 && a.Status == "prepared" && a.ReviewChoice == 1 && a.Gesture == "" && worker.Ready,
@@ -206,12 +319,17 @@ static class PerformanceChecks
             t = slow.Begin(worker, 0, wait, Hands, 1000, scores: Score);
             Check(t != null && Tick(slow, t, 350, wait) == 0 && slow.Status == "late" &&
                 slow.Played.Length == 0 && !worker.Busy, "exact deadline");
+            WaitFor(() => worker.Ready);
+            SharedJobs(worker, snapshot);
+            ReloadAndRevoke(worker, snapshot);
+            FrozenClock(worker);
         }
     }
 
     static void Main()
     {
         string saved = Local();
+        ReserveAndReplays();
         Gates();
         Review(saved);
 #if TEST_FERRY

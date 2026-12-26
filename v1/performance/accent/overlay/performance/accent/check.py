@@ -1,0 +1,154 @@
+"""Check both Accent projections offline. Windows uses a local protocol fixture, no model."""
+
+import argparse
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+
+HERE = Path(__file__).resolve().parent
+WEEKS = "weeks_same_beat_tone_weight"
+
+
+def vectors():
+    # Independent, synthetic wire cases. These are transport tests, not decisions or labels.
+    def habit(name, count=0, weight=0):
+        return dict(id=name, count=count, weight=weight)
+
+    def episode(kind, name, age):
+        return dict(kind=kind, id=name, age_s=age, scene="s", plot="p", beat="b", tone="t")
+
+    def encode(row):
+        return json.dumps(row, ensure_ascii=True, separators=(",", ":"))
+
+    p = dict(v=1, scene="roof", plot="wind_rises", beat="look_up", tone="Quiet-2.0",
+             choices=["palm_out"], traits=[], recent=[], habits=[habit("none"), habit("palm_out")])
+    plain = "Gesture: palm out. Scene: roof. wind rises. Speaking: look up. Tone: Quiet-2.0."
+    a = dict(p, traits=["__fast__talker", "patient"], recent=[
+        episode("observed", "silver__bell", 8), episode("played", "hand_wave", 28),
+        episode("observed", "blue_flag", 32), episode("none", "none", 53)],
+        habits=[habit("hand_wave", 7, 520), habit("none", 2, 1200), habit("palm_out", 1, 17)],
+        **{WEEKS: {"none": 42, "palm_out": 11}})
+    long = "k" * 31
+    ids = [long + str(i) for i in range(8)]
+    m = dict(p, scene=ids[0], plot=ids[1], beat=ids[2], tone=ids[3], traits=ids, choices=[ids[-1]],
+             recent=[dict(episode("played", name, 604800), scene=ids[0], plot=ids[1],
+                          beat=ids[2], tone=ids[3]) for name in ids[:6]],
+             habits=[habit(name, 16, 16000) for name in ["none"] + ids],
+             **{WEEKS: {"none": 9180, ids[-1]: 9180}})
+    maximum = ("Actor: " + ", ".join(ids) + ". Recent: " +
+               ", ".join("played " + i + " 604800s ago" for i in ids[:6]) +
+               f". Repeated {ids[-1]} 16 times. Habit: 9180. Gesture: {ids[-1]}. "
+               f"Scene: {ids[0]}. {ids[1]}. Speaking: {ids[2]}. Tone: {ids[3]}.")
+    many = dict(p, choices=["palm_out", "wave"], habits=p["habits"] + [habit("wave")])
+    rows = []
+
+    def case(data, expected="-", count=1, instructions="story", action="vote"):
+        prompt = encode(data) if isinstance(data, dict) else data
+        if not 0 < len(prompt) <= 4096 or not prompt.isascii():
+            raise ValueError("Bad test vector")
+        rows.append("\t".join((str(count), instructions, prompt, expected, action)))
+
+    case(p, plain)
+    case(a, "Actor: fast talker, patient. Recent: played hand wave 28s ago, none none 53s ago. "
+         "Repeated palm out 1 times. Habit: 11. Gesture: palm out. Scene: roof. wind rises. "
+         "silver bell, blue flag. Speaking: look up. Tone: Quiet-2.0.")
+    case(dict(p, **{WEEKS: {"none": 5, "palm_out": 0}}), plain)
+    case(encode(m).ljust(4096), maximum)
+    case(many, count=2)
+    case(many, count=2, instructions="custom")
+    case(dict(p, choices=ids, habits=m["habits"]), count=8)
+    case(many)  # Misreported count.
+    case(p, instructions="custom")
+    case(dict(p, choices=[]))
+    case(dict(p, choices=["none"]))
+    case(dict(p, tone="t" * 33))
+    case(dict(p, traits=["same", "same"]))
+    case(dict(p, habits=[habit("none")]))
+    case(dict(p, habits=[habit("none"), habit("palm_out", 17)]))
+    case(dict(p, recent=[episode("played", "x", 604801)]))
+    case(dict(p, **{WEEKS: {"none": 1, "palm_out": 9181}}))
+    case(dict(p, message="extra"))
+    case('{"v":1,' + encode(p)[1:])
+    case(encode(p).replace("look_up", r"look\u005fup"))
+    case("{")
+    case("{}")
+    case(p, plain, action="cancel")
+    case(p, plain, action="timeout")
+    case(p, plain)  # Recovery after rejection, cancellation and timeout.
+    return "\n".join(rows) + "\n"
+
+
+def run(root, *args):
+    env = dict(os.environ, TMP=str(root), TEMP=str(root), TMPDIR=str(root), HOME=str(root),
+               USERPROFILE=str(root), APPDATA=str(root), LOCALAPPDATA=str(root),
+               XDG_DATA_HOME=str(root), XDG_CACHE_HOME=str(root), XDG_CONFIG_HOME=str(root),
+               NUGET_PACKAGES=str(root / "packages"), DOTNET_CLI_HOME=str(root),
+               DOTNET_CLI_TELEMETRY_OPTOUT="1", DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE="1",
+               DOTNET_GENERATE_ASPNET_CERTIFICATE="false", DOTNET_ADD_GLOBAL_TOOLS_TO_PATH="false")
+    result = subprocess.run(args, cwd=root, env=env, stdin=subprocess.DEVNULL,
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=80,
+                            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    log = result.stdout.decode("utf-8-sig", "replace")
+    if result.returncode or "ERROR:" in log or "leaked at exit" in log:
+        raise RuntimeError(log[-3200:])
+    return log
+
+
+def dotnet(root, sdk, dev):
+    runtime = dev / "DevKit/CSharp/Runtime"
+    for script in ("LocalStoryWire.cs", "StoryWorker.cs", "StoryAdvisor.cs"):
+        shutil.copyfile(runtime / script, root / script)
+    shutil.copyfile(HERE / "AccentChecks.cs", root / "AccentChecks.cs")
+    (root / "NuGet.Config").write_text("<configuration><packageSources><clear/></packageSources></configuration>")
+    (root / "StoryWorker.csproj").write_text("""<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework>
+<LangVersion>8.0</LangVersion><ImplicitUsings>disable</ImplicitUsings><Nullable>disable</Nullable>
+<TreatWarningsAsErrors>true</TreatWarningsAsErrors></PropertyGroup></Project>""")
+    opts = ["-p:ImportDirectoryBuildProps=false", "-p:ImportDirectoryBuildTargets=false",
+            "-p:UseSharedCompilation=false", "-p:NuGetAudit=false"]
+    run(root, sdk, "restore", "StoryWorker.csproj", "--configfile", "NuGet.Config", *opts)
+    run(root, sdk, "build", "StoryWorker.csproj", "-c", "Release", "--no-restore", *opts)
+    output = root / "bin/Release/net10.0"
+    if os.name == "nt":
+        for mode in ("accent", "standard"):
+            shutil.copytree(output, root / mode)
+            shutil.copyfile(root / "vectors.tsv", root / mode / "vectors.tsv")
+    return run(root, sdk, output / "StoryWorker.dll")
+
+
+def godot(root, exe, dev):
+    runtime = dev / "DevKit/Godot/addons/gamecue_reader"
+    for script in ("story_worker.gd", "local_story_wire.gd", "story_advisor.gd"):
+        shutil.copyfile(runtime / script, root / script)
+    shutil.copyfile(HERE / "accent_checks.gd", root / "accent_checks.gd")
+    (root / "project.godot").write_text('config_version=5\n[application]\nconfig/name="Accent"\n')
+    return run(root, exe, "--headless", "--path", root, "--log-file", root / "checks.log",
+               "--script", "res://accent_checks.gd")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--developer", type=Path, default=HERE.parents[1])
+    parser.add_argument("--scratch", type=Path, required=True)
+    parser.add_argument("--dotnet", type=Path, required=True)
+    parser.add_argument("--engine", type=Path)
+    args = parser.parse_args()
+    args.scratch.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="accent-", dir=args.scratch.resolve()) as temp:
+        root = Path(temp)
+        data = vectors()
+        (root / "vectors.tsv").write_text(data, encoding="ascii", newline="\n")
+        for run_host, tool in ((dotnet, args.dotnet), (godot, args.engine)):
+            if tool:
+                log = run_host(root, tool.resolve(strict=True), args.developer.resolve(strict=True))
+                expected = f"ACCENT PASS {len(data.splitlines())} pipe={int(os.name == 'nt')}"
+                if log.splitlines().count(expected) != 1:
+                    raise ValueError(log[-1800:])
+                print(run_host.__name__, expected)
+
+
+if __name__ == "__main__":
+    main()

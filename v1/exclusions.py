@@ -11,6 +11,11 @@ import unicodedata
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 import history
+import alternatives
+import paired
+import rejections
+import rejection_audit
+from changes import mutate
 import interruptions
 import reversals
 
@@ -37,9 +42,22 @@ def collect():
 
     for _, views, inputs in history.known():
         feed(views, inputs)
-    for builder in (reversals, interruptions):
+    for builder in (reversals, interruptions, alternatives, paired, rejections, rejection_audit):
         views, inputs = builder.contrasts()
         feed(views, inputs)
+    feed(*mutate(*reversals.contrasts()))
+    # A sealed study becomes public development history for later studies.
+    # Only add a directory here after its primary evidence has been sealed.
+    for code in ("4ab",):
+        for panel in ("A", "B"):
+            open_set = ROOT / "evidence" / code / "study" / panel / "open"
+            views = history.read(open_set / "worlds.json")
+            ids.update(signature(w["id"]) for w in views)
+            for kind in ("masked.json", "follow.json"):
+                for row in history.read(open_set / kind):
+                    add(row[2])
+                    if kind == "follow.json":
+                        add(row[4])
     for stem in ("field/collection", "field/episodes", "field/orders", "DevKit/lesson"):
         book = history.read(history.BASE / ("Developer/" + stem + ".json"))
         feed(book["worlds"], book["cases"])
@@ -51,6 +69,8 @@ def collect():
     for words in history.read(ROOT / "reader/edits.json").values():
         for term in words:
             add(term)
+    for s in history.read(ROOT / "sessions/epoch/examples.json"):
+        add(s)
     for language in ("zh", "en"):
         for ending in reversals.STOP[language]:
             add(ending)

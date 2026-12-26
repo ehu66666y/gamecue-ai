@@ -16,7 +16,10 @@
     "performance/evidence/cpu-paired.txt",
     "performance/runtime/GesturePerformance.cs",
     "performance/runtime/gesture_performance.gd",
+    "performance/sample/BINDING.md",
+    "performance/sample/BINDING.zh-CN.md",
     "performance/sample/build.py",
+    "performance/sample/check_binding.py",
     "performance/tests/FerryPerformanceChecks.cs",
     "performance/tests/PROTOCOL.md",
     "performance/tests/PerformanceChecks.cs",
@@ -24,6 +27,13 @@
     "performance/tests/cues.tsv",
     "performance/tests/performance_checks.gd",
     "performance/tests/story_check.gd"
+  ],
+  "performance/accent": [
+    "performance/accent/AccentChecks.cs",
+    "performance/accent/README.md",
+    "performance/accent/README.zh-CN.md",
+    "performance/accent/accent_checks.gd",
+    "performance/accent/check.py"
   ],
   "sessions": [
     "sessions/README.md",

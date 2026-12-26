@@ -4,7 +4,7 @@
 
 func _v1_boundary(folded: String, scan: Dictionary) -> String:
 	if _v1_detached.search(folded) != null:
-		return "reported_turn"
+		return "closing_withdrawal" if _cl_disown.search(folded) != null else "reported_turn"
 	var revoke := _v1_veto.search(folded)
 	if revoke == null:
 		revoke = _v1_interrupt.search(folded)
@@ -28,7 +28,7 @@ func _v1_finish(boundary: String) -> Dictionary:
 func _answer(text: String, frame: Dictionary, tick: int, offered_verb: String, subject: String) -> Dictionary:
 	var scan := {}
 	var reply := _read_candidate(text, frame, tick, offered_verb, subject, scan)
-	if scan.has("boundary") and _v1_sealed(scan.boundary):
+	if scan.has("boundary") and _v1_sealed(scan.boundary) and scan.boundary != "resolved":
 		return reply
 	if (text.is_empty() or text.length() > 256 or frame.is_empty()
 			or reply.reason in ["invalid","timeout","stale"]
@@ -37,17 +37,24 @@ func _answer(text: String, frame: Dictionary, tick: int, offered_verb: String, s
 		return reply
 	var folded: String = scan.text if scan.has("text") else Language._normalize(text)
 	var boundary: String = scan.boundary if scan.has("boundary") else _v1_boundary(folded, scan)
-	if _v1_sealed(boundary):
+	if _v1_sealed(boundary) and boundary != "resolved":
 		return _v1_finish(boundary)
 	if boundary == "await_signal":
 		if reply.route == "preview":
 			_current = _hold(boundary)
 			return current()
 		return reply
-	if (_glossary == null or folded.length() > 192
+	var marked: Dictionary = scan.get("turn", {})
+	if _cl_reject_cue.search(folded) != null:
+		if marked.is_empty():
+			marked = _mark(folded, frame.items)
+		var guarded := _operand_guard(folded,frame,tick,offered_verb,reply,marked,scan.get("scene",{}))
+		if not guarded.is_empty():
+			_current = guarded
+			return current()
+	if (boundary == "resolved" or _glossary == null or folded.length() > 192
 			or (folded.length() > 96 and folded.to_utf16_buffer().size() > 384)):
 		return reply
-	var marked: Dictionary = scan.get("turn", {})
 	if _v1_pivot.search(folded) != null and _v1_indirect.search(folded) == null:
 		var part := folded
 		if reply.reason == "alias_collision" or _v1_barrier.search(folded) != null:

@@ -116,7 +116,7 @@ func is_ready() -> bool:
 
 func _cut(reason: String) -> void:
 	if _worker != null:
-		_worker.cancel()
+		_worker.cancel_job(_job)
 	_worker = null
 	_turn = null
 	if _actor != null:
@@ -198,16 +198,39 @@ func _refresh(f: Frame) -> bool:
 		f.speaking, false, not f.speaking)
 
 
+func _same_beat(f: Frame) -> bool:
+	return (is_same(f.scene, _frame.scene) and is_same(f.plot, _frame.plot)
+		and is_same(f.beat, _frame.beat) and is_same(f.tone, _frame.tone))
+
+
+func _still_permitted(f: Frame, priority: Variant, remaining_ms: Variant) -> bool:
+	# A repeated preparation frame can arrive after speech starts. Tick owns that transition.
+	if (not is_same(f.allowed, true) or not _same_beat(f) or not f.speaking is bool
+			or _frame.speaking and not f.speaking or not remaining_ms is int or remaining_ms <= 0
+			or not priority is Dictionary or priority.size() > _catalog.size()):
+		return false
+	for id in priority:
+		if is_same(id, _candidate):
+			var value: Variant = priority[id]
+			return value is int and value > 0 and value <= 1000
+	return false
+
+
 ## Increasing line revision. Missing/zero priorities forbid the pose. Null scores use GCH1.
 func begin(worker: Worker, now_ms: Variant, frame: Frame, priority: Variant, remaining_ms: Variant,
 		observation: Variant = "", role: Variant = "", words: Variant = [], scores: Variant = null) -> Advisor.Ticket:
+	# An old onset does not own the active clock or ticket. Never resubmit a revision.
+	if (not _ready or frame == null or not is_same(frame.speaker, _speaker) or not frame.revision is int
+			or frame.revision < _revision or frame.revision > Player.MAX_ID):
+		return null
+	if frame.revision == _revision:
+		if _turn != null and not _still_permitted(frame, priority, remaining_ms):
+			_cut("interrupted")
+		return null
 	if not _advance(now_ms):
 		return null
 	_cut("guarded")
 	_review_choice = -1
-	if (frame == null or not is_same(frame.speaker, _speaker) or not frame.revision is int
-			or frame.revision <= _revision or frame.revision > Player.MAX_ID):
-		return null
 	_revision = frame.revision
 	if (not is_same(frame.allowed, true) or not _refresh(frame) or not observation is String
 			or not observation.is_empty() and not _actor.observe(now_ms, observation)):
@@ -265,17 +288,20 @@ func begin(worker: Worker, now_ms: Variant, frame: Frame, priority: Variant, rem
 	return ticket
 
 
+func _review_expired() -> bool:
+	return _clock >= _deadline or not _settings.local_only and Time.get_ticks_msec() >= _wall_deadline
+
+
 func _live(f: Frame, pose_allowed: Variant) -> bool:
 	if (f == null or not is_same(pose_allowed, true) or not is_same(f.allowed, true)
 			or not is_same(f.speaker, _speaker) or not is_same(f.revision, _revision)
-			or not is_same(f.scene, _frame.scene) or not is_same(f.plot, _frame.plot)
-			or not is_same(f.beat, _frame.beat) or not is_same(f.tone, _frame.tone)
-			or _speaking and not is_same(f.speaking, true) or not _refresh(f)):
+			or not _same_beat(f) or _speaking and not is_same(f.speaking, true) or not _refresh(f)):
 		_cut("interrupted")
 		return false
 	_speaking = f.speaking
-	if (_clock >= _end or _status != "visible" and (_clock >= _deadline
-			or Time.get_ticks_msec() >= _wall_deadline or _status == "playing" and _clock >= _report_until)):
+	# A timely start can use the reserved frames for its first visible receipt.
+	if (_clock >= _end or _status != "visible"
+			and (_review_expired() if _player == null else _clock >= _report_until)):
 		_cut("finished" if _status == "visible" else "late")
 		return false
 	return true
@@ -286,10 +312,16 @@ func _receive(witnessed_still: Variant) -> bool:
 		_cut("late")
 		return false
 	if _worker != null:
-		var reply := _worker.poll()
+		var reply := _worker.poll_job(_job)
 		if reply == null:
 			return false
 		_worker = null
+		if reply.error == "cancelled":
+			_cut("interrupted")
+			return false
+		if _review_expired():
+			_cut("late")
+			return false
 		if reply.job != _job or not reply.error.is_empty() or reply.wire not in [ZERO, ONE]:
 			_cut("late" if reply.error == "timeout" else "invalid")
 			return false
@@ -297,9 +329,6 @@ func _receive(witnessed_still: Variant) -> bool:
 		_review_choice = 1 if _approved else 0
 		_status = "prepared"
 	if not _speaking:
-		return false
-	if Time.get_ticks_msec() >= _wall_deadline:
-		_cut("late")
 		return false
 	if not _approved:
 		if is_same(witnessed_still, true):

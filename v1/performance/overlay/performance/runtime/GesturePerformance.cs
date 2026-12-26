@@ -76,7 +76,7 @@ namespace LSM.GameAI
 
         void Cut(string reason)
         {
-            _worker?.Cancel();
+            _worker?.CancelJob(_job);
             _worker = null;
             _turn = null;
             _actor?.Interrupt();
@@ -155,15 +155,35 @@ namespace LSM.GameAI
         bool Refresh(GestureDirection.Frame f) =>
             _actor.Update(_clock, f.Scene, f.Plot, f.Beat, f.Tone, f.Speaking, false, !f.Speaking);
 
+        bool SameBeat(GestureDirection.Frame f) =>
+            f.Scene == _frame.Scene && f.Plot == _frame.Plot && f.Beat == _frame.Beat && f.Tone == _frame.Tone;
+
+        bool StillPermitted(GestureDirection.Frame f, IReadOnlyDictionary<string, int> priority, int remainingMs)
+        {
+            // A repeated preparation frame can arrive after speech starts. Tick owns that transition.
+            if (!f.Allowed || !SameBeat(f) || _frame.Speaking && !f.Speaking ||
+                remainingMs <= 0 || priority == null || priority.Count > _catalog.Length) return false;
+            // Match GestureTendency's ordinal IDs, even with a case-insensitive host dictionary.
+            foreach (var pair in priority)
+                if (pair.Key == Candidate) return pair.Value > 0 && pair.Value <= 1000;
+            return false;
+        }
+
         /// <summary>Increasing line revision. Missing/zero priorities forbid the pose. Null scores use GCH1.</summary>
         public StoryAdvisor.Ticket Begin(StoryWorker worker, long nowMs, GestureDirection.Frame frame,
             IReadOnlyDictionary<string, int> priority, int remainingMs, string observation = "",
             string role = "", string[] words = null, IReadOnlyDictionary<string, int> scores = null)
         {
+            // An old onset does not own the active clock or ticket. Never resubmit a revision.
+            if (!Ready || frame.Speaker != _speaker || frame.Revision < _revision) return null;
+            if (frame.Revision == _revision)
+            {
+                if (_turn != null && !StillPermitted(frame, priority, remainingMs)) Cut("interrupted");
+                return null;
+            }
             if (!Advance(nowMs)) return null;
             Cut("guarded");
             ReviewChoice = -1;
-            if (frame.Speaker != _speaker || frame.Revision <= _revision) return null;
             _revision = frame.Revision; // Busy, declined and skipped lines also retire the revision.
             if (!frame.Allowed || !Refresh(frame) ||
                 observation != "" && !_actor.Observe(nowMs, observation)) return null;
@@ -206,19 +226,21 @@ namespace LSM.GameAI
             return _turn = ticket;
         }
 
+        bool ReviewExpired => _clock >= _deadline || !_settings.LocalOnly && _wall.ElapsedMilliseconds >= _ttl;
+
         bool Live(GestureDirection.Frame f, bool poseAllowed)
         {
             if (!poseAllowed || !f.Allowed || f.Speaker != _speaker || f.Revision != _revision ||
-                f.Scene != _frame.Scene || f.Plot != _frame.Plot || f.Beat != _frame.Beat ||
-                f.Tone != _frame.Tone || _speaking && !f.Speaking || !Refresh(f))
+                !SameBeat(f) || _speaking && !f.Speaking || !Refresh(f))
             {
                 Cut("interrupted");
                 return false;
             }
             _speaking = f.Speaking;
+            // The first motion sample is zero. A timely start may use the reserved frames
+            // for its first visible receipt, bounded by both the line and the report window.
             if (_clock >= _end || Status != "visible" &&
-                (_clock >= _deadline || _wall.ElapsedMilliseconds >= _ttl ||
-                 Status == "playing" && _clock >= _reportUntil))
+                (_player == null ? ReviewExpired : _clock >= _reportUntil))
             {
                 Cut(Status == "visible" ? "finished" : "late");
                 return false;
@@ -231,9 +253,11 @@ namespace LSM.GameAI
             if (!_actor.Pending(_turn, _clock)) { Cut("late"); return false; }
             if (_worker != null)
             {
-                var reply = _worker.Poll();
+                var reply = _worker.PollJob(_job);
                 if (reply == null) return false;
                 _worker = null; // The shared worker is free even during a long preview.
+                if (reply.Error == "cancelled") { Cut("interrupted"); return false; }
+                if (ReviewExpired) { Cut("late"); return false; }
                 if (reply.Job != _job || reply.Error != "" || reply.Wire != Zero && reply.Wire != One)
                 {
                     Cut(reply.Error == "timeout" ? "late" : "invalid");
@@ -244,7 +268,6 @@ namespace LSM.GameAI
                 Status = "prepared";
             }
             if (!_speaking) return false;
-            if (_wall.ElapsedMilliseconds >= _ttl) { Cut("late"); return false; }
             if (!_approved)
             {
                 if (witnessedStill)
