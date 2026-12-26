@@ -1,4 +1,4 @@
-# 在自己的项目里使用 GameCue AI 1.0.0-rc.1
+# 在自己的项目里使用 GameCue AI
 
 [English](README.md)
 

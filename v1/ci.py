@@ -7,6 +7,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 MEASUREMENTS = {
     "4ab": "7c1967efd962470634a6cac045bde2ec63530f447e72050da4a1578455385e6d",
+    "4cd": "c5d0e798b1972af565fc62dd182cd56929949d3bdcbb8949c807017ddbe795f6",
 }
 
 
@@ -33,9 +34,11 @@ def main():
     check("spatial/test_spatial.py", "--kit", base / "DevKit", "--candidate", kit / "DevKit")
     # A failed prospective qualification is immutable. Recompute and compare the
     # entire report here. Acceptance of a *new* reader uses a new frozen trial.
+    check("performance/rehearsal/evaluate.py", "--study", HERE / "evidence/acting/a1", "--pin",
+          "5078fb8f78f0c432035ef72ca9302880fc27a7038ab50a1cce72ab6ebeeb53e9")
     for name, pin in MEASUREMENTS.items():
         record = HERE / "evidence" / name
-        check("assessment/overview.py", "--study", record / "study", "--pin", pin,
+        check("series.py", name, "overview", "--study", record / "study", "--pin", pin,
               "--out", record / "charts", "--check")
 
 

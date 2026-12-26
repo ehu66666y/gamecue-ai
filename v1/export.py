@@ -69,9 +69,23 @@ def kit(files, extra=None):
     return {"Developer/" + key: data for key, data in result.items()}
 
 
+def engine_guide(data):
+    # The checkout is version-neutral. Stamp the two published guides from
+    # the very same value that supplies package.json and all archive names.
+    title, sep, body = data.partition(b"\n")
+    brand = b"GameCue AI"
+    require(title.startswith(b"# ") and sep and title.count(brand) == 1 and
+            not title.split(brand)[1].lstrip()[:1].isdigit(), "Unexpected engine guide title")
+    return title.replace(brand, brand + b" " + VERSION.encode("ascii")) + sep + body
+
+
 def groups(mod, files):
     addon, project = mod.godot(files)
     unity = mod.unity(files)
+    for name in ("README.md", "README.zh-CN.md"):
+        shared = "package/" + name
+        require(unity[shared] == project[name], "Mismatched engine guides")
+        unity[shared] = project[name] = engine_guide(project[name])
     mod.check_contents(files, addon, project, unity)
     require("addons/gamecue_reader/gesture_performance.gd" in addon and
             "package/Runtime/GesturePerformance.cs" in unity, "Acting entry missing")

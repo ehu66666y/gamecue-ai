@@ -1,0 +1,983 @@
+[
+  {
+    "id": "crumb_counter",
+    "actor": "lin_chen",
+    "addresses": [
+      "Lin",
+      "小林"
+    ],
+    "verbs": {
+      "weigh": [
+        "weigh",
+        "weigh out",
+        "check the weight",
+        "put on the scale",
+        "put on the scales",
+        "称",
+        "称重",
+        "称一下",
+        "称一称",
+        "过秤",
+        "上秤",
+        "称称",
+        "称下",
+        "称个重",
+        "看看多重"
+      ],
+      "slice": [
+        "slice",
+        "slice up",
+        "cut into slices",
+        "cut up",
+        "cut into pieces",
+        "切片",
+        "切成片",
+        "切成薄片",
+        "切一下",
+        "切几片",
+        "切",
+        "切一切",
+        "分片",
+        "切厚片"
+      ],
+      "box_up": [
+        "box",
+        "box up",
+        "pack in a box",
+        "put in a box",
+        "put into a box",
+        "get boxed up",
+        "装盒",
+        "装进盒子",
+        "放进盒子",
+        "装个盒",
+        "打包装盒",
+        "装到盒里",
+        "装盒子",
+        "装盒带走"
+      ],
+      "display": [
+        "display",
+        "put on display",
+        "put out",
+        "put in the case",
+        "put in the display case",
+        "set out",
+        "摆出来",
+        "摆上柜台",
+        "摆进展柜",
+        "上柜",
+        "放进展示柜",
+        "摆到柜台上",
+        "放到展柜里",
+        "摆到橱窗里",
+        "摆上去"
+      ]
+    },
+    "items": [
+      {
+        "id": "sesame_pullman",
+        "label": "sesame loaf",
+        "names": [
+          "sesame loaf",
+          "sesame bread",
+          "sesame toast loaf",
+          "sesame seed loaf",
+          "sesame",
+          "芝麻吐司",
+          "芝麻面包",
+          "芝麻方包",
+          "芝麻的",
+          "芝麻那条"
+        ],
+        "generation": 132,
+        "verbs": [
+          "weigh",
+          "slice",
+          "box_up",
+          "display"
+        ],
+        "distance": 2.7234,
+        "player_distance": 2.706,
+        "horizontal": 2.4,
+        "alignment": 0.46193
+      },
+      {
+        "id": "dark_rye",
+        "label": "rye loaf",
+        "names": [
+          "rye loaf",
+          "rye bread",
+          "dark rye",
+          "rye",
+          "黑麦面包",
+          "黑麦吐司",
+          "黑麦包",
+          "黑麦的",
+          "黑麦那条",
+          "黑麦"
+        ],
+        "generation": 76,
+        "verbs": [
+          "weigh",
+          "slice",
+          "box_up",
+          "display"
+        ],
+        "distance": 3.3155,
+        "player_distance": 3.1765,
+        "horizontal": -2.8,
+        "alignment": 0.47222
+      },
+      {
+        "id": "lemon_pound",
+        "label": "lemon pound cake",
+        "names": [
+          "lemon pound cake",
+          "lemon cake",
+          "pound cake",
+          "lemon drizzle cake",
+          "lemon",
+          "柠檬磅蛋糕",
+          "柠檬蛋糕",
+          "磅蛋糕",
+          "柠檬的",
+          "柠檬那块"
+        ],
+        "generation": 93,
+        "verbs": [
+          "weigh",
+          "slice",
+          "box_up",
+          "display"
+        ],
+        "distance": 2.6609,
+        "player_distance": 2.5,
+        "horizontal": 0,
+        "alignment": 1.0
+      },
+      {
+        "id": "plum_pastry",
+        "label": "plum tart",
+        "names": [
+          "plum tart",
+          "plum pastry",
+          "the tart",
+          "tart",
+          "plum",
+          "李子挞",
+          "李子塔",
+          "李子馅饼",
+          "李子酥挞",
+          "李子那个"
+        ],
+        "generation": 17,
+        "verbs": [
+          "weigh",
+          "box_up",
+          "display"
+        ],
+        "distance": 0.8859,
+        "player_distance": 0.712,
+        "horizontal": -0.35,
+        "alignment": 0.87082
+      },
+      {
+        "id": "cinnamon_swirl",
+        "label": "cinnamon roll",
+        "names": [
+          "cinnamon roll",
+          "cinnamon bun",
+          "cinnamon swirl",
+          "cinnamon",
+          "肉桂卷",
+          "肉桂面包卷",
+          "肉桂的",
+          "肉桂那个"
+        ],
+        "generation": 251,
+        "verbs": [
+          "weigh",
+          "box_up",
+          "display"
+        ],
+        "distance": 2.1261,
+        "player_distance": 2.0248,
+        "horizontal": 1.1,
+        "alignment": 0.83957
+      },
+      {
+        "id": "brownie_walnut",
+        "label": "walnut brownie",
+        "names": [
+          "walnut brownie",
+          "chocolate brownie",
+          "brownie",
+          "walnut chocolate brownie",
+          "核桃布朗尼",
+          "巧克力布朗尼",
+          "布朗尼",
+          "核桃那块"
+        ],
+        "generation": 64,
+        "verbs": [
+          "weigh",
+          "box_up",
+          "display"
+        ],
+        "distance": 1.8248,
+        "player_distance": 1.6651,
+        "horizontal": -1.25,
+        "alignment": 0.66063
+      }
+    ]
+  },
+  {
+    "id": "maple_washroom",
+    "actor": "june_he",
+    "addresses": [
+      "June",
+      "阿珺"
+    ],
+    "verbs": {
+      "wash": [
+        "wash",
+        "wash up",
+        "give a wash",
+        "put in the wash",
+        "throw in the wash",
+        "run through the wash",
+        "launder",
+        "hand wash",
+        "洗",
+        "洗一下",
+        "洗一洗",
+        "洗洗",
+        "下水洗",
+        "手洗",
+        "丢洗衣机里洗",
+        "扔洗衣机里",
+        "洗干净",
+        "过遍水"
+      ],
+      "hang_dry": [
+        "hang",
+        "hang up",
+        "hang to dry",
+        "line dry",
+        "hang out",
+        "put on the line",
+        "air dry",
+        "hang out to dry",
+        "晾",
+        "晾起来",
+        "晒",
+        "晒出去",
+        "挂起来晾",
+        "晾上",
+        "晾干",
+        "晾出去",
+        "挂出去",
+        "搭到晾衣杆上",
+        "晾到阳台上",
+        "晒上"
+      ],
+      "fold": [
+        "fold",
+        "fold up",
+        "fold neatly",
+        "give a fold",
+        "fold in half",
+        "叠",
+        "叠好",
+        "叠起来",
+        "叠一下",
+        "叠整齐",
+        "叠一叠",
+        "折好",
+        "折起来",
+        "叠成方块",
+        "叠了"
+      ],
+      "iron": [
+        "iron",
+        "iron out",
+        "press",
+        "give a press",
+        "run the iron over",
+        "smooth out with the iron",
+        "熨",
+        "烫",
+        "熨一下",
+        "烫一下",
+        "熨一熨",
+        "熨平",
+        "烫平",
+        "熨好",
+        "熨烫",
+        "拿熨斗过一下",
+        "熨熨"
+      ]
+    },
+    "items": [
+      {
+        "id": "flax_buttondown",
+        "label": "linen shirt",
+        "names": [
+          "linen shirt",
+          "linen button-down",
+          "linen button up",
+          "button-down",
+          "linen one",
+          "亚麻衬衫",
+          "麻衬衫",
+          "亚麻衬衣",
+          "衬衣",
+          "亚麻那件",
+          "衬衫"
+        ],
+        "generation": 41,
+        "verbs": [
+          "wash",
+          "hang_dry",
+          "fold",
+          "iron"
+        ],
+        "distance": 2.6407,
+        "player_distance": 2.5942,
+        "horizontal": -2.3,
+        "alignment": 0.46257
+      },
+      {
+        "id": "stripe_tee",
+        "label": "striped tee",
+        "names": [
+          "striped tee",
+          "striped T-shirt",
+          "striped shirt",
+          "stripey tee",
+          "stripy top",
+          "T-shirt",
+          "条纹T恤",
+          "条纹短袖",
+          "条纹衫",
+          "条纹那件",
+          "短袖",
+          "T恤"
+        ],
+        "generation": 7,
+        "verbs": [
+          "wash",
+          "hang_dry",
+          "fold",
+          "iron"
+        ],
+        "distance": 0.8766,
+        "player_distance": 0.6363,
+        "horizontal": 0.32,
+        "alignment": 0.86435
+      },
+      {
+        "id": "blue_terry",
+        "label": "blue bath towel",
+        "names": [
+          "blue bath towel",
+          "blue towel",
+          "bath towel",
+          "blue one",
+          "蓝浴巾",
+          "蓝色浴巾",
+          "蓝毛巾",
+          "蓝色那条",
+          "浴巾",
+          "蓝色毛巾"
+        ],
+        "generation": 58,
+        "verbs": [
+          "wash",
+          "hang_dry",
+          "fold"
+        ],
+        "distance": 3.4458,
+        "player_distance": 3.265,
+        "horizontal": 2.9,
+        "alignment": 0.45942
+      },
+      {
+        "id": "pink_guest",
+        "label": "pink hand towel",
+        "names": [
+          "pink hand towel",
+          "pink towel",
+          "hand towel",
+          "pink one",
+          "粉色擦手巾",
+          "粉毛巾",
+          "擦手巾",
+          "粉色毛巾",
+          "粉的那条",
+          "粉色那条",
+          "粉色小毛巾"
+        ],
+        "generation": 205,
+        "verbs": [
+          "wash",
+          "hang_dry",
+          "fold"
+        ],
+        "distance": 1.7388,
+        "player_distance": 1.6279,
+        "horizontal": -1.2,
+        "alignment": 0.67572
+      },
+      {
+        "id": "indigo_skirt",
+        "label": "denim skirt",
+        "names": [
+          "denim skirt",
+          "jean skirt",
+          "skirt",
+          "牛仔裙",
+          "牛仔半裙",
+          "裙子",
+          "牛仔那条",
+          "半身裙"
+        ],
+        "generation": 36,
+        "verbs": [
+          "wash",
+          "hang_dry",
+          "fold",
+          "iron"
+        ],
+        "distance": 2.5313,
+        "player_distance": 2.3,
+        "horizontal": 0,
+        "alignment": 1.0
+      },
+      {
+        "id": "wool_wrap",
+        "label": "wool scarf",
+        "names": [
+          "wool scarf",
+          "woolly scarf",
+          "woolen scarf",
+          "scarf",
+          "羊毛围巾",
+          "毛围巾",
+          "羊毛那条",
+          "围巾"
+        ],
+        "generation": 65,
+        "verbs": [
+          "wash",
+          "fold"
+        ],
+        "distance": 2.093,
+        "player_distance": 1.8768,
+        "horizontal": 1.4,
+        "alignment": 0.66602
+      }
+    ]
+  },
+  {
+    "id": "backstep_planters",
+    "actor": "bo_yu",
+    "addresses": [
+      "Bo",
+      "阿波"
+    ],
+    "verbs": {
+      "water": [
+        "water",
+        "give a drink",
+        "give some water",
+        "give it a drink",
+        "give it some water",
+        "soak",
+        "give a good soak",
+        "浇",
+        "浇花",
+        "浇一下",
+        "浇水",
+        "浇点水",
+        "浇透",
+        "浇一浇",
+        "浇浇",
+        "补点水",
+        "给水",
+        "浇上水",
+        "浇个水"
+      ],
+      "prune": [
+        "prune",
+        "prune back",
+        "trim",
+        "trim back",
+        "trim up",
+        "cut back",
+        "give a trim",
+        "剪",
+        "修剪",
+        "修修",
+        "修一下",
+        "剪枝",
+        "修枝",
+        "剪一剪",
+        "修整",
+        "剪短",
+        "打个顶",
+        "剪掉枯枝",
+        "修一修",
+        "剪一剪枝条"
+      ],
+      "turn_pot": [
+        "turn",
+        "rotate",
+        "turn around",
+        "turn the pot",
+        "give it a turn",
+        "spin around",
+        "转",
+        "转盆",
+        "转一转",
+        "转个面",
+        "转一下",
+        "换个朝向",
+        "转个向",
+        "转半圈",
+        "掉个头",
+        "转过去",
+        "转一面",
+        "转个方向"
+      ],
+      "repot": [
+        "repot",
+        "re-pot",
+        "pot up",
+        "move to a new pot",
+        "put in a bigger pot",
+        "move into a bigger pot",
+        "change the pot",
+        "换盆",
+        "换个盆",
+        "换花盆",
+        "换个大盆",
+        "换个花盆",
+        "移盆",
+        "挪到新盆里",
+        "换个大点的盆",
+        "倒盆",
+        "换只盆",
+        "换大盆"
+      ]
+    },
+    "items": [
+      {
+        "id": "rose_climber",
+        "label": "climbing rose",
+        "names": [
+          "climbing rose",
+          "rose climber",
+          "climber",
+          "藤本月季",
+          "藤月",
+          "爬藤月季",
+          "藤本那棵",
+          "爬藤的月季",
+          "爬藤那盆"
+        ],
+        "generation": 83,
+        "verbs": [
+          "water",
+          "prune",
+          "turn_pot",
+          "repot"
+        ],
+        "distance": 2.7071,
+        "player_distance": 2.7951,
+        "horizontal": 2.5,
+        "alignment": 0.44721
+      },
+      {
+        "id": "patio_rose",
+        "label": "miniature rose",
+        "names": [
+          "miniature rose",
+          "mini rose",
+          "dwarf rose",
+          "小月季",
+          "微型月季",
+          "微月",
+          "迷你月季",
+          "小棵月季",
+          "小的那盆月季"
+        ],
+        "generation": 21,
+        "verbs": [
+          "water",
+          "prune",
+          "turn_pot",
+          "repot"
+        ],
+        "distance": 2.1638,
+        "player_distance": 2.0518,
+        "horizontal": -1.4,
+        "alignment": 0.73106
+      },
+      {
+        "id": "mint_sprigs",
+        "label": "spearmint",
+        "names": [
+          "spearmint",
+          "mint",
+          "mint plant",
+          "pot of mint",
+          "留兰香",
+          "薄荷",
+          "薄荷草",
+          "薄荷那盆",
+          "薄荷盆栽"
+        ],
+        "generation": 144,
+        "verbs": [
+          "water",
+          "prune",
+          "turn_pot",
+          "repot"
+        ],
+        "distance": 2.2432,
+        "player_distance": 2.2,
+        "horizontal": 0,
+        "alignment": 1.0
+      },
+      {
+        "id": "stripe_aloe",
+        "label": "aloe vera",
+        "names": [
+          "aloe vera",
+          "aloe plant",
+          "aloe",
+          "芦荟",
+          "芦荟那盆",
+          "那盆芦荟"
+        ],
+        "generation": 61,
+        "verbs": [
+          "water",
+          "turn_pot",
+          "repot"
+        ],
+        "distance": 0.9784,
+        "player_distance": 0.872,
+        "horizontal": -0.52,
+        "alignment": 0.80274
+      },
+      {
+        "id": "kumquat_tree",
+        "label": "kumquat tree",
+        "names": [
+          "kumquat tree",
+          "kumquat",
+          "little kumquat",
+          "金桔树",
+          "金桔",
+          "金橘",
+          "金橘树",
+          "小金桔",
+          "金桔那棵"
+        ],
+        "generation": 192,
+        "verbs": [
+          "water",
+          "prune",
+          "turn_pot",
+          "repot"
+        ],
+        "distance": 4.1195,
+        "player_distance": 3.9962,
+        "horizontal": -3.4,
+        "alignment": 0.52549
+      },
+      {
+        "id": "ball_cactus",
+        "label": "barrel cactus",
+        "names": [
+          "barrel cactus",
+          "round cactus",
+          "cactus",
+          "仙人球",
+          "球形仙人掌",
+          "仙人掌",
+          "那颗仙人球"
+        ],
+        "generation": 109,
+        "verbs": [
+          "water",
+          "turn_pot",
+          "repot"
+        ],
+        "distance": 1.799,
+        "player_distance": 1.831,
+        "horizontal": 1.05,
+        "alignment": 0.81923
+      }
+    ]
+  },
+  {
+    "id": "elm_return_desk",
+    "actor": "mia_sun",
+    "addresses": [
+      "Mia",
+      "小米"
+    ],
+    "verbs": {
+      "scan": [
+        "scan",
+        "scan in",
+        "scan the barcode",
+        "scan the bar code",
+        "read the barcode",
+        "run through the scanner",
+        "run under the scanner",
+        "扫码",
+        "扫",
+        "扫一下",
+        "扫一下码",
+        "扫条码",
+        "扫个码",
+        "扫条形码",
+        "过一下扫码器",
+        "扫一下条码",
+        "扫入",
+        "刷条码",
+        "扫下"
+      ],
+      "stamp": [
+        "stamp",
+        "date stamp",
+        "date-stamp",
+        "stamp the date",
+        "put a stamp on",
+        "stamp in",
+        "盖章",
+        "盖个章",
+        "盖上章",
+        "敲章",
+        "盖日期章",
+        "盖个日期章",
+        "盖戳",
+        "盖个戳",
+        "盖一下章",
+        "盖个日期",
+        "敲个章"
+      ],
+      "reshelve": [
+        "reshelve",
+        "re-shelve",
+        "shelve",
+        "put back on the shelf",
+        "put away on the shelf",
+        "put on the shelf",
+        "return to the shelf",
+        "归架",
+        "放回去",
+        "上架",
+        "放回书架",
+        "放回架子上",
+        "摆回去",
+        "放上书架",
+        "放回原位",
+        "摆回书架",
+        "放回架上",
+        "还到架上"
+      ],
+      "set_aside": [
+        "set aside",
+        "put aside",
+        "hold",
+        "save for me",
+        "keep aside",
+        "put to one side",
+        "hold back",
+        "留着",
+        "留一下",
+        "留给我",
+        "留一本",
+        "留出来",
+        "留一留",
+        "先放一边",
+        "放一边",
+        "搁一边",
+        "搁旁边",
+        "单独放",
+        "单放",
+        "留给",
+        "给我留",
+        "单独留着"
+      ]
+    },
+    "items": [
+      {
+        "id": "street_atlas",
+        "label": "city atlas",
+        "names": [
+          "city atlas",
+          "street atlas",
+          "atlas",
+          "map book",
+          "city map book",
+          "城市地图册",
+          "地图册",
+          "市区地图册",
+          "交通地图册",
+          "城市地图"
+        ],
+        "generation": 631,
+        "verbs": [
+          "scan",
+          "stamp",
+          "reshelve",
+          "set_aside"
+        ],
+        "distance": 2.0164,
+        "player_distance": 1.9474,
+        "horizontal": 1.45,
+        "alignment": 0.66755
+      },
+      {
+        "id": "rail_table",
+        "label": "train timetable",
+        "names": [
+          "train timetable",
+          "rail timetable",
+          "train schedule",
+          "rail schedule",
+          "timetable",
+          "列车时刻表",
+          "火车时刻表",
+          "时刻表",
+          "铁路时刻表",
+          "火车表"
+        ],
+        "generation": 12,
+        "verbs": [
+          "scan",
+          "reshelve",
+          "set_aside"
+        ],
+        "distance": 1.8453,
+        "player_distance": 1.9,
+        "horizontal": 0,
+        "alignment": 1.0
+      },
+      {
+        "id": "fungi_guide",
+        "label": "mushroom field guide",
+        "names": [
+          "mushroom field guide",
+          "mushroom guide",
+          "mushroom book",
+          "fungi guide",
+          "mushrooms",
+          "蘑菇图鉴",
+          "菌菇图鉴",
+          "真菌图鉴",
+          "蘑菇那本",
+          "蘑菇书",
+          "讲蘑菇的"
+        ],
+        "generation": 206,
+        "verbs": [
+          "scan",
+          "stamp",
+          "reshelve",
+          "set_aside"
+        ],
+        "distance": 0.5215,
+        "player_distance": 0.653,
+        "horizontal": -0.42,
+        "alignment": 0.7657
+      },
+      {
+        "id": "wild_blooms",
+        "label": "wildflower field guide",
+        "names": [
+          "wildflower field guide",
+          "wildflower guide",
+          "wildflower book",
+          "flower guide",
+          "wildflowers",
+          "野花图鉴",
+          "野花那本",
+          "野花图谱",
+          "野花书",
+          "讲野花的"
+        ],
+        "generation": 117,
+        "verbs": [
+          "scan",
+          "stamp",
+          "reshelve",
+          "set_aside"
+        ],
+        "distance": 3.2973,
+        "player_distance": 3.1977,
+        "horizontal": 2.85,
+        "alignment": 0.45346
+      },
+      {
+        "id": "bird_monthly",
+        "label": "birdwatching magazine",
+        "names": [
+          "birdwatching magazine",
+          "birding magazine",
+          "bird magazine",
+          "magazine",
+          "birding mag",
+          "观鸟杂志",
+          "鸟类杂志",
+          "观鸟那本",
+          "杂志",
+          "观鸟月刊"
+        ],
+        "generation": 58,
+        "verbs": [
+          "scan",
+          "reshelve",
+          "set_aside"
+        ],
+        "distance": 1.858,
+        "player_distance": 1.9912,
+        "horizontal": -1.25,
+        "alignment": 0.77841
+      },
+      {
+        "id": "orbit_comic",
+        "label": "space comic",
+        "names": [
+          "space comic",
+          "comic book",
+          "comic",
+          "space comic book",
+          "太空漫画",
+          "太空漫画书",
+          "漫画书",
+          "漫画",
+          "太空那本"
+        ],
+        "generation": 343,
+        "verbs": [
+          "scan",
+          "stamp",
+          "reshelve",
+          "set_aside"
+        ],
+        "distance": 2.4244,
+        "player_distance": 2.5766,
+        "horizontal": -2.33,
+        "alignment": 0.42692
+      }
+    ]
+  }
+]

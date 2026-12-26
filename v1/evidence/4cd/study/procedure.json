@@ -1,0 +1,38 @@
+{
+  "files": {
+    "commitments.json": "3bb9cbbdd0f9b9e9c03d877cfb07f694a91ee041467860cdbb83cdb324764a5f",
+    "freeze.json": "c03b7546b42f789cbd624706be870092aba911fb46553e3f21a464b0078d23ff"
+  },
+  "groups": [
+    "A",
+    "B"
+  ],
+  "hosts": [
+    "dotnet",
+    "godot",
+    "unity"
+  ],
+  "jobs": [
+    "reader",
+    "warm",
+    "port"
+  ],
+  "modes": [
+    "passive",
+    "all",
+    "before",
+    "after",
+    "denied",
+    "late_deny",
+    "changed",
+    "replace",
+    "interrupt_guard",
+    "interrupt_write",
+    "new_input",
+    "roll_back",
+    "timeout",
+    "too_late",
+    "edit_frame",
+    "lost_ack"
+  ]
+}

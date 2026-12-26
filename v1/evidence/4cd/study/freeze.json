@@ -1,0 +1,31 @@
+{
+  "assessment": {
+    "assess.py": "d8f67d772206fb171f63cc5d7133ac5f0d2383373e82f9aca7865fc79aa4b709",
+    "form.py": "f223bb30e80182dd23664b61285c22953d091b50e785706c2c780767c2b6a830",
+    "ledger.py": "b5bdc9a0f4978f413ce6a68ce5766bbc4bd2da1ee3c347632e1b9ea7a7e16c3f",
+    "runtime.py": "27a284a14c742b5a6b61a5b16c753fcfe9cfd17040b885fc939235be8be9ec22",
+    "scores.py": "a797dd2c2296d847d224843d51b09577a318dceaf540527c8a4de63107462ef4"
+  },
+  "denySources": [
+    "35381932173d28770d20545e357d75ad0ccddb6a4707ce9254578fc655303985",
+    "c57f41c174f9007b045fc15eebb3bdafb5369365b3f0ce847d492cd365ab3072"
+  ],
+  "exclusions": {
+    "scene": 1627,
+    "text": 106265
+  },
+  "package": {
+    "developerSHA256": "d3c5f23dfa8536774f43a123088d1b4ea6ceacac79cde97b112d48fac297c391",
+    "devkitSHA256": "dbfbf0ab93bee03d8f6dba29e9a0953e4d0364236501802c263a657971f64b3b",
+    "files": 575
+  },
+  "purpose": "prospective-4CD",
+  "rules": {
+    "PROTOCOL.md": "0e2df656eee97978fa5177bf9bba00d58ec5ad53a907cc01d480ccd24fd3964c",
+    "PROTOCOL.zh-CN.md": "2db4d1c72ee2c8da2645a61dbda9640a38c25694443d1898d3f75b7f90a7d0df",
+    "ROLES.md": "066f74cebfd3974080ba4aac7b9a5146efc98cf892c75f011cfefcc247c113f1",
+    "ROLES.zh-CN.md": "3e744f3f40a62953efad777cc53430dd490777ce15691a85a690137822cfa55b",
+    "deny.json": "4571e7d819f94758f64b2215c640aea43f176f1ba8a0fd911e0fb61453915c3f"
+  },
+  "schema": "gamecue.assessment.4.v1"
+}

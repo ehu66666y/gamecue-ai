@@ -20,6 +20,19 @@ class TextTests(unittest.TestCase):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 scan(value)
 
+    def test_engine_guide_version(self):
+        import export
+        for title in ("# GameCue AI in your project", "# 在自己的项目里使用 GameCue AI"):
+            data = (title + "\n\nGameCue AI\n").encode()
+            expected = title.replace("GameCue AI", "GameCue AI " + export.VERSION)
+            stamped = export.engine_guide(data)
+            self.assertEqual(stamped, (expected + "\n\nGameCue AI\n").encode())
+            with self.assertRaises(ValueError):
+                export.engine_guide(stamped)
+        for header in (b"# Other\n", b"GameCue AI\n", b"# GameCue AI 0.9.7\n"):
+            with self.assertRaises(ValueError):
+                export.engine_guide(header)
+
     def test_skill_metadata(self):
         def check(name, value, extra=""):
             skill(name, f"---\nname: {name}\ndescription: {value}\n{extra}---\n\n# Task\n")

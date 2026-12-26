@@ -1,4 +1,4 @@
-# GameCue AI 1.0.0-rc.1 in your project
+# GameCue AI in your project
 
 [简体中文](README.zh-CN.md)
 

@@ -48,7 +48,7 @@ def collect():
     feed(*mutate(*reversals.contrasts()))
     # A sealed study becomes public development history for later studies.
     # Only add a directory here after its primary evidence has been sealed.
-    for code in ("4ab",):
+    for code in ("4ab", "4cd"):
         for panel in ("A", "B"):
             open_set = ROOT / "evidence" / code / "study" / panel / "open"
             views = history.read(open_set / "worlds.json")
