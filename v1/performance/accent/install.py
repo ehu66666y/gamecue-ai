@@ -7,13 +7,17 @@ INSTRUCTIONS = ("Read the situation. Is this a strong moment for emphasis? "
                 "The current tone of voice is the main clue. Answer only Yes or No.")
 
 
+CONTEXT = ("Consider what just happened, the stakes, and the speaker's tone. "
+           "Is this a moment for emphasis? Answer only Yes or No.")
+
+
 def projection(filename):
     text = (HERE / filename).read_text(encoding="utf-8")
     if text.count("@INSTRUCTIONS@") != 1:
         raise ValueError("Missing accent instruction slot in " + filename)
     extra = filename.replace("projection.", "delivery.")
     return ((HERE / extra).read_text(encoding="utf-8").rstrip() + "\n\n" +
-            text.replace("@INSTRUCTIONS@", INSTRUCTIONS))
+            text.replace("@INSTRUCTIONS@", INSTRUCTIONS).replace("@CONTEXT@", CONTEXT))
 
 
 def install(files, cs, gd, replace):
@@ -50,7 +54,8 @@ def install(files, cs, gd, replace):
             {
                 prompt = LocalStoryWire.Accent(instructions, prompt, delivery);
                 if (!Printable(prompt, 4096)) return request.Result("", "invalid");
-                instructions = LocalStoryWire.AccentInstructions;
+                instructions = delivery != null && delivery.ContainsKey(":")
+                    ? LocalStoryWire.ContextInstructions : LocalStoryWire.AccentInstructions;
                 if (Stopped(request)) return request.Result("", "timeout");
             }
 ''' + anchor)
@@ -89,7 +94,7 @@ func _start_native(directory: String, expected_sha256: String, accent: bool, del
 		if accent and not directory.is_empty() and request.count == 1 and not _stopped(request):
 			prompt = Wire.new().accent(instructions, prompt, delivery)
 			valid = _printable(prompt, 4096)
-			instructions = Wire.ACCENT_INSTRUCTIONS
+			instructions = Wire.CONTEXT_INSTRUCTIONS if delivery.has(":") else Wire.ACCENT_INSTRUCTIONS
 		if valid and not _stopped(request):''')
     replace(files, worker, "request.instructions, request.prompt]", "instructions, prompt]")
 

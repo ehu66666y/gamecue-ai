@@ -82,6 +82,53 @@ def vectors():
     return "\n".join(rows) + "\n"
 
 
+def context_vectors():
+    """Explicit expected text shared by the parser, the .NET pipe and the Godot pipe."""
+    rows = []
+    style = {"": "", "+": " This moment calls for a clear, emphatic delivery.",
+             "-": " The speaker needs quiet restraint here, without emphasis."}
+
+    def seen(name, age=0, scene="roof", plot="pause"):
+        return dict(kind="observed", id=name, age_s=age, scene=scene, plot=plot, beat="watch", tone="plain")
+
+    def line(expected, tone="calm", plot="pause", recent=(), present="", action="vote", corrupt=False):
+        data = dict(v=1, scene="roof", plot=plot, beat="look_up", tone=tone, choices=["palm_out"],
+                    traits=[], recent=list(recent), habits=[dict(id=s, count=0, weight=0) for s in ("none","palm_out")])
+        if corrupt:
+            data["scope"] = "extra"
+        text = json.dumps(data, ensure_ascii=True, separators=(",", ":"))
+        prefix = "Gesture: palm out. Scene: roof. " + plot + ". "
+        sample = prefix + (present + ". " if present else "") + "Speaking: look up. Tone: " + tone + "."
+        rows.append("\t".join(("1", "story", text, "-" if corrupt else sample + style[expected], action)))
+
+    line("-")
+    line("+", plot="deal")
+    line("-", tone="subdued", plot="deal")
+    line("+", tone="bright", plot="funeral")
+    line("-", tone="plain", plot="funeral")
+    line("", tone="plain")
+    line("", tone="unlisted")
+    line("+", recent=[seen("alert", 5)], present="alert")
+    line("-", recent=[seen("alert", 6)])
+    line("-", recent=[seen("alert", scene="cave")])
+    line("-", recent=[seen("alert", plot="deal")])
+    line("-", tone="bold", recent=[seen("grief")], present="grief")
+    line("-", tone="bold", recent=[seen("grief"), seen("alert")], present="grief, alert")
+    line("-", tone="bold", recent=[seen("alert"), seen("grief")], present="alert, grief")
+    line("-", plot="deal", recent=[seen("grief", plot="deal")], present="grief")
+    line("+", recent=[seen("grief", 2), seen("alert", 1)], present="alert")
+    line("+", recent=[seen("alert", 1), seen("grief", 2)], present="alert")
+    line("-", recent=[seen("alert", 2), seen("wind", 1)], present="wind")
+    line("-", recent=[seen("alert", 2), seen("fog", 1)], present="fog")
+    line("+", recent=[seen("alert", 1), seen("alert", 1)], present="alert")
+    line("+", recent=[seen("grief", 2), seen("alert", 2), seen("alert", 1)], present="alert")
+    line("", corrupt=True)
+    line("+", plot="deal", action="cancel")
+    line("+", plot="deal", action="timeout")
+    line("-")
+    return "\n".join(rows) + "\n"
+
+
 def run(root, *args):
     env = dict(os.environ, TMP=str(root), TEMP=str(root), TMPDIR=str(root), HOME=str(root),
                USERPROFILE=str(root), APPDATA=str(root), LOCALAPPDATA=str(root),
@@ -118,9 +165,9 @@ def dotnet(root, sdk, dev):
     shutil.copyfile(HERE / "AccentChecks.cs", root / "AccentChecks.cs")
     output = compile_project(root, sdk)
     if os.name == "nt":
-        for mode in ("accent", "standard", "directed"):
+        for mode in ("accent", "standard", "directed", "context"):
             shutil.copytree(output, root / mode)
-            shutil.copyfile(root / "vectors.tsv", root / mode / "vectors.tsv")
+            shutil.copyfile(root / ("context.tsv" if mode == "context" else "vectors.tsv"), root / mode / "vectors.tsv")
     return run(root, sdk, output / "StoryWorker.dll")
 
 
@@ -174,6 +221,8 @@ def main():
         root = Path(temp)
         data = vectors()
         (root / "vectors.tsv").write_text(data, encoding="ascii", newline="\n")
+        extra = context_vectors()
+        (root / "context.tsv").write_text(extra, encoding="ascii", newline="\n")
         receipts = set()
         for run_host, tool in ((dotnet, args.dotnet), (godot, args.engine)):
             if tool:
@@ -183,7 +232,7 @@ def main():
                 expected = f"ACCENT PASS {len(data.splitlines())} pipe={int(os.name == 'nt')}"
                 if log.splitlines().count(expected) != 1:
                     raise ValueError(log[-1800:])
-                print(run_host.__name__, expected)
+                print(run_host.__name__, expected, "context", len(extra.splitlines()))
                 receipt = cue_checks(root / ("cue-" + run_host.__name__), exe, dev, run_host is godot)
                 receipts.add(receipt)
                 print(run_host.__name__, "CUE PASS", receipt)

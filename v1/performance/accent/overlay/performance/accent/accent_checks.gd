@@ -12,6 +12,29 @@ const SOFT := " The speaker sounds subdued and gentle."
 const LOUD := " The speaker sounds emphatic and lively."
 
 
+const CONTEXT := "GCVM2\no:alert\t+\no:grief\t-\no:wind\t?\np:deal\t+\np:funeral\t-\nt:bold\t++\nt:bright\t+\nt:calm\t-\nt:plain\t?\nt:subdued\t--\n"
+
+
+func _check_context(rows: PackedStringArray) -> bool:
+	var table := Wire.read_delivery(CONTEXT, CONTEXT.sha256_text())
+	if not table.is_read_only() or table.size() != 11 or table.get("t:subdued") != -2:
+		return false
+	if Wire.CONTEXT_INSTRUCTIONS != ("Consider what just happened, the stakes, and the speaker's tone. " +
+			"Is this a moment for emphasis? Answer only Yes or No."):
+		return false
+	for line in rows:
+		var row := line.split("\t")
+		if Wire.new().accent(_instructions(row), row[2], table) != ("" if row[3] == "-" else row[3]):
+			print("Context projection mismatch: ", row[2])
+			return false
+	for bad in ["A\t+", "o:\t?", "x:door\t?", "p:a:b\t?", "o:first\t--", "p:other\t++",
+			"t:x\t+++", "t:z\t-\np:a\t+", "p:x\t?\np:x\t+", "o:人\t?"]:
+		var value := "GCVM2\n" + String(bad) + "\n"
+		if not Wire.read_delivery(value, value.sha256_text()).is_empty():
+			return false
+	return Wire.read_delivery(CONTEXT.replace("alert", "alarm"), CONTEXT.sha256_text()).is_empty()
+
+
 func _check_delivery(row: PackedStringArray) -> bool:
 	var cues := Wire.read_delivery(DELIVERY, DELIVERY.sha256_text())
 	if not cues.is_read_only() or cues.size() != 3 or cues.get("Quiet-2.0") != -1 or cues.get("Rest") != 0 or cues.get("quick") != 1:
@@ -63,8 +86,11 @@ func _reply(worker: Worker, job: int) -> Worker.Reply:
 	return null
 
 
-func _exercise(worker: Worker, rows: PackedStringArray, accent: bool, directed := false) -> bool:
-	var path := ProjectSettings.globalize_path("res://directed" if directed else ("res://accent" if accent else "res://standard"))
+func _exercise(worker: Worker, rows: PackedStringArray, mode: String) -> bool:
+	var accent := mode != "standard"
+	var directed := mode in ["directed", "context"]
+	var table := CONTEXT if mode == "context" else DELIVERY
+	var path := ProjectSettings.globalize_path("res://" + mode)
 	var pin := FileAccess.get_sha256(path.path_join("StoryWorker.exe"))
 	if accent:
 		var bad := Worker.new()
@@ -75,7 +101,7 @@ func _exercise(worker: Worker, rows: PackedStringArray, accent: bool, directed :
 	if worker.start_directed(path, pin, DELIVERY, "0".repeat(64)):
 		return false
 	if directed:
-		if not worker.start_directed(path, pin, DELIVERY, DELIVERY.sha256_text()):
+		if not worker.start_directed(path, pin, table, table.sha256_text()):
 			return false
 	elif not (worker.start_accent(path, pin) if accent else worker.start(path, pin)):
 		return false
@@ -121,7 +147,8 @@ func _passthrough(worker: Worker) -> bool:
 
 
 func _check(rows: PackedStringArray) -> bool:
-	if not _check_delivery(rows[0].split("\t")):
+	var context := FileAccess.get_file_as_string("res://context.tsv").split("\n", false)
+	if not _check_context(context) or not _check_delivery(rows[0].split("\t")):
 		return false
 	if Wire.ACCENT_INSTRUCTIONS != EXPECTED or Wire.new().accent(Advisor.INSTRUCTIONS, "") != "":
 		return false
@@ -139,9 +166,9 @@ func _check(rows: PackedStringArray) -> bool:
 	if not ok:
 		return false
 	if OS.get_name() == "Windows":
-		for mode in ["accent", "standard", "directed"]:
+		for mode in ["accent", "standard", "directed", "context"]:
 			var worker := Worker.new()
-			ok = _exercise(worker, rows, mode != "standard", mode == "directed")
+			ok = _exercise(worker, context if mode == "context" else rows, mode)
 			worker.close()
 			if not ok:
 				return false

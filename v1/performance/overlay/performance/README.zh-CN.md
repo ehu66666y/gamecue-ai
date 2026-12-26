@@ -1,6 +1,6 @@
 # 阿翎这句话要抬手吗？
 
-[English](README.md) · [Godot 4.8](runtime/gesture_performance.gd) · [Unity / C# 8](runtime/GesturePerformance.cs)
+[English](README.md) · [Godot 4.8](runtime/gesture_performance.gd) · [Unity / C# 8](runtime/GesturePerformance.cs) · [剧情、见闻与语气](delivery/README.zh-CN.md)
 
 客人只摇了两下银铃，阿翎却听见了第三声。她可以抬起食指，示意客人再听一次。若右手正忙，游戏会在询问模型前排除抬指。说到一半右手被占用，正在播放的姿势立即归零，台词继续。
 

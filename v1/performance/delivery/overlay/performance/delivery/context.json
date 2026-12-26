@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "tones": {
+    "notice": "a calm public statement",
+    "urgent": "an urgent warning",
+    "whisper": "whispered aside"
+  },
+  "plots": {
+    "debt": "The visitor has broken a written agreement",
+    "loss": "The visitor has just learned about a death in the family"
+  },
+  "observations": {
+    "signal": "An alarm interrupts the routine",
+    "pause": "A guest is trying not to cry"
+  },
+  "contextMilli": 30,
+  "strongToneMilli": 50,
+  "minimumMilli": 5
+}

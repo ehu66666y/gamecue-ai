@@ -52,9 +52,12 @@ def read_profile(spec):
     require(isinstance(tones, dict) and 1 <= len(tones) <= 4096
             and all(MARKER.fullmatch(key) for key in tones), "invalid-markers")
     tones = {k: prose(v) for k, v in sorted(tones.items())}
-    anchors = spec.get("anchors")
+    return tones, *options(spec)
+
+
+def read_banks(anchors, default):
     if anchors is None:
-        anchors = storage.read(HERE / "anchors.json")
+        anchors = storage.read(HERE / default)
     require(isinstance(anchors, dict) and set(anchors) == {"expressive", "restrained"}, "invalid-banks")
     banks = []
     for key in ("expressive", "restrained"):
@@ -65,6 +68,10 @@ def read_profile(spec):
     all_words = banks[0]+banks[1]
     require(len({unicodedata.normalize("NFKC", s.strip()).casefold() for s in all_words}) == len(all_words),
             "duplicate-anchor")
+    return banks
+
+
+def options(spec):
     prefixes = spec.get("prefixes", {})
     require(isinstance(prefixes, dict) and len(prefixes) <= 16 and
             all(DIGEST.fullmatch(k) for k in prefixes), "invalid-prefix-map")
@@ -74,7 +81,7 @@ def read_profile(spec):
     votes = spec.get("minimumVotes", 0)
     require(type(threshold) is int and 0 <= threshold <= 2000 and type(votes) is int
             and 0 <= votes <= 16, "invalid-threshold")
-    return tones, banks, prefixes, threshold, votes
+    return read_banks(spec.get("anchors"), "anchors.json"), prefixes, threshold, votes
 
 
 def active_sources(root: Path):
@@ -144,23 +151,90 @@ def render(choices):
                                 for marker in sorted(choices))).encode("ascii")
 
 
-def compile_hints(spec, models, work, backend, threads):
-    tones, banks, prefixes, minimum, votes = read_profile(spec)
+def context_profile(spec):
+    """Read author prose by channel. Identical marker names may have different meanings."""
+    require(type(spec) is dict and type(spec.get("version")) is int and spec.get("version") == 2,
+            "invalid-profile")
+    require(set(spec) <= {"version", "tones", "plots", "observations", "anchors", "situations",
+                          "prefixes", "minimumMilli", "minimumVotes", "contextMilli", "strongToneMilli"},
+            "invalid-context-profile")
+    fields = {"t": "tones", "p": "plots", "o": "observations"}
+    entries = {}
+    for key, name in fields.items():
+        if name not in spec:
+            continue
+        values = spec[name]
+        require(type(values) is dict and values and len(values) <= 4096 and
+                all(type(label) is str and MARKER.fullmatch(label) for label in values), "invalid-markers")
+        entries.update({key + ":" + label: prose(text) for label, text in values.items()})
+    require(1 <= len(entries) <= 4096, "invalid-context-size")
+    tone, prefixes, minimum, votes = options({"minimumMilli": 5, **spec})
+    require("situations" not in spec or type(spec["situations"]) is dict, "invalid-banks")
+    situation = read_banks(spec.get("situations"), "situations.json")
+    threshold, strong = spec.get("contextMilli", 30), spec.get("strongToneMilli", 50)
+    require(all(type(v) is int and 1 <= v <= 2000 for v in (threshold, strong)), "invalid-salience")
+    return entries, {"t": tone, "o": situation, "p": situation}, prefixes, minimum, votes, threshold, strong
+
+
+def context_vote(tag, scores, minimum, votes, threshold, strong):
+    if tag == "t":
+        side = vote(scores, minimum, votes)
+        if side != "?" and abs(math.fsum(scores) / len(scores)) >= strong:
+            return side * 2
+        return side
+    # Context gets to steer a line only on unanimous, well separated evidence.
+    # Votes for a sentence never depend on how often it occurs in this project.
+    if min(scores) >= threshold:
+        return "+"
+    if max(scores) <= -threshold:
+        return "-"
+    return "?"
+
+
+def measure(models, work, backend, threads, by_key, banks, prefixes, votes, decide):
+    """Share each vector and each (bank, text) comparison across marker names."""
     require(1 <= len(models) <= 16 and votes <= len(models), "invalid-panel")
     require(type(threads) is int and 1 <= threads <= 16, "invalid-threads")
-    samples = sorted(set(banks[0]+banks[1]+list(tones.values())))
-    panel, sources = [], []
+    lookups = sorted(set(by_key.values()))
+    tags = {tag for tag, _ in lookups}
+    samples = sorted({text for _, text in lookups} | {s for tag in tags for group in banks[tag] for s in group})
+    sources = []
+    panel = {lookup: [] for lookup in lookups}
     with cache.transaction(work) as database:
         for pin, (source, default) in sorted(models.items()):
             require(DIGEST.fullmatch(pin) and host.inspect_model(source) == pin, "wrong-encoder")
             prefix = prose(prefixes.get(pin, default), prefix=True)
-            vectors = cache.Vectors(database, backend, source, pin, {"prefix": prefix}, threads)
-            values = vectors.fetch(samples)
-            group = {text: margin(banks, values, text) for text in set(tones.values())}
-            panel.append(group)
-            sources.append(dict(model=pin, shape=vectors.shape, reused=vectors.hits, encoded=vectors.encoded,
+            vectorizer = cache.Vectors(database, backend, source, pin, {"prefix": prefix}, threads)
+            values = vectorizer.fetch(samples)
+            for tag, text in lookups:
+                panel[tag, text].append(margin(banks[tag], values, text))
+            sources.append(dict(model=pin, shape=vectorizer.shape, reused=vectorizer.hits, encoded=vectorizer.encoded,
                                 prefixDigest=sha256(prefix.encode()).hexdigest()))
-    decisions = {marker: vote([row[text] for row in panel], minimum, votes) for marker, text in tones.items()}
+    return {key: decide(key, panel[by_key[key]]) for key in sorted(by_key)}, sources
+
+
+def compile_context(spec, models, work, backend, threads):
+    items, banks, prefixes, minimum, votes, threshold, strong = context_profile(spec)
+    def direct(key, scores):
+        return context_vote(key[0], scores, minimum, votes, threshold, strong)
+
+    by_key = {key: ("t" if key[0] == "t" else "p", value) for key, value in items.items()}
+    decisions, sources = measure(models, work, backend, threads, by_key, banks, prefixes, votes, direct)
+    blob = ("GCVM2\n" + "".join(k + "\t" + val + "\n" for k, val in decisions.items())).encode("ascii")
+    counts = {tag: {choice: sum(k[0] == tag and x == choice for k, x in decisions.items())
+                    for choice in ("++", "+", "?", "-", "--")} for tag in sorted({key[0] for key in decisions})}
+    return blob, dict(sha256=sha256(blob).hexdigest(), bytes=len(blob), sources=sources, counts=counts,
+                      rule="context-consensus-v2", profile=host.fingerprint([spec, banks]),
+                      contextMilli=threshold, strongToneMilli=strong)
+
+
+def compile_hints(spec, models, work, backend, threads):
+    if isinstance(spec, dict) and spec.get("version") == 2:
+        return compile_context(spec, models, work, backend, threads)
+    tones, banks, prefixes, minimum, votes = read_profile(spec)
+    by_key = {key: ("t", value) for key, value in tones.items()}
+    decisions, sources = measure(models, work, backend, threads, by_key, {"t": banks}, prefixes, votes,
+                                lambda _, scores: vote(scores, minimum, votes))
     content = render(decisions)
     return content, dict(sha256=sha256(content).hexdigest(), bytes=len(content), sources=sources,
                          counts={symbol:list(decisions.values()).count(symbol) for symbol in "+-?"},
@@ -195,7 +269,10 @@ def main():
     args = cli.parse_args()
     try:
         spec = storage.read(local(args.profile))
-        read_profile(spec)
+        if isinstance(spec, dict) and spec.get("version") == 2:
+            context_profile(spec)
+        else:
+            read_profile(spec)
         if args.state:
             root = local(args.state)
             models, stamp = active_sources(root)

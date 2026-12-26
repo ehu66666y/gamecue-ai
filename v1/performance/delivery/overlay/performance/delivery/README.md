@@ -17,6 +17,15 @@ python -ISB -X utf8 performance/delivery/build_table.py --profile performance/de
 - Keep the private cache on the development machine. Model, runtime identity, preprocessing prefix, vector shape and thread count define compatibility. Identical inputs can be compiled again without `--engine` and `--runtime` once cached. A changed sentence needs just its own new vector in each affected space. Changing a threshold or ID alone needs no new vectors. Changing one encoder rebuilds only that member's vectors. The ordinary motion and dialogue heads are independent.
 - `--threads` is per encoder, 1–16, default 4. Members are evaluated in sequence. Use short descriptions within the encoder's context window. Keep invalidation failures visible. Rebuild in a fresh private cache if the original is corrupt.
 
+## Let a situation change the same line
+
+Replace `example.json` in the compile command with [context.json](context.json) to opt into version 2. Imagine a speaker quietly saying “We had an agreement.” A broken promise might warrant emphasis. A recent bereavement might call for restraint. Describe the situation without giving away the desired gesture. The worker reviews the opportunity and the motion layer controls amplitude.
+
+- `tones`, `plots` and `observations` each map short markers to one description. Include at least one channel and at most 4,096 entries in total. Channels can reuse a name. Give an actor only the plot information and events available to that actor.
+- The compiler uses separate voice and [situation anchors](situations.json). Override `situations` if these examples do not fit the language or social conventions of your story. Identical sentences share vectors. Only markers and hint strengths ship. For voice, `minimumMilli` defaults to 5 in version 2 and remains 0 in version 1. For plot and observation, every selected encoder must agree and individually clear `contextMilli` (30 by default). Otherwise the hint is `?`.
+- Only the newest observations in the same scene and plot over the last five seconds are eligible. A newer unknown event supersedes an older hint. Conflicting simultaneous events or a disagreement between plot and observation suggest restraint. Otherwise a clear observation takes priority. Preserve emphatic delivery and strongly subdued delivery (`strongToneMilli` defaults to 50), then use the plot to inform a weak cue. Thresholds are similarity differences in thousandths.
+- Use the same `StartDirected` or `start_directed` call below. Unknown entries supply no extra hint. The worker can disagree. The host can drop a pose on stale input, interruption or a busy hand. Upgrade the parser and worker integration together. Older clients reject `GCVM2`. Existing `GCVM1` tables keep their original interpretation.
+
 ## Bind at launch
 
 Use an already verified native Windows worker folder, its executable pin, the table decoded as ASCII with LF line ends intact and the separate trusted table pin.

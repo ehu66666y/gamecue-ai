@@ -43,7 +43,9 @@
     "performance/delivery/anchors.json",
     "performance/delivery/build_table.py",
     "performance/delivery/check.py",
-    "performance/delivery/example.json"
+    "performance/delivery/example.json",
+    "performance/delivery/situations.json",
+    "performance/delivery/context.json"
   ],
   "sessions": [
     "sessions/README.md",

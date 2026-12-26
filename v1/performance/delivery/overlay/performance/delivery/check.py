@@ -103,6 +103,43 @@ class DeliveryChecks(unittest.TestCase):
             self.run_table(profile(), {})
         self.assertEqual(self.backend.calls, [])
 
+    def test_context_profile(self):
+        spec = dict(profile(), version=2, observations={"firm": "低声", "high": "urgent"},
+                    plots={"firm": "matter of fact"}, situations=profile()["anchors"])
+        cold, report = self.run_table(spec)
+        self.assertEqual(cold, b"GCVM2\no:firm\t-\no:high\t+\np:firm\t?\nt:dry\t?\nt:firm\t++\nt:shy\t--\n")
+        self.assertEqual(report["rule"], "context-consensus-v2")
+        self.assertEqual(report["counts"]["o"]["+"], 1)
+        self.assertEqual(report["counts"]["t"]["--"], 1)
+        self.assertTrue(all(m["encoded"] == 5 for m in report["sources"]))
+        changed, warm = self.run_table(dict(spec, observations={"other": "低声"}))
+        self.assertNotEqual(cold, changed)
+        self.assertTrue(all(m["encoded"] == 0 for m in warm["sources"]))
+        _, fresh = self.run_table(dict(spec, plots={"firm": "new plot"}))
+        self.assertTrue(all(m["encoded"] == 1 for m in fresh["sources"]))
+        self.assertTrue(table.context_profile(storage.read(table.HERE / "context.json")))
+
+    def test_context_salience(self):
+        cue = table.context_vote
+        for slot in ("o", "p"):
+            self.assertEqual(cue(slot, [60, -1], 0, 0, 30, 50), "?")
+            self.assertEqual(cue(slot, [60, 29], 0, 0, 30, 50), "?")
+            self.assertEqual(cue(slot, [60, 30], 0, 0, 30, 50), "+")
+            self.assertEqual(cue(slot, [-60, -30], 0, 0, 30, 50), "-")
+        self.assertEqual(cue("t", [40, 59], 0, 0, 30, 50), "+")
+        self.assertEqual(cue("t", [-40, -60], 0, 0, 30, 50), "--")
+        self.assertEqual(cue("t", [120, -2], 0, 2, 30, 50), "?")
+        self.assertEqual(cue("t", [12, 8], 10, 2, 30, 50), "?")
+        # One profile may share spellings across channels without merging references.
+        self.assertTrue(table.context_profile(dict(version=2, plots={"ok": "a single event"})))
+        for fields in ({"plots": {}}, {"plots": []}, {"tones": {"t:loud": "loud"}},
+                       {"plots": {"x": "a"}, "situations": None}, {"plots": {"x": "a"}, "version": 2.0},
+                       {"plots": {"x": "a"}, "extra": 1}, {"plots": {"x": "a"}, "contextMilli": True},
+                       {"observations": {"x": "a"}, "strongToneMilli": 0},
+                       {"tones": {"x": "a"}, "plots": {str(i): "a" for i in range(4096)}}):
+            with self.assertRaises(ValueError):
+                table.context_profile({"version": 2, **fields})
+
     def test_invalid_profile(self):
         for values in [
                 {"version": True}, {"extra": 1}, {"minimumVotes": False}, {"minimumMilli": 2001},

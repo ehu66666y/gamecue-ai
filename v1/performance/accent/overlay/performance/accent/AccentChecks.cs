@@ -37,6 +37,30 @@ static class AccentChecks
     static string Pin(string source) => Convert.ToHexString(SHA256.HashData(
         Encoding.UTF8.GetBytes(source))).ToLowerInvariant();
 
+    const string Context = "GCVM2\no:alert\t+\no:grief\t-\no:wind\t?\np:deal\t+\np:funeral\t-\nt:bold\t++\nt:bright\t+\nt:calm\t-\nt:plain\t?\nt:subdued\t--\n";
+    const string ContextSystem = "Consider what just happened, the stakes, and the speaker's tone. " +
+                                 "Is this a moment for emphasis? Answer only Yes or No.";
+
+    static void CheckContext(string[] rows)
+    {
+        var table = LocalStoryWire.ReadDelivery(Context, Pin(Context));
+        Check(table != null && table.Count == 11 && table["t:subdued"] == -2, "context map");
+        Check(LocalStoryWire.ContextInstructions == ContextSystem, "context system");
+        foreach (string line in rows)
+        {
+            var row = line.Split('\t');
+            string result = LocalStoryWire.Accent(Instructions(row), row[2], table);
+            Check(result == (row[3] == "-" ? "" : row[3]), "context projection: " + row[2]);
+        }
+        foreach (string bad in new[] { "A\t+", "o:\t?", "x:door\t?", "p:a:b\t?", "o:first\t--",
+                         "p:other\t++", "t:x\t+++", "t:z\t-\np:a\t+", "p:x\t?\np:x\t+", "o:人\t?" })
+        {
+            string text = "GCVM2\n" + bad + "\n";
+            Check(LocalStoryWire.ReadDelivery(text, Pin(text)) == null, "invalid context table");
+        }
+        Check(LocalStoryWire.ReadDelivery(Context.Replace("alert", "alarm"), Pin(Context)) == null, "changed map");
+    }
+
     static void CheckDelivery(string[] row)
     {
         var cues = LocalStoryWire.ReadDelivery(Delivery, Pin(Delivery));
@@ -70,7 +94,7 @@ static class AccentChecks
     {
         string folder = AppContext.BaseDirectory;
         string mode = new DirectoryInfo(folder).Name;
-        bool accent = mode == "accent" || mode == "directed";
+        bool accent = mode == "accent" || mode == "directed" || mode == "context";
         var rows = File.ReadAllLines(Path.Combine(folder, "vectors.tsv"));
         Console.OutputEncoding = new UTF8Encoding(false);
         Console.Out.NewLine = "\n";
@@ -90,7 +114,7 @@ static class AccentChecks
             Check(row[0] == fields[1] && budget > 0 && budget <= (row[4] == "timeout" ? 100 : 5000),
                   "count or deadline");
             Check(!project || row[3] != "-", "invalid ticket reached process");
-            Check(fields[3] == (project ? Expected : Instructions(row)), "instructions");
+            Check(fields[3] == (project ? (mode == "context" ? ContextSystem : Expected) : Instructions(row)), "instructions");
             string payload = project ? row[3] : row[2];
             if (project && mode == "directed" && payload.EndsWith(" Tone: Quiet-2.0.", StringComparison.Ordinal))
                 payload += Soft;
@@ -105,9 +129,10 @@ static class AccentChecks
         Check(SpinWait.SpinUntil(condition, 8000), "worker did not settle");
     }
 
-    static void WindowsPipe(string[] rows, bool accent, bool directed = false)
+    static void WindowsPipe(string[] rows, bool accent, bool directed = false, bool context = false)
     {
-        string path = Path.GetFullPath(directed ? "directed" : accent ? "accent" : "standard");
+        string map = context ? Context : Delivery;
+        string path = Path.GetFullPath(context ? "context" : directed ? "directed" : accent ? "accent" : "standard");
         string pin = Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(Path.Combine(path, "StoryWorker.exe"))));
         if (accent)
         {
@@ -118,7 +143,7 @@ static class AccentChecks
         }
         using var worker = new StoryWorker();
         Check(!worker.StartDirected(path, pin, Delivery, new string('0', 64)), "delivery pin accepted");
-        Check(directed ? worker.StartDirected(path, pin, Delivery, Pin(Delivery)) :
+        Check(directed ? worker.StartDirected(path, pin, map, Pin(map)) :
               accent ? worker.StartAccent(path, pin) : worker.Start(path, pin), "launch");
         for (int i = 0; i < rows.Length; ++i)
         {
@@ -147,6 +172,8 @@ static class AccentChecks
     {
         if (args.Length == 1 && int.TryParse(args[0], out _)) { Fixture(); return; }
         var rows = File.ReadAllLines("vectors.tsv");
+        var context = File.ReadAllLines("context.tsv");
+        CheckContext(context);
         CheckDelivery(rows[0].Split('\t'));
         Check(LocalStoryWire.AccentInstructions == Expected, "instruction bytes");
         Check(LocalStoryWire.Accent(StoryAdvisor.Instructions, "") == "", "empty prompt");
@@ -173,7 +200,8 @@ static class AccentChecks
             Check(reply.Wire == "{\"choice\":0}" && reply.Error == "", "provider changed");
         }
         bool windows = OperatingSystem.IsWindows();
-        if (windows) { WindowsPipe(rows, true); WindowsPipe(rows, false); WindowsPipe(rows, true, true); }
+        if (windows) { WindowsPipe(rows, true); WindowsPipe(rows, false); WindowsPipe(rows, true, true);
+                       WindowsPipe(context, true, true, true); }
         Console.WriteLine("ACCENT PASS " + rows.Length + " pipe=" + (windows ? "1" : "0"));
     }
 }

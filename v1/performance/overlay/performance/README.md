@@ -1,6 +1,6 @@
 # Should Ling raise her hand?
 
-[简体中文](README.zh-CN.md) · [Godot 4.8](runtime/gesture_performance.gd) · [Unity / C# 8](runtime/GesturePerformance.cs)
+[简体中文](README.zh-CN.md) · [Godot 4.8](runtime/gesture_performance.gd) · [Unity / C# 8](runtime/GesturePerformance.cs) · [Plot, observation and tone](delivery/README.md)
 
 The visitor shook the bell twice. Ling heard three rings. She might lift a finger to ask the visitor to listen again. If her right hand is occupied, the game can filter out that pose before asking the story model. If she picks something up mid-gesture, the finger returns to rest and her line continues.
 

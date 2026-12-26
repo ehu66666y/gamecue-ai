@@ -16,16 +16,35 @@
                             expected, StringComparison.Ordinal)) return null;
                 }
                 var rows = source.Split('\n');
-                if (rows.Length < 3 || rows.Length > 4098 || rows[0] != "GCVM1") return null;
+                bool context = rows[0] == "GCVM2";
+                if (rows.Length < 3 || rows.Length > 4098 || (!context && rows[0] != "GCVM1")) return null;
                 var cues = new Dictionary<string, int>(StringComparer.Ordinal);
+                if (context) cues.Add(":", 2); // ':' is forbidden in user markers.
                 string prior = "";
                 for (int i = 1; i < rows.Length - 1; ++i)
                 {
                     string[] cells = rows[i].Split('\t');
-                    if (cells.Length != 2 || !Marker(cells[0]) || string.CompareOrdinal(cells[0], prior) <= 0 ||
-                        (cells[1] != "+" && cells[1] != "-" && cells[1] != "?")) return null;
+                    if (cells.Length != 2 || string.CompareOrdinal(cells[0], prior) <= 0) return null;
                     prior = cells[0];
-                    cues.Add(prior, cells[1] == "+" ? 1 : cells[1] == "-" ? -1 : 0);
+                    if (context)
+                    {
+                        if (prior.Length < 3 || prior[1] != ':' || "opt".IndexOf(prior[0]) < 0 ||
+                            !Marker(prior.Substring(2))) return null;
+                    }
+                    else if (!Marker(prior)) return null;
+                    int value;
+                    switch (cells[1])
+                    {
+                        case "+": value = 1; break;
+                        case "-": value = -1; break;
+                        case "?": value = 0; break;
+                        case "++": case "--":
+                            if (!context || prior[0] != 't') return null;
+                            value = cells[1] == "++" ? 2 : -2;
+                            break;
+                        default: return null;
+                    }
+                    cues.Add(prior, value);
                 }
                 return cues;
             }

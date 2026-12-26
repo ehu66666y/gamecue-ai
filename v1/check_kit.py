@@ -128,6 +128,9 @@ def runtime(folder, dotnet):
     with tempfile.TemporaryDirectory(prefix="gamecue-v1-") as test:
         print(run("sessions/check.py", "--host", "dotnet"))
         print(run("performance/check.py", "--dotnet", dotnet, "--scratch", test))
+        run("performance/delivery/check.py")
+        print("Offline performance profiles and cache invalidation checked")
+        print(run("performance/accent/check.py", "--dotnet", dotnet, "--scratch", test))
         for probe in ("check_adapt12", "check_swap_plan"):
             print(run("checks/" + probe + ".py", "--scratch", test))
             print(probe, "passed")
