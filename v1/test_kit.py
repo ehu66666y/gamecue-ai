@@ -51,5 +51,28 @@ class TextTests(unittest.TestCase):
             skill("wrong", "---\nname: my-role\ndescription: okay\n---\n\n# Task\n")
 
 
+class ProbeDirectoryTests(unittest.TestCase):
+    def test_resolve_system_parent_before_allocating_private_directory(self):
+        import tempfile
+        from unittest.mock import patch
+        import regression
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve(strict=True)
+            child = root / "child"
+            child.mkdir()
+            alias = child / ".."
+            with patch.object(tempfile, "tempdir", str(alias)):
+                with regression.probe_directory() as folder:
+                    path = Path(folder)
+                    self.assertEqual(path.parent, root)
+                    regression.ledger.write(path / "probe", b"ok")
+                    self.assertEqual((path / "probe").read_bytes(), b"ok")
+                    with self.assertRaisesRegex(ValueError, "linked destination"):
+                        regression.ledger.write(alias / path.name / "redirect", b"bad")
+                    self.assertFalse((path / "redirect").exists())
+                self.assertFalse(path.exists())
+
+
 if __name__ == "__main__":
     unittest.main()

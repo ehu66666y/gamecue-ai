@@ -6,7 +6,7 @@ from contextlib import contextmanager
 import importlib.util
 from pathlib import Path
 import sys
-from tempfile import TemporaryDirectory
+from tempfile import TemporaryDirectory, gettempdir
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "assessment"))
@@ -16,13 +16,21 @@ import runtime
 import scores
 
 
+def probe_directory():
+    # TEMP can use an 8.3 user name on Windows or /var on macOS. Normalize
+    # only the system parent, before creating the private probe directory.
+    # The ledger still rejects redirects below it and in supplied packages.
+    parent = Path(gettempdir()).resolve(strict=True)
+    return TemporaryDirectory(prefix="speech-regression-", dir=parent)
+
+
 @contextmanager
 def tools(folder):
     # The new build has its own manifest. Reuse only the original probe
     # definitions, preserving the frozen study's isolation and public inputs.
     package, files = ledger.developer(folder)
     runtime.trusted_probe(files)
-    with TemporaryDirectory(prefix="speech-regression-") as temp:
+    with probe_directory() as temp:
         root = Path(temp)
         for name in ("follow.py", "follow.cs.inc", "follow.gd.inc"):
             ledger.write(root / name, files["dialogue/" + name])
