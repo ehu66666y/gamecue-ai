@@ -1,0 +1,97 @@
+"""Check one local GameCue scene and its cases without running a game host."""
+import argparse
+import json
+import math
+from pathlib import Path
+import sys
+
+# REPLAY_CHECKS
+
+
+def validate_names(world, item, names):
+    limit = 16
+    if isinstance(names, list) and len(names) <= limit and all(plain(t) for t in names):
+        return
+    where = (f'world.id={json.dumps(world, ensure_ascii=False)} '
+             f'item.id={json.dumps(item["id"], ensure_ascii=False)}')
+    require(isinstance(names, list), f"{where} needs an array of up to {limit} aliases in names.")
+    detail = [f"{where} has {len(names)} entries in names (limit {limit}, label is separate)."]
+    # Suggest exact matches only. Similar words and shared terms can be intentional.
+    first = {}
+    repeated_label = repeated_name = invalid = None
+    for index, value in enumerate(names):
+        if not plain(value):
+            if invalid is None:
+                invalid = index
+            continue
+        if value == item["label"] and repeated_label is None:
+            repeated_label = index
+        previous = first.setdefault(value, index)
+        if previous != index and repeated_name is None:
+            repeated_name = (index, previous)
+    if invalid is not None:
+        detail.append(f"names[{invalid}] needs nonempty plain text.")
+    if repeated_label is not None:
+        detail.append(f"names[{repeated_label}] repeats label and uses a slot.")
+    if repeated_name is not None:
+        detail.append("names[{}] repeats names[{}].".format(*repeated_name))
+    if len(names) > limit:
+        detail.append(f"Reduce names to {limit} or fewer. No entries were dropped.")
+    raise ValueError(" ".join(detail))
+
+
+def unique(pairs):
+    obj = dict(pairs)
+    require(len(pairs) == len(obj), "Duplicate JSON key.")
+    return obj
+
+
+def nonfinite(_):
+    raise ValueError("JSON numbers must be finite.")
+
+
+def check(path):
+    require(not str(path).startswith(("//", "\\\\")) and path.is_file(), "Expected a local scene file.")
+    data = json.loads(path.read_text("utf-8-sig"), object_pairs_hook=unique, parse_constant=nonfinite)
+    require(isinstance(data, dict), "Expected a JSON object with worlds and cases.")
+    require(isinstance(data.get("worlds"), list) and data["worlds"], "Expected a nonempty worlds array.")
+    require(isinstance(data.get("cases"), list), "Expected a cases array.")
+    payload, _ = dataset(data)
+    # Match the replay's UTF-8 transfer, including JSON-escaped lone surrogates.
+    json.dumps(payload, ensure_ascii=False, allow_nan=False).encode("utf8")
+    worlds = payload["worlds"]
+    return dict(ok=True, worlds=len(worlds), items=sum(len(w["items"]) for w in worlds),
+                cases=len(payload["turns"]))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument("--scene", type=Path, default=Path(__file__).with_name("lesson.json"),
+                        help="UTF-8 JSON file (default: lesson.json beside this script)")
+    parser.add_argument("--json", action="store_true", help="Print a JSON summary on stdout, including on failure")
+    args = parser.parse_args()
+    try:
+        result = check(args.scene)
+    except json.JSONDecodeError as exc:
+        result = dict(ok=False, error=f"Invalid JSON at line {exc.lineno}, column {exc.colno}.")
+    except UnicodeError:
+        result = dict(ok=False, error="Expected valid UTF-8 and Unicode text.")
+    except KeyError as exc:
+        result = dict(ok=False, error=f"Missing field {exc.args[0]}.")
+    except ValueError as exc:
+        result = dict(ok=False, error=str(exc))
+    except OSError:
+        result = dict(ok=False, error="Cannot read the local scene file.")
+    except (TypeError, OverflowError, RecursionError):
+        result = dict(ok=False, error="Invalid field type, number or nesting in scene.")
+    if args.json:
+        print(json.dumps(result, sort_keys=True))
+    elif result["ok"]:
+        print("Valid scene  worlds={worlds} items={items} cases={cases}".format(**result))
+    else:
+        print(result["error"], file=sys.stderr)
+    return 0 if result["ok"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

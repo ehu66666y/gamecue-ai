@@ -126,6 +126,7 @@ def assemble(binary=None, *, modules=None):
             rows[13] = rows[13].replace("`adapt.cmd`", "`swap.cmd`").replace("ADAPT.", "SWAP.")
             rows[13] = rows[13].replace("看本次重做了什么", "先看预计重做的步骤").replace("Inspect the changes", "Inspect the read-only plan")
         files[name] = "".join(rows).encode()
+    module("gamecue_preflight", HERE / "preflight/install.py").install(files, SDK, unique_replace)
     files[SDK + LEDGER] = ledger({name[len(SDK):]: raw for name, raw in files.items() if name.startswith(SDK)})
     unique_replace(files, "field.py", LEGACY, digest(files[SDK + LEDGER]))
     unique_replace(files, "field.py", "original 0.9.7 DevKit", "original " + VERSION + " DevKit")

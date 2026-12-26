@@ -30,7 +30,8 @@ def main():
     check("check_kit.py", "--developer", kit, "--dotnet")
     check("export.py", "--developer", kit, "--out", folder / "packs", "--smoke")
     for test in ("test_kit.py", "speed/test_install.py", "density/test_density.py",
-                 "read_cost/test_install.py", "development/assignments/test_assignments.py"):
+                 "read_cost/test_install.py", "preflight/test_preflight.py",
+                 "development/assignments/test_assignments.py"):
         check(test)
     check("gd_lexical/check_scores.py", "--base", base / "DevKit", "--kit", kit / "DevKit")
     check("spatial/test_spatial.py", "--kit", base / "DevKit", "--candidate", kit / "DevKit")
