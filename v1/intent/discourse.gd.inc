@@ -87,8 +87,13 @@ func _resolve_subtype(frame: Dictionary, group: Dictionary, modifier: String) ->
 func _guard_predicate(u: Dictionary, text: String, frame: Dictionary, tick: int,
 		reply: Dictionary, scene: Dictionary) -> Dictionary:
 	var cut := _cl_mode_veto.search(u.line)
-	if cut == null:
+	var veto_only: bool = cut == null or u.names.is_empty()
+	if veto_only and _cl_mode_block.search(u.line) == null:
 		return {}
+	if _cl_mode_question.search(u.line) != null:
+		return _hold("information","none")
+	if veto_only:
+		return _hold("denied_predicate","cancel") if reply.route == "preview" else reply
 	if reply.route == "none" and reply.reason in ["reported","observed"]:
 		return reply
 	if (u.collision or u.names.size() != 1 or u.actions.size() > 2

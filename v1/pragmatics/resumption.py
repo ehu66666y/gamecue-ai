@@ -38,11 +38,14 @@ def patterns(g):
         ),
         "split_han": (
             head + prior + prompt + r"(?:把|给|帮|替|对)?(?:(?:这|那)([一-鿿])|它|他|她|这个|那个|这一件|那一个|#)"
-            + prompt + r"([一-鿿]{1,2})(?:个|一个|一下|一遍)([一-鿿]{1,3}?)" + end
+            + prompt + r"([一-鿿]{1,2}?)(?:一个|一下|一遍|个)([一-鿿]{1,3}?)" + end
         ),
         # At most one unresolved predicate, with an explicitly imperative
         # alternative. A stutter must match the *same* rejected word.
-        "global_veto": (r"(?:别|不|没|停|撤|算|取消|急|等|任何|动|操作|行动|处理|干|管|碰|执行|继续|开始|做|弄|理|接触|碰触|再来|打扰)"),
+        "global_veto": (
+            r"(?:别|不|没|停|撤|算|取消|急|等|任何|动|操作|行动|处理|干|管|碰|执行|继续|开始|做|"
+            r"弄(?!坏|脏|丢|破|湿|花|混|掉|乱)|理|接触|再来|打扰)"
+        ),
         "forbid_other": (
             head + prior + r"(?:" + negative + r"(?:再|去|把|给我|帮我)?" + verb + r"#"
             + r"|#(?:先|你|就)?" + negative + r"(?:再|让它|让它再|给我|帮我)?" + verb +

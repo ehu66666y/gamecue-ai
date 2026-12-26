@@ -88,6 +88,19 @@ namespace LSM.GameAI.Cooperation
                 if (SealedTurn(boundary) && boundary != "resolved") return Current = FinishBoundary(boundary);
                 if (boundary == "await_signal")
                 {
+                    // Defer only the old operation when the player explicitly
+                    // names both duties in the same unexpired dialogue.
+                    if (glossary != null && !string.IsNullOrEmpty(subject) && !string.IsNullOrEmpty(offeredVerb) &&
+                        text.Length <= 192 && text.Contains("再") && Clause.ResumeHint.IsMatch(text))
+                    {
+                        var shift = parsed ?? Mark(text,context);
+                        if (shift.Names.Count == 0 && shift.Actions.Count == 2 &&
+                            Clause.DeferPriorOperator.IsMatch(shift.Line))
+                        {
+                            var result = ResumeRequest(shift,text,context,tick,offeredVerb,subject,reply);
+                            if (result != null) return Current = result;
+                        }
+                    }
                     if (reply.Reason == "deferred" && string.IsNullOrEmpty(subject) &&
                         string.IsNullOrEmpty(offeredVerb) && Clause.LaterTask.IsMatch(text))
                         return Current = Hold(boundary);
@@ -105,11 +118,10 @@ namespace LSM.GameAI.Cooperation
                     if (Clause.Undecided.IsMatch(text))
                         return Current = reply.Route == "cancel" ? reply : Hold("speaker_undecided");
                 }
-                if (text.IndexOf("not ",StringComparison.Ordinal) >= 0 || text.Contains("never ") ||
-                    text.Contains("no ") || text.Contains("don't "))
+                if (Clause.ModeHint.IsMatch(text))
                 {
                     if (parsed == null) parsed = Mark(text,context);
-                    if (parsed.Names.Count > 0 && parsed.Actions.Count > 0)
+                    if (parsed.Actions.Count > 0)
                     {
                         var polarity = GuardPredicate(parsed,text,context,tick,reply);
                         if (polarity != null) return Current = polarity;

@@ -213,7 +213,10 @@ namespace LSM.GameAI.Cooperation
         Result GuardPredicate(Utterance u, string text, TurnContext frame, long tick, Result reply)
         {
             var cut = Clause.ModeVeto.Match(u.Line);
-            if (!cut.Success) return null;
+            bool vetoOnly = !cut.Success || u.Names.Count == 0;
+            if (vetoOnly && !Clause.ModeBlock.IsMatch(u.Line)) return null;
+            if (Clause.ModeQuestion.IsMatch(u.Line)) return Hold("information","none");
+            if (vetoOnly) return reply.Route == "preview" ? Hold("denied_predicate","cancel") : reply;
             if (reply.Route == "none" && (reply.Reason == "reported" || reply.Reason == "observed"))
                 return reply;
             if (u.Collision || u.Names.Count != 1 || u.Actions.Count > 2 ||

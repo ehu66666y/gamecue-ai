@@ -42,7 +42,7 @@ def main():
     for suite in ("permission", "relay", "assignments", "reservations"):
         check(f"development/{suite}/check_{suite}.py", "--developer", kit, "--host", "dotnet",
               "--record", folder / suite)
-    for suite in ("replacements", "scope", "previous", "predicates", "resumption"):
+    for suite in ("replacements", "scope", "previous", "predicates", "resumption", "afterthought", "mode"):
         check(f"development/relay/check_{suite}.py", "--developer", kit, "--host", "dotnet",
               "--record", folder / suite)
     # A failed prospective qualification is immutable. Recompute and compare the

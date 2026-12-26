@@ -82,6 +82,17 @@ func _answer(text: String, frame: Dictionary, tick: int, offered_verb: String, s
 	if _v1_sealed(boundary) and boundary != "resolved":
 		return _v1_finish(boundary)
 	if boundary == "await_signal":
+		# Postpone only an explicitly identified prior operation.
+		if (_glossary != null and subject != "" and offered_verb != "" and folded.contains("再")
+				and folded.length() <= 192 and (folded.length() <= 96 or folded.to_utf16_buffer().size() <= 384)
+				and _cl_resume_hint.search(folded) != null):
+			var shift: Dictionary = scan.turn if scan.has("turn") else _mark(folded,frame.items)
+			if (shift.names.is_empty() and shift.actions.size() == 2
+					and _cl_defer_prior_operator.search(shift.line) != null):
+				var result := _resume_request(shift,folded,frame,tick,offered_verb,subject,reply,scan.get("scene",{}))
+				if not result.is_empty():
+					_current = result
+					return current()
 		if (reply.route == "preview" or (reply.reason == "deferred" and subject == ""
 				and offered_verb == "" and _cl_later_task.search(folded) != null)):
 			_current = _hold(boundary)
@@ -101,10 +112,10 @@ func _answer(text: String, frame: Dictionary, tick: int, offered_verb: String, s
 		if _cl_undecided.search(folded) != null:
 			_current = reply if reply.route == "cancel" else _hold("speaker_undecided")
 			return current()
-	if folded.contains("not ") or folded.contains("never ") or folded.contains("no ") or folded.contains("don't "):
+	if _cl_mode_hint.search(folded) != null:
 		if marked.is_empty():
 			marked = _mark(folded,frame.items)
-		if not marked.names.is_empty() and not marked.actions.is_empty():
+		if not marked.actions.is_empty():
 			var polarity := _guard_predicate(marked,folded,frame,tick,reply,scan.get("scene",{}))
 			if not polarity.is_empty():
 				_current = polarity

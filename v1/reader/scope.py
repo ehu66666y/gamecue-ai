@@ -44,6 +44,7 @@ STOP_ZH = (
     r"(?:吧|啊|哦|呀|哈|啦)?"
 )
 STOP_EN = (
+    r"(?:(?:there's |there is )?no (?:rush|hurry)(?: (?:on|with|about|for) (?:it|this|that))?[,!…— ]{1,4})?"
     r"(?:(?:sorry|actually|please|just|ok|okay|wait|oh wait|no|nope|hold on|on second thoughts?|"
     r"you know what|never mind|nevermind|let's|let us|we'll|better|i changed my mind)[,!.…— ]+){0,3}"
     r"(?:(?:hold off|hold it|hold up|pause|stop|stand down|abort|leave it|let it be|"
