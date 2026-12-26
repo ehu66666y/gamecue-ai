@@ -1,0 +1,19 @@
+{
+  "activeChanged": false,
+  "decisions": {},
+  "digest": "2037fadfe3123f27e0c270ad55dcbfc56aad31995344de8960ae2aa014e102c0",
+  "duplicates": 0,
+  "elapsedMs": 1953.0,
+  "format": "gamecue.adapt.1",
+  "fullTraining": false,
+  "inputs": [],
+  "network": false,
+  "operation": "verify",
+  "qualifiedForRelease": false,
+  "ready": "Ready/24a2a54ac6dcae95b160c5817e3ba19be8ab1acd6f72f9778a1f984437d19f69/files",
+  "retainedRecipeNotChecked": true,
+  "status": "verified",
+  "verified": [
+    "encoder"
+  ]
+}

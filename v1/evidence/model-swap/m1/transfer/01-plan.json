@@ -1,0 +1,70 @@
+{
+  "activeChanged": false,
+  "decisions": {
+    "encoder": [
+      {
+        "checkRan": false,
+        "conversion": {
+          "decision": "quantize",
+          "produced": false,
+          "target": "Q8_0"
+        },
+        "decision": "inspect_after_quantization",
+        "input": "421a27e58d165478cc7acb984a688c2aa41404968b0203e7cd743ece44c54340",
+        "pendingTasks": [
+          "yard.gate"
+        ],
+        "profile": "default",
+        "reason": "converted_digest_unknown",
+        "target": "godot",
+        "trainingRequired": null,
+        "validation": {
+          "decision": "after_seal"
+        }
+      }
+    ]
+  },
+  "delivery": {
+    "decision": "check_at_build"
+  },
+  "duplicates": 0,
+  "exampleRecipe": false,
+  "format": "gamecue.swap.1",
+  "fullTraining": false,
+  "inputFiles": 1,
+  "inputs": [
+    {
+      "architecture": "qwen3",
+      "bytes": 1197629632,
+      "dimension": 1024,
+      "format": "GGUF",
+      "pooling": 3,
+      "precision": "float",
+      "role": "encoder",
+      "sha256": "421a27e58d165478cc7acb984a688c2aa41404968b0203e7cd743ece44c54340",
+      "types": [
+        0,
+        1
+      ],
+      "version": 3
+    }
+  ],
+  "network": false,
+  "operation": "plan",
+  "precisionPolicy": "auto",
+  "prerequisites": {
+    "cpuEncoder": {
+      "status": "pinned"
+    },
+    "godotOverlay": {
+      "status": "if_assembly_needed"
+    },
+    "quantizer": {
+      "status": "pinned"
+    }
+  },
+  "qualifiedForRelease": false,
+  "readOnly": true,
+  "retained": [],
+  "status": "planned"
+}

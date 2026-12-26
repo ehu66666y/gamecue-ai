@@ -1,0 +1,8 @@
+{
+  "group": "both",
+  "nativeToolManifest": "e8cc88a095f4723a104dd3d23b5430c453a79173ad8967eb65f44dfbf583b2f4",
+  "precision": "auto",
+  "protocol": "cff71da01510841c7a97794986ee2c91bbd0ea73f3d2db7975e2b94b5ab6b02b",
+  "sdkManifest": "c3bf0ad1c4782e9e2178e45d44e1ac224e42452b4d6e40fafa7b8e968a5a39b4",
+  "threads": 2
+}

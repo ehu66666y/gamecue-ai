@@ -1,0 +1,80 @@
+{
+  "inputs": {
+    "Qwen3-Embedding-0.6B-f16.gguf": "421a27e58d165478cc7acb984a688c2aa41404968b0203e7cd743ece44c54340"
+  },
+  "recipe": {
+    "calibration.json": "ecb72ddd795bb878f39f634953e4df95d05be782002603d67e448675dde216d0",
+    "gate.en.json": "93f6357f3914420a6fb5322f3a7a2033b60245177817ac130c97329454a5f770",
+    "gate.zh.json": "27cc079645f0b4e01b62dad092b6693112c1d186b4ff8ce1cd1e0c78642e634b",
+    "recipe.json": "de5481d5d733b626d6af78cfde68502b8943b1b0712070e9bd8f16dd1172e69e",
+    "train.json": "1f21873b36d198eaaffe417827fc82e74c4c2c0999a4e03fb3efb3b8948fa14b",
+    "validation.json": "12a8ac68545b3edb838c3b46c61ca86b28c4b954bc3bb9b522e08ed1f3571455"
+  },
+  "steps": [
+    {
+      "sha256": "8246f12db9825dd3246458acd15655e5aae0e190fdf4229969d6ec45eb09f9d4",
+      "step": "01-plan",
+      "wallMs": 4367.858
+    },
+    {
+      "sha256": "86e5cbd820b6c66f128d97644860b0c652c9e8d3ecddce3c65a83d845c9d69e4",
+      "step": "02-cache",
+      "wallMs": 23566.273
+    },
+    {
+      "sha256": "1cc19e893be2aa762e8bd34f11c0da9512bbdda0ec85d02c75b46e084b446747",
+      "step": "03-warm-plan",
+      "wallMs": 7011.73
+    },
+    {
+      "sha256": "e3e6d6ed5d3cc2af3d1929eaa89e979a22d883773113c83921745ac4eed76309",
+      "step": "04-apply",
+      "wallMs": 10564.671
+    },
+    {
+      "sha256": "38aa932cd02c12dd7a7f505b49e3bf6155c1e87834f7a3a5ccba36ff02095a62",
+      "step": "05-verify",
+      "wallMs": 2006.756
+    },
+    {
+      "sha256": "32cece55140f712f537d9beab9b5bba815d48c811eee373bbfde95c8fa287e2d",
+      "step": "06-rename",
+      "wallMs": 8845.086
+    },
+    {
+      "sha256": "2884429d1023fc32c7950b12e553109cdb4bf14d87191dfeb981fc37cf366224",
+      "step": "07-validation-plan",
+      "wallMs": 8051.206
+    },
+    {
+      "sha256": "f1ac936437a2c1403c4314665561be0a874033b57a64333f050e97bbf3e5fc40",
+      "step": "08-validation-cache",
+      "wallMs": 10710.698
+    },
+    {
+      "sha256": "3c128570da263c74a0daf823f5b538b4ce9fcac8efcd88d1dbbcc4c72e4f09c1",
+      "step": "09-calibration-plan",
+      "wallMs": 6186.333
+    },
+    {
+      "sha256": "1024c0782dae172fc977505482157fed9468e00192fced020fe925bb0eb1d1b8",
+      "step": "10-calibration-cache",
+      "wallMs": 14412.583
+    },
+    {
+      "sha256": "1a48fabb248bb99bad4b8d29c214c69d369820648e7e6f95d5b9385ab8b609e0",
+      "step": "11-train-plan",
+      "wallMs": 6104.064
+    },
+    {
+      "sha256": "2520727e25518124a120c8a6b59a72eba3bdedd1d7da027e8f796890350f622e",
+      "step": "12-train-cache",
+      "wallMs": 12938.579
+    },
+    {
+      "sha256": "445d495a55cdb464e9655684b3a06acbaccaf35a9b5630385f207077bfc34307",
+      "step": "13-verify",
+      "wallMs": 2089.48
+    }
+  ]
+}

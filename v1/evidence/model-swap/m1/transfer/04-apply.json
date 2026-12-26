@@ -1,0 +1,93 @@
+{
+  "activeChanged": true,
+  "decisions": {
+    "encoder": [
+      {
+        "artifact": "features/artifacts/9d3887aca2547f078e2e29dffb26c73a3e191a895fb9330b9afc6f8375c4b57f.json",
+        "artifactSeal": "9d3887aca2547f078e2e29dffb26c73a3e191a895fb9330b9afc6f8375c4b57f",
+        "calibrated": [],
+        "checkRan": true,
+        "conversion": {
+          "decision": "reuse_conversion",
+          "mixedFallback": [],
+          "produced": false,
+          "target": "Q8_0"
+        },
+        "decision": "reused",
+        "dimension": 1024,
+        "encoded": 0,
+        "exportReused": true,
+        "input": "421a27e58d165478cc7acb984a688c2aa41404968b0203e7cd743ece44c54340",
+        "nativeEncoded": false,
+        "pooling": 3,
+        "profile": "default",
+        "reused": [
+          "yard.gate"
+        ],
+        "root": "indexes/c7e0284210062262219b846d7cb737f74f2716d2ddcf976faed7a583ab9a2764/files",
+        "seal": "789e1a20d9353a3cdf27fa94e7017d472e6361e526af70597f299809d83f4c64",
+        "selected": "06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439",
+        "source": "06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439",
+        "target": "godot",
+        "trained": [],
+        "trainingRequired": false,
+        "validation": {
+          "cases": "6b6931672bfdd66b0a4c09162348d0b6ff992c621f5732348317e45c83db7678",
+          "choices": "54f89a1ba44fa5b5cbbc7fb1b26a5a273288b7b586652ef828ccf31ee8bc1835",
+          "loss": 0,
+          "n": 6,
+          "tasks": {
+            "yard.gate": {
+              "en": {
+                "loss": 0,
+                "n": 3,
+                "wrong": 0,
+                "wrongActive": 0
+              },
+              "zh-CN": {
+                "loss": 0,
+                "n": 3,
+                "wrong": 0,
+                "wrongActive": 0
+              }
+            }
+          },
+          "wrong": 0,
+          "wrongActive": 0
+        },
+        "vectorHits": 20
+      }
+    ]
+  },
+  "digest": "2037fadfe3123f27e0c270ad55dcbfc56aad31995344de8960ae2aa014e102c0",
+  "duplicates": 0,
+  "elapsedMs": 10421.0,
+  "exampleRecipe": false,
+  "format": "gamecue.adapt.1",
+  "fullTraining": false,
+  "inputFiles": 1,
+  "inputs": [
+    {
+      "architecture": "qwen3",
+      "bytes": 1197629632,
+      "dimension": 1024,
+      "format": "GGUF",
+      "pooling": 3,
+      "precision": "float",
+      "role": "encoder",
+      "sha256": "421a27e58d165478cc7acb984a688c2aa41404968b0203e7cd743ece44c54340",
+      "types": [
+        0,
+        1
+      ],
+      "version": 3
+    }
+  ],
+  "network": false,
+  "operation": "apply",
+  "precisionPolicy": "auto",
+  "qualifiedForRelease": false,
+  "ready": "Ready/24a2a54ac6dcae95b160c5817e3ba19be8ab1acd6f72f9778a1f984437d19f69/files",
+  "retained": [],
+  "status": "ready"
+}

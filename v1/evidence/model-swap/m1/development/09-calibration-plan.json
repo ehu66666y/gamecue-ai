@@ -1,0 +1,255 @@
+{
+  "activeChanged": false,
+  "decisions": {
+    "encoder": [
+      {
+        "calibrationRequired": true,
+        "changes": [],
+        "checkRan": false,
+        "conversion": {
+          "decision": "reuse_conversion",
+          "mixedFallback": [],
+          "produced": false,
+          "target": "Q8_0"
+        },
+        "decision": "calibrate",
+        "developmentVectors": {
+          "hits": 13,
+          "missing": 1
+        },
+        "featureSpace": "53b31e30bf4d23e330dd06957e38eb5bd50e56cef34ccbe80c7d4629bb812f0f",
+        "input": "ab9b81d9cd329c712eee379cf0068eabe6a5e2a01d0def61535eba9384085e2c",
+        "profile": "default",
+        "requiredVectors": {
+          "hits": 2,
+          "missing": 1
+        },
+        "selected": "faf21cebcff4e4df96edcc79780f63ee31aaea76252317801642f4f23e7823c3",
+        "shape": "observed",
+        "source": "faf21cebcff4e4df96edcc79780f63ee31aaea76252317801642f4f23e7823c3",
+        "spaceBase": "75171fbadabab190a1816f8b70fb3c5200213c69dbadbdebffe9a0724581373b",
+        "target": "godot",
+        "tasks": {
+          "yard.gate": {
+            "head": {
+              "key": "63a4cadcf8b70bdca411db18e835f0ca2586f185877c14bc07b9fdb1a342b80d",
+              "reason": "head_hit",
+              "reuse": true
+            },
+            "policies": {
+              "en": {
+                "key": "4cff2383ed30dc96b675ea1199096c11d07e5e2d7dc6e01e9b45351564e0a5b4",
+                "reason": "calibration_changed",
+                "reuse": false
+              },
+              "zh-CN": {
+                "key": "377997015deeb2641c8f6bb91cf1ae96615e55db52b4df9b606628426eb98456",
+                "reason": "policy_hit",
+                "reuse": true
+              }
+            }
+          }
+        },
+        "trainingRequired": false,
+        "validation": {
+          "decision": "after_seal"
+        },
+        "wouldCalibrate": {
+          "yard.gate": [
+            "en"
+          ]
+        },
+        "wouldTrain": []
+      },
+      {
+        "calibrationRequired": true,
+        "changes": [],
+        "checkRan": false,
+        "conversion": {
+          "decision": "reuse_conversion",
+          "mixedFallback": [],
+          "produced": false,
+          "target": "Q8_0"
+        },
+        "decision": "calibrate",
+        "developmentVectors": {
+          "hits": 13,
+          "missing": 1
+        },
+        "featureSpace": "6349b84306e16506e7ba3a8ac3342d10dc96e144622ce7504c193eacd4f299df",
+        "input": "f0b2fef971e8366438bfd2d9aefea1b0115919389448806d290237f638bae999",
+        "profile": "default",
+        "requiredVectors": {
+          "hits": 2,
+          "missing": 1
+        },
+        "selected": "b6a17ea36a2961f946861c805c5e94e2726ca3eb943868d79ee3f9cb75eef14a",
+        "shape": "observed",
+        "source": "b6a17ea36a2961f946861c805c5e94e2726ca3eb943868d79ee3f9cb75eef14a",
+        "spaceBase": "3aa291d10b6c1d825e9434c7b3b045ab9e9db2732e91fd7f7f9cbe67ad97f02b",
+        "target": "godot",
+        "tasks": {
+          "yard.gate": {
+            "head": {
+              "key": "1983c7bc8e3a52534d5bf10f375bfd4d5a10c3236cbf0944f835b14c6c40ba70",
+              "reason": "head_hit",
+              "reuse": true
+            },
+            "policies": {
+              "en": {
+                "key": "9cbdec54c0da7899e2e9fa71377c1f8ade9a32f3ade4eb873d11c405c349f533",
+                "reason": "calibration_changed",
+                "reuse": false
+              },
+              "zh-CN": {
+                "key": "0fa5567db144c148995d825922e3059ce6ac9aea50107be475e54e2cecb707e2",
+                "reason": "policy_hit",
+                "reuse": true
+              }
+            }
+          }
+        },
+        "trainingRequired": false,
+        "validation": {
+          "decision": "after_seal"
+        },
+        "wouldCalibrate": {
+          "yard.gate": [
+            "en"
+          ]
+        },
+        "wouldTrain": []
+      },
+      {
+        "calibrationRequired": true,
+        "changes": [],
+        "checkRan": false,
+        "conversion": {
+          "decision": "reuse_conversion",
+          "mixedFallback": [],
+          "produced": false,
+          "target": "Q8_0"
+        },
+        "decision": "calibrate",
+        "developmentVectors": {
+          "hits": 13,
+          "missing": 1
+        },
+        "featureSpace": "3eb820a8ac3d45aec59d9e29723153a099c642d899f355beb2c2af5397f45e2d",
+        "input": "f7af6f66802f4df86eda10fe9bbcfc75c39562bed48ef6ace719a251cf1c2fdb",
+        "profile": "default",
+        "requiredVectors": {
+          "hits": 2,
+          "missing": 1
+        },
+        "selected": "ea7ff2c98912f3d021b6b76ae7a0f6df055f4fb36d09c5ccc10b165da62265e2",
+        "shape": "observed",
+        "source": "ea7ff2c98912f3d021b6b76ae7a0f6df055f4fb36d09c5ccc10b165da62265e2",
+        "spaceBase": "81c251956f94c3b0e0e81945d5b64b607d2a0040649fa01b9f71fa81ef60c357",
+        "target": "godot",
+        "tasks": {
+          "yard.gate": {
+            "head": {
+              "key": "9d51c6412becd1484de0f1cc0ab5c5a1fac7f40e3b94272efa9fc6b658421720",
+              "reason": "head_hit",
+              "reuse": true
+            },
+            "policies": {
+              "en": {
+                "key": "872023862718d54f360c0c06f83e22d52ef936cbca28fea58a4b683ca8e6abf1",
+                "reason": "calibration_changed",
+                "reuse": false
+              },
+              "zh-CN": {
+                "key": "f0dd1889881e71b44eca54c76eaa57433d8c529e0141e6ace5b2bf91ccaee9bf",
+                "reason": "policy_hit",
+                "reuse": true
+              }
+            }
+          }
+        },
+        "trainingRequired": false,
+        "validation": {
+          "decision": "after_seal"
+        },
+        "wouldCalibrate": {
+          "yard.gate": [
+            "en"
+          ]
+        },
+        "wouldTrain": []
+      }
+    ]
+  },
+  "delivery": {
+    "decision": "check_at_build"
+  },
+  "duplicates": 0,
+  "exampleRecipe": false,
+  "format": "gamecue.swap.1",
+  "fullTraining": false,
+  "inputFiles": 3,
+  "inputs": [
+    {
+      "architecture": "bert",
+      "bytes": 47886240,
+      "dimension": 512,
+      "format": "GGUF",
+      "pooling": 2,
+      "precision": "float",
+      "role": "encoder",
+      "sha256": "ab9b81d9cd329c712eee379cf0068eabe6a5e2a01d0def61535eba9384085e2c",
+      "types": [
+        0,
+        1
+      ],
+      "version": 3
+    },
+    {
+      "architecture": "bert",
+      "bytes": 67308128,
+      "dimension": 384,
+      "format": "GGUF",
+      "pooling": 2,
+      "precision": "float",
+      "role": "encoder",
+      "sha256": "f0b2fef971e8366438bfd2d9aefea1b0115919389448806d290237f638bae999",
+      "types": [
+        0,
+        1
+      ],
+      "version": 3
+    },
+    {
+      "architecture": "nomic-bert",
+      "bytes": 274290560,
+      "dimension": 768,
+      "format": "GGUF",
+      "pooling": 1,
+      "precision": "float",
+      "role": "encoder",
+      "sha256": "f7af6f66802f4df86eda10fe9bbcfc75c39562bed48ef6ace719a251cf1c2fdb",
+      "types": [
+        0,
+        1
+      ],
+      "version": 3
+    }
+  ],
+  "network": false,
+  "operation": "plan",
+  "precisionPolicy": "auto",
+  "prerequisites": {
+    "cpuEncoder": {
+      "status": "pinned"
+    },
+    "godotOverlay": {
+      "status": "if_assembly_needed"
+    }
+  },
+  "previous": "6fbd938ba8d6bd1e34ee067e9b09b559bb6b7503afa1698f9ebc338fcf7dc85c",
+  "qualifiedForRelease": false,
+  "readOnly": true,
+  "retained": [],
+  "status": "planned"
+}

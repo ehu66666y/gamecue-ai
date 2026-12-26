@@ -1,0 +1,14 @@
+step	three_development_ms	one_transfer_ms
+01-plan	1841.044	4367.858
+02-cache	13520.73	23566.273
+03-warm-plan	2681.285	7011.73
+04-apply	4557.101	10564.671
+05-verify	971.048	2006.756
+06-rename	3228.055	8845.086
+07-validation-plan	3089.738	8051.206
+08-validation-cache	6055.441	10710.698
+09-calibration-plan	2372.77	6186.333
+10-calibration-cache	7157.545	14412.583
+11-train-plan	2298.006	6104.064
+12-train-cache	6682.298	12938.579
+13-verify	994.11	2089.48

@@ -1,0 +1,140 @@
+{
+  "activeChanged": false,
+  "decisions": {
+    "encoder": [
+      {
+        "checkRan": false,
+        "conversion": {
+          "decision": "quantize",
+          "produced": false,
+          "target": "Q8_0"
+        },
+        "decision": "inspect_after_quantization",
+        "input": "ab9b81d9cd329c712eee379cf0068eabe6a5e2a01d0def61535eba9384085e2c",
+        "pendingTasks": [
+          "yard.gate"
+        ],
+        "profile": "default",
+        "reason": "converted_digest_unknown",
+        "target": "godot",
+        "trainingRequired": null,
+        "validation": {
+          "decision": "after_seal"
+        }
+      },
+      {
+        "checkRan": false,
+        "conversion": {
+          "decision": "quantize",
+          "produced": false,
+          "target": "Q8_0"
+        },
+        "decision": "inspect_after_quantization",
+        "input": "f0b2fef971e8366438bfd2d9aefea1b0115919389448806d290237f638bae999",
+        "pendingTasks": [
+          "yard.gate"
+        ],
+        "profile": "default",
+        "reason": "converted_digest_unknown",
+        "target": "godot",
+        "trainingRequired": null,
+        "validation": {
+          "decision": "after_seal"
+        }
+      },
+      {
+        "checkRan": false,
+        "conversion": {
+          "decision": "quantize",
+          "produced": false,
+          "target": "Q8_0"
+        },
+        "decision": "inspect_after_quantization",
+        "input": "f7af6f66802f4df86eda10fe9bbcfc75c39562bed48ef6ace719a251cf1c2fdb",
+        "pendingTasks": [
+          "yard.gate"
+        ],
+        "profile": "default",
+        "reason": "converted_digest_unknown",
+        "target": "godot",
+        "trainingRequired": null,
+        "validation": {
+          "decision": "after_seal"
+        }
+      }
+    ]
+  },
+  "delivery": {
+    "decision": "check_at_build"
+  },
+  "duplicates": 0,
+  "exampleRecipe": false,
+  "format": "gamecue.swap.1",
+  "fullTraining": false,
+  "inputFiles": 3,
+  "inputs": [
+    {
+      "architecture": "bert",
+      "bytes": 67308128,
+      "dimension": 384,
+      "format": "GGUF",
+      "pooling": 2,
+      "precision": "float",
+      "role": "encoder",
+      "sha256": "f0b2fef971e8366438bfd2d9aefea1b0115919389448806d290237f638bae999",
+      "types": [
+        0,
+        1
+      ],
+      "version": 3
+    },
+    {
+      "architecture": "bert",
+      "bytes": 47886240,
+      "dimension": 512,
+      "format": "GGUF",
+      "pooling": 2,
+      "precision": "float",
+      "role": "encoder",
+      "sha256": "ab9b81d9cd329c712eee379cf0068eabe6a5e2a01d0def61535eba9384085e2c",
+      "types": [
+        0,
+        1
+      ],
+      "version": 3
+    },
+    {
+      "architecture": "nomic-bert",
+      "bytes": 274290560,
+      "dimension": 768,
+      "format": "GGUF",
+      "pooling": 1,
+      "precision": "float",
+      "role": "encoder",
+      "sha256": "f7af6f66802f4df86eda10fe9bbcfc75c39562bed48ef6ace719a251cf1c2fdb",
+      "types": [
+        0,
+        1
+      ],
+      "version": 3
+    }
+  ],
+  "network": false,
+  "operation": "plan",
+  "precisionPolicy": "auto",
+  "prerequisites": {
+    "cpuEncoder": {
+      "status": "pinned"
+    },
+    "godotOverlay": {
+      "status": "if_assembly_needed"
+    },
+    "quantizer": {
+      "status": "pinned"
+    }
+  },
+  "qualifiedForRelease": false,
+  "readOnly": true,
+  "retained": [],
+  "status": "planned"
+}

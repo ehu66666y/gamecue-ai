@@ -1,0 +1,82 @@
+{
+  "inputs": {
+    "bge-small-en-v1.5-f16.gguf": "f0b2fef971e8366438bfd2d9aefea1b0115919389448806d290237f638bae999",
+    "bge-small-zh-v1.5-f16.gguf": "ab9b81d9cd329c712eee379cf0068eabe6a5e2a01d0def61535eba9384085e2c",
+    "nomic-embed-text-v1.5.f16.gguf": "f7af6f66802f4df86eda10fe9bbcfc75c39562bed48ef6ace719a251cf1c2fdb"
+  },
+  "recipe": {
+    "calibration.json": "ecb72ddd795bb878f39f634953e4df95d05be782002603d67e448675dde216d0",
+    "gate.en.json": "93f6357f3914420a6fb5322f3a7a2033b60245177817ac130c97329454a5f770",
+    "gate.zh.json": "27cc079645f0b4e01b62dad092b6693112c1d186b4ff8ce1cd1e0c78642e634b",
+    "recipe.json": "de5481d5d733b626d6af78cfde68502b8943b1b0712070e9bd8f16dd1172e69e",
+    "train.json": "1f21873b36d198eaaffe417827fc82e74c4c2c0999a4e03fb3efb3b8948fa14b",
+    "validation.json": "12a8ac68545b3edb838c3b46c61ca86b28c4b954bc3bb9b522e08ed1f3571455"
+  },
+  "steps": [
+    {
+      "sha256": "0c76e0d2027bc82ea800ed30708c4d878e00e1c9ace2647631cca35c3cab8bb6",
+      "step": "01-plan",
+      "wallMs": 1841.044
+    },
+    {
+      "sha256": "19c41467ccb769874add452f22c4145994146419a201311cd4fdc7200b826b5b",
+      "step": "02-cache",
+      "wallMs": 13520.73
+    },
+    {
+      "sha256": "9922a8eb139695b9ba552bcafb7adf3b4c55d9eec1e7972b73bae6d9bb4efb95",
+      "step": "03-warm-plan",
+      "wallMs": 2681.285
+    },
+    {
+      "sha256": "f660069223646b21848153587f3b1f45ccea57c2f79e42cd8efe6d13b287573a",
+      "step": "04-apply",
+      "wallMs": 4557.101
+    },
+    {
+      "sha256": "cc4d2fd4339f67ad1692fdeca6c904021de247e3be4e2eb981d9f78a80ac2bb7",
+      "step": "05-verify",
+      "wallMs": 971.048
+    },
+    {
+      "sha256": "3fe23cfe102c031aad53e8eca1d67ecb02466201036580c31b8d8c5746a34da5",
+      "step": "06-rename",
+      "wallMs": 3228.055
+    },
+    {
+      "sha256": "eb397c5763047cf0433b7ebebc6285c683348913f696816dffb4ade66ed2ce90",
+      "step": "07-validation-plan",
+      "wallMs": 3089.738
+    },
+    {
+      "sha256": "d905532a0cbe4541f468befe704a9865dfa82db314785c5e573ef885dd493be3",
+      "step": "08-validation-cache",
+      "wallMs": 6055.441
+    },
+    {
+      "sha256": "a0e0e6fe2729a607733575bbb15e7ec8b54efa82b99c67d8a752037e89c8c1c1",
+      "step": "09-calibration-plan",
+      "wallMs": 2372.77
+    },
+    {
+      "sha256": "a313152a332a79e6b00cb281ace4cb97628b67da9efe40a79663e5022672477a",
+      "step": "10-calibration-cache",
+      "wallMs": 7157.545
+    },
+    {
+      "sha256": "d17e3de9dc1a22f403c8a94444135271712a811665c0c83f74c9a577d182856d",
+      "step": "11-train-plan",
+      "wallMs": 2298.006
+    },
+    {
+      "sha256": "73300d13e4da7b3ba9e16c0dd3f368c4eb6b71ff09fa8fbafe975b05f6afda4a",
+      "step": "12-train-cache",
+      "wallMs": 6682.298
+    },
+    {
+      "sha256": "ee277e6a873d4a77e45e79c3c067133f602c2ce0cb59df04aeace8dd1d9a5f3c",
+      "step": "13-verify",
+      "wallMs": 994.11
+    }
+  ]
+}

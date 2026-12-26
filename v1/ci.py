@@ -29,11 +29,21 @@ def main():
     check("build.py", "--binary", base / "DevKit/Godot/addons/gamecue_reader/speech.bin", "--out", kit)
     check("check_kit.py", "--developer", kit, "--dotnet")
     check("export.py", "--developer", kit, "--out", folder / "packs", "--smoke")
-    for test in ("test_kit.py", "speed/test_install.py", "density/test_density.py"):
+    for test in ("test_kit.py", "speed/test_install.py", "density/test_density.py",
+                 "read_cost/test_install.py", "development/assignments/test_assignments.py"):
         check(test)
     check("spatial/test_spatial.py", "--kit", base / "DevKit", "--candidate", kit / "DevKit")
+    check("exclusions.py", "--out", folder / "exclusions.json")
+    check("grounding/test_grounding.py", "--developer", kit, "--host", "dotnet")
+    check("grounding/test_classes.py", "--kit", kit / "DevKit", "--out", folder / "classes")
+    check("aspect/test_aspect.py", "--developer", kit)
+    for suite in ("permission", "relay", "assignments", "reservations"):
+        check(f"development/{suite}/check_{suite}.py", "--developer", kit, "--host", "dotnet",
+              "--record", folder / suite)
     # A failed prospective qualification is immutable. Recompute and compare the
     # entire report here. Acceptance of a *new* reader uses a new frozen trial.
+    check("adaptation/audit.py", "--study", HERE / "evidence/model-swap/m1", "--pin",
+          "67ca9810d19714e32d3b46394155e13530a2020daf788cb37996bcc626504f8d")
     check("performance/rehearsal/evaluate.py", "--study", HERE / "evidence/acting/a1", "--pin",
           "5078fb8f78f0c432035ef72ca9302880fc27a7038ab50a1cce72ab6ebeeb53e9")
     for name, pin in MEASUREMENTS.items():
