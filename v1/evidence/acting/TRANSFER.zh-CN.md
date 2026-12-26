@@ -1,6 +1,6 @@
 # A3 · 角色能从剧情和眼前的事判断要不要抬手吗？
 
-[English](TRANSFER.md) · [A2](README.zh-CN.md) · [预先确定的规则](../../performance/context_study/TRANSFER.zh-CN.md) · [新情境](a3/contexts.tsv) · [统计](a3/summary.json)
+[English](TRANSFER.md) · [A2](README.zh-CN.md) · [预先确定的规则](../../performance/context_study/TRANSFER.zh-CN.md) · [新情境](a3/contexts.tsv) · [统计](a3/summary.json) · [A4 · 观察前后变化](EPISODES.zh-CN.md)
 
 **这次没有通过。** 阿琳看着砧板上的面包头，说“那块给我爸”。第一回是在教新学徒家里的规矩，第二回是父亲去世后第一次烤面包。作者和复核者都希望第一回抬指说明，第二回手保持不动。双编码器组的角色两回都没抬手。另一对里，冰下的鲸鱼睁眼和旁边的人正准备吹号，也没让向导做出不同选择。见 G01 至 G04 的[逐次记录](a3/two-context-run.tsv)。
 

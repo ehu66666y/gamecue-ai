@@ -1,6 +1,6 @@
 # A3 · Can the story change a gesture on the same line?
 
-[中文](TRANSFER.zh-CN.md) · [A2](README.md) · [Preregistered comparison](../../performance/context_study/TRANSFER.md) · [New situations](a3/contexts.tsv) · [Scores](a3/summary.json)
+[中文](TRANSFER.zh-CN.md) · [A2](README.md) · [Preregistered comparison](../../performance/context_study/TRANSFER.md) · [New situations](a3/contexts.tsv) · [Scores](a3/summary.json) · [A4 · Observed change](EPISODES.md)
 
 **The primary comparison failed.** Lin sees the heel of a loaf and says, “That bit's for Dad.” In one scene she's showing a new apprentice the family routine. In the other she's baked for the first time since her father died. Both raters wanted Lin to lift a finger in the first scene and keep still in the second. The two-encoder system kept still both times. The guide on the ice reacted the same way to a whale opening its eye and a skater about to blow a horn. See [rows G01–G04](a3/two-context-run.tsv).
 

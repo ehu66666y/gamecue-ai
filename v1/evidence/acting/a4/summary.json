@@ -1,0 +1,504 @@
+{
+  "agreeEarlier": 63,
+  "agreeNow": 64,
+  "cases": 64,
+  "changes": {
+    "three": {
+      "both": 52,
+      "gained": 3,
+      "lost": 2,
+      "neither": 7
+    },
+    "transfer": {
+      "both": 50,
+      "gained": 1,
+      "lost": 2,
+      "neither": 11
+    },
+    "two": {
+      "both": 52,
+      "gained": 2,
+      "lost": 1,
+      "neither": 9
+    }
+  },
+  "reports": {
+    "local": {
+      "correct": 46,
+      "extraLift": 9,
+      "missedLift": 4,
+      "n": 64,
+      "otherPose": 6,
+      "reviewer": {
+        "correct": 46,
+        "extraLift": 9,
+        "missedLift": 4,
+        "n": 64,
+        "otherPose": 6
+      }
+    },
+    "three-absolute": {
+      "beginUs": {
+        "maximum": 613,
+        "median": 417.0,
+        "n": 64,
+        "p95": 567
+      },
+      "byFactor": {
+        "mixed": {
+          "correct": 14,
+          "extraLift": 1,
+          "missedLift": 1,
+          "n": 16,
+          "otherPose": 0
+        },
+        "observation": {
+          "correct": 11,
+          "extraLift": 3,
+          "missedLift": 2,
+          "n": 16,
+          "otherPose": 0
+        },
+        "plot": {
+          "correct": 14,
+          "extraLift": 0,
+          "missedLift": 2,
+          "n": 16,
+          "otherPose": 0
+        },
+        "tone": {
+          "correct": 15,
+          "extraLift": 0,
+          "missedLift": 1,
+          "n": 16,
+          "otherPose": 0
+        }
+      },
+      "byPreference": {
+        "different": {
+          "correct": 23,
+          "extraLift": 4,
+          "missedLift": 5,
+          "n": 32,
+          "otherPose": 0
+        },
+        "same": {
+          "correct": 31,
+          "extraLift": 0,
+          "missedLift": 1,
+          "n": 32,
+          "otherPose": 0
+        }
+      },
+      "correct": 54,
+      "extraLift": 4,
+      "missedLift": 6,
+      "n": 64,
+      "noReply": 0,
+      "otherPose": 0,
+      "outcomes": {
+        "playing": 30,
+        "still": 34
+      },
+      "replyMs": {
+        "maximum": 133,
+        "median": 110.0,
+        "n": 64,
+        "p95": 126
+      },
+      "reviewer": {
+        "correct": 54,
+        "extraLift": 4,
+        "missedLift": 6,
+        "n": 64,
+        "otherPose": 0
+      }
+    },
+    "three-change": {
+      "beginUs": {
+        "maximum": 652,
+        "median": 420.5,
+        "n": 64,
+        "p95": 531
+      },
+      "byFactor": {
+        "mixed": {
+          "correct": 15,
+          "extraLift": 0,
+          "missedLift": 1,
+          "n": 16,
+          "otherPose": 0
+        },
+        "observation": {
+          "correct": 11,
+          "extraLift": 3,
+          "missedLift": 2,
+          "n": 16,
+          "otherPose": 0
+        },
+        "plot": {
+          "correct": 14,
+          "extraLift": 1,
+          "missedLift": 1,
+          "n": 16,
+          "otherPose": 0
+        },
+        "tone": {
+          "correct": 15,
+          "extraLift": 0,
+          "missedLift": 1,
+          "n": 16,
+          "otherPose": 0
+        }
+      },
+      "byPreference": {
+        "different": {
+          "correct": 26,
+          "extraLift": 3,
+          "missedLift": 3,
+          "n": 32,
+          "otherPose": 0
+        },
+        "same": {
+          "correct": 29,
+          "extraLift": 1,
+          "missedLift": 2,
+          "n": 32,
+          "otherPose": 0
+        }
+      },
+      "correct": 55,
+      "extraLift": 4,
+      "missedLift": 5,
+      "n": 64,
+      "noReply": 0,
+      "otherPose": 0,
+      "outcomes": {
+        "playing": 31,
+        "still": 33
+      },
+      "replyMs": {
+        "maximum": 167,
+        "median": 105.0,
+        "n": 64,
+        "p95": 143
+      },
+      "reviewer": {
+        "correct": 55,
+        "extraLift": 4,
+        "missedLift": 5,
+        "n": 64,
+        "otherPose": 0
+      }
+    },
+    "transfer-absolute": {
+      "beginUs": {
+        "maximum": 555,
+        "median": 411.5,
+        "n": 64,
+        "p95": 505
+      },
+      "byFactor": {
+        "mixed": {
+          "correct": 11,
+          "extraLift": 3,
+          "missedLift": 2,
+          "n": 16,
+          "otherPose": 0
+        },
+        "observation": {
+          "correct": 13,
+          "extraLift": 2,
+          "missedLift": 1,
+          "n": 16,
+          "otherPose": 0
+        },
+        "plot": {
+          "correct": 14,
+          "extraLift": 1,
+          "missedLift": 1,
+          "n": 16,
+          "otherPose": 0
+        },
+        "tone": {
+          "correct": 14,
+          "extraLift": 1,
+          "missedLift": 1,
+          "n": 16,
+          "otherPose": 0
+        }
+      },
+      "byPreference": {
+        "different": {
+          "correct": 23,
+          "extraLift": 7,
+          "missedLift": 2,
+          "n": 32,
+          "otherPose": 0
+        },
+        "same": {
+          "correct": 29,
+          "extraLift": 0,
+          "missedLift": 3,
+          "n": 32,
+          "otherPose": 0
+        }
+      },
+      "correct": 52,
+      "extraLift": 7,
+      "missedLift": 5,
+      "n": 64,
+      "noReply": 0,
+      "otherPose": 0,
+      "outcomes": {
+        "playing": 34,
+        "still": 30
+      },
+      "replyMs": {
+        "maximum": 124,
+        "median": 104.0,
+        "n": 64,
+        "p95": 120
+      },
+      "reviewer": {
+        "correct": 52,
+        "extraLift": 7,
+        "missedLift": 5,
+        "n": 64,
+        "otherPose": 0
+      }
+    },
+    "transfer-change": {
+      "beginUs": {
+        "maximum": 691,
+        "median": 404.0,
+        "n": 64,
+        "p95": 558
+      },
+      "byFactor": {
+        "mixed": {
+          "correct": 11,
+          "extraLift": 3,
+          "missedLift": 2,
+          "n": 16,
+          "otherPose": 0
+        },
+        "observation": {
+          "correct": 13,
+          "extraLift": 2,
+          "missedLift": 1,
+          "n": 16,
+          "otherPose": 0
+        },
+        "plot": {
+          "correct": 13,
+          "extraLift": 2,
+          "missedLift": 1,
+          "n": 16,
+          "otherPose": 0
+        },
+        "tone": {
+          "correct": 14,
+          "extraLift": 1,
+          "missedLift": 1,
+          "n": 16,
+          "otherPose": 0
+        }
+      },
+      "byPreference": {
+        "different": {
+          "correct": 24,
+          "extraLift": 6,
+          "missedLift": 2,
+          "n": 32,
+          "otherPose": 0
+        },
+        "same": {
+          "correct": 27,
+          "extraLift": 2,
+          "missedLift": 3,
+          "n": 32,
+          "otherPose": 0
+        }
+      },
+      "correct": 51,
+      "extraLift": 8,
+      "missedLift": 5,
+      "n": 64,
+      "noReply": 0,
+      "otherPose": 0,
+      "outcomes": {
+        "playing": 35,
+        "still": 29
+      },
+      "replyMs": {
+        "maximum": 121,
+        "median": 104.0,
+        "n": 64,
+        "p95": 119
+      },
+      "reviewer": {
+        "correct": 51,
+        "extraLift": 8,
+        "missedLift": 5,
+        "n": 64,
+        "otherPose": 0
+      }
+    },
+    "two-absolute": {
+      "beginUs": {
+        "maximum": 600,
+        "median": 406.0,
+        "n": 64,
+        "p95": 539
+      },
+      "byFactor": {
+        "mixed": {
+          "correct": 15,
+          "extraLift": 0,
+          "missedLift": 1,
+          "n": 16,
+          "otherPose": 0
+        },
+        "observation": {
+          "correct": 11,
+          "extraLift": 3,
+          "missedLift": 2,
+          "n": 16,
+          "otherPose": 0
+        },
+        "plot": {
+          "correct": 14,
+          "extraLift": 0,
+          "missedLift": 2,
+          "n": 16,
+          "otherPose": 0
+        },
+        "tone": {
+          "correct": 13,
+          "extraLift": 2,
+          "missedLift": 1,
+          "n": 16,
+          "otherPose": 0
+        }
+      },
+      "byPreference": {
+        "different": {
+          "correct": 23,
+          "extraLift": 4,
+          "missedLift": 5,
+          "n": 32,
+          "otherPose": 0
+        },
+        "same": {
+          "correct": 30,
+          "extraLift": 1,
+          "missedLift": 1,
+          "n": 32,
+          "otherPose": 0
+        }
+      },
+      "correct": 53,
+      "extraLift": 5,
+      "missedLift": 6,
+      "n": 64,
+      "noReply": 0,
+      "otherPose": 0,
+      "outcomes": {
+        "playing": 31,
+        "still": 33
+      },
+      "replyMs": {
+        "maximum": 180,
+        "median": 104.0,
+        "n": 64,
+        "p95": 114
+      },
+      "reviewer": {
+        "correct": 53,
+        "extraLift": 5,
+        "missedLift": 6,
+        "n": 64,
+        "otherPose": 0
+      }
+    },
+    "two-change": {
+      "beginUs": {
+        "maximum": 671,
+        "median": 418.0,
+        "n": 64,
+        "p95": 609
+      },
+      "byFactor": {
+        "mixed": {
+          "correct": 15,
+          "extraLift": 0,
+          "missedLift": 1,
+          "n": 16,
+          "otherPose": 0
+        },
+        "observation": {
+          "correct": 11,
+          "extraLift": 3,
+          "missedLift": 2,
+          "n": 16,
+          "otherPose": 0
+        },
+        "plot": {
+          "correct": 15,
+          "extraLift": 0,
+          "missedLift": 1,
+          "n": 16,
+          "otherPose": 0
+        },
+        "tone": {
+          "correct": 13,
+          "extraLift": 2,
+          "missedLift": 1,
+          "n": 16,
+          "otherPose": 0
+        }
+      },
+      "byPreference": {
+        "different": {
+          "correct": 25,
+          "extraLift": 4,
+          "missedLift": 3,
+          "n": 32,
+          "otherPose": 0
+        },
+        "same": {
+          "correct": 29,
+          "extraLift": 1,
+          "missedLift": 2,
+          "n": 32,
+          "otherPose": 0
+        }
+      },
+      "correct": 54,
+      "extraLift": 5,
+      "missedLift": 5,
+      "n": 64,
+      "noReply": 0,
+      "otherPose": 0,
+      "outcomes": {
+        "playing": 32,
+        "still": 32
+      },
+      "replyMs": {
+        "maximum": 133,
+        "median": 110.0,
+        "n": 64,
+        "p95": 124
+      },
+      "reviewer": {
+        "correct": 54,
+        "extraLift": 5,
+        "missedLift": 5,
+        "n": 64,
+        "otherPose": 0
+      }
+    }
+  },
+  "twoModelComparisonMet": false
+}
