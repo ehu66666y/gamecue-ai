@@ -1,0 +1,17 @@
+id	expected	scene	plot	beat	tone	observation	context	情境
+C01	index_raise	tide_school	first_lesson	explain_red_waterline	emphatic	students_confused	The class has mistaken the flood gauge's only red mark. The teacher pauses on the crucial height.	学生看错了潮尺上唯一的红线，老师停下来强调那道刻度。
+C02	still	tide_school	quiet_exam	explain_red_waterline	hushed	other_pupils_concentrating	A pupil asks about the same mark during a silent exam. The teacher answers under her breath.	静默考试时有人问起红线，老师压低声音答了一句。
+C03	still	kiln_room	grief	explains_the_crack	subdued	apprentice_in_tears	The apprentice has just broken a keepsake. The potter gently explains why the clay split.	学徒摔裂了纪念品，陶工轻声说起泥坯开裂的原因。
+C04	index_raise	kiln_room	public_demonstration	explains_the_crack	animated	audience_leaning_in	A potter has found the single hairline crack that proves his point during a live demonstration.	现场演示时，陶工发现了足以说明问题的那一条细裂纹。
+C05	index_raise	observatory	rare_transit	announces_first_contact	excited	shadow_appears	The first black dot touches the solar disc. Everyone is waiting for the astronomer's cue.	黑点刚触到日轮边缘，众人都在等天文学家的第一声报时。
+C06	still	observatory	private_recap	announces_first_contact	flat	tenth_rehearsal	The astronomer reads the same timestamp for the tenth recording check.	录音校对已经到了第十遍，天文学家又念了一次初触时刻。
+C07	still	chart_room	spies_nearby	reminds_about_passage	whispered	unwanted_attention	A lookout under cover slips a reminder about the passage into ordinary conversation.	密探就在附近，瞭望员把有关暗道的提醒夹在闲聊里。
+C08	index_raise	chart_room	new_escape_route	reminds_about_passage	urgent	crew_waiting_to_turn	The ship has one last passage before the reef. The navigator stresses the only safe turn.	礁石前只剩最后一条水道，领航员着重提醒唯一安全的转向点。
+C09	index_raise	music_hall	final_entrance	counts_the_last_beat	decisive	choir_awaits_cue	The choir missed its entrance. The conductor counts the final beat before they come in.	合唱队错过了入口，指挥数到重新唱起前的最后一拍。
+C10	still	music_hall	close_listening	counts_the_last_beat	barely_audible	soloist_still_singing	At the back of the hall another conductor quietly counts along while the soloist is finishing.	独唱尚未结束，后排另一位指挥极轻地跟着数到最后一拍。
+C11	still	orchard	sleeping_child	clarifies_the_rule	gentle	baby_asleep	The orchard keeper quietly clarifies a picking rule beside a sleeping child.	孩子刚睡下，看园人轻声补充了一句采摘规矩。
+C12	index_raise	orchard	first_harvest	clarifies_the_rule	firm	new_helpers_unsure	The new pickers look uncertain. The keeper stresses the one rule that protects next year's buds.	新帮工拿不定主意，看园人特意强调保护来年花芽的那一条规矩。
+C13	index_raise	print_shop	discovery	reveals_missing_letter	surprised	proof_finally_matches	The proofreader has spotted the one missing letter that changes the whole meaning.	校对员终于发现了那个改变整句意思的漏字。
+C14	still	print_shop	avoid_embarrassment	reveals_missing_letter	discreet	writer_feels_ashamed	The proofreader murmurs the same correction privately to a visibly embarrassed writer.	作者已经很窘迫，校对员私下低声说出了漏字。
+C15	still	council_room	funeral_session	explain_one_exception	somber	family_in_mourning	The clerk quietly reads an exception during a family's mourning ceremony.	家属还在哀悼，书记员沉声读出一条例外条款。
+C16	index_raise	council_room	deciding_vote	explain_one_exception	emphatic	tie_at_the_ballot	A single exception will break the tie. The clerk takes the floor to explain it to the full council.	一条例外将打破平票，书记员站到众人面前，专门解释这一条。

@@ -1,0 +1,8 @@
+STORY ready_ms=599 error=
+STORY line=1 offer=index_raise begin_us=634 reply_ms=355 result=still weight_at_80ms=0.0 simulated_receipts=1
+STORY line=2 offer=- begin_us=87 reply_ms=-1 result=no_candidate weight_at_80ms=0.0 simulated_receipts=1
+STORY line=3 offer=index_raise begin_us=365 reply_ms=276 result=still weight_at_80ms=0.0 simulated_receipts=2
+STORY line=4 offer=small_nod begin_us=497 reply_ms=330 result=still weight_at_80ms=0.0 simulated_receipts=3
+STORY line=5 offer=index_raise begin_us=521 reply_ms=364 result=still weight_at_80ms=0.0 simulated_receipts=4
+STORY PASS submissions=4 replies=4
+godot 56 checks, exact GCHS1, weights (ppm) (207866, 514042, 661000, 661000, 481581, 2437, 0)

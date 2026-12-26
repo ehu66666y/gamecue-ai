@@ -1,0 +1,43 @@
+"""Exercise source rebuilds, the distribution, integration and historical evidence offline."""
+from pathlib import Path
+import argparse
+import subprocess
+import sys
+
+HERE = Path(__file__).resolve().parent
+MEASUREMENTS = {
+    "4ab": "7c1967efd962470634a6cac045bde2ec63530f447e72050da4a1578455385e6d",
+}
+
+
+def check(script, *args):
+    print("Checking", script, *map(str, args), flush=True)
+    subprocess.run([sys.executable, "-I", "-B", "-S", "-X", "utf8", HERE / script, *args],
+                   check=True, timeout=480)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--base", type=Path, required=True, help="Pristine 0.9.7 kit from next/build.py")
+    parser.add_argument("--out", type=Path, required=True, help="A new temporary folder")
+    args = parser.parse_args()
+    base = args.base.resolve(strict=True)
+    folder = args.out.resolve()
+    folder.mkdir(parents=True, exist_ok=False)
+    kit = folder / "Developer"
+    check("build.py", "--binary", base / "DevKit/Godot/addons/gamecue_reader/speech.bin", "--out", kit)
+    check("check_kit.py", "--developer", kit, "--dotnet")
+    check("export.py", "--developer", kit, "--out", folder / "packs", "--smoke")
+    for test in ("test_kit.py", "speed/test_install.py", "density/test_density.py"):
+        check(test)
+    check("spatial/test_spatial.py", "--kit", base / "DevKit", "--candidate", kit / "DevKit")
+    # A failed prospective qualification is immutable. Recompute and compare the
+    # entire report here. Acceptance of a *new* reader uses a new frozen trial.
+    for name, pin in MEASUREMENTS.items():
+        record = HERE / "evidence" / name
+        check("assessment/overview.py", "--study", record / "study", "--pin", pin,
+              "--out", record / "charts", "--check")
+
+
+if __name__ == "__main__":
+    main()

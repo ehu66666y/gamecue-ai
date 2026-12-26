@@ -1,0 +1,934 @@
+[
+  {
+    "id": "stem_counter_marlow",
+    "actor": "jo_florist",
+    "addresses": [
+      "小乔",
+      "Jo"
+    ],
+    "verbs": {
+      "trim": [
+        "修剪",
+        "剪短",
+        "剪一剪",
+        "剪短点",
+        "剪掉一截",
+        "剪掉",
+        "剪一下",
+        "修一下",
+        "修一修",
+        "trim",
+        "trim back",
+        "shorten",
+        "cut back",
+        "cut down",
+        "give a trim"
+      ],
+      "wrap": [
+        "包",
+        "包好",
+        "包起来",
+        "包一下",
+        "包装",
+        "包上",
+        "wrap",
+        "wrap up",
+        "gift wrap",
+        "gift-wrap",
+        "do up"
+      ],
+      "mist": [
+        "喷水",
+        "喷点水",
+        "喷些水",
+        "喷一下水",
+        "喷雾",
+        "喷一喷",
+        "喷一下",
+        "喷湿",
+        "mist",
+        "spritz",
+        "spray",
+        "give a mist",
+        "give a spritz"
+      ],
+      "price_tag": [
+        "贴价签",
+        "挂价签",
+        "标价",
+        "贴价格标签",
+        "贴个价签",
+        "挂个价签",
+        "贴上价签",
+        "标个价",
+        "挂上价签",
+        "put a price tag on",
+        "price",
+        "tag",
+        "price up",
+        "tag with a price",
+        "price-tag",
+        "put a price sticker on"
+      ]
+    },
+    "items": [
+      {
+        "id": "ember_tulips",
+        "label": "Red tulips",
+        "names": [
+          "红色郁金香",
+          "红郁金香",
+          "红色的郁金香",
+          "红的那束郁金香",
+          "郁金香",
+          "red tulips",
+          "red tulip bunch",
+          "bunch of red tulips",
+          "tulips"
+        ],
+        "generation": 37,
+        "verbs": [
+          "trim",
+          "wrap",
+          "mist",
+          "price_tag"
+        ],
+        "distance": 1.163,
+        "player_distance": 1.5042,
+        "horizontal": -0.4,
+        "alignment": 0.96399
+      },
+      {
+        "id": "butter_tulips",
+        "label": "Yellow tulips",
+        "names": [
+          "黄色郁金香",
+          "黄郁金香",
+          "黄色的郁金香",
+          "黄的那束郁金香",
+          "郁金香",
+          "yellow tulips",
+          "yellow tulip bunch",
+          "bunch of yellow tulips",
+          "tulips"
+        ],
+        "generation": 42,
+        "verbs": [
+          "trim",
+          "wrap",
+          "mist",
+          "price_tag"
+        ],
+        "distance": 2.2219,
+        "player_distance": 1.8711,
+        "horizontal": 0.97,
+        "alignment": 0.85513
+      },
+      {
+        "id": "chalk_lilies",
+        "label": "White lilies",
+        "names": [
+          "白百合",
+          "白色百合",
+          "白色的百合",
+          "百合",
+          "百合花",
+          "white lilies",
+          "lilies",
+          "bunch of lilies",
+          "white lily bunch"
+        ],
+        "generation": 26,
+        "verbs": [
+          "trim",
+          "wrap",
+          "price_tag"
+        ],
+        "distance": 1.2728,
+        "player_distance": 2.2204,
+        "horizontal": -1.8,
+        "alignment": 0.58549
+      },
+      {
+        "id": "bay_hydrangeas",
+        "label": "Blue hydrangeas",
+        "names": [
+          "蓝绣球",
+          "蓝色绣球",
+          "蓝绣球花",
+          "绣球",
+          "绣球花",
+          "blue hydrangeas",
+          "hydrangeas",
+          "hydrangea stems",
+          "bunch of hydrangeas"
+        ],
+        "generation": 15,
+        "verbs": [
+          "trim",
+          "wrap",
+          "mist",
+          "price_tag"
+        ],
+        "distance": 2.9757,
+        "player_distance": 2.5296,
+        "horizontal": 1.67,
+        "alignment": 0.75111
+      },
+      {
+        "id": "gum_stems",
+        "label": "Eucalyptus branches",
+        "names": [
+          "尤加利",
+          "尤加利枝",
+          "尤加利叶",
+          "桉树枝",
+          "桉叶",
+          "eucalyptus",
+          "eucalyptus stems",
+          "eucalyptus branches",
+          "gum branches"
+        ],
+        "generation": 12,
+        "verbs": [
+          "trim",
+          "wrap",
+          "price_tag"
+        ],
+        "distance": 1.9097,
+        "player_distance": 2.1002,
+        "horizontal": -0.03,
+        "alignment": 0.9999
+      },
+      {
+        "id": "small_fern",
+        "label": "Potted fern",
+        "names": [
+          "蕨",
+          "蕨草",
+          "蕨类盆栽",
+          "那盆蕨",
+          "蕨类",
+          "盆栽",
+          "potted fern",
+          "fern",
+          "little fern",
+          "fern in the pot"
+        ],
+        "generation": 51,
+        "verbs": [
+          "wrap",
+          "mist",
+          "price_tag"
+        ],
+        "distance": 1.5278,
+        "player_distance": 1.0179,
+        "horizontal": 0.56,
+        "alignment": 0.83506
+      }
+    ]
+  },
+  {
+    "id": "washroom_apricot",
+    "actor": "mina_finisher",
+    "addresses": [
+      "米娜",
+      "Mina"
+    ],
+    "verbs": {
+      "fold": [
+        "叠",
+        "折",
+        "叠好",
+        "叠起来",
+        "折好",
+        "叠一下",
+        "折起来",
+        "叠一叠",
+        "叠整齐",
+        "fold",
+        "fold up",
+        "fold neatly"
+      ],
+      "hang": [
+        "挂",
+        "挂起",
+        "挂好",
+        "挂上",
+        "挂起来",
+        "挂上去",
+        "上衣架",
+        "hang",
+        "hang up",
+        "put on a hanger",
+        "put up on a hanger"
+      ],
+      "steam": [
+        "熨",
+        "烫",
+        "熨平",
+        "熨一下",
+        "烫一下",
+        "熨烫",
+        "熨一熨",
+        "烫一烫",
+        "挂烫",
+        "过下蒸汽",
+        "steam",
+        "steam out",
+        "press",
+        "give a steam",
+        "give a press",
+        "run the steamer over"
+      ],
+      "bag": [
+        "装袋",
+        "装袋子",
+        "装进袋子",
+        "放进袋子",
+        "装起来",
+        "套袋",
+        "装到袋里",
+        "装进袋里",
+        "装进袋中",
+        "套上袋子",
+        "bag",
+        "bag up",
+        "put in a bag",
+        "pack up",
+        "slip into a bag"
+      ]
+    },
+    "items": [
+      {
+        "id": "blue_drill",
+        "label": "Blue work shirt",
+        "names": [
+          "蓝工装衬衫",
+          "蓝色工装衬衫",
+          "蓝衬衫",
+          "蓝色衬衫",
+          "工装衬衫",
+          "衬衫",
+          "blue work shirt",
+          "work shirt",
+          "blue shirt",
+          "shirt"
+        ],
+        "generation": 68,
+        "verbs": [
+          "fold",
+          "hang",
+          "steam",
+          "bag"
+        ],
+        "distance": 0.9862,
+        "player_distance": 1.8822,
+        "horizontal": 1.45,
+        "alignment": 0.63757
+      },
+      {
+        "id": "linen_white",
+        "label": "White linen shirt",
+        "names": [
+          "白亚麻衬衫",
+          "白色亚麻衬衫",
+          "白衬衫",
+          "白色衬衫",
+          "亚麻衬衫",
+          "衬衫",
+          "white linen shirt",
+          "white shirt",
+          "linen shirt",
+          "shirt"
+        ],
+        "generation": 19,
+        "verbs": [
+          "fold",
+          "hang",
+          "steam",
+          "bag"
+        ],
+        "distance": 2.5739,
+        "player_distance": 2.0616,
+        "horizontal": -1.3,
+        "alignment": 0.77611
+      },
+      {
+        "id": "oat_wool",
+        "label": "Oatmeal wool sweater",
+        "names": [
+          "燕麦色毛衣",
+          "羊毛衫",
+          "毛衣",
+          "浅色毛衣",
+          "燕麦色羊毛衫",
+          "oatmeal sweater",
+          "wool sweater",
+          "sweater",
+          "wool jumper",
+          "jumper"
+        ],
+        "generation": 29,
+        "verbs": [
+          "fold",
+          "steam",
+          "bag"
+        ],
+        "distance": 1.3727,
+        "player_distance": 0.841,
+        "horizontal": -0.36,
+        "alignment": 0.90374
+      },
+      {
+        "id": "stripe_terry",
+        "label": "Striped bath towel",
+        "names": [
+          "条纹浴巾",
+          "条纹毛巾",
+          "浴巾",
+          "毛巾",
+          "striped bath towel",
+          "striped towel",
+          "towel",
+          "bath towel"
+        ],
+        "generation": 84,
+        "verbs": [
+          "fold",
+          "hang",
+          "bag"
+        ],
+        "distance": 2.0038,
+        "player_distance": 1.4111,
+        "horizontal": -0.92,
+        "alignment": 0.75826
+      },
+      {
+        "id": "check_cloth",
+        "label": "Checked tablecloth",
+        "names": [
+          "方格桌布",
+          "格子桌布",
+          "桌布",
+          "格纹桌布",
+          "餐桌布",
+          "checked tablecloth",
+          "checkered tablecloth",
+          "tablecloth",
+          "gingham cloth"
+        ],
+        "generation": 21,
+        "verbs": [
+          "fold",
+          "hang",
+          "steam",
+          "bag"
+        ],
+        "distance": 1.547,
+        "player_distance": 1.5902,
+        "horizontal": 0.025,
+        "alignment": 0.99988
+      },
+      {
+        "id": "slate_hood",
+        "label": "Gray hoodie",
+        "names": [
+          "灰色连帽衫",
+          "灰卫衣",
+          "灰色卫衣",
+          "连帽衫",
+          "帽衫",
+          "卫衣",
+          "gray hoodie",
+          "grey hoodie",
+          "hoodie",
+          "hooded sweatshirt"
+        ],
+        "generation": 39,
+        "verbs": [
+          "fold",
+          "hang",
+          "steam",
+          "bag"
+        ],
+        "distance": 0.845,
+        "player_distance": 1.3123,
+        "horizontal": 0.65,
+        "alignment": 0.86871
+      }
+    ]
+  },
+  {
+    "id": "townhall_linecheck",
+    "actor": "kai_stagehand",
+    "addresses": [
+      "阿凯",
+      "Kai"
+    ],
+    "verbs": {
+      "test": [
+        "测试",
+        "试",
+        "试试",
+        "试一下",
+        "试一试",
+        "测一下",
+        "测一测",
+        "测测",
+        "试音",
+        "试下",
+        "test",
+        "test out",
+        "try",
+        "try out",
+        "check",
+        "run a test on",
+        "soundcheck",
+        "do a sound check on"
+      ],
+      "mute": [
+        "静音",
+        "关麦",
+        "消音",
+        "关掉声音",
+        "切静音",
+        "把声音关了",
+        "关声音",
+        "关声",
+        "mute",
+        "silence",
+        "cut the sound on",
+        "kill the sound on",
+        "turn the sound off on"
+      ],
+      "unplug": [
+        "拔",
+        "拔线",
+        "拔掉",
+        "拔下来",
+        "拔了",
+        "拔掉插头",
+        "拔插头",
+        "拔掉电源",
+        "断开电源",
+        "拔掉电源线",
+        "unplug",
+        "disconnect",
+        "pull the plug on",
+        "pull the cable from"
+      ],
+      "cover": [
+        "盖",
+        "罩",
+        "盖好",
+        "罩好",
+        "盖上",
+        "罩上",
+        "套上防尘罩",
+        "盖起来",
+        "罩起来",
+        "套罩子",
+        "盖上防尘布",
+        "盖防尘布",
+        "cover",
+        "cover up",
+        "put the cover on",
+        "put a dust cover on",
+        "throw a cover over"
+      ]
+    },
+    "items": [
+      {
+        "id": "lectern_goose",
+        "label": "Lectern microphone",
+        "names": [
+          "讲台麦",
+          "讲台话筒",
+          "讲台上的话筒",
+          "讲台麦克风",
+          "麦",
+          "麦克风",
+          "话筒",
+          "podium mic",
+          "lectern mic",
+          "lectern microphone",
+          "podium microphone",
+          "mic",
+          "microphone"
+        ],
+        "generation": 106,
+        "verbs": [
+          "test",
+          "mute",
+          "unplug"
+        ],
+        "distance": 2.5711,
+        "player_distance": 2.3436,
+        "horizontal": -0.78,
+        "alignment": 0.94299
+      },
+      {
+        "id": "clip_radio",
+        "label": "Wireless lapel microphone",
+        "names": [
+          "领夹麦",
+          "领夹话筒",
+          "无线领夹麦",
+          "领夹麦克风",
+          "无线麦",
+          "话筒",
+          "麦克风",
+          "麦",
+          "lapel mic",
+          "clip-on mic",
+          "lapel microphone",
+          "wireless mic",
+          "lav mic",
+          "microphone",
+          "mic"
+        ],
+        "generation": 31,
+        "verbs": [
+          "test",
+          "mute"
+        ],
+        "distance": 1.2903,
+        "player_distance": 1.2292,
+        "horizontal": 0.15,
+        "alignment": 0.99253
+      },
+      {
+        "id": "guitar_combo",
+        "label": "Guitar amp",
+        "names": [
+          "吉他音箱",
+          "吉他箱",
+          "吉他音响",
+          "吉他放大器",
+          "吉他箱子",
+          "guitar amp",
+          "amp",
+          "guitar amplifier",
+          "combo amp"
+        ],
+        "generation": 70,
+        "verbs": [
+          "test",
+          "mute",
+          "unplug",
+          "cover"
+        ],
+        "distance": 4.4543,
+        "player_distance": 3.8278,
+        "horizontal": -2.61,
+        "alignment": 0.73149
+      },
+      {
+        "id": "stage_wedge",
+        "label": "Floor monitor speaker",
+        "names": [
+          "返听音箱",
+          "返送音箱",
+          "地返",
+          "返听",
+          "舞台返听",
+          "返送",
+          "floor monitor",
+          "wedge",
+          "monitor speaker",
+          "stage monitor",
+          "monitor",
+          "floor wedge"
+        ],
+        "generation": 53,
+        "verbs": [
+          "test",
+          "mute",
+          "unplug",
+          "cover"
+        ],
+        "distance": 0.6629,
+        "player_distance": 2.0863,
+        "horizontal": 1.5,
+        "alignment": 0.69502
+      },
+      {
+        "id": "keys_portable",
+        "label": "Electronic keyboard",
+        "names": [
+          "键盘",
+          "电子琴",
+          "电子键盘",
+          "琴",
+          "keyboard",
+          "electronic keyboard",
+          "keys"
+        ],
+        "generation": 18,
+        "verbs": [
+          "test",
+          "mute",
+          "unplug",
+          "cover"
+        ],
+        "distance": 2.1609,
+        "player_distance": 3.7009,
+        "horizontal": 2.8,
+        "alignment": 0.6539
+      },
+      {
+        "id": "beam_projector",
+        "label": "Projector",
+        "names": [
+          "投影",
+          "投影仪",
+          "投影机",
+          "projector",
+          "video projector"
+        ],
+        "generation": 92,
+        "verbs": [
+          "test",
+          "unplug",
+          "cover"
+        ],
+        "distance": 4.0087,
+        "player_distance": 4.56,
+        "horizontal": -0.02,
+        "alignment": 0.99999
+      }
+    ]
+  },
+  {
+    "id": "granary_cafe_pass",
+    "actor": "beth_counter",
+    "addresses": [
+      "贝丝",
+      "Beth"
+    ],
+    "verbs": {
+      "slice": [
+        "切",
+        "切片",
+        "切开",
+        "对切",
+        "切一下",
+        "切成片",
+        "切两半",
+        "切成两半",
+        "横切",
+        "切一切",
+        "slice",
+        "slice up",
+        "cut",
+        "cut up",
+        "cut in half",
+        "halve",
+        "split",
+        "split open"
+      ],
+      "toast": [
+        "烤",
+        "烤热",
+        "烤一下",
+        "烤一烤",
+        "烤香",
+        "烤脆",
+        "烘一下",
+        "烘烤",
+        "toast",
+        "toasted",
+        "toast up",
+        "lightly toast",
+        "put through the toaster"
+      ],
+      "weigh": [
+        "称",
+        "称重",
+        "称称",
+        "称一下",
+        "称一称",
+        "过秤",
+        "上秤",
+        "过下秤",
+        "过一下秤",
+        "weigh",
+        "weigh out",
+        "put on the scale",
+        "put on the scales",
+        "check the weight of",
+        "get a weight on"
+      ],
+      "plate": [
+        "装盘",
+        "装个盘",
+        "摆盘",
+        "装到盘里",
+        "放盘子里",
+        "装进盘子",
+        "摆到盘子里",
+        "盛到盘里",
+        "放到盘子上",
+        "装一盘",
+        "plate",
+        "plate up",
+        "put on a plate",
+        "serve on a plate",
+        "dish up"
+      ]
+    },
+    "items": [
+      {
+        "id": "sesame_ring",
+        "label": "Sesame bagel",
+        "names": [
+          "芝麻贝果",
+          "芝麻面包圈",
+          "芝麻贝果面包",
+          "贝果",
+          "面包圈",
+          "sesame bagel",
+          "sesame seed bagel",
+          "sesame ring",
+          "bagel"
+        ],
+        "generation": 32,
+        "verbs": [
+          "slice",
+          "toast",
+          "weigh",
+          "plate"
+        ],
+        "distance": 1.3002,
+        "player_distance": 1.1947,
+        "horizontal": -0.75,
+        "alignment": 0.77841
+      },
+      {
+        "id": "plain_ring",
+        "label": "Plain bagel",
+        "names": [
+          "原味贝果",
+          "原味面包圈",
+          "原味贝果面包",
+          "贝果",
+          "面包圈",
+          "plain bagel",
+          "plain ring",
+          "bagel"
+        ],
+        "generation": 17,
+        "verbs": [
+          "slice",
+          "toast",
+          "weigh",
+          "plate"
+        ],
+        "distance": 0.3905,
+        "player_distance": 1.4841,
+        "horizontal": 0.8,
+        "alignment": 0.84227
+      },
+      {
+        "id": "country_sour",
+        "label": "Sourdough loaf",
+        "names": [
+          "酸种面包",
+          "酸面包",
+          "酸种欧包",
+          "酸种",
+          "欧包",
+          "面包",
+          "sourdough loaf",
+          "sourdough",
+          "loaf of sourdough",
+          "loaf",
+          "bread"
+        ],
+        "generation": 45,
+        "verbs": [
+          "slice",
+          "weigh"
+        ],
+        "distance": 2.2518,
+        "player_distance": 2.1834,
+        "horizontal": -1.65,
+        "alignment": 0.65493
+      },
+      {
+        "id": "dark_rye",
+        "label": "Rye loaf",
+        "names": [
+          "黑麦面包",
+          "黑麦包",
+          "黑麦欧包",
+          "黑麦",
+          "欧包",
+          "面包",
+          "rye loaf",
+          "rye bread",
+          "rye",
+          "loaf of rye",
+          "bread",
+          "loaf"
+        ],
+        "generation": 10,
+        "verbs": [
+          "slice",
+          "weigh"
+        ],
+        "distance": 1.1049,
+        "player_distance": 2.0782,
+        "horizontal": 1.58,
+        "alignment": 0.6496
+      },
+      {
+        "id": "jam_round",
+        "label": "Jam scone",
+        "names": [
+          "果酱司康",
+          "果酱司康饼",
+          "司康",
+          "司康饼",
+          "jam scone",
+          "scone",
+          "fruit jam scone"
+        ],
+        "generation": 24,
+        "verbs": [
+          "slice",
+          "weigh",
+          "plate"
+        ],
+        "distance": 0.5665,
+        "player_distance": 0.7503,
+        "horizontal": 0.02,
+        "alignment": 0.99964
+      },
+      {
+        "id": "blueberry_cup",
+        "label": "Blueberry muffin",
+        "names": [
+          "蓝莓玛芬",
+          "蓝莓麦芬",
+          "蓝莓松饼",
+          "玛芬",
+          "麦芬",
+          "松饼",
+          "blueberry muffin",
+          "muffin"
+        ],
+        "generation": 28,
+        "verbs": [
+          "weigh",
+          "plate"
+        ],
+        "distance": 1.0977,
+        "player_distance": 2.0132,
+        "horizontal": 0.23,
+        "alignment": 0.99345
+      }
+    ]
+  }
+]

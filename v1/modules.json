@@ -1,0 +1,41 @@
+{
+  "adaptation": [
+    "SWAP.md",
+    "SWAP.zh-CN.md",
+    "adaptation/swap_fit.py",
+    "adaptation/swap_plan.py",
+    "checks/check_swap_plan.py",
+    "swap.cmd",
+    "swap.py"
+  ],
+  "performance": [
+    "performance/README.md",
+    "performance/README.zh-CN.md",
+    "performance/check.py",
+    "performance/evidence/chime-first.txt",
+    "performance/evidence/cpu-paired.txt",
+    "performance/runtime/GesturePerformance.cs",
+    "performance/runtime/gesture_performance.gd",
+    "performance/sample/build.py",
+    "performance/tests/FerryPerformanceChecks.cs",
+    "performance/tests/PROTOCOL.md",
+    "performance/tests/PerformanceChecks.cs",
+    "performance/tests/chime_checks.gd",
+    "performance/tests/cues.tsv",
+    "performance/tests/performance_checks.gd",
+    "performance/tests/story_check.gd"
+  ],
+  "sessions": [
+    "sessions/README.md",
+    "sessions/README.zh-CN.md",
+    "sessions/check.py",
+    "sessions/stream.cs.inc",
+    "sessions/stream.gd.inc",
+    "sessions/streams.json"
+  ],
+  "handbook": [
+    "GUIDE.md",
+    "GUIDE.zh-CN.md",
+    "skills/gamecue-acting/SKILL.md"
+  ]
+}

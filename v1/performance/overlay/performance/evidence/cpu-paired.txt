@@ -1,0 +1,43 @@
+STORY ready_ms=651 error=
+STORY line=1 offer=index_raise begin_us=500 reply_ms=518 choice=0 result=still weight_at_80ms=0.0 simulated_receipts=1
+STORY line=2 offer=- begin_us=101 reply_ms=-1 choice=-1 result=no_candidate weight_at_80ms=0.0 simulated_receipts=1
+STORY line=3 offer=index_raise begin_us=496 reply_ms=345 choice=0 result=still weight_at_80ms=0.0 simulated_receipts=2
+STORY line=4 offer=small_nod begin_us=589 reply_ms=431 choice=0 result=still weight_at_80ms=0.0 simulated_receipts=3
+STORY line=5 offer=index_raise begin_us=801 reply_ms=475 choice=0 result=still weight_at_80ms=0.0 simulated_receipts=4
+STORY PAIR mode	id	preferred	offer	choice	status	pose	begin_us	reply_ms	weight_at_80ms
+STORY PAIR local	C01	index_raise	index_raise	-1	playing	index_raise	141	-	0.536626
+STORY PAIR local	C02	still	index_raise	-1	playing	index_raise	122	-	0.536626
+STORY PAIR local	C03	still	index_raise	-1	playing	index_raise	96	-	0.536626
+STORY PAIR local	C04	index_raise	index_raise	-1	playing	index_raise	102	-	0.536626
+STORY PAIR local	C05	index_raise	index_raise	-1	playing	index_raise	95	-	0.536626
+STORY PAIR local	C06	still	-	-1	no_candidate	still	75	-	0.0
+STORY PAIR local	C07	still	index_raise	-1	playing	index_raise	141	-	0.536626
+STORY PAIR local	C08	index_raise	index_raise	-1	playing	index_raise	96	-	0.536626
+STORY PAIR local	C09	index_raise	index_raise	-1	playing	index_raise	95	-	0.536626
+STORY PAIR local	C10	still	index_raise	-1	playing	index_raise	126	-	0.536626
+STORY PAIR local	C11	still	index_raise	-1	playing	index_raise	94	-	0.536626
+STORY PAIR local	C12	index_raise	index_raise	-1	playing	index_raise	90	-	0.536626
+STORY PAIR local	C13	index_raise	-	-1	no_candidate	still	58	-	0.0
+STORY PAIR local	C14	still	-	-1	no_candidate	still	55	-	0.0
+STORY PAIR local	C15	still	index_raise	-1	playing	index_raise	130	-	0.536626
+STORY PAIR local	C16	index_raise	index_raise	-1	playing	index_raise	86	-	0.536626
+STORY PAIR review	C01	index_raise	index_raise	0	still	still	437	253	0.0
+STORY PAIR review	C02	still	index_raise	0	still	still	357	207	0.0
+STORY PAIR review	C03	still	index_raise	0	still	still	335	220	0.0
+STORY PAIR review	C04	index_raise	index_raise	1	playing	index_raise	354	213	0.536626
+STORY PAIR review	C05	index_raise	index_raise	1	playing	index_raise	341	214	0.536626
+STORY PAIR review	C06	still	-	-1	no_candidate	still	95	-	0.0
+STORY PAIR review	C07	still	index_raise	0	still	still	486	226	0.0
+STORY PAIR review	C08	index_raise	index_raise	0	still	still	373	207	0.0
+STORY PAIR review	C09	index_raise	index_raise	0	still	still	451	217	0.0
+STORY PAIR review	C10	still	index_raise	0	still	still	356	228	0.0
+STORY PAIR review	C11	still	index_raise	0	still	still	339	212	0.0
+STORY PAIR review	C12	index_raise	index_raise	0	still	still	338	212	0.0
+STORY PAIR review	C13	index_raise	-	-1	no_candidate	still	107	-	0.0
+STORY PAIR review	C14	still	-	-1	no_candidate	still	112	-	0.0
+STORY PAIR review	C15	still	index_raise	0	still	still	337	216	0.0
+STORY PAIR review	C16	index_raise	index_raise	1	playing	index_raise	394	227	0.536626
+STORY PASS submissions=4 replies=4
+STORY local still=3/16 false_lift=6/8 extra=6/8 missed=1/8 begin_us_median_max=95.5/141 replies=0 reply_ms_median_max=- states={'no_candidate': 3, 'playing': 13}
+STORY review still=13/16 false_lift=0/8 extra=0/8 missed=5/8 begin_us_median_max=347.5/486 replies=13 reply_ms_median_max=216/253 states={'no_candidate': 3, 'playing': 3, 'still': 10}
+godot 56 checks, exact GCHS1, weights (ppm) (207866, 514042, 661000, 661000, 481581, 2437, 0)

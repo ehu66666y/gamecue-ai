@@ -7,3 +7,6 @@
 # Preserve the raw Windows Mono capture signed by the scale manifest.
 /benchmarks/results/2026-12-14-scale/mono.jsonl -text -diff
 /benchmarks/results/2026-12-14-scale-final/mono.jsonl -text -diff
+# These captures are part of the sealed RC1 developer inventory.
+/v1/performance/overlay/performance/evidence/chime-first.txt -text -diff
+/v1/performance/overlay/performance/evidence/cpu-paired.txt -text -diff

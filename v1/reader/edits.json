@@ -1,0 +1,14 @@
+{
+  "previous": [
+    "换回上一个", "换回上一个吧", "换回前一个", "换回前一个吧", "改回上一个", "改回上一个吧", "改回上一步", "恢复上一个选择", "恢复刚刚的选择", "还是改回上一个", "还是换回上一个吧", "换回刚才那个", "改回刚才那个", "换回刚才那个吧", "还是换回刚才那个吧", "还是刚才那个吧", "撤回刚才的修改，恢复上一个选择",
+    "go back to my previous choice", "go back to the previous one", "go back to the last one", "switch back to the previous one", "switch back to my previous choice", "restore my previous choice", "back to the previous one", "back to the previous one please", "undo that change and go back to the previous one"
+  ],
+  "first": [
+    "改回最开始那个", "换回最开始那个", "换回一开始那个", "还是换回最开始那个吧", "用回一开始那个", "改回原来的选择", "恢复最初的选择", "还是原来选的那个吧", "还是最开始选的那个吧", "按我一开始说的来", "还是按最开始说的来吧",
+    "go back to my first choice", "go back to my original choice", "switch back to my first choice", "use my original choice", "restore my original choice", "back to my first choice", "go with my original choice", "go with what i asked for first"
+  ],
+  "cancel": [
+    "撤销", "撤回", "先撤销", "撤销吧", "撤销上一步", "取消刚才的操作", "撤销刚刚的操作", "撤销刚才的改动", "撤回上一步", "撤回刚才那句", "上一步撤了", "刚才那条作废", "刚说的作废", "全部取消", "前面说的都取消", "前面说的都作废",
+    "undo", "undo it", "undo that", "undo the last step", "undo the last change", "undo my last change", "cancel that", "cancel both", "cancel everything", "forget my last request", "retract that", "withdraw my last request", "wait cancel", "scratch the whole thing"
+  ]
+}

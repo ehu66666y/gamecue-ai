@@ -46,6 +46,8 @@ jobs:
         run: python -I -B -S .artifacts/preview095/DevKit/turns/sequences.py --kit .artifacts/preview095/DevKit --out .artifacts/turns095.json
       - name: Build the 0.9.7 developer kit from its pinned sources
         run: python -I -B -S -X utf8 next/build.py --out .artifacts/edge10
+      - name: Build the 1.0 candidate, test integration and verify frozen evidence
+        run: python -I -B -S -X utf8 v1/ci.py --base .artifacts/edge10 --out .artifacts/candidate10
       - name: Package both engines and run the UPM desk in a blank .NET project
         run: python -I -B -S -X utf8 next/test_engines.py --kit .artifacts/edge10 --out .artifacts/edge10-engines
       - name: Reject recurring timeouts, unsafe effects and partial replay results

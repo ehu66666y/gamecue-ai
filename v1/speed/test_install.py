@@ -1,0 +1,72 @@
+"""Tests for the compiler's rejection logic, independent of measured prompts."""
+from itertools import product
+from pathlib import Path
+import re
+import unittest
+
+if __package__:
+    from . import install
+else:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import install
+
+
+class ReaderCompiler(unittest.TestCase):
+    def test_unproved_branches_do_not_filter(self):
+        for pattern in (r"(?i)stop", r"(?i:go)", r"\p{Letter}", r"(go)\1",
+                        r"(?:stop|.*)", r"(?:ab)?", r"(?=test)", r"(?!never)"):
+            self.assertFalse(install._proof(pattern, False), pattern)
+
+    @unittest.skipIf(install.tree is None, "No optional regex syntax tree")
+    def test_every_matching_arm_has_a_witness(self):
+        examples = (
+            r"(?:a|[b你])c?", r"(?:a{2,3}|你[ab]c)", r"(?=[ab])a[bc]*你",
+            r"^a(?:[bc]|你)?b$", r"ab(?=c)c", r"ab[^x]c", r"(?:a你|b){2,}",
+            r"abc你a|c[ab]你ca", r"ab(?<!x)ca", r"(?:a|b).{0,2}c", r"ab[0-3]c",
+        )
+        alphabet = "abc你0"
+        subjects = ["".join(t) for n in range(1, 6) for t in product(alphabet, repeat=n)]
+        for surface in (False, True):
+            for pattern in examples:
+                proof = install._proof(pattern, surface)
+                self.assertTrue(proof, pattern)
+                regex = re.compile(pattern)
+                for line in filter(regex.search, subjects):
+                    keys = set()
+                    raw, letters = 1, 0
+                    for c in line:
+                        raw = ((raw & 0xffffffff) << 16) | ord(c)
+                        keys.update(((0, ord(c)), (0, raw & 0xffffffff), (0, raw)))
+                        if not surface and (letters or "a" <= c <= "z"):
+                            letters = ((letters << 5) | (ord(c)-96 if "a" <= c <= "z" else 0)) & 0x1ffffff
+                            keys.update(((1, letters & 0xfffff), (2, letters)))
+                    self.assertTrue(any((t, k) in keys for _, t, k in proof), (pattern, line))
+
+    def test_mask_extension_keeps_existing_lanes(self):
+        base = Path(__file__).resolve().parents[2] / "next" / "Developer" / "DevKit"
+        gd = "Godot/addons/gamecue_reader/"
+        reader = gd + "speech_reader.gd"
+        files = {k: (base/k).read_bytes() for k in (reader, gd+"speech_signals.gd")}
+
+        def replace(data, key, before, after):
+            self.assertEqual(data[key].count(before.encode()), 1)
+            data[key] = data[key].replace(before.encode(), after.encode(), 1)
+
+        old = files[reader].decode()
+        install._filters(files, gd, replace)
+        new = files[reader].decode()
+        for name in ("MASK_WORDS", "LETTERS4", "LETTERS5", "SURFACE_TESTS"):
+            original = install._table(old, name)[1]
+            compiled = install._table(new, name)[1]
+            for key in original.keys() | compiled.keys():
+                if name == "SURFACE_TESTS":
+                    a, b, c = compiled[key]
+                    self.assertEqual(original.get(key, [0, 0, 0]), [a, b, c & ((1 << 30)-1)])
+                else:
+                    self.assertEqual(original.get(key, []), [x for x in compiled[key] if x >> 56 < 20])
+        self.assertEqual(new.count("_hear_result(text,frame,tick,offered_verb,subject,scan,shown)"), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

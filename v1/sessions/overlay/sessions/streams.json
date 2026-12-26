@@ -1,0 +1,1187 @@
+{
+  "worlds": [
+    {
+      "id": "soundcheck",
+      "actor": "mixer",
+      "addresses": [
+        "Jun",
+        "阿俊"
+      ],
+      "verbs": {
+        "play": [
+          "play",
+          "put on",
+          "播放",
+          "播",
+          "播下",
+          "播一下",
+          "放",
+          "放一下",
+          "放个"
+        ],
+        "loop": [
+          "loop",
+          "repeat",
+          "on repeat",
+          "循环",
+          "开循环",
+          "循环放",
+          "循环播放",
+          "重复放",
+          "重复播放",
+          "单曲循环"
+        ],
+        "mute": [
+          "mute",
+          "silence",
+          "静音",
+          "消音",
+          "静个音",
+          "静下音"
+        ]
+      },
+      "public_nouns": [
+        "rain clip",
+        "rain",
+        "rain sound",
+        "雨声",
+        "雨",
+        "雨声片段",
+        "wind clip",
+        "wind",
+        "wind sound",
+        "风声",
+        "风",
+        "风声片段",
+        "clip",
+        "sound effect",
+        "音效",
+        "片段",
+        "kick drum",
+        "kick",
+        "底鼓",
+        "大鼓",
+        "snare drum",
+        "snare",
+        "军鼓",
+        "小鼓",
+        "drum",
+        "鼓",
+        "piano",
+        "keys",
+        "钢琴",
+        "琴"
+      ],
+      "items": [
+        {
+          "id": "ra2",
+          "label": "rain clip",
+          "names": [
+            "rain",
+            "rain sound",
+            "雨声",
+            "雨",
+            "雨声片段",
+            "clip",
+            "sound effect",
+            "音效",
+            "片段"
+          ],
+          "verbs": [
+            "play",
+            "loop",
+            "mute"
+          ],
+          "generation": 2,
+          "distance": 5,
+          "player_distance": 3,
+          "horizontal": 0.6,
+          "alignment": 0.7
+        },
+        {
+          "id": "wi4",
+          "label": "wind clip",
+          "names": [
+            "wind",
+            "wind sound",
+            "风声",
+            "风",
+            "风声片段",
+            "clip",
+            "sound effect",
+            "音效",
+            "片段"
+          ],
+          "verbs": [
+            "play",
+            "loop",
+            "mute"
+          ],
+          "generation": 1,
+          "distance": 2,
+          "player_distance": 6,
+          "horizontal": -0.4,
+          "alignment": 0.3
+        },
+        {
+          "id": "kd9",
+          "label": "kick drum",
+          "names": [
+            "kick",
+            "底鼓",
+            "大鼓",
+            "drum",
+            "鼓"
+          ],
+          "verbs": [
+            "play",
+            "loop",
+            "mute"
+          ],
+          "generation": 1,
+          "distance": 4,
+          "player_distance": 2,
+          "horizontal": 0.2,
+          "alignment": 0.9
+        },
+        {
+          "id": "sn3",
+          "label": "snare drum",
+          "names": [
+            "snare",
+            "军鼓",
+            "小鼓",
+            "drum",
+            "鼓"
+          ],
+          "verbs": [
+            "play",
+            "loop",
+            "mute"
+          ],
+          "generation": 3,
+          "distance": 1,
+          "player_distance": 5,
+          "horizontal": -0.7,
+          "alignment": 0.1
+        },
+        {
+          "id": "pn8",
+          "label": "piano",
+          "names": [
+            "keys",
+            "钢琴",
+            "琴"
+          ],
+          "verbs": [
+            "play",
+            "loop",
+            "mute"
+          ],
+          "generation": 1,
+          "distance": 3,
+          "player_distance": 4,
+          "horizontal": -0.1,
+          "alignment": 0.8
+        }
+      ]
+    }
+  ],
+  "streams": [
+    {
+      "id": "walk-back",
+      "world": "soundcheck",
+      "limit": 6,
+      "offer": "",
+      "steps": [
+        [
+          "播放雨声。",
+          "reserve",
+          "preview",
+          "play",
+          "ra2"
+        ],
+        [
+          "Loop the wind clip.",
+          "reserve",
+          "preview",
+          "loop",
+          "wi4"
+        ],
+        [
+          "Mute the rain clip.",
+          "read",
+          "preview",
+          "mute",
+          "ra2"
+        ],
+        [
+          "换回上一个。",
+          "late_draft",
+          "preview",
+          "loop",
+          "wi4"
+        ],
+        [
+          "go back to my first choice!",
+          "commit",
+          "preview",
+          "play",
+          "ra2"
+        ],
+        [
+          "换回上一个",
+          "commit",
+          "clarify",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "first-control",
+      "world": "soundcheck",
+      "limit": 6,
+      "offer": "",
+      "steps": [
+        [
+          "播放雨声。",
+          "reserve",
+          "preview",
+          "play",
+          "ra2"
+        ],
+        [
+          "Loop the wind clip.",
+          "reserve",
+          "preview",
+          "loop",
+          "wi4"
+        ],
+        [
+          "Mute the rain clip.",
+          "read",
+          "preview",
+          "mute",
+          "ra2"
+        ],
+        [
+          "first",
+          "first_button",
+          "preview",
+          "play",
+          "ra2"
+        ],
+        [
+          "撤销！",
+          "commit",
+          "cancel",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "back-control",
+      "world": "soundcheck",
+      "limit": 6,
+      "offer": "",
+      "steps": [
+        [
+          "播放雨声。",
+          "reserve",
+          "preview",
+          "play",
+          "ra2"
+        ],
+        [
+          "Loop the wind clip.",
+          "reserve",
+          "preview",
+          "loop",
+          "wi4"
+        ],
+        [
+          "Mute the rain clip.",
+          "read",
+          "preview",
+          "mute",
+          "ra2"
+        ],
+        [
+          "back",
+          "back_button",
+          "preview",
+          "loop",
+          "wi4"
+        ]
+      ]
+    },
+    {
+      "id": "offer",
+      "world": "soundcheck",
+      "limit": 6,
+      "offer": "play",
+      "steps": [
+        [
+          "雨声。",
+          "read",
+          "preview",
+          "play",
+          "ra2"
+        ],
+        [
+          "换成风声。",
+          "read",
+          "preview",
+          "play",
+          "wi4"
+        ],
+        [
+          "恢复上一个选择",
+          "commit",
+          "preview",
+          "play",
+          "ra2"
+        ]
+      ]
+    },
+    {
+      "id": "stop",
+      "world": "soundcheck",
+      "limit": 6,
+      "offer": "",
+      "steps": [
+        [
+          "播放雨声。",
+          "reserve",
+          "preview",
+          "play",
+          "ra2"
+        ],
+        [
+          "Loop the wind clip.",
+          "reserve",
+          "preview",
+          "loop",
+          "wi4"
+        ],
+        [
+          "restore my previous choice",
+          "stop",
+          "clarify",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "new_object",
+      "world": "soundcheck",
+      "limit": 6,
+      "offer": "",
+      "steps": [
+        [
+          "播放雨声。",
+          "reserve",
+          "preview",
+          "play",
+          "ra2"
+        ],
+        [
+          "Loop the wind clip.",
+          "reserve",
+          "preview",
+          "loop",
+          "wi4"
+        ],
+        [
+          "restore my previous choice",
+          "new_object",
+          "clarify",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "timeout",
+      "world": "soundcheck",
+      "limit": 6,
+      "offer": "",
+      "steps": [
+        [
+          "播放雨声。",
+          "reserve",
+          "preview",
+          "play",
+          "ra2"
+        ],
+        [
+          "Loop the wind clip.",
+          "reserve",
+          "preview",
+          "loop",
+          "wi4"
+        ],
+        [
+          "restore my previous choice",
+          "timeout",
+          "clarify",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "reconfigure",
+      "world": "soundcheck",
+      "limit": 6,
+      "offer": "",
+      "steps": [
+        [
+          "播放雨声。",
+          "reserve",
+          "preview",
+          "play",
+          "ra2"
+        ],
+        [
+          "Loop the wind clip.",
+          "reserve",
+          "preview",
+          "loop",
+          "wi4"
+        ],
+        [
+          "restore my previous choice",
+          "reconfigure",
+          "clarify",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "replace_mid_input",
+      "world": "soundcheck",
+      "limit": 6,
+      "offer": "",
+      "steps": [
+        [
+          "播放雨声。",
+          "reserve",
+          "preview",
+          "play",
+          "ra2"
+        ],
+        [
+          "Loop the wind clip.",
+          "reserve",
+          "preview",
+          "loop",
+          "wi4"
+        ],
+        [
+          "restore my previous choice",
+          "replace_mid_input",
+          "stale",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "display-late_draft",
+      "world": "soundcheck",
+      "limit": 6,
+      "offer": "",
+      "steps": [
+        [
+          "播放雨声。",
+          "reserve",
+          "preview",
+          "play",
+          "ra2"
+        ],
+        [
+          "Loop the wind clip.",
+          "reserve",
+          "preview",
+          "loop",
+          "wi4"
+        ],
+        [
+          "改回刚才那个！",
+          "late_draft",
+          "preview",
+          "play",
+          "ra2"
+        ]
+      ]
+    },
+    {
+      "id": "display-deny",
+      "world": "soundcheck",
+      "limit": 6,
+      "offer": "",
+      "steps": [
+        [
+          "播放雨声。",
+          "reserve",
+          "preview",
+          "play",
+          "ra2"
+        ],
+        [
+          "Loop the wind clip.",
+          "reserve",
+          "preview",
+          "loop",
+          "wi4"
+        ],
+        [
+          "改回刚才那个！",
+          "deny",
+          "preview",
+          "play",
+          "ra2"
+        ]
+      ]
+    },
+    {
+      "id": "display-late_deny",
+      "world": "soundcheck",
+      "limit": 6,
+      "offer": "",
+      "steps": [
+        [
+          "播放雨声。",
+          "reserve",
+          "preview",
+          "play",
+          "ra2"
+        ],
+        [
+          "Loop the wind clip.",
+          "reserve",
+          "preview",
+          "loop",
+          "wi4"
+        ],
+        [
+          "改回刚才那个！",
+          "late_deny",
+          "preview",
+          "play",
+          "ra2"
+        ]
+      ]
+    },
+    {
+      "id": "display-replace_after",
+      "world": "soundcheck",
+      "limit": 6,
+      "offer": "",
+      "steps": [
+        [
+          "播放雨声。",
+          "reserve",
+          "preview",
+          "play",
+          "ra2"
+        ],
+        [
+          "Loop the wind clip.",
+          "reserve",
+          "preview",
+          "loop",
+          "wi4"
+        ],
+        [
+          "改回刚才那个！",
+          "replace_after",
+          "preview",
+          "play",
+          "ra2"
+        ]
+      ]
+    },
+    {
+      "id": "display-interrupt",
+      "world": "soundcheck",
+      "limit": 6,
+      "offer": "",
+      "steps": [
+        [
+          "播放雨声。",
+          "reserve",
+          "preview",
+          "play",
+          "ra2"
+        ],
+        [
+          "Loop the wind clip.",
+          "reserve",
+          "preview",
+          "loop",
+          "wi4"
+        ],
+        [
+          "改回刚才那个！",
+          "interrupt",
+          "preview",
+          "play",
+          "ra2"
+        ]
+      ]
+    },
+    {
+      "id": "display-commit",
+      "world": "soundcheck",
+      "limit": 6,
+      "offer": "",
+      "steps": [
+        [
+          "播放雨声。",
+          "reserve",
+          "preview",
+          "play",
+          "ra2"
+        ],
+        [
+          "Loop the wind clip.",
+          "reserve",
+          "preview",
+          "loop",
+          "wi4"
+        ],
+        [
+          "改回刚才那个！",
+          "commit",
+          "preview",
+          "play",
+          "ra2"
+        ]
+      ]
+    },
+    {
+      "id": "withdraw-0",
+      "world": "soundcheck",
+      "limit": 6,
+      "offer": "",
+      "steps": [
+        [
+          "播放雨声。",
+          "reserve",
+          "preview",
+          "play",
+          "ra2"
+        ],
+        [
+          "Loop the wind clip.",
+          "reserve",
+          "preview",
+          "loop",
+          "wi4"
+        ],
+        [
+          "撤销",
+          "commit",
+          "cancel",
+          "",
+          ""
+        ],
+        [
+          "go back to my previous choice",
+          "commit",
+          "clarify",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "withdraw-1",
+      "world": "soundcheck",
+      "limit": 6,
+      "offer": "",
+      "steps": [
+        [
+          "播放雨声。",
+          "reserve",
+          "preview",
+          "play",
+          "ra2"
+        ],
+        [
+          "Loop the wind clip.",
+          "reserve",
+          "preview",
+          "loop",
+          "wi4"
+        ],
+        [
+          "撤销上一步。",
+          "commit",
+          "cancel",
+          "",
+          ""
+        ],
+        [
+          "go back to my previous choice",
+          "commit",
+          "clarify",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "withdraw-2",
+      "world": "soundcheck",
+      "limit": 6,
+      "offer": "",
+      "steps": [
+        [
+          "播放雨声。",
+          "reserve",
+          "preview",
+          "play",
+          "ra2"
+        ],
+        [
+          "Loop the wind clip.",
+          "reserve",
+          "preview",
+          "loop",
+          "wi4"
+        ],
+        [
+          "撤回刚才那句",
+          "commit",
+          "cancel",
+          "",
+          ""
+        ],
+        [
+          "go back to my previous choice",
+          "commit",
+          "clarify",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "withdraw-3",
+      "world": "soundcheck",
+      "limit": 6,
+      "offer": "",
+      "steps": [
+        [
+          "播放雨声。",
+          "reserve",
+          "preview",
+          "play",
+          "ra2"
+        ],
+        [
+          "Loop the wind clip.",
+          "reserve",
+          "preview",
+          "loop",
+          "wi4"
+        ],
+        [
+          "undo that.",
+          "commit",
+          "cancel",
+          "",
+          ""
+        ],
+        [
+          "go back to my previous choice",
+          "commit",
+          "clarify",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "withdraw-4",
+      "world": "soundcheck",
+      "limit": 6,
+      "offer": "",
+      "steps": [
+        [
+          "播放雨声。",
+          "reserve",
+          "preview",
+          "play",
+          "ra2"
+        ],
+        [
+          "Loop the wind clip.",
+          "reserve",
+          "preview",
+          "loop",
+          "wi4"
+        ],
+        [
+          "Cancel everything!",
+          "commit",
+          "cancel",
+          "",
+          ""
+        ],
+        [
+          "go back to my previous choice",
+          "commit",
+          "clarify",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "withdraw-5",
+      "world": "soundcheck",
+      "limit": 6,
+      "offer": "",
+      "steps": [
+        [
+          "播放雨声。",
+          "reserve",
+          "preview",
+          "play",
+          "ra2"
+        ],
+        [
+          "Loop the wind clip.",
+          "reserve",
+          "preview",
+          "loop",
+          "wi4"
+        ],
+        [
+          "undo my last change",
+          "commit",
+          "cancel",
+          "",
+          ""
+        ],
+        [
+          "go back to my previous choice",
+          "commit",
+          "clarify",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "withdraw-6",
+      "world": "soundcheck",
+      "limit": 6,
+      "offer": "",
+      "steps": [
+        [
+          "播放雨声。",
+          "reserve",
+          "preview",
+          "play",
+          "ra2"
+        ],
+        [
+          "Loop the wind clip.",
+          "reserve",
+          "preview",
+          "loop",
+          "wi4"
+        ],
+        [
+          "撤销刚才的改动",
+          "commit",
+          "cancel",
+          "",
+          ""
+        ],
+        [
+          "go back to my previous choice",
+          "commit",
+          "clarify",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "withdraw-7",
+      "world": "soundcheck",
+      "limit": 6,
+      "offer": "",
+      "steps": [
+        [
+          "播放雨声。",
+          "reserve",
+          "preview",
+          "play",
+          "ra2"
+        ],
+        [
+          "Loop the wind clip.",
+          "reserve",
+          "preview",
+          "loop",
+          "wi4"
+        ],
+        [
+          "undo",
+          "commit",
+          "cancel",
+          "",
+          ""
+        ],
+        [
+          "go back to my previous choice",
+          "commit",
+          "clarify",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "repeat",
+      "world": "soundcheck",
+      "limit": 6,
+      "offer": "",
+      "steps": [
+        [
+          "播放雨声。",
+          "reserve",
+          "preview",
+          "play",
+          "ra2"
+        ],
+        [
+          "播放雨声。",
+          "reserve",
+          "preview",
+          "play",
+          "ra2"
+        ],
+        [
+          "Loop the wind clip.",
+          "reserve",
+          "preview",
+          "loop",
+          "wi4"
+        ],
+        [
+          "restore my previous choice",
+          "commit",
+          "preview",
+          "play",
+          "ra2"
+        ]
+      ]
+    },
+    {
+      "id": "exhausted",
+      "world": "soundcheck",
+      "limit": 2,
+      "offer": "",
+      "steps": [
+        [
+          "播放雨声。",
+          "reserve",
+          "preview",
+          "play",
+          "ra2"
+        ],
+        [
+          "Loop the wind clip.",
+          "reserve",
+          "preview",
+          "loop",
+          "wi4"
+        ],
+        [
+          "Mute the rain clip.",
+          "read",
+          "preview",
+          "mute",
+          "ra2"
+        ],
+        [
+          "go back to my first choice",
+          "commit",
+          "clarify",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "no-history",
+      "world": "soundcheck",
+      "limit": 6,
+      "offer": "",
+      "steps": [
+        [
+          "换回上一个。",
+          "commit",
+          "clarify",
+          "",
+          ""
+        ],
+        [
+          "播放雨声。",
+          "reserve",
+          "preview",
+          "play",
+          "ra2"
+        ],
+        [
+          "restore my previous choice",
+          "commit",
+          "clarify",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "self-interrupt",
+      "world": "soundcheck",
+      "limit": 6,
+      "offer": "",
+      "steps": [
+        [
+          "播放雨声。",
+          "reserve",
+          "preview",
+          "play",
+          "ra2"
+        ],
+        [
+          "Loop the wind clip.",
+          "reserve",
+          "preview",
+          "loop",
+          "wi4"
+        ],
+        [
+          "换回上一个，算了，都不要。",
+          "commit",
+          "cancel",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "withdraw-tail",
+      "world": "soundcheck",
+      "limit": 6,
+      "offer": "",
+      "steps": [
+        [
+          "播放雨声。",
+          "reserve",
+          "preview",
+          "play",
+          "ra2"
+        ],
+        [
+          "Loop the wind clip.",
+          "reserve",
+          "preview",
+          "loop",
+          "wi4"
+        ],
+        [
+          "go back to the previous one. Never mind.",
+          "commit",
+          "cancel",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "expires",
+      "world": "soundcheck",
+      "limit": 16,
+      "offer": "",
+      "steps": [
+        [
+          "播放雨声。",
+          "reserve",
+          "preview",
+          "play",
+          "ra2"
+        ],
+        [
+          "Loop the wind clip.",
+          "reserve",
+          "preview",
+          "loop",
+          "wi4"
+        ],
+        [
+          "播放雨声。",
+          "reserve",
+          "preview",
+          "play",
+          "ra2"
+        ],
+        [
+          "Loop the wind clip.",
+          "reserve",
+          "preview",
+          "loop",
+          "wi4"
+        ],
+        [
+          "播放雨声。",
+          "reserve",
+          "preview",
+          "play",
+          "ra2"
+        ],
+        [
+          "Loop the wind clip.",
+          "reserve",
+          "preview",
+          "loop",
+          "wi4"
+        ],
+        [
+          "播放雨声。",
+          "reserve",
+          "preview",
+          "play",
+          "ra2"
+        ],
+        [
+          "Loop the wind clip.",
+          "reserve",
+          "preview",
+          "loop",
+          "wi4"
+        ],
+        [
+          "改回上一个",
+          "commit",
+          "clarify",
+          "",
+          ""
+        ]
+      ]
+    }
+  ]
+}

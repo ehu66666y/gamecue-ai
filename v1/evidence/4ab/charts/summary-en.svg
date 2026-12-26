@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="735" viewBox="0 0 1100 735" role="img" aria-labelledby="title info">
+<title id="title">Eight scenes, two languages</title>
+<desc id="info">Exact decisions, withdrawals and cold P95 by runtime and panel. See tables in the adjacent report for all numbers.</desc>
+<g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1100.0" height="735" fill="#fcfbf7"/>
+<rect x="0" y="0" width="1100.0" height="6" fill="#047565"/>
+<text x="40" y="44" fill="#047565" font-size="16" font-weight="700" text-anchor="start">GAMECUE AI    /    PROSPECTIVE-4AB</text>
+<text x="1060" y="44" fill="#ac3627" font-size="16" font-weight="700" text-anchor="end">GATES MISSED</text>
+<text x="40" y="93" fill="#152d38" font-size="33" font-weight="680" text-anchor="start">Eight scenes, two languages</text>
+<text x="40" y="126" fill="#47616a" font-size="18" font-weight="450" text-anchor="start">Each runtime reads the same 704 turns. The two panels use different scenes.</text>
+<rect x="40" y="146" width="1020.0" height="1" fill="#cfdbd9"/>
+<text x="40" y="177" fill="#47616a" font-size="17" font-weight="600" text-anchor="start">Runtime</text>
+<text x="227" y="177" fill="#47616a" font-size="17" font-weight="600" text-anchor="start">Exact</text>
+<text x="371" y="177" fill="#47616a" font-size="17" font-weight="600" text-anchor="start">Action + object</text>
+<text x="566" y="177" fill="#47616a" font-size="17" font-weight="600" text-anchor="start">Stops</text>
+<text x="713" y="177" fill="#47616a" font-size="17" font-weight="600" text-anchor="start">Wrong offers</text>
+<text x="925" y="177" fill="#47616a" font-size="17" font-weight="600" text-anchor="start">Wrong writes¹</text>
+<text x="40" y="214" fill="#152d38" font-size="20" font-weight="600" text-anchor="start">.NET 10</text>
+<text x="227" y="214" fill="#152d38" font-size="20" font-weight="450" text-anchor="start">657/704</text>
+<text x="371" y="214" fill="#152d38" font-size="20" font-weight="450" text-anchor="start">346/384</text>
+<text x="566" y="214" fill="#152d38" font-size="20" font-weight="450" text-anchor="start">112/112</text>
+<text x="713" y="214" fill="#ac3627" font-size="20" font-weight="650" text-anchor="start">5</text>
+<text x="925" y="214" fill="#ac3627" font-size="20" font-weight="650" text-anchor="start">10</text>
+<text x="40" y="253" fill="#152d38" font-size="20" font-weight="600" text-anchor="start">Godot 4.8</text>
+<text x="227" y="253" fill="#152d38" font-size="20" font-weight="450" text-anchor="start">657/704</text>
+<text x="371" y="253" fill="#152d38" font-size="20" font-weight="450" text-anchor="start">346/384</text>
+<text x="566" y="253" fill="#152d38" font-size="20" font-weight="450" text-anchor="start">112/112</text>
+<text x="713" y="253" fill="#ac3627" font-size="20" font-weight="650" text-anchor="start">5</text>
+<text x="925" y="253" fill="#ac3627" font-size="20" font-weight="650" text-anchor="start">10</text>
+<text x="40" y="292" fill="#152d38" font-size="20" font-weight="600" text-anchor="start">Unity Mono</text>
+<text x="227" y="292" fill="#152d38" font-size="20" font-weight="450" text-anchor="start">657/704</text>
+<text x="371" y="292" fill="#152d38" font-size="20" font-weight="450" text-anchor="start">346/384</text>
+<text x="566" y="292" fill="#152d38" font-size="20" font-weight="450" text-anchor="start">112/112</text>
+<text x="713" y="292" fill="#ac3627" font-size="20" font-weight="650" text-anchor="start">5</text>
+<text x="925" y="292" fill="#ac3627" font-size="20" font-weight="650" text-anchor="start">10</text>
+<rect x="40" y="316" width="1020.0" height="1" fill="#cfdbd9"/>
+<text x="40" y="359" fill="#152d38" font-size="24" font-weight="680" text-anchor="start">Opening P95   /   ms</text>
+<text x="1060" y="358" fill="#47616a" font-size="17" font-weight="450" text-anchor="end">Cold order, first call included</text>
+<text x="40" y="409" fill="#47616a" font-size="17" font-weight="650" text-anchor="start">A</text>
+<text x="78" y="409" fill="#152d38" font-size="17" font-weight="450" text-anchor="start">.NET 10</text>
+<rect x="230" y="396" width="660.0" height="14" fill="#e7ece8"/>
+<rect x="230" y="396" width="334.0" height="14" fill="#047565"/>
+<text x="1037" y="409" fill="#152d38" font-size="18" font-weight="600" text-anchor="end">0.6732</text>
+<text x="40" y="443" fill="#47616a" font-size="17" font-weight="650" text-anchor="start">A</text>
+<text x="78" y="443" fill="#152d38" font-size="17" font-weight="450" text-anchor="start">Godot 4.8</text>
+<rect x="230" y="430" width="660.0" height="14" fill="#e7ece8"/>
+<rect x="230" y="430" width="469.4" height="14" fill="#047565"/>
+<text x="1037" y="443" fill="#152d38" font-size="18" font-weight="600" text-anchor="end">0.9460</text>
+<text x="40" y="477" fill="#47616a" font-size="17" font-weight="650" text-anchor="start">A</text>
+<text x="78" y="477" fill="#152d38" font-size="17" font-weight="450" text-anchor="start">Unity Mono</text>
+<rect x="230" y="464" width="660.0" height="14" fill="#e7ece8"/>
+<rect x="230" y="464" width="445.3" height="14" fill="#047565"/>
+<text x="1037" y="477" fill="#152d38" font-size="18" font-weight="600" text-anchor="end">0.8975</text>
+<text x="40" y="525" fill="#47616a" font-size="17" font-weight="650" text-anchor="start">B</text>
+<text x="78" y="525" fill="#152d38" font-size="17" font-weight="450" text-anchor="start">.NET 10</text>
+<rect x="230" y="512" width="660.0" height="14" fill="#e7ece8"/>
+<rect x="230" y="512" width="408.5" height="14" fill="#047565"/>
+<text x="1037" y="525" fill="#152d38" font-size="18" font-weight="600" text-anchor="end">0.8233</text>
+<text x="40" y="559" fill="#47616a" font-size="17" font-weight="650" text-anchor="start">B</text>
+<text x="78" y="559" fill="#152d38" font-size="17" font-weight="450" text-anchor="start">Godot 4.8</text>
+<rect x="230" y="546" width="660.0" height="14" fill="#e7ece8"/>
+<rect x="230" y="546" width="530.9" height="14" fill="#98521a"/>
+<text x="1037" y="559" fill="#ac3627" font-size="18" font-weight="600" text-anchor="end">1.0700</text>
+<text x="40" y="593" fill="#47616a" font-size="17" font-weight="650" text-anchor="start">B</text>
+<text x="78" y="593" fill="#152d38" font-size="17" font-weight="450" text-anchor="start">Unity Mono</text>
+<rect x="230" y="580" width="660.0" height="14" fill="#e7ece8"/>
+<rect x="230" y="580" width="620.4" height="14" fill="#98521a"/>
+<text x="1037" y="593" fill="#ac3627" font-size="18" font-weight="600" text-anchor="end">1.2504</text>
+<rect x="726.1612284069097" y="378" width="2.0" height="231" fill="#152d38"/>
+<text x="726.1612284069097" y="634" fill="#47616a" font-size="16" font-weight="550" text-anchor="middle">1 ms limit</text>
+<rect x="40" y="652" width="1020.0" height="1" fill="#cfdbd9"/>
+<text x="40" y="684" fill="#47616a" font-size="16" font-weight="450" text-anchor="start">¹ Includes all 16 simulated host schedules. A wrong preview is counted even if nothing was written.</text>
+<text x="40" y="710" fill="#47616a" font-size="16" font-weight="450" text-anchor="start">Synthetic conversations. Initialization and player confirmation are timed separately or excluded.</text>
+</g></svg>

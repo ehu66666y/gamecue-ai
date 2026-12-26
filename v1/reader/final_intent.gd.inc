@@ -1,0 +1,103 @@
+# A last cancellation wins independently of the item vocabulary. A replacement
+# must bind its own operation and object on the current authorized frame.
+# V1_PATTERNS
+
+func _v1_boundary(folded: String, scan: Dictionary) -> String:
+	if _v1_detached.search(folded) != null:
+		return "reported_turn"
+	var revoke := _v1_veto.search(folded)
+	if revoke == null:
+		revoke = _v1_interrupt.search(folded)
+	if revoke != null and (revoke.get_start() == 0 or _v1_reported.search(folded.left(revoke.get_start())) == null):
+		return "closing_withdrawal"
+	if _v1_partial.search(folded) != null:
+		return "incomplete_revision"
+	return "await_signal" if _v1_deferred.search(folded) != null else ""
+
+
+static func _v1_sealed(boundary: String) -> bool:
+	return not boundary.is_empty() and boundary != "await_signal"
+
+
+func _v1_finish(boundary: String) -> Dictionary:
+	_current = _hold(boundary, "cancel" if boundary == "closing_withdrawal" else (
+			"none" if boundary == "reported_turn" else "clarify"))
+	return current()
+
+
+func _answer(text: String, frame: Dictionary, tick: int, offered_verb: String, subject: String) -> Dictionary:
+	var scan := {}
+	var reply := _read_candidate(text, frame, tick, offered_verb, subject, scan)
+	if scan.has("boundary") and _v1_sealed(scan.boundary):
+		return reply
+	if (text.is_empty() or text.length() > 256 or frame.is_empty()
+			or reply.reason in ["invalid","timeout","stale"]
+			or reply.route not in ["preview","none","clarify","cancel"]
+			or (text.length() > 128 and text.to_utf16_buffer().size() > 512)):
+		return reply
+	var folded: String = scan.text if scan.has("text") else Language._normalize(text)
+	var boundary: String = scan.boundary if scan.has("boundary") else _v1_boundary(folded, scan)
+	if _v1_sealed(boundary):
+		return _v1_finish(boundary)
+	if boundary == "await_signal":
+		if reply.route == "preview":
+			_current = _hold(boundary)
+			return current()
+		return reply
+	if (_glossary == null or folded.length() > 192
+			or (folded.length() > 96 and folded.to_utf16_buffer().size() > 384)):
+		return reply
+	var marked: Dictionary = scan.get("turn", {})
+	if _v1_pivot.search(folded) != null and _v1_indirect.search(folded) == null:
+		var part := folded
+		if reply.reason == "alias_collision" or _v1_barrier.search(folded) != null:
+			var start := _v1_fresh.search(folded)
+			if start == null:
+				return reply
+			part = folded.substr(start.get_end())
+			if _v1_barrier.search(part) != null:
+				return reply
+		var scoped := _mark(part, frame.items) if marked.is_empty() or part != folded else marked
+		var edit := _final_replacement(scoped, part, frame, tick, reply, scan.get("scene",{}))
+		if not edit.is_empty():
+			_current = edit
+			return current()
+	if reply.reason == "alias_collision":
+		return reply
+	if reply.route == "cancel" and reply.reason == "withdrawn" and subject.is_empty():
+		var unresolved := _mark(folded, frame.items) if marked.is_empty() else marked
+		if (unresolved.actions.size() == 1
+				and ((unresolved.names.is_empty() and _v1_unbound.search(unresolved.line) != null) or
+					(_v1_precaution.search(unresolved.line) != null and _missing_scene(folded, frame, scan.get("scene", {}))))):
+			_current = _hold("request_without_topic")
+			return current()
+	if reply.route != "preview" and reply.reason not in ["final_withdrawal","withdrawn_tail","last_sentence",
+			"group_withdrawal","closing_withdrawal","unavailable","not_available","unseen_landmark",
+			"missing_selection","condition_unverified","pending_authorization"]:
+		if marked.is_empty() and (folded.contains(",") or folded.contains(".")):
+			marked = _mark(folded, frame.items)
+		if not marked.is_empty():
+			var recovered := _v1_second_reading(marked, folded, frame, tick, offered_verb, subject, scan.get("scene",{}))
+			if not recovered.is_empty():
+				_current = recovered
+				return current()
+	return reply
+
+
+func _final_replacement(u: Dictionary, text: String, frame: Dictionary, tick: int,
+		candidate: Dictionary, scene: Dictionary) -> Dictionary:
+	if u.actions.is_empty() or u.names.is_empty():
+		return {}
+	var change := _v1_replace.search(u.line)
+	if change == null:
+		return {}
+	var op: Dictionary = u.actions.back()
+	var noun: Dictionary = u.names.back()
+	if (op.position < change.get_start() or noun.position < change.get_start() or op.ids.size() != 1
+			or noun.ids.size() != 1 or u.get("invalid_role",false) or _missing_scene(text,frame,scene)):
+		return _hold("unresolved_replacement")
+	var action: String = op.ids.keys()[0]
+	var target: String = noun.ids.keys()[0]
+	if candidate.route == "preview" and candidate.verb == action and candidate.target == target:
+		return candidate
+	return _bind_edit_pair(action, target, "last_complete_request", text, frame, tick, scene)

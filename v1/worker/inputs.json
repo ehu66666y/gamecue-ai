@@ -1,0 +1,22 @@
+{
+  "headers": {
+    "ggml-alloc.h": "d114067f9099c4a0e2bbc0625c676d4894d9cf0ea27168ee072c7de0e71bb51d",
+    "ggml-backend.h": "31879e16308b7894f2156d34d0fb4fbf62e919c11799ebe656e5f9b2d2415052",
+    "ggml-cpp.h": "bc15ba002c68685df23faae42df0d2b3d58032011f88b649021ab92485862c72",
+    "ggml-cpu.h": "316279e004cdeb8e6ef78599acb602bf79a8abdf897fed9fd1914808c1518c6e",
+    "ggml-opt.h": "3586de1bc8a934b5c72339e2b6937b0641e8f149b512231e666f67de0736eea2",
+    "ggml.h": "2c37ae7e63c6b1db28891fea892d5001d24c27b9bc13dfad8b487f3909b2ba35",
+    "gguf.h": "108cb431b4e2c04e1ff1f1f21a8588a019da7d1f24ceca610d0d1ff0e24769fa",
+    "llama.h": "95139e4abb8300c3d2b13b37499a834bf8cf1a3bb00a53b93f133ab48632c8a4"
+  },
+  "licenses": {
+    "AUTHORS.md": "5644faaaf6cdc1f0b81fe03f0d5151e239c2306b42906a583d6d212f17979fe3",
+    "LICENSE": "e25e303e4d90fc15167dd38d826d0e523e690db0fd935eecd084b26e95787f1b",
+    "LICENSE-LLVM-OpenMP": "fdad1758a9e1f9d5a81e18879b3406772115edc92c24bfa36b70c654f325e8e4",
+    "NOTICE": "9545523d8a3e6bdc0a171afafae1a6a2d13885546b5714308d62e8bbc0d06d68",
+    "Qwen-LICENSE.txt": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+    "THIRD-PARTY.md": "a75679b2c907fb11d369024e92e9459722ec841777b885320cf3ec6ffc1f885f",
+    "ggml-LICENSE.txt": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d",
+    "llama.cpp-LICENSE.txt": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+  }
+}

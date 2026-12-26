@@ -1,6 +1,6 @@
 # GameCue AI
 
-[简体中文](README.zh-CN.md) · [v0.9.7](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.9.7) · [![Build and verify](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml) · [Apache-2.0](LICENSE) · [LSM](https://github.com/ehu66666y)
+[简体中文](README.zh-CN.md) · [v0.9.7](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.9.7) · [![Build and verify](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml) · [Apache-2.0](LICENSE) · [LSM](https://github.com/ehu66666y) · [1.0 development and results](v1/README.md)
 
 GameCue AI helps **games and embodied AI simulations** respond quickly and accurately on the device. A character can work with a partial view, ask for help from a stronger model and still stop the moment the player takes over. The host owns observations, permissions and the final effect.
 

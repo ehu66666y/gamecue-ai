@@ -1,0 +1,1035 @@
+[
+  {
+    "id": "petrel_glasshouse",
+    "actor": "suli_bottler",
+    "addresses": [
+      "苏栗",
+      "Suli"
+    ],
+    "verbs": {
+      "uncork": [
+        "开瓶",
+        "打开",
+        "开启",
+        "拔塞",
+        "拔开",
+        "拔掉瓶塞",
+        "起开",
+        "开",
+        "拔掉塞子",
+        "uncork",
+        "open",
+        "open up",
+        "unstopper",
+        "pop open",
+        "pop the cork",
+        "pull the cork",
+        "take the cork out",
+        "pull out the stopper"
+      ],
+      "recork": [
+        "封",
+        "封个口",
+        "封口",
+        "封瓶",
+        "封住",
+        "封好",
+        "封上",
+        "塞紧",
+        "塞上",
+        "塞回去",
+        "盖紧",
+        "盖上",
+        "封严",
+        "recork",
+        "cork",
+        "stopper",
+        "seal",
+        "seal up",
+        "cap",
+        "plug",
+        "put the cork back",
+        "close",
+        "close up"
+      ],
+      "swirl": [
+        "摇晃",
+        "摇匀",
+        "摇一摇",
+        "晃一晃",
+        "晃晃",
+        "摇摇",
+        "晃匀",
+        "摇",
+        "晃",
+        "摇两下",
+        "晃两下",
+        "shake",
+        "shake up",
+        "give a shake",
+        "swirl",
+        "give it a shake",
+        "give it a swirl",
+        "agitate"
+      ],
+      "pack_away": [
+        "装箱",
+        "收进箱",
+        "收进箱子",
+        "装进箱子",
+        "装箱子里",
+        "收好",
+        "收起来",
+        "装好",
+        "收进箱里",
+        "放进箱子",
+        "打包",
+        "放回箱子",
+        "pack",
+        "pack up",
+        "stow",
+        "stow away",
+        "put away",
+        "pack away",
+        "box",
+        "box up",
+        "put in the case",
+        "put in the crate"
+      ]
+    },
+    "items": [
+      {
+        "id": "btl_dusk_rain",
+        "label": "暮雨瓶",
+        "names": [
+          "暮雨瓶",
+          "暮雨",
+          "晚雨瓶",
+          "雨瓶",
+          "暮雨那瓶",
+          "Dusk Rain bottle",
+          "Dusk Rain",
+          "Dusk Rain vial",
+          "rain bottle",
+          "rain vial",
+          "Dusk Rain flask"
+        ],
+        "generation": 17,
+        "verbs": [
+          "uncork",
+          "recork",
+          "swirl",
+          "pack_away"
+        ],
+        "distance": 9.2195,
+        "player_distance": 7.8102,
+        "horizontal": -6,
+        "alignment": 0.640184
+      },
+      {
+        "id": "btl_pomelo_mist",
+        "label": "柚雾瓶",
+        "names": [
+          "柚雾瓶",
+          "柚雾",
+          "柚子雾",
+          "雾瓶",
+          "柚子雾瓶",
+          "Pomelo Mist",
+          "Pomelo Mist bottle",
+          "Pomelo Mist vial",
+          "mist bottle",
+          "Pomelo Fog",
+          "mist vial"
+        ],
+        "generation": 52,
+        "verbs": [
+          "uncork",
+          "recork",
+          "pack_away"
+        ],
+        "distance": 4.8836,
+        "player_distance": 2.7659,
+        "horizontal": -1.8,
+        "alignment": 0.759257
+      },
+      {
+        "id": "btl_mute_thunder",
+        "label": "无声雷瓶",
+        "names": [
+          "无声雷瓶",
+          "无声雷",
+          "哑雷瓶",
+          "哑雷",
+          "雷瓶",
+          "Silent Thunder",
+          "Silent Thunder bottle",
+          "Silent Thunder vial",
+          "thunder bottle",
+          "thunder vial",
+          "Mute Thunder"
+        ],
+        "generation": 24,
+        "verbs": [
+          "uncork",
+          "recork",
+          "swirl"
+        ],
+        "distance": 4.1037,
+        "player_distance": 5.8,
+        "horizontal": 0,
+        "alignment": 1.0
+      },
+      {
+        "id": "btl_sun_rain",
+        "label": "太阳雨瓶",
+        "names": [
+          "太阳雨瓶",
+          "太阳雨",
+          "日光雨",
+          "日光雨瓶",
+          "雨瓶",
+          "Sun Rain bottle",
+          "Sun Rain",
+          "Sun Rain vial",
+          "sunshower",
+          "sunshower bottle",
+          "rain bottle",
+          "rain vial"
+        ],
+        "generation": 31,
+        "verbs": [
+          "uncork",
+          "recork",
+          "swirl",
+          "pack_away"
+        ],
+        "distance": 3.8,
+        "player_distance": 7.4324,
+        "horizontal": 3,
+        "alignment": 0.914918
+      },
+      {
+        "id": "btl_uphill_snow",
+        "label": "逆雪瓶",
+        "names": [
+          "逆雪瓶",
+          "逆雪",
+          "倒飞雪",
+          "倒飞雪瓶",
+          "雪瓶",
+          "Uphill Snow",
+          "Uphill Snow bottle",
+          "Uphill Snow vial",
+          "rising snow",
+          "rising snow bottle",
+          "snow bottle",
+          "snow vial"
+        ],
+        "generation": 41,
+        "verbs": [
+          "uncork",
+          "swirl",
+          "pack_away"
+        ],
+        "distance": 0.5099,
+        "player_distance": 4.5453,
+        "horizontal": 3.5,
+        "alignment": 0.638018
+      },
+      {
+        "id": "btl_peach_snow",
+        "label": "桃花雪瓶",
+        "names": [
+          "桃花雪瓶",
+          "桃花雪",
+          "桃雪瓶",
+          "桃雪",
+          "雪瓶",
+          "Peach Snow",
+          "Peach Snow bottle",
+          "Peach Snow vial",
+          "Peach Blossom Snow",
+          "snow bottle",
+          "snow vial"
+        ],
+        "generation": 26,
+        "verbs": [
+          "recork",
+          "swirl",
+          "pack_away"
+        ],
+        "distance": 4.2048,
+        "player_distance": 7.8791,
+        "horizontal": 7.2,
+        "alignment": 0.406138
+      }
+    ]
+  },
+  {
+    "id": "reedscript_rookery",
+    "actor": "modo_papertender",
+    "addresses": [
+      "墨豆",
+      "Modo"
+    ],
+    "verbs": {
+      "mend_paper": [
+        "修补",
+        "补好",
+        "补一补",
+        "补一下",
+        "修好",
+        "补补",
+        "修修",
+        "补洞",
+        "粘好",
+        "修",
+        "补",
+        "贴补丁",
+        "修一下",
+        "粘回去",
+        "mend",
+        "patch",
+        "patch up",
+        "fix",
+        "repair",
+        "fix up",
+        "patch the tear",
+        "tape up",
+        "glue back together"
+      ],
+      "rouse": [
+        "唤醒",
+        "叫醒",
+        "起床",
+        "弄醒",
+        "喊醒",
+        "摇醒",
+        "叫起来",
+        "醒醒",
+        "唤起来",
+        "拍醒",
+        "叫起床",
+        "wake",
+        "wake up",
+        "awaken",
+        "rouse",
+        "get up",
+        "get moving"
+      ],
+      "give_dust": [
+        "喂",
+        "喂食",
+        "喂星屑",
+        "喂点星屑",
+        "喂饱",
+        "喂一口",
+        "投喂",
+        "喂点吃的",
+        "开饭",
+        "feed",
+        "give stardust",
+        "give some stardust",
+        "give a snack",
+        "give it some food",
+        "give a treat",
+        "give it a snack",
+        "give food"
+      ],
+      "send_scout": [
+        "探路",
+        "去探路",
+        "派出去",
+        "侦察",
+        "出去看看",
+        "探一下路",
+        "放哨",
+        "派去侦察",
+        "放出去探路",
+        "打探",
+        "侦查",
+        "探探路",
+        "scout",
+        "send out",
+        "send ahead",
+        "go ahead",
+        "scout ahead",
+        "go scouting",
+        "send to scout",
+        "check the path",
+        "go on patrol",
+        "recon",
+        "scout the path"
+      ]
+    },
+    "items": [
+      {
+        "id": "origami_ironbill",
+        "label": "铁喙鹤",
+        "names": [
+          "铁喙鹤",
+          "铁嘴鹤",
+          "铁喙",
+          "纸鹤",
+          "鹤",
+          "Ironbill Crane",
+          "Ironbill",
+          "Iron Bill",
+          "crane",
+          "paper crane"
+        ],
+        "generation": 11,
+        "verbs": [
+          "mend_paper",
+          "rouse",
+          "give_dust",
+          "send_scout"
+        ],
+        "distance": 4.4911,
+        "player_distance": 7.7389,
+        "horizontal": -7,
+        "alignment": 0.426419
+      },
+      {
+        "id": "origami_tassel",
+        "label": "绒尾狐",
+        "names": [
+          "绒尾狐",
+          "绒尾",
+          "毛尾狐",
+          "纸狐",
+          "狐狸",
+          "Tassel Fox",
+          "Tassel",
+          "paper fox",
+          "fox"
+        ],
+        "generation": 39,
+        "verbs": [
+          "mend_paper",
+          "rouse",
+          "give_dust",
+          "send_scout"
+        ],
+        "distance": 0.5,
+        "player_distance": 5.4378,
+        "horizontal": -2.9,
+        "alignment": 0.845926
+      },
+      {
+        "id": "origami_cinder",
+        "label": "煤星蛾",
+        "names": [
+          "煤星蛾",
+          "煤星",
+          "纸蛾",
+          "蛾子",
+          "Cinder Moth",
+          "Cinder",
+          "paper moth",
+          "moth"
+        ],
+        "generation": 64,
+        "verbs": [
+          "mend_paper",
+          "rouse",
+          "send_scout"
+        ],
+        "distance": 3.4015,
+        "player_distance": 7.398,
+        "horizontal": -1.2,
+        "alignment": 0.986757
+      },
+      {
+        "id": "origami_crescent",
+        "label": "月牙鹤",
+        "names": [
+          "月牙鹤",
+          "月牙",
+          "弯月鹤",
+          "纸鹤",
+          "鹤",
+          "Crescent Crane",
+          "Crescent",
+          "crane",
+          "paper crane"
+        ],
+        "generation": 15,
+        "verbs": [
+          "mend_paper",
+          "rouse",
+          "give_dust",
+          "send_scout"
+        ],
+        "distance": 4.4721,
+        "player_distance": 2.6077,
+        "horizontal": 1.4,
+        "alignment": 0.843661
+      },
+      {
+        "id": "origami_bubble",
+        "label": "泡泡鲤",
+        "names": [
+          "泡泡鲤",
+          "泡鲤",
+          "泡泡",
+          "纸鲤鱼",
+          "鲤鱼",
+          "Bubble Carp",
+          "Bubbles",
+          "paper carp",
+          "carp"
+        ],
+        "generation": 44,
+        "verbs": [
+          "mend_paper",
+          "rouse",
+          "give_dust"
+        ],
+        "distance": 3.0017,
+        "player_distance": 5.7,
+        "horizontal": 0,
+        "alignment": 1.0
+      },
+      {
+        "id": "origami_bell",
+        "label": "风铃狐",
+        "names": [
+          "风铃狐",
+          "风铃",
+          "铃铛狐",
+          "纸狐",
+          "狐狸",
+          "Chime Fox",
+          "Chime",
+          "Bell Fox",
+          "paper fox",
+          "fox"
+        ],
+        "generation": 76,
+        "verbs": [
+          "mend_paper",
+          "rouse",
+          "give_dust",
+          "send_scout"
+        ],
+        "distance": 8.2608,
+        "player_distance": 7.642,
+        "horizontal": 5.6,
+        "alignment": 0.680451
+      }
+    ]
+  },
+  {
+    "id": "keelshadow_belt",
+    "actor": "rivet_spotter",
+    "addresses": [
+      "铆钉",
+      "Rivet"
+    ],
+    "verbs": {
+      "deep_scan": [
+        "扫描",
+        "扫",
+        "扫一遍",
+        "扫一下",
+        "扫扫",
+        "深扫",
+        "做个扫描",
+        "扫一圈",
+        "探测",
+        "扫描一下",
+        "scan",
+        "sweep",
+        "deep scan",
+        "run a scan",
+        "scan over",
+        "run a sweep",
+        "give it a scan",
+        "run diagnostics"
+      ],
+      "pin_beacon": [
+        "标记",
+        "做记号",
+        "标出来",
+        "打标",
+        "打个标",
+        "标上",
+        "标一下",
+        "插旗",
+        "下标",
+        "挂信标",
+        "放个信标",
+        "标",
+        "mark",
+        "tag",
+        "flag",
+        "pin",
+        "put a marker on",
+        "drop a pin on",
+        "mark out",
+        "put a beacon on",
+        "add a marker",
+        "drop a marker"
+      ],
+      "grapple": [
+        "抓钩",
+        "钩住",
+        "勾住",
+        "上钩索",
+        "打钩",
+        "挂钩",
+        "钩上",
+        "勾上",
+        "用钩索抓住",
+        "挂上钩索",
+        "抛钩",
+        "甩钩",
+        "钩",
+        "钩索",
+        "grapple",
+        "hook",
+        "hook onto",
+        "latch onto",
+        "grapple onto",
+        "attach the grapple",
+        "grab",
+        "fire the grapple",
+        "hook up",
+        "grappling hook"
+      ],
+      "strip_parts": [
+        "拆解",
+        "拆件",
+        "拆掉",
+        "拆成零件",
+        "拆",
+        "分解",
+        "拆了",
+        "拆开",
+        "拆零件",
+        "拆成废料",
+        "dismantle",
+        "scrap",
+        "strip",
+        "strip for parts",
+        "break down",
+        "take apart",
+        "cut up",
+        "pull apart",
+        "tear down",
+        "strip down"
+      ]
+    },
+    "items": [
+      {
+        "id": "derelict_saltwheel",
+        "label": "盐轮号",
+        "names": [
+          "盐轮号",
+          "盐轮",
+          "盐轮号拖船",
+          "盐轮拖船",
+          "拖船",
+          "Saltwheel",
+          "Saltwheel tug",
+          "tug",
+          "tugboat",
+          "Saltwheel tugboat"
+        ],
+        "generation": 23,
+        "verbs": [
+          "deep_scan",
+          "pin_beacon",
+          "grapple",
+          "strip_parts"
+        ],
+        "distance": 12.7236,
+        "player_distance": 14.2127,
+        "horizontal": -9,
+        "alignment": 0.773957
+      },
+      {
+        "id": "capsule_goosetail",
+        "label": "雁尾舱",
+        "names": [
+          "雁尾舱",
+          "雁尾",
+          "雁尾救生舱",
+          "救生舱",
+          "Goosetail",
+          "Goosetail pod",
+          "Goosetail escape pod",
+          "escape pod",
+          "pod"
+        ],
+        "generation": 85,
+        "verbs": [
+          "deep_scan",
+          "pin_beacon",
+          "grapple"
+        ],
+        "distance": 4.6239,
+        "player_distance": 4.588,
+        "horizontal": -1.6,
+        "alignment": 0.937222
+      },
+      {
+        "id": "float_spine",
+        "label": "蛇骨浮标",
+        "names": [
+          "蛇骨浮标",
+          "蛇骨",
+          "蛇骨标",
+          "浮标",
+          "Spine buoy",
+          "Spine",
+          "buoy",
+          "Serpent Spine"
+        ],
+        "generation": 90,
+        "verbs": [
+          "deep_scan",
+          "pin_beacon",
+          "strip_parts"
+        ],
+        "distance": 7.5027,
+        "player_distance": 13.0,
+        "horizontal": 0,
+        "alignment": 1.0
+      },
+      {
+        "id": "capsule_winter",
+        "label": "冬眠舱",
+        "names": [
+          "冬眠舱",
+          "冬眠",
+          "冬眠救生舱",
+          "救生舱",
+          "Winter pod",
+          "Winter",
+          "Winter escape pod",
+          "escape pod",
+          "pod"
+        ],
+        "generation": 62,
+        "verbs": [
+          "deep_scan",
+          "pin_beacon",
+          "grapple"
+        ],
+        "distance": 7.5802,
+        "player_distance": 13.7,
+        "horizontal": 8.8,
+        "alignment": 0.766423
+      },
+      {
+        "id": "derelict_bell",
+        "label": "船铃号",
+        "names": [
+          "船铃号",
+          "船铃",
+          "船铃号拖船",
+          "船铃拖船",
+          "拖船",
+          "Bell",
+          "Bell tug",
+          "Bell tugboat",
+          "tug",
+          "tugboat"
+        ],
+        "generation": 79,
+        "verbs": [
+          "deep_scan",
+          "pin_beacon",
+          "grapple",
+          "strip_parts"
+        ],
+        "distance": 1.1402,
+        "player_distance": 7.7078,
+        "horizontal": 3,
+        "alignment": 0.921146
+      },
+      {
+        "id": "probe_urchin",
+        "label": "海胆探针",
+        "names": [
+          "海胆探针",
+          "海胆",
+          "探针",
+          "海胆号",
+          "Urchin",
+          "Urchin probe",
+          "probe",
+          "Sea Urchin"
+        ],
+        "generation": 38,
+        "verbs": [
+          "deep_scan",
+          "pin_beacon",
+          "grapple",
+          "strip_parts"
+        ],
+        "distance": 9.7514,
+        "player_distance": 9.8995,
+        "horizontal": -7,
+        "alignment": 0.707107
+      }
+    ]
+  },
+  {
+    "id": "mothlight_dream_cinema",
+    "actor": "luma_projectionist",
+    "addresses": [
+      "露玛",
+      "Luma"
+    ],
+    "verbs": {
+      "screen_reel": [
+        "播放",
+        "放映",
+        "放",
+        "开播",
+        "播一下",
+        "播",
+        "放一下",
+        "开演",
+        "放出来",
+        "给我看",
+        "来一遍",
+        "放一遍",
+        "play",
+        "screen",
+        "show",
+        "run",
+        "start",
+        "put on",
+        "roll",
+        "put it on",
+        "let it play"
+      ],
+      "rewind": [
+        "倒带",
+        "倒回去",
+        "回卷",
+        "倒到片头",
+        "倒回开头",
+        "退回片头",
+        "倒到头",
+        "倒回片头",
+        "倒回最开始",
+        "退到开头",
+        "退回去",
+        "重绕",
+        "rewind",
+        "wind back",
+        "wind to the start",
+        "wind it back",
+        "go back to the beginning",
+        "roll back",
+        "rewind to the start",
+        "back to the start",
+        "wind all the way back"
+      ],
+      "copy_reel": [
+        "复制",
+        "复制一份",
+        "备份",
+        "拷贝",
+        "拷一份",
+        "拷贝一份",
+        "拷",
+        "留个副本",
+        "留个备份",
+        "做个副本",
+        "翻录",
+        "多印一份",
+        "copy",
+        "duplicate",
+        "make a copy",
+        "make a backup",
+        "back up",
+        "dub",
+        "make a duplicate",
+        "copy it",
+        "make a spare"
+      ],
+      "reshelve": [
+        "归架",
+        "放回架子",
+        "放回架上",
+        "收回架子",
+        "收回架上",
+        "放回去",
+        "归位",
+        "上架",
+        "收起来",
+        "收好",
+        "送回架子",
+        "放回片架",
+        "收回去",
+        "reshelve",
+        "shelve",
+        "put away",
+        "return to the shelf",
+        "put back",
+        "put back on the shelf",
+        "put it away",
+        "put it back",
+        "file away",
+        "back on the shelf"
+      ]
+    },
+    "items": [
+      {
+        "id": "reel_swift",
+        "label": "雨燕末班车",
+        "names": [
+          "雨燕末班车",
+          "雨燕",
+          "雨燕那卷",
+          "末班车",
+          "Last Swift Express",
+          "Swift Express",
+          "Swift reel",
+          "express reel",
+          "train reel"
+        ],
+        "generation": 47,
+        "verbs": [
+          "screen_reel",
+          "rewind",
+          "copy_reel",
+          "reshelve"
+        ],
+        "distance": 0.5657,
+        "player_distance": 5.1225,
+        "horizontal": -3.2,
+        "alignment": 0.780869
+      },
+      {
+        "id": "reel_stairsea",
+        "label": "长阶的海",
+        "names": [
+          "长阶的海",
+          "长阶",
+          "楼梯海",
+          "海那卷",
+          "Sea on the Stairs",
+          "Stair Sea",
+          "Stairs reel",
+          "sea reel"
+        ],
+        "generation": 63,
+        "verbs": [
+          "screen_reel",
+          "rewind",
+          "reshelve"
+        ],
+        "distance": 5.0478,
+        "player_distance": 10.0896,
+        "horizontal": -6.4,
+        "alignment": 0.773073
+      },
+      {
+        "id": "reel_foxmail",
+        "label": "狐狸来信",
+        "names": [
+          "狐狸来信",
+          "狐信",
+          "狐狸",
+          "Fox Mail",
+          "Fox Mail reel",
+          "fox reel",
+          "Fox Letters"
+        ],
+        "generation": 82,
+        "verbs": [
+          "screen_reel",
+          "rewind",
+          "copy_reel",
+          "reshelve"
+        ],
+        "distance": 5.1624,
+        "player_distance": 2.0809,
+        "horizontal": 1.2,
+        "alignment": 0.816968
+      },
+      {
+        "id": "reel_slowclock",
+        "label": "慢钟舞会",
+        "names": [
+          "慢钟舞会",
+          "慢钟",
+          "舞会",
+          "Slow Clock Ball",
+          "Slow Clock",
+          "ball reel",
+          "clock reel"
+        ],
+        "generation": 25,
+        "verbs": [
+          "screen_reel",
+          "copy_reel",
+          "reshelve"
+        ],
+        "distance": 8.6006,
+        "player_distance": 6.2201,
+        "horizontal": 5,
+        "alignment": 0.594843
+      },
+      {
+        "id": "reel_replysea",
+        "label": "回信的海",
+        "names": [
+          "回信的海",
+          "回信",
+          "海的回信",
+          "海那卷",
+          "The Sea Writes Back",
+          "Sea Writes Back",
+          "Sea Reply",
+          "sea reel"
+        ],
+        "generation": 51,
+        "verbs": [
+          "screen_reel",
+          "rewind",
+          "copy_reel",
+          "reshelve"
+        ],
+        "distance": 3.9395,
+        "player_distance": 5.2,
+        "horizontal": 0,
+        "alignment": 1.0
+      },
+      {
+        "id": "reel_whalebone",
+        "label": "鲸骨末班车",
+        "names": [
+          "鲸骨末班车",
+          "鲸骨",
+          "鲸骨那卷",
+          "末班车",
+          "Last Whalebone Express",
+          "Whalebone Express",
+          "Whalebone",
+          "express reel",
+          "train reel"
+        ],
+        "generation": 87,
+        "verbs": [
+          "screen_reel",
+          "rewind",
+          "copy_reel",
+          "reshelve"
+        ],
+        "distance": 8.8204,
+        "player_distance": 9.2195,
+        "horizontal": 3.8,
+        "alignment": 0.911108
+      }
+    ]
+  }
+]

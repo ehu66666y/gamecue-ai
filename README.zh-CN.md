@@ -1,6 +1,6 @@
 # GameCue AI
 
-[English](README.md) · [v0.9.7](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.9.7) · [![构建与验证](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml) · [Apache-2.0](LICENSE) · [作者 LSM](https://github.com/ehu66666y)
+[English](README.md) · [v0.9.7](https://github.com/ehu66666y/gamecue-ai/releases/tag/v0.9.7) · [![构建与验证](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ehu66666y/gamecue-ai/actions/workflows/ci.yml) · [Apache-2.0](LICENSE) · [作者 LSM](https://github.com/ehu66666y) · [1.0 开发与实测](v1/README.zh-CN.md)
 
 GameCue AI 面向**游戏与具身智能仿真**。我们的目标是让端侧应用在使用大模型时，仍能快速、准确地回应。角色只看得见一部分环境，拿不准时可以请更强的模型复核。玩家一接管，它就该停手。角色能看到什么、获准做什么、最后做成了什么，都由宿主核验。
 
